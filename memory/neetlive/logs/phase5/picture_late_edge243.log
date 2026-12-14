@@ -1,0 +1,34 @@
+START 12:15:53: python -u tests/picture_late_edge243.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+One file is stuck (kind=book_step, job=book_step-cc406dcf-d75d-59db-a976-1c670f1e2993:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS a1. older door (control publish_ready) schedules: it waits with its time
+PASS a1. older door: its time passed: no test; Draft with missed_at
+PASS a1. exactly one audit line
+PASS a1. owner re-asks via older door: missed_at cleared, Scheduled for new time
+One file is stuck (kind=book_step, job=book_step-00d9215b-f7d2-5cca-827e-5f660441c4ba:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS a2. /admin/publish-ready schedules: it waits with its time
+PASS a2. /admin/publish-ready: its time passed: Draft with missed_at, no test
+PASS a2. exactly one audit line
+PASS a2. owner re-asks via /admin/publish-ready: missed_at cleared, Scheduled
+One file is stuck (kind=book_step, job=book_step-8bf28cfa-6cf0-57c4-88e3-ac73b9459870:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS b. moved to Library: archived set, missed_at still remembered
+PASS b. restored: no longer archived, missed_at still carried
+PASS b. after restore the Mocks row still says the time passed
+PASS b. after restore, Live karo makes it Live and clears missed_at
+PASS c. reviewer is rejected (403) on all three owner doors
+PASS c. reviewer could not change the mock state
+One file is stuck (kind=book_step, job=book_step-b214ff51-f9c0-53b1-b6fd-06c827ee52f0:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS d. missed by 1-2 seconds: still Draft with missed_at, no test
+One file is stuck (kind=book_step, job=book_step-423d832a-4272-5606-b82f-0ceef562e7f8:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS e. paused: only the explicit retry window may set missed_at; no extra audits after pause
+One file is stuck (kind=book_step, job=book_step-932a5c1e-c820-5694-a256-ab20c1c0a4f6:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS e. library mock: not touched by missed_time (no new audit; state unchanged)
+PASS f. healthy scheduled: no miss audit recorded when nothing was missed
+One file is stuck (kind=book_step, job=book_step-6ce55c7f-aa36-59cf-b260-a78b972ad906:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS g. repeated Dobara chalao after a miss is idempotent: no second audit line, no pictures sent, state unchanged
+dropped tejas_isolated_book170_904961c5
+TOTAL 19 PASS 19 FAIL 0

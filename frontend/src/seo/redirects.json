@@ -1,0 +1,20 @@
+{
+  "_note": "Phase 89 (REQ-468): JeeLive's old public addresses and their NEET pages. NeetLive only (a JEE home site never uses this file). The app redirects them in App.js (OLD_SEO, OldScore, OldSeries, the retired exams); the build writes each as a static redirect file (instant refresh + canonical + noindex) because the static host cannot answer 301 itself.",
+  "redirects": {
+    "/jee-main": "/neet-ug/free-mock-tests",
+    "/jee-main/2027": "/neet-ug/2027",
+    "/jee-main/free-mock-tests": "/neet-ug/free-mock-tests",
+    "/jee-main/pyq": "/neet-ug/pyq",
+    "/jee-main/chapter-wise/physics": "/neet-ug/chapter-wise/physics",
+    "/jee-main/chapter-wise/chemistry": "/neet-ug/chapter-wise/chemistry",
+    "/jee-main/chapter-wise/mathematics": "/neet-ug/2027",
+    "/bitsat": "/neet-ug/free-mock-tests",
+    "/bitsat/free-mock-tests": "/neet-ug/free-mock-tests",
+    "/comedk": "/neet-ug/free-mock-tests",
+    "/exams/jee-main": "/exams/neet-ug",
+    "/exams/bitsat": "/exams/neet-ug",
+    "/exams/comedk": "/exams/neet-ug",
+    "/series/all-india-jee": "/series/all-india-neet",
+    "/score-200": "/score-650"
+  }
+}

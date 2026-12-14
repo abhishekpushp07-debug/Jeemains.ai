@@ -1,0 +1,71 @@
+START 09:52:59: python -u tests/levels_iso271.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS rule: 0-37 Easy, 38-50 Medium, 51-59 Hard, 60-100 Extremely hard (60 is Extremely hard)
+PASS locks: a card joins only when subject, MCQ / numerical and the printed key all say the same; every other case has its reason
+PASS Off: the chapter test's analysis opens with the class of 11
+PASS Off: three names from the paper's own tag; no four-level field anywhere
+PASS Off: no app level field (questions[].level) and the old words Easy / Moderate / Tough
+PASS Off: Compare has no by_band and no by_level
+PASS Off: the report PDF has the three-name table
+PASS page: one row for each home, in order; AITS, Chapter-wise and High chance (charan 7) carry a switch
+PASS page: both switches start Off, nobody has pressed them, revision 0, no log
+PASS page: Student Choice / Misfire follow Chapter-wise; PYQ and BITSAT have no switch; 2027 Jan Attempt waits for Phase 2
+PASS page, Chapter-wise: 8 Live tests, 209 questions; 8 get the card's level, 201 show Medium, each with its reason
+PASS page, AITS: no paper in the Jod yet, 0 of 50 mocks on the website
+PASS page: the four levels with their score ranges
+PASS page: the strip on top: Excel, Jod, chapter names (the old switch stays on the Jod screen)
+PASS owner's list: the one "Medium" question with the reason "subject" is named with its test, number and words
+PASS owner's list: the one "Medium" question with the reason "answer" is named with its test, number and words
+PASS owner's list: the one "Medium" question with the reason "format" is named with its test, number and words
+PASS owner's list: the one "Medium" question with the reason "pending" is named with its test, number and words
+PASS owner's list: the one "Medium" question with the reason "no_card" is named with its test, number and words
+PASS owner's list: the one "Medium" question with the reason "differs" is named with its test, number and words
+PASS owner's list: 201 questions, 50 a page; a wrong home is refused
+PASS only the owner: no sign-in 401; a student and a reviewer 403 (page, list and switch); nothing was switched
+PASS a body that is not exactly {home, on, expected_revision} is 422; another exam is 404; nothing was switched
+PASS switch: Chapter-wise On is written with who and when; the revision moves to 1; the log has it
+PASS switch: one audit row saying only the level's name changes
+PASS switch: an old page (revision 0) is told 409 and changes nothing
+PASS switch: a press that changes nothing writes nothing
+PASS On: every question of the chapter test carries its card's level; a question no card is joined to is Medium
+PASS On: the four-level table: Easy 2, Medium 7, Hard 2, Extremely hard 2, with right / wrong / left
+PASS On: the old three names are still there for old phones: Easy 2, Moderate 7, Tough 4 (Hard + Extremely hard), Not rated 0
+PASS On (owner, 29 Nov): on a card-level paper the old keys are named Easy / Medium / Hard (no Moderate, no Tough); the keys themselves are the same four
+PASS On: "N sawaal: sawaal ke card se" counts only the 8 joined questions; nothing says which questions are Medium for want of a card; nothing waits for students
+PASS On: no score of a card, no reason and no address is sent to the student
+PASS On: Leak is the Easy question he got wrong; "Hard aur Extremely hard jo aapne nikale" is Q5 and Q7
+PASS On: the score, rank, percentile and every right / wrong / marks / tag are what they were; the versions did not move
+PASS On: the filtered question list carries the level too
+PASS On, app field: every question carries questions[].level (easy / medium / hard / extreme), and each one folds to its old key
+PASS "Agle 3 kaam": the risk line says "Hard aur Extremely hard" on a card-level paper and "Tough" on any other
+PASS an old attempt with no test_kind: its test says it is chapter-wise, so it shows the card levels too
+PASS On: the saved analysis is kept under the switch's mark, for 14 days
+PASS On, Compare with topper: "Difficulty par Accuracy" by the four levels, counted again on the card's levels; the old three-name list beside it
+PASS On, Compare with topper: the app's compare.by_level is by_band under the app's four names
+PASS On, Compare with average: "Difficulty par Accuracy" by the four levels, counted again on the card's levels; the old three-name list beside it
+PASS On, Compare with average: the app's compare.by_level is by_band under the app's four names
+PASS On: the report PDF has the four-level table, "8 sawaal: sawaal ke card se" and "Hard aur Extremely hard sawaal jo aapne nikale"
+PASS On: the result page is the same; nothing is written into the test, the frozen paper, the answers or the marks; the Jod and the cards are only read
+PASS Student Choice paper: each copy shows its chapter question's level (Easy, Extremely hard), and Medium where no card is joined
+PASS Misfire Mock: a chapter question shows its card's level; a PYQ question keeps its students'-result level (Tough = Hard, Moderate = Medium, Not rated on its own row)
+PASS Misfire Mock, app field: a level on every rated question (a PYQ Tough is hard, Moderate is medium); the one not rated has none; Medium / Hard words
+PASS PYQ paper: nothing changed (students' results, three names)
+PASS a card's score changes (Q1: 20 to 55): the old result shows Hard on its next read; its Leak follows
+PASS the Jod finds the copies at Q5's address differ: the card leaves the question (Hard to Medium), the count of card questions falls to 7, the owner's list names it
+PASS put right and joined again: the analysis is the On one again
+PASS Off again: the chapter test, the Student Choice paper, the Misfire Mock and Compare are exactly what they were
+PASS Off again: the report PDF is the three-name one
+PASS AITS On alone: a chapter test, a Student Choice paper and a Misfire Mock of chapter questions do not change
+PASS both On: the chapter test shows card levels again; the PYQ paper still does not change
+PASS both Off at the end: all as before; 6 presses, each on the record with who and when, newest first
+PASS both On: BITSAT, a PYQ paper and Matched follow no switch; a shift paper (charan 9) and High chance only their own (Off): no mark, analysis as today
+PASS AITS paper: Off gives nothing; On, its question takes its paper-side card (Hard) and a question with no record is Medium
+PASS AITS Off again, Chapter-wise On: the AITS paper shows nothing new
+PASS nothing was written into the test, the frozen paper, the answers or the marks by any of this
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_1771a547
+TOTAL 63 PASS 63 FAIL 0

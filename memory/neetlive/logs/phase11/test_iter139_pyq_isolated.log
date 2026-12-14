@@ -1,0 +1,154 @@
+START 15:56:03: python -m pytest -q -p no:cacheprovider -n0 -p no:asyncio tests/test_iter139_pyq_isolated.py
+.....F......                                                             [100%]
+=================================== FAILURES ===================================
+_______________________ test_full_attempt_flow_q67_paper _______________________
+
+    def test_full_attempt_flow_q67_paper():
+        pid = Q67_PAPER; src = _paper(pid); key = {q['id']: q for q in src['questions']}
+        async def go():
+            async with client() as c:
+                res = {}
+                pre = await c.post(f'/api/sets/{pid}/start', headers=S, json={'start_key': 'TEST_K139_nopf_' + uuid.uuid4().hex, 'device_checked': True})
+                res['start_without_preflight'] = pre.status_code
+                a = await start(c, pid); aid = a['id']; res['attempt'] = a
+                txt = json.dumps(a['questions'])
+                res['leaks'] = [k for k in ('"answer"', 'accepted_answers', 'source_evidence', 'source_warning', 's_refs', 'q_refs', 'pairing_evidence', 'printed_key', '"solution"', 'disposition') if k in txt]
+                res['leak_context'] = [txt[max(0, txt.find(k) - 300):txt.find(k) + 200] for k in res['leaks']]
+                qs = a['questions']
+                v = await c.post(f'/api/attempts/{aid}/visit', headers=S, json={'question_id': qs[0]['id']})
+                res['visit'] = v.status_code
+                res['visit_bad'] = (await c.post(f'/api/attempts/{aid}/visit', headers=S, json={'question_id': 'q1'})).status_code
+                plan = {}
+                mcq = [q for q in src['questions'] if q['type'] == 'mcq' and q['disposition'] == 'standard']
+                ints = [q for q in src['questions'] if q['type'] == 'integer']
+                for q in mcq[:10]: plan[q['id']] = q['answer']
+                for q in mcq[10:15]: plan[q['id']] = next(x for x in 'ABCD' if x != q['answer'])
+                for q in ints[:3]: plan[q['id']] = q['answer']
+                plan[ints[3]['id']] = str(int(ints[3]['answer']) + 1)
+                codes = [(await save(c, aid, qid, val)).status_code for qid, val in plan.items()]
+                res['saves'] = codes
+                res['bad_qid'] = (await save(c, aid, 'TEST-not-a-question', 'A')).status_code
+                res['foreign_get'] = (await c.get(f'/api/attempts/{aid}', headers=O)).status_code
+                res['foreign_save'] = (await save(c, aid, qs[0]['id'], 'A', h=O)).status_code
+                res['foreign_asset'] = (await c.get(f'/api/attempts/{aid}/questions/{qs[0]["id"]}/asset/question/0', headers=O)).status_code
+                q67 = next(q for q in qs if q['number'] == 67)
+                res['active_solution_asset'] = (await c.get(f'/api/attempts/{aid}/questions/{q67["id"]}/asset/solution/0', headers=S)).status_code
+                res['active_results'] = (await c.get(f'/api/attempts/{aid}/results', headers=S)).status_code
+                qa = await c.get(f'/api/attempts/{aid}/questions/{q67["id"]}/asset/question/0', headers=S)
+                res['q67_q'] = (qa.status_code, qa.headers.get('content-type'), len(qa.content)); (OUT / 'q67_question.png').write_bytes(qa.content)
+                # resume: reload + re-start same key/new key keep deadline + answers
+                again = J(await c.get(f'/api/attempts/{aid}', headers=S))
+                res['resume_same_deadline'] = again['deadline'] == a['deadline'] and abs(a['deadline'] - a['started_at'] - 10800) < 2
+                res['resume_answers'] = sum(1 for k in plan if k in again['answers'])
+                rs = await start(c, pid)
+                res['restart_same_attempt'] = rs['id'] == aid and rs['deadline'] == a['deadline']
+                cat = J(await c.get('/api/pyq/jee-main', headers=S)); row = next(p for p in cat['items'] if p['id'] == pid)
+                res['cat_active'] = row
+                sub = await c.post(f'/api/attempts/{aid}/submit', headers=S); res['submit'] = sub.status_code
+                r = await results(c, aid); res['score'] = r['summary'].get('score') if 'summary' in r else None
+                rq = {q['id']: q for q in r['questions']}
+                res['r_q67'] = {k: rq[q67['id']].get(k) for k in ('source_option_labels', 'source_warning', 'source_evidence', 'asset_count', 'solution_asset_count', 'outcome')}
+                sa = [await c.get(f'/api/attempts/{aid}/questions/{q67["id"]}/asset/solution/{i}', headers=S) for i in range(2)]
+                for i, x in enumerate(sa): (OUT / f'q67_solution_{i}.png').write_bytes(x.content)
+                res['q67_s'] = [(x.status_code, len(x.content)) for x in sa]
+                res['foreign_results'] = (await c.get(f'/api/attempts/{aid}/results', headers=O)).status_code
+                # key-only paper solution notice (2025-01-22 s1 Q43) via frozen pack retention
+                # attempt again
+                a2 = await start(c, pid)
+                res['retake'] = {'new_id': a2['id'] != aid, 'blank': a2['answers'] == {}, 'n': len(a2['questions']), 'uuid': bool(UUID_RE.match(a2['id']))}
+                res['old_result_kept'] = (await c.get(f'/api/attempts/{aid}/results', headers=S)).status_code
+                cat = J(await c.get('/api/pyq/jee-main', headers=S)); row = next(p for p in cat['items'] if p['id'] == pid)
+                res['cat_after_retake'] = row
+                # expire active attempt: catalogue exposes result access but does not mutate DB
+                await TDB.tejas_attempts.update_one({'id': a2['id']}, {'$set': {'deadline': time.time() - 5}})
+                before = await TDB.tejas_attempts.find_one({'id': a2['id']}, {'_id': 0})
+                row = next(p for p in J(await c.get('/api/pyq/jee-main', headers=S))['items'] if p['id'] == pid)
+                after = await TDB.tejas_attempts.find_one({'id': a2['id']}, {'_id': 0})
+                res['cat_expired'] = row; res['expired_unmutated'] = before == after and after['status'] == 'active'
+                r2 = await results(c, a2['id']); res['expired_result'] = (r2.get('status'), r2.get('reason'), r2['summary'].get('score'))
+                other = J(await c.get('/api/pyq/jee-main', headers=O)); res['other_sees'] = [p for p in other['items'] if p['attempt'] or p['attempt_count']]
+                hist = await c.get('/api/exam-navigation/jee-main/history?kind=pyq', headers=S)
+                res['history'] = (hist.status_code, [ (i.get('id'), i.get('kind') or i.get('test_kind')) for i in J(hist).get('items', [])][:5])
+                CTX['aid'] = aid
+                return res, plan
+>       o, plan = run(go()); EV['flow'] = {k: v for k, v in o.items() if k != 'attempt'}
+                  ^^^^^^^^^
+
+tests/test_iter139_pyq_isolated.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        async with client() as c:
+            res = {}
+            pre = await c.post(f'/api/sets/{pid}/start', headers=S, json={'start_key': 'TEST_K139_nopf_' + uuid.uuid4().hex, 'device_checked': True})
+            res['start_without_preflight'] = pre.status_code
+            a = await start(c, pid); aid = a['id']; res['attempt'] = a
+            txt = json.dumps(a['questions'])
+            res['leaks'] = [k for k in ('"answer"', 'accepted_answers', 'source_evidence', 'source_warning', 's_refs', 'q_refs', 'pairing_evidence', 'printed_key', '"solution"', 'disposition') if k in txt]
+            res['leak_context'] = [txt[max(0, txt.find(k) - 300):txt.find(k) + 200] for k in res['leaks']]
+            qs = a['questions']
+            v = await c.post(f'/api/attempts/{aid}/visit', headers=S, json={'question_id': qs[0]['id']})
+            res['visit'] = v.status_code
+            res['visit_bad'] = (await c.post(f'/api/attempts/{aid}/visit', headers=S, json={'question_id': 'q1'})).status_code
+            plan = {}
+            mcq = [q for q in src['questions'] if q['type'] == 'mcq' and q['disposition'] == 'standard']
+            ints = [q for q in src['questions'] if q['type'] == 'integer']
+            for q in mcq[:10]: plan[q['id']] = q['answer']
+            for q in mcq[10:15]: plan[q['id']] = next(x for x in 'ABCD' if x != q['answer'])
+            for q in ints[:3]: plan[q['id']] = q['answer']
+            plan[ints[3]['id']] = str(int(ints[3]['answer']) + 1)
+            codes = [(await save(c, aid, qid, val)).status_code for qid, val in plan.items()]
+            res['saves'] = codes
+            res['bad_qid'] = (await save(c, aid, 'TEST-not-a-question', 'A')).status_code
+            res['foreign_get'] = (await c.get(f'/api/attempts/{aid}', headers=O)).status_code
+            res['foreign_save'] = (await save(c, aid, qs[0]['id'], 'A', h=O)).status_code
+            res['foreign_asset'] = (await c.get(f'/api/attempts/{aid}/questions/{qs[0]["id"]}/asset/question/0', headers=O)).status_code
+            q67 = next(q for q in qs if q['number'] == 67)
+            res['active_solution_asset'] = (await c.get(f'/api/attempts/{aid}/questions/{q67["id"]}/asset/solution/0', headers=S)).status_code
+            res['active_results'] = (await c.get(f'/api/attempts/{aid}/results', headers=S)).status_code
+            qa = await c.get(f'/api/attempts/{aid}/questions/{q67["id"]}/asset/question/0', headers=S)
+            res['q67_q'] = (qa.status_code, qa.headers.get('content-type'), len(qa.content)); (OUT / 'q67_question.png').write_bytes(qa.content)
+            # resume: reload + re-start same key/new key keep deadline + answers
+            again = J(await c.get(f'/api/attempts/{aid}', headers=S))
+            res['resume_same_deadline'] = again['deadline'] == a['deadline'] and abs(a['deadline'] - a['started_at'] - 10800) < 2
+            res['resume_answers'] = sum(1 for k in plan if k in again['answers'])
+            rs = await start(c, pid)
+            res['restart_same_attempt'] = rs['id'] == aid and rs['deadline'] == a['deadline']
+            cat = J(await c.get('/api/pyq/jee-main', headers=S)); row = next(p for p in cat['items'] if p['id'] == pid)
+            res['cat_active'] = row
+            sub = await c.post(f'/api/attempts/{aid}/submit', headers=S); res['submit'] = sub.status_code
+            r = await results(c, aid); res['score'] = r['summary'].get('score') if 'summary' in r else None
+            rq = {q['id']: q for q in r['questions']}
+            res['r_q67'] = {k: rq[q67['id']].get(k) for k in ('source_option_labels', 'source_warning', 'source_evidence', 'asset_count', 'solution_asset_count', 'outcome')}
+            sa = [await c.get(f'/api/attempts/{aid}/questions/{q67["id"]}/asset/solution/{i}', headers=S) for i in range(2)]
+            for i, x in enumerate(sa): (OUT / f'q67_solution_{i}.png').write_bytes(x.content)
+            res['q67_s'] = [(x.status_code, len(x.content)) for x in sa]
+            res['foreign_results'] = (await c.get(f'/api/attempts/{aid}/results', headers=O)).status_code
+            # key-only paper solution notice (2025-01-22 s1 Q43) via frozen pack retention
+            # attempt again
+            a2 = await start(c, pid)
+            res['retake'] = {'new_id': a2['id'] != aid, 'blank': a2['answers'] == {}, 'n': len(a2['questions']), 'uuid': bool(UUID_RE.match(a2['id']))}
+            res['old_result_kept'] = (await c.get(f'/api/attempts/{aid}/results', headers=S)).status_code
+            cat = J(await c.get('/api/pyq/jee-main', headers=S)); row = next(p for p in cat['items'] if p['id'] == pid)
+            res['cat_after_retake'] = row
+            # expire active attempt: catalogue exposes result access but does not mutate DB
+            await TDB.tejas_attempts.update_one({'id': a2['id']}, {'$set': {'deadline': time.time() - 5}})
+            before = await TDB.tejas_attempts.find_one({'id': a2['id']}, {'_id': 0})
+            row = next(p for p in J(await c.get('/api/pyq/jee-main', headers=S))['items'] if p['id'] == pid)
+            after = await TDB.tejas_attempts.find_one({'id': a2['id']}, {'_id': 0})
+            res['cat_expired'] = row; res['expired_unmutated'] = before == after and after['status'] == 'active'
+            r2 = await results(c, a2['id']); res['expired_result'] = (r2.get('status'), r2.get('reason'), r2['summary'].get('score'))
+            other = J(await c.get('/api/pyq/jee-main', headers=O)); res['other_sees'] = [p for p in other['items'] if p['attempt'] or p['attempt_count']]
+            hist = await c.get('/api/exam-navigation/jee-main/history?kind=pyq', headers=S)
+>           res['history'] = (hist.status_code, [ (i.get('id'), i.get('kind') or i.get('test_kind')) for i in J(hist).get('items', [])][:5])
+                                                                                                              ^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'get'
+
+tests/test_iter139_pyq_isolated.py:364: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_iter139_pyq_isolated.py::test_full_attempt_flow_q67_paper
+1 failed, 11 passed in 20.28s

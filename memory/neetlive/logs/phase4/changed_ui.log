@@ -1,0 +1,31 @@
+START 10:44:47: bash tests/runners/changed_ui.sh
+
+===== bridge278.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_0a3cf48e
+TEST DB KEPT: tejas_isolated_book170_0a3cf48e
+
+===== ui278.log =====
+PASS desk: the panel says "Mile: 150 (ummeed: 150, har mock mein 3)", 50 mock chips, 150 in the list
+PASS desk: each offer names the address, the old copy and the new one
+PASS desk: "Inhe purana version maano" asks first (150 pate)
+PASS desk: "Haan, maano": 150 split, the list is now "Alag kiye hue (150)", nothing left
+PASS desk: before the sheet each new question says Medium (Nayi sheet mein row nahi)
+PASS desk: the sheet: dry run first ("150 rows sahi", Easy 50 · Hard 50 · Extremely hard 50), nothing applied yet
+PASS desk: "Lagao": the sheet is on (150 rows), and the first split address shows its new level
+PASS desk: "Wapas lo" on one: it is offered again (1), 149 stay split
+   failed calls: [] | console: []
+PASS desk: no failed links call and no server error
+PASS mob: the panel: 1 offered, 149 split, the sheet on
+PASS mob Badle hue sawaal: no horizontal overflow
+PASS mob: marked again: 150 split, nothing left
+PASS mob Badle hue sawaal done list: no horizontal overflow
+   failed calls: [] | console: []
+PASS mob: no failed links call and no server error
+TOTAL 14 PASS 14 FAIL 0
+UI exit 0
+UIDONE 10:45:01 bridge alive: no

@@ -1,0 +1,35 @@
+#!/bin/bash
+# TEST-ONLY (NeetLive Phase 37): every guard suite, one at a time (each under its own disposable DB), with a one-line result each.
+# Use: cd /app/backend && bash /root/p2/solo.sh bash /app/scripts/neetlive/p36_guards.sh > /root/p2/p36_guards.log 2>&1
+cd /app/backend || exit 1
+export EMERGENT_LLM_KEY=TEST_STUB_NO_SPEND
+LIST=$(cut -f1,2 /app/memory/neetlive/REGRESSION_SET.txt | sed 's#^backend/##')
+EXTRA="tests/chapter_neet_iso36.py	main
+tests/picture_cache_iso36.py	main
+tests/sections_neet_iso22.py	main
+tests/chapters_iso182.py	main
+tests/book_publishing_ext170.py	main
+tests/book_publishing_rules_iso170.py	main
+tests/book_reader_regressions178.py	main
+tests/key_table_split190.py	main
+tests/reread_iso179.py	main
+tests/solution_head300.py	main
+tests/media_cdn_iso198.py	main
+tests/media_four_qa216.py	main
+tests/pyq_write_iso37.py	main
+tests/pyq_live_iso37.py	main
+tests/shift_iso279.py	main
+tests/attempt_iso264.py	main
+tests/written_live244.py	main
+tests/master_iso181.py	main
+tests/mcq_iso26.py	main"
+printf '%s\n%s\n' "$LIST" "$EXTRA" | while IFS=$'\t' read -r t kind; do
+  [ -z "$t" ] && continue
+  s=$(date +%s)
+  if [ "$kind" = "pytest" ]; then
+    out=$(timeout 1500 python -m pytest -q -p no:cacheprovider -n 0 "$t" 2>&1 | tail -3 | tr '\n' ' ')
+  else
+    out=$(timeout 1500 python -u "$t" 2>&1 | grep -E "^TOTAL|passed|failed" | tail -1 | tr '\n' ' ')
+  fi
+  echo "$t | $(( $(date +%s) - s ))s | ${out:0:600}"
+done

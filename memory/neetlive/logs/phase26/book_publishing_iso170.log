@@ -1,0 +1,155 @@
+START 06:06:53: python -u tests/book_publishing_iso170.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS 1000-page inspect ok
+1000-page inspect 0.2s scanned_sample=10
+PASS 1001-page now ACCEPTED (171: no page cap)
+DB tejas_isolated_book170_7297f841 patched 350 leftover []
+PASS no customer DB handles remain
+PASS student phone signup (isolated)
+PASS anon denied book list (401)
+PASS anon denied book create
+PASS student denied book list (403)
+PASS student denied book create
+PASS reviewer denied book list (403)
+PASS reviewer denied book create
+PASS create returns no storage path
+PASS part wrong content-type 415
+PASS part out of range 422
+PASS part incomplete 422
+PASS complete with missing parts 409
+PASS part missing sha256 query 422
+PASS part malformed sha256 422
+PASS corrupted part (hash mismatch) 422
+PASS corrupted part: no bytes written
+PASS retry same valid part after corruption 200
+PASS stored part hash equals query sha256
+PASS different VALID bytes for stored part 409
+PASS other owner GET 404
+PASS other owner part 404
+PASS same pdf+edition dedupes to same id
+PASS different bytes for stored part 409 (immutable)
+PASS identical part retry idempotent 200
+PASS different edition => different import id
+PASS size > 100MiB rejected 422
+PASS rights not confirmed rejected 422
+PASS past release_at rejected 422
+processed in 2.7s state=attention_needed msg=Clean mocks are isolated from held content. Review the book map and Attention Needed queue.
+PASS complete 200
+PASS all pages read
+PASS original stored in mocked storage
+PASS no paid AI during automatic processing
+PASS book view hides storage path
+MOCK STATES {
+ "Mock 1": [
+  "published",
+  []
+ ],
+ "Mock 2": [
+  "published",
+  []
+ ],
+ "Mock 3": [
+  "held",
+  [
+   "Physics Q2: missing or conflicting supplied key.",
+   "Physics Q2: incomplete options or key does not match printed labels."
+  ]
+ ]
+}
+PASS 3 mocks detected
+PASS Mock 1 clean => published
+PASS Mock 2 clean (per-mock key layout) => published
+PASS Mock 3 conflicting key => held
+PASS Mock 3 issue cites conflict
+PASS owner page image 200 png
+PASS reviewer page image 403
+PASS other owner page image 404
+PASS page list 200 (10)
+PAGE3 REGIONS [('instructions', 'Mock 1', '', 0, [], True, [0.01, 0.002, 0.99, 0.102]), ('question', 'Mock 1', 'Physics', 1, ['A', 'B', 'C', 'D'], True, [0.02, 0.103, 0.98, 0.223]), ('question', 'Mock 1', 'Physics', 2, ['A', 'B', 'C', 'D'], True, [0.02, 0.238, 0.98, 0.358]), ('question', 'Mock 1', 'Physics', 3, ['A', 'B', 'C', 'D'], True, [0.02, 0.374, 0.98, 0.493])]
+PASS owner preview question crop 200
+PASS owner preview key crop 200
+PASS published set exists status published
+SET answers [(1, 'B', 'answer_key_only', ['A', 'B', 'C', 'D']), (2, 'B', 'answer_key_only', ['A', 'B', 'C', 'D']), (3, 'C', 'answer_key_only', ['A', 'B', 'C', 'D'])] rules {'minutes': 180.0, 'correct': 4.0, 'wrong': -1.0, 'skipped': 0, 'navigation': 'free', 'numeric_policy': 'integer_exact', 'solution_release': 'after_submit', 'numeric_rule': 'Exact integer value; signs, Unicode minus and leading zeros accepted; up to 20 digits. No decimals or rounding.'}
+PASS keys preserved from book (B,B,C)
+PASS reviewer legacy /studio/sets/7327b213-a062-5fd1-87b6-041 blocked (403/404/503-hold)
+PASS reviewer legacy /studio/files/09de6a5e-5950-56fe-89a5-e7 blocked (403/404/503-hold)
+PASS reviewer legacy /studio/files/09de6a5e-5950-56fe-89a5-e7 blocked (403/404/503-hold)
+PASS reviewer legacy /studio/sets/7327b213-a062-5fd1-87b6-041 blocked (403/404/503-hold)
+PASS [cap released] reviewer legacy asset/question/0 blocked
+PASS [cap released] other-owner legacy asset/question/0 blocked
+PASS [cap released] reviewer legacy asset/solution/0 blocked
+PASS [cap released] other-owner legacy asset/solution/0 blocked
+PASS [cap released] reviewer legacy 09de6a5e-5950-56fe-89a5-e722a18db85f/page/1 blocked
+PASS [cap released] other-owner legacy 09de6a5e-5950-56fe-89a5-e722a18db85f/page/1 blocked
+PASS [cap released] reviewer legacy 09de6a5e-5950-56fe-89a5-e722a18db85f/text/1 blocked
+PASS [cap released] other-owner legacy 09de6a5e-5950-56fe-89a5-e722a18db85f/text/1 blocked
+PASS student series lists book
+PASS student series detail
+PASS series detail excludes answers/source
+PASS anon series 401
+PASS student original page 403
+PASS preflight 200
+PASS start 200
+ATTEMPT "answer" context: None
+ATTEMPT leak flags False True []
+SRC_EVIDENCE context: status":"custom_practice_not_official","sections":[{"name":"Physics","count":3,"types":{"mcq":3,"integer":0}}],"duration_minutes":180.0,"scoring":{"correct":4.0,"wrong":-1.0,"skipped":0},"navigation":"free","numeric_policy":"integer_exact","solution_release":"after_submit","question_types":["mcq"],"source_evidence":{"kind":"owner_supplied","description":"Owner-uploaded TEST_QA170 Book A.pdf","official_bulletin_url":null,"official_retrieved_at":null,"official_reviewer":null,"official_checksum":null,"disputed_fields":[],"approval_state":"not_an_official_profile"}},"visited":[],"test_kind":"mock","bonus_unlocked_at":null,"series_id":null,"series_date":null,"ready_until":null,"competition_end":n
+printed_answer in active attempt: False
+ATTEMPT Q KEYS ['accessible_text', 'asset_count', 'bonus', 'id', 'number', 'options', 'pieces', 'render_mode', 'section', 'solution_kind', 'subject', 'text', 'topic', 'type', 'typed_options']
+PASS attempt view no key/solution/source path
+PASS active question crop 200
+PASS active solution crop 403
+PASS save answer 200
+PASS submit 200/202
+PASS results 200
+RESULT summary {"accuracy": 66.7, "attempt_rate": 100.0, "attempted": 3, "bonus": 0, "correct": 2, "dropped": 0, "eligible_count": 3, "incorrect": 1, "maximum": 12, "maximum_exact": "12", "penalties": 1, "percentage": 58.33, "score": 7, "score_exact": "7", "skipped": 0, "subjects": {"Physics": {"attempted": 3, "co
+PASS results no private storage path
+PASS post-submit key crop 200
+PASS repair published page 409
+PASS new_version 200
+PASS repair after new_version 200
+PASS resume 200
+after new_version published 2 eaff9dd0-0887-568d-a66c-509f352c156d ['7327b213-a062-5fd1-87b6-041b44c495b8'] []
+PASS v2 published new set id, old in history
+PASS old set withdrawn
+PASS old set keys unchanged
+PASS v2 key corrected
+PASS old attempt result unchanged after v2
+PASS old attempt crop still served
+PASS retry does not duplicate sets
+PASS explanations allowance 200
+allowance {'state': 'complete', 'used': 4, 'cursor': 2, 'error': '', 'results': [{'question_id': '649af5d2-6e24-5e23-a47f-dfca8b9def9b', 'state': 'verified', 'issues': []}, {'question_id': '76feebac-a87b-5fcd-ac3a-bc2ddf7a5265', 'state': 'disagreed', 'issues': ['answer differs']}]} calls {'ask': 0, 'solve': 2}
+PASS explanations used 4 (2-pass x2) and complete
+PASS only verified Q1 got ai_solution
+PASS keys unchanged after AI
+PASS allowance below 2-pass cost => budget_required, no call
+PASS resume_mock on unpaused mock 409
+PASS pause_mock 200
+PASS paused set withdrawn
+PASS resume_mock 200
+PASS resume_mock same set/history/generation, published
+PASS remove 200
+PASS remove audit recorded
+PASS removed book 404
+PASS history retained after remove
+PASS history crop retained after remove
+PASS removed series 404 for student
+PASS revoked owner complete denied
+Book step failed (book=neet-live-ai--0nm0jzod)
+Traceback (most recent call last):
+  File "/app/backend/tejas/book_worker.py", line 175, in step
+    await fence(book,token)
+  File "/app/backend/tejas/book_store.py", line 90, in fence
+    await principal(book)
+  File "/app/backend/tejas/book_store.py", line 65, in principal
+    await owner(await staff(actor))
+  File "/app/backend/tejas/auth.py", line 233, in owner
+    raise HTTPException(
+fastapi.exceptions.HTTPException: 403: Only the owner can publish or manage reviewer access.
+PASS worker refuses to publish for revoked owner
+revoked book state received Transfer complete. Validating the original PDF.
+dropped tejas_isolated_book170_7297f841 remaining []
+TOTAL 105 PASS 105 FAIL 0

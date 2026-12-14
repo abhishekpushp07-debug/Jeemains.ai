@@ -1,0 +1,35 @@
+{
+  "request": "PUT /api/attempts/b51701cf-47c4-42cd-a7d6-1431f6632329/answers/84af7e60-759d-583d-938f-fb1742a80768",
+  "body": {
+    "value": "A",
+    "marked": false,
+    "revision": 1,
+    "request_id": "TESTa5a1cce3e84a431d881e39c7b064c085"
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "accepted": {
+        "value": "A",
+        "marked": false,
+        "confidence": null,
+        "revision": 1,
+        "request_id": "TESTa5a1cce3e84a431d881e39c7b064c085",
+        "normalized_value": "A",
+        "accepted_at": 1796820609.589,
+        "server_seq": 1
+      },
+      "server_now": 1796820609.589,
+      "current_revision": 1,
+      "duplicate": false,
+      "command_state": "applied",
+      "deadline": 1796821089.489
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "c34e5aa8-200c-4838-b555-15966a0f0997"
+    }
+  },
+  "note": "Every save receipt now carries deadline and server_now."
+}

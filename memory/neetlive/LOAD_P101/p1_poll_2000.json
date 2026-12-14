@@ -1,0 +1,143 @@
+{
+ "name": "p1_poll_2000",
+ "shape": "poll",
+ "students": 2000,
+ "workers": 4,
+ "generators": 2,
+ "window_s": 360,
+ "compression": 30.0,
+ "chaos": [],
+ "infra": "none",
+ "pod": {
+  "cores": 4.0,
+  "mem_gb": 8.0,
+  "host_cores": 16,
+  "host_mem_gb": 62.7
+ },
+ "db": "tejas_isolated_book170_l1019bdea6",
+ "timeline": [],
+ "board_states_before_t0": null,
+ "signup_s": 11.5,
+ "t0": 1797195855.029219,
+ "pod_mem_peak_gb": 6.05,
+ "pod_cpu": {
+  "used_core_s": 63.2,
+  "avg_cores_busy": 0.82,
+  "quota_cores": 4.0,
+  "throttled_periods_pct": 0.0,
+  "throttled_s": 0.0,
+  "mongod_core_s": 9.9,
+  "generators_core_s": 21.2,
+  "workers_core_s": 28.3
+ },
+ "wall_s": 77.1,
+ "paths": {
+  "live_status": {
+   "n": 8071,
+   "p50": 2.2,
+   "p95": 3.6,
+   "p99": 5.1,
+   "max": 25.5
+  },
+  "signin": {
+   "n": 2000,
+   "p50": 421.4,
+   "p95": 580.2,
+   "p99": 592.9,
+   "max": 637.0
+  },
+  "status": {
+   "n": 8071,
+   "p50": 5.0,
+   "p95": 7.7,
+   "p99": 9.8,
+   "max": 33.3
+  }
+ },
+ "codes": {
+  "live_status 200": 8071,
+  "signin 200": 2000,
+  "status 200": 8071
+ },
+ "events": {},
+ "generator_cpu_share": [
+  0.14,
+  0.14
+ ],
+ "devices": {
+  "total": 2000,
+  "slow_4g": 489,
+  "reload": 210,
+  "offline_blip": 196,
+  "failed": {}
+ },
+ "db_ops": {
+  "queries": 16632,
+  "getmore": 0,
+  "insert": 0,
+  "update": 28,
+  "remove": 0,
+  "commands": 1,
+  "read_ms": 4943,
+  "write_ms": 6,
+  "per_student": 8.3
+ },
+ "db_ops_per_student_by_collection": {
+  "tejas_attempts": 4.04,
+  "tejas_phone_profiles": 2.05,
+  "tejas_sessions": 2.05,
+  "tejas_jobs": 0.16,
+  "tejas_live_day": 0.03,
+  "tejas_live_minutes": 0.01
+ },
+ "cpu": {
+  "worker_cpu_s": 28.3,
+  "ms_per_student": 14.1,
+  "worker_util": 0.092,
+  "rss_peak_mb": [
+   194,
+   195,
+   195,
+   195
+  ]
+ },
+ "live_day_vs_tool": {
+  "dashboard": {
+   "starts": 201,
+   "saves": 0,
+   "submits": 0
+  },
+  "tool": {
+   "starts": 0,
+   "saves": 0,
+   "submits": 0
+  },
+  "off_pct": {
+   "starts": null,
+   "saves": null,
+   "submits": null
+  },
+  "minutes_covered": 2
+ },
+ "poll": {
+  "requests": 16142,
+  "per_s": 209.4,
+  "worker_cpu_ms_per_request": 1.75,
+  "db_ops_per_request": 1.03,
+  "db_ops_by_collection_per_request": {
+   "tejas_attempts": 0.5,
+   "tejas_jobs": 0.019,
+   "tejas_live_day": 0.004,
+   "tejas_live_minutes": 0.002,
+   "tejas_phone_profiles": 0.254,
+   "tejas_sessions": 0.254
+  }
+ },
+ "verdict": {
+  "answers_lost_0": true,
+  "score_differences_0": true,
+  "student_visible_errors": 0,
+  "calm_states": 0
+ },
+ "db_dropped": true
+}

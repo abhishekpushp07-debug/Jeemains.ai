@@ -1,0 +1,25 @@
+{
+  "summary": "First testing-agent pass of the Matched engine pockets (Phase 1). Every suite ran on the isolated harnesses only, with stand-in AI and no writes to the preview DB. Pocket 6 bank_engine_iso1208: TOTAL 12 PASS 12 FAIL 0. Pocket 7 bank_publish_iso1208: TOTAL 20 PASS 20 FAIL 0. Regressions, all exit 0: bank327 29/29, bank_list1d1 23/23, bank_resume1b3 11/11, abhyaas1c4 32/32, abhyaas_adv_t1_1e 18/18, yaad_night1b4 19/19, yaad_cost1c1 17/17, yaad_limit1c2 26/26, yaad_padhai_iso1208 31/31, yaad_fill_iso1208 40/40, paper_cards_iso1208 9/9, exam_pack_check 27/27. UI walks: ui_bank_pub1208 TOTAL 31 PASS 31 FAIL 0 ('UI exit 0', bridge dropped its DB); ui_yaad_cards1208 TOTAL 22 PASS 22 FAIL 0 ('UI exit 0', bridge dropped). Read-only preview smoke of /matched as an anonymous visitor at 390px and 1920px: the page renders (empty state, Shifts 0 / Mocks 0), there are 0 console errors, and the only 'AI' text is the brand JEELIVE.AI (About and footer).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Owner Matched > Poora database (340px and laptop)", "issues": ["Stacked success toasts sit under the sticky header and overlap each other, so the text is hard to read (bank_pub_owner_chrome_340.png, bank_pub_shift_laptop.png)", "On the shift view, the 'Poora paper students se hatao' / 'Sirf ek AI se bhejo' row has no gap above the Q1 card, and the Publish button sits close to that row"]},
+      {"screen": "Student /matched (laptop)", "issues": ["The Shifts/Mocks tab pills touch the empty-state card below them (no vertical gap)", "The shift hero's section counts (AITS 2 PYQ 1 ...) are light grey on dark green, which is fairly low contrast"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/bank_engine_iso1208.py", "/app/backend/tests/bank_publish_iso1208.py", "/root/p2/ui_bank_pub1208.log", "/root/p2/ui_yaad_cards1208.log"],
+  "action_items": ["Optional polish only: toast stacking under the header, small spacing gaps on the bank shift view and the student tabs"],
+  "critical_code_review_comments": [
+    "bank_api.publish_core with auto=True writes without the set_id/published guard. When the switch is On, it can replace a shift the owner published by hand from another paper of the same shift (for example a memory paper the owner published manually, once an NTA paper is green). It then marks that shift auto=True. This is intended by design (NTA stands), but it overrides the owner's own manual publish without asking. Please confirm with the owner.",
+    "bank_remove / 'Saare hatao' only update the students' page through auto_round. With the switch Off, removing a match from a shift the owner published by hand does not change the student page until the owner presses Publish again. Consider calling publish_core (or a notice) for manually published shifts, or tell the owner in the message.",
+    "auto_round takes back only shifts marked auto=True. bank_hide covers the manual case directly, so this is consistent. No defect found."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None. Harnesses created and dropped their own tejas_isolated_* DBs.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "solo.sh refuses (exit 75, 'a suite is still running') if any python tests/ process is alive, including a signin_ui walk. Run walks and suites strictly one after another. All 14 suites plus 2 UI walks passed on 2026-12-08."
+}

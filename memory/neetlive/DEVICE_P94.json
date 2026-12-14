@@ -1,0 +1,46 @@
+[
+ {
+  "scenario": "S1 JRN-447 batched",
+  "ok": true,
+  "answer_events": 12,
+  "requests": 10,
+  "indicator": "All responses saved",
+  "console_errors": []
+ },
+ {
+  "scenario": "S2 JRN-449 refresh + tab close",
+  "ok": true,
+  "pending_before_reload": "5 pending \u00b7 not yet acknowledged",
+  "after_reload": 5,
+  "answered_after_tab_close": 10,
+  "first5_kept": true
+ },
+ {
+  "scenario": "S3 JRN-450 offline 60 s",
+  "ok": true,
+  "offline_indicator": "Offline \u00b7 8 pending",
+  "arrived": 8,
+  "signed_in": true
+ },
+ {
+  "scenario": "S4 JRN-451 503 + Retry-After",
+  "ok": true,
+  "busy_replies": 1,
+  "gaps_s": [],
+  "first_retry_after_s": 24.2,
+  "arrived": 6
+ },
+ {
+  "scenario": "S5 JRN-452 answer + Submit at once",
+  "ok": true,
+  "key_to_submit_ms": 116,
+  "graded_answers": 5,
+  "status": "completed"
+ },
+ {
+  "scenario": "S6 JRN-452 timer end with 3 unsent",
+  "ok": true,
+  "status": "completed",
+  "graded": 3
+ }
+]

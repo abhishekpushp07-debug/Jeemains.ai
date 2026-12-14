@@ -1,0 +1,25 @@
+{
+  "summary": "Phase 22 (NEET section defaults, JRN-183..190) tested end to end. Everything requested passed. I ran my own walks (t1_p22_walk.py, t1_p22_walk2.py) through the disposable NEET bridge and wrote nothing to the preview DB. JRN-190: sections_neet_iso22 26/26, exam_neet_iso21 34/34, catalogue262 12/12, all run one at a time through solo.sh. Routes 483 paths / 525 ops. Speed, median of 3 runs: catalogue 4.0 ms (baseline 4.0), start 13.4 ms (13.6), result 12.2 ms (12.3), so inside +5%. JRN-183: the Master NEET UG list shows Mock Tests, Chapter-wise Tests, PYQ Papers, All India NEET Test Series and NEET 2027 paper. No 'shift' or 'session' appears on Master, on any type page, in the Mock type dialog, in the Write dialogs (mocks, chapters, pyq, NEET 2027 attempt) or in the Upload dialog. The attempt dialog has no shift field and reads '2027 ki tareekh aur kism chuniye'. A read-only look at the preview DB shows the NEET sections with NEET wording, order 1..5, and the p22 migration marked done. JRN-184: the student hub shows [mocks, chapters, pyq, results] at 390 and 1440 px, light and dark. aits and neet-2027 are absent because they have no Live paper; Results is last. JRN-185: the custom type dialog defaults to 180 / 4 / -1. The new 'TEST T1 Revision' type shows '180 min · +4 / -1' and the path line 'Website aur App: Home › NEET UG › TEST T1 Revision'. JRN-186: 'Physics · Chemistry · Botany · Zoology' is shown. JRN-187: there is no write-shift field. Year 2023 shows no warning. Years 2025 (Live) and 2024 (Draft) show write-year-warning, and every save still went to /super-admin/write/<id>. The list shows 'NEET UG PYQ · 2023/2025/2024'. upload-year-warning shows for 2025 and 2024 but not for 2022. JRN-188: the Library tabs read 'Saare exam 1 · NEET UG 1'. JRN-189: on Mocks, Chapters (Botany then Zoology, with Leaf and PawPrint icons) and PYQ (subtitle 'Choose a year. Start the full paper or revisit your results.', 1 card 'NEET UG PYQ · 2025'; the 2024 Draft is hidden) there were 0 JEE/shift/session words, no sideways scroll and 0 page errors in all 4 views. /api/openapi.json returns 200 for the owner and 403 for the student.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Master WriteDialog (PYQ)", "issues": ["If the owner types their own title (e.g. 'TEST my own title'), the list shows 'NEET UG PYQ · 2025' anyway because the server sets display_title. The title field gives no hint that it will be replaced, and its placeholder is still 'jaise Mock Test 12'. This is a small UX point and the requirement accepts it."]},
+      {"screen": "Master › All India NEET Test Series", "issues": ["The series type page has no student-path line, while the other 4 sections do. The series address is Phase 30 scope, so this is noted only.", "The kind label line still reads 'All India Test Series · Seedhi list …' (the generic kind name), which is acceptable."]}
+    ]
+  },
+  "test_report_links": ["/app/scripts/neetlive/t1_p22_walk.py", "/app/scripts/neetlive/t1_p22_walk2.py", "/app/backend/tests/sections_neet_iso22.py"],
+  "action_items": ["None blocking. Optional: tell the owner in the PYQ Write dialog that the title is set automatically ('NEET UG PYQ · <year>'), or hide the title field."],
+  "critical_code_review_comments": [
+    "RULE_EXAMS is still ('JEE Main','BITSAT','COMEDK'). So rule_exam() returns 'Custom' for NEET UG, and the import/chapter-book check that a paper 'reads as' the right exam is skipped for NEET. This looks intentional because the parsers don't know NEET, but say so in Phase 23.",
+    "The PYQ year warning also counts Draft papers (2024 Draft triggered it). This is soft and acceptable, but the wording 'pehle se hai' does not tell the owner it may be a Draft.",
+    "Students can still open /exams/neet-ug/aits and /exams/neet-ug/neet-2027 directly. They get the empty state 'Tests here are not live yet.' instead of 'not available'. The hub hides these sections correctly."
+  ],
+  "updated_files": ["/app/scripts/neetlive/t1_p22_walk.py (new, test-only)", "/app/scripts/neetlive/t1_p22_walk2.py (new, test-only)"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None in the preview DB (tejas_sets count still 0). All TEST data lived in the disposable bridge DBs, which were dropped.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Phase 22 accepted. Run suites one at a time: 'cd /app/backend && bash /root/p2/solo.sh python -u tests/X.py'. For UI with Live data run 'bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/<walk>.py' (see t1_p22_walk*.py). The upload button testid is type-upload-pdf. The admin catalog response is wrapped as {data, error, meta}. Collections are tejas_catalog_exams and tejas_catalog_sections. Theme key is 'jeelive-theme'."
+}

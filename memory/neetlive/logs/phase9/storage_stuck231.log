@@ -1,0 +1,125 @@
+START 14:27:31: python -u tests/storage_stuck231.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS P. setup: the PDF is read and its mock is ready
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+One file is stuck (kind=book_step, job=book_step-ce4d17b9-d8a9-5642-a150-c6940fe5c720:9, next in 900s): Yeh file Supabase mein nahi ja rahi (atki hai). File surakshit hai aur baaki kitaabein chal rahi hain. Wajah: Supabase did not save the file (400): TEST: Supabase returns this one file
+PASS P. Live pressed: the mock is NOT Live, NOT held and has nothing to fix; its Live request is kept
+PASS P. the book says "Atki hai": which mock, Supabase's code and what happens next
+PASS P. its job tries again by itself in 15 minutes and kept all its tries
+PASS P. Supabase is NOT rested for everyone
+PASS P. the re-read that finished before the stuck picture stays finished (the mark is cleared)
+PASS P. Uploads: the PDF is listed as stuck with Dobara chalao, names the mock, no longer counted as busy
+PASS P. Mocks: its row carries the reason instead of "Live ho raha hai" for ever
+PASS P. Machine: listed under stuck files with the mock's name, not under waiting for Supabase
+PASS P. Machine: a PDF whose Dobara chalao is running is not called "waiting for Supabase"
+PASS P. Machine: a Dobara chalao that has not finished in 15 minutes is listed under "15 min se atki PDF" (never hidden)
+PASS P. another book uploaded meanwhile is read and goes Live (the queue is not blocked)
+PASS P. "Supabase is back" does not wake the stuck mock (it keeps its 15 minutes)
+PASS P. the 15-minute check does not add a second job for the stuck PDF
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+One file is stuck (kind=book_step, job=book_step-ce4d17b9-d8a9-5642-a150-c6940fe5c720:11, next in 900s): Yeh file Supabase mein nahi ja rahi (atki hai). File surakshit hai aur baaki kitaabein chal rahi hain. Wajah: Supabase did not save the file (400): TEST: Supabase returns this one file
+PASS P. Dobara chalao while Supabase still returns it: stuck again, still not held, "since" kept
+PASS P. ...and only ONE job keeps the 15-minute clock (the older one stepped aside)
+PASS P. Supabase takes the picture: the mock goes Live by itself at its next try, nothing left waiting
+PASS P. every picture of that paper lives in Supabase
+PASS P. the screens no longer call anything stuck
+PASS T. setup: the PDF gives two ready mocks
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+One file is stuck (kind=book_step, job=book_step-6076f300-5193-59aa-a60e-78c950fdce46:6, next in 900s): Yeh file Supabase mein nahi ja rahi (atki hai). File surakshit hai aur baaki kitaabein chal rahi hain. Wajah: Supabase did not save the file (400): TEST: Supabase returns this one file
+PASS T. mock 2 is Live although mock 1 of the same PDF is stuck; mock 1 keeps its Live request and is not held
+PASS T. the book names only mock 1, with the reason; no half-finished round is left
+PASS T. what mock 2 changed in the book is kept although the batch ended stuck (its place in the list, the first-ready time)
+PASS T. Mocks list: only mock 1 says "Atki hai" (no stale picture count); mock 2 is Live
+PASS T. Uploads: the PDF is stuck, names mock 1 and counts no other stuck mock
+PASS T. Dobara chalao once Supabase takes the picture: mock 1 is Live too, nothing left waiting
+PASS U. mock 2 of 3 is stuck: mocks 1 and 3 go Live, then the book reports mock 2 with its reason
+PASS U. two stuck mocks: every mock is tried once and BOTH stuck ones are named
+PASS U. Supabase away is not a stuck file: the batch stops at once and the whole book waits
+PASS U. more mocks than one batch: the stuck one is tried ONCE, the other six go Live, then the book reports it
+PASS U. a whole batch of five stuck mocks does not block mocks 6 and 7: they go Live; each stuck one was tried once
+PASS U. nothing stuck: the round ends quietly and leaves no note behind
+PASS U. a mock stuck again keeps the time it first got stuck
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+PASS I. the import is not failed: it waits as stuck with the reason and Supabase's code
+PASS I. it will try again by itself, and Supabase is not rested
+PASS I. "Supabase is back" does not run the stuck import
+PASS I. the scheduled check leaves a freshly stuck import to its own 15 minutes
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+PASS I. after its 15 minutes the scheduled check tries it again; still returned, so it is stuck again
+PASS I. the older try's timer does nothing: one stuck import keeps ONE 15-minute clock
+PASS I. its own timer runs it: Supabase takes the picture, the import is ready, nothing left waiting
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+PASS H. only this file returned: the owner is told so, with the code; nothing is half-saved
+Supabase miss (file waits): Supabase did not save the file (503): Service Unavailable
+PASS H. Supabase away: the old words stay
+PASS nothing at all went to Emergent storage
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (file; Supabase is not rested): Supabase big-file upload stopped at 0 of 7340037 bytes (400).
+Supabase returned one file (file; Supabase is not rested): Supabase did not save the file in one request (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file in one request (400): TEST: Supabase returns this one file
+PASS M. the copy is NOT left waiting for one file: it finishes, 2 copied, 2 listed
+PASS M. each listed file says why, with Supabase's code and no path
+PASS M. the good files switched to Supabase, the returned ones stay on Emergent
+PASS M. the big file was tried on both routes before it was listed (a fresh upload, then one request)
+PASS M. Supabase is NOT rested
+PASS M. Copy again once Supabase takes them: both are copied byte for byte, nothing left on Emergent
+dropped tejas_isolated_book170_d7068e55
+TOTAL 49 PASS 49 FAIL 0

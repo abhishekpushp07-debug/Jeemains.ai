@@ -1,0 +1,75 @@
+START 10:46:31: bash tests/runners/d_ui.sh
+
+===== bridge236.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+One file is stuck (kind=book_step, job=book_step-9f1239fe-5ad2-5ee7-9af5-de6e6fb19912:9, next in 900s): Yeh file Supabase mein nahi ja rahi (atki hai). File surakshit hai aur baaki kitaabein chal rahi hain. Wajah: Supabase did not save the file (400): TEST: Supabase returns this one file
+READY tejas_isolated_book170_697cf8c9 {"TEST_THEEK_PDF": ["published", null], "TEST_PICTURE_ATKI": ["matching", "stuck"]}
+Supabase miss (health check): Supabase did not save the file (503): Service Unavailable
+Supabase miss (health check): Supabase did not save the file (503): Service Unavailable
+dropped tejas_isolated_book170_697cf8c9
+
+===== ui236.log =====
+PASS desk: a picture is stuck: the badge is YELLOW (not green) and still says "Storage: Supabase"
+PASS desk: three lines: Supabase · Pictures (chhoti file), Supabase · PDF (badi file), Emergent (fallback)
+PASS desk: each line says when and how it was checked
+PASS desk: the reason for the colour is written: a file is stuck
+PASS desk: the big-file route was never tried: it says so, the line says "jaancha nahi"
+PASS desk: "Badi file ka test" runs: the line turns to theek with the seconds it took
+PASS desk: ...the note says the 7 MB test file went in pieces, was read back and removed; still yellow, now only for the stuck file
+PASS desk: big-file route broken while pictures go: the line says fail and why; the badge does not say Supabase is away
+PASS desk: route repaired: the next test turns the line back to theek
+PASS desk: Machine lists the last storage failures: which file, which store, which route, why
+PASS desk: ...and counts them on its own line
+PASS desk: real speed numbers of both stores
+PASS desk: Supabase stops answering: RED, "Supabase ka intezaar", the reason, the retry button
+PASS desk: Supabase back + "Abhi phir try karo": not red any more, "Storage: Supabase"
+PASS desk: no failed API calls
+PASS mob: a picture is stuck: the badge is YELLOW (not green) and still says "Storage: Supabase"
+PASS mob: three lines: Supabase · Pictures (chhoti file), Supabase · PDF (badi file), Emergent (fallback)
+PASS mob: each line says when and how it was checked
+PASS mob: the reason for the colour is written: a file is stuck
+PASS mob: the big-file line still shows the earlier proof
+PASS mob: Machine lists the last storage failures: which file, which store, which route, why
+PASS mob: ...and counts them on its own line
+PASS mob: real speed numbers of both stores
+PASS mob: Supabase stops answering: RED, "Supabase ka intezaar", the reason, the retry button
+PASS mob badge popover: no horizontal overflow
+PASS mob: the buttons in the box are at least 44 px tall
+PASS mob: Supabase back + "Abhi phir try karo": not red any more, "Storage: Supabase"
+PASS mob: the stuck picture is through (Dobara chalao): the badge is GREEN with its one line
+PASS mob: no failed API calls
+TOTAL 29 PASS 29 FAIL 0
+UI exit 0
+UIDONE 10:47:29 bridge alive: no

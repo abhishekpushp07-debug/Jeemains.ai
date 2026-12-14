@@ -1,0 +1,27 @@
+START 09:50:57: python -u tests/hc_cov321.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_9a152a69 leftover []
+PASS no customer DB handles remain
+PASS percent: 0 -> 0, 1 of 300 -> 1, 144 of 300 -> 48, 299 of 300 -> 99, 300 of 300 -> 100, empty list -> 0
+PASS student signup (isolated)
+PASS student signup (isolated)
+PASS setup: Physics and Chemistry open
+PASS never saved by the owner: coverage open to students ("Sab students", owner's decision 4 Dec)
+PASS switch saved Off: coverage 403 (nothing shown)
+PASS switch "Sirf test account": a plain student 403
+PASS coverage at the start: open subjects only, the list as the student list shows it (Physics 24, Chemistry 15), 0 seen, 0%
+PASS a mock made but not started does not count
+PASS started: its 10 questions count (10 of 24 -> 41%)
+PASS a started Random mock counts too (Chemistry 3 of 15 -> 20%)
+PASS a question taken off the list leaves the list and the count (9 of 23 -> 39%)
+PASS another student's coverage is his own (0)
+PASS coverage reads only (nothing written)
+PASS coverage needs a sign-in (401)
+PASS another exam: 422
+PASS switch back Off: coverage 403 at once
+PASS no real DB handle touched
+TOTAL 19 PASS 19 FAIL 0

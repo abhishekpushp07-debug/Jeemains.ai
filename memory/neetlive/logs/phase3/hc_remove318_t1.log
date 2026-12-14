@@ -1,0 +1,42 @@
+START 09:52:13: python -u tests/hc_remove318_t1.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_19ceffa3 leftover []
+PASS no customer DB handles remain
+PASS student signup (isolated)
+PASS T1 setup: HC PDF made 2 tests
+PASS add-all: 6 sawaal join
+PASS student cannot read the count (401/403)
+PASS student cannot Hatao (401/403) and the PDF stays
+PASS student cannot add-all (401/403)
+PASS wrong exam: 404
+PASS unknown kind: 422
+PASS negative revision: 422
+PASS missing revision: 422
+PASS extra body field refused (422) and nothing removed
+PASS unknown PDF: 404
+PASS Wapas lao on a PDF that was never removed: 404
+PASS count: 1 test (the already-withdrawn one not counted), 6 sawaal
+PASS Hatao: 200
+PASS a hand "remove" on an item already removed with its PDF keeps its PDF mark
+PASS Wapas lao landing exactly on 2000 is allowed (200, list 2000)
+PASS Wapas lao: mock 1 back to published+live
+PASS Wapas lao: mock 2 (withdrawn before Hatao) stays withdrawn
+PASS two Hatao at the same moment: one 200, the other 409/404, exactly one open removal
+PASS and Wapas lao after it works (200)
+PASS setup: the PDF paused by the owner
+PASS paused PDF: Hatao + Wapas lao bring it back paused, state "paused", no "carries on" note
+PASS paused PDF: no machine step queued by Wapas lao
+PASS its 6 sawaal back on the list
+PASS ordinary non-HC PDF: old "Remove access" still works (200, removed)
+PASS ordinary non-HC PDF is not a High Chance PDF (404 on HC count)
+PASS old upload joins (setup)
+PASS old upload Hatao with an old page: 409, nothing marked
+PASS old upload Wapas lao with an old page: 409, still removed
+PASS add-all is only for PDFs (upload kind: 404/405)
+PASS old upload Wapas lao: 200
+PASS no real DB handle touched
+TOTAL 34 PASS 34 FAIL 0

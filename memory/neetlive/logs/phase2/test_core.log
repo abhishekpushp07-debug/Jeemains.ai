@@ -1,0 +1,46 @@
+START 08:46:52: python -u test_core.py
+======================================================================
+PHASE 1A CORE ISOLATION TEST
+Testing tejas_core.py and tejas_storage.py with actual source PDFs
+======================================================================
+
+🔍 Testing storage roundtrip with actual PDFs...
+❌ Storage roundtrip: [Errno 2] No such file or directory: '/app/sources/questions.pdf'
+
+🔍 Testing build_questions with actual PDFs...
+❌ build_questions: [Errno 2] No such file or directory: '/app/sources/questions.pdf'
+
+🔍 Testing crop fidelity for Q7, Q8, Q22, Q23, Q27, Q31, Q41, Q52, Q56, Q67...
+❌ Crop fidelity: Questions not built yet
+
+🔍 Testing score_attempt with various scenarios...
+❌ score_attempt: Questions not built yet
+
+🔍 Testing public_question never contains answer/solution...
+❌ public_question: Questions not built yet
+
+🔍 Testing generate_report with full 75 questions...
+❌ generate_report: Questions not built yet
+
+🔍 Testing validate_pdf rejects invalid/encrypted/oversized...
+❌ validate_pdf: [Errno 2] No such file or directory: '/app/sources/questions.pdf'
+
+======================================================================
+TESTS COMPLETED: 0/7 passed
+======================================================================
+
+❌ ISSUES FOUND:
+  • Storage roundtrip: [Errno 2] No such file or directory: '/app/sources/questions.pdf'
+  • build_questions: [Errno 2] No such file or directory: '/app/sources/questions.pdf'
+  • Crop fidelity: Questions not built yet
+  • score_attempt: Questions not built yet
+  • public_question: Questions not built yet
+  • generate_report: Questions not built yet
+  • validate_pdf: [Errno 2] No such file or directory: '/app/sources/questions.pdf'
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/app/backend/test_core.py", line 90, in test_build_questions
+    q_data = open('/app/sources/questions.pdf', 'rb').read()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/app/sources/questions.pdf'

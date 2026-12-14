@@ -1,0 +1,62 @@
+{
+  "summary": "Pocket B retest (Picture badlo). Everything ran isolated: tejas_isolated_* DBs, in-memory storage, scripted AI, the bridge cut_bridge210 (now stopped, its DB dropped). No preview or customer DB, no owner account, no paid AI. Backend: replace_edges_t1_300 10/10 (EDGE1 fixed: undo of a Draft-time replacement on a Live mock now gives students the remembered machine bytes). replace_iso300 49/49, covering undo after Live, re-replace and undo again for an already-submitted student, and page render + crop after the parts are deleted. Regressions: solution_head300 13/13, book_reader_regressions178 29/29, solution_reread_iso300 20/20. NEW HIGH bug from my new probe tests/replace_shared_t1_249.py (ONLY_P1=1 gives 7/9): the replacement record id is identity(book, sha(png), 'replace'). It is scoped to the book, not the mock. If the owner uses the same picture in Mock 1 and Mock 2 of one book, both Draft entries point at the same tejas_files record. Undo on Live Mock 1 (machine_back) rewrites that shared record to Mock 1's machine bytes. Mock 2's Draft replacement then shows Mock 1's machine solution, and when Mock 2 goes Live its students get Mock 1's machine picture, which is the wrong solution. Without ONLY_P1 (11/11), the same picture on Q2 and Q3 of one Draft mock refuses both undos with 409 after Live, so the owner is stuck with the badge and an undo that always fails. UI: ui_replace300_t1 (updated to expect the in-place refresh) ran 78/81 on the first run. The 3 misses were the expected Live question-tags 404 and 2 timing misses in my own new 'Abhi current img' check (the img loads asynchronously). After I added a wait, the draft re-run passed 37/37. Verified on desktop and 390 px: the badge and undo button appear in the open card right after save with no reopen, the row stays open 12.5 s later, a quick undo right after save works with no 409, and the badge disappears in place. 'Abhi' for a piece shows replace-current-note + replace-current-img (whole printed question). The Live note all-questions-frozen mentions 'Picture badlo'. HeldFixer (no ?all=1) gave the same in-place badge, quick undo, no overflow and no console errors on desktop and mobile. ui_reread300 19/19. .book-confirm p computed rgb(201,201,214) on rgb(20,20,28) in the light theme (fixed).",
+  "backend_issues": {
+    "critical": [
+      {
+        "endpoint": "POST /api/admin/books/{id}/mocks/{mid}/replace/undo (machine_back) and POST .../replace on Live (switch_live in place)",
+        "issue": "save_picture names the replacement record identity(book.id, digest(png), 'replace'), shared across every mock of the book. Steps: put the same owner picture on Q2 solution:0 of Mock 1 and of Mock 2 while both are Draft. Both entries get the same file_id. Mock 1 goes Live, then undo on Mock 1: machine_back does $set path/sha256 = Mock 1's machine picture on that shared record. GET Mock 2 .../replaced/solution:0 now returns Mock 1's machine bytes. When Mock 2 goes Live, swap_in uses that file_id and Mock 2's students see Mock 1's machine solution. only_here() checks only tejas_sets, not Draft mocks' replaced entries. switch_live on a Live slot that still points at the Draft-time record rewrites the same shared record, so it is probably affected the same way (not directly tested). Reproduced with: ONLY_P1=1 bash tests/runners/solo.sh python -u tests/replace_shared_t1_249.py (2 FAIL). Fix options: scope the replacement id per mock and slot (identity(book, mock, slot, target, digest)); or in machine_back and switch_live, never rewrite a 'replacement': True record but point the set ref back / clone it; or make only_here also scan tejas_book_mocks.replaced for other users of the fid.",
+        "priority": "HIGH"
+      }
+    ],
+    "minor": [
+      {
+        "endpoint": "POST .../replace/undo on Live",
+        "issue": "Same owner picture on two targets of one Draft mock (for example Q2 and Q3 solution, same width), then Live: undo on either is refused 409 ('Bilkul yahi picture ... Q3 me bhi lagi hai'). Live replace of either is refused the same way. The owner keeps a 'Badli hui' badge whose undo always fails. A per-slot record id (the same fix as above) removes this."
+      },
+      {
+        "endpoint": "PUT .../replace/sources/{sid}/parts/{n}",
+        "issue": "After complete deletes the parts, the source state is 'ready'. new_source() for the same file returns received_parts [] with state 'ready', and source_part still accepts parts for a ready source. Those parts are never deleted. Low risk if the UI skips upload when state is ready; consider refusing parts when state == 'ready'."
+      }
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/replace_shared_t1_249.py",
+    "/app/backend/tests/replace_edges_t1_300.py",
+    "/app/backend/tests/replace_iso300.py",
+    "/app/backend/tests/ui_replace300_t1.py",
+    "/app/backend/tests/ui_reread300.py",
+    "/root/p2/t1_chain249.log",
+    "/root/p2/ui249_t1.log",
+    "/root/p2/ui249_t1_draft2.log",
+    "/root/p2/ui249_reread.log"
+  ],
+  "action_items": [
+    "HIGH: make the owner replacement record unique per mock/slot (or stop machine_back/switch_live from rewriting a shared 'replacement' record). Today one mock's undo changes the picture another mock of the same book shows or will publish. Re-run ONLY_P1=1 tests/replace_shared_t1_249.py (expect 9/9) and the full one (11/11).",
+    "MINOR: with the same picture on two targets of one mock, undo and Live replace after Live are permanently 409. The per-slot record fixes it too.",
+    "MINOR: refuse source parts once a source is 'ready' (parts can leak back into Mongo)."
+  ],
+  "critical_code_review_comments": [
+    "book_replace.py save_picture: the content-addressed id is book-scoped; the 'sha mismatch -> fresh record' guard only protects NEW saves, not existing Draft entries in other mocks that already hold the fid.",
+    "machine_back/only_here: only_here scans tejas_sets only; Draft mocks' mock.replaced entries are invisible to it.",
+    "replace(): rollback on save_mock failure restores the Live file (good); audit is written inside the lock (good).",
+    "source_complete: storage put then parts delete_many is OK; if storage put fails, parts are kept (good)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/ui_replace300_t1.py (expects in-place badge/undo, row-stays-open at 12.5 s, quick second action, Abhi current img check with wait, frozen-note text check; added __main__ guard)",
+    "/app/backend/tests/replace_shared_t1_249.py (new probe)"
+  ],
+  "success_rate": {
+    "backend": "121/123 (all requested suites 100%; 2 FAIL in the new shared-record probe)",
+    "frontend": "100% after the test-timing fix (ui_replace300_t1 draft 37/37, mob/reviewer/live all pass except the expected question-tags 404; HeldFixer 23/23; ui_reread300 19/19)"
+  },
+  "seed_data_creation": "Only in isolated tejas_isolated_* DBs (dropped at end of each suite and the bridge). Nothing in the preview DB.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run ONLY_P1=1 bash tests/runners/solo.sh python -u tests/replace_shared_t1_249.py: 2-mock book, same picture in both mocks, Mock 1 Live undo, then check Mock 2 Draft and Live bytes. Without ONLY_P1 it also covers the same picture on Q2 and Q3 of one mock. The UI walk ui_replace300_t1.py now expects the in-place refresh. Bridge: BRIDGE_OUT=/root/p2/uibridge210 python -u tests/cut_bridge210.py 1800 (wait for READY; stop with kill -INT). The question-tags 404 on Live is expected.",
+  "rca of the issue": "The replacement file id is identity(book_id, sha(png), 'replace'), so the same bytes share one tejas_files row across mocks and slots. machine_back (new in this fix) and switch_live change that row's path/sha in place to switch Live students. Every other holder of the id silently follows: Draft entries in other mocks and future swap_in. Repro: tests/replace_shared_t1_249.py with ONLY_P1=1. Mitigation: per-mock/slot ids, or copy-on-write for replacement rows."
+}

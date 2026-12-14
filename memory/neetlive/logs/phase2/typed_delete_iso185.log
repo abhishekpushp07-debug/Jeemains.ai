@@ -1,0 +1,68 @@
+START 09:09:25: python -u tests/typed_delete_iso185.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS resume fixture has >=3 parts
+PASS half-sent upload moved to Library
+PASS re-upload same PDF+section resumes SAME id
+PASS resumed copy no longer archived
+PASS received_parts lists already-sent parts
+PASS remaining parts + complete works
+PASS different section_id creates a new book id
+two-option mock held ['Page 1: Q2: confirm response type, options and continuation.', 'Physics Q2: response type is unresolved.'] [(1, ['A', 'B', 'C', 'D']), (2, []), (3, ['A', 'B', 'C', 'D'])]
+PASS 2-option confirm is saved; the cutter keeps the mock held only for the two missing options
+PASS owner all=true lists every question
+PASS all=true question has fields
+PASS Q2 shows only 2 options
+PASS without all only marked questions
+PASS reviewer all=true on ready mock 404
+PASS typed option over 2000 chars 422
+PASS ~10KB body accepted by route limit (409 revision, not 413)
+PASS typed fix on ready mock 200 + Saved message
+PASS book back to ready after recheck
+PASS question now A-D with typed C,D; E dropped
+PASS all=true shows typed_options + answer C
+PASS Master row Draft, nothing to fix
+PASS published set question carries typed_options
+PASS student attempt question has typed_options
+PASS results review includes typed_options
+PASS open day paper visible to students
+PASS studio day paper kind set, off False
+PASS Off hides open day paper (not ready, no set_id)
+PASS studio shows paper off
+PASS Off paper cannot be started
+PASS Live again restores
+PASS set not in series 404
+PASS student denied series live
+PASS two tests to Library
+PASS student cannot delete (403)
+PASS reviewer cannot delete (403)
+PASS anon cannot delete (401)
+PASS missing confirm 422
+PASS wrong confirm 422
+PASS active attempt -> 409, nothing deleted
+PASS delete 2 archived, ignore non-archived
+PASS non-archived test kept
+PASS sets + saved/solutions/versions removed
+PASS attempt kept with set_deleted + title/summary
+PASS student results status deleted with title + summary
+history keys {}
+book after archiving its live test None other mocks []
+PASS last test of archived upload: upload + pages/mocks/parts removed
+PASS typed attempt shows deleted
+PASS upload used outside Library kept
+PASS upload ref with test outside Library -> 409 nothing changes
+PASS upload ref delete removes upload + its Library tests
+PASS archived draft mock listed in uploads
+PASS book_mock delete -> deleted:true, gone from uploads
+PASS bulk restore 160 ids accepted
+PASS bulk delete 160 ids accepted
+PASS empty delete 422
+dropped tejas_isolated_book170_1cf1ccdb
+
+TOTAL 54 PASS 54 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

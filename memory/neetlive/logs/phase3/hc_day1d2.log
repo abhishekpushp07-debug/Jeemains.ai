@@ -1,0 +1,21 @@
+START 09:51:11: python -u tests/hc_day1d2.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS 2 AM India on the changeover: the day is the Indian date
+PASS ... a page is taken
+PASS ... the old UTC day's 100 pages carry over (no double allowance)
+PASS ... the old row is left as it was
+PASS the owner page shows today's Indian count
+PASS 10 AM the same Indian day: the same row goes on
+PASS Indian midnight passed: a new day
+PASS ... it starts at 0 (yesterday's Indian row is never carried again)
+PASS changeover in the day time: the same-date UTC row is taken over and goes on
+PASS the owner's limit still holds (52: one more, then no more today)
+PASS an AI outage gives the page back to today
+PASS ten pages at once: each counted once
+PASS the first pages of a new day at once: one row, all counted
+PASS no real DB handle touched
+TOTAL 14 PASS 14 FAIL 0

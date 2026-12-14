@@ -1,0 +1,55 @@
+START 09:58:42: python -u tests/series_dates_iso187.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS public JEE: 9 Dec 2026 - 27 Jan 2027, 50 slots
+PASS streak: total_days 50, dates, After 27 January
+PASS streak last cup 50 Champion
+PASS no 62 in streak text
+PASS Master owner view: 50 days from 2026-12-09
+PASS studio assign 2026-12-08 -> 422 range message
+PASS studio assign 2027-01-28 -> 422 range message
+PASS studio assign 2026-12-01 -> 422 range message
+PASS master assign 2026-12-05 (old range) -> 422
+PASS JEE builtin days locked 409 mentions 50 days
+PASS two fixed PDF papers ready
+PASS Give a day with busy lock (5 s) waits then 200
+PASS paper built for 2026-12-10
+PASS lock held >30 s -> 409 still finishing message
+PASS mock 2 untouched after 409
+PASS owner sees early slot: early/can_start/set_id/real title
+PASS student sees placeholder only
+PASS anon sees placeholder only
+PASS student GET set before day 404
+PASS student start before day 404/409
+PASS student GET /my/sets before day 404
+PASS owner GET /my/sets before day 200 (UI path)
+PASS INFO owner GET anonymous /api/sets before day (expected 404, anon route)
+PASS owner early start -> series_live, competition_end = 11:59 PM
+PASS attempt stored with series_id/date
+PASS custom aits section created
+PASS PUT shown:true -> 'Students can now open it inside its exam.'
+PASS exam catalog includes aits section with series_path /series/<sid>, live_count 0
+PASS jee-main catalog aits series_path /series/all-india-jee
+PASS custom: owner early slot
+PASS custom: student placeholder
+PASS custom: anon placeholder
+PASS custom: student start before day 404/409
+PASS custom: owner early start series_live, competition_end closes_at
+PASS /api/series lists custom series
+FAIL migration (a) loses day fields :: {'series_id': 'all-india-jee-2026-27', 'series_date': '2026-12-03', 'start_at': 1796236260.0}
+PASS migration (a) stays published + series_import
+PASS migration (b) keeps 2026-12-20
+PASS migration (c) mock day cleared, publish_requested False
+PASS series doc now 2026-12-09 / 50
+FAIL migration returned moved 2 :: {'moved': 1, 'first_date': '2026-12-09', 'days': 50}
+PASS tejas_migrations state done
+PASS second run does nothing
+FAIL migrated (a) listed in Master candidates as paper without a day :: ['212c8a89-669b-513b-bb95-b5aa36640e8f']
+FAIL migrated (a) hidden from students (GET set 404) :: 200
+PASS migrated (a) not in student schedule
+PASS no AI calls in whole run
+TOTAL 47 PASS 43 FAIL 4
+dropped tejas_isolated_book170_d7bff3ac

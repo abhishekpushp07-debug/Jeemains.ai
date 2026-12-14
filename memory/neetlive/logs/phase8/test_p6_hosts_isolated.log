@@ -1,0 +1,24 @@
+START 13:54:58: python -m pytest -q -p no:cacheprovider tests/test_p6_hosts_isolated.py
+bringing up nodes...
+bringing up nodes...
+
+F..........                                                              [100%]
+=================================== FAILURES ===================================
+___________________________ test_ledger_no_open_rows ___________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_ledger_no_open_rows():
+        sys.path.insert(0, '/app/scripts/neetlive')
+        import host_ledger
+        open_rows = [f'{r[0]}:{r[1]}' for r in host_ledger.rows() if r[4] in ('OPEN', 'tool')]
+>       assert open_rows == [], open_rows[:20]
+E       AssertionError: ['backend/tejas/required_config.py:21', 'backend/tejas/required_config.py:21']
+E       assert ['backend/tej...config.py:21'] == []
+E         
+E         Left contains 2 more items, first extra item: 'backend/tejas/required_config.py:21'
+E         Use -v to get more diff
+
+tests/test_p6_hosts_isolated.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_p6_hosts_isolated.py::test_ledger_no_open_rows - AssertionE...
+1 failed, 10 passed in 8.85s

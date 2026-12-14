@@ -1,0 +1,30 @@
+START 09:43:52: python -u tests/bank_list1d1.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS setup: the real shift matched
+PASS first list: the list and the opened shift show the same numbers
+PASS first list: built once, then saved
+PASS nothing changed: the list and the opened shift show the same numbers
+PASS the list again with nothing changed: no shift built (opens at once)
+PASS opening one shift always builds it fresh
+PASS after the worker: the list and the opened shift show the same numbers
+PASS the worker touched the shift: the list builds it again
+PASS after "Hatao": the list and the opened shift show the same numbers
+PASS a match taken away ("Hatao"): saved at once, no extra build in the list
+PASS after the limits: the list and the opened shift show the same numbers
+PASS the limits changed: built again
+PASS after a Matched setting: the list and the opened shift show the same numbers
+PASS a Matched setting changed: built again
+PASS after Taaza karo: the list and the opened shift show the same numbers
+PASS Yaad refreshed: built again
+PASS after a card read: the list and the opened shift show the same numbers
+PASS a Yaad card's reading changed: built again
+PASS after a real read: the list and the opened shift show the same numbers
+PASS a real question's reading changed: built again
+PASS settled: the list and the opened shift show the same numbers
+PASS ... and then saved again
+PASS no real DB handle touched
+TOTAL 23 PASS 23 FAIL 0

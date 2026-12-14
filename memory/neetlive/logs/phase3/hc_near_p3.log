@@ -1,0 +1,12 @@
+START 09:51:59: python -u tests/hc_near_p3.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS short forms and -ices plurals are warned (both ways)
+PASS different chapters stay quiet: the old list (p/s block, 1D/2D, I/II, Wave/Ray Optics ...) and new look-alikes
+PASS the T1 list of same chapters is now warned in full (Matrices / Matrix and SHM were its known misses)
+PASS similar(): a short form pairs with its full name by shown names
+PASS the chapter key itself is unchanged (warning only): "Matrices" and "Matrix" stay two keys
+TOTAL 5 PASS 5 FAIL 0

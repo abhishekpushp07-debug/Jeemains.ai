@@ -1,0 +1,49 @@
+/* Phase 98: live-day banner, calm "baad mein" notes and the owner's control room */
+.ld-banner { display: flex; gap: 10px; align-items: flex-start; padding: 10px 18px; background: var(--warning-soft); border-bottom: 1px solid var(--warning-line);
+  color: var(--ink); font-size: .92rem; line-height: 1.45; animation: ld-in .3s ease-out; }
+.ld-banner svg { color: var(--warning); flex: none; margin-top: 2px; }
+.ld-later { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; margin: 12px 0; border: 1px dashed var(--warning-line); border-radius: 16px;
+  background: var(--warning-soft); color: var(--ink); }
+.ld-later p { margin: 0; line-height: 1.55; }
+.ld-later svg { color: var(--warning); flex: none; margin-top: 2px; }
+@keyframes ld-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.ld { display: grid; gap: 22px; max-width: 1180px; }
+.ld-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end; }
+.ld-head h1 { margin: 4px 0; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ink); }
+.ld-head p { margin: 0; color: var(--text-muted); max-width: 70ch; line-height: 1.55; }
+.ld-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ld-card { border: 1px solid var(--line); border-radius: var(--ui-radius); padding: 16px 18px; background: var(--surface, transparent); box-shadow: var(--ui-shadow); }
+.ld-card h2 { font-size: 1rem; margin: 0 0 10px; color: var(--ink); display: flex; gap: 8px; align-items: center; letter-spacing: 0; word-spacing: normal; }
+.ld-big { font-size: 2.4rem; font-weight: 700; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+.ld-kv { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-variant-numeric: tabular-nums; }
+.ld-kv:last-child { border-bottom: 0; }
+.ld-kv small { color: var(--text-muted); }
+.ld-table { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.ld-table th, .ld-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.ld-table th { color: var(--text-muted); font-weight: 600; }
+.ld-scroll { overflow-x: auto; }
+.ld-switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.ld-switch:last-child { border-bottom: 0; }
+.ld-switch strong { display: block; color: var(--ink); }
+.ld-switch small { color: var(--text-muted); }
+.ld-on { color: var(--warning); font-weight: 700; }
+.ld-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.ld-form input { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--ink); font: inherit; }
+.ld-form input.ld-wide { flex: 1 1 260px; }
+.ld-rows { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.ld-rows li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+.ld-pass { color: var(--success); flex: none; }
+.ld-fail { color: var(--danger); flex: none; }
+.ld-alert { padding: 8px 12px; border-radius: 12px; margin: 6px 0; background: var(--warning-soft); border: 1px solid var(--warning-line); color: var(--ink); }
+.ld-alert.high { background: var(--danger-soft); border-color: var(--danger-line); }
+.ld-alert.info { background: transparent; border-style: dashed; }
+.ld-log { list-style: none; margin: 8px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: grid; gap: 8px; max-height: 360px; overflow-y: auto; }
+.ld-log li small { color: var(--text-muted); display: block; font-variant-numeric: tabular-nums; }
+.ld-muted { color: var(--text-muted); }
+.ld-confirm { border: 1px solid var(--warning-line); background: var(--warning-soft); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+.ld-confirm p { margin: 0 0 4px; font-weight: 600; color: var(--ink); }
+.ld-runbook { max-width: 820px; line-height: 1.65; color: var(--ink); }
+.ld-runbook h2 { font-size: 1.05rem; margin: 22px 0 6px; letter-spacing: 0; word-spacing: normal; }
+.ld-runbook li { margin: 4px 0; }
+@media (prefers-reduced-motion: reduce) { .ld-banner { animation: none; } }

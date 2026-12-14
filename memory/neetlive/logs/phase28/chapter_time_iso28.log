@@ -1,0 +1,22 @@
+START 07:06:55: python -u tests/chapter_time_iso28.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS JRN-231 profile rates (LOCAL NEET): P 1.4, C 1.0, B 0.8, Z 0.8; MACHINE JEE keeps 2.4 / 1.6 / 3.2
+PASS JRN-231 45 a subject = 63 + 45 + 36 + 36 = 180 minutes
+PASS JRN-232 chapter test: Physics 45 → 63, Chemistry 45 → 45, Botany 45 → 36, Zoology 30 → 24, Physics 10 → 14, 200 Physics capped at 180
+PASS JRN-233 one source: choice.rates() (Choice, Misfire, High chance, Score 650 fresh, Matched mocks, chapter books) = the profile
+PASS JRN-233 every maker reads the rates (await rates() / settings_of(home)); none carries 2.4 / 1.6 / 3.2
+PASS JRN-233 Score 650 fresh paper: 180 questions → 180 min; a Physics-only 45 → 63 (rates); originals fixed 180
+PASS JRN-233 Matched mock time from the rates: 180 NEET questions → 180
+PASS JRN-233 analysis par shares 90 % of 180 min by the rates: Physics 75.6 s, Chemistry 54, Botany 43.2, Zoology 43.2 (sum 9720 s)
+PASS JRN-234 series / PYQ fixed at 180: NEET exam rules 180 min; live series paper 180; Score 650 originals 180
+PASS JRN-235 owner sets Physics 1.5: saved as a new revision; a new 45-question Physics chapter test = 68 min (67.5 rounded up)
+PASS JRN-235 reset to 1.4: another revision; rates back to the profile
+PASS JRN-237 the one-time chapter-time job has nothing to change on an empty database (0)
+dropped tejas_isolated_book170_3eeee419
+MEASURED {"owner": {"rev": [0, 1, 2], "codes": [200, 200], "physics_after": 1.5, "chapter_45": 68, "back": {"Physics": 1.4, "Chemistry": 1.0, "Botany": 0.8, "Zoology": 0.8}}}
+TOTAL 13 PASS 13 FAIL 0

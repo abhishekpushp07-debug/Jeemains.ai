@@ -1,0 +1,161 @@
+START 08:48:18: python -u tests/library_aits_iso180.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS student signup
+PASS health 200
+PASS student sees A,B in bitsat mocks before archive
+PASS student starts A before archive
+PASS anon archive 401
+PASS anon library list 401
+PASS anon export 401
+PASS anon restore 401
+PASS reviewer archive 403
+PASS reviewer library list 403
+PASS reviewer export 403
+PASS reviewer restore 403
+PASS student archive 403
+PASS student library list 403
+PASS student export 403
+PASS student restore 403
+PASS export with nothing archived 404
+PASS archive PYQ id 409
+PASS archive mixed with PYQ 409
+PASS archive neither 422
+PASS archive both 422
+PASS archive jee-main:pyq section 409
+PASS archive bitsat:pyq section 409
+PASS archive unknown section 404
+PASS archive A 200 tests=1
+PASS A archived=true archived_at set
+PASS student catalog excludes archived A, keeps B
+PASS student cannot start archived A
+ANALYTICS other keys diff ['computed_at']
+PASS old attempt results unchanged after archive (score/answers)
+PASS my-tests history still lists A attempt
+PASS library lists A with section/exam/reason/attempts
+PASS archive again harmless (tests=0)
+PASS export 200 zip
+… (8 lines cut) …
+PASS no duplicate sets after restore
+PASS restored A keeps catalog_order 1
+PASS archive section bitsat:mocks 200 tests=2
+PASS section book archived + paused
+PASS PYQ untouched by section archive
+PASS restore A,B
+book after restore {'archived': True, 'paused': True, 'paused_before_archive': False}
+PASS book NOT un-archived by restoring tests that are not its own (book had no sets)
+PASS failed cleanup returns None and lease reset to 0
+PASS failed cleanup archived nothing
+cleanup counts {'bitsat:mocks': {'tests': 4, 'uploads': 0}, 'bitsat:chapters': {'tests': 1, 'uploads': 0}, 'jee-main:chapters': {'tests': 1, 'uploads': 0}}
+PASS cleanup retried and done
+PASS cleanup archived bitsat mocks/chapters + jee chapters + legacy bitsat mock
+PASS cleanup left jee-main mocks, PYQs, series untouched
+PASS second cleanup returns None, no change
+PASS concurrent run with live lease returns None
+PASS replace PYQ id refused (409)
+PASS replace unknown id 409
+PASS replace on AITS section 422
+PASS old o1 replace_pending=new title, still live
+PASS o2 not marked
+PASS o1 still visible to students pending replacement
+PASS replacement mock ready (not auto-published)
+PASS o1 still not archived before publish
+PASS waiting lists ready replacement mock
+PASS publish-ready section 200
+PASS after publication old o1 archived
+PASS new set takes o1 catalog_order slot
+PASS o2 untouched
+PASS studio import replace PYQ refused
+studio import replace=all 422 {"data":null,"error":{"code":"http_422","message":"Upload both Questions and Solutions PDFs, or an Excel workbook."},"meta":{"api_version":"1","request_id":"d587b44e-005e-41ab-be56-3cb9f184bd89"}}
+chapter-book replace=all 202 {"data":{"id":"f9bed568-ceb9-5bcc-8810-29cc6a8417f2","title":"c","subject":"","exam":"JEE Main","minutes":60,"solution_kind":"answer_key_only","status":"queued","message":"","revision":0,"count":0,"pa
+PASS chapter-book replace=all accepted and marks chapter tests pending (still live)
+PASS chapter-book replace PYQ id refused
+PASS held book: Mock1 ready, Mock2 held
+PASS waiting lists held + ready mocks
+PASS reviewer waiting 403
+PASS publish held mock 409
+PASS publish past release 422
+PASS publish unknown mock 404
+PASS reviewer publish-ready 403
+PASS publish ready mock scheduled 200
+PASS scheduled mock built with start_at=release
+PASS held mock still unpublished
+PASS nothing ready -> 409
+PASS problems 200 shape
+problems {"id": "6328bec3-d496-56a5-9909-ac7b799839ee", "label": "Mock 2", "state": "held", "revision": 2, "questions": [{"id": "b5813c2c-2001-5538-ad3a-206f2343e148", "subject": "Physics", "section": "Physics", "number": 2, "type": "mcq", "options": ["A", "B", "C", "D"], "typed_options": {}, "answer": "", "issues": ["Physics Q2: missing or conflicting supplied key.", "Physics Q2: incomplete options or key does not match printed labels."], "pages": [6], "solution_pages": [7], "next_page": 7, "question_images": 1, "solution_images": 2, "cut": {"status": "ok", "reason": "", "arrangement": "column", "mode": "auto", "accept_outside": false, "region": {"page": 6, "rect": [0.02, 0.23811283022774088, 0.98, 0.35794893285610896]}, "labels": ["A", "B", "C", "D"], "parts": [{"part": "q", "page": 6, "size": [595.0, 842.0], "rect": [0.06067, 0.23943, 0.25697, 0.25938], "erase": []}, {"part": "A", "page": 6, "
+PASS problems lists Q2 with issue + keys
+PASS reviewer reads problems of a mock that needs fixing (Master plan) 200
+PASS fix MCQ <2 options 422
+PASS fix MCQ answer not among options 422
+PASS fix integer non-whole 422
+PASS fix stale revision 409
+PASS fix complete false 422
+PASS reviewer fix reaches the same stale-revision guard 409
+PASS fix valid 200
+PASS fix triggers no AI call
+after fix ready []
+PASS after fixing its only problem Mock 2 becomes ready
+PASS fixed mock publishes now
+PASS fixed key saved (Q2=B)
+PASS fix published mock 409
+PASS studio AITS 200 with 50 slots + papers/books/book_mocks
+AITS small mock state ready []
+PASS AITS small book listed in books
+PASS non-conforming ready mock shows rule problem
+PASS assign non-conforming mock refused 409 with reason
+PASS publish_ready on AITS book refused 409
+PASS waiting excludes AITS book mocks
+AITS good processed 3.3s [('Mock 1', 'held', ['Page 5: Q21: confirm response type, options and continuation.', 'Page 5: Q22: confirm response type, options and continuation.']), ('Mock 2', 'held', ['Page 24: Q21: confirm response type, options and continuation.', 'Page 24: Q22: confirm response type, options and continuation.']), ('Mock 3', 'held', ['Page 43: Q21: confirm response type, options and continuation.', 'Page 43: Q22: confirm response type, options and continuation.'])]
+AITS good rows [('Mock 1', 'held', None), ('Mock 2', 'held', None), ('Mock 3', 'held', None)]
+AITS fixes applied 45
+PASS AITS held fixer used no AI
+AITS rows after fix [('Mock 1', 'ready', None, ''), ('Mock 2', 'ready', None, ''), ('Mock 3', 'ready', None, '')]
+PASS AITS papers offered as kind book_mock
+PASS AITS conforming mocks ready without rule problem
+PASS assign to day with paper refused 409
+PASS assign outside series range 422
+PASS assign with replace 200
+PASS replaced old paper unassigned not deleted
+assigned mock scheduled 2026-12-11 33e4d70b-cf3f-53d7-8b99-dfcebed09d68
+PASS worker built series set for day with start_at = day 00:01 IST
+PASS student cannot see/open the paper before its day
+PASS student start before day refused
+PASS series paper not in jee mocks list
+fill 200 {'assigned': [{'label': 'Mock 2', 'date': '2026-12-10'}, {'label': 'Mock 3', 'date': '2026-12-12'}], 'left': [], 'message': '2 mocks given a day.'}
+FAIL fill assigns 2 remaining in order to 12-09, 12-10 :: {'assigned': [{'label': 'Mock 2', 'date': '2026-12-10'}, {'label': 'Mock 3', 'date': '2026-12-12'}], 'left': [], 'message': '2 mocks given a day.'}
+PASS second fill 409 every mock has a day
+PASS fill non-AITS book 409
+PASS opened day: assign/replace refused 409
+PASS clear all future days 200
+PASS no assigned/pending days after clear
+BUILT SET {'status': 'withdrawn', 'audience': 'all', 'qa_only': None, 'competition': False, 'series_import': True, 'series_date': None, 'exam': 'JEE Main', 'live_enabled': False} valid True 180.0 None {None} {('Physics', 'mcq'), ('Chemistry', 'mcq'), ('Chemistry', 'integer'), ('Mathematics', 'mcq'), ('Mathematics', 'integer'), ('Physics', 'integer')}
+BUILT SET {'status': 'withdrawn', 'audience': 'all', 'qa_only': None, 'competition': False, 'series_import': True, 'series_date': None, 'exam': 'JEE Main', 'live_enabled': False} valid True 180.0 None {None} {('Physics', 'mcq'), ('Chemistry', 'mcq'), ('Chemistry', 'integer'), ('Mathematics', 'mcq'), ('Mathematics', 'integer'), ('Physics', 'integer')}
+BUILT SET {'status': 'withdrawn', 'audience': 'all', 'qa_only': None, 'competition': False, 'series_import': True, 'series_date': None, 'exam': 'JEE Main', 'live_enabled': False} valid True 180.0 None {None} {('Physics', 'mcq'), ('Chemistry', 'mcq'), ('Chemistry', 'integer'), ('Mathematics', 'mcq'), ('Mathematics', 'integer'), ('Physics', 'integer')}
+after clear book mocks [('Mock 1', 'scheduled', '33e4d70b-cf3f-53d7-8b99-dfcebed09d68', None), ('Mock 2', 'scheduled', '8bbbecd3-b96c-53b4-9706-4ae0d7a8d392', None), ('Mock 3', 'scheduled', '6a1fb7a5-1f58-50a8-8d86-5a2a47347be2', None)]
+refill 200 {"data":{"assigned":[{"label":"Mock 1","date":"2026-12-11"},{"label":"Mock 2","date":"2026-12-12"},{"label":"Mock 3","date":"2026-12-13"}],"left":[],"message":"3 mocks given a day."},"error":null,"meta":{"api_version":"1","request_id":"fca5f7dc-8a87-441f-a736-8dc42f5fa4d5"}}
+PASS refill skips taken 12-10
+PASS delete unknown pending book-mock 409
+PASS refused replace (non-conforming mock) keeps old paper on its day
+AI calls {'ask': 0, 'solve': 0}
+PASS no AI calls in whole run
+dropped tejas_isolated_book170_4feb4a69
+TOTAL 125 PASS 124 FAIL 1
+  FAILED fill assigns 2 remaining in order to 12-09, 12-10 :: {'assigned': [{'label': 'Mock 2', 'date': '2026-12-10'}, {'label': 'Mock 3', 'date': '2026-12-12'}], 'left': [], 'message': '2 mocks given a day.'}
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+One-time Library cleanup failed; it retries on the next start.
+Traceback (most recent call last):
+  File "/app/backend/tejas/library.py", line 392, in run_once
+    counts = await job()
+             ^^^^^^^^^^^
+  File "/app/backend/tejas/library.py", line 407, in cleanup_job
+    counts[sid] = await archive_section(sid, 'system', CLEANUP_REASON)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/library_aits_iso180.py", line 127, in boom
+    async def boom(*a, **k): raise RuntimeError('QA180 forced failure')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: QA180 forced failure

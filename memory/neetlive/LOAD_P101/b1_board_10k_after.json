@@ -1,0 +1,130 @@
+{
+ "name": "b1_board_10k_after",
+ "shape": "board",
+ "students": 1000,
+ "workers": 4,
+ "generators": 2,
+ "window_s": 360,
+ "compression": 30.0,
+ "chaos": [],
+ "infra": "none",
+ "pod": {
+  "cores": 4.0,
+  "mem_gb": 8.0,
+  "host_cores": 16,
+  "host_mem_gb": 62.7
+ },
+ "db": "tejas_isolated_book170_l10129b68c",
+ "timeline": [],
+ "board_states_before_t0": {
+  "ready": 50
+ },
+ "signup_s": 5.6,
+ "t0": 1797192935.216706,
+ "pod_mem_peak_gb": 6.09,
+ "pod_cpu": {
+  "used_core_s": 226.7,
+  "avg_cores_busy": 2.49,
+  "quota_cores": 4.0,
+  "throttled_periods_pct": 0.3,
+  "throttled_s": 0.8,
+  "mongod_core_s": 50.8,
+  "generators_core_s": 20.5,
+  "workers_core_s": 145.1
+ },
+ "wall_s": 91.1,
+ "paths": {
+  "board": {
+   "n": 14291,
+   "p50": 14.9,
+   "p95": 22.6,
+   "p99": 34.6,
+   "max": 173.3
+  },
+  "signin": {
+   "n": 1000,
+   "p50": 404.1,
+   "p95": 675.7,
+   "p99": 696.8,
+   "max": 707.8
+  }
+ },
+ "codes": {
+  "board 200": 14291,
+  "signin 200": 1000
+ },
+ "events": {},
+ "generator_cpu_share": [
+  0.113,
+  0.113
+ ],
+ "devices": {
+  "total": 1000,
+  "slow_4g": 248,
+  "reload": 111,
+  "offline_blip": 94,
+  "failed": {}
+ },
+ "db_ops": {
+  "queries": 80509,
+  "getmore": 0,
+  "insert": 0,
+  "update": 40,
+  "remove": 0,
+  "commands": 42890,
+  "read_ms": 33822,
+  "write_ms": 7,
+  "per_student": 123.4
+ },
+ "db_ops_per_student_by_collection": {
+  "tejas_class_entries": 43.08,
+  "tejas_phone_profiles": 18.31,
+  "tejas_attempts": 14.29,
+  "tejas_class_stats": 14.29,
+  "tejas_ledgers": 14.29,
+  "tejas_score_versions": 14.29,
+  "tejas_sessions": 4.0,
+  "tejas_jobs": 0.37,
+  "tejas_board_meta": 0.2,
+  "tejas_board_counts": 0.2,
+  "tejas_live_day": 0.08,
+  "tejas_live_minutes": 0.04
+ },
+ "cpu": {
+  "worker_cpu_s": 145.1,
+  "ms_per_student": 145.1,
+  "worker_util": 0.398,
+  "rss_peak_mb": [
+   227,
+   225,
+   226,
+   227
+  ]
+ },
+ "live_day_vs_tool": {
+  "dashboard": {
+   "starts": 0,
+   "saves": 0,
+   "submits": 0
+  },
+  "tool": {
+   "starts": 0,
+   "saves": 0,
+   "submits": 0
+  },
+  "off_pct": {
+   "starts": null,
+   "saves": null,
+   "submits": null
+  },
+  "minutes_covered": 3
+ },
+ "board_reads_per_min": 9412,
+ "verdict": {
+  "answers_lost_0": true,
+  "score_differences_0": true,
+  "student_visible_errors": 0,
+  "calm_states": 0
+ },
+ "db_dropped": true
+}

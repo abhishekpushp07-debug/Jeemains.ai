@@ -1,0 +1,39 @@
+{
+  "summary": "Matched 'held' cards (Sawaal badla, card ruka) tested in isolated tejas_isolated_* DBs only (customer DB untouched, AI scripted, no deploy). Main suite matched_held_iso301 24/24 re-run. New T1 adversarial suite matched_held_adv_t1_302 24/27: hold wins over subject lock (one 'changed' problem, no subject issue), review+new => 'changed', version 'old' sole paper record attaches, attached card with an owner-passed pair becomes held (pair hidden, doc unchanged, mock still counts the question, /count drops it), pass-above/hand(lowercase id)/run_ask mix all respect held, join 'changed'==1 after one flip, hold lifts -> pair back, owner-only 403. 3 real findings (below). Regressions via solo.sh: matched_pairs_iso268 30/30, matched_iso246 84/84, matched_intake_iso266 53/53 (upload parts _held(fid) intact), matched_students_iso290 42/42, matched_machine_iso280 57/57. UI walk (own bridge copy with 2 held cards) 21/21 desk+390px: held tile=2, waiting excludes held, Cards filter 'Sawaal badla, card ruka' lists exactly Q02/Q05, panel shows reason + 'Card ruka hai (neeche wajah): AI ise nahi padhega.', reread disabled, mock 1 has no held row, no console/4xx errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/matched/join (matched_store.paper_records)", "issue": "Two paper records at one address (a 'new' and an 'old' version, both has_paper — e.g. two AITS paper uploads where the owner marked one copy 'purana') collide in the dict keyed by card_key: last record in Mongo natural order wins. Proven: old-then-new => card HELD (record -rec); new-then-old => card ATTACHED to the -rec-old record. Outcome is order-dependent. Fix: decide explicitly (e.g. prefer the version!='new' paper record, as Level aur Tags gives the card to the old record, or always hold) and sort deterministically."},
+      {"endpoint": "POST /api/admin/matched/review/decide (matched_review.decide/_new)", "issue": "No held check: 'Pass' (CONFIRMED) on a held card + real returns 200 and writes a new TAGS pair doc for the held card (also restoring/removing a held card's existing pair via E.change_pair is allowed; the 'removed' list still shows held cards' REMOVED pairs). Hidden while held, but the pair silently surfaces once the hold lifts. hand() refuses with 422; decide should do the same."},
+      {"endpoint": "join -> _issue(kind='lock', code 'changed'/'differs')", "issue": "When the hold lifts (version removed, state paper) and the card re-attaches, its 'Sawaal badla' lock issue stays needs_review, so the owner's Issues list/summary.issues.lock keeps counting a card that is no longer held. Close (resolve by system with a note) lock issues whose code is no longer among the card's link problems."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Card panel (held card)", "issues": ["Summary line shows raw state code 'website: held' (English token) instead of the Hindi label 'Sawaal badla, card ruka'", "The 'Card ruka hai...' line sits far below in the 'AI ne padha' section after the long fields table; the reason box at top is clear though", "Two close (X) buttons visible at top-right of the panel (pre-existing)"]},
+      {"screen": "Matched home AITS line", "issues": ["'AITS: 1/50 mock website par · 5 card jude · 0 lock par ruke' does not mention held cards (minor)"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/matched_held_adv_t1_302.py", "/app/backend/tests/matched_held_bridge302.py", "/app/backend/tests/ui_matched_held302.py", "/app/backend/tests/runners/held_ui302.sh"],
+  "action_items": [
+    "Make paper_records deterministic when an address has both a 'new' and an 'old' paper record (choose rule explicitly; Level aur Tags gives the card to the old record)",
+    "Refuse /review/decide (and change_pair restore) on held cards with the hold reason (422), like hand()",
+    "Resolve (system, with note) the 'changed'/'differs' lock issue when a join no longer holds the card",
+    "Optional UX: show Hindi label for link.state in CardPanel summary; mention held count in home AITS line"
+  ],
+  "critical_code_review_comments": [
+    "matched_store.join: held problems are passed to _issue() as 'lock' issues; lock issues are never closed by any join (also pre-existing for subject/format/answer locks)",
+    "matched_store.paper_records: find() without sort + dict overwrite => nondeterministic when several has_paper records share an address",
+    "matched_review.decide/_new/_known: no S.HELD guard (hand() has one)",
+    "Ladder cache E._cache is not reset by POST /join (MP.forget() is); ladder may show stale tier for TTL seconds after a hold (minor)"
+  ],
+  "updated_files": ["/app/backend/tests/matched_held_adv_t1_302.py", "/app/backend/tests/matched_held_bridge302.py", "/app/backend/tests/ui_matched_held302.py", "/app/backend/tests/runners/held_ui302.sh"],
+  "success_rate": {"backend": "89% (24/27 adversarial; 24/24 main; 266/266 regressions)", "frontend": "100% (21/21)"},
+  "seed_data_creation": "None in customer DB. All data in throw-away tejas_isolated_* DBs, dropped at end.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && bash tests/runners/solo.sh python -u tests/matched_held_adv_t1_302.py (expected 3 FAILs until fixes: A two-paper-record order, C decide on held, E stale lock issue). UI: bash tests/runners/solo.sh bash tests/runners/held_ui302.sh -> /root/p2/ui302.log. Not rerun this time: matched_machine_adv_t1_281, matched_intake_adv_t1_267, changed150_iso278, final_check_iso293, phase2_adv_t1_278, levels_iso271, chapter_iso275 (main agent reported green).",
+  "rca of the issue": "1) paper_records builds {card_key: rec} by iterating records without order; two has_paper records at one address overwrite each other. 2) decide() path predates held and only validates card/real existence. 3) _issue upserts lock issues but join never closes those no longer applicable."
+}

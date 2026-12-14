@@ -1,0 +1,61 @@
+START 10:07:31: python -u tests/written_live244.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. a written mock with photos goes Live, as before; Supabase's own list was asked once and each photo was read back
+PASS A. a typed mock (no photo) goes Live and storage is not asked anything
+PASS B. setup: the photo has a record, is not in Supabase, and the editor cannot show it
+PASS B. Live karo: a normal answer (no error page); the mock is skipped with its reason
+PASS B. the reason names the question, says it is not Live and what to do
+PASS B. the mock is a plain Draft; students cannot see it
+PASS B. Supabase is NOT rested for everyone
+PASS B. a photo gone from Supabase that this server still remembers (the editor still shows it): NOT Live
+PASS B. other bytes at the photo's place: NOT Live, said plainly (not "Source region is invalid")
+PASS C. one press with the bad mock first: only it is skipped; both other written mocks and the PDF mock go Live
+PASS C. the bad mock in the middle: the ones before and after it both go Live
+PASS D. Schedule: skipped, the reason says it was not scheduled; no time is left on the Draft
+PASS D. Schedule as a live exam: the same; no time, window or live-exam mark is left behind
+PASS D. unchanged: a healthy written mock is Scheduled for the chosen time
+PASS E. photo added again + Live karo: it is Live now (not at the time of the Schedule that failed)
+PASS F. Supabase away: the mock with a photo says so and stays Draft; the typed mock of the same press goes Live
+PASS F. Supabase is NOT rested for everyone by this
+PASS F. Supabase answers again + Live karo: Live
+PASS F. Supabase project blocked (402): the mock says it is the billing block and stays Draft; Supabase is not rested
+PASS F. Supabase answers but does not give the list of photos: the mock says so (no photo is called missing) and stays Draft
+PASS F. afterwards the same mock goes Live
+PASS G. a day for a paper whose photo is not in storage: refused with the reason (not an error page)
+PASS G. the paper does NOT take the day: it is a plain Draft
+PASS G. Master: that day is empty and the paper is still in the list of papers without a day
+PASS G. a student sees no paper on that day
+PASS G. a visitor sees no paper on that day
+PASS G. "fill": the paper that is not proven does not stop the next one, which gets its day and is built
+PASS G. Supabase away when a day is given: refused, the paper says so and keeps no day
+PASS G. photo added again: the paper takes a day and is built for it
+PASS H. photos split between Supabase and Emergent: NOT Live; both counts and the question in the old store are named
+PASS H. the same mock cannot be Scheduled either; no time is left behind
+PASS H. that photo removed and added again (it goes to Supabase): the mock goes Live
+PASS H. unchanged: a mock whose photos are all in Emergent (an old one) still goes Live; each is read back from Emergent
+PASS H. a photo that does not come back from Emergent: NOT Live, the question is named
+PASS I. Live mock + a new question whose photo is not in storage: refused with the reason (not an error page)
+PASS I. nothing was saved: the Live paper, its questions, revision and version are as they were
+PASS I. unchanged: a text change on the Live mock is saved as a new version; no photo list is asked for it
+PASS I. unchanged: a new question with a healthy photo is saved on the Live mock; only the new photo was proven
+PASS I. Supabase away at the save: refused, says so, nothing saved; Supabase is not rested for everyone
+PASS I. unchanged: a question is removed from the Live mock as before
+PASS I. Supabase away + a new name for the Live mock (its photos are not in this server's memory): refused, says so, nothing changed
+PASS I. unchanged: Supabase answers again: the new name is saved as a new version
+PASS I. unchanged: a Live mock whose photos are in the old store still takes a new question with a photo; the new photo is proven in Supabase
+PASS I. unchanged: a Draft still saves a question whatever its photo (it is checked when it goes Live)
+PASS K. storage stops answering after the proof (Schedule as a live exam): a normal answer with the reason; no time, window or live-exam mark stays on the Draft
+PASS K. any other refusal while the paper is made: its own reason; the chosen time does not stay on the Draft
+PASS K. Live karo afterwards: Live now, not at the time of the Schedule that failed
+PASS K. series day, storage stops answering after the proof: refused with the reason (not an error page); the day is given back
+PASS J. a verified JEE Main PYQ paper is never checked: no reason is made and storage is not asked
+PASS J. a PYQ paper the owner typed in Master is checked like any written mock
+PASS L. a solution photo and an option photo that are not in storage: both questions are named
+PASS L. one photo gone and another changed: each is said in its own words
+PASS L. twelve photos not in storage: ten questions are named, then "aur baaki"
+dropped tejas_isolated_book170_83b7be2c
+TOTAL 53 PASS 53 FAIL 0

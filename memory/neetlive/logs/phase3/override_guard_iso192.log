@@ -1,0 +1,43 @@
+START 09:55:26: python -u tests/override_guard_iso192.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+initial held ['Unmapped pages in or beside this mock’s source ranges need review: 3'] [(1, 'Physics', {'question': [{'page': 1, 'rect': [0.02, 0.10272090623724206, 0.98, 0.22255700886561017]}], 'solution': [{'page': 2, 'rect': [0.02, 0.10272090623724206, 0.98, 0.1264738753583822]}], 'key': [{'page': 2, 'rect': [0.02, 0.10272090623724206, 0.98, 0.1264738753583822], 'printed_answer': 'B'}]}), (2, 'Physics', {'question': [{'page': 1, 'rect': [0.02, 0.23811283022774088, 0.98, 0.35794893285610896]}], 'solution': [{'page': 2, 'rect': [0.02, 0.1264738753583822, 0.98, 0.15022684447952234]}], 'key': [{'page': 2, 'rect': [0.02, 0.1264738753583822, 0.98, 0.15022684447952234], 'printed_answer': 'B'}]}), (3, 'Physics', {'question': [{'page': 1, 'rect': [0.02, 0.3735047360961624, 0.98, 0.4933408568466078]}], 'solution': [{'page': 2, 'rect': [0.02, 0.15022684447952234, 0.98, 0.18217696135967193]}], 'key': [{'page': 2, 'rect': [0.02, 0.15022684447952234, 0.98, 0.18217696135967193], 'printed_answer': 'B'}]})]
+pages {1: [('instructions', 0, 'TEST_Override192'), ('question', 1, 'TEST_Override192'), ('question', 2, 'TEST_Override192'), ('question', 3, 'TEST_Override192')], 2: [('instructions', 0, 'TEST_Override192'), ('key', 1, 'TEST_Override192'), ('key', 2, 'TEST_Override192'), ('key', 3, 'TEST_Override192')], 3: [('ignore', 0, 'TEST_Override192')]}
+PASS confirmed:false fix 200
+PASS repro: mock held with Q3 ambiguous + Page 3 Q2 unchecked
+PASS confirmed list empty after plain fix
+PASS problems: Q2 card carries Page 3 solution-page issue
+PASS problems: Page 3 Q2 issue not in general
+PASS problems: Q3 card carries ambiguous issue
+PASS problems: confirmed field false per question
+PASS reviewer sees held problems
+PASS reviewer confirmed:true -> 403
+PASS 403 did not touch confirmed
+PASS reviewer confirmed:false -> 200
+PASS owner confirmed:true Q3 -> 200
+PASS Q3 coverage key stored in confirmed
+PASS Q3 ambiguous issue dropped after rebuild
+PASS Q2 issue still holds the mock
+PASS problems all=true Q3 confirmed true
+PASS owner confirmed:true Q2 -> no Q2/Q3 issues left
+after Q2 override held ['Physics Q1: original solution expected but not captured; attach its regions.']
+PASS owner confirmed:true Q1 (original solution expected) -> mock ready
+PASS confirmed has 3 keys, no duplicates
+PASS hard issue (missing key) kept despite Q1 confirmed
+PASS signup 200
+PASS live paper (deadline future) -> 409 message
+PASS PIN unchanged after 409
+PASS live paper deadline 0 -> 409
+PASS signed-in Change PIN blocked by live paper (409)
+PASS expired deadline -> reset 200
+PASS competition ended -> reset 200
+PASS submitted attempt -> reset 200
+PASS practice (no competition_end) active -> reset 200
+PASS other number not blocked by someone else live paper
+dropped tejas_isolated_book170_6ba4e8f9
+
+TOTAL 31 PASS 31 FAIL 0

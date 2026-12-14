@@ -1,0 +1,33 @@
+START 08:46:52: python -u test_immutable_ledger.py
+======================================================================
+TESTING IMMUTABLE LEDGER
+======================================================================
+
+🔍 Step 1: Generate initial score with original keys...
+   Original score: 8
+   Original correct: 2
+   Original maximum: 8
+
+🔍 Step 2: Alter answer key in attempt object...
+   Changed Q1 answer key from '1' to '2'
+
+🔍 Step 3: Create ledger from original result...
+
+🔍 Step 4: Score again with altered keys but existing ledger...
+   Ledger score: 8
+   Ledger correct: 2
+   Ledger maximum: 8
+✅ Ledger preserved original score: 8
+✅ Ledger preserved original correct count: 2
+✅ All 2 questions still paired in result
+
+🔍 Step 5: Verify fresh scoring without ledger uses new keys...
+   Fresh score with new keys: 3
+   Fresh correct: 1
+✅ Fresh scoring uses new keys (correct count decreased)
+
+======================================================================
+✅ IMMUTABLE LEDGER TEST PASSED
+======================================================================
+
+--- stderr ---

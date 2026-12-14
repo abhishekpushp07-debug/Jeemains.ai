@@ -1,0 +1,74 @@
+START 12:15:29: python -u tests/media_cdn_iso198.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS bonus pictures hidden until bonus opens
+PASS media requests have their own lane
+PASS paper built
+PASS player: picture questions carry no machine text
+PASS player: screen-reader label kept
+PASS probe public cacheable
+PASS links 200 with total/limit/parts
+PASS links not cached by browser/CDN (private, no-store)
+PASS links relative to this server when MEDIA_CDN_URL is empty
+PASS links expire 1-2 days ahead
+PASS links other student 404
+PASS links without sign-in 401
+PASS second student of same paper gets the same links (one CDN copy)
+PASS part 0 200 without cookies
+PASS part 0 public cacheable immutable
+PASS part 0 ACAO * for any origin, no Vary Origin, no cookie
+PASS part 0 bytes == private pack bytes
+PASS part header total == links total, PNG pictures
+PASS repeat request served from memory (no rebuild)
+PASS 20 at once on a cold part -> built once, all 200
+PASS tampered link 404 no-store -4-1796947200-AAAAAAAAAAAAAAAAAAAAAA.bin
+PASS tampered link 404 no-store -4-1796947200-6Ippc7XxkgLnlbbRkXfiYA.bin
+PASS tampered link 404 no-store -1-1796947200-6Ippc7XxkgLnlbbRkXfiYA.bin
+PASS tampered link 404 no-store -4-1796947200-6Ippc7XxkgLnlbbRkXfiYA.bin
+PASS tampered link 404 no-store f81715379ba2503bb5e111dbe2c499af4d/x.bin
+PASS expired link 404
+PASS link valid too far ahead 404
+PASS part with one broken picture -> 200, no-store (CDN never keeps it)
+PASS next request complete and public again
+PASS MEDIA_CDN_URL set -> links point at the CDN, same path
+PASS private pack still private no-store
+PASS links after submit: review pictures for the picture pilot (everyone by default), else 409
+PASS results: picture questions carry no machine text
+PASS bonus pictures hidden until bonus opens 
+PASS media requests have their own lane 
+PASS paper built 
+PASS player: picture questions carry no machine text 
+PASS player: screen-reader label kept 
+PASS probe public cacheable 
+PASS links 200 with total/limit/parts 
+PASS links not cached by browser/CDN (private, no-store) 
+PASS links relative to this server when MEDIA_CDN_URL is empty 
+PASS links expire 1-2 days ahead 
+PASS links other student 404 
+PASS links without sign-in 401 
+PASS second student of same paper gets the same links (one CDN copy) 
+PASS part 0 200 without cookies 
+PASS part 0 public cacheable immutable 
+PASS part 0 ACAO * for any origin, no Vary Origin, no cookie 
+PASS part 0 bytes == private pack bytes 
+PASS part header total == links total, PNG pictures 
+PASS repeat request served from memory (no rebuild) 
+PASS 20 at once on a cold part -> built once, all 200 
+PASS tampered link 404 no-store -4-1796947200-AAAAAAAAAAAAAAAAAAAAAA.bin 
+PASS tampered link 404 no-store -4-1796947200-6Ippc7XxkgLnlbbRkXfiYA.bin 
+PASS tampered link 404 no-store -1-1796947200-6Ippc7XxkgLnlbbRkXfiYA.bin 
+PASS tampered link 404 no-store -4-1796947200-6Ippc7XxkgLnlbbRkXfiYA.bin 
+PASS tampered link 404 no-store f81715379ba2503bb5e111dbe2c499af4d/x.bin 
+PASS expired link 404 
+PASS link valid too far ahead 404 
+PASS part with one broken picture -> 200, no-store (CDN never keeps it) 
+PASS next request complete and public again 
+PASS MEDIA_CDN_URL set -> links point at the CDN, same path 
+PASS private pack still private no-store 
+PASS links after submit: review pictures for the picture pilot (everyone by default), else 409 
+PASS results: picture questions carry no machine text 
+TOTAL 33 PASS 33 FAIL 0
+dropped tejas_isolated_book170_3a22d215

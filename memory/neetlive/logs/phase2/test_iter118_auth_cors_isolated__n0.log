@@ -1,0 +1,74 @@
+START 09:13:43: python -m pytest -q -p no:cacheprovider -n0 tests/test_iter118_auth_cors_isolated.py
+....................................................Fssss............... [ 91%]
+F.F..F.                                                                  [100%]
+=================================== FAILURES ===================================
+___________________ test_allowed_origins_reach_validation[0] ___________________
+
+idx = 0
+
+    @pytest.mark.parametrize('idx', range(5))
+    def test_allowed_origins_reach_validation(idx):
+        if idx >= len(ALLOWED):
+            pytest.skip('fewer configured origins')
+        o = ALLOWED[idx]
+        r = req('POST', '/api/auth/phone', o, json={'phone': '0000000000'})
+        assert r.status_code == 422, r.text[:200]
+>       assert 'valid mobile number' in err(r).get('message', '')
+E       AssertionError: assert 'valid mobile number' in 'Request fields or values do not match this operation’s contract.'
+E        +  where 'Request fields or values do not match this operation’s contract.' = <built-in method get of dict object at 0xffd3ed7ef040>('message', '')
+E        +    where <built-in method get of dict object at 0xffd3ed7ef040> = {'code': 'validation_error', 'message': 'Request fields or values do not match this operation’s contract.'}.get
+E        +      where {'code': 'validation_error', 'message': 'Request fields or values do not match this operation’s contract.'} = err(<Response [422 Unprocessable Entity]>)
+
+tests/test_iter118_auth_cors_isolated.py:105: AssertionError
+_______________ test_staff_wrong_then_correct_full_session_cycle _______________
+
+    def test_staff_wrong_then_correct_full_session_cycle():
+        r = req('POST', '/api/auth/login', CANON, json={'email': A.OWNER_EMAIL, 'password': 'WrongPass-118'})
+>       assert r.status_code == 401 and 'incorrect' in err(r).get('message', '')
+E       AssertionError: assert (401 == 401 and 'incorrect' in 'Staff email ya password galat hai. 9 koshish baaki, phir 15 minute ki rok. Students mobile number aur PIN se sign in karte hain.')
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+E        +  and   'Staff email ya password galat hai. 9 koshish baaki, phir 15 minute ki rok. Students mobile number aur PIN se sign in karte hain.' = <built-in method get of dict object at 0xffd3ed85ef40>('message', '')
+E        +    where <built-in method get of dict object at 0xffd3ed85ef40> = {'code': 'http_401', 'message': 'Staff email ya password galat hai. 9 koshish baaki, phir 15 minute ki rok. Students mobile number aur PIN se sign in karte hain.'}.get
+E        +      where {'code': 'http_401', 'message': 'Staff email ya password galat hai. 9 koshish baaki, phir 15 minute ki rok. Students mobile number aur PIN se sign in karte hain.'} = err(<Response [401 Unauthorized]>)
+
+tests/test_iter118_auth_cors_isolated.py:170: AssertionError
+_________________ test_reviewer_cannot_owner_route_and_lockout _________________
+
+    def test_reviewer_cannot_owner_route_and_lockout():
+        r = req('POST', '/api/auth/login', CANON, json={'email': A.REVIEWER_EMAIL, 'password': A.REVIEWER_PW})
+        assert r.status_code == 200 and r.json()['data']['role'] == 'reviewer'
+        ck = jar(r)
+        r = req('GET', '/api/studio/all-india-jee', CANON, cookies=ck)
+        assert r.status_code == 403, r.text[:200]
+>       assert req('GET', '/api/studio/sets', CANON, cookies=ck).status_code == 200
+E       AssertionError: assert 403 == 200
+E        +  where 403 = <Response [403 Forbidden]>.status_code
+E        +    where <Response [403 Forbidden]> = req('GET', '/api/studio/sets', 'https://neet-live-ai--0nm0jzod.preview.emergentagent.com', cookies={'access_token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMTgwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDIiLCJ...mcmVzaCIsImFjY2Vzc190eXBlIjoic3RhZmZfcGFzc3dvcmQiLCJleHAiOjE3OTc0MTI0MjV9.uH1u6BNO6NCcsNH0I-IE_E6uEbxDtwx12ZAahnV4Kog'})
+
+tests/test_iter118_auth_cors_isolated.py:212: AssertionError
+____________________ test_student_phone_flow_and_isolation _____________________
+
+    def test_student_phone_flow_and_isolation():
+        r = req('POST', '/api/auth/phone', CANON, json={'phone': '0000000000'})
+        assert r.status_code == 422 and not set_cookies(r)
+        ra = req('POST', '/api/auth/phone', CANON, json={'phone': '99000 00101'})
+>       assert ra.status_code == 200, ra.text[:200]
+E       AssertionError: {"data":null,"error":{"code":"validation_error","message":"Request fields or values do not match this operation’s contract."},"meta":{"api_version":"1","request_id":"eb096799-9357-406a-8466-8ddad803ab
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests/test_iter118_auth_cors_isolated.py:248: AssertionError
+=============================== warnings summary ===============================
+tests/test_iter118_auth_cors_isolated.py::test_forged_tokens_rejected
+  /root/.venv/lib/python3.11/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 14 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_iter118_auth_cors_isolated.py::test_allowed_origins_reach_validation[0]
+FAILED tests/test_iter118_auth_cors_isolated.py::test_staff_wrong_then_correct_full_session_cycle
+FAILED tests/test_iter118_auth_cors_isolated.py::test_reviewer_cannot_owner_route_and_lockout
+FAILED tests/test_iter118_auth_cors_isolated.py::test_student_phone_flow_and_isolation
+4 failed, 71 passed, 4 skipped, 1 warning in 6.67s
+
+--- stderr ---

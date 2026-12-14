@@ -1,0 +1,27 @@
+START 10:46:13: bash tests/runners/ct_ui.sh
+
+===== bridge244.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_ecb305ee
+dropped tejas_isolated_book170_ecb305ee
+
+===== ui244.log =====
+PASS desk: Physics chapter 1 (50 sawaal) shows 120 min
+PASS desk: Maths chapter 1 (32 sawaal) shows 103 min
+PASS desk: Maths list no overflow
+PASS desk: Chemistry chapter 2 (13 sawaal) shows 21 min
+PASS desk: paper page Chemistry 25 sawaal = 40 Minutes
+PASS desk: no console errors
+PASS mob: Physics chapter 1 (50 sawaal) shows 120 min
+PASS mob: Maths chapter 1 (32 sawaal) shows 103 min
+PASS mob: Maths list no overflow
+PASS mob: Chemistry chapter 2 (13 sawaal) shows 21 min
+PASS mob: paper page Chemistry 25 sawaal = 40 Minutes
+PASS mob: no console errors
+TOTAL 12 PASS 12 FAIL 0
+UI exit 0
+UIDONE 10:46:29 bridge alive: no

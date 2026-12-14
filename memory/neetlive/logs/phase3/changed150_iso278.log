@@ -1,0 +1,59 @@
+START 09:48:00: python -u tests/changed150_iso278.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A "Jod banao": 150 addresses offered as "badle hue sawaal", 3 in each of the 50 mocks (Mock 50 has no paper yet: the newest upload is the new version)
+PASS A each offer names the old copy (its words, where it is) and the new one (AITS paper and Organic Mix), with the lock that stayed shut
+PASS A Mock 50 (no paper): the Organic Mix copy is the new one, the older chapter-wise copy the old one
+PASS A a paper question (Physics) and a chapter-wise copy (Chemistry) at one address: in "Aap dekhiye", never offered as a new version
+PASS A the unchanged question (Q29) is joined as before; no "purana" record yet; counts as before
+PASS A each paper row: 3 to look at; Mock 01 one more (the wrong address)
+PASS A before the split: the old chapter test's changed questions "Medium" (copies differ), the unchanged one its card
+PASS A before the split: every Organic Mix question "Medium"
+PASS B only the owner: no login 401, a reviewer and a student 403, on all three doors
+PASS B a list that is not what the screen shows (another words mark): refused 409 with the owner's words; nothing written
+PASS B an unknown exam: 404 (both doors); an empty words list: refused 422
+PASS C "Inhe purana version maano" (all 150): told so; the list is empty; 150 split, still 3 per mock
+PASS C the address's record: the AITS paper and the Organic Mix copy joined (Mock 50: Organic Mix alone), marked new
+PASS C the old copy: on a record of its own (same address, "purana"), with its words, answer and chapter
+PASS C the AITS analysis chapter name of a new paper question is its Organic Mix copy's own chapter
+PASS C counts: 150 more records (each version its own); nothing "changed"; the wrong address still to look at; paper rows not counted twice
+PASS C the decision is kept with who and when, and on the audit
+PASS C "Dobara jodo": the very same records; nothing offered again
+PASS D old chapter test, after the split: each old question its old card's level
+PASS D Organic Mix 1, before the sheet: every new question "Medium"
+PASS D the AITS paper's new question and its Organic Mix copy: no card yet (reason "no_new_card"); the unchanged one its card
+PASS D the owner's list says why: "Nayi sheet mein row nahi" for the 150 new chapter-wise questions
+PASS E dry run: 150 rows right, 149 changed questions will get their level (one prints another key), nothing written
+PASS E a row outside Mock 1-50: "Sheet nahi lagi, kuch nahi badla", with the row
+PASS E another workbook: told which sheets are wanted; not .xlsx: refused; Search Evidence missing: told
+PASS E "Lagao": 150 cards; the screen shows the sheet, and each split address its new level (one "Printed key alag")
+PASS E the level mark moved, so saved analyses are made again
+PASS E Organic Mix 1: each new question its level from the new sheet; the one with another key "Medium"
+PASS E the old chapter test: still the old cards' levels (the new sheet never lands on an old question)
+PASS E the AITS paper question: its new level too; Mock 50 (no paper) Organic Mix copy too; the old copy its old one
+PASS E the same rows again (dry run): nothing would change
+PASS F tags: an Organic Mix question has the new sheet's words; the one with another key none
+PASS F tags: the old chapter test keeps the old words; never a new tag on an old question
+PASS H "Wapas lo": that address is one record again, to look at and offered again; the decision is kept on file as taken back
+PASS H while one record again, all three copies "Medium" (no card on either version)
+PASS H "Wapas lo" again on the same: 404 with the owner's words
+PASS H pressed again: split again, the levels as before
+PASS I Class 11 / 12: a test of several chapters (Organic Mix) has none by the app's list; the old chapter 20 test Class 12
+PASS I the owner may still give one: Organic Mix 1 Class 12 (its default stays none)
+PASS J publish rule: a test whose questions print several chapters gives each question its own chapter (from "CH NN / ..." under its address)
+PASS J publish rule: a one-chapter test (every question "CH 20 / ...") is as before: no question chapter of its own
+PASS J publish rule: questions without the chapter line: nothing
+PASS J the test record: "chapter_mix" only on a test of several chapters; title from the PDF heading
+PASS K the old chapter test and Organic Mix 1: their tests, frozen papers, answers and marks exactly as before
+PASS K no test, Draft, upload, attempt, answer sheet or frozen paper was written by the split, the sheet or "Wapas lo"
+PASS G Organic Mix 1 analysis: each question by its own chapter (never "Organic Mix 1"); the chapter rows are the three real chapters
+PASS G Misfire: the wrong and left Organic Mix questions are under their own chapters
+PASS G Student Choice: "Organic Mix 1 / 2 / 3" are three lines of their own in the chapter list
+PASS G a Student Choice copy of an Organic Mix question carries its own chapter
+PASS G that Choice paper: its level is the new question's (Chapter-wise switch), its chapter its own
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_a883483b
+TOTAL 51 PASS 51 FAIL 0

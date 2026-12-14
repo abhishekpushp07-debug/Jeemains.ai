@@ -1,0 +1,77 @@
+START 09:58:16: python -u tests/section_preview_iso175.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS previews collection patched
+PASS student signup
+PASS anon get preview-link 401
+PASS reviewer get preview-link 403
+PASS student get preview-link 403
+PASS owner get unknown section 404
+PASS anon post preview-link 401
+PASS reviewer post preview-link 403
+PASS student post preview-link 403
+PASS owner post unknown section 404
+PASS anon delete preview-link 401
+PASS reviewer delete preview-link 403
+PASS student delete preview-link 403
+PASS owner delete unknown section 404
+PASS status no link -> active false, expires null
+PASS both books ready 2 mocks
+book mock sample keys ['_id', 'archived', 'book_id', 'chapter', 'confirmed', 'cut_summary', 'cuts', 'deleted', 'generation', 'history', 'issues', 'label', 'live_exam', 'missed_release', 'order', 'original_solution_identities', 'pages', 'publish_hold', 'publish_requested', 'published_generation', 'questions', 'release_override', 'replaced', 'revision', 'rules', 'state'] set_id None
+PASS POST create 200 token+expires
+PASS token 32 url-safe chars
+PASS expires ~7 days
+PASS DB stores sha256 as _id
+PASS raw token not stored anywhere in previews
+PASS audit entry for create
+PASS status active true + expires
+PASS public preview 200 without login
+PASS top-level keys
+PASS exam fields
+PASS section fields
+PASS item keys exact
+preview items [('TEST_LIVE', 'live'), ('TEST_DRAFT', 'draft'), ('TEST_PAUSED', 'paused'), ('TEST_UNLIVE', 'unlive'), ('TEST_SCHED', 'scheduled'), ('Mock 1', 'ready'), ('Mock 2', 'held'), ('Mock 1', 'scheduled'), ('Mock 2', 'publishing')]
+PASS tests in catalog_order with states
+PASS waiting mocks after tests: ready, held, scheduled, publishing
+PASS other-section test not included
+PASS live_count 1
+PASS scheduled test start_at
+PASS waiting scheduled mock start_at == release_at
+PASS waiting mock count == 3 questions & minutes
+PASS no question content / ids / answers / token leaked
+PASS public preview works for logged-in student too
+PASS rotate gives different token
+PASS old token 404 after rotate
+PASS new token 200
+PASS only one active row after rotate
+PASS DELETE 200 inactive
+PASS revoked token 404 with message
+PASS DELETE idempotent 200
+PASS one turn-off audit (idempotent second delete no audit)
+PASS status after revoke inactive
+PASS expired token 404
+PASS status for expired link active false
+PASS malformed abc.. -> 404/422 not 500
+PASS malformed aaaaaaaaaaaa.. -> 404/422 not 500
+PASS malformed aaaaaaaaaaaa.. -> 404/422 not 500
+PASS malformed aaaaaaaaaaaa.. -> 404/422 not 500
+PASS malformed aaaaaaaaaaaa.. -> 404/422 not 500
+PASS malformed aaaaaaaaaaaa.. -> 404/422 not 500
+PASS malformed %00%00%00%00.. -> 404/422 not 500
+PASS malformed aaaaaaaaaaaa.. -> 404/422 not 500
+PASS malformed ..%2F..%2Fet.. -> 404/422 not 500
+PASS malformed '%3B--aaaaaa.. -> 404/422 not 500
+PASS hidden exam preview 200 shown=false
+PASS chapter items carry subject
+PASS hide section 200
+PASS hidden section preview hidden=true
+PASS student cannot open hidden exam (404)
+PASS hidden exam not in student list
+PASS anon cannot open hidden exam
+PASS removed book mocks excluded
+dropped tejas_isolated_book170_0af066d5
+TOTAL 67 PASS 67 FAIL 0

@@ -1,0 +1,122 @@
+START 07:07:15: python -u tests/misfire_iso240.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS P1 defaults: misfire Off, its own limit 5
+PASS P1 owner stats: misfire block, all 0
+PASS P1 A: all Off -> 404 as before
+PASS P1 save: {'misfire_daily_limit': 0} -> 422
+PASS P1 save: {'misfire_daily_limit': 51} -> 422
+PASS P1 save: misfire "true" (string) refused
+PASS P1 save: misfire On alone
+PASS P1 A: misfire only -> 200, pick/random false, misfire true
+PASS P1 B: still 404 (pick Off)
+PASS P1 C: random still closed
+PASS P1 save without misfire fields keeps misfire On
+PASS P1 save: misfire Off, limit 7
+PASS P1 A: pick On, misfire Off -> no misfire key (byte-same as before)
+PASS P1 A: all Off again -> 404
+PASS P1 save: student refused
+PASS P1 audit rows
+PASS P2 seed: Misfire list filled from the papers
+PASS P2 pool: Physics ch2 seen twice -> 16 questions, 2 entries each
+PASS P2 pool: a Student Choice copy is the same question as its chapter question
+PASS P2 pool: right answers and dropped are not in it
+PASS P2 pool: the wrong answer is in it
+PASS P2 pool: a deleted paper is left out
+PASS P2 pool: BITSAT questions join (Physics)
+PASS P2 C: switch Off -> 409 sentence
+PASS P2 C: all zero -> 422 range sentence
+PASS P2 C: no counts -> 422 range sentence
+PASS P2 C: 26 -> 422 range sentence
+PASS P2 C: -1 -> 422 range sentence
+PASS P2 C: string count refused 422
+PASS P2 C: unknown subject refused 422
+PASS P2 C: bool refused 422
+PASS P2 C: only a deleted paper's chapter -> 422 empty sentence
+PASS P2 C: unknown chapter -> 422 empty sentence
+PASS P2 C: refused requests took no slot
+PASS P2 C: 4 racing same-key requests -> one mock
+PASS P2 C: exact answer
+PASS P2 C: one Misfire slot for one key
+PASS P2 C: same key, other body -> 409 sentence
+PASS P2 paper: owner-only, JEE Main, misfire kind, +4/-1/0, 28 min, max 60
+PASS P2 paper: Physics only from ch1
+PASS P2 paper: P then C, MCQ before numerical
+PASS P2 paper: numbered 1..15, own unique ids
+PASS P2 paper: each copy keeps key, solution, source; per-question marks dropped
+PASS P2 paper: every question maps to his open entries
+PASS P2 paper: never in tejas_sets
+PASS P2 C: asks 25, gets the 16 there are (maange 25, mile 16), #2
+PASS P2 C: a question seen twice is in once, with both entries
+PASS P2 C: 25+25+25 -> 180 min, #3
+PASS P2 C: 75 questions, max 300, no Maths from the deleted paper
+PASS P2 C: mock #4 of the day
+PASS P2 C: mock #5 of the day
+PASS P2 C: 6th of the day -> 429 sentence
+PASS P2 C: an old key still answers after the limit
+PASS P2 Student Choice count untouched (1 paper)
+PASS P2 owner stats: Choice 1, Misfire 5 by 1 student
+PASS P2 C: owner raises the limit to 6 -> #6
+PASS P2 C: switch Off, old key still answers
+PASS P2 C: switch Off, new mock refused
+PASS P2 Student Choice random still closed
+PASS P3 my/sets: owner reads a Misfire Mock
+PASS P3 my/sets: another student 404
+PASS P3 start: another student 404
+PASS P3 preflight: owner ok
+PASS P3 start: test_kind misfire, 15 questions, 28 min clock, no key or solution
+PASS P3 start: the paper's own copies, in its order
+PASS P3 results: misfire kind, 3 right 1 wrong 11 skipped = 11 / 60
+PASS P3 results: solutions after submit
+PASS P3 cohort: "Is test par Rank nahi banta."
+PASS P3 cohort entries: none for the mock
+PASS P3 class: no entry for the mock
+PASS P3 my tests: row with test_kind misfire, not comparable
+PASS P3 Dream: never a full mock, even at 75 / 300
+PASS P3 Dream: website mocks list leaves it out
+PASS P3 compare refused
+PASS P3 exam history: listed as misfire
+PASS P3 Misfire list: the mock adds no entry
+PASS P3 chapter report: the mock adds no row
+PASS P3 chapter report: papers = his 8 real papers only
+PASS P3 report: lands on the original question
+PASS P3 ai solutions read
+PASS P3 picture chapter mock: 3 given
+PASS P3 picture question: its picture loads in the mock
+PASS P4 result: misfire {understood 3, total 15}
+PASS P4 right answers -> "Samajh gaya", marked by this attempt
+PASS P4 wrong and left stay exactly as they were (open, no try, answer hidden)
+PASS P4 open list: answer still hidden
+PASS P4 result read again: same card, counted once
+PASS P4 a question in the list twice: 2 right -> understood 2 / 16, all 4 entries fixed
+PASS P4 retry: no misfire field, nothing moves
+PASS P4 retry: no outcome row, no entry from it
+PASS P4 fixed by hand (try + Samajh gaya) still works
+PASS P4 fresh attempt, all right: understood 11 / 15 (already fixed ones not counted)
+PASS P4 hand-fixed entry keeps its own mark
+PASS P4 all wrong later: understood 0, every fixed one stays fixed
+PASS P4 a moved question can be reopened
+PASS P4 the first result keeps its card after a reopen
+PASS P4 result never opened: settled on opening Misfire
+PASS P4 ... and its result shows the same card
+PASS P4 owner stats: results counted (5 fresh attempts)
+PASS P4 Misfire list: still no entry from any mock
+PASS P4 chapter report: no row from any mock
+PASS P5 list: all 7 of his mocks, newest first, one page
+PASS P5 list: exact item shape
+PASS P5 list: #1 shows its newest fresh attempt (not the retry)
+PASS P5 list: not started -> attempt null
+PASS P5 list: running mock -> active, resumable
+PASS P5 list: time over -> expired, not resumable
+PASS P5 list: page 2 is empty
+PASS P5 list: another student sees none of them
+PASS P5 list: no session 401
+PASS P5 home: on, limit 50, 7 made today, own open questions by chapter
+PASS P5 home: chapter counts add up to the open questions
+PASS P5 home: switch Off -> {on: false}
+PASS P5 list: switch Off, his mocks still listed
+PASS no real DB handle touched
+TOTAL 115 PASS 115 FAIL 0

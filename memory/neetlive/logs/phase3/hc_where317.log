@@ -1,0 +1,67 @@
+START 09:52:31: python -u tests/hc_where317.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_f29302e5 leftover []
+PASS no customer DB handles remain
+PASS student signup (isolated)
+PASS mock-wise: destination is High Chance Physics (no student section)
+PASS mock-wise: tests are made by themselves (auto) and no high_chance key left in payload
+PASS same PDF again to High Chance Physics: same upload carries on
+PASS mock-wise: machine read and cut both mocks, both tests made
+PASS mock-wise: each test is private to High Chance (qa_only, owner only, in no section)
+PASS owner page: the PDF shows with its state and 2 tests made
+PASS owner page: both tests listed with 3 sawaal each, 0 added
+PASS Chemistry sees no Physics upload or test
+PASS student cannot open the private test (404/403)
+PASS student cannot start the private test
+PASS student catalog does not list High Chance tests
+PASS owner catalog does not list High Chance tests
+PASS JEE Main Mock Tests section shows neither the High Chance PDF nor its tests
+PASS Fix list still opens (200)
+PASS a Physics High Chance test cannot join Chemistry (404)
+PASS List mein jodo: its 3 Physics sawaal join
+PASS pressing again adds nothing twice
+PASS setup: 2 tests and 3 listed sawaal
+FAIL chapter-wise: real chapter PDF present :: /root/pdfengine/chemistry_chapterwise.pdf
+SEEN     | High Chance page (Physics) | mock-wise PDF, its 2 tests, old upload, 3 sawaal | 
+NOT SEEN | Master type jee-main:mocks (its uploads and mocks) | mock-wise HC PDF or its tests | 200
+NOT SEEN | Master type jee-main:chapters (its uploads and mocks) | mock-wise HC PDF or its tests | 200
+NOT SEEN | Master type jee-main:pyq (its uploads and mocks) | mock-wise HC PDF or its tests | 200
+NOT SEEN | Fix list · Fix karna hai | mock-wise HC PDF mocks | 0 rows
+NOT SEEN | Fix list · Live ke liye taiyaar | mock-wise HC PDF mocks | 0 rows
+NOT SEEN | Master summary | mock-wise HC PDF | 200
+NOT SEEN | Library | mock-wise HC PDF or its tests | 0 tests, 0 uploads
+NOT SEEN | Machine status | mock-wise HC PDF | 200
+SEEN     | /api/admin/books (owner book list; the website does not read it) | mock-wise HC PDF | 
+NOT SEEN | /api/admin/overview (not read by the website) | mock-wise HC PDF | 
+NOT SEEN | Master type jee-main:mocks (its uploads and mocks) | chapter-wise HC PDF or its tests | 200
+NOT SEEN | Master type jee-main:chapters (its uploads and mocks) | chapter-wise HC PDF or its tests | 200
+NOT SEEN | Master type jee-main:pyq (its uploads and mocks) | chapter-wise HC PDF or its tests | 200
+NOT SEEN | Fix list · Fix karna hai | chapter-wise HC PDF mocks | 0 rows
+NOT SEEN | Fix list · Live ke liye taiyaar | chapter-wise HC PDF mocks | 0 rows
+NOT SEEN | Master summary | chapter-wise HC PDF | 200
+NOT SEEN | Library | chapter-wise HC PDF or its tests | 0 tests, 0 uploads
+NOT SEEN | Machine status | chapter-wise HC PDF | 200
+NOT SEEN | /api/admin/books (owner book list; the website does not read it) | chapter-wise HC PDF | 
+NOT SEEN | /api/admin/overview (not read by the website) | chapter-wise HC PDF | 
+SEEN     | PDF ke pages (/super-admin/upload?book=) | opens for the HC PDF, with Pause / Retry / Dobara padho / Remove access | 200
+NOT SEEN | Delete for good (type DELETE) | allowed for an HC PDF whose tests were made | Is upload se students ke liye test ban chuka hai (Live, Scheduled, Off ya Library). Aisa upload poora delete nahi hota; 
+NOT SEEN | Question records (JEE Main sources) | mock-wise HC PDF | None
+NOT SEEN | Question records (JEE Main sources) | chapter-wise HC PDF | None
+NOT SEEN | Studio imports list | old HC upload | 
+SEEN     | /studio/imports/:id (opened from HC "Dekho") | opens for the old HC upload | 200
+PASS owner opens Physics (isolated)
+SEEN     | Student High Chance list (Physics) | the 3 joined sawaal | 3
+NOT SEEN | Student catalog /api/my/sets | HC tests | 
+PASS Phase 1: old Remove access on an HC PDF is refused (409), pointing to High Chance "Hatao"
+PASS Phase 1: High Chance "Hatao" on the PDF is accepted (isolated)
+NOT SEEN | After Hatao · High Chance page | the PDF or its tests | 
+NOT SEEN | After Hatao · High Chance page | its 3 sawaal still on the list | 
+NOT SEEN | After Hatao · student list | its 3 sawaal still listed | None
+NOT SEEN | After Hatao · student | can still make a mock with its sawaal | (422, '{"data":null,"error":{"code":"http_422","message":"Chune hue sawaalon mein se kuch ab is list mein nahi hain. Lis
+NOT SEEN | After Hatao · Master type jee-main:mocks | the HC PDF | 
+PASS no real DB handle touched
+TOTAL 25 PASS 24 FAIL 1 · places 34

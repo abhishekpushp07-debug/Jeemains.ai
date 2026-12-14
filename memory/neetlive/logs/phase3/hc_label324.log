@@ -1,0 +1,37 @@
+START 09:51:27: python -u tests/hc_label324.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_93b6722c leftover []
+PASS student signup (isolated)
+PASS "Machine se kaato" only for a poori High Chance PDF; unknown reader refused (422, nothing made)
+PASS upload: High Chance Physics, its own place "cut", marked machine
+STATE published 4 sawaal mile · 3 list mein jude · 1 theek karne hain. 2.5 s
+PASS samajh-card: label PHY, 4 sawaal (3 MCQ, 1 numerical), 4 key, 4 solution, 4 chapter, 3 ready
+PASS samajh-card pages: questions 1-2, key 3, solutions 4-7, index 8
+PASS book done with no AI at all (no AI pages, no paid reading), the main cutter never ran
+PASS 3 questions in the Physics list in book order, each with its printed label
+PASS chapters: 001/002 from the book index (Kinematics), 003 from the UNIT heading (Laws of Motion)
+PASS answers from the key table by its columns: B, numerical 12, C (RESULT and PAGE never taken as the key)
+PASS options A-D read from the bare letters
+PASS every question has its question picture and its solution page picture
+PASS marked as cut by the machine
+PASS pictures are private crops of the original pages
+PASS PHY-004 (key D, solution prints A) held with the reason and its label, never in the list
+PASS owner page: the row says machine, shows the card and "Theek karo" PHY-004
+PASS owner message says it plainly
+PASS "AI se padho" refused for a PDF the machine already cut (409, nothing changes)
+PASS Hatao takes its 3 questions out of the list, Wapas lao brings all 3 back
+PASS a student makes a Random mock of these 3 and starts it like any mock
+PASS all answered right, submitted, marked 12/12 like any mock
+PASS a PDF without labels: the machine stops, says why and points to "AI se padho"; nothing added, no AI used
+PASS owner page row: machine, card not ok
+PASS "AI se padho" door: not for a student; a stale page is refused; the book is unchanged
+PASS "AI se padho" on the same PDF: accepted, no new upload, the row now reads with AI
+PASS the AI read both pages of that same PDF and added its 2 questions (B, 7); the machine card is gone
+PASS "AI se padho" cannot be pressed twice (409 once AI has read it)
+PASS the switch is written in the audit trail
+PASS no real DB handle touched
+TOTAL 28 PASS 28 FAIL 0

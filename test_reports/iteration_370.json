@@ -1,0 +1,23 @@
+{
+  "summary": "Phase 19 retest of the iteration_369 failures only (frontend only, preview, light and dark). I measured all 6 items on real pixels or computed styles. All 6 pass. (1) Rank cut-off 'Orange' box (.rk-round.is-edge): number and small label are both rgb(11,18,43) on rgb(250,119,30) = 6.8:1 in both themes. (2) .rk-tile keyboard ring: white, offset -4px, 3px; ring vs the ground next to it p10 4.4 (light) / 4.37 (dark), median 5.9 / 5.1; ring shows on all 4 sides. (3) Series hub Analysis button: computed .sh-red-body box-shadow is 'inset 0 0 0 3px white'. DPR2 before/after pixels show a solid white band 4 CSS px wide inside the gradient frame on all 4 sides when focused, and the body gradient when blurred. White vs the inside it borders: blue end 8.65:1, navy 18.5:1, top gloss 7.2:1. Note: the generic p19_ring.py still reports p10 1.2 here. That number is a measurement artefact: it also counts the outer white halo pixels against the pale page and the soft parts of the conic frame. The element-level pixel check is the real proof. (4) Info popover a2-info-pop-rank (role=dialog): solid (light rgb(255,255,255), dark rgb(18,26,56)), backdrop-filter none. Worst-case glass text over white and over black: min 5.93 (light) / 7.98 (dark), 0 fails. Share toast (sonner, uses the 92% rule): min 7.78 in both themes, 0 fails. (5) /super-admin/high-chance at 340 (owner): document scrollWidth 340 = clientWidth in both themes, window.scrollTo(500) leaves scrollX 0, no element sticks out. .hc-gaps-units has overflow-x:auto (224px box, 283px content), so it scrolls inside itself. (6) Rank ladder past fill is rgb(99,115,170) (blue family; the current-year fill goes navy to physics blue). Wing Fire chips '24 mocks' and '75 Qs · 3 hrs': white text vs the real chip ground pixels with the text hidden, at DPR2: min 16.05 / 14.86 in both themes. Not reached: a start-paper sheet or exit dialog. The preview has no papers, so the series start sheet never opens: I clicked 25 day controls and series-start-confirm never appeared. The player does not render, and the Rank branch-picker sheet has no picker without data. The 92% rule for dialogs/sheets is the same CSS selector that the toast passes through, so it is covered by the toast measurement, but not by a real sheet.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/tests/p19_retest370.py", "/app/tests/p19_retest370b.py", "/app/tests/p19_retest370c.py", "/app/tests/p19_shred_dbg.py", "/app/tests/p19_colour_match.py", "/app/tests/p19_glass_dialog.py", "/app/tests/p19_ring.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "app-theme.css: the Phase 16.1 glass block (solid fallback, the @supports block with the 92% dialog rule, and .feature-dark) appears twice, back to back, with identical content. Remove the duplicate.",
+    "series-app.css:49 still has '.sh-red:focus-visible { outline:3px solid var(--ui-amber); outline-offset:3px }'. app-theme.css overrides it with !important, so it is dead code and could mislead the next person who edits it.",
+    "Optional: the outer 2px halo on .sh-red in light theme is white on the pale mint page (about 1.2:1). That is fine because the inner white ring carries the contrast, but the halo adds nothing there."
+  ],
+  "updated_files": ["/app/tests/p19_retest370.py", "/app/tests/p19_retest370b.py", "/app/tests/p19_retest370c.py", "/app/tests/p19_shred_dbg.py"],
+  "success_rate": {"backend": "n/a", "frontend": "100% (6/6 items; start-sheet glass not reachable, toast used as proxy)"},
+  "test_credentials": "TEST student +91 60000 00933 PIN 4821; owner preview-owner@neetlive.ai with ADMIN_PASSWORD read from backend/.env (not printed)",
+  "seed_data_creation": "None. Nothing saved; the result page is route-mocked; Rank probes add throw-away DOM nodes and remove them",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run p19_retest370.py ring|misc for rk-tile/sh-red rings, the edge box, Wing Fire chips and high-chance 340. Run p19_retest370b.py for popover solid, popover glass and chip pixels. Run p19_shred_dbg.py for the DPR2 before/after crops of the Analysis button. The generic p19_ring.py gives a false fail on .sh-red, because the ring is a box-shadow on the child and the outer halo sits on a pale page: use the shred_dbg pixel rows instead. The start sheet, exit dialog and player header still need data (papers) on the preview."
+}

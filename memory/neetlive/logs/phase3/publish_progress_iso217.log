@@ -1,0 +1,19 @@
+START 09:56:46: python -u tests/publish_progress_iso217.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+status 200 {"data":{"done":1,"skipped":[],"message":"1 mock set Live. Uploaded mocks appear for students in a moment."},"error":null,"meta":{"api_version":"1","request_id":"2e331211-5c16-4189-9371-98491ebfabd5"}
+doc progress [(0, 21), (0, 21), (0, 21), (0, 21), (0, 21), (1, 21), (1, 21), (1, 21)] ... rows [{'done': 0, 'total': 21}, {'done': 0, 'total': 21}, {'done': 0, 'total': 21}, {'done': 0, 'total': 21}]
+PASS progress doc written while publishing with total>0
+PASS progress done increases
+PASS type_mocks row status publishing carries publish_progress
+PASS published after progress
+PASS progress doc removed
+PASS progress doc written while publishing with total>0 
+PASS progress done increases 
+PASS type_mocks row status publishing carries publish_progress 
+PASS published after progress 
+PASS progress doc removed 
+TOTAL 5 PASS 5 FAIL 0

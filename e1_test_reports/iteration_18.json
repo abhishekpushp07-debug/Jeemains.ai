@@ -1,0 +1,16 @@
+{"passed":12,"failed":0,"bugs":[],"action_items":[],"retest_needed":false,
+"notes":["Pack allow-list includes 'solution_kind' (metadata label like answer_key_only, not solution content) - accepted as safe; flagged here for owner awareness.","Real CDN not connected; CDN proven with fake host only (spec deviation).","Choice switches confirmed Off after walk: p93-choice-tile-closed ran afterwards and saw 'jaldi khulega'."],
+"checks":[
+{"criterion":"JRN-436/437/439/443 + no-header contract","name":"e1_tests/test_tscheck_p93_pack.py","lane":"backend","status":"passed","evidence":"2 fresh TEST students POST /api/sets/TEST_NEET_FIXTURE_MOCK_1/start X-NL-Pack:1 -> 200 pack{id,count 180}, no questions; GET /api/packs/<id> byte-identical (auth vs anon), same strong ETag; no answer/correct/phone/session keys; If-None-Match -> 304; no header -> 180 questions, no pack; 11th start -> 429 'Thoda ruko', Retry-After; other student 200"},
+{"criterion":"JRN-436..438 builder proof","name":"tests/student_pack_iso93.py","lane":"backend","status":"passed","evidence":"TOTAL 34 PASS 34"},
+{"criterion":"JRN-441 warm start reads","name":"tests/start_reads_iso93.py","lane":"backend","status":"passed","evidence":"MEDIAN reads 2 writes 2"},
+{"criterion":"JRN-439/440 CDN","name":"tests/media_cdn_iso198.py","lane":"backend","status":"passed","evidence":"TOTAL 35 PASS 35"},
+{"criterion":"JRN-441/442 rush","name":"tests/capacity_iso91.py CAP_PACK=1 CAP_N=1000","lane":"backend","status":"passed","evidence":"start 1000/1000, pack 1000/1000, pack_304 1000/1000; TOTAL 13 PASS 13"},
+{"criterion":"JRN-445 frontend pack lib","name":"src/lib/pack.test.js","lane":"backend","status":"passed","evidence":"Tests: 5 passed"},
+{"criterion":"JRN-445 Witcircle feed","name":"tests/witcircle_feed_iso83.py","lane":"backend","status":"passed","evidence":"42/42"},
+{"criterion":"JRN-445 Witcircle inbound","name":"tests/witcircle_inbound_iso84.py","lane":"backend","status":"passed","evidence":"31/31"},
+{"criterion":"JRN-445 e1_tests","name":"e1_tests (skip g8 lifecycle)","lane":"backend","status":"passed","evidence":"66 passed"},
+{"criterion":"Choice tile open state 340/390/1440 light+dark","name":"choice_tile_walk.py","lane":"browser","status":"passed","evidence":"CHOICE TILE WALK screens 12 problems 0; open shows 'apna paper banao', no console errors"},
+{"criterion":"Choice tile closed at 390 + signed-out no tile","name":"p93-choice-tile-closed","lane":"browser","status":"passed","evidence":"signed-out: no tile; Home tile 'jaldi khulega'; tap -> /choice 'Student Choice abhi band hai' + Mock Tests link"},
+{"criterion":"JRN-445 journey at 340/390","name":"neet-fixture-paper-e2e","lane":"browser","status":"passed","evidence":"player renders, saves, submit -> result 15/720, analysis + PDF Report download visible"}
+]}

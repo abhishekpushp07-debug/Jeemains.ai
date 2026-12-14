@@ -1,0 +1,47 @@
+START 14:24:15: python -u tests/abhyaas1c4.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS signed out: Abhyaas cannot be opened or started
+PASS Yaad not brought in yet: it says to press "Taaza karo" first, nothing starts
+PASS setup: the shift's first question is the same as a chapter test's (one card, both places)
+PASS the published shifts are offered (never a TEST one, never a chapter test)
+PASS before it starts: 3 questions, 3 own cards left out, 3 to read, 12–24 AI calls
+PASS ... and showing that spent nothing
+PASS an unknown shift: 404
+PASS three presses at once: one run starts, the others are told one is going
+PASS the run finishes
+PASS its AI calls are counted on it
+PASS ... and its time
+PASS the shift's own cards were read first (Yaad readings, kept)
+PASS no card of the shift's own questions was looked at (the book copy of question 1 included)
+PASS as if held today: a question published after today is not used
+PASS the result: the five checks, the same as a real shift
+PASS ... the same 38–51 limits
+PASS ... the nearest matches per question (at most 4)
+PASS ... question 2 is matched to the AITS lens question by the AI
+PASS ... the time taken and the AI calls used
+PASS kept apart: nothing in the real-shift work
+PASS ... no shift for students (Matched list / app)
+PASS ... and no Publish for it
+PASS "Abhyaas hatao" hides it (still kept)
+PASS "Wapas lo" brings it back
+PASS Yaad's daily limit reached mid-run: it stops with the reason, still running
+PASS ... a second press does nothing
+PASS ... a running Abhyaas cannot be hidden
+PASS next day: the 15-minute upkeep carries it on to the end
+PASS "Roko" ends a run; what it made is kept; a new one can start
+PASS ... the upkeep never starts a stopped run
+Abhyaas could not be started again; the next run tries.
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 473, in maintain
+    await abhyaas_on()  # an Abhyaas run the owner started carries on after a restart or a stop for the limit (never starts one by itself)
+    ^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/abhyaas1c4.py", line 144, in broken
+    raise RuntimeError('TEST: abhyaas resume broken')
+RuntimeError: TEST: abhyaas resume broken
+PASS fenced: a broken Abhyaas resume does not stop the upkeep
+PASS no real DB handle touched
+TOTAL 32 PASS 32 FAIL 0

@@ -1,0 +1,161 @@
+START 09:29:24: python -m pytest -q -p no:cacheprovider -n0 tests/test_iter161_owner_pin_reset_isolated.py
+..F....F...                                                              [100%]
+=================================== FAILURES ===================================
+___________________________ test_reset_v1_full_flow ____________________________
+
+    def test_reset_v1_full_flow():
+        async def go():
+            fresh_clock()
+            sc, ph, p, sid = await student()
+            other_c, oph, op, osid = await student()
+            o = await staff_client(OWNER, OWNER_PW)
+            # synthetic history linked to student
+            hist = {'attempts': {'id': 'TEST161_' + uuid.uuid4().hex, 'user_id': sid, 'answers': {'q1': 'A'}, 'score': 7},
+                    'results': {'id': 'TEST161_' + uuid.uuid4().hex, 'user_id': sid, 'total': 7}}
+            for k, d in hist.items():
+                await TDB['tejas_' + k].insert_one(dict(d))
+            await TDB.tejas_phone_profiles.update_one({'id': sid}, {'$set': {'name': 'TEST Name', 'exam': 'BITSAT', 'streak': 3}})
+            before = await prof(sid)
+            # second old student session
+            s2 = client()
+            assert (await s2.post('/api/auth/phone', json={'phone': ph, 'pin': p})).status_code == 200
+            np = pin(p)
+            logs = []
+            h = logging.Handler(); h.emit = lambda rec: logs.append(rec.getMessage())
+            logging.getLogger().addHandler(h)
+            try:
+                r = await o.post(URL, json=body('+91' + ph, np, 1))
+            finally:
+                logging.getLogger().removeHandler(h)
+            assert r.status_code == 200, r.text
+            d = J(r)
+            assert set(d) == {'ok', 'student_id', 'pin_version', 'old_sessions_revoked'}, d
+            assert d == {'ok': True, 'student_id': sid, 'pin_version': 2, 'old_sessions_revoked': True}
+            assert 'set-cookie' not in r.headers and 'no-store' in r.headers.get('cache-control', '')
+            for leak in (ph, np, '$2b$', 'pin_hash'):
+                assert leak not in r.text
+            for line in logs:
+                assert ph not in line and np not in line and '$2b$' not in line, line
+            # owner stays owner
+            me = await o.get('/api/auth/me')
+… (40 lines cut) …
+                await c.aclose()
+>       run(go())
+
+tests/test_iter161_owner_pin_reset_isolated.py:233: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        fresh_clock()
+        sc, ph, p, sid = await student()
+        other_c, oph, op, osid = await student()
+        o = await staff_client(OWNER, OWNER_PW)
+        # synthetic history linked to student
+        hist = {'attempts': {'id': 'TEST161_' + uuid.uuid4().hex, 'user_id': sid, 'answers': {'q1': 'A'}, 'score': 7},
+                'results': {'id': 'TEST161_' + uuid.uuid4().hex, 'user_id': sid, 'total': 7}}
+        for k, d in hist.items():
+            await TDB['tejas_' + k].insert_one(dict(d))
+        await TDB.tejas_phone_profiles.update_one({'id': sid}, {'$set': {'name': 'TEST Name', 'exam': 'BITSAT', 'streak': 3}})
+        before = await prof(sid)
+        # second old student session
+        s2 = client()
+        assert (await s2.post('/api/auth/phone', json={'phone': ph, 'pin': p})).status_code == 200
+        np = pin(p)
+        logs = []
+        h = logging.Handler(); h.emit = lambda rec: logs.append(rec.getMessage())
+        logging.getLogger().addHandler(h)
+        try:
+            r = await o.post(URL, json=body('+91' + ph, np, 1))
+        finally:
+            logging.getLogger().removeHandler(h)
+        assert r.status_code == 200, r.text
+        d = J(r)
+        assert set(d) == {'ok', 'student_id', 'pin_version', 'old_sessions_revoked'}, d
+        assert d == {'ok': True, 'student_id': sid, 'pin_version': 2, 'old_sessions_revoked': True}
+        assert 'set-cookie' not in r.headers and 'no-store' in r.headers.get('cache-control', '')
+        for leak in (ph, np, '$2b$', 'pin_hash'):
+            assert leak not in r.text
+        for line in logs:
+            assert ph not in line and np not in line and '$2b$' not in line, line
+        # owner stays owner
+        me = await o.get('/api/auth/me')
+        assert me.status_code == 200 and J(me)['role'] == 'owner', me.text
+        # old sessions dead (access + refresh)
+        for c in (sc, s2):
+            assert (await c.get('/api/auth/me')).status_code == 401
+            assert (await c.post('/api/auth/refresh')).status_code == 401
+        assert await TDB.tejas_sessions.count_documents({'user_id': sid}) == 0
+        # other student + owner sessions intact
+        assert (await other_c.get('/api/auth/me')).status_code == 200
+        assert await TDB.tejas_sessions.count_documents({'user_id': OWNER['id']}) >= 1
+        # login: old fails, new works, same id
+        async with client() as c:
+            assert (await c.post('/api/auth/phone', json={'phone': ph, 'pin': p})).status_code == 401
+            r2 = await c.post('/api/auth/phone', json={'phone': ph, 'pin': np})
+            assert r2.status_code == 200 and J(r2)['id'] == sid
+            assert (await c.get('/api/auth/me')).status_code == 200
+        after = await prof(sid)
+        assert after['pin_hash'].startswith('$2b$') and after['pin_hash'] != before['pin_hash']
+        assert after['pin_reset_by'] == OWNER['id'] and isinstance(after['pin_reset_at'], float)
+        strip = lambda x: {k: v for k, v in x.items() if k not in ('pin_hash', 'pin_version', 'pin_reset_by', 'pin_reset_at', 'last_seen_at')}
+>       assert strip(after) == strip(before)
+E       AssertionError: assert {'id': 'd705c...student', ...} == {'id': 'd705c...student', ...}
+E         
+E         Omitting 11 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'last_active_at': 1796808571.7146816}
+E         Use -v to get more diff
+
+tests/test_iter161_owner_pin_reset_isolated.py:211: AssertionError
+_____________________ test_reset_keeps_failed_pin_lockout ______________________
+
+    def test_reset_keeps_failed_pin_lockout():
+        async def go():
+            fresh_clock()
+            _, ph, p, sid = await student()
+            hour = int(H.fake_now() // 3600)
+            key = hashlib.sha256(f'pin:failed-hour:+91{ph}:{hour}'.encode()).hexdigest()
+            await TDB.tejas_phone_limits.update_one({'_id': key}, {'$set': {'count': 20}}, upsert=True)
+            o = await staff_client(OWNER, OWNER_PW)
+            np = pin(p)
+            assert (await o.post(URL, json=body(ph, np, 1))).status_code == 200
+            async with client() as c:
+                r = await c.post('/api/auth/phone', json={'phone': ph, 'pin': np})
+                assert r.status_code == 429 and 'retry-after' in r.headers, r.text
+            await o.aclose()
+>       run(go())
+
+tests/test_iter161_owner_pin_reset_isolated.py:359: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        fresh_clock()
+        _, ph, p, sid = await student()
+        hour = int(H.fake_now() // 3600)
+        key = hashlib.sha256(f'pin:failed-hour:+91{ph}:{hour}'.encode()).hexdigest()
+        await TDB.tejas_phone_limits.update_one({'_id': key}, {'$set': {'count': 20}}, upsert=True)
+        o = await staff_client(OWNER, OWNER_PW)
+        np = pin(p)
+        assert (await o.post(URL, json=body(ph, np, 1))).status_code == 200
+        async with client() as c:
+            r = await c.post('/api/auth/phone', json={'phone': ph, 'pin': np})
+>           assert r.status_code == 429 and 'retry-after' in r.headers, r.text
+E           AssertionError: {"data":{"id":"4812987e-8a72-47ec-bfb5-e6c6876c6703","name":"Learner","phone":"+919916100010","role":"student","exam":"JEE Main","access_type":"unverified_phone","pin_configured":true,"display_name":null,"analytics":true},"error":null,"meta":{"api_version":"1","request_id":"94e24a82-0598-426b-82d1-c17552443667"}}
+E           assert (200 == 429)
+E            +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_iter161_owner_pin_reset_isolated.py:357: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_iter161_owner_pin_reset_isolated.py::test_reset_v1_full_flow
+FAILED tests/test_iter161_owner_pin_reset_isolated.py::test_reset_keeps_failed_pin_lockout
+2 failed, 9 passed in 9.91s
+
+--- stderr ---

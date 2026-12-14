@@ -1,0 +1,35 @@
+{
+  "summary": "Independent T1 review of High Chance 900 Phase 1 (HC PDF / old upload Hatao + Wapas lao + Saare tests list mein jodo + 300 names). Everything ran in isolated DBs/bridges, one suite at a time through solo.sh. Preview/live DB was never touched and no real owner login was used. Results: hc_remove318 84/84. A NEW T1 suite, hc_remove318_t1, 34/34: owner-only access, validation, a test withdrawn before Hatao stays withdrawn after Wapas lao, two Hatao at the same moment create one removal, a hand 'remove' on a removed_with item is ignored, Wapas lao landing exactly on 2000 is allowed, a paused PDF comes back paused with no machine step queued, an ordinary non-HC PDF can still use 'Remove access', and stale revision on upload Hatao/Wapas lao gives 409. UI walk ui318 23/23, re-run after the CSS tweak. Regressions: ui277 48/48 (student strip shows 'Physics 300'), ui311t1_hc 15/15, hc_where317 29/29. Screenshots /app/.screenshots/ui318/*.jpg: icon and label sit on one line in the red Hatao, Saare tests list mein jodo and Wapas lao buttons. The counted confirm box (1 test / 3 sawaal, Nahi / Haan, hatao (3 sawaal)) and 'Hataaye hue (1)' look right on desktop and 390px.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "book_publish.py publish step (fence -> sets.update_one upsert)", "issue": "Small race (TOCTOU). If Hatao lands after fence(book,token) and before the set upsert, a new private HC test can be created as 'published'. It is not in the removal mark's tests, so it is not withdrawn, and Wapas lao does not track it. Impact is low: the test is private/qa_only, its questions are not added to the list, and it was not reproduced. Same window exists for delete-for-good."},
+      {"endpoint": "POST /api/admin/high-chance/jee-main/pdfs/book/{id}/restore", "issue": "If the book row is gone or changed (b is None), the mark is still set to 'restored' and its tests are re-published even though the book itself was not brought back. Edge case only."},
+      {"endpoint": "POST .../pdfs/book/{id}/remove", "issue": "The tejas_hc_pdf_removals row is inserted before the book update_one({'removed': False}), and modified_count is not checked. If the book was removed by another path in between, an orphan 'removed' mark is left. Edge case only."},
+      {"endpoint": "restore / items put-back vs add-all", "issue": "Two rules pick the next position. restore and hand put-back use max(position) over active items only; add_all uses max over all items, including removed ones. Positions can tie with removed items; order then falls back to the id tie-break. Cosmetic."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin > High chance > Physics (390px)", "issues": ["The confirm AlertDialog runs edge to edge with no side margin or rounded corners on mobile (it is the shadcn default). Purely cosmetic."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/hc_remove318.py", "/app/backend/tests/hc_remove318_t1.py", "/root/p2/ui318.log", "/root/p2/ui277.log", "/root/p2/ui311t1_hc.log", "/tmp/r318.log", "/tmp/t1.log", "/tmp/w317.log"],
+  "action_items": [
+    "Optional hardening: in remove_pdf, check the book update_one modified_count before or with the mark insert, or insert the mark after it. In restore_pdf, skip re-publishing tests when the book row is not found.",
+    "Optional: after Hatao, withdraw any HC set of the book created after the mark (book_import_id match, status published, created after mark.at) to close the fence/upsert race."
+  ],
+  "critical_code_review_comments": [
+    "hc_pdf.py is clean and small. All writes are revision-checked through HC.claim, which also serialises concurrent presses (verified: two simultaneous Hatao give one 200 and one 409). Every write is audited, nothing is deleted, and _id is only used internally.",
+    "book_imports.control 'remove' is refused only for HC PDFs. Non-HC PDFs keep working (verified).",
+    "high_chance.remove(): the 409 for items with removed_with is correct, and a hand removed:true on such an item is a no-op that keeps the mark (verified)."
+  ],
+  "updated_files": ["/app/backend/tests/hc_remove318_t1.py (new, test-only)"],
+  "success_rate": {"backend": "100% (84/84 + 34/34 + 29/29)", "frontend": "100% (23/23 + 48/48 + 15/15)"},
+  "seed_data_creation": "Only in isolated H.TDB test databases created by the harness (kept and logged in /root/p2/kept_test_dbs.txt). Nothing was written to the preview/live DB.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run suites ONE at a time: cd /app/backend && bash tests/runners/solo.sh python -u tests/hc_remove318.py (84) and tests/hc_remove318_t1.py (34). UI: bash tests/runners/hc_ui_remove318.sh -> /root/p2/ui318.log (23), hc_ui.sh -> ui277.log (48), hc_ui_t1_311.sh -> ui311t1_hc.log (15). Phases after Phase 1 were not tested."
+}

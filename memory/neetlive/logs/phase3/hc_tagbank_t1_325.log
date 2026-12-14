@@ -1,0 +1,9 @@
+START 10:14:02: env MONGO_URL=mongodb://127.0.0.1:1 DB_NAME=dev_dummy python -u tests/hc_tagbank_t1_325.py
+PASS blank Difficulty/topic keeps existing score+tag :: would write (chapter, tag, score)=('Kinematics', 'Projectile', 62)
+PASS duplicate AITS ID rows are noticed (left alone and named, decided by the main agent after T1 325) :: kept {'dup': True} silently (no duplicate count in report)
+PASS only exact-subject rows read :: {}
+PASS missing sheet refused :: Is sheet mein "Question Tags" naam ka panna nahi hai.
+PASS missing column refused :: "Question Tags" mein yeh column nahi mile: Primary topic, Difficulty /100.
+PASS formula topic read as plain cached value (data_only) :: ''
+PASS 60k-row sheet read < 30 s :: 1452 KB, 60000 labels, 3.2s (10 MB cap would be ~5x this)
+TOTAL 7 PASS 7 FAIL 0

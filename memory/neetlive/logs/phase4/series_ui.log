@@ -1,0 +1,31 @@
+START 11:22:35: bash tests/runners/series_ui.sh
+
+===== bridge272.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_ddad4e8e
+TEST DB KEPT: tejas_isolated_book170_ddad4e8e
+
+===== ui272.log =====
+PASS desk: "Poori series" tab: 2 days, 600 marks, 3 students; my pinned row says rank #1 / 3 with 150 marks (equal with arjun; C 140 is #3)
+PASS desk: the board shows names and totals only, no phone number
+PASS desk: search by Rank 1 finds one row
+PASS desk: "Har din" tab is the old list
+PASS desk: owner marks a test account in Students; the row says "Test account"
+PASS desk: and takes it off again
+FAIL desk: no failed call and no server error :: [(503, '/mission/me'), (503, '/mission/me')]
+PASS mob: "Poori series" tab: 2 days, 600 marks, 3 students; my pinned row says rank #1 / 3 with 150 marks (equal with arjun; C 140 is #3)
+PASS mob: the board shows names and totals only, no phone number
+PASS mob Poori series: no horizontal overflow
+PASS mob: search by Rank 1 finds one row
+PASS mob: "Har din" tab is the old list
+PASS mob: owner marks a test account in Students; the row says "Test account"
+PASS mob Students: no horizontal overflow
+PASS mob: and takes it off again
+FAIL mob: no failed call and no server error :: [(503, '/mission/me'), (503, '/mission/me')]
+TOTAL 16 PASS 14 FAIL 2
+UI exit 0
+UIDONE 11:22:56 bridge alive: no

@@ -1,0 +1,161 @@
+START 08:53:46: python -m pytest -q -p no:cacheprovider tests/test_iter136_db_clock_release_isolated.py
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFF........F......                                                  [100%]
+=================================== FAILURES ===================================
+_____________ test_satellite_embargo_db_clock[app+7200-embargoed] ______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+offset = 7200, released = False
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffd31342aad0>
+
+    @pytest.mark.parametrize('offset,released', CASES, ids=[f'app{o:+d}-{"released" if r else "embargoed"}' for o, r in CASES])
+    def test_satellite_embargo_db_clock(offset, released, monkeypatch):
+        monkeypatch.setattr(JB, 'get_object', lambda path: b'%PDF-TEST136')
+        async def go():
+            id, q, led = await completed(comp_delta=(-3600 if released else 3600))
+            jid = 'TEST_J136_' + uuid.uuid4().hex
+            await TDB.tejas_jobs.insert_one({'id': jid, 'kind': 'report', 'user_id': R.STUDENT['id'], 'set_id': 'x', 'status': 'done', 'path': 'TEST/r.pdf',
+                                             'payload': {'attempt_id': id}, 'created_at': time.time(), 'attempts': 1})
+            H.OFFSET[0] = offset
+            out = {}
+            async with client() as c:
+                hist = await c.get('/api/exam-navigation/jee-main/history', headers=S)
+                mt = await c.get('/api/my/tests?tab=completed', headers=S)
+                res = await c.get(f'/api/attempts/{id}/results', headers=S)
+                out['results'] = res
+                out['ai_solutions'] = await c.get(f'/api/attempts/{id}/ai-solutions', headers=S)
+                out['worked_solution'] = await c.get(f'/api/attempts/{id}/solutions/{q[0]["id"]}', headers=S)
+                out['cohort'] = await c.get(f'/api/attempts/{id}/cohort', headers=S)
+                out['air'] = await c.post(f'/api/attempts/{id}/air-scenario', json={'percentile_low': 90.0, 'percentile_high': 95.0}, headers=S)
+                out['journey'] = await c.get(f'/api/attempts/{id}/journey', headers=S)
+                out['ev'] = await c.post(f'/api/attempts/{id}/expected-value', json={'probability': 0.5}, headers=S)
+                out['report_key'] = await c.post(f'/api/attempts/{id}/questions/{q[0]["id"]}/report-wrong', json={'category': 'key', 'context': 'results', 'note': 'TEST'}, headers=S)
+                out['solution_asset'] = await c.get(f'/api/attempts/{id}/questions/{q[0]["id"]}/asset/solution/0', headers=S)
+                out['download'] = await c.get(f'/api/jobs/{jid}/download', headers=S)
+                foreign = {k: (await c.get(u, headers=O)).status_code for k, u in
+                           [('results', f'/api/attempts/{id}/results'), ('cohort', f'/api/attempts/{id}/cohort'), ('journey', f'/api/attempts/{id}/journey'),
+                            ('ai_solutions', f'/api/attempts/{id}/ai-solutions'), ('download', f'/api/jobs/{jid}/download')]}
+            H.OFFSET[0] = 0
+… (317 lines cut) …
+----------------------------- Captured stdout call -----------------------------
+ASSETS {'orig_own_q': 503, 'corrected_alt_q': 503, 'corrected_orig_q_not_in_alt': 404, 'foreign_sv': 404, 'missing_sv': 404, 'other_user_orig': 404, 'legacy_own': 503, 'legacy_foreign_user': 404, 'legacy_foreign_qid': 404, 'legacy_solution_active': 403, 'orig_pack_unchanged': True}
+------------------------------ Captured log call -------------------------------
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+ERROR    tejas.jobs:jobs.py:214 Background job failed (kind=grade)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 114, in run_job
+    a = await get(attempts, j['payload']['attempt_id'])
+                            ~^^^^^^^^^^^
+KeyError: 'payload'
+=============================== warnings summary ===============================
+tests/test_iter136_db_clock_release_isolated.py::test_cron_envelope_header_only_and_malformed
+  /usr/local/lib/python3.11/asyncio/base_events.py:1937: RuntimeWarning: coroutine 'sleep' was never awaited
+    handle = None  # Needed to break cycles when an exception occurs.
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_iter136_db_clock_release_isolated.py::test_satellite_embargo_db_clock[app+7200-embargoed]
+FAILED tests/test_iter136_db_clock_release_isolated.py::test_satellite_embargo_db_clock[app+7200-released]
+FAILED tests/test_iter136_db_clock_release_isolated.py::test_satellite_embargo_db_clock[app-7200-embargoed]
+FAILED tests/test_iter136_db_clock_release_isolated.py::test_satellite_embargo_db_clock[app-7200-released]
+FAILED tests/test_iter136_db_clock_release_isolated.py::test_series_history_and_leaderboard_db_clock[7200]
+FAILED tests/test_iter136_db_clock_release_isolated.py::test_series_history_and_leaderboard_db_clock[-7200]
+FAILED tests/test_iter136_db_clock_release_isolated.py::test_active_labels_catalogues_and_mytests_db_clock[7200]
+FAILED tests/test_iter136_db_clock_release_isolated.py::test_active_labels_catalogues_and_mytests_db_clock[-7200]
+FAILED tests/test_iter136_db_clock_release_isolated.py::test_score_version_and_legacy_asset_lookup
+9 failed, 14 passed, 1 warning in 806.06s (0:13:26)
+
+--- stderr ---

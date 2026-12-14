@@ -1,0 +1,15 @@
+crons:
+  - name: tejas-maintenance
+    description: "NeetLive: finalizes expired attempts and recovers interrupted PDF processing jobs"
+    cron: "*/15 * * * *"
+    endpoint: "{{BASE_URL}}/api/cron/maintenance"
+    method: POST
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    enabled: true
+  - name: seo-indexnow
+    description: "NeetLive: tells Bing (IndexNow) about new or changed NeetLive pages once an hour; preview never sends"
+    cron: "7 * * * *"
+    endpoint: "{{BASE_URL}}/api/cron/indexnow"
+    method: POST
+    # Cron endpoints must ack 2xx immediately; enqueue/background the actual work.
+    enabled: true

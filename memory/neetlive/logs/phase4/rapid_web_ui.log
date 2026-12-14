@@ -1,0 +1,140 @@
+START 11:19:09: bash tests/runners/rapid_web_ui.sh
+
+===== bridge_rf.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_4558fac4
+dropped tejas_isolated_book170_4558fac4
+
+===== rfwarm.log =====
+PASS laptop: signed in, connection warmed after load (dns-prefetch + preconnect to the app server)
+PASS laptop: pointer / finger on Rapid Fire re-warms, fresh tags, no pile-up
+PASS laptop: a second touch within 8 s changes nothing
+PASS laptop: not one request reached the app server (connection only)
+PASS laptop: no page errors
+PASS laptop: signed out, the landing Rapid Fire card is there and was touched
+PASS laptop: signed out, no warm-up (even touching the Rapid Fire card)
+PASS laptop: signed out, not one request to the app server
+PASS iphone: signed in, connection warmed after load (dns-prefetch + preconnect to the app server)
+PASS iphone: pointer / finger on Rapid Fire re-warms, fresh tags, no pile-up
+PASS iphone: a second touch within 8 s changes nothing
+PASS iphone: not one request reached the app server (connection only)
+PASS iphone: no page errors
+PASS iphone: signed out, the landing Rapid Fire card is there and was touched
+PASS iphone: signed out, no warm-up (even touching the Rapid Fire card)
+PASS iphone: signed out, not one request to the app server
+PASS ipad_new: signed in, connection warmed after load (dns-prefetch + preconnect to the app server)
+PASS ipad_new: pointer / finger on Rapid Fire re-warms, fresh tags, no pile-up
+PASS ipad_new: a second touch within 8 s changes nothing
+PASS ipad_new: not one request reached the app server (connection only)
+PASS ipad_new: no page errors
+PASS ipad_new: signed out, the landing Rapid Fire card is there and was touched
+PASS ipad_new: signed out, no warm-up (even touching the Rapid Fire card)
+PASS ipad_new: signed out, not one request to the app server
+PASS android_phone: Android, no warm-up at all
+PASS android_phone: Android, touching Rapid Fire adds nothing
+PASS android_phone: not one request reached the app server (connection only)
+PASS android_phone: no page errors
+PASS android_tab: Android, no warm-up at all
+PASS android_tab: Android, touching Rapid Fire adds nothing
+PASS android_tab: not one request reached the app server (connection only)
+PASS android_tab: no page errors
+PASS sign-out: warmed before signing out
+PASS sign-out: the warm-up tags are gone
+after sign-out the page is at /
+PASS sign-out: same page session kept (no reload) on the landing page
+PASS sign-out: hovering the landing Rapid Fire card afterwards warms nothing
+PASS sign-out: not one request to the app server
+PASS sign-out: no page errors
+TOTAL 38 PASS 38 FAIL 0
+UI exit 0
+UIDONE 11:19:08 bridge alive: no
+
+===== rfweb.log =====
+PASS desk signed out: the header is as before (no Rapid Fire mark)
+PASS desk signed out: landing Rapid Fire card, open without signing in
+PASS desk landing card opens the browser Rapid Fire in the same tab
+PASS desk signed out: no page errors
+PASS desk: header-rapid-fire -> browser Rapid Fire
+PASS desk: bottom-tab-rapid-fire -> browser Rapid Fire
+PASS desk: home-for-you-rapid-fire -> browser Rapid Fire
+PASS desk: the For you item and a header or bottom mark are on Home
+PASS desk: Home Rapid Fire card -> browser Rapid Fire
+PASS desk Home card opens the browser Rapid Fire in the same tab
+PASS desk header-rapid-fire opens the browser Rapid Fire in the same tab
+PASS desk: result "Revise in Rapid Fire" -> browser Rapid Fire
+PASS desk result link opens the browser Rapid Fire in the same tab
+PASS desk: no page errors, no failing website calls
+PASS laptop signed out: the header is as before (no Rapid Fire mark)
+PASS laptop signed out: landing Rapid Fire card, open without signing in
+PASS laptop landing card opens the browser Rapid Fire in the same tab
+PASS laptop signed out: no page errors
+PASS laptop: header-rapid-fire -> browser Rapid Fire
+PASS laptop: bottom-tab-rapid-fire -> browser Rapid Fire
+PASS laptop: home-for-you-rapid-fire -> browser Rapid Fire
+PASS laptop: the For you item and a header or bottom mark are on Home
+PASS laptop: Home Rapid Fire card -> browser Rapid Fire
+PASS laptop Home card opens the browser Rapid Fire in the same tab
+PASS laptop header-rapid-fire opens the browser Rapid Fire in the same tab
+PASS laptop: result "Revise in Rapid Fire" -> browser Rapid Fire
+PASS laptop result link opens the browser Rapid Fire in the same tab
+PASS laptop: no page errors, no failing website calls
+PASS iphone signed out: the header is as before (no Rapid Fire mark)
+PASS iphone signed out: landing Rapid Fire card, open without signing in
+PASS iphone landing: no sideways scroll
+PASS iphone landing card opens the browser Rapid Fire in the same tab
+PASS iphone signed out: no page errors
+PASS iphone: header-rapid-fire -> browser Rapid Fire
+PASS iphone: bottom-tab-rapid-fire -> browser Rapid Fire
+PASS iphone: home-for-you-rapid-fire -> browser Rapid Fire
+PASS iphone: the For you item and a header or bottom mark are on Home
+PASS iphone: Home Rapid Fire card -> browser Rapid Fire
+PASS iphone Home card opens the browser Rapid Fire in the same tab
+PASS iphone bottom-tab-rapid-fire opens the browser Rapid Fire in the same tab
+PASS iphone Home: no sideways scroll
+PASS iphone: result "Revise in Rapid Fire" -> browser Rapid Fire
+PASS iphone result: no sideways scroll
+PASS iphone result link opens the browser Rapid Fire in the same tab
+PASS iphone: no page errors, no failing website calls
+PASS ipad signed out: the header is as before (no Rapid Fire mark)
+PASS ipad signed out: landing Rapid Fire card, open without signing in
+PASS ipad landing card opens the browser Rapid Fire in the same tab
+PASS ipad signed out: no page errors
+PASS ipad: header-rapid-fire -> browser Rapid Fire
+PASS ipad: bottom-tab-rapid-fire -> browser Rapid Fire
+PASS ipad: home-for-you-rapid-fire -> browser Rapid Fire
+PASS ipad: the For you item and a header or bottom mark are on Home
+PASS ipad: Home Rapid Fire card -> browser Rapid Fire
+PASS ipad Home card opens the browser Rapid Fire in the same tab
+PASS ipad header-rapid-fire opens the browser Rapid Fire in the same tab
+PASS ipad: result "Revise in Rapid Fire" -> browser Rapid Fire
+PASS ipad result link opens the browser Rapid Fire in the same tab
+PASS ipad: no page errors, no failing website calls
+PASS android signed out: no Rapid Fire card anywhere (as before)
+PASS android signed out: no page errors
+PASS android: header-rapid-fire Google Play as before
+PASS android: bottom-tab-rapid-fire Google Play as before
+PASS android: home-for-you-rapid-fire Google Play as before
+PASS android: the For you item and a header or bottom mark are on Home
+PASS android: no Rapid Fire card on Home (as before)
+PASS android: tapping bottom-tab-rapid-fire opens Google Play in a new tab, the page stays
+PASS android Home: no sideways scroll
+PASS android: no Rapid Fire link on the result (as before)
+PASS android result: no sideways scroll
+PASS android: no page errors, no failing website calls
+PASS tablet signed out: no Rapid Fire card anywhere (as before)
+PASS tablet signed out: no page errors
+PASS tablet: header-rapid-fire Google Play as before
+PASS tablet: bottom-tab-rapid-fire Google Play as before
+PASS tablet: home-for-you-rapid-fire Google Play as before
+PASS tablet: the For you item and a header or bottom mark are on Home
+PASS tablet: no Rapid Fire card on Home (as before)
+PASS tablet: tapping header-rapid-fire opens Google Play in a new tab, the page stays
+PASS tablet: no Rapid Fire link on the result (as before)
+PASS tablet: no page errors, no failing website calls
+TOTAL 81 PASS 81 FAIL 0
+UI exit 0
+UIDONE 11:20:31 bridge alive: no

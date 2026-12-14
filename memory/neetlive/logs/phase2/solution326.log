@@ -1,0 +1,65 @@
+START 08:52:54: python -u tests/solution326.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_5218b622 leftover []
+PASS which paper: JEE Main kinds map to their switch; AITS, TEST copy, live, competition, bonus and other exams never
+PASS clock: open at 400 with 600 s paper left: sheet 600 s, end time 1600 (paper clock stopped)
+PASS clock: close after 120 s: 120 s used, end time 520 + 600 = 1120 (the unused 480 s given back)
+PASS clock: only 100 s of the 2 h total left: sheet 100 s and the paper ends with it (end time 500)
+PASS clock: a question whose 10 minutes are used up, a seen question, or no total left: refused
+PASS untimed (Mistake retry): no clock
+PASS has a solution: written, pictures or saved AI; a key-only question has none
+PASS mark only: same answer and confidence
+PASS student signup (isolated)
+PASS test account signup (isolated)
+PASS owner marks the second student as a test account
+PASS the start reply itself carries the Solution block (the button shows as the paper opens, owner 5 Dec): offered, every question has its solution
+PASS starting the same paper again (resume) also carries the block
+PASS nothing saved by the owner: every type counts as Everyone (owner's decision, 4 Dec), the paper offers Solution
+PASS the owner saves Off for one type: his choice wins for that type only, the rest stay Everyone
+PASS saved Off: the paper says no Solution, reason switch_off
+PASS open with the switch Off: 403 switch_off, Hinglish sentence, end time and server_now
+PASS owner: Student Choice + High Chance switch -> test accounts only
+PASS a normal student still sees no Solution (switch on test accounts only)
+PASS the test account sees Solution: per question has / locked / time used, 10 minutes each, total = 5 h - paper time
+PASS answer save receipt carries the end time
+OPEN {'deadline': 1796807458.35, 'server_now': 1796806378.536} B {'question_id': '90938062-5a4a-5be8-b21d-0ed5aa6f20cc', 'opened_at': 1796806378.536, 'until': 1796806978.536, 'question_left': 600.0, 'paper_left': 479.8139998912811, 'ends_paper': False}
+PASS open Q1: its solution (answer + its solution page picture), Q1 locked, end time moved by the whole sheet (paper clock stopped)
+PASS the same request key again: the same open sheet, nothing moves (duplicate)
+PASS a second solution while one is open: 409 solution_open naming the open one
+PASS while a solution is open no answer changes (Q2 new answer, Q1 change): 409 solution_open
+PASS still works while open: Mark for review (mark-only save) and question open (visit, with end time)
+PASS pictures and content: only the open question's, through the private picture route
+PASS close: the unused time comes back (end time = close time + paper time left at open), seconds counted
+PASS close again: nothing to close, no error
+PASS after the solution: Q1 answer stays (409 answer_locked), its Mark for review still changes
+PASS other questions answer normally again
+PASS a question whose solution was seen and closed: it does not open again in this test (409 already_seen)
+PASS a question whose 10 minutes are used: 409 question_time_over
+PASS 30 s of the total left: the sheet gets 30 s and the paper ends with it (end time = sheet end)
+PASS total used up: the paper submitted by itself at that moment (time_limit)
+SEEN {'count': 2, 'seconds': 601.3, 'solution_time_over': True} [(True, 1.3), (False, 600), (True, 0.0)]
+PASS result: "solution time over" mark, 2 solutions seen, seconds per question
+PASS result: the locked Q1 answer is the one saved before the solution (A, marked wrong; the key is B)
+PASS after submit: 409 submitted
+PASS automatic submit before the real end time: refused 409 not_yet_ended with the end time
+PASS switch Off while a solution is open: it closes on the next read and its unused time comes back
+PASS that close is written down as switch_off
+PASS an old phone submitting at an old end time (no auto mark): refused not_yet_ended with the real end time
+PASS a normal submit works as before
+PASS during the get-ready minute: 409 not_ready
+RETRY 200 {'minutes': 0, 'correct': 4, 'wrong': -1, 'skipped': 0, 'navigation': 'free', 'numeric_policy': 'integer_exact', 'solution_release': 'after_submit', 'numeric_rule': 'Exact integer value; signs, Unicode minus and leading zeros accepted; up to 20 digits. No decimals or rounding.'} 2
+PASS a Mistake retry starts clean: nothing of the first paper's solutions carried over
+PASS Mistake retry (untimed): the solution simply opens, no clock, answer locked
+PASS Mistake retry: close counts the seconds
+OWNER {'opens_today': 4, 'opens_total': 4} [{'question_id': '90938062-5a4a-5be8-b21d-0ed5aa6f20cc', 'set_id': 'd5d376b6-6af9-55ac-93d2-2090ba7db545', 'title': 'High chance · Physics · 3 Q · 9 Dec', 'number': 1, 'opens': 2}, {'question_id': '5197d155-0237-5573-a090-1158bcd7a5d1', 'set_id': 'd5d376b6-6af9-55ac-93d2-2090ba7db545', 'title': 'High chance · Physics · 3 Q · 9 Dec', 'number': 3, 'opens': 1}]
+PASS owner page: every kind with its sentence and state, opens today and total, most opened questions
+PASS owner switches: stale page 409, unknown kind 422, a student 401/403
+PASS switches written in the audit trail
+PASS no real DB handle touched
+TOTAL 51 PASS 51 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

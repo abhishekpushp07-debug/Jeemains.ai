@@ -1,0 +1,25 @@
+START 09:53:27: python -u tests/master_jee_series_iso181.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS JEE series type opens in Master
+PASS both PDF papers listed, waiting for numerical answers to be confirmed
+PASS paper with things to fix cannot take a day 409
+PASS after Fix both papers can take a day
+PASS Give a day builds the JEE paper privately for that day
+PASS it keeps the JEE times 12:01 AM / 8:59 PM / 11:59 PM
+FAIL Fill days in order puts the next paper on the first free day (9 Dec) :: (200, '{"data":{"placed":1,"message":"1 paper given days in order."},"error":null,"meta":{"api_version":"1","request_id":"2dd40069-5988-4521-bbcc-0935147b6835"}}')
+FAIL Master day list shows both days :: {'2026-12-10': 'Mock 2', '2026-12-11': 'Mock 1'}
+FAIL the older series endpoint agrees :: ['2026-12-10', '2026-12-11']
+PASS students do not see the paper before its day
+PASS student cannot start it before its day
+PASS free a future day: paper returns to the list, stays hidden
+PASS paper without a day is not startable
+FAIL built paper takes a new day :: (409, '{"data":null,"error":{"code":"http_409","message":"2026-12-10 already has a paper. Remove it first."},"meta":{"api_version":"1","request_id":"5f943648-41ad-412d-a3e9-aa3b37048d3d"}}')
+PASS day outside 9 Dec - 27 Jan refused 422
+PASS Free all future days
+PASS no AI calls in whole run
+TOTAL 17 PASS 13 FAIL 4
+dropped tejas_isolated_book170_a9fa5965

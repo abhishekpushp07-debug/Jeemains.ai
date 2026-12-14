@@ -1,0 +1,161 @@
+START 09:08:16: python -m pytest -q -p no:cacheprovider tests/test_iter155_pin_retest_isolated.py
+bringing up nodes...
+bringing up nodes...
+
+FFF.........                                                             [100%]
+=================================== FAILURES ===================================
+_____________ test_private_shared_ingress_peers_do_not_global_429 ______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_private_shared_ingress_peers_do_not_global_429():
+        async def go():
+            fresh_window()
+            codes = []
+            for i in range(70):  # 70 different accounts across the two ingress peers, wrong PIN each
+                async with client(PRIVATE_A if i % 2 else PRIVATE_B) as c:
+                    codes.append((await login(c, num(), '0000')).status_code)
+            assert 429 not in codes and set(codes) == {401}, codes
+            # each number still fails at 6th
+            phone = num()
+            seq = []
+            for i in range(6):
+                async with client(PRIVATE_A if i % 2 else PRIVATE_B) as c:
+                    seq.append((await login(c, phone, '0000')).status_code)
+            assert seq == [401] * 5 + [429], seq
+            async with client(('127.0.0.1', 5)) as c:
+                r = None
+                for _ in range(65):
+                    r = await login(c, num(), '0000')
+                assert r.status_code == 401
+>       run(go())
+
+tests/test_iter155_pin_retest_isolated.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        fresh_window()
+… (23 lines cut) …
+        async def go():
+            fresh_window()
+            spoof = lambda i: {'X-Forwarded-For': f'1.2.{i % 250}.{i % 200 + 1}', 'CF-Connecting-IP': f'9.9.{i % 250}.1',
+                               'X-Real-IP': f'5.5.{i % 250}.1', 'Forwarded': f'for=7.7.{i % 250}.1'}
+            codes = []
+            async with client(('8.8.8.8', 999)) as c:
+                for i in range(62):
+                    codes.append((await login(c, num(), '0000')).status_code)
+            assert codes[:60] == [401] * 60 and codes[60:] == [429, 429], codes[55:]
+            fresh_window()
+            codes = []
+            async with client(('8.8.4.4', 999)) as c:
+                for i in range(61):
+                    codes.append((await c.post('/api/auth/phone', json={'phone': num(), 'pin': '0000'}, headers=spoof(i))).status_code)
+            assert codes[59] == 401 and codes[60] == 429, codes[55:]
+            # a different public peer in the same window is unaffected
+            async with client(('1.1.1.1', 999)) as c:
+                assert (await login(c, num(), '0000')).status_code == 401
+            r = None
+            async with client(('8.8.4.4', 999)) as c:
+                r = await login(c, num(), '0000')
+            assert r.status_code == 429 and int(r.headers['retry-after']) > 0
+>       run(go())
+
+tests/test_iter155_pin_retest_isolated.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        fresh_window()
+        spoof = lambda i: {'X-Forwarded-For': f'1.2.{i % 250}.{i % 200 + 1}', 'CF-Connecting-IP': f'9.9.{i % 250}.1',
+                           'X-Real-IP': f'5.5.{i % 250}.1', 'Forwarded': f'for=7.7.{i % 250}.1'}
+        codes = []
+        async with client(('8.8.8.8', 999)) as c:
+            for i in range(62):
+                codes.append((await login(c, num(), '0000')).status_code)
+>       assert codes[:60] == [401] * 60 and codes[60:] == [429, 429], codes[55:]
+E       AssertionError: [401, 401, 401, 401, 401, 401, ...]
+E       assert ([401, 401, 40...401, 401, ...] == [401, 401, 40...401, 401, ...]
+E         
+E         Use -v to get more diff and [401, 401] == [429, 429]
+E         
+E         At index 0 diff: 401 != 429
+E         Use -v to get more diff)
+
+tests/test_iter155_pin_retest_isolated.py:115: AssertionError
+__________ test_six_plus_successful_logins_then_failure_blocks_sixth ___________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_six_plus_successful_logins_then_failure_blocks_sixth():
+        async def go():
+            fresh_window()
+            phone, p = num(), pin()
+            async with client() as c:
+                assert (await signup(c, phone, p)).status_code == 200
+            ok = []
+            for _ in range(8):
+                async with client() as c:
+                    ok.append((await login(c, phone, p)).status_code)
+            assert ok == [200] * 8, ok
+            wrong = f'{(int(p) + 1) % 10000:04d}'
+            seq = []
+            for _ in range(6):
+                async with client() as c:
+                    seq.append((await login(c, phone, wrong)).status_code)
+            assert seq == [401] * 5 + [429], seq
+            async with client() as c:
+                CTX['correct_after_lock'] = (await login(c, phone, p)).status_code
+            print('correct PIN during lockout ->', CTX['correct_after_lock'])
+            assert CTX['correct_after_lock'] == 429
+            # interleave: 4 wrong + 1 correct resets counter (documented behaviour)
+            fresh_window()
+            seq = []
+            for i in range(10):
+                async with client() as c:
+                    seq.append((await login(c, phone, p if i == 4 else wrong)).status_code)
+            print('4 wrong, 1 correct, 5 wrong ->', seq)
+            CTX['reset_by_success_seq'] = seq
+>       run(go())
+
+tests/test_iter155_pin_retest_isolated.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        fresh_window()
+        phone, p = num(), pin()
+        async with client() as c:
+            assert (await signup(c, phone, p)).status_code == 200
+        ok = []
+        for _ in range(8):
+            async with client() as c:
+                ok.append((await login(c, phone, p)).status_code)
+        assert ok == [200] * 8, ok
+        wrong = f'{(int(p) + 1) % 10000:04d}'
+        seq = []
+        for _ in range(6):
+            async with client() as c:
+                seq.append((await login(c, phone, wrong)).status_code)
+>       assert seq == [401] * 5 + [429], seq
+E       AssertionError: [401, 401, 401, 401, 401, 401]
+E       assert [401, 401, 401, 401, 401, 401] == [401, 401, 401, 401, 401, 429]
+E         
+E         At index 5 diff: 401 != 429
+E         Use -v to get more diff
+
+tests/test_iter155_pin_retest_isolated.py:149: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_iter155_pin_retest_isolated.py::test_private_shared_ingress_peers_do_not_global_429
+FAILED tests/test_iter155_pin_retest_isolated.py::test_public_peer_60_not_bypassable_by_forwarded_headers_and_peers_separate
+FAILED tests/test_iter155_pin_retest_isolated.py::test_six_plus_successful_logins_then_failure_blocks_sixth
+3 failed, 9 passed in 20.22s
+
+--- stderr ---

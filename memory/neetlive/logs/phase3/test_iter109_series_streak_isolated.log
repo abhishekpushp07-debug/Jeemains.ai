@@ -1,0 +1,161 @@
+START 10:06:47: python -m pytest -q -p no:cacheprovider -n0 tests/test_iter109_series_streak_isolated.py
+.FFFFFFFFFFFFF.                                                          [100%]
+=================================== FAILURES ===================================
+_____________________________ test_prelaunch_zeros _____________________________
+
+    def test_prelaunch_zeros():
+        seed('TEST_U_pre', [])
+        r = streak('TEST_U_pre', ist('2026-11-20', 10)); j = r.j
+        assert r.status_code == 200 and j['user_id'] == 'TEST_U_pre' and j['stage'] == 'prelaunch'
+        assert (j['completed_count'], j['current_streak'], j['best_streak']) == (0, 0, 0)
+>       assert len(j['days']) == 62 and all(x['state'] == 'upcoming' for x in j['days']) and j['today_state'] is None
+E       AssertionError: assert (50 == 62)
+E        +  where 50 = len([{'day': 1, 'date': '2026-12-09', 'state': 'upcoming', 'attempt_id': None}, {'day': 2, 'date': '2026-12-10', 'state': ...tate': 'upcoming', 'attempt_id': None}, {'day': 6, 'date': '2026-12-14', 'state': 'upcoming', 'attempt_id': None}, ...])
+
+tests/test_iter109_series_streak_isolated.py:70: AssertionError
+________________________ test_first_day_and_today_grace ________________________
+
+    def test_first_day_and_today_grace():
+        seed('TEST_U_first', [att('TEST_U_first', d(0), 11)])
+        j = streak('TEST_U_first', ist(d(0), 12)).j
+>       assert (j['completed_count'], j['current_streak'], j['today_state']) == (1, 1, 'completed')
+E       AssertionError: assert (0, 0, None) == (1, 1, 'completed')
+E         
+E         At index 0 diff: 0 != 1
+E         Use -v to get more diff
+
+tests/test_iter109_series_streak_isolated.py:77: AssertionError
+___________________________ test_consecutive_cups[7] ___________________________
+
+n = 7
+
+    @pytest.mark.parametrize('n', [7, 15, 30, 45, 62])
+    def test_consecutive_cups(n):
+        u = f'TEST_U_c{n}'
+        seed(u, [att(u, d(i)) for i in range(n)])
+        j = streak(u, ist('2027-02-05', 10) if n == 62 else ist(d(n - 1), 20)).j
+>       assert j['completed_count'] == n and j['best_streak'] == n and j['current_streak'] == n
+E       assert (0 == 7)
+
+tests/test_iter109_series_streak_isolated.py:89: AssertionError
+… (33 lines cut) …
+        seed(u, [att(u, d(i)) for i in range(n)])
+        j = streak(u, ist('2027-02-05', 10) if n == 62 else ist(d(n - 1), 20)).j
+>       assert j['completed_count'] == n and j['best_streak'] == n and j['current_streak'] == n
+E       assert (37 == 45)
+
+tests/test_iter109_series_streak_isolated.py:89: AssertionError
+__________________________ test_consecutive_cups[62] ___________________________
+
+n = 62
+
+    @pytest.mark.parametrize('n', [7, 15, 30, 45, 62])
+    def test_consecutive_cups(n):
+        u = f'TEST_U_c{n}'
+        seed(u, [att(u, d(i)) for i in range(n)])
+        j = streak(u, ist('2027-02-05', 10) if n == 62 else ist(d(n - 1), 20)).j
+>       assert j['completed_count'] == n and j['best_streak'] == n and j['current_streak'] == n
+E       assert (50 == 62)
+
+tests/test_iter109_series_streak_isolated.py:89: AssertionError
+____________________ test_scattered_total_does_not_earn_cup ____________________
+
+    def test_scattered_total_does_not_earn_cup():
+        u = 'TEST_U_scatter'
+        seed(u, [att(u, d(i)) for i in range(0, 62, 2)])  # 31 alternate days
+        j = streak(u, ist('2027-02-02', 10)).j
+>       assert j['completed_count'] == 31 and j['best_streak'] == 1 and not any(m['earned'] for m in j['milestones'])
+E       assert (25 == 31)
+
+tests/test_iter109_series_streak_isolated.py:99: AssertionError
+_______________________ test_break_restart_best_persists _______________________
+
+    def test_break_restart_best_persists():
+        u = 'TEST_U_break'
+        seed(u, [att(u, d(i)) for i in range(8)] + [att(u, d(i)) for i in range(10, 13)])
+        j = streak(u, ist(d(12), 21)).j
+>       assert (j['completed_count'], j['current_streak'], j['best_streak']) == (11, 3, 8)
+E       assert (3, 3, 3) == (11, 3, 8)
+E         
+E         At index 0 diff: 3 != 11
+E         Use -v to get more diff
+
+tests/test_iter109_series_streak_isolated.py:107: AssertionError
+___________________ test_month_boundaries_and_end_preserved ____________________
+
+    def test_month_boundaries_and_end_preserved():
+        u = 'TEST_U_bound'
+        seed(u, [att(u, x) for x in ('2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02')])
+        j = streak(u, ist('2027-01-02', 15)).j
+        assert j['current_streak'] == 4
+        u2 = 'TEST_U_end'
+        seed(u2, [att(u2, x) for x in ('2027-01-29', '2027-01-30', '2027-01-31')])
+        j = streak(u2, ist('2027-02-01', 0, 5)).j
+>       assert j['stage'] == 'finished' and j['current_streak'] == 3 and j['best_streak'] == 3
+E       AssertionError: assert ('finished' == 'finished'
+E         
+E           finished and 0 == 3)
+
+tests/test_iter109_series_streak_isolated.py:119: AssertionError
+__________________________ test_exclusions_and_dedup ___________________________
+
+    def test_exclusions_and_dedup():
+        u = 'TEST_U_excl'
+        docs = [att(u, d(0), 10), att(u, d(0), 14),  # duplicate same date -> 1
+                att(u, d(1), mode='practice'), att(u, d(2), mode='retry', parent_attempt='X'),
+                att(u, d(3), mode='preview'), att(u, d(4), parent_attempt='TEST_parent'),
+                att(u, d(5), submitted_at=ist(d(5), 0, 0, 30)),  # before 00:01
+                att(u, d(6), submitted_at=ist(d(7), 0, 10)),  # after close (archive)
+                att(u, '2026-11-30'), att(u, '2027-02-01'), att(u, d(11), series_date='2026-12-1'), att(u, d(11), series_date='garbage'),
+                att(u, d(8), series_id='other-series'), att('TEST_U_other', d(9)),
+                att(u, d(10), status='abandoned')]
+        seed(u, docs); H.USERS['TEST_U_other'] = dict(H.USERS[u], id='TEST_U_other')
+        j = streak(u, ist(d(12), 10)).j
+>       assert j['completed_count'] == 1 and j['days'][0]['state'] == 'completed', [x for x in j['days'] if x['state'] == 'completed']
+E       AssertionError: []
+E       assert (0 == 1)
+
+tests/test_iter109_series_streak_isolated.py:136: AssertionError
+______________________ test_future_submission_not_counted ______________________
+
+    def test_future_submission_not_counted():
+        u = 'TEST_U_future'
+        seed(u, [att(u, d(3), 18)])
+        j = streak(u, ist(d(3), 12)).j  # submitted_at in future relative to clock
+>       assert j['completed_count'] == 0 and j['days'][3]['state'] == 'today'
+E       AssertionError: assert (0 == 0 and 'upcoming' == 'today'
+E         
+E         - today
+E         + upcoming)
+
+tests/test_iter109_series_streak_isolated.py:146: AssertionError
+_____________________ test_time_limit_pending_in_progress ______________________
+
+    def test_time_limit_pending_in_progress():
+        u = 'TEST_U_tl'
+        seed(u, [att(u, d(0), reason='time_limit', submitted_at=ist(d(0), 23, 59)),
+                 att(u, d(1), status='active', submitted_at=None, deadline=ist(d(1), 13)),
+                 att(u, d(2), status='active', submitted_at=None, deadline=ist(d(2), 23, 0))])
+        j = streak(u, ist(d(2), 15)).j
+>       assert j['days'][0]['state'] == 'completed'
+E       AssertionError: assert 'upcoming' == 'completed'
+E         
+E         - completed
+E         + upcoming
+
+tests/test_iter109_series_streak_isolated.py:155: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_iter109_series_streak_isolated.py::test_prelaunch_zeros - A...
+FAILED tests/test_iter109_series_streak_isolated.py::test_first_day_and_today_grace
+FAILED tests/test_iter109_series_streak_isolated.py::test_consecutive_cups[7]
+FAILED tests/test_iter109_series_streak_isolated.py::test_consecutive_cups[15]
+FAILED tests/test_iter109_series_streak_isolated.py::test_consecutive_cups[30]
+FAILED tests/test_iter109_series_streak_isolated.py::test_consecutive_cups[45]
+FAILED tests/test_iter109_series_streak_isolated.py::test_consecutive_cups[62]
+FAILED tests/test_iter109_series_streak_isolated.py::test_scattered_total_does_not_earn_cup
+FAILED tests/test_iter109_series_streak_isolated.py::test_break_restart_best_persists
+FAILED tests/test_iter109_series_streak_isolated.py::test_month_boundaries_and_end_preserved
+FAILED tests/test_iter109_series_streak_isolated.py::test_exclusions_and_dedup
+FAILED tests/test_iter109_series_streak_isolated.py::test_future_submission_not_counted
+FAILED tests/test_iter109_series_streak_isolated.py::test_time_limit_pending_in_progress
+13 failed, 2 passed in 2.23s

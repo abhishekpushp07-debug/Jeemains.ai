@@ -1,0 +1,38 @@
+START 14:27:15: python -u tests/storage_book229.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. before: the screen shows what live shows (0 % in Supabase, waiting)
+PASS A. one check of Supabase wakes the book that waited 85 times
+PASS A. the same PDF is recognised in Supabase: not one piece is sent, no new upload is started
+PASS A. the book has its original in Supabase; wait and old place are gone; parts removed
+PASS A. the book is read and its mock is ready
+PASS A. Machine: nothing waits for Supabase any more
+PASS B. another file at the path: replaced by the new PDF byte for byte, each piece sent once
+PASS B. the book is read, nothing waited
+Supabase miss (file waits): Supabase big-file upload stopped at 0 of 7345945 bytes (500).
+Waiting for Supabase (kind=book_step, job=book_step-59622acd-9100-53e2-be7b-385aa90ef5bd:1, next in 30s): Supabase abhi file nahi le raha. Kaam ruka hai, file surakshit hai; Supabase lautte hi apne aap aage chalega. Wajah: Supabase big-file upload stopped at 0 of 7345945 bytes (500).
+PASS C. try 1: the book waits (not failed); its place and one stall are saved
+PASS C. try 2: the PDF goes in ONE request, is saved exactly and the book is read
+PASS C. the half upload was tried once more before the second route (no new upload started)
+Supabase miss (file waits): Supabase big-file upload stopped at 0 of 7345946 bytes (500).
+Waiting for Supabase (kind=book_step, job=book_step-657a9fde-dbdd-5781-b10c-426944722e60:1, next in 30s): Supabase abhi file nahi le raha. Kaam ruka hai, file surakshit hai; Supabase lautte hi apne aap aage chalega. Wajah: Supabase big-file upload stopped at 0 of 7345946 bytes (500).
+Supabase miss (file waits): Supabase did not save the file in one request (500): one request refused
+Waiting for Supabase (kind=book_step, job=book_step-657a9fde-dbdd-5781-b10c-426944722e60:1, next in 60s): Supabase abhi file nahi le raha. Kaam ruka hai, file surakshit hai; Supabase lautte hi apne aap aage chalega. Wajah: Supabase did not save the file in one request (500): one request refused
+PASS D. tries 1 and 2: the book waits, two stalls saved, it is not called stuck yet
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file in one request (500): one request refused
+One file is stuck (kind=book_step, job=book_step-657a9fde-dbdd-5781-b10c-426944722e60:1, next in 900s): Yeh file Supabase mein nahi ja rahi (atki hai). File surakshit hai aur baaki kitaabein chal rahi hain. Wajah: Supabase did not save the file in one request (500): one request refused
+PASS D. try 3: only this PDF is stuck; it says why with Supabase's code and what happens next
+PASS D. its job tries again by itself in 15 minutes and kept all its tries
+PASS D. Supabase is NOT rested for everyone
+PASS D. another book uploaded meanwhile is saved and read (the queue is not blocked)
+PASS D. the list shows it as stuck with Dobara chalao; it is no longer counted as busy
+PASS D. Machine: listed under stuck files, not under waiting for Supabase
+PASS D. "Supabase is back" does not wake the stuck PDF (it keeps its 15 minutes)
+PASS D. route back + Dobara chalao: saved exactly, read, nothing left waiting
+PASS D. the list no longer calls it stuck
+PASS nothing at all went to Emergent storage
+dropped tejas_isolated_book170_743c437c
+TOTAL 22 PASS 22 FAIL 0

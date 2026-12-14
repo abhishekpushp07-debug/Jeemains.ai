@@ -1,0 +1,121 @@
+START 10:54:31: bash tests/runners/jl_ui.sh
+
+===== bridge242.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_6b8a3d70
+dropped tejas_isolated_book170_6b8a3d70
+
+===== iosj.log =====
+engine: WebKit 27.2
+PASS iphone15 landing opens
+PASS iphone15 landing: no sideways scroll
+PASS iphone15 login opens
+PASS iphone15 login: no sideways scroll
+PASS iphone15 login: phone opens the phone keypad, PIN the number keypad and stays hidden
+PASS iphone15 login: typing works in both fields (nothing sent)
+PASS iphone15 sign-up opens
+PASS iphone15 sign-up: no sideways scroll
+PASS iphone15 free mock tests opens
+PASS iphone15 free mock tests: no sideways scroll
+PASS iphone15 AITS opens
+PASS iphone15 AITS: no sideways scroll
+PASS iphone15 signed out: no page errors, no failing website calls
+PASS iphone15 paper: Start -> Get Ready -> Begin opens the player
+PASS iphone15 paper: tapping option A selects it
+PASS iphone15 player: no sideways scroll
+PASS iphone15 paper: after a reload the answer is still A (saved by the server)
+PASS iphone15 paper: submit -> result with a score
+PASS iphone15 result: "Revise in Rapid Fire" is there
+PASS iphone15 result: no sideways scroll
+PASS iphone15 result: solutions open
+PASS iphone15 solutions: no sideways scroll
+PASS iphone15 paper journey: no page errors, no failing website calls
+PASS iphone_se landing opens
+PASS iphone_se landing: no sideways scroll
+PASS iphone_se login opens
+PASS iphone_se login: no sideways scroll
+PASS iphone_se login: phone opens the phone keypad, PIN the number keypad and stays hidden
+PASS iphone_se login: typing works in both fields (nothing sent)
+PASS iphone_se sign-up opens
+PASS iphone_se sign-up: no sideways scroll
+PASS iphone_se free mock tests opens
+PASS iphone_se free mock tests: no sideways scroll
+PASS iphone_se AITS opens
+PASS iphone_se AITS: no sideways scroll
+PASS iphone_se signed out: no page errors, no failing website calls
+PASS iphone_se paper: Start -> Get Ready -> Begin opens the player
+PASS iphone_se paper: tapping option A selects it
+PASS iphone_se player: no sideways scroll
+PASS iphone_se paper: after a reload the answer is still A (saved by the server)
+PASS iphone_se paper: submit -> result with a score
+PASS iphone_se result: "Revise in Rapid Fire" is there
+PASS iphone_se result: no sideways scroll
+PASS iphone_se result: solutions open
+PASS iphone_se solutions: no sideways scroll
+PASS iphone_se paper journey: no page errors, no failing website calls
+PASS ipad_new landing opens
+PASS ipad_new login opens
+PASS ipad_new login: phone opens the phone keypad, PIN the number keypad and stays hidden
+PASS ipad_new login: typing works in both fields (nothing sent)
+PASS ipad_new sign-up opens
+PASS ipad_new free mock tests opens
+PASS ipad_new AITS opens
+PASS ipad_new signed out: no page errors, no failing website calls
+PASS ipad_new paper: Start -> Get Ready -> Begin opens the player
+FAIL ipad_new paper: tapping option A selects it :: 
+FAIL ipad_new paper: after a reload the answer is still A (saved by the server) :: 
+PASS ipad_new paper: submit -> result with a score
+PASS ipad_new result: "Revise in Rapid Fire" is there
+PASS ipad_new result: solutions open
+PASS ipad_new paper journey: no page errors, no failing website calls
+PASS mac_safari landing opens
+PASS mac_safari login opens
+PASS mac_safari login: phone opens the phone keypad, PIN the number keypad and stays hidden
+PASS mac_safari login: typing works in both fields (nothing sent)
+PASS mac_safari sign-up opens
+PASS mac_safari free mock tests opens
+PASS mac_safari AITS opens
+PASS mac_safari signed out: no page errors, no failing website calls
+PASS mac_safari paper: Start -> Get Ready -> Begin opens the player
+PASS mac_safari paper: tapping option A selects it
+PASS mac_safari paper: after a reload the answer is still A (saved by the server)
+PASS mac_safari paper: submit -> result with a score
+PASS mac_safari result: "Revise in Rapid Fire" is there
+PASS mac_safari result: solutions open
+PASS mac_safari paper journey: no page errors, no failing website calls
+TOTAL 76 PASS 74 FAIL 2
+UI exit 0
+dropped tejas_isolated_book170_0a9aa837 still there: False
+UIDONE 10:54:31 bridge alive: no
+
+===== ui242.log =====
+FAIL jl.js: the snippet loads it from the collector (request seen, blocked here) :: []
+FAIL jl.init with the public key and endpoint :: []
+PASS sign-up: four update boxes, none ticked
+PASS sign-up: analytics notice under the form
+FAIL after sign-up: jl.identify(user id), never the phone :: []
+PASS sign-up saved WhatsApp granted, others unknown
+FAIL rank tool open is forwarded as rank_tool_opened {tool} :: []
+PASS page_open is not forwarded (jl.js counts pages itself)
+PASS privacy page: analytics notice
+PASS profile: invite link from JLive Command
+PASS profile: WhatsApp share carries the message and link
+PASS profile: Share usage analytics on by default
+PASS profile: WhatsApp updates shows On (from sign-up)
+FAIL WhatsApp share -> share_sheet_opened {target whatsapp, from profile} :: []
+FAIL analytics Off: saved, jl.optOut, jl_optout=1 :: {'analytics': False, 'consent': {'whatsapp': {'status': 'granted', 'at': '2026-12-09T10:54:41Z', 'source': 'website'}, 'sms': {'status': 'unknown', 'at': None, 'source': 'website'}, 'call': {'status': 'unknown', 'at': None, 'source': 'website'}, 'email': {'status': 'unknown', 'at': None, 'source': 'website'}}}
+FAIL analytics On again: jl.optIn, jl_optout=0 :: 
+PASS consent toggles: SMS granted, WhatsApp denied
+FAIL sign out: jl.reset :: 
+FAIL desk: no 5xx and no page errors :: ([(503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta')], [])
+FAIL returning student: session restore calls jl.identify(id) :: []
+PASS session user carries his analytics choice
+FAIL turned Off on another device: jl.optOut at restore, no identify :: 
+PASS staff session: never identified to JLive Command
+PASS mob profile: no horizontal overflow
+PASS mob signup: no horizontal overflow
+TOTAL 25 PASS 14 FAIL 11

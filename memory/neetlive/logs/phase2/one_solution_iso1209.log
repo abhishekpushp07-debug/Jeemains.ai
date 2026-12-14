@@ -1,0 +1,41 @@
+START 08:49:43: python -u tests/one_solution_iso1209.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_dddf3fe0 leftover []
+PASS SEO PYQ pages on for the test paper
+PASS own(): written solution counts
+PASS own(): solution picture counts
+PASS own(): nothing of its own -> no
+PASS own(): answer-key-only book never counts
+PASS own(): the solution picture text counts (same rule as the manual solver)
+PASS owner screen: Off at first
+PASS audit: result page place counts the 2 questions with both (written + picture)
+PASS audit: PYQ pages place counts the same 2
+PASS audit: examples name the paper and question
+PASS student cannot read or flip the switch
+PASS visitor cannot read or flip the switch
+PASS switch takes only true/false
+PASS Off: PYQ page keeps the AI steps on every question
+PASS Off: live Solution content keeps the AI solution
+PASS Off: result page lists every question
+PASS owner turns it On
+PASS On: result page leaves out the AI solution where the question has its own
+PASS On: live Solution content drops the AI solution of an own-solution question
+PASS On: its written solution stays
+PASS On: a question without its own keeps the AI solution
+PASS On: answer-key-only book keeps the AI solution
+PASS On: PYQ page drops the AI steps of the written-solution question and shows its own
+PASS On: PYQ page keeps the solution picture of the picture question
+PASS On: PYQ page keeps AI steps where there is no own solution
+PASS the AI solutions are never deleted
+PASS the AI readings are never deleted
+PASS Off again: everything as before
+PASS Off again: PYQ page shows the AI steps again
+PASS every flip is audited
+PASS switch stored with who and when
+TOTAL 31 PASS 31 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

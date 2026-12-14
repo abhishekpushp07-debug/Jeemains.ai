@@ -1,0 +1,94 @@
+START 09:44:18: python -u tests/book_publishing_ext170.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+ROLEWORD Answers must be marked on the OMR sheet. published [] [('instructions', 0), ('question', 1), ('question', 2), ('question', 3)]
+PASS instruction sentence 'Answers must be marked on the ': clean mock publishes with question regions
+PASS instruction sentence 'Answers must be marked on the ': never publishes mis-roled content (fail-closed)
+ROLEWORD Solutions to all questions are given at the end. published [] [('instructions', 0), ('question', 1), ('question', 2), ('question', 3)]
+PASS instruction sentence 'Solutions to all questions are': clean mock publishes with question regions
+PASS instruction sentence 'Solutions to all questions are': never publishes mis-roled content (fail-closed)
+SPARSE inside Mock 5 {'Mock 1': 'published', 'Mock 2': 'published', 'Mock 3': 'published', 'Mock 4': 'published', 'Mock 5': 'held', 'Mock 6': 'published', 'Mock 7': 'published', 'Mock 8': 'published', 'Mock 9': 'published', 'Mock 10': 'published'} [['Unmapped pages in or beside this mock’s source ranges need review: 16']]
+PASS sparse page inside Mock 5: held only ['Mock 5'] (held=['Mock 5'])
+PASS sparse page inside Mock 5: >=8 other clean mocks published
+SPARSE between Mock 4 key and Mock 5 heading {'Mock 1': 'published', 'Mock 2': 'published', 'Mock 3': 'published', 'Mock 4': 'held', 'Mock 5': 'held', 'Mock 6': 'published', 'Mock 7': 'published', 'Mock 8': 'published', 'Mock 9': 'published', 'Mock 10': 'published'} [['Unmapped pages in or beside this mock’s source ranges need review: 14'], ['Unmapped pages in or beside this mock’s source ranges need review: 14']]
+PASS sparse page between Mock 4 key and Mock 5 heading: held only ['Mock 4', 'Mock 5'] (held=['Mock 4', 'Mock 5'])
+PASS sparse page between Mock 4 key and Mock 5 heading: >=8 other clean mocks published
+CONSOLIDATED {'Mock 1': ('held', ['Page 6: Multiple mock headings share this page; map their regions explicitly.', 'Page 6: Subject/section identity needs confirmation.', 'Page 6: Q1: confirm response type, options and continuation.']), 'Mock 2': ('held', ['Page 6: Multiple mock headings share this page; map their regions explicitly.', 'Page 6: Subject/section identity needs confirmation.', 'Page 6: Q1: confirm response type, options and continuation.'])}
+PASS consolidated key section fails closed or maps keys correctly (no wrong-key publication)
+PASS instruction line "Worked solutions follow the answer key." does not turn question page into solutions
+WORKED {'Mock 1': ('published', []), 'Mock 2': ('published', [])}
+PASS original worked-solution report: zero AI calls
+SOLUTION PAGE solutions [('instructions', 0, '', True), ('solution', 1, 'B', True), ('solution', 2, 'B', True), ('solution', 3, 'C', True)]
+PASS worked-solution mock auto-publishes when clear
+PASS key-only Mock 2 in same book also published
+PASS questions marked supplied_worked with original solution
+PASS worked keys B,B,C
+PASS owner original worked-solution crop PNG
+PASS student start worked mock
+PASS active attempt hides worked solution
+PASS active worked-solution crop 403
+PASS post-submit student worked-solution crop 200 PNG
+PASS [cap released] owner legacy asset PNG 200
+PASS [cap released] owner legacy file page 200 or explicit 409 redirect-to-book-desk
+PASS page repair: label '  mock   1 ' of published Mock 1 frozen 409
+PASS page repair: label 'MOCK 1' of published Mock 1 frozen 409
+PASS map-range whitespace variant of published Mock 1 frozen 409
+PASS published Mock 1 keys untouched after freeze attempts
+CONT {'Mock 1': ('ready', []), 'Mock 2': ('ready', [])}
+PASS continuation page after Q3 solution joined by the reader: Mock 1 is a clean Draft
+PASS continuation page hold does not hold distant clean Mock 2 (neighbour only reported)
+remembered identities ['Physics|Physics|1', 'Physics|Physics|2', 'Physics|Physics|3']
+PASS source solution identities remembered on the Draft mock
+rules key_only 200 {"data":{"id":"9b73a891-231b-5eb0-b2c1-49d0a5d87a41","book_id":"64094bb7-8e14-579d-937c-4f6d4e978591","label":"Mock 1","order":1,"revision":3,"generat
+PASS erased original solution identity cannot be reclassified key-only (held)
+PASS continuation repair saved
+PASS Mock 1 is a clean Draft again after restoring
+PASS owner presses Live on Mock 1
+after continuation published []
+PASS Mock 1 publishes after continuation repair
+Q3 solution refs [{'file_id': '37b98be0-68e5-5cb5-9ea8-537d1bda4fc6', 'page': 5, 'rect': [0.02, 0.13359976609472424, 0.98, 0.16554988297487383], 'prerendered': True}, {'file_id': 'c1b5c34c-7a79-598d-a43e-44b1bc7c6f50', 'page': 6, 'rect': [0.02, 0.02, 0.98, 0.2], 'prerendered': True}]
+PASS Q3 joined same-identity solution regions across 2 pages
+PASS printed worked-solution promise with no solutions held
+PASS owner key_only policy cannot override printed promise (held w/ message)
+PASS unanchored continuation page (not after a solution) holds Mock 1 until the owner attaches it
+BITSAT held ['Printed question count conflicts with the proposed count; a missing source question cannot be waived.', 'Printed count 37; detected 25 distinct questions.']
+PASS bonus instructions held until owner clarifies rules
+BITSAT after rules 200 published []
+PASS BITSAT 13+12 publishes after rule clarification
+PASS set bonus_rule + bonus flags 14..25
+PASS BITSAT start 200
+attempt q count 25 main 13 bonus visible 12 bonus flags in payload 12
+PASS bonus answer before unlock 409
+PASS bonus unlock before all main answered 409
+PASS bonus unlock after all main 200
+PASS main locked after bonus 409
+PASS bonus answer after unlock 200
+BITSAT result {"score": 39, "score_exact": "39", "maximum": 75, "maximum_exact": "75", "percentage": 52.0, "correct": 14, "incorrect": 3, "skipped": 8, "dropped": 0, "bonus": 0, "attempted": 17, "eligible_count": 25, "attempt_rate": 68.0, "accuracy": 82.4, "penalties": 3, "total_seconds": 0, "subjects": {"Physics": {"count": 25, "correct": 14, "attempted": 17, "score": 39, "score_exact": "39"}}, "topics": {"Unl
+PASS BITSAT scoring unchanged: 14 correct*3 - 3 wrong = 39
+COMEDK held ['Unexplained missing or duplicate printed question numbers.']
+COMEDK after per_section 200 published []
+PASS COMEDK per-section repeated Q1/Q2 publishes
+COMEDK qs [('Physics', 1, 'B'), ('Physics', 2, 'C'), ('Chemistry', 1, 'A'), ('Chemistry', 2, 'D')] {'minutes': 180.0, 'correct': 1.0, 'wrong': -0.0, 'skipped': 0, 'navigation': 'free', 'numeric_policy': 'integer_exact', 'solution_release': 'after_submit', 'numeric_rule': 'Exact integer value; signs, Unicode minus and leading zeros accepted; up to 20 digits. No decimals or rounding.'}
+PASS per-section repeated numbers => 4 distinct identities w/ section keys
+PASS COMEDK standard rules (+1/0) on set
+PASS explanations allowance approved 200
+PASS AI: 2 mocked solve_and_check calls, allowance used 4 (2-pass x2), keys unchanged
+PASS mismatch supplement recorded as disagreed (held), not applied
+PASS AI mismatch question has no ai_solution (held)
+PASS ai-solutions before submit 409
+AI-SOLUTIONS 200 {"items": [{"question_id": "6ea2f7d9-e9ca-5d23-a842-bcc0a1db685a", "state": "ready", "label": "Auto-generated", "model": "gpt-6-astra", "solution": {"concept": "AI-generated explanation", "given": [], "steps": [{"title": "Step 1", "explanation": "QA170 mocked explanation 1."}, {"title": "Step 2", "explanation": "QA170 mocked explanation 2."}, {"title": "Step 3", "explanation": "QA170 mocked explanation 3."}], "final_answer": "B", "key_agrees": true, "insight": "QA170 mocked summary", "shortcut":
+PASS ai-solutions after submit: Q1 ready with schema-valid steps
+PASS ai-solutions: mismatching Q2 not ready
+PASS scoring unchanged by AI (4/4 => 4)
+PASS competitive AI mock scheduled
+comp allowance 200 {"data":{"id":"60052a1f-9676-5529-8f24-3109c38ce6ac","title":"TEST_QA170 CompAI","filename":"TEST_QA170 CompAI.pdf","state":"matching","revision":6,"s
+PASS competitive start in window
+PASS competitive ai-solutions pre-close 403
+PASS competitive ai-solutions still sealed after start close while students may still be writing
+comp post-close 200 {"items": [{"question_id": "703c560f-c80b-51a8-89c8-c4a30bbcb5dd", "state": "ready", "label": "Auto-generated", "model": "gpt-6-astra", "solution": {"concept": "AI-generated explanation", "given": [], "steps": [{"title": "Step 1", "explanation": "QA170 mocked explanation 1."}, {"title": "Step 2", "e
+PASS competitive ai-solutions post-close 200 ready
+dropped tejas_isolated_book170_304ace59 remaining ['tejas_isolated_book170_135eb6f9', 'tejas_isolated_book170_13f85288', 'tejas_isolated_book170_17c97064', 'tejas_isolated_book170_29491bdb', 'tejas_isolated_book170_368880a4', 'tejas_isolated_book170_5218b622', 'tejas_isolated_book170_8821ae62', 'tejas_isolated_book170_97d27352', 'tejas_isolated_book170_adab0e9e', 'tejas_isolated_book170_bd71f540', 'tejas_isolated_book170_d072b928', 'tejas_isolated_book170_d341dd6a', 'tejas_isolated_book170_d6a45900', 'tejas_isolated_book170_dddf3fe0', 'tejas_isolated_book170_efeedfe4']
+TOTAL 64 PASS 64 FAIL 0

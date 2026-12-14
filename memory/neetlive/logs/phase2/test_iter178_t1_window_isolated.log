@@ -1,0 +1,31 @@
+START 09:09:13: python -u tests/test_iter178_t1_window_isolated.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS closes_at shorter than duration still gives last start +15 and full time
+PASS can_start true exactly at last_start_at, false 1s after
+PASS can_start true when no window recorded (legacy running exams)
+PASS scheduled exam: status scheduled, can_start true, last_start_at = start+900
+PASS on-time starter deadline = own start + full duration and <= end_at
+PASS submit accepted
+PASS results right after submit: embargoed + score_released, summary or retry_after_ms
+PASS results before end leak no questions/answers/analytics/ledger
+PASS after grading, summary present with score and maximum
+PASS other student cannot read the result
+PASS exam-navigation history shows summary for regular live exam
+INFO exam slug used jee-main; history total 1
+PASS leaderboard embargoed until end_at
+PASS report endpoint 403 before end
+PASS late student 409 message names IST time and full minutes
+PASS submitted student cannot open a second attempt after window
+PASS only one attempt row for submitted student
+PASS running student reopens same attempt after window
+PASS list: status stays live and can_start false after window
+PASS My Tests grading filter includes ungraded regular live exam
+PASS reschedule recomputes last_start_at and end_at
+PASS apply_to_upcoming skips exams that already have last_start_at
+TOTAL 21 PASS 21 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

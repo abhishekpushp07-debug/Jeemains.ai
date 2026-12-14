@@ -1,0 +1,61 @@
+{
+  "summary": "Tested the 5 Dec pockets using isolated bridges only (one suite at a time through /root/p2/solo.sh; no preview DB writes, no sign-in on preview, no paid AI). guides_iso 49/49. guides_g1 UI 40/40 (390 and 1920 px). hc_ui / ui_hc277 46/46. New TEST-ONLY Misfire 'Chapter chuno' walk 34/34 (mob and desk: open sheet, pick misfire-chapter-0, list narrows to that chapter's count and every item is that chapter, trigger shows the name, reopen and pick Saare chapter, list comes back). ui_look_t1_333 re-run 56/56 mob and 56/56 desk, including the new 'jee-main uses its own app hub' check. E0 look pictures retaken. Dark-theme pictures of the hub, AITS, Misfire sheet and High chance look fine, and AITS dark looks unchanged. Ran the prerender no-JS check in /tmp/pr against a fake API and found one real bug, now fixed (see rca). New unit tests for the guide parser: 10/11 pass; one low-risk link-safety gap (/\\ links).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "tejas/guides.py safe_href (guide body links + practice links)", "issue": "'/\\evil.com' passes safe_href because it starts with '/' and not '//'. Browsers read '/\\' as '//', so a static <a href=\"/\\evil.com\"> opens https://evil.com. Only the owner can write guides, so the risk is low. Fix: also refuse hrefs starting with '/\\' (or any backslash). The test test_guides_parse_t1.py::test_backslash_protocol_relative_refused fails until this is fixed."},
+      {"endpoint": "GET /api/guides/{slug}", "issue": "The in-process _cache keeps an entry, including None for a not-found slug, for every different valid slug anyone asks for. Old entries are never removed, only skipped after 30 s, and _cache.clear() runs only when the owner saves. Anonymous requests for random slugs therefore make memory grow without limit. Fix: don't cache misses, or cap or prune the dict."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "frontend/scripts/prerender.js render() (static guide HTML)", "issue": "FIXED by T1. String.replace was given plain strings as replacements, so a '$&' or '$'' in article text (or in a title or description) was read as a replacement pattern. In the test, '$&' printed '<div id=\"root\"></div>' in the middle of the article, and $' copied the rest of index.html into the article. All replacements are now functions. Re-checked: guide output is correct and the 13 old pages are byte-identical to the output before the fix.", "affected_selectors": ["build/guides/<slug>.html .gd-body"]}
+    ],
+    "design_issues": [
+      {"screen": "Guides index (guideHead index=true)", "issues": ["og:type is set to 'article' on the /guides index page too; 'website' fits better there (minor SEO)."]},
+      {"screen": "JEE Main hub vs owner's shot 132743", "issues": ["Close match: back circle, EXAM / JEE Main, pink banner with red arrow, 2-col tiles with HIGH CHANCE ribbon, AITS 50 mocks, rows. The ribbon on the web is a bit wider and paler than in the app. Cosmetic only."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/guides_iso.py",
+    "/app/backend/tests/ui_guides_g1.py",
+    "/app/backend/tests/ui_hc277.py",
+    "/app/backend/tests/ui_misfire_pick_t1.py",
+    "/app/backend/tests/ui_dark_t1.py",
+    "/app/backend/tests/test_guides_parse_t1.py",
+    "/app/backend/tests/ui_look_t1_333.py",
+    "/app/test_reports/pytest/guides_parse_t1.xml",
+    "/root/p2/my_guides_iso.out",
+    "/root/p2/guides_g1.log",
+    "/root/p2/ui277.log",
+    "/root/p2/t1_misfire_pick.log",
+    "/root/p2/ui_t1_333_rerun_mob.log",
+    "/root/p2/ui_t1_333_rerun_desk.log"
+  ],
+  "action_items": [
+    "tejas/guides.py safe_href: refuse hrefs starting with '/\\' (any backslash) for body and practice links. Mirror the check in Guides.js / prerender only if you want defence in depth.",
+    "tejas/guides.py public_one: don't cache not-found results (or cap _cache size) so random slugs can't grow memory without limit.",
+    "Optional: guideHead on the /guides index should set og:type 'website' instead of 'article'.",
+    "Keep the prerender.js function-replacement fix (T1). It is needed before 200+ owner articles, any of which may contain '$'."
+  ],
+  "critical_code_review_comments": [
+    "guides.py: sanitising is sound. Blocks are stored as typed segments, never HTML. React renders them as text, and prerender esc()s every value and href. javascript:/data:/http:/'//' links are refused. The INLINE regex stops at the first ')', so 'javascript:alert(1)' turns into plain text. The only gap is the '/\\' case.",
+    "guides.py: owner() dependency on every /admin/guides* route; public reads filter status=published & deleted_at=None. Sitemap slugs are limited by SLUG_RE, so they are XML-safe.",
+    "guides.py: Save.text max_length is 120_000 characters, and route_contracts adds a 160 KB body limit. Both apply (49/49 covers the limit).",
+    "docx_text: reads up to 3 MB and catches every exception as 422. python-docx on a crafted zip bomb could still use a lot of memory, but only the owner can call it.",
+    "prerender.js: the guard script skips /guides paths, and when the API is down only the 13 old pages are built (verified)."
+  ],
+  "updated_files": [
+    "/app/frontend/scripts/prerender.js (render(): string replacements -> function replacements; build-time only, no runtime/UI change)",
+    "/app/backend/tests/ui_misfire_pick_t1.py (new TEST-ONLY walk)",
+    "/app/backend/tests/ui_dark_t1.py (new TEST-ONLY dark pictures)",
+    "/app/backend/tests/test_guides_parse_t1.py (new pure unit tests, no DB query)"
+  ],
+  "success_rate": {"backend": "100% guides_iso (49/49); parser unit tests 10/11 (1 = the '/\\' gap)", "frontend": "100% (guides_g1 40/40, ui_hc277 46/46, misfire sheet 34/34, ui_look_t1_333 112/112)"},
+  "seed_data_creation": "None in the preview DB. All data was synthetic, made by the bridges in tejas_isolated_* DBs. guides_bridge, analysis_bridge196 and the hold bridge dropped their DBs; hc_bridge277 keeps its own test DB by design. The /tmp/pr prerender sandbox was removed. /app/frontend/build was not touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run suites through /root/p2/solo.sh one at a time. Misfire sheet walk: LOOK_SCRIPT=tests/ui_misfire_pick_t1.py bash /root/p2/solo.sh bash tests/runners/look_d0.sh -> /root/p2/look_d0.log (34). Dark pictures: LOOK_SCRIPT=tests/ui_dark_t1.py, same runner -> /app/.screenshots/t1_dark. t1_333: start tests/runners/t1_332_hold.sh via solo, wait for /tmp/uibridge260/bridge.json plus READY (the old READY line in bridge_t1_332.log can be stale), run python tests/ui_look_t1_333.py mob and then desk separately (each ~4 min), then pkill -INT the bridge. Parser units: python -m pytest -o addopts='' tests/test_guides_parse_t1.py. NOT run this turn: the whole tests/runners/d_look_reg.sh chain (ui_student217); the Misfire chapter filter was covered by the new walk instead. On the preview, signed out, /guides shows noindex and no canonical while 0 guides are published; this is by design (index only when total>0). Signed-out /exams/jee-main shows the login page.",
+  "rca of the issue": "prerender.js: JS String.prototype.replace(pattern, string) reads $&, $', $` and $n in the replacement string. Article HTML was passed as that string, so '$&' (esc() turns '&' into '&amp;', which keeps '$&') was replaced by the matched '<div id=\"root\"></div>', and $' copied the rest of the template. Reproduced with a fake API in /tmp/pr: a paragraph 'price $& and $' end' produced the broken HTML. Fixed by passing every replacement as a function, () => str. Re-ran: clean output, exactly one #root, and the 13 old pages are identical to before."
+}

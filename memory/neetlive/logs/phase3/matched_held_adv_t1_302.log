@@ -1,0 +1,42 @@
+START 09:53:49: python -u tests/matched_held_adv_t1_302.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+INFO A join counts {'attached': 3, 'waiting': 0, 'review': 0, 'held': 5, 'changed': 8, 'records': 8}
+PASS A. new version + subject lock: held with ONE problem "changed" (no lock problem appended)
+PASS A. new version + copies differ: held as "changed"
+PASS A. version "old" on the only paper record: attached (the card is of that question)
+PASS A. copies differ only: held "differs"
+PASS A. normal Q1 / Q51 attached
+INFO A two paper records at Q26 (old first, new second) -> link held M01-Q26-rec
+INFO A two paper records at M02-Q01 (new first, old second) -> link held M02-Q01-rec
+PASS A. two paper records (new + old) at one address: the same outcome whatever order the records come in
+PASS A. no "subject" lock issue raised for a held card
+PASS A. counts add up to the cards
+PASS A. version old paper record alone does not count as waiting
+PASS A. summary held/waiting/attached match the join
+INFO A summary issues {'book': 10, 'lock': 5}
+PASS B. Q1 has its AI pair before the hold
+PASS B. owner passes Q1 pair
+PASS B. join after flip: changed == 1, Q1 held
+PASS B. the passed pair of the now-held Q1 is not shown; the mock still counts Q1
+PASS B. its pair doc is kept unchanged (nothing deleted while held)
+INFO B count mock1 before/after {'mock': 1, 'questions': 7, 'bar': 20, 'top': 60, 'lowered': True, 'matched': 2, 'share': 29, 'avg': 73, 'ai': 1, 'state': 'short'} {'mock': 1, 'questions': 7, 'bar': 20, 'top': 60, 'lowered': True, 'matched': 1, 'share': 14, 'avg': 46, 'ai': 0, 'state': 'short'}
+PASS B. review table lists no held card
+PASS B. in mock 1 no row uses the held card; real Q3 may only pair with a non-held card
+PASS C. pass-above touches no held card
+INFO C decide CONFIRMED on held Q5 (no pair doc): 422 {"data":null,"error":{"code":"http_422","message":"Is pate par chhapi copies aapas mein nahi miltin (AITS paper aur chapter-wise ka sawaal alag). Jod ki \"Aap dekhiye\" list mein faisla hone tak yeh c pair doc made: False
+PASS C. "Pass" on a held card is refused like "Khud jodo" (no pair written for a held card)
+PASS C. "Khud jodo" lowercase id of a held card: 422 with the differs reason
+PASS D. run_ask mix: held Q5 dropped from ask and not "asked"; normal Q51 asked
+PASS E. Q1 attached again, its passed pair back
+INFO E. Q1 "changed" lock issue after the hold lifted: resolved
+PASS E. the "Sawaal badla" issue of a card no longer held is not left open for the owner
+PASS Z. student cannot list held cards (403)
+INFO Z. state=nonsense 200 8
+PASS Z. card detail of a held card carries link.state held and the reason
+PASS Z. website records untouched by Matched
+PASS Z. no real DB handle touched
+TOTAL 27 PASS 27 FAIL 0

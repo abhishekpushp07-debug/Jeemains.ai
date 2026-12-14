@@ -1,0 +1,29 @@
+START 10:05:31: python -u tests/t200_all312_qa.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS reviewer refused: all/crop-pass (403)
+PASS reviewer refused: all/samples (403)
+PASS reviewer refused: all/live (403)
+Traceback (most recent call last):
+  File "/app/backend/tests/t200_all312_qa.py", line 56, in run
+    await main()
+  File "/app/backend/tests/t200_all312_qa.py", line 23, in main
+    await setup(own)
+  File "/app/backend/tests/t200_all312.py", line 25, in setup
+    pdf, r = await upload(own, 'bloodline', 'pdf', SRC / 'Bloodline_Question_Bank.pdf')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/t200_iso306.py", line 24, in upload
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/p2/t200src/Bloodline_Question_Bank.pdf'
+FAIL harness completed without exception :: FileNotFoundError(2, 'No such file or directory')
+TOTAL 4 PASS 3 FAIL 1

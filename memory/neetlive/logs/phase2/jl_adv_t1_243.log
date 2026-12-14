@@ -1,0 +1,61 @@
+START 08:47:55: python -u tests/jl_adv_t1_243.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS clean: >30 props trimmed to 30
+PASS clean: long string cut to 200, None/dict/list dropped, scalars kept
+PASS clean: None props -> {}
+PASS event_id: stable and differs per name
+PASS signup: ref of 65 chars -> 422
+PASS signup: ref of 64 chars accepted
+PASS ... 64-char ref dropped (not stored, not in event)
+PASS signup: weird ref '../../etc' accepted and dropped
+PASS signup: weird ref '<script>' accepted and dropped
+PASS signup: weird ref 'a b' accepted and dropped
+PASS signup: weird ref "x' OR 1=1" accepted and dropped
+PASS signup: weird ref 'ä日本' accepted and dropped
+PASS signup: weird ref '$where' accepted and dropped
+PASS signup: empty ref accepted
+PASS signup: null ref/consent accepted, nothing stored
+PASS signup: non-string ref -> 422
+PASS signup: all four ticked -> all granted
+PASS signup: empty consent object -> all unknown (never granted)
+PASS signup with a hanging collector (4 s) still fast
+PASS sign-in with a hanging collector still fast
+PASS submit with a hanging collector still fast
+PASS no phone / PIN / name / token in any event body
+PASS props only carry the documented keys
+PASS each event has event_id/event_name/occurred_at/uid/props only
+PASS hanging-collector events still all arrived (account/login/start/submit)
+PASS collector 500 -> exactly one retry; 400 -> no retry
+PASS opted out: start/begin/submit/preflight work but send nothing
+PASS opted out: preferences show analytics false
+PASS no analytics field on profile: attempt_started still sent
+PASS no analytics field: preferences say analytics true
+PASS staff PUT /api/me/marketing-consent -> 403
+PASS staff PUT /api/me/analytics -> 403
+PASS staff GET /api/me/referral -> 403
+PASS staff refused preflight: no event sent
+PASS no session: marketing-consent 401
+PASS marketing consent: unknown key refused 422
+PASS analytics: unknown key refused 422
+PASS referral: two students get their own codes
+PASS referral: each cached on its own profile (2 collector calls total)
+PASS referral: profile stores own code
+PASS referral collector answer 'long' -> 503 sentence, nothing cached
+PASS referral collector answer 'mismatch_inject' -> 503 sentence, nothing cached
+PASS referral collector answer '500' -> 503 sentence, nothing cached
+PASS referral collector answer 'notjson' -> 503 sentence, nothing cached
+PASS referral: {data:{code,link}} wrapper accepted
+PASS CEO students: keys = old keys + consent exactly
+PASS CEO: consent for ana = sms granted, others unknown; no referral/opt-out leaked
+PASS CEO students: wrong key 401
+PASS CEO students: no duplicates across pages
+PASS no real DB handle touched
+PASS real preview DB counts unchanged (profiles/attempts/events/sessions)
+PASS nothing went anywhere but the mock (post replaced)
+TOTAL 52 PASS 52 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

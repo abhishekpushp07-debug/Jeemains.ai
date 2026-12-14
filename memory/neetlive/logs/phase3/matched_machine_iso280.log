@@ -1,0 +1,63 @@
+START 09:54:20: python -u tests/matched_machine_iso280.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS rule: the bar goes down 10 at a time, never under 20 (60, 65, 20)
+PASS rule: a mock under the aim at 60 takes 50 (2 pairs, ausat 62); no pair's % changes
+PASS rule: never reaching the aim it stops at 20: all 4 pairs, "kam"
+PASS rule: the aim met at the owner's bar: the bar stays
+PASS rule: the owner's own pair ("Khud jodo") comes first, even under a tags pair of the same card
+PASS A. settings: bar 60, extra check Off, second checker Off
+PASS A. a bar under 20 or above 100 is refused
+PASS A. a student cannot change settings
+PASS A. aim 3, kam se kam 2 saved
+PASS B. mock 1 by %: 100 (AI), 50 (tags), 40 (tags), 35 (tags), 20 (AI)
+PASS B. two Excels, two chapters: Q7 (B says Current Electricity) meets real Q9 by A's chapter, topic and subtopic (40%); Q4 (only the chapter) is left without
+PASS B. mock 1 at aim 3: 60 has 1, 50 has 2, 40 has 3, so its bar came down to 40: 3 / 8 (38%), ausat 63, aim pura
+PASS B. all 50 mocks: mock 2 never reaches the aim, so 20 (1 / 1, kam); an empty mock 0 / 0
+PASS B. the shift: "12 mein se 3 sawaal AITS mein mile" (real Q2, Q3, Q9 at their mocks' bars)
+PASS B. 1 AITS question where the two Excels name different chapters; the Cards filter finds it
+PASS B. bar 65: 65 55 45 35 25 20; mock 1 stops at 35 (4 pairs); the pairs' % the same
+PASS B. owner only: a student 403 on count, review, rehearsal, report; no sign-in 401
+PASS C. the table: 6 pairs of the count, highest first, each open
+PASS C. filters: mock 2 (1), Chemistry (1), 40% or more (4), up to 39% (2), the shift (6), another shift (0)
+PASS C. real questions without a pair in any mock: 7 (Q4 Q5 Q7 Q8 Q10 Q11 Q12)
+PASS D. "Pass" on a pair found by tags only: its record is made, passed
+PASS D. the same press from an old screen (no revision) is refused 409
+PASS D. "Hatao": the pair leaves the count (Q2 has no other free real question) and stands in the removed list
+PASS D. "Wapas kholo": back at 35%
+PASS D. a pair the AI checked: passed with its revision; the stale revision again 409
+PASS D. a student cannot decide
+PASS D. an unknown question is 404, with or without a revision
+PASS E. 40% or more in mock 1: 1 open pair passed (Q1; Q51 and Q7 were passed); then Chemistry 20%+: Q26
+PASS E. the table says it: Q1 Q51 Q7 Q26 passed, Q2 still open
+PASS E. under 20 is refused
+PASS E. the filter's top is kept: 20% up to 30% passes nothing (Q2 at 35 and mock 2 Q1 at 50 stay open)
+PASS F. the pair: 7 fields, their points add up to the server's score (100), both questions, counted, passed
+PASS F. a pair found by tags only: no fields, 40% by tags
+PASS F. an unknown card 404
+PASS G. "Khud jodo": real Q12 with AITS-M01-Q03, passed at once; until the AI checks it, at least 20% (by the owner)
+PASS G. the AI is asked to check it once
+PASS G. a Chemistry question with a Physics AITS question 422, a wrong id 422, an AITS question not in Matched 404, nonsense 422
+PASS G. a student cannot
+PASS G. the AI checked it (one deep call): 90% by the AI, still passed; asked once
+PASS H. extra check Off: no AI call for the low mocks
+PASS H. extra check On: the open tags-only pairs of the low mocks are checked once each (2 calls): Q2 100%, mock 2 Q1 100%; Q51 (checked) and Q7 (passed by the owner) not
+PASS H. the next run asks nothing again
+PASS I. second checker: 3 calls (one a real question), every pair at 60%+ seen once
+PASS I. both agree: Confirmed; an open pair is passed (mock 2 Q1, mock 1 Q2)
+PASS I. different grades: DISPUTED, the owner gets an issue, the pair keeps the owner's word
+PASS I. nothing asked twice; the pair screen shows the second model's 7 fields
+PASS I. the review row says "dono AI sehmat"
+PASS I. looking and deciding never wrote the website's papers, attempts or records
+PASS J. memory-based 23 Jan: Q5 with its Q3 (50%), passed
+PASS J. NTA came: the shift counts by NTA, and Q5's new pair says "pehle se manzoor"
+PASS K. rehearsal without the pack's file says so
+PASS K. file there, paper not yet: no_paper, and it says the 2025 / 2026 PYQs are our database (5 Dec)
+PASS K. the 21 Jan 2026 paper cannot be added as a real paper, so the rehearsal stays closed
+PASS L. Excel report: Mocks (50), Jodiyan (every pair of the count), Shifts
+PASS Z. students see nothing of Matched
+PASS Z. no real DB handle touched
+TOTAL 56 PASS 56 FAIL 0

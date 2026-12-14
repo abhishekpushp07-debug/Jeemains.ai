@@ -1,0 +1,40 @@
+{
+  "summary": "NeetLive Phase 4 verification (backend/evidence only, no app code touched). JRN-39 PASS: ran `solo.sh bash tests/runners/signin_ui.sh ui_signout_home` twice (11:54 and 11:57 UTC). Both runs: bridge READY, TEST student signs in and reaches Home (the profile menu showed up on /home), TOTAL 105 PASS / 0 FAIL, UI exit 0, own DB dropped (tejas_isolated_book170_6eddd8fa, _ea8234f2). Ledger PASS: 614 rows, 0 duplicates, status counts SKIP 258 / PASS 224 / FAIL 106 / OBSOLETE 26. The 258 phase4 rows all have status, class and reason. The phase4 classes match the G0 block (defect 2, environment 17, harness 14, needs content 8, PASS 56, SKIP harness 161). Before-pictures PASS: 166 jpg; every index.csv path exists with size >0; sa_01..15 and matched_01..12 at 390+1440; 28 student screens at 390/1440/340/390-dark; 21 empty_state_note rows; a11y_baseline.csv has 166 rows. Spot-viewed 4 images (sa_01 1440, matched_01 390, home 390 dark, player 390) and they look right. SPEED PASS: labelled PREVIEW BASELINE, 50 trials on each of 6 APIs in the raw JSON, 3 page loads, bundle sizes given. FIX_LIST: C1/C2/C3 and L1–L5 present. The cited lines rate_limits.py:27-35, content.py:177-178, t200_store.py:114 and matched_store.py:195 are correct. FIX_LIST has NO C5 entry (see issues). Safety PASS: git status of backend/tejas, server.py and frontend/src is empty. The 3 env vars are blank. tribeapp=0 in index.html. /api/health 200. The signed-out preview / and /login only contact the preview, assets.emergent.sh, cloudflareinsights and posthog: 0 jeelive/tribeapp, 0 console errors. Every tejas_isolated_* DB (89) is listed in kept_test_dbs.txt.",
+  "journey_results": {
+    "JRN-39 bridge walk ui_signout_home": "PASS (105/105 twice, DB dropped)",
+    "Ledger 614 rows + phase4 completeness + G0 totals": "PASS",
+    "Before-pictures 166 + index + a11y + coverage": "PASS (doc says 21 student screens; index has 28)",
+    "SPEED_BASELINE": "PASS",
+    "FIX_LIST root causes + decisions": "PARTIAL - C5 missing; C3 citation points at the wrong branch",
+    "Safety": "PASS (side effect: 380 tracked .screenshots files and memory/hc900/p1_where_hc_now.json were overwritten by suite runs and never restored)"
+  },
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "memory/neetlive/FIX_LIST.md", "issue": "NEETLIVE_GATES G0 Phase 4 says the 2 FAIL/defect rows are leads C4 (iPad) and C5 (rank back/Home link). FIX_LIST has no C5 at all. In the ledger both defect rows (sol_bridge328.py, ui_ios_journeys.py) are C4. The /rank back-link rows (ui_af314_t1, ui_changed_adv_t1_278) are FAIL/harness, not defect. So the gate text and the FIX_LIST/ledger disagree."},
+      {"endpoint": "memory/neetlive/FIX_LIST.md C3", "issue": "attempts.py:644-648 is the live-exam embargo branch (answers_sealed only applies when competition_end is set and there is no series_id). The PYQ attempt in test_iter139 goes through attempts.py:650-653 instead, which returns status 'grading' with no summary key and 202. The 'stale test, must poll' conclusion still stands, but the citation should be :650-653."},
+      {"endpoint": "memory/neetlive/FIX_LIST.md layout", "issue": "The C4 row is written after the 'G0-blocking defects found in Phase 4: none…' sentence, so it falls outside the markdown table."},
+      {"endpoint": "suite_ledger.csv rows 61/121/577 (signin_ui runner)", "issue": "These rows say '462 PASS / 6 FAIL' and are FAIL/environment, but the log they cite (logs/phase4/signin_ui_ui_signin_pop.log) has 135 PASS / 0 FAIL. ui_signout_home alone measures 105/0 (2 runs by tester). The counts and status are not backed by the cited log."},
+      {"endpoint": "NEETLIVE_GATES JRN-39 evidence", "issue": "The gate says '48 PASS lines' for JRN-39. The builder's leftover /root/p2/ui_signout_home.log (10:28 UTC) has 48 PASS lines, but it then crashed: TimeoutError waiting for get_by_test_id('logout'), UI exit 1. A crashed run was recorded as a pass. It passed fully on both tester reruns, so it was flaky or depended on the environment then."},
+      {"endpoint": "repo side effects", "issue": "380 tracked .screenshots/* files were overwritten by Phase 4 walks (around 11:09). memory/hc900/p1_where_hc_now.json was modified by hc_where317 (Phase 3, 09:52). Neither was restored with git checkout, unlike Phase 3's docs/app_reply_v7 restore. This is not app code."},
+      {"endpoint": "NEETLIVE_GATES before-pictures text", "issue": "The gate says 'student shell (21 screens)', but index.csv has 28 student screens × 4 modes. The 166 total is correct."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_phase4_evidence.py", "/app/backend/tests/check_preview_hosts.py", "/app/test_reports/pytest/phase4_evidence.xml", "/root/p2/ui_signout_home.log"],
+  "action_items": [
+    "Fix the C4/C5 mismatch: either add C5 to FIX_LIST and re-class the /rank back-link rows, or change the G0 block to say both defect rows are C4.",
+    "Correct the C3 citation in FIX_LIST to attempts.py:650-653 (the non-live 'grading' 202 branch).",
+    "Recount the signin_ui runner rows in the ledger from the actual logs (signin_pop 135/0, signout_home 105/0) and re-class them.",
+    "Replace the JRN-39 '48 PASS lines' evidence with a complete run (105/105).",
+    "Restore the tracked .screenshots/* files and memory/hc900/p1_where_hc_now.json with git checkout, unless they are meant to change.",
+    "Move the C4 row inside the FIX_LIST table, and fix the student screen count (28, not 21) in the gate text."
+  ],
+  "critical_code_review_comments": ["No app code changed (verified). C1 root cause confirmed in code: count_wrong() catches DuplicateKeyError as a PyMongoError and answers 503, while increment() retries. C2 confirmed: studio_sets uses Depends(owner). L1/L5 fitz.open runs in-process, confirmed at the cited lines."],
+  "updated_files": ["/app/backend/tests/test_phase4_evidence.py (new)", "/app/backend/tests/check_preview_hosts.py (new)"],
+  "success_rate": {"backend": "11/12 evidence checks pass (FIX_LIST C5 missing); JRN-39 2/2 runs pass", "frontend": "not tested (backend only)"},
+  "seed_data_creation": "None. The bridges created and dropped their own TEST DBs. No real DB writes.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run evidence checks with: cd /app/backend && python -m pytest tests/test_phase4_evidence.py -n 0 -q. JRN-39 takes about 3 min via solo.sh and overwrites /root/p2/ui_signout_home.log (the builder's 10:28 copy is at /tmp/builder_ui_signout_home.log). 89 tejas_isolated DBs exist, all listed in kept_test_dbs.txt. /pw-browsers has webkit-2370 and chromium-1248."
+}

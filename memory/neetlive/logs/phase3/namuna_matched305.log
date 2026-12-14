@@ -1,0 +1,49 @@
+START 09:54:48: python -u tests/namuna_matched305.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. list before Publish: no shift, no mock, card auto
+PASS A. a shift before Publish: 404
+PASS A. owner only: student 403, no sign-in 401
+PASS A. owner view: 2 ready (passed), 1 pair waiting for Pass, 1 waiting for its All India day; not published
+PASS A. a paper that does not count: 404 in words
+PASS B. Publish: 2 matched, the shift's paper made
+PASS B. list: the shift with the same updated_at as its document
+PASS B. shift doc: id, asked 12, updated_at, paper_id; only Part 2.3 fields
+PASS B. items in JEE order: Q2 (Mathematics), Q3 (Physics); Q6 waits for Pass
+PASS B. Q3: one of ours (the day not out is left out), its source and "100% match"
+PASS B. ours: words, a public https picture with w/h, options, correct B, solution, question_id
+PASS B. JEE question: its words, options, key and solution; the chapter
+PASS B. nothing private in the doc (no pictures map, cards, owner, mock 2 question)
+PASS B. picture: public, no sign-in, image/webp, long cache, cross-origin
+PASS B. picture: an unknown token 404, a bad one 422
+PASS C. every signed-in student opens the paper: kind matched, 2 questions, +4 each
+PASS C. signed out: the paper is not public
+PASS C. start: the questions carry the ids written in the shift (question_id)
+PASS C. submit accepted
+PASS C. the attempt is kind matched; Dream College counts it only when full length (owner, 30 Nov)
+PASS C. My Tests files it with test_kind matched
+PASS C. tags door on the paper: under ours, the JEE question it matched (shift, n, tag)
+PASS D. Dobara publish: 3 matched, 1 in the list only (the paper students attempted keeps its questions), updated_at moves
+PASS D. Q6 shown without question_id; the paper still 2 questions
+PASS D. the list carries the new updated_at
+PASS E. a mock from the published shift: its questions keep the shift's ids; not shown yet
+PASS E. not in the public list before Publish
+PASS E. a second mock from the same shift: no new question (one mock each)
+PASS E. refused: an unpublished shift, a wrong id, a shift twice, none
+PASS E. Publish: the mock in the list with id, number, title, paper_id, shifts, counts, question_ids, minutes, updated_at
+PASS E. a student opens the mock paper (kind matched)
+PASS E. publish twice: 409
+PASS E. Wapas lo: hidden from the list and the paper; the mock kept
+PASS F. card off reaches the list
+PASS F. a wrong card word: 422
+PASS G. Wapas lo: the list is empty, the shift 404, its picture 404
+PASS G. a new student cannot open the paper; the one who attempted keeps the result
+PASS G. nothing deleted: shift doc, paper, attempt stay
+PASS G. tags door: no pointer to a shift taken back
+PASS G. Wapas lo twice: 409
+PASS G. Publish again brings it back with a newer updated_at
+PASS Z. no real DB handle touched
+TOTAL 42 PASS 42 FAIL 0

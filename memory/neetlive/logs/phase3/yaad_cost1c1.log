@@ -1,0 +1,24 @@
+START 10:07:45: python -u tests/yaad_cost1c1.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS setup: known numbers (cards, one AITS reading reused, cards to read)
+PASS cards still to read (a stopped card is not counted)
+PASS picture readings: only the card whose picture is not read yet
+PASS expected AI calls = one read per card left + one picture reading
+PASS readings reused from AITS: 1
+PASS the daily limit starts at 600
+PASS at 600 a day it all finishes today
+PASS per section: AITS shows its reused reading
+PASS per section: cards still to read are exact
+PASS per section: calls = cards left + their pictures
+PASS per section: cards and reads as before
+PASS limit 2, 1 used today: 10 calls finish in 5 more days
+PASS limit already used up today: the rest starts tomorrow
+PASS nothing left: no calls, no finish date
+PASS opening the tab spent nothing and started nothing
+PASS signed out: it cannot be opened
+PASS no real DB handle touched
+TOTAL 17 PASS 17 FAIL 0

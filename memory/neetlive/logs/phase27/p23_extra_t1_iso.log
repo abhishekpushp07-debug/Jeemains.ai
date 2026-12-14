@@ -1,0 +1,28 @@
+START 06:43:56: python -u tests/p23_extra_t1_iso.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS T1 timeline: a 200-event batch on a 180-question attempt accepted
+PASS T1 submit accepted
+PASS T1 per-subject score 45 each (15×4 − 15)
+PASS T1 PDF Performance page found with all four subject rows
+PASS T1 PDF Performance: no Numerical column on an MCQ-only paper
+PASS T1 PDF Performance: Score cells show / 180
+PASS T1 misfire summary lists all four subjects
+PASS T1 misfire summary in order P → C → B → Z (all tied at 30 open)
+PASS T1 Score 650 home: name/target/maximum/subjects/paper
+PASS T1 Score 650 home: series taglines not JEE scale (no "160"/"200")
+PASS T1 High Chance API: 200 ask (50 a subject) refused 422
+PASS T1 High Chance owner page GET /api/admin/high-chance/neet-ug answers 200
+PASS T1 student /api/high-chance/bank answers (no 500)
+PASS T1 student /api/high-chance/subjects/Botany/questions answers (no 500)
+PASS T1 student /api/high-chance/subjects/Zoology/questions answers (no 500)
+PASS T1 owner High Chance gaps for Botany answers (no 500)
+PASS T1 owner High Chance gaps for Physics answers (no 500)
+PASS T1 High Chance owner settings missing Zoology → 422
+PASS T1 High Chance owner settings with all four subjects accepted
+dropped tejas_isolated_book170_85c3707a
+MEASURED {"subjects": {"Physics": {"count": 45, "correct": 15, "attempted": 30, "score": 45, "score_exact": "45"}, "Chemistry": {"count": 45, "correct": 15, "attempted": 30, "score": 45, "score_exact": "45"}, "Botany": {"count": 45, "correct": 15, "attempted": 30, "score": 45, "score_exact": "45"}, "Zoology": {"count": 45, "correct": 15, "attempted": 30, "score": 45, "score_exact": "45"}}, "pdf_rightmost": [566.0552978515625, 595.0], "misfire": [{"name": "Physics", "open": 30, "fixed": 0}, {"name": "Chemistry", "open": 30, "fixed": 0}, {"name": "Botany", "open": 30, "fixed": 0}, {"name": "Zoology", "open": 30, "fixed": 0}], "chapters": [200, ["Physics", "Chemistry", "Botany", "Zoology"]], "score_home": {"name": "Score 650", "target": 650, "maximum": 720, "subjects": ["Physics", "Chemistry", "Botany", "Zoology"], "paper": 180}, "score_tags": ["Push to 520", "Fly to 650"], "hc_neet-ug": [422, "{\"data\":null,\"error\":{\"code\":\"http_422\",\"message\":\"Ek mock mein 180 se zyada sawaal nahi ho sakte.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"536041b6-84e6-4e41-b421-a2c5416f0422\"}}"], "hc_NEET UG": [422, "{\"data\":null,\"error\":{\"code\":\"http_422\",\"message\":\"Is exam ke liye High chance abhi nahi hai.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"e419a970-feb7-4539-8145-f6c58c0958e3\"}}"], "hc_owner_page": [200, "{\"data\":{\"exam\":\"NEET UG\",\"revision\":0,\"chapterwise\":\"all\",\"ai_pages\":{\"limit\":600,\"today\":0,\"most\":5000},\"units\":{\"Physics\":[\"Units and Measurements\",\"Kinematics\",\"Laws of Motion\",\"Work, Energy and P"], "/api/high-chance/bank": [200, "{\"data\":{\"subjects\":{\"Physics\":{\"open\":false,\"count\":0},\"Chemistry\":{\"open\":false,\"count\":0},\"Botany\":{\"open\":false,\"count\":0},\"Zoology\":{\"open\":false,\"count\":0"], "/api/high-chance/subjects/Botany/questions": [404, "{\"data\":null,\"error\":{\"code\":\"http_404\",\"message\":\"Is subject ke high chance sawaal abhi nahi hain.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"b779d159-1620-45fa"], "/api/high-chance/subjects/Zoology/questions": [404, "{\"data\":null,\"error\":{\"code\":\"http_404\",\"message\":\"Is subject ke high chance sawaal abhi nahi hain.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"31ff212e-1416-468e"], "gaps_Botany": [200, "{\"data\":{\"subject\":\"Botany\",\"few\":10,\"source\":\"\",\"units\":[],\"missing\":0,\"few_units\":0,\"below\":[],\"no_numerical\":[],\"unmatched\":[],\"without_chapter\":0,\"chapters\""], "gaps_Physics": [200, "{\"data\":{\"subject\":\"Physics\",\"few\":10,\"source\":\"NTA JEE Main 2026 syllabus (Paper 1), 31 Oct 2025\",\"units\":[{\"number\":1,\"name\":\"Units and Measurements\",\"mcq\":0,"], "hc_missing": [422, "{\"data\":null,\"error\":{\"code\":\"http_422\",\"message\":\"Har subject ka switch bhejiye.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"b5999f6f-777e-4366-bd6f-3e0b8c228970\"}}"], "hc_all": [200, "{\"data\":{\"message\":\"Saved. The website follows within 15 seconds; the app within 2 to 4 minutes.\",\"exam\":\"NEET UG\",\"revision\":1,\"chapterwise\":\"all\",\"ai_pages\":{\"limit\":600,\"today\":0,\"most\":5000},\"unit"]}
+TOTAL 19 PASS 19 FAIL 0

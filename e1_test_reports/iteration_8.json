@@ -1,0 +1,25 @@
+{
+ "phase": "62 G6 gate",
+ "passed": 8, "failed": 0,
+ "bugs": [],
+ "notes": [
+  "Owner date editor: PUT /api/admin/master/series/{sid}/dates only accepts the home series (TEST-neet-g6-series -> 404 'This date editor is for the home All India series'). TEST series edits go through PUT /api/admin/master/series/{sid} (first_date/days, no per-day edit, no version/409). Tested: opened-day refusal 409 and malformed 20270201 422 on TEST series; valid edit days 3->4 (last_date 12-14, audited 'Test series settings changed') then restored to 3 (12-13, day-1 paper intact). Stale-version 409 and malformed 422 were verified on the real all-india-neet-2026-27 editor as REFUSED saves only; version unchanged afterwards, nothing saved.",
+  "Series surfaces for 9000062062: the attempt sits on the hidden TEST series, so real NEET leaderboard/streak/my-days/insights are empty (leaderboard state none), and the attempt's rank stays sealed until 23:59 IST. Rank sharing (equal share / different never share) and the neetlive.ai share-picture text could not be seen populated. Empty states render calm, use NEET words only, and have no 'JEE'/'AITS Leaderboard' and no sideways scroll at 390px. The 'Series Leaderboard' label is in code (HubToday BoardLink) but students on the coming-soon hub don't see it.",
+  "Live start was run at 19:29 IST, inside the window. A second start returns the same completed attempt, which means one attempt per day."
+ ],
+ "action_items": [
+  {"item": "To check populated ranks and the share picture, re-check after 23:59 IST release, or have several TEST students sit the paper.", "severity": "low"}
+ ],
+ "retest_needed": false,
+ "checks": [
+  {"criterion":"Real series stays hidden and calm","name":"g6-real-series-coming-soon","lane":"browser","status":"passed","evidence":"/series/all-india-jee -> /series/all-india-neet, title 'All India NEET Test Series', series-coming-soon visible signed-out and for 9000062062, no JEE, no hscroll"},
+  {"criterion":"Real series stays hidden and calm","name":"test_tscheck_g6_series.py::test_public_days","lane":"backend","status":"passed","evidence":"GET /api/series/all-india-neet/days 200, Cache-Control 'public, max-age=30', day1 2027-02-01, placeholder true, no phone/email"},
+  {"criterion":"Owner date editor safe","name":"test_tscheck_g6_series.py (owner_test_series_days, owner_refusals_and_edit_restore, real_editor_refusals_no_write)","lane":"backend","status":"passed","evidence":"TEST series slots 12-11/12/13, day1 opened; first_date move -> 409 'opened'; 20270201 -> 422; days 4 -> 200 then restored 3; real editor stale version -> 409 'changed in another window', malformed -> 422 'Every day needs a real date', version unchanged"},
+  {"criterion":"Owner date editor UI","name":"g6-owner-date-editor-readonly","lane":"browser","status":"passed","evidence":"/super-admin/exam/neet-ug/neet-ug:aits 'Dates aur time' dialog at 1440 and 390: day rows, last start 20:59, hint shows 20:59, no JEE, no hscroll, 0 console errors; Cancel, no save"},
+  {"criterion":"Live window start","name":"test_tscheck_g6_live.py::test_start_submit (start)","lane":"backend","status":"passed","evidence":"POST /api/sets/c04c3145.../start 200 mode series_live, rules.minutes 180, 180 questions; outsider 9000062999 -> 404 'This set is not available to start.'"},
+  {"criterion":"Series paper submit and result","name":"test_tscheck_g6_live.py::test_start_submit (submit)","lane":"backend","status":"passed","evidence":"attempt 3983e227: correct 10, incorrect 4, score 36 = 4*10-4, max 720, subjects Physics/Chemistry/Botany/Zoology"},
+  {"criterion":"Series paper submit and result","name":"g6-series-result-720","lane":"browser","status":"passed","evidence":"/results/3983e227 shows Physics 36/180, Chem/Botany/Zoology 0/180, Biology total 0/360, 'rank arrives at 11:59 PM IST', no JEE, 0 console errors"},
+  {"criterion":"Series surfaces on NEET","name":"g6-neet-series-surfaces","lane":"browser","status":"passed","evidence":"analysis?tab=series calm empty 'Abhi kisi din ka result nahi khula', hub analytics/results tabs coming soon; no JEE/AITS Leaderboard, no hscroll at 390; APIs leaderboard/streak/my-days/insights 200 with no 'JEE'"},
+  {"criterion":"Earlier gates still hold","name":"neet-redirects-and-no-jee-words + test_earlier_gates + test_fixture_mock_still_live","lane":"browser","status":"passed","evidence":"/exams->/exams/neet-ug; health has neetlive.ai storage_root_ok True; openapi signed-out 401, owner 200 with 498 paths; TEST_NEET_FIXTURE_MOCK_1 200 with 180"}
+ ]
+}

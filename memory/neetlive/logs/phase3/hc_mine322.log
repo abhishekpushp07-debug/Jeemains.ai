@@ -1,0 +1,40 @@
+START 09:51:55: python -u tests/hc_mine322.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_54f856c0 leftover []
+PASS no customer DB handles remain
+PASS student signup (isolated)
+PASS student signup (isolated)
+PASS setup: Physics and Chemistry open
+PASS never saved by the owner: my mocks open to students ("Sab students", owner's decision 4 Dec)
+PASS switch saved Off: my mocks 403 (nothing shown)
+PASS switch "Sirf test account": a plain student 403
+PASS no mocks yet: empty page, made 0, taken 0, no best, 1 page
+PASS setup: four mocks made (old, Random, Weightage, Khud chuno)
+PASS newest first, numbered in the order made: #4 Khud chuno, #3 Weightage, #2 Random, #1 the old one (reads Random)
+PASS pages: 2 per page -> 2 pages, total 4
+PASS a weightage mock says its questions, marks, minutes, subjects and chapters; not started yet -> Start, no attempt, no score
+PASS Khud chuno across subjects: its subjects
+PASS a page past the end: empty items, same total
+PASS per_page=0: 422
+PASS per_page=51: 422
+PASS page=0: 422
+PASS another exam: 422
+PASS needs a sign-in (401)
+PASS started -> Resume with its attempt and end time ahead
+PASS 3 answered right and submitted -> Result, completed, score 12, best the same
+PASS nothing answered -> Result with 0
+PASS counts: made 4, taken 2, best = Mock #3 12/40 (30%)
+PASS a Mistake retry ("Galtiyan dobara") never counts: the Random mock still shows its own Result, 1 try
+PASS time over but not yet submitted -> Result ("expired"), taken counts it
+PASS taken now 3 (the expired one too)
+PASS another student sees only his own (none)
+PASS reads only: every paper and attempt record exactly as before (numbers are never written)
+PASS My Tests unchanged: its High chance rows the same before and after, the retry and both results there
+PASS coverage "all" = the open subjects summed (the "out of 900")
+PASS switch back Off: my mocks 403 at once
+PASS no real DB handle touched
+TOTAL 32 PASS 32 FAIL 0

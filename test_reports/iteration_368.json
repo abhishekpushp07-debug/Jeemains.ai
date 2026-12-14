@@ -1,0 +1,30 @@
+{
+  "summary": "Phase 18 retest (colours only), scoped to the iteration-367 items. Backend guards: 12/12 pass (test_p18_chart_hex + test_p18_palette). New render-and-sample contrast walker (/app/tests/p18_retest.py): it hides all text, takes a screenshot and compares the median ground under each text box with that text's colour, so gradient grounds are now covered. Results, light + dark. HIGH 1 FIXED: on the /results/<aid> Overview hero (route-mocked), the kicker '30 SAWAAL · 60 MIN · +4 / -1', Rank '#9' and the ring pill '50.83%' are all #A9E0D9 on the navy hero. Sampled pill 11.9:1 (light) / 11.4:1 (dark); #A9E0D9 on #0B122B is 12.6:1. --a-brand=#A9E0D9 and --a-info=#9DB4FF on .feature-dark. Screenshot confirms. HIGH 2 FIXED: the light series-results-empty ground is linear-gradient(#EEF3FF→#DCE6FF). h3 sampled 15.0:1 and p 5.0:1 (worst pixel 4.89). Dark is #121A38 (14.2 / 8.0). No pink: series-calendar light ground is gradient(--surface-alt #F4FBFA → #E9F7F5 → warning-soft), #FFF4F6 is gone. The dark Super Admin Levels 'Extremely hard' chip uses #FF7A85 text on #2E1632 / #6B2A45, so the rose tokens are gone. Charts (4-day route-mocked insights): the VsClass 'Aap' line and the AccuracyTime 'Kitne sawaal try kiye' line are rgb(157,180,255) #9DB4FF in dark (8.5:1 on #121A38) and #2350D9 in light. theme-toggle recolours both ways without a reload (window marker survived). share.png (p18_pictures.py under solo.sh, 6 cases): subject bars #5B83F0 / #FA771E / #22A06B / #E879A9 / Mathematics #C4B5FD on the #26335E track (3.46 / 4.5 / 3.67 / 4.51 / 6.62:1). Old #0E7C45 / #A3164F = 0 px, JeeLive red = 0 px, address never clipped. analysis_api.stored() matches on field+'_palette' == brand_palette.SIG and writes it. Gradient grounds: hub Analysis button white on royal→navy 18.3:1. Enabled TODAY'S MARKS (mocked history) label 4.99 and value 6.5. Day chips and missed tiles: no low contrast in either theme. Score 200 cards: no low contrast. Mission share card gold text 5.1-7.9 (light) / 4.8-6.0 (dark). No white text on orange found. Walker false positives were dismissed: rotated ribbons (COMING SOON, 100% MADE BY ASTRA) give axis-aligned boxes, and #FF7A85 is the approved --danger-on-dark. One remaining issue: the disabled TODAY'S MARKS tile.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Series hub TodayMarks (disabled state, no attempt today)", "issue": "The global App.css:193 rule button:disabled{opacity:.5} washes the .sh-red tile. The label TODAY'S MARKS (#E9F7F5) and the line 'Aaj ka paper abhi aa raha hai' then sit on a greyed ground, about 2.0:1 (sampled ground rgb(154,174,218)), in light and dark. The text is information, not a control label.", "selector": "[data-testid=today-marks-button]:disabled", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin Levels (light)", "issues": ["The light .lvl-extreme still uses a hardcoded #FCA5A5 border and a #B91C1C solid (levels.css:6). Its text is --brand-active on --soft-100, so in light 'Extremely hard' reads blue-on-teal with a pale-red rim, not the 'dark red' the comment describes. Out of the dark-only retest scope."]},
+      {"screen": "Series hub day map (light)", "issues": ["tone-missed tiles use gradient(--warning-soft → --danger-soft #FFF0F1), a very pale red-pink. It is a semantic token, not the removed #FFF4F6. Only flag it if the owner wants no pink-ish grounds at all."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/p18_retest.py", "/app/tests/p18_retest2.py", "/app/tests/p18_retest3.py", "/app/backend/tests/test_p18_chart_hex.py", "/app/backend/tests/test_p18_palette.py", "/app/backend/tests/p18_pictures.py"],
+  "action_items": [
+    "MEDIUM: keep the disabled TODAY'S MARKS tile readable. Add .sh-red:disabled{opacity:1}, or give the disabled body its own readable token, so the label and 'Aaj ka paper abhi aa raha hai' reach 4.5:1.",
+    "Optional: light .lvl-extreme in levels.css:6 is hardcoded #FCA5A5 / #B91C1C and its text is blue. Move it to the danger tokens like dark if level colour should mean 'dark red'."
+  ],
+  "critical_code_review_comments": [
+    "analysis_api.stored(): update_one has no upsert. This is fine only if load() always creates the cache doc for the key first, which is the existing behaviour.",
+    "Copy still says 'JEELIVE.AI · OUR MISSION' / 'Creator, JEELIVE.AI' on /mission. This is brand copy, outside the colours-only scope, and is noted only."
+  ],
+  "updated_files": ["/app/tests/p18_retest.py", "/app/tests/p18_retest2.py", "/app/tests/p18_retest3.py"],
+  "success_rate": {"backend": "100% (12/12 guards + picture run)", "frontend": "~95% (all retest items pass; 1 medium pre-existing disabled-state contrast)"},
+  "seed_data_creation": "None. Only route mocks; p18_pictures.py ran in a disposable DB (dropped).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "p18_retest.py has the gradient-aware walker (sample(), low(), mocks(), ctx_for(), go()) and is importable. A mock envelope needs meta.api_version or api() will not unwrap it ('first.items is not iterable'). Mocks: hist=True gives 4 live days (history + insights), result=True uses /tmp/p18t/mock.json. Rotated ribbons give false positives in the sampler. Theme key in localStorage: jeelive-theme.",
+  "rca of the issue": "The disabled TODAY'S MARKS tile is washed by the generic button:disabled{opacity:.5} in App.css:193. The .sh-red:disabled rule (series-app.css:49) only resets the cursor."
+}

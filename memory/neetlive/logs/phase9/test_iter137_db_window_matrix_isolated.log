@@ -1,0 +1,161 @@
+START 14:32:39: python -m pytest -q -p no:cacheprovider -n0 -p no:asyncio tests/test_iter137_db_window_matrix_isolated.py
+FFFFFFFFFFFFFFFFFFFF.FF...F.                                             [100%]
+=================================== FAILURES ===================================
+________________ test_db_window_matrix[import-future-app+7200] _________________
+
+kind = 'import', win = 'future', offset = 7200
+
+    @pytest.mark.parametrize('kind,win,offset', MATRIX, ids=[f'{k}-{w}-app{o:+d}' for k, w, o in MATRIX])
+    def test_db_window_matrix(kind, win, offset):
+        tag = 'TEST137' + uuid.uuid4().hex[:8]
+        s = make_set(kind, WINDOWS[win], tag)
+        res = run(probe(s, offset, tag))
+        sj = res.pop('start_json')
+        EV[f'matrix_{kind}_{win}_{offset}'] = res
+        print('MATRIX', kind, win, offset, res['codes'], res['lists'], res['leak'], res['attempts'])
+        c, L = res['codes'], res['lists']
+        for k, (st, _) in L.items():
+>           assert st == 200, (k, st)
+E           AssertionError: ('exam_nav', 404)
+E           assert 404 == 200
+
+tests/test_iter137_db_window_matrix_isolated.py:118: AssertionError
+----------------------------- Captured stdout call -----------------------------
+MATRIX import future 7200 {'set_detail': 404, 'my_set': 404, 'save': 404, 'preflight': 404, 'start': 404, 'saved_unavailable': 200} {'public_sets': (200, False), 'my_sets': (200, False), 'exam_nav': (404, None)} [] 0
+________________ test_db_window_matrix[import-future-app-7200] _________________
+
+kind = 'import', win = 'future', offset = -7200
+
+    @pytest.mark.parametrize('kind,win,offset', MATRIX, ids=[f'{k}-{w}-app{o:+d}' for k, w, o in MATRIX])
+    def test_db_window_matrix(kind, win, offset):
+        tag = 'TEST137' + uuid.uuid4().hex[:8]
+        s = make_set(kind, WINDOWS[win], tag)
+        res = run(probe(s, offset, tag))
+        sj = res.pop('start_json')
+        EV[f'matrix_{kind}_{win}_{offset}'] = res
+        print('MATRIX', kind, win, offset, res['codes'], res['lists'], res['leak'], res['attempts'])
+        c, L = res['codes'], res['lists']
+        for k, (st, _) in L.items():
+>           assert st == 200, (k, st)
+E           AssertionError: ('exam_nav', 404)
+… (393 lines cut) …
+        if case.startswith('expired'):
+            assert c['preflight'] == 404 and c['start'] == 404 and c['set_detail'] == 404 and c['my_set'] == 404 and c['save'] == 404, c
+            assert not any(p for _, p in L.values()) and res['attempts'] == 0 and not res['leak']
+        else:
+            assert c['preflight'] == 200 and c['start'] == 200 and c['set_detail'] == 200 and c['save'] == 200, c
+>           assert L['public_sets'][1] and L['my_sets'][1] and L['exam_nav'][1], L
+E           AssertionError: {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+E           assert (True and True and None)
+
+tests/test_iter137_db_window_matrix_isolated.py:167: AssertionError
+----------------------------- Captured stdout call -----------------------------
+EXPIRES valid_tomorrow_app_plus2d {'set_detail': 200, 'my_set': 200, 'save': 200, 'preflight': 200, 'start': 200, 'saved_unavailable': 200} {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+___________ test_expires_date_uses_db_date[valid_today_app_minus2d] ____________
+
+case = 'valid_today_app_minus2d'
+
+    @pytest.mark.parametrize('case', ['expired_yesterday_app_minus2d', 'valid_tomorrow_app_plus2d', 'valid_today_app_minus2d'])
+    def test_expires_date_uses_db_date(case):
+        today = datetime.now(timezone.utc).date()
+        exp, off = {'expired_yesterday_app_minus2d': (today - timedelta(days=1), -2 * 86400),
+                    'valid_tomorrow_app_plus2d': (today + timedelta(days=1), 2 * 86400),
+                    'valid_today_app_minus2d': (today, -2 * 86400)}[case]
+        tag = 'TEST137' + uuid.uuid4().hex[:8]
+        s = make_set('standard', None, tag)
+        s['expires'] = exp.isoformat()
+        res = run(probe(s, off, tag))
+        res.pop('start_json')
+        EV[f'expires_{case}'] = res
+        c, L = res['codes'], res['lists']
+        print('EXPIRES', case, c, L)
+        if case.startswith('expired'):
+            assert c['preflight'] == 404 and c['start'] == 404 and c['set_detail'] == 404 and c['my_set'] == 404 and c['save'] == 404, c
+            assert not any(p for _, p in L.values()) and res['attempts'] == 0 and not res['leak']
+        else:
+            assert c['preflight'] == 200 and c['start'] == 200 and c['set_detail'] == 200 and c['save'] == 200, c
+>           assert L['public_sets'][1] and L['my_sets'][1] and L['exam_nav'][1], L
+E           AssertionError: {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+E           assert (True and True and None)
+
+tests/test_iter137_db_window_matrix_isolated.py:167: AssertionError
+----------------------------- Captured stdout call -----------------------------
+EXPIRES valid_today_app_minus2d {'set_detail': 200, 'my_set': 200, 'save': 200, 'preflight': 200, 'start': 200, 'saved_unavailable': 200} {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+____________________ test_cron_auth_before_parse_actual_app ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xf92f07651990>
+
+    def test_cron_auth_before_parse_actual_app(monkeypatch):
+        sec = 'TEST-cron137-' + uuid.uuid4().hex
+        monkeypatch.setenv('WEBHOOK_CRON_SECRET', sec)
+        ran = []
+        monkeypatch.setattr(JB, 'maintenance', lambda: ran.append(1) or asyncio.sleep(0))
+        A = {'authorization': 'Bearer ' + sec}
+        async def go():
+            before = await TDB.tejas_cron_runs.count_documents({}) if 'tejas_cron_runs' in await TDB.list_collection_names() else 0
+            cols_before = set(await TDB.list_collection_names())
+            counts_before = {n: await TDB[n].count_documents({}) for n in cols_before}
+            wid = 'TEST_wh137_' + uuid.uuid4().hex
+            P = '/api/cron/maintenance'
+            async with client() as c:
+                r = {
+                    'noauth_valid': await c.post(P, json={'event': 'schedule.triggered', 'run_id': 'TEST_r137'}),
+                    'noauth_malformed': await c.post(P, json={'event': 'nope'}),
+                    'noauth_nonjson': await c.post(P, content=b'not json{', headers={'content-type': 'application/json'}),
+                    'noauth_oversize': await c.post(P, content=b'{"event":"schedule.triggered","x":"' + b'a' * 2_000_000 + b'"}', headers={'content-type': 'application/json'}),
+                    'noauth_textplain': await c.post(P, content=b'x', headers={'content-type': 'text/plain'}),
+                    'wrongauth_malformed': await c.post(P, json={'event': 'nope'}, headers={'authorization': 'Bearer wrong'}),
+                    'dupauth': await c.post(P, json={'event': 'schedule.triggered', 'run_id': 'TEST_r137d'}, headers=[('authorization', 'Bearer ' + sec), ('authorization', 'Bearer ' + sec)]),
+                }
+                cols_mid = set(await TDB.list_collection_names())
+                counts_mid = {n: await TDB[n].count_documents({}) for n in cols_mid}
+                r.update({
+                    'auth_malformed': await c.post(P, json={'event': 'nope'}, headers=A),
+                    'auth_nonjson': await c.post(P, content=b'not json{', headers={**A, 'content-type': 'application/json'}),
+                    'auth_header_only': await c.post(P, json={'event': 'schedule.triggered'}, headers={**A, 'x-webhook-id': wid}),
+                    'auth_header_dup': await c.post(P, json={'event': 'schedule.triggered'}, headers={**A, 'x-webhook-id': wid}),
+                })
+            return r, counts_before, counts_mid
+        r, cb, cm = run(go())
+        EV['cron137'] = {k: (v.status_code, v.text[:120]) for k, v in r.items()} | {'ran': len(ran), 'db_unchanged_on_reject': cb == cm}
+        print('CRON137', EV['cron137'])
+        for k in ('noauth_valid', 'noauth_malformed', 'noauth_nonjson', 'noauth_oversize', 'noauth_textplain', 'wrongauth_malformed', 'dupauth'):
+            assert r[k].status_code == 401, (k, r[k].status_code, r[k].text[:200])
+        assert cb == cm, 'rejected cron calls wrote to DB'
+        assert r['auth_malformed'].status_code == 400 and r['auth_nonjson'].status_code == 400
+        assert r['auth_header_only'].status_code == 200 and J(r['auth_header_only']).get('accepted') is True
+>       assert J(r['auth_header_dup']).get('duplicate') is True and len(ran) == 1
+E       AssertionError: assert (True is True and 0 == 1)
+E        +  where True = <built-in method get of dict object at 0xf92f076b0400>('duplicate')
+E        +    where <built-in method get of dict object at 0xf92f076b0400> = {'accepted': True, 'duplicate': True}.get
+E        +      where {'accepted': True, 'duplicate': True} = J(<Response [200 OK]>)
+E        +  and   0 = len([])
+
+tests/test_iter137_db_window_matrix_isolated.py:263: AssertionError
+----------------------------- Captured stdout call -----------------------------
+CRON137 {'noauth_valid': (401, '{"data":null,"error":{"code":"http_401","message":"Unauthorized"},"meta":{"api_version":"1","request_id":"7d7fe977-e3b7-'), 'noauth_malformed': (401, '{"data":null,"error":{"code":"http_401","message":"Unauthorized"},"meta":{"api_version":"1","request_id":"e98b2603-dd71-'), 'noauth_nonjson': (401, '{"data":null,"error":{"code":"http_401","message":"Unauthorized"},"meta":{"api_version":"1","request_id":"166a625b-8c61-'), 'noauth_oversize': (401, '{"data":null,"error":{"code":"http_401","message":"Unauthorized"},"meta":{"api_version":"1","request_id":"b551a66c-0e95-'), 'noauth_textplain': (401, '{"data":null,"error":{"code":"http_401","message":"Unauthorized"},"meta":{"api_version":"1","request_id":"12add949-8faf-'), 'wrongauth_malformed': (401, '{"data":null,"error":{"code":"http_401","message":"Unauthorized"},"meta":{"api_version":"1","request_id":"cfb6ea77-5d84-'), 'dupauth': (401, '{"data":null,"error":{"code":"http_401","message":"Unauthorized"},"meta":{"api_version":"1","request_id":"bd6b801f-d718-'), 'auth_malformed': (400, '{"data":null,"error":{"code":"validation_error","message":"Request fields or values do not match this operation’s contra'), 'auth_nonjson': (400, '{"data":null,"error":{"code":"invalid_request_body","message":"Invalid JSON: use unique keys, finite numbers, valid text'), 'auth_header_only': (200, '{"data":{"accepted":true},"error":null,"meta":{"api_version":"1","request_id":"057b3cfa-2d8e-4012-95eb-08ce5206d9ff"}}'), 'auth_header_dup': (200, '{"data":{"accepted":true,"duplicate":true},"error":null,"meta":{"api_version":"1","request_id":"af4591e5-7753-4546-bfce-'), 'ran': 0, 'db_unchanged_on_reject': True}
+=========================== short test summary info ============================
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-future-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-future-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-open-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-open-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-expired-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-expired-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-future-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-future-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-open-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-open-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-expired-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-expired-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-future-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-future-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-open-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-open-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-expired-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-expired-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_standard_unscheduled_set_unchanged[7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_standard_unscheduled_set_unchanged[-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_expires_date_uses_db_date[valid_tomorrow_app_plus2d]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_expires_date_uses_db_date[valid_today_app_minus2d]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_cron_auth_before_parse_actual_app
+23 failed, 5 passed in 6.59s

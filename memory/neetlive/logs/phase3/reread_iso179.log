@@ -1,0 +1,23 @@
+START 09:58:02: python -u tests/reread_iso179.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS book read natively: 2 ready mocks
+PASS reader version upgraded
+PASS book not failed after re-read
+PASS page count unchanged
+PASS old native pages re-read
+PASS owner repair kept
+PASS no duplicate mocks
+PASS no AI allowance created
+PASS mock 1 published
+PASS published mock pages untouched
+PASS other native pages re-read
+PASS owner repair still kept on second re-read
+PASS published mock generation unchanged
+PASS no duplicate mocks after second re-read
+dropped tejas_isolated_book170_edaad41a
+TOTAL 15 PASS 15 FAIL 0

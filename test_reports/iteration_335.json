@@ -1,0 +1,29 @@
+{
+  "summary": "Frontend-only check of the Phase 1 speed changes. A/A1 (preview, anonymous, 1920x800 and 390x844): '/', '/jee-main/free-mock-tests', '/guides', '/exams/jee-main', '/series/all-india-jee' and '/login' all render with the header logo, no page errors and no horizontal overflow. The FAQ shows a single list (.free-faq-list count 1) with 5 closed rows. faq-0 opens and shows faq-answer-0 with text, a second click closes it, and faq-1 opens. B1 (production build 8791, hero cookies, tribeapp blocked): the first click on app-header-profile-menu opens account-menu with nav-profile, nav-home, nav-saved-drafts, nav-competitions, nav-privacy, nav-accessibility and logout. Escape closes it, a second click reopens it, and nav-profile goes to /profile. With every chunk delayed by 2.5s, a tap on the stand-in button still opens the real menu once the code arrives (the defaultOpen path works). B2: a direct visit to /results/<hero_attempt> opens analysis2. All 5 view tabs show their content with no page errors. Progress and Confidence show the meter-state text 'Not enough compatible evidence yet.' for the hero, old and friend attempts, so the recharts journey-chart could not be reached with the bridge data (not checked). B3: Home->Rank->My Tests->Mission->Home plus back x3 / forward x2 all render with no chunk-load errors. The HTML of / and /jee-main/free-mock-tests has exactly one id=root, the google-site-verification meta and the inline route-preload script. All 81 chunk files in the script return 200. At runtime /home gets 8 rel=preload links with fetchPriority=low and 7 rel=prefetch links (prefetch.js), all 200. B4 (390x844): /home and /results render with no overflow and the header menu opens. No 401s.",
+  "backend_issues": {"critical": [], "minor": [
+    {"endpoint": "/api/mission/me (bridge)", "issue": "503 'Abhi load nahi hua' inside the bridge. It goes through tejas/app_connect.py _as_student to /rf/mission/me, the same external Android relay as the known /api/dream 503. This is the environment, not this work."}
+  ]},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FaqStub (Landing FAQ)", "issue": "A click on a stub row before LandingFaq.js arrives is lost: the stub buttons have no handler. Seen on the production build with chunks delayed 2.5s: an early click on faq-0 left faq-answer-0 closed after the accordion loaded, and a second click was needed. AccountSlot handles the same case with defaultOpen. Low impact (the chunk is small) but inconsistent.", "selector": "[data-testid='faq-0']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: make FaqStub remember a tapped row (e.g. lift a 'pending' index into Landing and pass defaultValue to LandingFaq's Accordion), as AccountSlot already does",
+    "The JourneyChart lazy chunk was not seen rendering because no bridge user has 2 or more compatible full mocks. Seed a second compatible mock in the bridge to check that journey-chart shows svg.recharts-surface"
+  ],
+  "critical_code_review_comments": [
+    "LearningMeters.js line 4 puts the lazy() const between import statements. It works because imports are hoisted, but eslint import/first may warn. Move it below the imports.",
+    "No leftover imports of Confirm/SourceImage from components/Shared, and Shared.js no longer exports them. All 8 import sites point to SharedHeavy.",
+    "The preload links are added at runtime by the inline head script, not written as static <link> tags in the HTML. This is fine for browsers, but plain view-source shows only the script."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (frontend only)", "frontend": "100% of reachable checks (journey-chart render not reachable with bridge data)"},
+  "seed_data_creation": "None. No sign-in or sign-up on the preview, no AI buttons pressed, tribeapp.pro blocked with 204.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Production build at 127.0.0.1:8791 with bridge cookies from /tmp/pb_new/bridge.json (hero/old/friend). The bridge has 503s on /api/dream and /api/mission/me (Android relay) and a 404 on /api/question-tags/TEST_*. To test lazy-load fallbacks, delay **/static/js/*.chunk.js with page.route. The browser_automation tool mangles f-string screenshot paths, so use plain strings."
+}

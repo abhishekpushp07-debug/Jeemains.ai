@@ -1,0 +1,29 @@
+START 09:32:07: python -u tests/chapter_time_edge_245.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS organiser JEE Main Physics book ready
+PASS organiser JEE Main chapters get own ratio minutes 50->120, 16->39, 75->180 (cap)
+PASS organiser JEE Main sets carry minutes_rule=ratio-v1 and no minutes_before_rule
+INFO book-level minutes stored on JEE Main book = 90 (UI ChapterBookStudio shows this as '90 min')
+PASS organiser JEE Main Maths 10->32, 50->160
+PASS organiser BITSAT chapters keep book-level 60 and have no minutes_rule
+PASS startup step does not re-touch organiser-made sets (0 changed, revisions same)
+PASS two concurrent runs: total changed == 30 (no double count)
+PASS two concurrent runs: every revision exactly 2, minutes 40, before 60
+PASS custom exam / BITSAT chapter / JEE Main mock untouched (60)
+PASS chapter_subject 'General' -> majority question subject Chemistry: 14 q x 1.6 = 22.4 -> 23
+PASS JEE Main mock with chapter_book_id=None not retimed (structure.CHAPTER_FILTER excludes None)
+PASS malformed set (no rules) does not raise / block the rest
+PASS chapter-book set is frozen for hand edits (409 immutable_import)
+PASS owner PUT /api/studio/sets/{id} 200
+PASS hand-set 70 survives the startup step; minutes_rule kept
+PASS server start: once per DB (mark written), the later 45-min test kept at the next start
+PASS competition chapter test left alone (minutes 60, window = 60, no mark)
+PASS no real DB handle touched
+TOTAL 18 PASS 18 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+chapter-wise time: TEST_X_BAD left as it is (no P/C/M subject, no questions or no time)

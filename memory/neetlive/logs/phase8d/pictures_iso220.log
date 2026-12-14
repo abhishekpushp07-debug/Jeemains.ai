@@ -1,0 +1,74 @@
+START 14:03:37: python -u tests/pictures_iso220.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS default (no setting): new answers for every student
+PASS old: attempt rows carry no asset_revision
+PASS old: picture 200 PNG, no ETag, no Accept-Ranges, private no-store
+PASS old: If-None-Match / Range ignored (whole picture, 200)
+PASS old: format=webp ignored (same PNG)
+PASS old: links 200 with the old link flags (0-3)
+PASS old: kind=solution / format=webp ignored on links
+PASS old: part header items unchanged (no etag), PNG pictures
+PASS old: private pack unchanged (question PNGs, no etag)
+PASS old: links after submit still 409
+PASS old: pack after submit still 409
+PASS old: results rows carry no asset_revision
+PASS old: solution picture after submit 200, no ETag
+PASS series attempt: solution picture opens right after submit
+PASS live exam attempt: solution picture stays sealed (403)
+PASS pilot: every attempt row has a 16-character asset_revision
+PASS pilot: asset_revision differs per question, same on a second read
+PASS pilot: picture 200 PNG with strong ETag = hash of the bytes
+PASS pilot: If-None-Match -> 304, empty, ETag kept
+PASS pilot: weak/list If-None-Match -> 304
+PASS pilot: other ETag -> 200 whole picture
+PASS pilot: Range 0-0 + If-Range -> 206 with full length
+PASS pilot: If-Range of an old picture -> 200 whole new picture
+PASS pilot: last 10 bytes -> 206
+PASS pilot: range outside the picture -> 416
+PASS pilot: many ranges -> whole picture 200
+PASS pilot: format=webp -> lossless WebP (VP8L), image/webp, its own ETag
+PASS pilot: WebP has the same pixel size and every pixel, in fewer bytes
+PASS pilot: WebP If-None-Match -> 304
+PASS pilot: unknown format -> PNG as before
+PASS pilot: running paper refuses solutions 0
+PASS pilot: running paper refuses solutions links?kind=solution
+PASS pilot: running paper refuses solutions pack?kind=solution
+PASS pilot: links of a running paper (total 14, limit 12, 2 parts, own links)
+PASS pilot: part without cookies, every item has the ETag of its picture
+PASS pilot: pack item ETag == one-picture ETag
+PASS pilot: look=cut lists the 5 pieces of the cut question
+PASS pilot: results rows carry the same asset_revision
+PASS pilot: links of a FINISHED attempt 200
+PASS pilot: finished part 2 holds the last 2 pictures
+PASS pilot: solution links after release 200 (own links)
+PASS pilot: solution part = the one-picture solution bytes, kind solution, ETag
+PASS tampered solution link 404 0-12-5-17
+PASS tampered solution link 404 0-12-9-17
+PASS tampered solution link 404 0-12-45-1
+PASS pilot: solution links in WebP
+PASS pilot: private pack with solutions (offset 12 -> 2 pictures, ETags)
+PASS pilot: private pack of a finished attempt in WebP
+PASS pilot: unknown score_version 404
+PASS pilot links: another student 404
+PASS pilot links: no sign-in 401
+PASS pilot: sealed live exam -> solutions 403, question links 200
+PASS pilot: deleted test -> links 404
+PASS machine status: owner 200 with every part
+PASS machine status: reviewer 403
+PASS block: reviewer 403
+PASS block: owner 200, Hinglish message
+PASS blocked student is signed out at once (401)
+PASS blocked student cannot sign in (403)
+PASS blocked student cannot use Forgot PIN (403)
+PASS student list shows blocked
+PASS unblock: owner 200
+PASS unblocked student signs in again
+PASS block: unknown student 404
+PASS staff sign-in: 9 wrong -> 401, the 10th starts a 15-minute wait (429)
+PASS busy PDF: the job waits its turn and keeps its tries
+TOTAL 66 PASS 66 FAIL 0
+dropped tejas_isolated_book170_e2954196

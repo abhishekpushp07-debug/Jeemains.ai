@@ -1,0 +1,161 @@
+START 09:08:06: python -m pytest -q -p no:cacheprovider tests/test_iter154_pin_auth_isolated.py
+bringing up nodes...
+bringing up nodes...
+
+F...........FFFFFF.F.F.F..F                                              [100%]
+=================================== FAILURES ===================================
+______________ test_signup_normalizes_bcrypt_no_leak_and_cookies _______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_signup_normalizes_bcrypt_no_leak_and_cookies():
+        async def go():
+            fresh_window()
+            async with client() as c:
+                p = pin(); raw = '0' + num()
+                r = await signup(c, raw, p)
+                assert r.status_code == 200, r.text
+                u = J(r)
+                assert set(u) <= {'id', 'name', 'phone', 'role', 'exam', 'access_type', 'pin_configured', 'display_name'} and u['display_name'] is None, u
+                assert u['phone'] == '+91' + raw[1:] and u['role'] == 'student' and u['pin_configured'] is True
+                assert 'pin' not in r.text.replace('pin_configured', '') and p not in r.text
+                sc = r.headers.get_list('set-cookie')
+                assert any(s.startswith('access_token=') and 'HttpOnly' in s and 'Secure' in s for s in sc)
+                doc = await TDB.tejas_phone_profiles.find_one({'phone': u['phone']})
+                assert doc['pin_hash'].startswith('$2b$') and doc['id'] == u['id'] and doc['pin_version'] == 1
+                me = J(await c.get('/api/auth/me'))
+                assert me['id'] == u['id'] and me['phone'] == u['phone']
+                CTX['s1'] = (u['phone'], p, u['id'])
+>       run(go())
+
+tests/test_iter154_pin_auth_isolated.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        fresh_window()
+        async with client() as c:
+            p = pin(); raw = '0' + num()
+… (129 lines cut) …
+                        ^^^^^^^^^
+E       KeyError: 's1'
+
+tests/test_iter154_pin_auth_isolated.py:302: KeyError
+_______________ test_admin_students_access_matrix_and_allowlist ________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_admin_students_access_matrix_and_allowlist():
+        async def go():
+            fresh_window()
+            base = await TDB.tejas_phone_profiles.count_documents({})
+            for i in range(55 - base if base < 55 else 0):
+                sid = str(uuid.uuid4())
+                await TDB.tejas_phone_profiles.insert_one({'_id': sid, 'id': sid, 'phone': f'+9198154{i:05d}', 'name': 'SECRET NAME',
+                                                           'email': 'secret@example.invalid', 'pin_hash': '$2b$12$xxxx', 'pin_version': 1,
+                                                           'role': 'student', 'access_type': 'unverified_phone'})
+            total = await TDB.tejas_phone_profiles.count_documents({})
+            async with client() as c:
+                assert (await c.get('/api/admin/students')).status_code == 401
+            async with client() as c:
+                assert (await signup(c, num(), '1234')).status_code == 200
+                total += 1
+                r = await c.get('/api/admin/students', headers={'X-Role': 'owner', 'X-Test-User': 'w'})
+                assert r.status_code == 403
+            async with client() as c:
+                assert (await c.post('/api/auth/login', json={'email': REV['email'], 'password': REV_PW})).status_code == 200
+                assert (await c.get('/api/admin/students')).status_code == 403
+            async with client() as c:
+                assert (await c.post('/api/auth/login', json={'email': OWNER['email'], 'password': OWNER_PW})).status_code == 200
+                r = await c.get('/api/admin/students')
+                assert r.status_code == 200 and 'no-store' in r.headers.get('cache-control', '')
+                d = J(r)
+                assert d['total'] == total and d['pages'] == -(-total // 50) and len(d['items']) == 50
+                # iter161: projection intentionally widened to id, phone, pin_version (owner reset CAS token)
+                assert all(set(x) == {'id', 'phone', 'pin_version'} for x in d['items'])
+                for leak in ('SECRET', 'secret@', '$2b$', 'pin_hash', '"_id"', 'name', 'email'):
+                    assert leak not in r.text
+                p2 = J(await c.get('/api/admin/students?page=2'))
+                assert len(p2['items']) == total - 50 and not {x['id'] for x in p2['items']} & {x['id'] for x in d['items']}
+                s = J(await c.get('/api/admin/students', params={'q': '98154 00003'}))
+                assert s['total'] == 1 and s['items'][0]['phone'] == '+919815400003'
+                assert J(await c.get('/api/admin/students', params={'q': '+0000000000'}))['total'] == 0
+                for bad in ['.*', 'abc', '1' * 33, '$ne', '[0-9]']:
+                    assert (await c.get('/api/admin/students', params={'q': bad})).status_code == 422, bad
+                for bad in ['0', '-1', 'x', '10001']:
+                    assert (await c.get('/api/admin/students', params={'page': bad})).status_code == 422, bad
+                assert (await c.get('/api/admin/students?page=999')).status_code == 200
+                assert await TDB.tejas_audits.count_documents({'action': 'student_directory_read'}) >= 1
+                # immediate role revocation
+                await TDB.tejas_users.update_one({'id': OWNER['id']}, {'$set': {'role': 'reviewer'}})
+                assert (await c.get('/api/admin/students')).status_code == 403
+                await TDB.tejas_users.update_one({'id': OWNER['id']}, {'$set': {'role': 'owner'}})
+                assert (await c.get('/api/admin/students')).status_code == 200
+                # owner session cannot enter student PIN plane, cannot login as a student
+                assert (await c.post('/api/auth/phone', json={'phone': 'test154-owner@example.com', 'pin': '1234'})).status_code == 422
+>       run(go())
+
+tests/test_iter154_pin_auth_isolated.py:399: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        fresh_window()
+        base = await TDB.tejas_phone_profiles.count_documents({})
+        for i in range(55 - base if base < 55 else 0):
+            sid = str(uuid.uuid4())
+            await TDB.tejas_phone_profiles.insert_one({'_id': sid, 'id': sid, 'phone': f'+9198154{i:05d}', 'name': 'SECRET NAME',
+                                                       'email': 'secret@example.invalid', 'pin_hash': '$2b$12$xxxx', 'pin_version': 1,
+                                                       'role': 'student', 'access_type': 'unverified_phone'})
+        total = await TDB.tejas_phone_profiles.count_documents({})
+        async with client() as c:
+            assert (await c.get('/api/admin/students')).status_code == 401
+        async with client() as c:
+            assert (await signup(c, num(), '1234')).status_code == 200
+            total += 1
+            r = await c.get('/api/admin/students', headers={'X-Role': 'owner', 'X-Test-User': 'w'})
+            assert r.status_code == 403
+        async with client() as c:
+            assert (await c.post('/api/auth/login', json={'email': REV['email'], 'password': REV_PW})).status_code == 200
+            assert (await c.get('/api/admin/students')).status_code == 403
+        async with client() as c:
+            assert (await c.post('/api/auth/login', json={'email': OWNER['email'], 'password': OWNER_PW})).status_code == 200
+            r = await c.get('/api/admin/students')
+            assert r.status_code == 200 and 'no-store' in r.headers.get('cache-control', '')
+            d = J(r)
+            assert d['total'] == total and d['pages'] == -(-total // 50) and len(d['items']) == 50
+            # iter161: projection intentionally widened to id, phone, pin_version (owner reset CAS token)
+>           assert all(set(x) == {'id', 'phone', 'pin_version'} for x in d['items'])
+E           assert False
+E            +  where False = all(<generator object test_admin_students_access_matrix_and_allowlist.<locals>.go.<locals>.<genexpr> at 0xfd747f86c040>)
+
+tests/test_iter154_pin_auth_isolated.py:378: AssertionError
+_________ test_staff_rotation_gate_still_works_and_student_unaffected __________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_staff_rotation_gate_still_works_and_student_unaffected():
+        from tejas.staff_credentials import rotate_staff_credential
+>       phone, p, sid = CTX['s1']
+                        ^^^^^^^^^
+E       KeyError: 's1'
+
+tests/test_iter154_pin_auth_isolated.py:434: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_iter154_pin_auth_isolated.py::test_signup_normalizes_bcrypt_no_leak_and_cookies
+FAILED tests/test_iter154_pin_auth_isolated.py::test_login_wrong_pin_and_correct_pin
+FAILED tests/test_iter154_pin_auth_isolated.py::test_account_rate_limit_429_retry_after
+FAILED tests/test_iter154_pin_auth_isolated.py::test_successful_logins_reset_account_limit
+FAILED tests/test_iter154_pin_auth_isolated.py::test_ip_rate_limit_60 - Asser...
+FAILED tests/test_iter154_pin_auth_isolated.py::test_pin_change_permissions
+FAILED tests/test_iter154_pin_auth_isolated.py::test_pin_change_revokes_old_sessions_and_new_cookie_works
+FAILED tests/test_iter154_pin_auth_isolated.py::test_delayed_old_login_session_rejected
+FAILED tests/test_iter154_pin_auth_isolated.py::test_student_role_forced_even_if_profile_field_tampered
+FAILED tests/test_iter154_pin_auth_isolated.py::test_admin_students_access_matrix_and_allowlist
+FAILED tests/test_iter154_pin_auth_isolated.py::test_staff_rotation_gate_still_works_and_student_unaffected
+11 failed, 16 passed in 9.47s
+
+--- stderr ---

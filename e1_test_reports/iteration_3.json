@@ -1,0 +1,16 @@
+{"passed":6,"failed":0,"retest_needed":true,
+"bugs":[],
+"action_items":[
+{"type":"blocked_no_paper","severity":"high","detail":"No live NEET paper exists (catalogue mocks/pyq/chapters all total 0) and none can be created via owner APIs: POST /api/studio/sets rejects exam 'NEET UG' (enum JEE Main|BITSAT -> validation_error) and studio publish is held (503) until G4. Criteria 'Full 180-question paper', 'Scoring +4/-1 out of 720', 'MCQ only' are untested on preview. Provide a TEST-prefixed live 180-q NEET paper (or a fixture endpoint) and retest. Note: studio set create/edit still only allows JEE Main/BITSAT exam values."},
+{"type":"note","severity":"low","detail":"/my-tests lands on /profile for the TEST student; confirm intended. Instructions/player/result/analysis pages were not word-scanned (no paper)."}
+],
+"checks":[
+{"criterion":"NEET UG only exam","name":"test_tscheck_neet_conversion.py::test_catalogue_neet_only","lane":"backend","status":"passed","evidence":"GET /api/catalog/exams 200 items=[neet-ug] subjects P,C,B,Z"},
+{"criterion":"NEET UG only exam / series / no JEE words","name":"neet-redirects-and-no-jee-words","lane":"browser","status":"passed","evidence":"390px: /exams->/exams/neet-ug; jee-main/bitsat/comedk->/exams/neet-ug; /series/all-india-jee->/series/all-india-neet 'All India NEET Test Series ... Series coming soon'; tagline present; 0 banned words on landing,exams,home,series,rank,mission,my-tests,profile,guides"},
+{"criterion":"Series moved to NEET","name":"test_tscheck_neet_conversion.py::test_series_neet","lane":"backend","status":"passed","evidence":"GET /api/series/all-india-neet and all-india-jee 200 title 'All India NEET Test Series'"},
+{"criterion":"NEET syllabus served","name":"test_tscheck_neet_conversion.py::test_syllabus_82","lane":"backend","status":"passed","evidence":"GET /api/high-chance/chapters syllabus 82 (P29/C21/B17/Z15)"},
+{"criterion":"NEET syllabus served","name":"neet-chapterwise-syllabus","lane":"browser","status":"passed","evidence":"/exams/neet-ug/chapters shows Physics, Chemistry, Botany, Zoology, no Maths (0 live chapter tests each)"},
+{"criterion":"Backend contract and health","name":"test_tscheck_neet_conversion.py::test_health_openapi","lane":"backend","status":"passed","evidence":"/api/health 200 service neetlive.ai; openapi signed-out 401, owner 200, 492 paths"},
+{"criterion":"Full 180-question NEET paper / Scoring / MCQ only","name":"neet-180-paper-e2e","lane":"browser","status":"blocked","evidence":"no live NEET paper; studio create rejects NEET UG; publish held 503"},
+{"criterion":"Scoring is NEET +4/-1 out of 720","name":"neet-scoring-720","lane":"backend","status":"blocked","evidence":"no paper to attempt"}
+]}

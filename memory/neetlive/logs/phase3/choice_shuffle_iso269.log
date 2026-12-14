@@ -1,0 +1,97 @@
+START 09:49:59: python -u tests/choice_shuffle_iso269.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS rule: new ones first; too few, then the old ones had longest ago
+PASS rule: enough new ones: only new ones
+PASS rule: the weighted draw never takes one twice and takes all when asked all
+PASS rule: nothing asked, nothing taken
+PASS A0: owner save without the new words: both stay Off
+PASS A1: door A is exactly the old answer
+PASS A2: door C "shuffle" -> 409 closed sentence
+PASS A3: the website page says shuffle false
+PASS A4: the "zyada" switch alone adds no word and opens no door
+PASS A5: nothing made, no slot used
+PASS A6: the switch takes only true / false
+PASS A7: a student cannot turn it On
+PASS B1: Random sawaal alone opens door A with one new word
+PASS B2: it opens neither the random mock nor picking
+PASS B3: a save without the new words keeps them
+PASS B4: the audit row names the switch
+PASS B5: the website page says shuffle true, "zyada" false
+PASS C: no counts -> 422 sentence
+PASS C: all zero -> 422 sentence
+PASS C: a negative count -> 422 sentence
+PASS C: 76 in all -> 422 sentence
+PASS C: no chapters at all -> 422 sentence
+PASS C: an empty list -> 422 sentence
+PASS C: a chapter of another subject -> 422 sentence
+PASS C: only chapters that are not live -> 422 sentence
+PASS C: Maths counted but not listed -> 422 sentence
+PASS C: more than the chapters hold -> 422 sentence
+PASS C: more than they hold, a dead id left out -> 422 sentence
+PASS C: a count as 10.5 -> 422
+PASS C: a count as "10" -> 422
+PASS C: a count as true -> 422
+PASS C: counts as a number -> 422
+PASS C: chapters as a list -> 422
+PASS C: "more" as a list -> 422
+PASS C: an unknown subject -> 422
+PASS C: over the owner's top for a subject -> its sentence
+PASS C: over the owner's top for a paper -> its sentence
+PASS C: no refused ask made a paper or used a slot
+PASS D1: 10 + 10 + 10 -> set_id
+PASS D2: test_kind choice, mode shuffle, 72 minutes, +4/-1/0, max 120
+PASS D3: only the listed chapters, no question twice
+PASS D4: order Physics, Chemistry, Maths; single-correct before numerical
+PASS D5: not in tejas_sets
+PASS D6: the same request_key -> the same paper, one slot
+PASS D7: the same key with other numbers -> still that paper
+PASS D8: six racing asks of one key -> one paper
+PASS D9: (6, 0, 5) -> 31 minutes
+PASS D9: (1, 0, 0) -> 3 minutes
+PASS D9: (25, 25, 25) -> 180 minutes
+PASS D9: (5, 10, 0) -> 28 minutes
+PASS D10: a wrong id is left out, an id twice counts once: the whole of the one good chapter
+PASS D11: the paper's page: owner reads, test_kind choice
+PASS D12: another student 404 (page and start)
+PASS D13: preflight ok
+PASS D14: start: test_kind choice, 30 questions, no answers delivered
+PASS D15: frozen copy: own ids in the paper's order, source kept
+PASS D16: hand in accepted
+PASS D17: result: test_kind choice, 3 right = 12 / 120
+PASS D18: no rank on this paper
+PASS D19: My Tests: test_kind choice, not comparable
+PASS D20: analysis reads for the paper
+PASS E0: a first paper is all new
+PASS E1: the next paper takes every new question first, then old ones
+PASS E2: a paper made but never started does not count
+PASS E3: the 8 new ones come before any old one
+PASS E4: all had: the ones had longest ago come first
+PASS E5: a paper is never refused because questions repeat
+PASS E6: a started "Sawaal khud chuno" paper counts as already had
+PASS E7: what he had in one chapter says nothing about another
+PASS F0: "zyada" switch Off: the mark is not read
+PASS F1: door A: both new words
+PASS F2: the website page says both true
+PASS F3: one "zyada" chapter of two: 10 from the two, the count not promised (Zyada ×2)
+PASS F4: the other one "zyada": still 10 from the two
+PASS F5: two "zyada" chapters of three: 10 from the three
+PASS F6: a "zyada" chapter short: 30 from the two, never more than it has
+PASS F7: nearly all asked: 60 of 64, each chapter gives at most what it has
+PASS F8: a "zyada" id that is not ticked is left out
+PASS F9: every ticked chapter "zyada" = plain random; a subject with no count is not read
+PASS F10: one question asked: it comes from one of the two
+PASS F11: "zyada" chapter all had: new first wins, all 10 are new ones of the other chapter
+PASS F12: "pick" and "random" with a stray "more" still make their paper
+PASS G1: the random mock is as before (4 + 3 + 3, 24 minutes, no note)
+PASS G2: owner numbers count Random sawaal papers
+PASS G3: no daily limit (owner, 30 Nov): an old daily_limit in a save is ignored, the paper is made
+PASS G4: Random sawaal Off: door A is the old answer again ("zyada" goes with it)
+PASS G5: Off: door C 409, nothing made
+PASS G6: Off: a paper already made still opens
+PASS G7: the catalogue never lists a made paper
+PASS no real DB handle touched
+TOTAL 90 PASS 90 FAIL 0

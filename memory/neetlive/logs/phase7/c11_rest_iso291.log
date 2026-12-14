@@ -1,0 +1,58 @@
+START 13:31:23: python -u tests/c11_rest_iso291.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS M1 every kind of paper feeds Misfire (chapter, Matched, High chance, shift, Student Choice)
+PASS M2 a Misfire Mock never feeds Misfire
+PASS M3 filter kind=matched: only that paper, each row says its kind
+PASS M3 filter kind=high_chance: only that paper, each row says its kind
+PASS M3 filter kind=shift: only that paper, each row says its kind
+PASS M3 filter kind=choice: only that paper, each row says its kind
+PASS M4 a bad kind is refused (422)
+PASS M5 rows kept before the kind was written get it from their paper (once); a gone paper gets ""
+PASS M6 the kinds list never shows an empty kind
+PASS M7 a paper still being graded is counted in "intezaar"
+PASS M8 the list says the same waiting number
+PASS M9 a paper whose grading failed never counts as waiting (no endless "jud rahe hain")
+PASS D1 needs sign-in (401)
+PASS D2 only released days whose leaderboard is ready (day 1 and day 5)
+PASS D3 day 1: first attempt of the day, a test account left out of rank and n
+PASS D4 a day the paper never wrote its class on still finds it (rank 6 of 10)
+PASS D5 another student's day never shows; no phone or user id in the answer
+PASS D6 the answer is newest-last, one row a day, series id sent
+PASS D7 staff get an empty list (they are never ranked)
+PASS C1 closed while WEBSITE_CEO_TOKEN is unset (503, no-store, no-referrer)
+PASS C2 a token under 24 characters keeps it closed
+PASS C3 no bearer -> 401
+PASS C4 wrong bearer -> 401
+PASS C5 the X-CEO-Key header is not this door's key
+PASS C6 200 with no-store and no-referrer
+PASS C7 one row per student in the written shape, exam named, consent, UTC times
+PASS C8 never a PIN hash, PIN version or Mongo id
+PASS C9 TEST_ names and test accounts are left out
+PASS C10 consent never chosen = not opted in
+PASS C11 newest first; total and pages
+PASS C12 since= keeps only newer accounts
+PASS C13 limit/page: one row, pages = total
+PASS C14 a bad since or limit is refused (422)
+PASS C15 daily: 90 India-time days oldest first, ending today
+PASS C16 daily: signups and the split by exam
+PASS C17 daily: no-store, and days outside 1-400 refused
+PASS C18 read-only: no write door
+PASS X1 JEE Advanced meta comes from the app server
+PASS X2 an unknown exam is refused here, never sent on
+PASS X3 an unknown tool is refused here, never sent on
+PASS X4 the app server's 422 sentence reaches the page word for word
+PASS X5 adv/estimate is relayed with the same body
+PASS X5 adv/predict is relayed with the same body
+PASS X5 adv/college is relayed with the same body
+PASS X5 adv/branch is relayed with the same body
+PASS X5 adv/compare is relayed with the same body
+PASS X5 wb/estimate is relayed with the same body
+PASS X5 wb/college is relayed with the same body
+PASS X5 wb/branch is relayed with the same body
+PASS X5 wb/compare is relayed with the same body
+PASS X6 nothing reaches the app server without a body check of its own (no network used)
+TOTAL 51 PASS 51 FAIL 0

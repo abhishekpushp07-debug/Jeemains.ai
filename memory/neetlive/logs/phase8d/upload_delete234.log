@@ -1,0 +1,49 @@
+START 14:03:45: python -u tests/upload_delete234.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS K. setup: one mock of the two-mock PDF is Live, the other is a Draft
+PASS K. its Draft mock does not offer "Is PDF ko delete karo"
+PASS K. the box says why it cannot be deleted
+PASS K. the server refuses (409) and nothing changed
+PASS A. setup: Draft mock, and its "Try as student" copy is built (pictures now in Supabase)
+PASS A. the read PDF is not in Uploads; its Draft mock offers "Is PDF ko delete karo"
+PASS A. the box counts what leaves: 1 Draft mock (1 with fixes), pages, original in Supabase, pictures in both stores, 1 day, the replace mark
+PASS A. only the owner of the upload, and only with DELETE typed exactly: reviewer 403, another owner 404, wrong word 422, no word 422
+Clean-up of a deleted upload did not finish (book=neet-live-ai--0nm0jzod, try 1): Supabase could not list a folder (503): Service Unavailable
+PASS A. DELETE typed: 200, and at once the mock and the upload are in no list and cannot be opened
+PASS A. at once: the old mock it was to replace is no longer marked and is still Live; the day it held is free
+Supabase miss (health check): Supabase did not save the file (503): Service Unavailable
+PASS A. Supabase is away: nothing was removed yet (Supabase first, records after); the clean-up stays open and Machine counts it
+Waiting for Supabase (kind=book_step, job=book_step-d433cf57-6196-54f8-ab17-ba701c567aad:1, next in 30s): Supabase abhi file nahi le raha. Kaam ruka hai, file surakshit hai; Supabase lautte hi apne aap aage chalega. Wajah: Supabase did not save the file (503): Service Unavailable
+PASS A. the same PDF sent again while the clean-up is open is a NEW upload; sent a third time it is that same new upload
+PASS A. a clean-up open for more than 15 minutes asks for attention on the badge
+PASS A. Supabase is back ("Abhi phir try karo"): the clean-up finishes by itself
+PASS A. Supabase: the deleted upload's own folder is empty
+PASS A. who, when and what is on record
+PASS A. Machine: no clean-up left
+PASS A. the PDF sent again was read afresh in its own folder
+PASS A. ...and goes Live like any upload
+PASS A. the other upload was not touched: same records, same Supabase files, its test still Live
+Supabase miss (file waits): Supabase big-file upload stopped at 0 of 7345943 bytes (500).
+Waiting for Supabase (kind=book_step, job=book_step-e0629925-ee15-5748-a369-a34e77fa9966:1, next in 30s): Supabase abhi file nahi le raha. Kaam ruka hai, file surakshit hai; Supabase lautte hi apne aap aage chalega. Wajah: Supabase big-file upload stopped at 0 of 7345943 bytes (500).
+Supabase returned one file (file; Supabase is not rested): Supabase did not save the file in one request (400): one request refused
+Waiting for Supabase (kind=book_step, job=book_step-e0629925-ee15-5748-a369-a34e77fa9966:1, next in 60s): Yeh file abhi Supabase mein nahi gayi. Machine khud phir koshish kar rahi hai; baaki kaam chal raha hai. Wajah: Supabase did not save the file in one request (400): one request refused
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file in one request (400): one request refused
+One file is stuck (kind=book_step, job=book_step-e0629925-ee15-5748-a369-a34e77fa9966:1, next in 900s): Yeh file Supabase mein nahi ja rahi (atki hai). File surakshit hai aur baaki kitaabein chal rahi hain. Wajah: Supabase did not save the file in one request (400): one request refused
+PASS B. setup: the big PDF is "Atki hai" at 0 % and its row offers Delete next to Dobara chalao
+PASS B. deleted: no record, no job, nothing in Supabase, the half-sent upload ended
+PASS B. the same PDF uploaded again takes its first identity and is read afresh
+PASS C. setup: half-sent upload is listed with Delete
+PASS C. deleted: its parts on the server and its record are gone
+Clean-up of a deleted upload did not finish (book=neet-live-ai--0nm0jzod, try 1): Is PDF ka chal raha kadam abhi ruk raha hai.
+PASS D. a step is still running on the PDF: nothing is removed yet, the clean-up waits
+PASS D. that step made a test for students: the delete is called off, the upload is back, nothing was removed
+PASS D. and from now on it cannot be deleted (it reached students)
+PASS E. nine attempts on other paths (another folder, a parent folder, another upload's file, "..") are all refused before any request
+PASS E. an upload address of another site is never "ended"
+PASS E. after everything: the kept upload still has every file and record
+dropped tejas_isolated_book170_effa3367
+TOTAL 31 PASS 31 FAIL 0

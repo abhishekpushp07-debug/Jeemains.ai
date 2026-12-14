@@ -1,0 +1,95 @@
+START 09:52:03: python -u tests/hc_remove318.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_d8a030d7 leftover []
+PASS no customer DB handles remain
+PASS student signup (isolated)
+PASS mock-wise: destination is High Chance Physics (no student section)
+PASS mock-wise: tests are made by themselves (auto) and no high_chance key left in payload
+PASS same PDF again to High Chance Physics: same upload carries on
+PASS mock-wise: machine read and cut both mocks, both tests made
+PASS mock-wise: each test is private to High Chance (qa_only, owner only, in no section)
+PASS owner page: the PDF shows with its state and 2 tests made
+PASS owner page: both tests listed with 3 sawaal each, 0 added
+PASS Chemistry sees no Physics upload or test
+PASS student cannot open the private test (404/403)
+PASS student cannot start the private test
+PASS student catalog does not list High Chance tests
+PASS owner catalog does not list High Chance tests
+PASS JEE Main Mock Tests section shows neither the High Chance PDF nor its tests
+PASS Fix list still opens (200)
+PASS a Physics High Chance test cannot join Chemistry (404)
+PASS List mein jodo: its 3 Physics sawaal join
+PASS pressing again adds nothing twice
+PASS add-all: the other test joins (3 new, 3 already there)
+PASS add-all: the list keeps the PDF order (mock 1, then mock 2)
+PASS add-all again: nothing twice
+PASS add-all with an old page: 409
+PASS one sawaal taken off by hand first
+PASS owner opens Physics (isolated)
+PASS student makes a mock with 2 of its sawaal before the removal
+PASS count: 2 tests hide, 5 sawaal leave, 1 already off, machine not on it
+PASS count: the message says nothing is deleted for good
+PASS count writes nothing (list and revision the same)
+PASS Hatao with an old page: 409 and nothing changed
+PASS Hatao: 200 with the counts in the message
+PASS page: the PDF and its tests are gone from High Chance
+PASS page: "Hataaye hue" shows it with 2 tests and 5 sawaal
+PASS list: its 5 are off and marked "with the PDF"; the hand-removed one is off, unmarked
+PASS PDF: removed, paused, its lock taken away, the removal noted
+PASS its 2 tests withdrawn (not deleted)
+PASS nothing erased: all 6 sawaal rows and the PDF are still stored
+PASS owner log: the removal is audited
+PASS student list: none of its sawaal
+PASS a mock picked from a list read before Hatao: clear 422 "List dobara kholo", nothing made
+PASS the student's mock made before is exactly as it was
+PASS and it still opens for the student
+PASS Hatao again: 404 (already gone), no second removal
+PASS count again: 404
+PASS its pages (/super-admin/upload?book=): 404 now
+PASS its old Resume button does nothing (404/409)
+PASS removed HC PDF: in no type page, Fix list, Library, machine status or book list
+PASS removed HC PDF: not a JEE Main question-records source
+PASS one of its sawaal cannot be put back alone (409, says use Wapas lao)
+PASS its withdrawn test cannot join the list (404)
+PASS add-all on a removed PDF: 404
+PASS a test the machine published at the last moment stays hidden and cannot join (404)
+PASS Wapas lao when the PDF row changed: 409, nothing brought back, tests stay withdrawn
+PASS Wapas lao past the 2000 cap: 422, nothing back
+PASS Wapas lao with an old page: 409
+PASS Wapas lao: 200, "5 sawaal" back
+PASS only its 5 came back; the hand-removed one stays off
+PASS they come back at the end of the list, in their old order
+PASS chapter, tag and score kept
+PASS the removal mark is gone from them
+PASS its tests are Private again (published, as before)
+PASS PDF: back as it was (published, not paused, no removal note)
+PASS page: the PDF and its 2 tests (and the late one) are back; "Hataaye hue" empty
+PASS owner log: removal and return both kept
+PASS student list: its 5 are back
+PASS Wapas lao again: 404
+PASS it can leave and come back a second time
+PASS old upload: its 2 sawaal join
+PASS old upload count: 0 tests, 2 sawaal
+PASS old upload Hatao: gone from "Purane uploads", in "Hataaye hue", its 2 sawaal off
+PASS old upload record itself kept (only marked)
+PASS a removed old upload cannot join the list (409)
+PASS old upload Wapas lao: back in "Purane uploads" with its 2 sawaal
+PASS Hatao racing another removal: 409, its mark voided, its sawaal untouched
+PASS unfinished PDF: received, its machine step waiting
+PASS old "Remove access" on an HC PDF: refused (409), points to High Chance "Hatao"
+PASS count: says the machine is on it and will stop
+PASS Hatao while a step runs: 200
+PASS the running step cannot save after Hatao (409)
+PASS while removed the machine makes nothing
+PASS Wapas lao: 200, says the machine carries on
+PASS the unfinished PDF carried on from where it was and made its test
+PASS owner opens Physics/Chemistry/Mathematics (isolated)
+PASS 300 x 3: owner page shows 300 in each (0.1s)
+PASS 300 x 3: student sees 300 in each list
+PASS 300 x 3: a 75-question Random mock is made
+PASS no real DB handle touched
+TOTAL 87 PASS 87 FAIL 0

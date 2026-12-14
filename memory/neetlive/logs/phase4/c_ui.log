@@ -1,0 +1,62 @@
+START 10:44:13: bash tests/runners/c_ui.sh
+
+===== bridge234.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Supabase returned one file (file; Supabase is not rested): Supabase big-file upload stopped at 0 of 7345938 bytes (400).
+Waiting for Supabase (kind=book_step, job=book_step-36ea98eb-61c7-502d-8be9-f0bfc18feb56:1, next in 30s): Yeh file abhi Supabase mein nahi gayi. Machine khud phir koshish kar rahi hai; baaki kaam chal raha hai. Wajah: Supabase big-file upload stopped at 0 of 7345938 bytes (400).
+Supabase returned one file (file; Supabase is not rested): Supabase did not save the file in one request (400): TEST: Supabase returns this one file
+Waiting for Supabase (kind=book_step, job=book_step-36ea98eb-61c7-502d-8be9-f0bfc18feb56:1, next in 60s): Yeh file abhi Supabase mein nahi gayi. Machine khud phir koshish kar rahi hai; baaki kaam chal raha hai. Wajah: Supabase did not save the file in one request (400): TEST: Supabase returns this one fil
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file in one request (400): TEST: Supabase returns this one file
+One file is stuck (kind=book_step, job=book_step-36ea98eb-61c7-502d-8be9-f0bfc18feb56:1, next in 900s): Yeh file Supabase mein nahi ja rahi (atki hai). File surakshit hai aur baaki kitaabein chal rahi hain. Wajah: Supabase did not save the file in one request (400): TEST: Supabase returns this one file
+READY tejas_isolated_book170_7e31013c {"TEST_LIVE_WALI_PDF": "ready", "TEST_DRAFT_PDF": "ready", "TEST_ATKI_BADI_PDF": "received", "TEST_LATKI_PDF": "matching", "TEST_SAFAI_BAAKI": "removed", "TEST_AITS_DRAFT_PDF": "ready", "TEST_AITS_PAHUNCHI_PDF": "ready", "aits mocks": ["ready", "ready"]}
+dropped tejas_isolated_book170_7e31013c
+
+===== ui234.log =====
+PASS desk: stuck big PDF row: Atki hai, with Dobara chalao AND Delete
+PASS desk: hung PDF row says its work went silent again and again, with the reason and the hourly try
+PASS desk: its 15-minute alert speaks of the PDF not moving, not of Supabase
+PASS desk: the hung PDF's mock says Atki hai (not "Live ho raha hai")
+PASS desk: Draft mock of a PDF that reached students: NO "Is PDF ko delete karo"
+PASS desk: Draft mock of a PDF that never reached students: the menu offers "Is PDF ko delete karo…"
+PASS desk: the box names the PDF, counts what leaves, then says what stays
+PASS desk: "Hamesha ke liye delete karo" is off until DELETE is typed
+PASS desk: small letters do not arm it; DELETE does
+PASS desk: Cancel closes the box and nothing is deleted
+PASS desk: AITS: the paper of a PDF that never reached students has the dustbin; the paper of one that did has none
+PASS desk: AITS: the same box opens, names that PDF, and is off until DELETE is typed
+PASS desk: AITS: Cancel closes the box and the paper stays
+PASS desk: Machine: "Latke kadam (24 ghante)" 1, the hung PDF listed with Dobara chalao, the last silent step named
+PASS desk: Machine: "Delete ki safai baaki" 1 with the reason
+PASS desk: no failed API calls, no page errors
+PASS mob: stuck big PDF row: Atki hai, with Dobara chalao AND Delete
+PASS mob: hung PDF row says its work went silent again and again, with the reason and the hourly try
+PASS mob: its 15-minute alert speaks of the PDF not moving, not of Supabase
+PASS mob: the hung PDF's mock says Atki hai (not "Live ho raha hai")
+PASS mob: Draft mock of a PDF that reached students: NO "Is PDF ko delete karo"
+PASS mob: Draft mock of a PDF that never reached students: the menu offers "Is PDF ko delete karo…"
+PASS mob: menu item and row Delete button are at least 44 px tall
+PASS mob: the box names the PDF, counts what leaves, then says what stays
+PASS mob: "Hamesha ke liye delete karo" is off until DELETE is typed
+PASS mob: small letters do not arm it; DELETE does
+PASS mob delete box: no horizontal overflow
+FAIL mob: the box's input and buttons are at least 44 px tall :: [44, 44, 44]
+PASS mob: DELETE typed and pressed: the box closes and the Draft mock leaves the list, no page reload
+PASS mob: stuck PDF: the box says the half-sent PDF pieces on the server leave
+PASS mob: the stuck upload's row leaves the Uploads list at once
+PASS mob: the other rows are untouched (hung PDF row, Live mock, kept Draft)
+PASS mob type page: no horizontal overflow
+PASS mob: AITS: the paper of a PDF that never reached students has the dustbin; the paper of one that did has none
+PASS mob: AITS: the dustbin is at least 44 px each way
+PASS mob: AITS: the same box opens, names that PDF, and is off until DELETE is typed
+PASS mob: AITS: DELETE typed and pressed: that paper leaves the list, the other paper stays
+PASS mob AITS page: no horizontal overflow
+PASS mob: Machine: "Latke kadam (24 ghante)" 1, the hung PDF listed with Dobara chalao, the last silent step named
+PASS mob: Machine: "Delete ki safai baaki" 1 with the reason
+PASS mob: no failed API calls, no page errors
+TOTAL 41 PASS 40 FAIL 1
+UI exit 0
+UIDONE 10:44:45 bridge alive: no

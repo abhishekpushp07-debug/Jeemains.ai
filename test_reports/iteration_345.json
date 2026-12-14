@@ -1,0 +1,39 @@
+{
+  "summary": "Re-ran everything on my own, one run at a time through /root/p2/solo.sh, each in its own tejas_isolated_* DB. No real account was used, nothing was written to the preview DB and no paid AI was called. Backend: exam_cards_iso1209 43/43, card_student_iso1209 18/18, one_solution_iso1209 31/31, card_phase2_iso1209 25/25, exam_pack_check 27/27, yaad_fill_iso1208 40/40, bank_engine_iso1208 12/12, yaad_night1b4 19/19 (the 'TEST: nightly broken' tracebacks are deliberate fault injection). Browser: ui_exam_join1209 35/35 (340px, 390px, laptop), ui_card_phase2_1209 35/35 (card Badlo + Mera hatao, card Excel download, the 'AI wale level aur tags students ko' switch Off->On->Off, the 'Sirf mera hal dikhao' switch Off->On->Off, no sideways scroll), ui_yaad_cards1208 22/22, AITS ui_start1209 67/67 (home card opens the hub, not the paper; hub start opens the pop-up; Abhi nahi stays on the hub). Code review of the Phase 3 code found nothing that changes how JEE works today, only the minor points below. The isolated DBs from my walks were dropped.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/matched/yaad/cards/{yid}/join", "issue": "card_join only works on tejas_yaad_cards (JEE). NEET/BITSAT cards in tejas_exam_cards cannot be joined, so the plan's 'bilingual paper: one question = one card with both languages' is not yet true for NEET/BITSAT, where Hindi/English papers matter most. The exam check in why_not() can never fire (both cards always come from the JEE collection, and sync now stamps exam='jee-main' on every card)."},
+      {"endpoint": "POST .../join (race)", "issue": "The no-chain checks and the JOINS write are separate steps with no lock. If 'A<-B' and 'B<-C' run at the same moment, both pass and a chain A<-B<-C is created. yaad_sync.joined() then moves C's places onto B, but B's places move to A (order depends on cursor order), so places can end up on a card that is itself joined. Owner-only and rare. Fix: hold a module asyncio.Lock around the check and write, or re-check after the write."},
+      {"endpoint": "exam_cards.build", "issue": "Card content (text/options/answer/chapter) is written only with $setOnInsert. If the owner later fixes a typo or the answer of a published NEET/BITSAT question, the exam card stays stale for good. JEE sync works the same way, so this may be by design; worth confirming for exam cards, which have no reading to protect yet."},
+      {"endpoint": "exam_cards.gather", "issue": "Questions are kept only if the question's subject exactly matches the pack's subject names (NEET: Botany/Zoology; BITSAT: 'English Proficiency', 'Logical Reasoning'). If website NEET tests tag questions as 'Biology', or BITSAT tests use 'English', they are all quietly 'skipped' (counted, not shown as a reason). 'skipped' also counts the same question once for every test it appears in. Please confirm the subject names the website's tests actually use."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Matched > Exams / Yaad card at 340-390px", "issues": ["The sonner toast covers the sticky header and logo for its whole display time (it has always done this; cosmetic)", "In the open chapter list, the toggle's chevron is very small next to the 3-line wrapped label at 340px and looks like '<'"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/exam_cards_iso1209.py", "/app/backend/tests/ui_exam_join1209.py", "/app/backend/tests/ui_card_phase2_1209.py", "/app/backend/tests/ui_series_start1209.py", "/root/p2/t1_chain1209.sh", "/root/p2/t1_chain.log", "/root/p2/ui_exam_join1209.log", "/root/p2/ui_card_phase2_1209.log", "/root/p2/ui_yaad_cards1208.log", "/root/p2/ui_start1209.log"],
+  "action_items": [
+    "Optional: lock or re-check in card_join.join so two joins at the same moment cannot create a chain",
+    "Decide whether NEET/BITSAT cards (tejas_exam_cards) need 'Ek sawaal, do bhasha' joins, which the plan's bilingual rule asks for",
+    "Confirm the subject names in website NEET/BITSAT tests match the pack names (Botany/Zoology, English Proficiency, Logical Reasoning), or add aliases",
+    "Housekeeping: about 885 tejas_isolated_book170_* DBs left over from earlier runs remain on the local mongod (not from this run). Worth cleaning up by exact name, given the mongod open-file limit"
+  ],
+  "critical_code_review_comments": [
+    "bank_match.pool: {'exam': {'$in': ['jee-main', None]}} also matches old cards with no exam field, so JEE matching is unchanged; any other exam's paper only sees cards stamped with that exam.",
+    "yaad_sync.joined(): a joined card is taken out of merged, so sync marks it gone with no places, and unjoin brings it back on the next sync. If the target card has gone, it still gets the joined card's places (correct).",
+    "card_join's upsert on {_id: other, undone: True} turns a second join of the same card into a DuplicateKeyError and a 409 (correct compare-and-set).",
+    "exam_cards keeps its own collection and its own lock and never writes to tejas_yaad_cards. JEE Main is refused with 409."
+  ],
+  "updated_files": ["/root/p2/t1_chain1209.sh (test-only chain runner)"],
+  "success_rate": {"backend": "100% (215/215)", "frontend": "100% (159/159)"},
+  "seed_data_creation": "None in the preview DB. Every suite and bridge made its own disposable tejas_isolated_* DB and dropped it.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run suites one at a time with: cd /app/backend && setsid nohup bash /root/p2/solo.sh <cmd> > out 2>&1 &. For UI walks, export MONGO_URL from backend/.env first. /root/p2/t1_chain1209.sh runs all 7 backend regressions in a row (log /root/p2/t1_chain.log). Preview has only archived BITSAT tests, so a preview build gives 0 cards.",
+  "test_credentials": "None used. Each bridge/suite creates its own TEST owner/students in a disposable DB (see /app/memory/test_credentials.md)."
+}

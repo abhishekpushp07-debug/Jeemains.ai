@@ -1,0 +1,50 @@
+{
+ "_note": "Phase 92 pocket T: cold visit, 390 px, slow 4G, CPU 4x (p92_weight.py). Budget = the Phase 92 measurement + 10 % (JS / CSS) and + 25 % (screen time, which varies run to run), rounded up. A route over budget fails p92_budget.py. Re-set 12 Dec 2026 from the Phase 92 final medians (JS / CSS + 10 %, screen time + 25 %).",
+ "routes": {
+  "home_signed_out": {
+   "js_kb": 160,
+   "css_kb": 95,
+   "screen_ms": 3000
+  },
+  "login": {
+   "js_kb": 160,
+   "css_kb": 96,
+   "screen_ms": 3000
+  },
+  "guides": {
+   "js_kb": 152,
+   "css_kb": 95,
+   "screen_ms": 3000
+  },
+  "pyq_hub": {
+   "js_kb": 152,
+   "css_kb": 95,
+   "screen_ms": 3000
+  },
+  "student_home": {
+   "js_kb": 221,
+   "css_kb": 117,
+   "screen_ms": 3400
+  },
+  "exam_hub": {
+   "js_kb": 201,
+   "css_kb": 97,
+   "screen_ms": 2900
+  },
+  "player": {
+   "js_kb": 299,
+   "css_kb": 102,
+   "screen_ms": 4900
+  },
+  "result": {
+   "js_kb": 562,
+   "css_kb": 125,
+   "screen_ms": 5500
+  },
+  "series": {
+   "js_kb": 225,
+   "css_kb": 95,
+   "screen_ms": 3000
+  }
+ }
+}

@@ -1,0 +1,161 @@
+START 09:07:12: python -m pytest -q -p no:cacheprovider tests/test_iter137_db_window_matrix_isolated.py
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFFFFFFFFFFFFFF.FF.....                                             [100%]
+=================================== FAILURES ===================================
+________________ test_db_window_matrix[import-future-app+7200] _________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+kind = 'import', win = 'future', offset = 7200
+
+    @pytest.mark.parametrize('kind,win,offset', MATRIX, ids=[f'{k}-{w}-app{o:+d}' for k, w, o in MATRIX])
+    def test_db_window_matrix(kind, win, offset):
+        tag = 'TEST137' + uuid.uuid4().hex[:8]
+        s = make_set(kind, WINDOWS[win], tag)
+        res = run(probe(s, offset, tag))
+        sj = res.pop('start_json')
+        EV[f'matrix_{kind}_{win}_{offset}'] = res
+        print('MATRIX', kind, win, offset, res['codes'], res['lists'], res['leak'], res['attempts'])
+        c, L = res['codes'], res['lists']
+        for k, (st, _) in L.items():
+>           assert st == 200, (k, st)
+E           AssertionError: ('exam_nav', 404)
+E           assert 404 == 200
+
+tests/test_iter137_db_window_matrix_isolated.py:118: AssertionError
+----------------------------- Captured stdout call -----------------------------
+MATRIX import future 7200 {'set_detail': 404, 'my_set': 404, 'save': 404, 'preflight': 404, 'start': 404, 'saved_unavailable': 200} {'public_sets': (200, False), 'my_sets': (200, False), 'exam_nav': (404, None)} [] 0
+________________ test_db_window_matrix[import-future-app-7200] _________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+kind = 'import', win = 'future', offset = -7200
+
+    @pytest.mark.parametrize('kind,win,offset', MATRIX, ids=[f'{k}-{w}-app{o:+d}' for k, w, o in MATRIX])
+    def test_db_window_matrix(kind, win, offset):
+        tag = 'TEST137' + uuid.uuid4().hex[:8]
+        s = make_set(kind, WINDOWS[win], tag)
+        res = run(probe(s, offset, tag))
+        sj = res.pop('start_json')
+        EV[f'matrix_{kind}_{win}_{offset}'] = res
+… (374 lines cut) …
+        assert c['preflight'] == 200 and c['start'] == 200 and c['set_detail'] == 200 and c['my_set'] == 200 and c['save'] == 200, c
+>       assert L['public_sets'][1] and L['my_sets'][1] and L['exam_nav'][1], L
+E       AssertionError: {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+E       assert (True and True and None)
+
+tests/test_iter137_db_window_matrix_isolated.py:144: AssertionError
+________________ test_standard_unscheduled_set_unchanged[-7200] ________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+offset = -7200
+
+    @pytest.mark.parametrize('offset', [7200, -7200])
+    def test_standard_unscheduled_set_unchanged(offset):
+        tag = 'TEST137' + uuid.uuid4().hex[:8]
+        res = run(probe(make_set('standard', None, tag), offset, tag))
+        res.pop('start_json')
+        EV[f'standard_{offset}'] = res
+        c, L = res['codes'], res['lists']
+        assert c['preflight'] == 200 and c['start'] == 200 and c['set_detail'] == 200 and c['my_set'] == 200 and c['save'] == 200, c
+>       assert L['public_sets'][1] and L['my_sets'][1] and L['exam_nav'][1], L
+E       AssertionError: {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+E       assert (True and True and None)
+
+tests/test_iter137_db_window_matrix_isolated.py:144: AssertionError
+__________ test_expires_date_uses_db_date[valid_tomorrow_app_plus2d] ___________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+case = 'valid_tomorrow_app_plus2d'
+
+    @pytest.mark.parametrize('case', ['expired_yesterday_app_minus2d', 'valid_tomorrow_app_plus2d', 'valid_today_app_minus2d'])
+    def test_expires_date_uses_db_date(case):
+        today = datetime.now(timezone.utc).date()
+        exp, off = {'expired_yesterday_app_minus2d': (today - timedelta(days=1), -2 * 86400),
+                    'valid_tomorrow_app_plus2d': (today + timedelta(days=1), 2 * 86400),
+                    'valid_today_app_minus2d': (today, -2 * 86400)}[case]
+        tag = 'TEST137' + uuid.uuid4().hex[:8]
+        s = make_set('standard', None, tag)
+        s['expires'] = exp.isoformat()
+        res = run(probe(s, off, tag))
+        res.pop('start_json')
+        EV[f'expires_{case}'] = res
+        c, L = res['codes'], res['lists']
+        print('EXPIRES', case, c, L)
+        if case.startswith('expired'):
+            assert c['preflight'] == 404 and c['start'] == 404 and c['set_detail'] == 404 and c['my_set'] == 404 and c['save'] == 404, c
+            assert not any(p for _, p in L.values()) and res['attempts'] == 0 and not res['leak']
+        else:
+            assert c['preflight'] == 200 and c['start'] == 200 and c['set_detail'] == 200 and c['save'] == 200, c
+>           assert L['public_sets'][1] and L['my_sets'][1] and L['exam_nav'][1], L
+E           AssertionError: {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+E           assert (True and True and None)
+
+tests/test_iter137_db_window_matrix_isolated.py:167: AssertionError
+----------------------------- Captured stdout call -----------------------------
+EXPIRES valid_tomorrow_app_plus2d {'set_detail': 200, 'my_set': 200, 'save': 200, 'preflight': 200, 'start': 200, 'saved_unavailable': 200} {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+___________ test_expires_date_uses_db_date[valid_today_app_minus2d] ____________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+case = 'valid_today_app_minus2d'
+
+    @pytest.mark.parametrize('case', ['expired_yesterday_app_minus2d', 'valid_tomorrow_app_plus2d', 'valid_today_app_minus2d'])
+    def test_expires_date_uses_db_date(case):
+        today = datetime.now(timezone.utc).date()
+        exp, off = {'expired_yesterday_app_minus2d': (today - timedelta(days=1), -2 * 86400),
+                    'valid_tomorrow_app_plus2d': (today + timedelta(days=1), 2 * 86400),
+                    'valid_today_app_minus2d': (today, -2 * 86400)}[case]
+        tag = 'TEST137' + uuid.uuid4().hex[:8]
+        s = make_set('standard', None, tag)
+        s['expires'] = exp.isoformat()
+        res = run(probe(s, off, tag))
+        res.pop('start_json')
+        EV[f'expires_{case}'] = res
+        c, L = res['codes'], res['lists']
+        print('EXPIRES', case, c, L)
+        if case.startswith('expired'):
+            assert c['preflight'] == 404 and c['start'] == 404 and c['set_detail'] == 404 and c['my_set'] == 404 and c['save'] == 404, c
+            assert not any(p for _, p in L.values()) and res['attempts'] == 0 and not res['leak']
+        else:
+            assert c['preflight'] == 200 and c['start'] == 200 and c['set_detail'] == 200 and c['save'] == 200, c
+>           assert L['public_sets'][1] and L['my_sets'][1] and L['exam_nav'][1], L
+E           AssertionError: {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+E           assert (True and True and None)
+
+tests/test_iter137_db_window_matrix_isolated.py:167: AssertionError
+----------------------------- Captured stdout call -----------------------------
+EXPIRES valid_today_app_minus2d {'set_detail': 200, 'my_set': 200, 'save': 200, 'preflight': 200, 'start': 200, 'saved_unavailable': 200} {'public_sets': (200, True), 'my_sets': (200, True), 'exam_nav': (404, None)}
+=============================== warnings summary ===============================
+tests/test_iter137_db_window_matrix_isolated.py::test_cron_auth_before_parse_actual_app
+  /usr/local/lib/python3.11/asyncio/base_events.py:1937: RuntimeWarning: coroutine 'sleep' was never awaited
+    handle = None  # Needed to break cycles when an exception occurs.
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-future-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-future-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-open-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-open-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-expired-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[import-expired-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-future-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-future-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-open-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-open-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-expired-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[chapter-expired-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-future-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-future-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-open-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-open-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-expired-app+7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_db_window_matrix[competition-expired-app-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_standard_unscheduled_set_unchanged[7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_standard_unscheduled_set_unchanged[-7200]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_expires_date_uses_db_date[valid_tomorrow_app_plus2d]
+FAILED tests/test_iter137_db_window_matrix_isolated.py::test_expires_date_uses_db_date[valid_today_app_minus2d]
+22 failed, 6 passed, 1 warning in 7.32s
+
+--- stderr ---

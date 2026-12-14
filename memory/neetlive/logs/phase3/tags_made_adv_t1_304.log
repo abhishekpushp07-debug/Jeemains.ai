@@ -1,0 +1,28 @@
+START 10:06:11: python -u tests/tags_made_adv_t1_304.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS M. HC mock made
+PASS M. settings raised daily limit
+PASS M. HC mock left questions are in Misfire
+PASS M. Misfire Mock (Physics) can be made when the pool holds High chance misfires
+PASS M. the website Mock tab (mock-home) answers while the pool holds High chance misfires
+PASS M. pool_of runs
+PASS M. Misfire copies of HC questions carry source_hc_id
+PASS M. door on that Misfire Mock: HC copy with a tag shows {concept}, untagged/unknown absent
+PASS N. an old Student Choice paper without test_kind answers exactly like a new one
+PASS N. a made paper of another exam is 404
+PASS N. odd pre-start items (no token / no question_id) do not crash the door
+PASS N. two copies of the same source question: both answered
+PASS O. 3 shifts, q1 in S1+S2: card 1 = S1 (q1,q2); card 2 only the rest not already shown (q3), single shift named, singular grammar
+PASS O. 3 shifts, every other-shift question already in card 1: only one card
+PASS O. 2 shifts both with the same question: 2 cards, both listing it (newest first)
+PASS O. a very long shift id: text within 120, title within 40
+PASS O. 15 shifts: exactly 2 cards, ids cover all 15 questions once
+PASS O. mixed years in the combined card: no year in its title
+PASS P. public: no sign-in needed; JSON envelope carries only words
+PASS P. door wrote nothing to TEST_C2 or the made papers
+PASS no real DB handle touched
+TOTAL 21 PASS 21 FAIL 0

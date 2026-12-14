@@ -1,0 +1,61 @@
+START 11:00:04: bash tests/runners/t200_ui.sh
+
+===== bridge306.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Traceback (most recent call last):
+  File "/app/backend/tests/t200_bridge306.py", line 64, in <module>
+    asyncio.run(main())
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/backend/tests/t200_bridge306.py", line 30, in main
+    pdf, _ = await upload(own, 'bloodline', 'pdf', SRC / 'Bloodline_Question_Bank.pdf')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/t200_iso306.py", line 24, in upload
+    raw = path.read_bytes()
+          ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/p2/t200src/Bloodline_Question_Bank.pdf'
+
+===== ui276.log =====
+PASS desk: owner: the "Chapter ki pakki ginti" switch is there and On; "Zyada ×2" says twice the chance, no "at least half"
+PASS desk: student: "pakki ginti" on a chapter: + three times = "theek 3", and no "Zyada" chip on it
+PASS desk: the paper is asked with exact {subject: {chapter: 3}} and is made; the sheet says "pakki ginti"
+PASS desk: the student lands on the new paper
+PASS desk: student: "Meri details" saved, and kept with the account
+PASS desk: a fresh browser of the same account finds the details (182, 276)
+PASS desk: another account never sees them
+PASS desk: details another account left in this browser are not shown to this account
+PASS desk: removed in one browser, gone in the other after a reload
+   failed calls: [(503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta'), (503, '/rank/meta'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta'), (503, '/rank/meta')] | console: []
+FAIL desk: no failed call for the details or the settings, and no server error :: [(503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta'), (503, '/rank/meta'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta'), (503, '/rank/x/adv/meta')]
+PASS mob: owner: the "Chapter ki pakki ginti" switch is there and On; "Zyada ×2" says twice the chance, no "at least half"
+PASS mob owner Student Choice: no horizontal overflow
+PASS mob: student: "pakki ginti" on a chapter: + three times = "theek 3", and no "Zyada" chip on it
+PASS mob student Random sawaal with pakki ginti: no horizontal overflow
+PASS mob: the paper is asked with exact {subject: {chapter: 3}} and is made; the sheet says "pakki ginti"
+PASS mob: the student lands on the new paper
+   failed calls: [] | console: []
+PASS mob: no failed call for the details or the settings, and no server error
+TOTAL 17 PASS 16 FAIL 1
+UI exit 0
+UIDONE 11:00:03 bridge alive: no
+
+===== ui306.log =====
+BRIDGE NOT READY
+UIDONE 11:00:11 bridge alive: no

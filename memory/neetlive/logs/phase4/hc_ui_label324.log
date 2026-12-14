@@ -1,0 +1,66 @@
+START 11:03:58: bash tests/runners/hc_ui_label324.sh
+
+===== bridge277.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_b46b3a16
+TEST DB KEPT: tejas_isolated_book170_b46b3a16
+
+===== ui320.log =====
+PASS desk: gaps card summary (units with 0, units and chapters under 10, no numerical)
+PASS desk: the syllabus units needing questions are listed
+PASS desk: chapters matching no syllabus unit listed apart
+PASS desk: "Poora syllabus" shows all 20 Physics units
+PASS desk: too-few number 12 saved, the card follows
+PASS desk: too-few number 10 saved, the card follows
+PASS desk: Save stays off while the number is unchanged
+PASS desk hc page: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS desk: no failed API calls
+PASS mob: gaps card summary (units with 0, units and chapters under 10, no numerical)
+PASS mob: the syllabus units needing questions are listed
+PASS mob: chapters matching no syllabus unit listed apart
+PASS mob: "Poora syllabus" shows all 20 Physics units
+PASS mob: too-few number 12 saved, the card follows
+PASS mob: too-few number 10 saved, the card follows
+PASS mob: Save stays off while the number is unchanged
+PASS mob hc page: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS mob: no failed API calls
+TOTAL 18 PASS 18 FAIL 0
+UI exit 0
+UIDONE 11:03:57 bridge alive: no
+
+===== ui324.log =====
+PASS desk: two buttons, owner chooses: "Machine se kaato" (free) and "AI se padho"
+CUT ROW List mein jud gaye | TEST_324_label_book · List mein jud gaye · 8/8 page · 4 sawaal mile · 3 list mein · 1 theek karne hain | Hatao | Machine ki samajh · label PHY-001… | Sawaal 4 (3 MCQ, 1 numerical) · page 1–2 | Key 4 · page 3 | Solutions 4 · page 4–7 | Chapter 4/4 | Index page 8 chhode | Page 2 · PHY-004 · Key aur solution ka jawab alag · TEST 324 Two blocks are tied. Find the tension. | Theek karo
+PASS desk: machine row reaches "List mein jud gaye"
+PASS desk: samajh-card shows what the machine understood (4 sawaal 3 MCQ 1 numerical, key 4, solutions 4, chapter 4/4, index chhode)
+PASS desk: result says 4 sawaal mile · 3 list mein
+PASS desk: "Theek karo" names PHY-004 with page and reason
+PASS desk: no "AI se padho" on a book the machine cut
+ITEMS ['Kinematics · MCQ · key B · TEST_324_label_book · Q1', 'Kinematics · Numerical · key 12 · TEST_324_label_book · Q2', 'Laws of Motion · MCQ · key C · TEST_324_label_book · Q3']
+PASS desk: 3 new sawaal in the list with chapters Kinematics, Kinematics, Laws of Motion
+TAGBANK DRY TEST_324_label_book: Dry run: Tag Bank mein 3 rows; list ke 3 sawaal mile, 3 badlenge. Abhi kuch nahi badla; lagane ke liye "Lagao" dabaiye.
+PASS desk: Tag Bank dry run names the book and says 3 match, 3 change, nothing changed yet
+TAGGED ['Q 13 |  | TEST 324 8babe4 A ball is thrown up. Find its height. |  | Kinematics · Projectile height · MCQ · key B · TEST_324_label_book · Q1 | Easy · score 24 | Hatao', 'Q 14 |  | (sirf picture) · 1 picture |  | Kinematics · Speed from impulse · Numerical · key 12 · TEST_324_label_book · Q2 | Hard · score 55 | Hatao', 'Q 15 |  | TEST 324 A block on a smooth plane. Find the force. |  | Laws of Motion · Smooth plane force · MCQ · key C · TEST_324_label_book · Q3 | Extremely hard · score 85 | Hatao']
+PASS desk: after Lagao the 3 list rows show their topic and score (24, 55, 85)
+PASS desk: the dry-run box closed after Lagao
+LOST ROW Machine ko samajh nahi aayi | TEST_324_plain · Machine ko samajh nahi aayi · 1/1 page | Machine ko yeh PDF samajh nahi aayi: PHY-001 jaise label nahi mile. "AI se padho" dabaiye; PDF dobara daalni nahi padegi. | AI se padho | Hatao | Machine ki samajh | Sawaal 0 (0 MCQ, 0 numerical) | Key 0 | Solutions 0 | Chapter 0/0
+PASS desk: plain PDF: "Machine ko samajh nahi aayi", says why, points to "AI se padho"
+PASS desk: that row offers "AI se padho" (not "Dobara chalao"), nothing added
+AI ROW List mein jud gaye | TEST_324_plain · List mein jud gaye · 1/1 page · 3 sawaal mile · 3 list mein | Hatao
+PASS desk: "AI se padho" reads that same PDF: row reaches "List mein jud gaye", 3 sawaal added, card gone, no new row
+PASS desk hc panel: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS desk: no failed API calls
+PASS mob: both buttons fit the 390 width
+PASS mob: the samajh-card shows and fits the width
+PASS mob hc panel: no horizontal overflow
+PASS mob: no failed API calls
+TOTAL 19 PASS 19 FAIL 0
+UI exit 0
+UIDONE 11:04:26 bridge alive: no

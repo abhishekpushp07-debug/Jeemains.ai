@@ -1,0 +1,98 @@
+START 11:02:16: bash tests/runners/changed_ui_t1.sh
+
+===== bridge278.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_97d2debb
+TEST DB KEPT: tejas_isolated_book170_97d2debb
+
+===== ui278_t1.log =====
+PASS T1 desk Badle hue sawaal (offers): no horizontal overflow
+PASS T1 desk: "Nahi" on the confirm marks nothing (no POST, still Baaki 150, button back)
+PASS T1 desk: a wrong file: error toast, no dry box, sheet not applied
+PASS T1 desk: dry run before any mark says 150 addresses are still waiting
+PASS T1 desk: "Chhodo" after the dry run applies nothing (no real POST; still "Abhi koi sheet nahi lagi")
+PASS T1 desk: mark after confirm: 150 split
+PASS T1 desk Badle hue sawaal (done): no horizontal overflow
+PASS T1 desk: Lagao after dry run: sheet on, first level shown
+PASS T1 desk: Wapas lo (2nd row) offers it again
+PASS T1 desk: marked again: 150 split, nothing offered
+   4xx/5xx: [(422, '/admin/links/jee-main/new-sheet?dry=true')] | console: ['Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)'] | tribeapp requests (fulfilled 204): 0
+PASS T1 desk: no 5xx and no failed links call other than the expected 422 for the wrong file
+PASS T1 mob: dry run box fits 390 and Lagao / Chhodo are on screen and at least 32 px tall
+PASS T1 mob dry run: no horizontal overflow
+PASS T1 mob: Wapas lo button reachable and full row width (touch target >= 32 px)
+   4xx/5xx: [] | console: [] | tribeapp requests (fulfilled 204): 0
+PASS T1 mob: no 5xx and no failed links call other than the expected 422 for the wrong file
+TOTAL 15 PASS 15 FAIL 0
+UI exit 0
+UIDONE 11:02:34 bridge alive: no
+
+===== ui314_t1.log =====
+PASS P: glimpse Home made no /high-chance/bank call
+grid hrefs: ['/exams/jee-main/pyq', '/score-200', '/exams/jee-main/jan-2027', '/choice']
+PASS P: every Home grid card points at a glimpse page (else it silently bounces Home)
+PASS P: Home grid tap /exams/jee-main/pyq opens its page, no Play
+PASS P: Home grid tap /score-200 opens its page, no Play
+PASS P: Home grid tap /exams/jee-main/jan-2027 opens its page, no Play
+PASS P: Home grid tap /choice opens its page, no Play
+PASS P: greeting tap does nothing
+PASS P: AITS card corner tap -> series page (no Play)
+PASS P: AITS view all -> series page
+PASS P(edge): /home/ (trailing slash) grid card still opens its page
+PASS P: /rank: tap plain heading/text -> Play Store, page stays
+/rank actionables: ['rank-profile>btn', 'rank-tool-rank>btn', 'rank-tool-cutoff>btn', 'rank-tool-target>btn', 'rank-tool-college>btn', 'rank-tool-compare>btn', 'rank-tool-dream>btn', 'rp-exam-jee>btn', 'rp-exam-comedk>btn', 'rp-level-tough>btn', 'rp-level-normal>btn', 'rp-level-easy>btn', 'rp-cat-GEN>btn', 'rp-cat-EWS>btn']
+FAIL P: /rank: has a visible back/home link in main :: ['rank-profile>btn', 'rank-tool-rank>btn', 'rank-tool-cutoff>btn', 'rank-tool-target>btn', 'rank-tool-college>btn', 'rank-tool-compare>btn', 'rank-tool-dream>btn', 'rp-exam-jee>btn', 'rp-exam-comedk>btn', 'rp-level-tough>btn', 'rp-level-normal>btn', 'rp-level-easy>btn', 'rp-cat-GEN>btn', 'rp-cat-EWS>btn']
+PASS P: /score-200: tap plain heading/text -> Play Store, page stays
+PASS P: /score-200: tap a card body -> Play Store, page stays
+/score-200 actionables: ['s2-hub-back>btn', 's2-hub-card-wingfire>/score-200/wingfire', 's2-hub-card-bloodline>/score-200/bloodline', 's2-hub-bitsat>/exams/bitsat']
+PASS P: /score-200: back/home link stays free (goes Home, no Play)
+PASS P: /choice: tap plain heading/text -> Play Store, page stays
+PASS P: /choice: tap a card body -> Play Store, page stays
+/choice actionables: ['choice-back>/home', 'choice-closed-chapters>/exams/jee-main/chapters']
+PASS P: /choice: back/home link stays free (goes Home, no Play)
+PASS P: /exams/jee-main/jan-2027: tap plain heading/text -> Play Store, page stays
+PASS P: /exams/jee-main/jan-2027: tap a card body -> Play Store, page stays
+/exams/jee-main/jan-2027 actionables: ['breadcrumb-link-0>/home', 'breadcrumb-link-1>/exams/jee-main', 'attempt-start-g1>/sets/g1']
+PASS P: /exams/jee-main/jan-2027: back/home link stays free (goes Home, no Play)
+PASS P: /exams/jee-main/pyq: tap plain heading/text -> Play Store, page stays
+PASS P: /exams/jee-main/pyq: tap a card body -> Play Store, page stays
+/exams/jee-main/pyq actionables: ['breadcrumb-link-0>/home', 'breadcrumb-link-1>/exams/jee-main', 'exam-destination-pyq>/exams/jee-main/pyq', 'exam-destination-chapters>/exams/jee-main/chapters', 'exam-destination-aits>/exams/jee-main/aits', 'exam-destination-results>/exams/jee-main/results', 'pyq-year-2024>btn', 'pyq-start-g1>/sets/g1']
+PASS P: /exams/jee-main/pyq: back/home link stays free (goes Home, no Play)
+PASS P: /series/all-india-jee: tap plain heading/text -> Play Store, page stays
+PASS P: /series/all-india-jee: tap a card body -> Play Store, page stays
+/series/all-india-jee actionables: ['series-back-home>btn', 'series-about>btn', 'streak-signin-link>/login?next=%2Fseries%2Fall-india-jee', 'series-chip-1>btn', 'series-chip-2>btn', 'series-chip-3>btn', 'series-chip-4>btn', 'series-chip-5>btn', 'series-chip-6>btn', 'series-chip-7>btn', 'series-chip-8>btn', 'series-chip-9>btn', 'series-chip-10>btn', 'series-chip-11>btn']
+PASS P: /series/all-india-jee: back/home link stays free (goes Home, no Play)
+PASS P: /exams/jee-main: tap plain heading/text -> Play Store, page stays
+/exams/jee-main actionables: ['jee-hub-back>/home', 'exam-hub-card-pyq>/exams/jee-main/pyq', 'exam-hub-card-chapters>/exams/jee-main/chapters', 'exam-hub-card-aits>/series/all-india-jee', 'exam-hub-card-results>/exams/jee-main/results']
+PASS P: /exams/jee-main: back/home link stays free (goes Home, no Play)
+PASS P: Rank tab tap -> Play Store
+PASS P: Rank tab did not switch
+PASS P: series tab mouse click -> Play
+PASS P: series tab click did not focus/switch the tab
+PASS P: series tab touch tap -> Play
+PASS P: series tab tap did not switch
+PASS P: series tabs arrows/Home/End do not switch
+PASS P: Space on a series tab -> Play Store
+PASS P: in-visit route to /profile -> Home (not Play)
+PASS P: direct /sets/x -> straight to Play Store
+PASS P: direct /results/x -> straight to Play Store
+PASS P: direct /profile -> straight to Play Store
+PASS P: direct /mission -> straight to Play Store
+PASS P: direct /attempts/x -> straight to Play Store
+PASS P: direct /exams -> straight to Play Store
+PASS P: direct /exams/jee-main/mocks -> straight to Play Store
+PASS P: direct /score-200/bloodline -> straight to Play Store
+PASS P: direct /series/all-india-jee/analysis -> straight to Play Store
+PASS P: direct /choice/x -> straight to Play Store
+PASS P: direct /series/other -> straight to Play Store
+PASS P: Back from Play Store returns to Home (not a loop to /sets/x)
+PASS P: glimpse made no write calls (besides telemetry)
+PASS S: signed-in Android opens /profile directly
+PASS S: sign out from direct /profile -> glimpse Home, not Play Store
+TOTAL 53 PASS 52 FAIL 1
+UI exit 0
+UIDONE 11:02:15 bridge alive: no

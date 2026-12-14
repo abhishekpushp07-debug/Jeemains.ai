@@ -1,0 +1,34 @@
+{
+  "iteration": 388,
+  "summary": "Phase 32 (G3 close, JRN-261..268) independently re-tested. All passing. g3_proof_iso32.py 18/18 (via solo.sh, isolated DB dropped). p32_walk.py on the bridge: 33 paths at 390 with 0 banned words (including 'AI'), 0 sideways scroll, 0 page errors. The 6 old JEE/BITSAT/COMEDK addresses land on NEET pages. Full 180-question paper at 340 and 1440: 4 tabs x 45, a keyboard answer in every subject (each tab showed 1/45), UI submit (inside the Question navigator at 340), result /720 with Physics/Chemistry/Botany/Zoology + Biology total, analysis clean, no '· not a percentile'. Scoring hand-checked from the screenshot: 1 correct, 63 wrong, 116 skipped gives -59; subject scores -40-17-1-1 = -59; Physics 1 correct + 44 wrong gives -40. Separately, on the public preview URL at 390: 11 guest and old paths clean. JRN-261 on the preview URL: /api/health says neetlive.ai; /api/openapi.json gives 401 signed out, 403 for a student, 200 for the owner (492 paths, 534 operations, at least 492/534); /docs, /redoc and /openapi.json only return the app page; /api/docs gives 404. Production cause confirmed with read-only signed-out GETs: /api/sets/openapi.json gives a bare 404 on production but the enveloped 404 on preview, while /api/sets/openapi.jsonx and /api/sets/abc.json reach the app on production (enveloped 404) and /api/health/ gives 307. So the platform blocks the openapi.json suffix before the app. PENDING_OWNER.md Production records this. Records present: FIX_P32.csv (6 rows, 0 open), G3_GATE.md, G3_OWNER_SUMMARY.md, APP_CONTRACT_NOTES Phase 32 collected, NEETLIVE_GATES Phase 32, CHANGELOG Phase 32 line. WORD_LEDGER 1468 rows, 0 open. Hinglish diff 0.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "production /api/health", "issue": "Production still reports service 'jeemains.ai' because nothing has been deployed (expected under the no-deploy rule). Re-check after the first NeetLive deploy."},
+      {"endpoint": "POST /api/auth/phone (preview, old TEST student 6000000933)", "issue": "The sign-in payload still has exam 'JEE Main' for this pre-NEET TEST account. The walk saw no JEE words in the UI, but the stored value is legacy."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Results score card", "issues": ["A negative total shows a negative percentage ('-8.19%') under -59/720. This is correct maths but reads oddly; consider hiding the percentage when the score is below 0 (cosmetic)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/g3_proof_iso32.py", "/app/scripts/neetlive/p32_walk.py", "/tmp/p32walk.log"],
+  "action_items": [
+    "Optional: p32_walk counts 'keyed' even if the keypress did not save. Assert the tab counter reads 1/45 after the key, and check the result's correct/incorrect totals against the answers sent.",
+    "Leftover isolated DBs that are not this tester's: tejas_isolated_book170_2ee38f64, _6e39bdeb, _a121d7cc, _a54b3978, _a9f468f3. Drop them if they are yours."
+  ],
+  "critical_code_review_comments": [
+    "server.py: owner-only /api/openapi.json behind auth.owner, include_in_schema=False, docs/redoc/openapi_url None, no production flag. Correct.",
+    "analytics._site_words runs once at import (REGISTRY = _site_words(REGISTRY)). It depends on the exam profile at import time, which is fine while the profile is fixed for the life of the process.",
+    "Results.js: ' · not a percentile' is behind PCT_WORDS. The KEEP regex in the walk deliberately allows 'not an official percentile' (A01/A09 NTA disclaimers). These are intentional per Phase 31."
+  ],
+  "updated_files": ["/app/test_reports/iteration_388.json"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Only the bridge-created TEST owner and students in disposable isolated DBs, which were dropped (tejas_isolated_book170_d190bdb8, tejas_isolated_book170_22532f94). The preview TEST student 6000000933 was used read-only for the 403 check.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Run: cd /app/backend && bash /root/p2/solo.sh python -u tests/g3_proof_iso32.py, and bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/p32_walk.py (about 3 min). Production checks are signed-out GETs only. The suffix test (/api/sets/openapi.json against /api/sets/openapi.jsonx) proves the platform block."
+}

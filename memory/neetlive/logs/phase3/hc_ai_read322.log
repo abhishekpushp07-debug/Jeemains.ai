@@ -1,0 +1,21 @@
+START 09:50:43: python -u tests/hc_ai_read322.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS keys: B, (b), 2 -> B for MCQ; (1)-(4) read A-D; 5 on a 4-option MCQ is no key
+PASS numerical keys: 12, +3.5, -2 kept; "4-5" or words are no key
+PASS six questions in two runs (numbering starts again with the new chapter heading)
+PASS a question running onto the next page keeps both pieces
+PASS a printed answer beside the question is kept; the later key agrees
+PASS keys all at the end, in chapter order: the first set fills the first chapter, the next the second (never twice)
+PASS solutions go to the earliest question of that number still without one
+PASS keys printed after each chapter go to that chapter
+PASS nothing dropped quietly: a key that disagrees, no key, too few options each say why
+PASS no inner fields leak
+PASS AI output that breaks the form is refused (an extra field, a box without 4 numbers)
+PASS chapter: a printed heading that is an official unit is used without AI; the rest go to AI in one call
+PASS AI unit 5 -> its official name, 0 or a wrong number -> "" (Chapter nahi diya)
+PASS headings: "Chapter 3: Laws of Motion", "Ch. 03 - Kinematics", "03 Optics", "Unit 2 Kinematics" lose their prefix; a plain name stays
+TOTAL 14 PASS 14 FAIL 0

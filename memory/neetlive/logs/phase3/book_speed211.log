@@ -1,0 +1,39 @@
+START 10:08:24: python -u tests/book_speed211.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+dropped tejas_isolated_book170_c99b4d1e
+TOTAL 0 PASS 0 FAIL 0
+Traceback (most recent call last):
+  File "/app/backend/tests/book_speed211.py", line 122, in main
+    await small(own, chap)
+  File "/app/backend/tests/book_speed211.py", line 104, in small
+    _, rows, _, _ = await run_book(own, chap, chapter8('source'), 'TEST_SRC')
+                                              ^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/book_speed211.py", line 27, in chapter8
+    src = fitz.open(REAL); doc = fitz.open(); doc.insert_pdf(src, from_page=706, to_page=738); doc.insert_pdf(src, from_page=2522, to_page=2526)
+          ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/pymupdf/__init__.py", line 3006, in __init__
+    raise FileNotFoundError(f"no such file: '{filename}'")
+pymupdf.FileNotFoundError: no such file: '/root/pdfengine/chemistry_chapterwise.pdf'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/backend/tests/book_speed211.py", line 135, in <module>
+    asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else 'both'))
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/backend/tests/book_speed211.py", line 131, in main
+    json.dump(RESULTS, open('/root/pdfengine/scans/speed211_results.json', 'w'), indent=1)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/pdfengine/scans/speed211_results.json'

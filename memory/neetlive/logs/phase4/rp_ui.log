@@ -1,0 +1,40 @@
+START 10:58:31: bash tests/runners/rp_ui.sh
+
+===== bridge250.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Traceback (most recent call last):
+  File "/app/backend/tests/repaint_bridge250.py", line 70, in <module>
+    asyncio.run(main())
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/backend/tests/repaint_bridge250.py", line 33, in main
+    bid, sid, pdf = await paper(own, chap, 'ui')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/source_repaint250.py", line 88, in paper
+    raw = chapter8(); pdf = str(WORK / f'{tag}.pdf'); open(pdf, 'wb').write(raw)
+          ^^^^^^^^^^
+  File "/app/backend/tests/book_speed211.py", line 27, in chapter8
+    src = fitz.open(REAL); doc = fitz.open(); doc.insert_pdf(src, from_page=706, to_page=738); doc.insert_pdf(src, from_page=2522, to_page=2526)
+          ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/pymupdf/__init__.py", line 3006, in __init__
+    raise FileNotFoundError(f"no such file: '{filename}'")
+pymupdf.FileNotFoundError: no such file: '/root/pdfengine/chemistry_chapterwise.pdf'
+
+===== ui250.log =====
+BRIDGE NOT READY
+UIDONE 10:58:39 bridge alive: no
+
+===== ui313.log =====
+BRIDGE NOT READY
+UIDONE 10:58:31 bridge alive: no

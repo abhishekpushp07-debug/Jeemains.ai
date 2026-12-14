@@ -1,0 +1,20 @@
+START 09:48:43: python -u tests/chapter_time244.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS before: a running attempt on the old 60 min clock
+PASS rule: 50 Physics = 120, 25 Chemistry = 40, 10 Maths = 32, 16 Physics = 39 (38.4 up)
+PASS rule: 75 Maths = 240 -> held at 180; 2 Chemistry = 4; 0 or unknown subject = none
+PASS applied: every JEE Main chapter test by the ratio (draft, archived, no-subject included)
+PASS BITSAT chapter test untouched (60)
+PASS mark and old time kept; revision +1; version same
+PASS second run changes nothing
+PASS owner sets a time by hand later: never overwritten
+PASS the running attempt keeps its 60 min clock
+PASS paper page shows 120 min
+PASS a new attempt gets 120 min
+PASS chapter list shows the new times
+PASS no real DB handle touched
+TOTAL 13 PASS 13 FAIL 0

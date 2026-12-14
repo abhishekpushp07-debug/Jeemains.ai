@@ -1,0 +1,112 @@
+START 09:55:54: python -u tests/picture_hold245.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. Off -> Live with its photos in storage: Live at once, nothing waits, students see it
+PASS A. ...Supabase's own list was asked once and each photo was read back from it
+PASS A. ...its row says "Pictures: 2 / 2 · Storage: Supabase"
+PASS A. a typed test (no picture) Off -> Live: Live, and storage is asked nothing
+PASS A. Off -> Scheduled with its photos in storage: Scheduled for the chosen time; students do not see it yet
+PASS A. Off -> Scheduled as a live exam: its 15-minute start window is set when it is proven
+PASS B. one press, the test with the gone photo first: a normal answer; only it is skipped, the other goes Live
+PASS B. the reason says it is still Off, names the question, the 15-minute retry and Dobara chalao
+PASS B. the test stays Off and remembers what was asked
+PASS B. its row: Off, the same reason, no "Pictures" line
+PASS B. students do not see it and cannot start it
+PASS B. Supabase is NOT rested for everyone
+PASS B. Badge: says one test is Off because its pictures were not proven
+PASS B. a visitor cannot press Dobara chalao (401)
+PASS B. a student cannot press Dobara chalao (403)
+PASS B. a reviewer cannot press Dobara chalao (403)
+PASS B. Dobara chalao while the photo is still gone: the same reason, still Off
+PASS B. the 15-minute round leaves a test alone that was tried a moment ago
+PASS B. the photo is back + Dobara chalao: Live now, nothing waits, students see it
+PASS B. ...its row says "Pictures: 1 / 1" again and the badge no longer speaks of it
+PASS B. Dobara chalao on a test that does not wait: 404
+PASS C. 15 minutes later the round proves it again by itself: Live, nobody pressed anything
+PASS C. a proof whose server stopped midway is picked up by the round: Live
+PASS C. a proof another server is running now is left alone (not started twice)
+PASS C. an older asking can no longer change the test
+PASS C. Off karo on a test that waits ends the wait: it is plainly Off
+PASS D. Off -> Scheduled, photo gone: not scheduled, still Off, no time is put on the test; the chosen time is remembered
+PASS D. the photo is back + Dobara chalao: Scheduled for the time that was chosen
+PASS D. proven only after its chosen time: it does NOT open late; still Off, and says so
+PASS D. ...it is not tried again by itself or by Dobara chalao
+PASS D. Live karo afterwards: Live now
+PASS E. Supabase away: the test stays Off and says it could not be checked; no photo is called missing; the typed test goes Live
+PASS E. Supabase is NOT rested for everyone by this
+PASS E. Supabase answers again: the round makes it Live by itself
+PASS E. Supabase project blocked (402): it says it is the billing block; still Off; Supabase is not rested
+PASS E. Supabase answers but does not give the list: it says so, no photo is called missing
+PASS E. afterwards Dobara chalao makes it Live
+PASS F. a Live test comes back from the Library with its photos proven: Live again at once
+PASS F. it comes back while a photo is gone: back in its type but Off, and the answer says why
+PASS F. ...it left the Library, is Off only for its proof, its row says why, students do not see it
+PASS F. sent to the Library again while it waits: nothing waits there, and it is not remembered as Off
+PASS F. restored again, the photo is back + Dobara chalao: it is as it was before the Library (Live)
+PASS F. a test that was Off comes back Off as the owner left it; storage is asked nothing
+PASS F. a Draft comes back a Draft; storage is asked nothing
+PASS F. a Scheduled test comes back while a photo is gone: Off, its own time is kept and remembered
+PASS F. the photo is back + Dobara chalao: Scheduled for its own time again
+PASS G. a PDF mock Off -> Live: Live; Supabase's list was asked once and no picture had to be read back
+PASS G. one picture of it gone: still Off, the question is named; its row drops the old "Pictures" line
+PASS G. the picture is there but a byte short: said as changed, still Off
+PASS G. Off karo after a proof that failed: the row does not go back to the old "Pictures: n / n"
+PASS G. the picture is whole again + Live karo: Live, students see it
+PASS G. one mock, one store: one picture in Emergent, the rest in Supabase: NOT Live, both counts are said
+PASS G. all in one store again + Dobara chalao: Live
+PASS G. the book's "resume mock" while a picture is gone: refused with the reason; the mock stays paused
+PASS G. the picture is back: "resume mock" works as before
+PASS H. a day's paper Off -> Live with its photo in storage: Live again
+PASS H. a day's paper Off -> Live while its photo is gone: refused with the reason (not an error page); it stays Off
+PASS H. Master: the day keeps its paper, shows it Off and why; students (and the owner looking as one) get no paper that day
+PASS H. the photo is back + Dobara chalao: the day's paper is Live again
+PASS H. a built paper without a day, its photo gone: it does NOT take a day; the reason is given
+PASS H. Supabase away when the day is given: refused, it says it could not be checked; no day is taken
+PASS H. the photo is back: the built paper takes its day
+PASS H. a series paper back from the Library while its photo is gone: back on its day but Off, with the reason
+PASS H. the photo is back + Dobara chalao: the paper is on its day for students again
+PASS I. the older Live switch, photo in storage: Live, as before
+PASS I. the older Live switch, photo gone: a normal answer; still Off; the note says why
+PASS I. the older switch Off ends the wait
+PASS I. the photo is back + the older switch: Live
+PASS J. a verified PYQ paper Off -> Live: Live at once; storage is asked nothing; nothing waits
+PASS J. ...the same by the older switch
+PASS J. ...and by the older doors
+PASS J. a PYQ paper the owner typed in Master is checked like any other
+PASS K. a paper import scheduled while a picture of it is gone: refused with the reason; no test is made
+PASS K. the picture is back: the import is scheduled as before
+PASS K. the import switched on again while a picture is gone: refused; it stays as it was (not shown)
+PASS K. the picture is back: switched on as before
+PASS K. a chapter book published while its file is not in storage: refused with the reason; nothing is published
+PASS K. its file is in storage: the chapter book is published as before
+PASS K. a chapter switched on again while its file is gone: refused; it stays Unlive
+PASS K. its file is back: the chapter is switched on as before
+PASS K. the old All India door: a built paper without a day whose picture is gone gets no day; the reason is given
+PASS K. ...its picture is in storage: nothing stands in its way
+PASS K. the automatic import, its picture gone: not published, the reason is given; the paper stays private
+PASS K. ...its picture is in storage: published as before
+The picture proof of e06a94af-b873-474f-966e-1ec67a231ef8 stopped midway; it is tried again.
+Traceback (most recent call last):
+  File "/app/backend/tejas/picture_hold.py", line 189, in check
+    return await asyncio.wait_for(_check(set_id, token), LEASE - 60)   # a read that never ends gives its place to the next test
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/tasks.py", line 489, in wait_for
+    return fut.result()
+           ^^^^^^^^^^^^
+  File "/app/backend/tejas/picture_hold.py", line 172, in _check
+    proof = await prove(s, full=bool(s.get('written')))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/picture_hold245.py", line 546, in broke
+    raise RuntimeError('TEST: the proof itself broke')
+RuntimeError: TEST: the proof itself broke
+PASS L. a proof that breaks midway: a normal answer; only that test stays Off and says so; the other goes Live
+PASS L. ...Dobara chalao afterwards: Live
+PASS L. a proof that takes long: the answer comes at once and says the pictures are being checked; the test is Off meanwhile
+PASS L. ...once proven it is Live by itself
+PASS L. four tests switched on in one press: all four go Live, and never more than two are proven at a time
+PASS nothing of this run waits on this server any more
+dropped tejas_isolated_book170_a909e892
+TOTAL 90 PASS 90 FAIL 0

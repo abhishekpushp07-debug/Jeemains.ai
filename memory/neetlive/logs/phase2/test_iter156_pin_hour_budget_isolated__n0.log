@@ -1,0 +1,161 @@
+START 09:29:15: python -m pytest -q -p no:cacheprovider -n0 tests/test_iter156_pin_hour_budget_isolated.py
+F.FFF.FFFFFFFF.                                                          [100%]
+=================================== FAILURES ===================================
+____________ test_interleave_cycles_exact_20_then_429_before_verify ____________
+
+    def test_interleave_cycles_exact_20_then_429_before_verify():
+        async def go():
+            new_hour(5)
+            ph, p = num(), pin()
+            e = '+91' + ph
+            await signup(ph, p)
+            hk = hour_key(e, BASE_HOUR[0])
+            seq = []
+            last = None
+            for cycle in range(5):
+                for _ in range(4):
+                    seq.append((await login(ph, wrong(p))).status_code)
+                v0 = VERIFY_CALLS[0]
+                last = await login(ph, p)
+                seq.append(last.status_code)
+            # 20 failures retained across 4 successes; the 21st PIN check (here the CORRECT pin) waits
+            assert seq == ([401] * 4 + [200]) * 4 + [401] * 4 + [429], seq
+            assert VERIFY_CALLS[0] == v0, 'bcrypt verify ran for 21st check'
+            assert 'incorrect PIN' in last.text and 'access_token' not in last.cookies
+            no_secret(last)
+            ra = int(last.headers['retry-after'])
+            expect = (BASE_HOUR[0] + 1) * 3600 - H.fake_now()
+            assert abs(ra - expect) <= 3 and ra > 900, (ra, expect)
+            assert await count(hk) == 20, await count(hk)
+            assert await count(short_key(e, H.fake_now())) == 5  # 4 wrong + the 429 after last reset
+            # next 15-min window, same hour: short guard fresh, hourly still blocks wrong AND correct
+            set_clock(BASE_HOUR[0] * 3600 + 905)
+            v0 = VERIFY_CALLS[0]
+            r = await login(ph, wrong(p))
+            assert r.status_code == 429 and 'incorrect PIN' in r.text, r.text
+            no_secret(r)
+            assert abs(int(r.headers['retry-after']) - ((BASE_HOUR[0] + 1) * 3600 - H.fake_now())) <= 3
+            rc = await login(ph, p)  # correct PIN also waits (explicit policy)
+            assert rc.status_code == 429 and 'set-cookie' not in rc.headers, rc.text
+            assert VERIFY_CALLS[0] == v0, 'bcrypt verify ran during hourly lockout'
+… (539 lines cut) …
+                raise (ConnectionFailure if mode == 'connfail' else OperationFailure)('TEST injected limiter failure')
+            return await orig(self, *a, **k)
+    
+        async def go():
+            new_hour(5)
+            ph, p = num(), pin()
+            await signup(ph, p)
+            v0 = VERIFY_CALLS[0]
+            AsyncIOMotorCollection.find_one_and_update = broken
+            try:
+                r = await login(ph, p)
+            finally:
+                AsyncIOMotorCollection.find_one_and_update = orig
+            print(mode, '->', r.status_code, r.headers.get('retry-after'))
+            assert r.status_code == 503 and r.headers.get('retry-after') == '3'
+            assert 'access_token' not in r.cookies and 'set-cookie' not in r.headers
+            assert VERIFY_CALLS[0] == v0
+>       run(go())
+
+tests/test_iter156_pin_hour_budget_isolated.py:359: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        new_hour(5)
+        ph, p = num(), pin()
+        await signup(ph, p)
+        v0 = VERIFY_CALLS[0]
+        AsyncIOMotorCollection.find_one_and_update = broken
+        try:
+            r = await login(ph, p)
+        finally:
+            AsyncIOMotorCollection.find_one_and_update = orig
+        print(mode, '->', r.status_code, r.headers.get('retry-after'))
+>       assert r.status_code == 503 and r.headers.get('retry-after') == '3'
+E       assert (200 == 503)
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_iter156_pin_hour_budget_isolated.py:356: AssertionError
+----------------------------- Captured stdout call -----------------------------
+opfail -> 200 None
+_________________ test_pin_change_denials_and_directory_scope __________________
+
+    def test_pin_change_denials_and_directory_scope():
+        async def go():
+            new_hour(5)
+            a, ap = num(), pin()
+            b, bp = num(), pin()
+            await signup(a, ap)
+            await signup(b, bp)
+            async with client() as anon:
+                r = await anon.post('/api/auth/pin', json={'phone': a, 'new_pin': '1111', 'confirm_pin': '1111'})
+                assert r.status_code == 401
+                assert (await anon.get('/api/admin/students')).status_code == 401
+            async with client() as c:
+                r = await c.post('/api/auth/phone', json={'phone': a, 'pin': ap})
+                assert r.status_code == 200 and J(r)['role'] == 'student'
+                r = await c.post('/api/auth/pin', json={'phone': b, 'new_pin': '1111', 'confirm_pin': '1111'})
+                assert r.status_code == 403
+                assert (await c.get('/api/admin/students')).status_code == 403
+            assert (await login(b, bp)).status_code == 200
+            async with client() as o:
+                assert (await o.post('/api/auth/login', json={'email': OWNER['email'], 'password': OWNER_PW})).status_code == 200
+                d = J(await o.get('/api/admin/students'))
+                assert d['items'] and all(set(x) <= {'id', 'phone', 'pin_version'} for x in d['items']), d['items'][:2]
+                assert '$2b$' not in str(d)
+>       run(go())
+
+tests/test_iter156_pin_hour_budget_isolated.py:386: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        new_hour(5)
+        a, ap = num(), pin()
+        b, bp = num(), pin()
+        await signup(a, ap)
+        await signup(b, bp)
+        async with client() as anon:
+            r = await anon.post('/api/auth/pin', json={'phone': a, 'new_pin': '1111', 'confirm_pin': '1111'})
+            assert r.status_code == 401
+            assert (await anon.get('/api/admin/students')).status_code == 401
+        async with client() as c:
+            r = await c.post('/api/auth/phone', json={'phone': a, 'pin': ap})
+            assert r.status_code == 200 and J(r)['role'] == 'student'
+            r = await c.post('/api/auth/pin', json={'phone': b, 'new_pin': '1111', 'confirm_pin': '1111'})
+            assert r.status_code == 403
+            assert (await c.get('/api/admin/students')).status_code == 403
+        assert (await login(b, bp)).status_code == 200
+        async with client() as o:
+            assert (await o.post('/api/auth/login', json={'email': OWNER['email'], 'password': OWNER_PW})).status_code == 200
+            d = J(await o.get('/api/admin/students'))
+>           assert d['items'] and all(set(x) <= {'id', 'phone', 'pin_version'} for x in d['items']), d['items'][:2]
+E           AssertionError: [{'id': '3e6d094f-6cdd-423c-84a9-15afb9f2aabf', 'phone': '+919902600001', 'pin_version': 1, 'display_name': '', ...}, {'id': 'ed8ec073-4d61-4d36-85d9-54a6f8fd1599', 'phone': '+919902600002', 'pin_version': 1, 'display_name': '', ...}]
+E           assert ([{'id': '3e6d094f-6cdd-423c-84a9-15afb9f2aabf', 'phone': '+919902600001', 'pin_version': 1, 'display_name': '', ...}, ...id': '8f289fad-1cb0-40c7-a6cb-d6d0ed3f68ff', 'phone': '+919902600006', 'pin_version': 1, 'display_name': '', ...}, ...] and False)
+E            +  where False = all(<generator object test_pin_change_denials_and_directory_scope.<locals>.go.<locals>.<genexpr> at 0xfcfbae9db4c0>)
+
+tests/test_iter156_pin_hour_budget_isolated.py:384: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_interleave_cycles_exact_20_then_429_before_verify
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_concurrent_remaining_capacity_one[False]
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_concurrent_remaining_capacity_one[True]
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_concurrent_capacity_one_lane_raised_repeated
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_unknown_profile_hour_budget_across_15min_windows
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_unknown_profile_hourly_429_retry_after_hour_end_with_success_resets_impossible
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_normalized_forms_share_bucket_and_other_phone_unaffected
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_ip_limit_before_account_does_not_burn_victim
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_fail_closed_on_increment_failure[none]
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_fail_closed_on_increment_failure[connfail]
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_fail_closed_on_increment_failure[opfail]
+FAILED tests/test_iter156_pin_hour_budget_isolated.py::test_pin_change_denials_and_directory_scope
+12 failed, 3 passed in 8.42s
+
+--- stderr ---

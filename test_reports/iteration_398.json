@@ -1,0 +1,35 @@
+{
+  "summary": "Iteration 398: retest of the iteration 397 findings for Phase 38 (JRN-307..314). All passed. HIGH fix confirmed: restoring from the Library into a NEET 2027 one-paper section now goes through the same lock. Restoring an old paper while another paper holds the section returns 409, and restoring two papers of the same section together returns 409 with nothing restored. I added a new probe for this, t1_one_paper_restore2_iso398 (13/13). Batch delete is confirmed by the bridge walk and on preview. delete_folder sb:// scope checks pass 17/17. The p38_walk live switch now passes: the reloaded player asked 0 old links out of 75 requests. The DeleteDialog ZIP wording and the guide h3 letter-spacing are confirmed. All regression suites and both bridge walks are green.",
+  "tests_run": {
+    "one_paper_restore_t1_iso38": "5/5",
+    "t1_one_paper_restore2_iso398 (new)": "13/13 (2 papers of one section in one restore -> 409, nothing restored; restore one -> 200 and the lock names it; the other -> 409; a new written paper -> 409; still exactly 1)",
+    "one_paper_lock_iso38": "8/8",
+    "t1_storage_scope_iso397": "17/17",
+    "library_neet_iso38": "24/24",
+    "replace_neet_iso38": "24/24",
+    "library_aits_iso180": "125/125 (the traceback in the log is the suite's own forced failure, QA180)",
+    "t1_p38_preview_api_iter397 (pytest)": "12 passed, 1 skipped",
+    "t1_p38_preview_ui_iter398 (preview, read-only, 1440 and 390)": "PASS: dialog has the 'Sab ZIP mein download karo' line; .library-guide-card h3 letter-spacing normal / word-spacing 0; ticking a single once-Live paper shows the bar with no batch note and Delete still on (a single delete is allowed); Delete all on the once-Live group is off; Cancel only, nothing deleted; no sideways scroll; no page errors",
+    "bridge P38 LIBRARY WALK": "OK [] (batch_delete_off true, batch_note 1)",
+    "bridge P38 WALK": "OK [] (asked_old 0, asked_new 75, player_requests 75, old link 404, new link 200)"
+  },
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "critical_code_review_comments": [
+    "LOW/MEDIUM: library.restore_uploads (restoring an archived upload with no test of its own, e.g. a tejas_books item whose destination is a NEET 2027 one-paper section) does not call one_paper_back or one_paper. An archived upload can come back next to a paper that already holds the section. Whether this is then blocked depends on later publish checks; this was not tested.",
+    "LOW: one_paper_back takes the locks one row at a time. If a restore covers papers in two different one-paper sections and the second is refused, the first section's lock already names a paper that stays archived. A new paper in that section is then refused for up to 2 minutes (the fresh-holder grace period) until the stale holder can be taken over.",
+    "LOW (test quality): the p38_walk live-switch check passes trivially if player_requests is 0, and the request listeners are attached after reload() returns at domcontentloaded. Add player_requests > 0 to the check and attach the listeners before the reload."
+  ],
+  "test_report_links": ["/app/backend/tests/t1_one_paper_restore2_iso398.py", "/app/backend/tests/t1_p38_preview_ui_iter398.py", "/app/backend/tests/one_paper_restore_t1_iso38.py", "/app/backend/tests/t1_storage_scope_iso397.py", "/app/backend/tests/t1_p38_preview_api_iter397.py"],
+  "action_items": [
+    "Optional: put restore_uploads for one-paper sections under one_paper_back (or refuse it while the section is taken).",
+    "Optional: on a 409 from one_paper_back, release any lock rows this restore already took.",
+    "Optional: in p38_walk, assert player_requests > 0 and attach the listeners before the reload."
+  ],
+  "updated_files": ["/app/backend/tests/t1_one_paper_restore2_iso398.py (new)", "/app/backend/tests/t1_p38_preview_ui_iter398.py (new)"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None on preview. Isolated suites used disposable tejas_isolated_* databases, all dropped. Preview Library 'Mock 1' was not touched (the dialog was cancelled).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The preview Library holds only 'Mock 1' (once-Live, neet-ug:mocks), so a batch of two once-Live papers can only be checked in the bridge library walk. Run suites one at a time via /root/p2/solo.sh."
+}

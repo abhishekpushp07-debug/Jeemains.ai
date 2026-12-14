@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="11" time="0.155" timestamp="2026-12-05T08:49:42.721097+00:00" hostname="agent-env-0e3c4ad7-d285-407a-ab97-d2b7db8cd535"><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_kind_counts_shape[completed]" time="0.009" /><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_kind_counts_shape[progress]" time="0.005" /><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_saved_kind_counts_empty" time="0.006" /><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_score200_accepted" time="0.005" /><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_unknown_kind_422[bogus]" time="0.002" /><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_unknown_kind_422[all]" time="0.002" /><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_unknown_kind_422[SCORE200]" time="0.002" /><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_kind_filter_matches_count" time="0.006"><failure message="AssertionError: kind_counts reports 'mock' but kind=mock is rejected: 422 {&quot;data&quot;:null,&quot;error&quot;:{&quot;code&quot;:&quot;http_422&quot;,&quot;message&quot;:&quot;Yeh kism My Tests mein nahi hai.&quot;},&quot;meta&quot;:{&quot;api_version&quot;:&quot;1&quot;,&quot;request&#10;assert 422 == 200&#10; +  where 422 = &lt;test_my_tests_kinds_t1_333._R object at 0xfa7693a71d90&gt;.status_code">s = &lt;requests.sessions.Session object at 0xfa7693a73390&gt;
+
+    def test_kind_filter_matches_count(s):
+        base = get(s, tab='completed').json()['kind_counts']
+        for k, n in base.items():
+            if k == 'all':
+                continue
+            r = get(s, tab='completed', kind=k)
+&gt;           assert r.status_code == 200, f'kind_counts reports {k!r} but kind={k} is rejected: {r.status_code} {r.text[:120]}'
+E           AssertionError: kind_counts reports 'mock' but kind=mock is rejected: 422 {"data":null,"error":{"code":"http_422","message":"Yeh kism My Tests mein nahi hai."},"meta":{"api_version":"1","request
+E           assert 422 == 200
+E            +  where 422 = &lt;test_my_tests_kinds_t1_333._R object at 0xfa7693a71d90&gt;.status_code
+
+tests/test_my_tests_kinds_t1_333.py:68: AssertionError</failure></testcase><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_kind_counts_follow_other_filters" time="0.020" /><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_unauthenticated" time="0.002" /><testcase classname="tests.test_my_tests_kinds_t1_333" name="test_other_validation_unchanged" time="0.005" /></testsuite></testsuites>

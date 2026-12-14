@@ -1,0 +1,132 @@
+START 06:07:03: python -u tests/master_iso181.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS create exam
+PASS add Mock type with defaults
+PASS second Mock type refused 409
+PASS two own types allowed
+PASS add PYQ type
+PASS chapter type has chapters layout
+PASS add series type
+PASS second series refused 409
+PASS reviewer cannot add type 403
+PASS type defaults editable
+PASS create written draft
+PASS empty written cannot go live
+PASS save mcq question
+PASS save numerical question
+PASS answer outside options 422
+PASS decimal numerical 422
+PASS unreadable maths 422
+PASS paste splits 3 questions, none flagged
+PASS pasted: subject, key list, numbered options, solution
+PASS paste without key is flagged
+PASS list row: draft with 1 to fix
+PASS flagged mock cannot go live, reason given
+PASS reviewer reads flagged draft
+PASS reviewer cannot edit unmarked question 403
+PASS reviewer cannot add question 403
+PASS reviewer paste 403
+PASS reviewer status 403
+PASS reviewer type list 403
+PASS reviewer summary 403
+PASS reviewer series 403
+PASS reviewer fix list has the written mock, no ready list
+PASS reviewer fixes the marked question
+PASS reviewer loses access once nothing is marked 404
+PASS anon written read 401
+PASS anon status 401
+PASS student written read 403
+PASS student status 403
+PASS photo upload
+PASS photo-only question with photo option
+PASS non-image refused 422
+PASS Excel rows become written questions
+PASS reviewer Excel import 403
+PASS complete written mock goes Live
+PASS hidden exam: student cannot list
+PASS student sees Live written mock
+PASS student starts written mock; no answers leak
+PASS written question delivers text mode + figure labels
+PASS student loads question photo
+PASS live edit makes a new version; old attempt keeps its version
+PASS Off hides from students
+PASS attempt in progress survives Off
+PASS students already took it: cannot become live exam
+PASS Scheduled for practice: hidden until its time, no live-exam flag
+PASS past schedule time 422
+PASS Make Live now opens a scheduled mock
+PASS Scheduled live exam: 15-minute start window
+PASS row shows Scheduled + live exam
+PASS bulk Library; attempt history kept
+PASS restore from Library
+PASS verified PYQ refuses library
+PASS verified PYQ refuses scheduled
+PASS verified PYQ rename 409
+PASS verified PYQ Off then Live
+PASS written PYQ needs a year 422
+PASS written PYQ paper: year stored, not locked
+PASS written PYQ goes Live for students
+PASS own PYQ can move to Library
+PASS chapter test needs subject + chapter 422
+PASS chapter-wise written test listed under its subject
+PASS heading-less PDF becomes ONE draft named after the upload
+PASS it is complete with the type default time and marks
+PASS PDF mock listed as Draft
+PASS PDF mock goes Live for students (answer key only)
+PASS published with key-only solutions and default rules
+PASS PDF with two printed mocks gives two drafts
+PASS draft PDF mock moves to Library and leaves the list
+PASS draft PDF mock restores
+PASS PDF mock scheduled as live exam
+PASS PYQ PDF upload needs a year 422
+PASS PYQ PDF publishes as a PYQ paper with its year
+PASS PDF with one unclear question: Draft, 1 to fix, key-only count shown
+PASS mock with something to fix cannot go Live, reason given
+PASS reviewer sees it in the fix list
+PASS reviewer sees the question photo
+PASS reviewer cannot open whole book pages 403
+PASS reviewer cannot open the upload itself 403
+PASS student cannot read problems 403
+PASS reviewer fix makes the mock complete
+PASS reviewer loses access once nothing is left to fix 404
+PASS unreadable PDF stays visible with a plain reason, not endlessly reading
+PASS dismissed upload leaves the list for the Library
+PASS reviewer dismiss 403
+PASS summary counts and waiting map
+PASS series has 5 days from its first date
+PASS series paper uses the series time and marks
+PASS series paper cannot be made Live directly
+PASS assign a day: built privately for that day
+PASS taken day refused 409
+PASS day outside the series 422
+PASS different question count refused 409 (fair rank)
+PASS student cannot start before its day
+PASS series not public while switched off
+PASS Show on Home: series listed for everyone with its exam colour
+PASS public schedule hides the upcoming paper
+PASS Fill days in order places only complete, matching papers
+PASS unplaced papers show why
+PASS free a future day; paper returns without a day
+PASS built paper takes another day
+PASS shorter series: paper on a removed day loses its day
+PASS new times move future days
+PASS last start must leave the full time before midnight 422
+PASS on its day the paper is visible and startable
+PASS live series attempt: one ranked attempt, sealed until the day closes
+PASS second start returns the same live attempt
+PASS opened day cannot be freed 409
+PASS opened day must stay in the series 409
+PASS opened series paper cannot be edited 409
+PASS student series history
+PASS student exam page lists types with live mocks; the series only as a link to its own page
+PASS JEE series public schedule unchanged: 50 days from 9 Dec
+PASS JEE series in Master: 50 days, built in
+PASS JEE series dates and banner locked 409
+PASS JEE Main has its All India type in Master
+PASS no AI calls in whole run
+TOTAL 124 PASS 124 FAIL 0
+dropped tejas_isolated_book170_7b2f4cc3

@@ -1,0 +1,34 @@
+START 11:11:10: bash tests/runners/pockets_ui305.sh
+
+===== bridge305.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS G. compare: riya with arjun (his series handle): day by day both sides' marks and that day's Rank
+PASS G. names and numbers only: his handle and "Learner" name, never a phone number, account id or his attempt
+PASS G. an empty, wrong or unknown handle, and yourself, are 404 with plain words; no sign-in is 401
+PASS G. a test account is never found by others (404); the test account itself still compares with arjun
+PASS G. my-days answers as before (riya: days 1 and 2 with their attempt)
+READY tejas_isolated_book170_1f12ccac
+TEST DB KEPT: tejas_isolated_book170_1f12ccac
+
+===== ui268.log =====
+PASS desk (set-up): the two papers that count are read
+FAIL desk: a mock opened shows its named pairs: 4 of its 4 cards :: Mock 01: 4 / 4 (100%) · ausat 75%
+PASS desk: a pair the AI checked: name, 100%, "AI ki jaanch"
+FAIL desk: a pair by tags: 40 to 50%, "tags se" :: ['Mock 01 · Q2 ↔ 22 Jan 2027 · Shift 1 · Q3 · 50% tags seKhuli', 'Mock 01 · Q51 ↔ 22 Jan 2027 · Shift 1 · Q2 · 50% tags seKhuli']
+PASS desk: how many pairs stand at 60% and at 40%
+desk bad [] logs []
+FAIL desk: walk finished without exception :: TypeError("'async_generator' object is not iterable")
+PASS mob: the named pairs of the mock
+PASS mob: no horizontal overflow (a mock with its pairs)
+PASS mob: no console errors / failed API calls
+TOTAL 9 PASS 6 FAIL 3
+UI exit 0
+UIDONE 11:11:10 bridge alive: no
+
+===== ui305.log =====
+UI exit 0
+UIDONE 11:11:16 bridge alive: no

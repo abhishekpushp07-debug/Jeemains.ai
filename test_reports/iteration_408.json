@@ -1,0 +1,14 @@
+{
+  "summary": "Phase 75 retest on the NeetLive preview, frontend only and read-only. Nothing was pressed: no Padhai chalao, Card banao, Taaza karo, Lagao, upload or switch. All three iteration_407 findings are fixed. (1) Yaad tab: fresh load shows 0 console errors. The section options carry values ('' Saare sections, Series, PYQ, High Chance, Chapter-wise, Bloodline, Wing Fire, Mocks). Every <option> in features/admin/matched has a value prop (grep). (2) Real papers help line reads 'Master › NEET UG › NEET UG 2027 ka paper test bante hi …' with no 'JEE Main' and no 'Ek shift ka'. Students tak h2 headings are ['Papers','Matched mock']. Jaanch review-filter-shift first option reads 'Sab papers'. (3) Regression passes. Kicker 'NEET UG · SERIES × NEET UG 2027'. The Exams card shows NEET UG pack v1 with a Single paper row. Yaad shows 'Har paper mein match'. The Series line starts 'Series: 0 / 50 mock website par'. Khule issues reads 0. Owner tabs yaad/papers/students/review/exams log 0 console errors at 1440, 390 and 340 px. Width checks: scrollWidth equals innerWidth at 340, 390 and 1440 in light mode, and on yaad@390 and papers@340 in dark mode (real toggle). The TEST student 9000062062/6262 logs in (200) and gets 403 on /api/admin/matched/exams. The student's Home has no Student Choice tile; its only console error is the expected 404 of /api/choice/bank.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": ["None new. Lowercase 'shift' and 'AITS' copy stay as known (FIX_LIST G8-MATCHED-WORDS); they were not counted as bugs."],
+  "updated_files": ["/app/test_reports/iteration_408.json"],
+  "success_rate": {"backend": "skipped (frontend only)", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Owner session via POST /api/auth/login (creds in /app/memory/test_credentials.md). Tabs at /super-admin/matched?tab=<key>. The dark toggle is the only [data-testid*=theme] element; it was toggled back to light. Backend tests were not run (iso75 excluded per brief)."
+}

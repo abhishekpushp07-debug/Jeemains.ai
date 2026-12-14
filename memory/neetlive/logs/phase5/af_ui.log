@@ -1,0 +1,95 @@
+START 12:28:26: bash tests/runners/af_ui.sh
+
+===== bridge314.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_9137a09d
+left in place (not dropped): tejas_isolated_book170_9137a09d
+
+===== ui314.log =====
+PASS A: / opens Home's glimpse, greeting without any name
+PASS A: only a profile icon up top (no Log in / Start free / 100% free)
+PASS A: bottom bar: Home, Rank inside; QUIZ, My Tests, Mission to Play Store
+PASS A: Home shows no personal count or score words
+PASS A: a Home card outside the grid -> Play Store
+PASS A: My Tests -> Play Store
+PASS A: the AITS card (anywhere on it) opens the series page
+PASS A: the greeting is not a card: a tap there does nothing
+PASS A: Misfire card body -> Play Store
+PASS A: PYQ page opens with the public paper only (restricted one hidden)
+PASS A: PYQ paper Start -> Play Store, page stays
+PASS A: PYQ paper card body (not a button) -> Play Store
+PASS A: anywhere on the PYQ page -> Play Store
+PASS A: PYQ year button -> Play Store
+PASS A: the year button did not change underneath
+PASS A: SCORE 200 card inside -> Play Store
+PASS A: SCORE 200 back button returns Home
+PASS A: CHOICE page opens, no question text
+PASS A: CHOICE inner button -> Play Store
+PASS A: CHOICE stayed on its first step
+PASS A: 2027 paper Start -> Play Store
+PASS A: a button inside the series page -> Play Store
+PASS A: the series info button -> Play Store
+PASS A: series back returns Home
+PASS A: a series tab (click) -> Play Store
+PASS A: the tab did not switch underneath (click)
+PASS A: a series tab (touch tap) -> Play Store, tab unchanged
+PASS A: arrow keys do not switch the series tab
+PASS A: Enter on a series tab -> Play Store
+PASS A: a Rank tool -> Play Store
+PASS A: /home/ (trailing slash) acts as /home: a grid card opens its page
+PASS A: no "Sign in" button inside a glimpse page (Rank dream tool)
+PASS A: direct /sets/abc -> straight to Play Store (no card, no message)
+PASS A: direct /results/abc -> straight to Play Store (no card, no message)
+PASS A: direct /profile -> straight to Play Store (no card, no message)
+PASS A: direct /mission -> straight to Play Store (no card, no message)
+PASS A: direct /attempts/abc -> straight to Play Store (no card, no message)
+PASS A: direct /exams -> straight to Play Store (no card, no message)
+PASS A: an unknown exam page: its Back to Home goes Home
+PASS A: /privacy still opens (no Play Store, no card)
+PASS A: /delete-account still opens (no Play Store, no card)
+PASS A: /login still opens (no Play Store, no card)
+PASS A: /signup still opens (no Play Store, no card)
+PASS A: /super-admin signed out still leads to the owner sign-in
+PASS A: the login form is usable (no Play Store on its fields)
+PASS A: no glimpse page used a signed-in read
+FAIL A: no failed calls other than the refused-by-design ones, no page errors :: ([(503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta')], [])
+PASS T: tablet header My Tests -> Play Store
+PASS T: tablet header Rank opens Rank
+PASS T: tablet glimpse: profile icon only
+PASS O: owner on Android gets Super Admin with the switch showing On
+PASS I: iphone signed out: the website as today (landing, Log in)
+PASS I: iphone: a Google Play badge -> "JEELIVE.AI app abhi sirf Android par hai."
+PASS I: iphone: the card closes, page as it was
+PASS I: iphone: a Rapid Fire mark is on screen
+PASS I: iphone: Rapid Fire is a same-tab link to the browser Rapid Fire
+PASS I: iphone: Rapid Fire opens the browser Rapid Fire, no card, no new tab
+PASS I: iphone: the rest of the website as today
+PASS I: ipad signed out: the website as today (landing, Log in)
+PASS I: ipad: a Google Play badge -> "JEELIVE.AI app abhi sirf Android par hai."
+PASS I: ipad: the card closes, page as it was
+PASS I: ipad: a Rapid Fire mark is on screen
+PASS I: ipad: Rapid Fire is a same-tab link to the browser Rapid Fire
+PASS I: ipad: Rapid Fire opens the browser Rapid Fire, no card, no new tab
+PASS I: ipad: the rest of the website as today
+PASS D: laptop signed out: the landing page as today
+PASS D: laptop direct paper link: stays on the website
+PASS O: owner turns it Off with one tap in Super Admin
+PASS O: switch Off: Android signed out sees the landing as before
+PASS O: switch Off: a direct link stays on the website
+PASS I: iphone signed out: the website as today (landing, Log in)
+PASS O: switch Off: iphone Play badge opens Play Store as before
+PASS I: iphone: a Rapid Fire mark is on screen
+PASS I: iphone: Rapid Fire is a same-tab link to the browser Rapid Fire
+PASS I: iphone: Rapid Fire opens the browser Rapid Fire, no card, no new tab
+PASS O: switch back On for the next run
+PASS S: signed-in Android: full website (greeting with name, account menu, My Tests inside)
+PASS S: signed-in PYQ uses the real read, not the glimpse
+PASS S: /profile opens as today
+PASS S: sign out on /profile -> the glimpse Home (not Play Store)
+TOTAL 80 PASS 79 FAIL 1
+UI exit 0
+UIDONE 12:30:03 bridge alive: no

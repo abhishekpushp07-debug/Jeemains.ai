@@ -1,0 +1,36 @@
+START 10:57:35: bash tests/runners/mission_ui.sh
+
+===== bridge272.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_0e1e997c
+TEST DB KEPT: tejas_isolated_book170_0e1e997c
+
+===== ui274.log =====
+PASS desk: fresh submission: the marks are on screen at once, with "Analysis dekho"; no popup and no share screen yet
+PASS desk: Solutions open without any popup
+PASS desk: opening Analysis shows the Mission popup with "Share karo" and "Abhi nahi, Analysis dikhao"
+PASS desk: "Abhi nahi" closes it and the Analysis opens
+PASS desk: once per attempt: opening it again shows no popup
+PASS desk: an attempt locked by the old share screen now opens its marks (the popup waits for Analysis)
+PASS desk: closing the popup also opens the Analysis and ends it for this attempt
+PASS desk: All India day Analysis: the popup comes on opening it, the page is behind it (not a gate)
+PASS desk: and only once
+PASS desk: no server error
+PASS mob: fresh submission: the marks are on screen at once, with "Analysis dekho"; no popup and no share screen yet
+PASS mob: Solutions open without any popup
+PASS mob: opening Analysis shows the Mission popup with "Share karo" and "Abhi nahi, Analysis dikhao"
+PASS mob Mission popup: no horizontal overflow
+PASS mob: "Abhi nahi" closes it and the Analysis opens
+PASS mob: once per attempt: opening it again shows no popup
+PASS mob: an attempt locked by the old share screen now opens its marks (the popup waits for Analysis)
+PASS mob: closing the popup also opens the Analysis and ends it for this attempt
+PASS mob: All India day Analysis: the popup comes on opening it, the page is behind it (not a gate)
+PASS mob: and only once
+PASS mob: no server error
+TOTAL 21 PASS 21 FAIL 0
+UI exit 0
+UIDONE 10:58:22 bridge alive: no

@@ -1,0 +1,124 @@
+START 08:53:30: python -m pytest -q -p no:cacheprovider tests/test_iter134_canonical_faults_isolated.py
+bringing up nodes...
+bringing up nodes...
+
+..FFFFF.....x.FFFx........                                               [100%]
+=================================== FAILURES ===================================
+___________ test_app_clock_ahead_does_not_seal_valid_attempt[answer] ___________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+[XPASS(strict)] FAULT: app-clock precheck now()>=deadline calls finalize() -> premature seal while DB deadline is future
+----------------------------- Captured stdout call -----------------------------
+AHEAD {'op': 'answer', 'http': 200, 'detail': None, 'db_status': 'active', 'db_reason': None, 'real_seconds_left_at_check': 600.0, 'submitted_before_deadline_by_s': None}
+___________ test_app_clock_ahead_does_not_seal_valid_attempt[visit] ____________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+[XPASS(strict)] FAULT: app-clock precheck now()>=deadline calls finalize() -> premature seal while DB deadline is future
+----------------------------- Captured stdout call -----------------------------
+AHEAD {'op': 'visit', 'http': 200, 'detail': None, 'db_status': 'active', 'db_reason': None, 'real_seconds_left_at_check': 600.0, 'submitted_before_deadline_by_s': None}
+___________ test_app_clock_ahead_does_not_seal_valid_attempt[bonus] ____________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+[XPASS(strict)] FAULT: app-clock precheck now()>=deadline calls finalize() -> premature seal while DB deadline is future
+----------------------------- Captured stdout call -----------------------------
+AHEAD {'op': 'bonus', 'http': 200, 'detail': None, 'db_status': 'active', 'db_reason': None, 'real_seconds_left_at_check': 600.0, 'submitted_before_deadline_by_s': None}
+________ test_app_clock_ahead_does_not_seal_valid_attempt[read_expire] _________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+[XPASS(strict)] FAULT: app-clock precheck now()>=deadline calls finalize() -> premature seal while DB deadline is future
+----------------------------- Captured stdout call -----------------------------
+AHEAD {'op': 'read_expire', 'http': 200, 'detail': None, 'db_status': 'active', 'db_reason': None, 'real_seconds_left_at_check': 600.0, 'submitted_before_deadline_by_s': None}
+__________ test_app_clock_ahead_does_not_seal_valid_attempt[history] ___________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+[XPASS(strict)] FAULT: app-clock precheck now()>=deadline calls finalize() -> premature seal while DB deadline is future
+----------------------------- Captured stdout call -----------------------------
+AHEAD {'op': 'history', 'http': 200, 'detail': None, 'db_status': 'active', 'db_reason': None, 'real_seconds_left_at_check': 600.0, 'submitted_before_deadline_by_s': None}
+__________________ test_render_crop_pdf_rejects_sha_mismatch ___________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+[XPASS(strict)] FAULT: render_crop(PDF) never compares source bytes with source.sha256; crop_png renders tampered bytes
+----------------------------- Captured stdout call -----------------------------
+PDF {'expected': 'ValueError integrity failure, no crop_png call', 'raised': 'Frozen source PDF integrity check failed', 'crop_png_calls': 0, 'rendered_from_sha': [], 'declared_sha': 'b6833d7e6772aea91839553480fd0a94b2eb6fea496287a0b00066040bf45311', 'returned': False}
+____________________ test_unpack_cold_concurrency_baseline _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_unpack_cold_concurrency_baseline():
+        counts = {'find_one': 0, 'loads': 0, 'decompress': 0}
+        real_json, real_zlib, real_db = PK.json, PK.zlib, PK.db
+    
+        class Coll:
+            def __init__(self, c): self.c = c
+            async def find_one(self, *a, **k):
+                counts['find_one'] += 1
+                await asyncio.sleep(0.01)  # widen the cold window deterministically
+                return await self.c.find_one(*a, **k)
+            def __getattr__(self, n): return getattr(self.c, n)
+    
+        class DB:
+            def __getattr__(self, n): return Coll(real_db[n]) if n == 'tejas_packs' else getattr(real_db, n)
+    
+        def loads(raw):
+            counts['loads'] += 1
+            return real_json.loads(raw)
+    
+        def decompress(b):
+            counts['decompress'] += 1
+            return real_zlib.decompress(b)
+    
+        async def go():
+            key = await PK.seal(questions(100))
+            raw_len = len(PK._cache[key])
+            PK._cache.clear(); PK._cache_bytes = 0
+            PK.db = DB()
+            PK.json = types.SimpleNamespace(loads=loads, dumps=real_json.dumps)
+            PK.zlib = types.SimpleNamespace(decompress=decompress, compress=real_zlib.compress)
+            try:
+                t0 = time.perf_counter()
+                cold = await asyncio.gather(*[PK.unpack(key) for _ in range(32)])
+                cold_ms = (time.perf_counter() - t0) * 1000
+                cold_counts = dict(counts)
+                for k in counts: counts[k] = 0
+                t1 = time.perf_counter()
+                warm = await asyncio.gather(*[PK.unpack(key) for _ in range(32)])
+                warm_ms = (time.perf_counter() - t1) * 1000
+                warm_counts = dict(counts)
+                t2 = time.perf_counter()
+                for _ in range(32): real_json.loads(PK._cache[key])
+                decode_ms = (time.perf_counter() - t2) * 1000 / 32
+            finally:
+                PK.db, PK.json, PK.zlib = real_db, real_json, real_zlib
+            cold[0][0]['text'] = 'MUTATED'
+            again = await PK.unpack(key)
+            return dict(raw_bytes=raw_len, cold=cold_counts, cold_ms=round(cold_ms, 1), warm=warm_counts, warm_ms=round(warm_ms, 1),
+                        json_decode_ms_per_call=round(decode_ms, 3), mutation_isolated=again[0]['text'] != 'MUTATED',
+                        cache_type='raw bytes only (OrderedDict, 32MiB byte bound); every hit re-decodes JSON',
+                        db='real isolated Mongo tejas_isolated_iter134 (not fake)')
+>       res = run(go())
+              ^^^^^^^^^
+
+tests/test_iter134_canonical_faults_isolated.py:309: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        key = await PK.seal(questions(100))
+>       raw_len = len(PK._cache[key])
+                  ^^^^^^^^^^^^^^^^^^^
+E       TypeError: object of type 'PackEntry' has no len()
+
+tests/test_iter134_canonical_faults_isolated.py:283: TypeError
+____________ test_limiter_first_upsert_duplicate_key_handled[phone] ____________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+[XPASS(strict)] FAULT: limiter find_one_and_update(upsert) DuplicateKeyError is not retried/handled -> HTTP 500
+----------------------------- Captured stdout call -----------------------------
+LIMIT phone 422
+=========================== short test summary info ============================
+FAILED tests/test_iter134_canonical_faults_isolated.py::test_app_clock_ahead_does_not_seal_valid_attempt[answer]
+FAILED tests/test_iter134_canonical_faults_isolated.py::test_app_clock_ahead_does_not_seal_valid_attempt[visit]
+FAILED tests/test_iter134_canonical_faults_isolated.py::test_app_clock_ahead_does_not_seal_valid_attempt[bonus]
+FAILED tests/test_iter134_canonical_faults_isolated.py::test_app_clock_ahead_does_not_seal_valid_attempt[read_expire]
+FAILED tests/test_iter134_canonical_faults_isolated.py::test_app_clock_ahead_does_not_seal_valid_attempt[history]
+FAILED tests/test_iter134_canonical_faults_isolated.py::test_render_crop_pdf_rejects_sha_mismatch
+FAILED tests/test_iter134_canonical_faults_isolated.py::test_unpack_cold_concurrency_baseline
+FAILED tests/test_iter134_canonical_faults_isolated.py::test_limiter_first_upsert_duplicate_key_handled[phone]
+8 failed, 16 passed, 2 xfailed in 3.74s
+
+--- stderr ---

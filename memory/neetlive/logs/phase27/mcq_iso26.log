@@ -1,0 +1,33 @@
+START 06:43:10: python -u tests/mcq_iso26.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS B profile: NEET UG is MCQ only (numerical False); JEE default keeps numericals
+PASS JRN-218 a NEET written mock is created
+PASS JRN-218 write a mock: a numerical question is refused for NEET (422, MCQ only)
+PASS JRN-218 write a mock: an MCQ question saves
+PASS JRN-217 answer key A, D, E, 5 (+ a numerical row): A and D accepted; E, 5 and the numerical row each held with a reason
+PASS JRN-216 NEET upload: the numerical row is held with a clear reason (MCQ only)
+PASS JRN-216 the other rows proceed (no issue names Q1–Q3)
+PASS JRN-216 the held-row fixer refuses "numerical" for NEET (422, MCQ only)
+PASS JRN-220 High chance fix: a numerical answer is refused for NEET (422)
+PASS JRN-220 High chance fix: key 'E' refused with its reason
+PASS JRN-220 Choice: a numerical question is not choosable for NEET
+PASS JRN-220 Misfire Mock kinds: MCQ only
+PASS JRN-215 result report: the Numerical rule line is left out for NEET
+PASS K engine rules from the profile: 180 questions, 45 a subject, no numericals, no figure-count rule
+PASS K check_paper: the NEET 180 MCQ paper complies ([])
+PASS K check_paper: a JEE-shaped paper is rejected for NEET with reasons
+PASS JRN-219 owner: the NEET Score 650 mock goes Live (200)
+PASS JRN-219 owner: the JEE-shaped mock is refused with a reason (75 of 180 / order)
+PASS JRN-219 student home: Score 650 / 720, Bloodline live with 1 mock
+PASS JRN-219 student series page: Mock 1 open with its paper, 180 questions rule
+PASS JRN-219 a TEST student starts the Score 650 mock: 180 MCQ in P C B Z order
+PASS JRN-219 the Score 650 paper is a NEET UG paper (not JEE Main)
+PASS JRN-219 a series with no content answers calmly (200, not open, no mocks)
+dropped tejas_isolated_book170_2992fa27
+MEASURED {"written_integer": [422, "{\"data\":null,\"error\":{\"code\":\"http_422\",\"message\":\"NEET UG is MCQ only: give four options (A)–(D) and choose the correct one.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"d1f3f8b1-7efb-43a9-a719-72d399ab"], "key_import": [200, [[2, "A", "mcq", ""], [3, "D", "mcq", ""], [4, "E", "mcq", "Key 'E' is not A–D. NEET UG answer keys are A, B, C or D."], [5, "5", "mcq", "Key '5' is not A–D. NEET UG answer keys are A, B, C or D."], [6, "12", "integer", "NEET UG is MCQ only: four options (A)–(D), one correct. This row reads as a numerical answer, so it is held."]]], "upload": {"state": "held", "issues": ["Page 3: Q4 (starts on the previous page): confirm response type, options and continuation.", "Botany Q4: NEET UG is MCQ only: four options (A)–(D), one correct. This row reads as a numerical answer, so it is held."], "count": 4}, "fix_integer": [422, "{\"data\":null,\"error\":{\"code\":\"http_422\",\"message\":\"NEET UG is MCQ only: tick its printed options (A)–(D) and choose the correct one.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"64ba0ada-e736-4155-9a42-b"], "s650_live_1": "{\"data\":{\"message\":\"Mock 01 Live ho gaya.\",\"paper_id\":\"s200-bl-01-r1\",\"flipped\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"1ae307a3-327c-42cd-95aa-82c2b0c9b1bd\"}}", "s650_live_2": "{\"data\":null,\"error\":{\"code\":\"http_422\",\"message\":\"Live nahi ho sakta: 75 sawaal mile, 180 chahiye.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"08d212c5-0c70-4a50-8d4d-ec737b08dfeb\"}}", "s650_home": ["Score 650", 720, {"series": "bloodline", "name": "Bloodline", "tag": "Push to 520", "live": true, "weightage_on": false, "mocks": 1, "done": 0}], "s650_start": [200, 180, ["mcq"], ""]}
+TOTAL 24 PASS 24 FAIL 0

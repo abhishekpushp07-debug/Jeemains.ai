@@ -1,0 +1,48 @@
+START 08:52:25: python -u tests/pyq_pictures263.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS kept copy is in the repository folder the code reads
+PASS storage does not hold the original (the fault)
+PASS storage fails -> the picture is cut from the kept copy (PNG)
+PASS storage was asked once first
+PASS next picture of the same paper: storage not asked again for 30 min
+PASS after 30 min storage is asked again
+PASS kept copy that differs from the record -> refused (StorageError, no picture)
+PASS no kept copy -> the storage error as before
+PASS a source that is not a PYQ original never uses a kept copy
+PASS storage works -> storage bytes used, kept copy never read
+PASS paper built
+PASS paper has picture parts
+PASS part with NO picture readable -> 503 vault_unavailable (not an empty 200)
+PASS that 503 is never cached (no-store, not public) and says Retry-After
+PASS 8 at once on that part -> all 503, nothing kept in memory
+PASS private pack with NO picture readable -> 503 vault_unavailable, no-store
+PASS private pack past the last picture -> still an empty 200 (nothing was asked)
+PASS storage back -> the same link 200, complete, public again
+PASS storage back -> private pack 200 with pictures
+PASS kept copy is in the repository folder the code reads 
+PASS storage does not hold the original (the fault) 
+PASS storage fails -> the picture is cut from the kept copy (PNG) 
+PASS storage was asked once first 
+PASS next picture of the same paper: storage not asked again for 30 min 
+PASS after 30 min storage is asked again 
+PASS kept copy that differs from the record -> refused (StorageError, no picture) 
+PASS no kept copy -> the storage error as before 
+PASS a source that is not a PYQ original never uses a kept copy 
+PASS storage works -> storage bytes used, kept copy never read 
+PASS paper built 
+PASS paper has picture parts 
+PASS part with NO picture readable -> 503 vault_unavailable (not an empty 200) 
+PASS that 503 is never cached (no-store, not public) and says Retry-After 
+PASS 8 at once on that part -> all 503, nothing kept in memory 
+PASS private pack with NO picture readable -> 503 vault_unavailable, no-store 
+PASS private pack past the last picture -> still an empty 200 (nothing was asked) 
+PASS storage back -> the same link 200, complete, public again 
+PASS storage back -> private pack 200 with pictures 
+TOTAL 19 PASS 19 FAIL 0
+dropped tejas_isolated_book170_746d8bbf
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

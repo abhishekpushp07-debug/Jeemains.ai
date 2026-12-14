@@ -1,0 +1,51 @@
+{
+  "summary": "Phase 19 independent proof pass (continued, frontend only). I measured everything on real pixels or computed styles on the preview. 10 checks pass. 4 fail: the focus ring on Rank tiles and on the Series hub Analysis button, the number in the Rank cut-off 'Orange' box (unreadable), and the glass text on the result info popover. 2 minor items: a 1px sideways scroll at 340 on /super-admin/high-chance, and the past-year bar colour. Not reached: the focus ring on the player header logo (the preview has no papers, so the mocked player did not render its header) and the Today's marks button (disabled for this TEST account, because it has no attempt today).",
+  "passed": [
+    "Focus ring PASS (white, 3px, inset -4px, not clipped on any side, ring vs adjacent pixels at least 13:1): series-feature-cta on landing and /home (light and dark), a2-verdict, button a2-tile-*, a2-info-*",
+    "Solutions 'chhoda' % (.pair strong.mute): light rgb(91,100,120) on #F4FBFA = 5.66:1; dark 6.85:1",
+    "No pale-teal text left: the walk's teal-text detector finds 0 hits on all 15 student screens and 4 Super Admin screens at 340, light and dark. Rank tile --soft = on-brand white; .sh-red-body i (Today's marks note) = white",
+    "340px: horizontal scroll = 0 on all 15 student screens, light and dark (landing, home, mission, rank, result Overview / Rank / Solutions, series hub, series analysis, results, pyq, chapters, profile, score-200)",
+    "Logo: the header uses /brand/neetlive-logo-wide.svg (image/svg+xml, pure vector, no embedded raster), so it is crisp at DPR 1/2/3 in light and dark. Favicon .ico (16/32/48), PNG 16/32/48, apple-touch-icon 180x180, manifest icons 192/512/maskable 512 and og:image 1200x630 (image/png) all return 200",
+    "Reduced motion: with reduced_motion=reduce, 0 running animations and 0 CSS animations over 50ms on /, /home, /rank, /results, /series/all-india-jee. Control: without it, /rank runs 4+ infinite animations",
+    "Tap targets under 44px at 390 light: landing 10 (baseline 10), signin 11 (13), home 3 (3), rank 9 (9). None is worse than the baseline",
+    "Colour words match the drawn colours: 'Neela column' = rgb(35,80,217) and the other columns are grey; Question map: sahi = green, galat = red, chhoda = dashed muted; 'neeli patti' legend = --subj-physics blue and the closing-rank fill runs navy to blue; 'Blue bar' = --blue; 'Hara box' (.rk-round.is-in) = #0E3A2D green",
+    "Toast glass text (score-card share toast) is at least 7.78:1 composited over both white and black, in dark and light",
+    "Glass text on header and bottom bar: 0 failures (glass_fail 0) on every walked screen"
+  ],
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Rank cut-off list round box 'Orange = kinare par'", "issue": "The closing-rank number in .rk-round.is-edge uses the --warning colour on an --ui-amber (#FA771E) background. Light: #C2410C on #FA771E = 1.9:1. Dark: --warning = --ui-amber, so the number is drawn in the same colour as its box (1.0:1, invisible). The R-label (#9095AB) on orange is also low.", "selector": ".rk-round.is-edge b (rank.css:544)", "priority": "HIGH"},
+      {"component": "Rank tiles focus ring", "issue": "The ring is #9DB4FF, 3px, inset. Against the royal tile inside it the ratio is 2.45:1. On its outer side it touches the tile's own pale edge (1.83:1). The ring merges with the tile border and reads as a slightly thicker border. Contrast against the unfocused pixels: median 1.95, p10 1.83, in both themes. Fix: use a white ring on .rk-tile (white vs #4A6ACE about 5:1), as .feature-dark already does.", "selector": ".rk-tile:focus-visible (app-theme.css end)", "priority": "HIGH"},
+      {"component": "Series hub Analysis button focus ring", "issue": "The white inset outline is painted under .sh-red-body. That child is position:relative with a gradient background, and positioned children paint over the parent's outline. Only about 1.5px of white shows at the very edge: 4.8:1 against the inner gradient but 1.1:1 against the mint page. Light halo on mint = 1.1:1. The 3px ring is not drawn. Fix: draw the ring on the child (.sh-red:focus-visible .sh-red-body{box-shadow:inset 0 0 0 3px #fff}) or lift it above the child with an ::after z-index.", "selector": "[data-testid=today-analysis-button] / .sh-red:focus-visible", "priority": "HIGH"},
+      {"component": "Result info popover (a2-info-pop, Radix Popover role=dialog)", "issue": "The popover matches [role=dialog]:not(:has(.number-grid)), so it gets the translucent glass (dark rgba(18,26,56,.58), light rgba(233,247,245,.62)). Worst case: dark body text over white = 1.99:1 and title 2.91:1; light body text over black = 2.04:1 and title 2.95:1. Required 4.5:1. Page content shows through the popover (screenshot: the orange 70.8% ghosts behind it). Fix: give popovers --glass-solid or a much higher alpha.", "selector": "[data-testid^=a2-info-pop-]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/super-admin/high-chance at 340", "issues": ["1px sideways scroll in light and dark: TABLE.hc-chapters-table.hc-gaps-units ends at right=341 inside a 340 viewport, with no overflow-x container around it"]},
+      {"screen": "Rank ladder past-year row", "issues": ["The past-year fill (.rk-rung-track .fill.past) is #B9A7AC, a grey-mauve, while the legend says 'neeli patti = closing rank'. Also a stale code comment in RankUi.js:186 says 'closing rank as a red bar'"]},
+      {"screen": "/score-200 WingFire card", "issues": ["Chip '75 Qs · 3 hrs': white text over the light wing artwork, median ground rgb(172,123,85) = 3.67:1 (under 4.5:1)"]},
+      {"screen": "Result page tap targets", "issues": ["Info buttons a2-info-* are 26-30px (under 44). The baseline 'result' row (9-10 controls) was the empty state, so it cannot be compared with the full mocked analysis (101 controls, 63 under 44px)"]},
+      {"screen": "Static og:image", "issues": ["index.html og:image / twitter:image is the relative /brand/... path. seo/Head.js makes it absolute at runtime, but crawlers that do not run JS see a relative URL"]}
+    ]
+  },
+  "test_report_links": ["/app/tests/p19_ring.py", "/app/tests/p19_zoom.py", "/app/tests/p19_misc.py", "/app/tests/p19_hits.py", "/app/tests/p19_colour_match.py", "/app/tests/p19_glass_dialog.py", "/app/tests/p19_walk.py"],
+  "action_items": [
+    "rank.css:544 .rk-round.is-edge b: use dark ink on the orange box (e.g. var(--hero-dark), about 6.7:1) in both themes, and fix the small label too",
+    ".rk-tile:focus-visible: use a white ring (outline-color var(--on-brand)) and retest ring vs tile ≥3:1",
+    ".sh-red:focus-visible: draw the ring above .sh-red-body (inset box-shadow on the child, or an ::after with z-index)",
+    "Exclude popovers from the dialog glass, or make them solid: [data-radix-popper-content-wrapper] [role=dialog] { background: var(--glass-solid) }",
+    "/super-admin/high-chance: wrap .hc-gaps-units in an overflow-x:auto container, or let it shrink to 100%"
+  ],
+  "critical_code_review_comments": [
+    "app-theme.css: the inset ring (outline-offset:-4px) is hidden whenever the control has a positioned child with a background (.sh-red-body). Check the other inset targets for this pattern too: the feature-dark children passed",
+    "The --warning token means different things per theme (light #C2410C, dark = --ui-amber). Any 'warning text on amber fill' pairing breaks in dark",
+    "The glass selector [role=dialog] also catches Radix Popover, HoverCard and Select content"
+  ],
+  "updated_files": ["/app/tests/p19_ring.py", "/app/tests/p19_zoom.py", "/app/tests/p19_misc.py", "/app/tests/p19_hits.py", "/app/tests/p19_colour_match.py", "/app/tests/p19_glass_dialog.py", "/app/test_reports/iteration_369.json"],
+  "success_rate": {"backend": "n/a (frontend only)", "frontend": "10 of 14 checks pass (71%)"},
+  "seed_data_creation": "None. TEST student +91 60000 00933 signed in only. The result and player pages are route-mocked and nothing was written. The colour probe added and removed throw-away DOM nodes in the browser only.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Scripts: p19_ring.py (Tab to each target, then before/after pixel diff); p19_zoom.py (DPR2 crops plus a stacking/clipping dump); p19_colour_match.py (probes .rk-round states inside the real /rank page); p19_glass_dialog.py (opens a2-info-rank and the share toast, then runs the GLASS worst-case check). The low hits for COMING SOON ribbon, mission ribbon, a2-share-scorecard, a2-view-solutions and series-chip-5 in p19_walk at 340 light are measurement artefacts (rotated ribbon, sticky bottom bar, gradient chips), confirmed by element crops. Not reached: player header logo ring (no papers in the preview), Today's marks button (disabled for 00933)."
+}

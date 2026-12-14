@@ -1,0 +1,53 @@
+START 09:09:05: python -u tests/test_iter177_t1_isolated.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS signup envelope + cookie
+PASS phone login envelope
+PASS wrong pin rejected with envelope
+PASS /auth/me envelope + no hashes
+PASS preflight envelope ok
+PASS start envelope + 75 questions + no answer/solution fields
+PASS same revision -> same pack_id for two students, identical public questions
+FAIL preflight rejects bad source ref after edit (400) :: (200, '{"data":{"ok":true,"message":"Connection checked. No attempt or timer has started.","server_now":1796807351.511},"error":null,"meta":{"api_version":"1","request_id":"1a9f432e-2abe-44d0-aa0b-385e953175')
+PASS preflight ok again after restoring refs
+PASS answer save envelope + accepted receipt
+PASS stale revision save -> 409 envelope
+PASS other student cannot save into my attempt
+PASS submit envelope + receipt
+PASS results envelope + summary
+PASS other student cannot read my results
+PASS PIN change -> old cookie 401 immediately, new cookie works
+PASS isolated owner login
+PASS owner PIN reset -> student old cookie 401 immediately
+PASS owner GET integrity shape {report,running,schedule}
+PASS student POST run -> 403
+PASS anonymous POST run -> 401
+PASS POST run while running -> 409 and GET running=true
+PASS score_failed found and fixed
+PASS waiting_for_score found and regraded
+PASS submitted_before_start reported, record untouched
+PASS report counts only (no ids/phones in report)
+PASS both regraded attempts end ready
+PASS second run: nothing left to repair
+PASS GET returns persisted last report
+PASS leaderboard ranks 1,2,2,4 and you=rank 2 (caller scored 90)
+PASS leaderboard rows carry no phone/user ids
+PASS cached leaderboard gives each caller their own you row
+PASS security headers on /api/health (200)
+PASS security headers on /api/nope-404 (404)
+PASS security headers on /api/auth/me (401)
+PASS cross-origin POST -> 403 origin_denied, request id matches
+PASS cross-origin DELETE -> 403
+PASS cross-origin GET not blocked
+PASS allowed-origin POST passes
+PASS run_job unknown id -> not True
+PASS run_job already-done job -> not True
+PASS run_job queued grade job -> True
+PASS no storage writes / LLM calls
+PASS isolated database dropped
+TOTAL 44 PASS 43 FAIL 1
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

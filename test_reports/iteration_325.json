@@ -1,0 +1,51 @@
+{
+  "summary": "Independent review of the new High Chance Phase 1 work: the machine cutter, the two upload buttons and the Tag Bank. Every isolated suite was run one at a time through solo.sh. None of them touched the preview URL or the preview database. All expected totals were met: hc_label324 28/28, hc_tagbank324 14/14 (real Physics PDF and real tag bank), hc_label_real324 11/11 (real 300/300/300). Regression chain: every suite passed except hc_machine308 at 1/5, which is superseded and expected. The pytest line showed '2 errors' inside the chain because the runner does not set MONGO_URL. Rerun with MONGO_URL=mongodb://127.0.0.1:1 DB_NAME=dev_dummy, it gives 30 passed. UI chain: ui324 19/19, ui277 46/46, ui318 23/23, ui323 27/27. The code review and two new pure (no-DB) repro files found 1 significant robustness defect in hc_label_read (questions can disappear without any notice) and several minor ones. The real Physics book is not affected: it gives 300 questions, 300 keys, 300 solutions and 300 ready, with 265 chapters.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "tejas/hc_label_read.py kind_of() (machine cutter, POST upload with hc_reader=machine)", "issue": "A question page that has any line starting with 'Answer' (for example 'Answer each part in SI units.' or 'Answer the following...') is classified as a 'solution' page, because the solution test runs before the question test. All labelled questions on that page then disappear without notice. They are not in qs, not held in 'Theek karo', and not mentioned on the card. The card still says ok, and Key is green because keys are counted only over the questions found. Repro: a 2-page book with 12 labels gives questions=6, keys=6, ready=6, and PHY-007..012 are missing. This breaks the 'never dropped silently' rule. Suggested fix: on a page that has prefix labels, check for 'question' before 'solution' (or require the solution page to have no label at a left-margin label position). Also add a cross-check: every key-table label without a cut question should get a held row ('Key mein hai, sawaal nahi mila') and be counted on the card.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "hc_label_read.questions()", "issue": "A question that runs onto the next page is cut short without notice. The boxes cover only its own page. The text at the top of the next page, before the first label, belongs to no question and nothing is held. The real book is not affected (each card fits one page), but other label books may be. Suggestion: if a question page starts with body text above its first label, add it as a second box of the previous page's last question, or hold that question."},
+      {"endpoint": "hc_label_read.solutions()", "issue": "When two labels' PAGE values point to the same solution page, both read the first 'Answer (X)' on that page. The second question is wrongly held as 'Key aur solution ka jawab alag'. This is safe (it is held, not wrong in the list) but is a false hold."},
+      {"endpoint": "hc_label_read.keys()", "issue": "int(x['text']) is guarded only by str.isdigit(), so a PAGE cell like a superscript digit crashes understand() with ValueError and the whole step fails. Because it is not a 'not understood' failure, no 'AI se padho' button appears. Use re.fullmatch(r'\\d{1,4}') instead."},
+      {"endpoint": "hc_label_read.understand() / hc_ai_read.answer_of", "issue": "A numerical key printed with a Unicode minus ('\u22125') in the key table is rejected and held as 'Key samajh nahi aayi'. printed_number already turns \u2212 into -, but the key path does not."},
+      {"endpoint": "hc_label_read ANSWER_MCQ", "issue": "The (?!\\s*key) exclusion is case-sensitive in ANSWER_MCQ (no re.I), so 'Answer Key (A) ...' on a solution page is taken as the printed answer. This gives a false 'jawab alag' hold. The kind_of second regex uses (?i), so the two are inconsistent."},
+      {"endpoint": "POST /api/admin/high-chance/{exam}/{subject}/tag-bank (plan())", "issue": "A bank row with a blank 'Primary topic' or 'Difficulty /100' overwrites the question's existing tag with '' and its score/level with None. Formula cells that have no cached value come in as '' (data_only=True) and have the same effect. Consider keeping the existing value when the bank cell is blank, and reporting it."},
+      {"endpoint": "tag-bank read_bank()", "issue": "When an AITS ID appears twice in the sheet, the first row wins and the dry-run report does not mention it. Add a duplicate count or list."},
+      {"endpoint": "tag-bank apply", "issue": "bulk_write filters only by _id, with no removed:{$ne:True}. A question removed with Hatao between the find and the write still gets tagged. This is harmless but not fenced."},
+      {"endpoint": "hc_whole.keep (shared by machine and AI)", "issue": "Between the last loop fence() and insert_many there is no fence. A Hatao done during the last question's crop uploads can leave that book's new items in the list without removed_with. This is a very small window, and the same code existed already in Phase 5A."},
+      {"endpoint": "tests/runners/hc_reg324.sh", "issue": "The pytest step runs without MONGO_URL/DB_NAME, so it reports '2 errors' (KeyError MONGO_URL at collection) unless the caller's shell exported them. Prefix it with MONGO_URL=mongodb://127.0.0.1:1 DB_NAME=dev_dummy."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Samajh-card", "issue": "Key, Solutions and Chapter are marked green against the number of questions found. When questions were lost through the misclassified page (see HIGH issue), the card shows all green. The card should also compare against the number of key-table rows.", "affected_selectors": ["hc-admin-card-keys-{id}", "hc-admin-card-questions-{id}"]}
+    ],
+    "design_issues": [
+      {"screen": "High chance > Physics > Poori PDF upload", "issues": ["Looks fine in the ui324 screenshots: two clear buttons and a readable card. The card header 'label PHY-…' with the ellipsis reads a little like truncated text; 'label PHY-001…' would be clearer."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/hc_label_read_t1_325.py", "/app/backend/tests/hc_tagbank_t1_325.py", "/root/p2/reg324.log", "/root/p2/ui_reg324.log", "/tmp/t1_label324.log", "/tmp/t1_tag324.log", "/tmp/t1_real324.log"],
+  "action_items": [
+    "HIGH: hc_label_read.kind_of: on a page that carries prefix labels, the question kind must win over the 'Answer' test (or make the solution test stricter). Also hold and count every key-table label that has no cut question, so nothing is lost without notice (repro: tests/hc_label_read_t1_325.py 'Answer-led line' probes).",
+    "hc_label_read: carry a question that continues onto the next page into a second box, or hold it.",
+    "hc_label_read.keys: replace the isdigit() guard with a regex for plain digits (crash).",
+    "Normalise the Unicode minus in key-table numerical keys; make the 'Answer key' exclusion case-insensitive in ANSWER_MCQ; give each label its own answer when 2 solutions share a page.",
+    "hc_tagbank.plan: do not wipe an existing tag/score when the bank cell is blank; report duplicate AITS IDs; add removed:{$ne:True} to the bulk_write filters.",
+    "hc_reg324.sh: give the pytest step the dummy MONGO_URL/DB_NAME env."
+  ],
+  "critical_code_review_comments": [
+    "hc_label.read_with_ai is correct: it runs under the book lock, checks removed, high_chance, reader=machine, state failed and card.ok False, then HC.claim, so a double press gets 409. It switches the same book (hc_read=0, card popped), dispatches after unlock, and writes the audit.",
+    "The upload door is correct: machine is allowed only with hc_whole (422 otherwise), it gets its own place ':cut', and ordinary uploads are unaffected (hc_reader is excluded from the payload and only added as 'machine').",
+    "Tag Bank: has a 10 MB cap, a PK magic check, and a read_only workbook. A 60k-row sheet reads in 3.1 s. There is no injection path (labels are strings in $in, book is a plain string). The Subject match is exact-case ('Physics').",
+    "understand() re-reads all pages in both steps. This is deterministic and fine, but it is about 2x the PDF text work for 500 pages."
+  ],
+  "updated_files": ["/app/backend/tests/hc_label_read_t1_325.py", "/app/backend/tests/hc_tagbank_t1_325.py"],
+  "success_rate": {"backend": "All required isolated suites pass (28/28, 14/14, 11/11, regression chain all PASS except the expected hc_machine308 1/5, pytest 30/30 with env). New T1 probes: hc_label_read 2/10 pass (8 defects shown, 1 HIGH), hc_tagbank 5/7 pass", "frontend": "100% of isolated browser walks (19/19, 46/46, 23/23, 27/27)"},
+  "seed_data_creation": "None. Only the isolated temporary DBs created by the harness (they report leftover []). The preview DB and preview URL were not used.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Pure probes: cd /app/backend && MONGO_URL=mongodb://127.0.0.1:1 DB_NAME=dev_dummy python -u tests/hc_label_read_t1_325.py (expected TOTAL 10 PASS 10 once fixed; the last probe uses /root/hc/physics_text.json, the real book's text, and must stay 300 ready) and tests/hc_tagbank_t1_325.py (2 FAILs are design-choice findings: the blank-cell wipe and the duplicate-ID report). Run suites one at a time via tests/runners/solo.sh. The pytest step in hc_reg324.sh needs the dummy env.",
+  "rca of the issue": "kind_of() decides the page kind in this fixed order: index, key, solution, question. The solution test is ANSWER_MCQ anywhere in the page text, or any line starting with 'Answer'. Question pages are never protected by their own labels, so such a page becomes 'solution', and questions() skips every non-question page. understand() counts keys and solutions only over the cut questions and never compares them with the key table's labels, so the loss shows nowhere. Mitigation: classify a page with prefix labels at the label column as 'question' first, and add the key-table vs questions cross-check with held rows."
+}

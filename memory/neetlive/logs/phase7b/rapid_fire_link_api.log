@@ -1,0 +1,58 @@
+START 13:34:28: python -u tests/rapid_fire_link_api.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS visitor: back to Rapid Fire as a guest, state kept, no code
+PASS visitor + prompt=login: the normal sign-in first, then /rapid-fire/continue with the same three values
+PASS visitor + prompt=signup: the normal sign-up first
+PASS refused (400): another return address
+PASS refused (400): a return address with a query
+PASS refused (400): a short state
+PASS refused (400): a bad challenge
+PASS refused (422): an unknown prompt
+PASS student: back to Rapid Fire with a one-time code and the state
+PASS nothing personal in the address (no number, no name, no session)
+PASS the redirect is never stored
+PASS exchange and check with no key: 403
+PASS exchange and check with a wrong key: 403
+PASS exchange with a wrong verifier: 400
+PASS ...and the code is spent: the right verifier afterwards is 400 too
+PASS exchange naming another return address: 400
+PASS a code older than 60 s: 400
+PASS exchange: 200 with a link and the student (id, name, mobile), even after a keyless try
+PASS exchange is never stored
+PASS the same code twice: 400
+PASS links and codes are kept only as SHA-256
+PASS check: the link is signed in
+PASS check: unknown and malformed ids are simply not signed in
+PASS check: more than 500 ids refused (422)
+PASS check: a browser (another origin) cannot call it
+PASS the website sign-in itself is unchanged
+PASS another student signs in on the same browser: the earlier link ends
+PASS ...Rapid Fire is told at once (sha256 of the link, reason), with the server key
+PASS ...this browser is now B; A stays signed in on the other device
+PASS B through the same browser: B, never A
+PASS sign-out: 200, the link ends, Rapid Fire is told
+PASS after sign-out the browser is a guest for Rapid Fire
+PASS PIN change: the link ends, Rapid Fire is told
+PASS the same browser, signed in with the new PIN, links again
+PASS Forgot PIN: the link ends, Rapid Fire is told
+PASS owner PIN reset: the link ends, Rapid Fire is told
+PASS block: the link ends, Rapid Fire is told
+PASS delete: the link ends, Rapid Fire is told
+PASS owner signed in: Rapid Fire guest, even with prompt=login (no loop)
+PASS reviewer signed in: Rapid Fire guest, even with prompt=login (no loop)
+PASS only the 7-day cookie left: still a code, and the website cookie is renewed like /auth/session does
+PASS a sign-in with no browser Origin (the app or a server) never switches off a session it carries
+PASS Rapid Fire down: sign-out still 200, tried 3 times, the link still ends
+PASS switch: Off at first
+PASS switch: signed out 401, reviewer 403
+PASS switch: owner turns it On, audited
+PASS more than 120 bounces a minute from one network: every answer a 302 to the return address; over the limit guest=1 + state, no code
+PASS ...(that student is signed in on the website)
+PASS ...a signed-in student over the limit also goes back as a guest: no code made, no sign-in screen
+PASS ...a bad link over the limit is still 400, never a redirect
+dropped tejas_isolated_book170_6a365faa
+TOTAL 50 PASS 50 FAIL 0

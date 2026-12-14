@@ -1,0 +1,34 @@
+START 09:56:22: python -u tests/picture_proof238.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. Supabase paper: all 12 pictures are proven, in Supabase
+PASS A. ...by one look at Supabase's own list of the folder; no picture is downloaded, Emergent is not asked
+PASS B. one option piece is gone from Supabase: the paper is not proven and names it
+PASS B. three gone (a question picture, a solution picture, a piece): "3 pictures storage me nahi mili"
+PASS B. the pictures are back: proven again
+PASS C. a picture stored one byte short: caught by its size, without downloading it
+PASS C. an older record has no size: the quick proof sees only that the picture is there; the full check catches it
+PASS D. full check of a healthy paper: every picture is read back once and matches
+PASS D. other bytes of the same size: the quick proof cannot see it, the full check does
+PASS F. a picture used by two questions is counted once
+PASS G. Emergent paper: all 12 pictures are read back (each once) and match; Supabase is not asked
+PASS G. a picture gone from Emergent is caught although this server still remembers it (the proof never reads from memory)
+PASS G. other bytes in Emergent: caught by the fingerprint
+PASS G. the picture is back: proven again
+PASS H. pictures split between Supabase and Emergent: not proven, both counts named
+PASS I. a picture without its record: not proven, counted as not found
+PASS J. a verified JEE Main PYQ paper: no proof and not one storage call
+PASS J. a PYQ paper the owner made in Master is checked like any other
+PASS K. a typed paper has no pictures: proven with 0 of 0, no storage call
+PASS L. Supabase away (503) or the project blocked (402): the proof raises Supabase's own trouble with its code
+PASS L. ...and the proof itself never rests Supabase for everyone
+PASS L. Supabase answers again: the same paper is proven
+PASS M. pictures on the second page of a 1009-file folder are found (two list calls)
+PASS N. two folders: each is listed once and the paper is proven in Supabase
+PASS O. pictures in another bucket of the project are looked up in their own bucket
+PASS P. in all of the above nothing was saved or removed in Supabase or in Emergent
+dropped tejas_isolated_book170_130caf7e
+TOTAL 26 PASS 26 FAIL 0

@@ -1,0 +1,42 @@
+START 09:09:36: python -u tests/wrong_pin_iso197.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS student is the hop left of Cloudflare
+PASS a typed X-Forwarded-For is ignored
+PASS two Cloudflare hops are skipped
+PASS IPv6 student
+PASS no Cloudflare hop -> no address (number limit only)
+PASS private student hop -> no address
+PASS garbage left of Cloudflare -> no address
+PASS only Cloudflare -> no address
+PASS no header, public peer -> peer
+PASS no header, private peer -> no address
+PASS 70 correct sign-ins from one address all pass
+PASS no wrong-PIN counter was written for correct PINs
+PASS 9 wrong PINs -> 401
+PASS message counts down the tries
+PASS 10th wrong PIN -> 429, 15 min
+PASS during the wait even the correct PIN (other address) waits, PIN not checked
+PASS still waiting after 10 min
+PASS after 15 min the correct PIN signs in
+PASS fresh count after the wait
+PASS correct PIN after 5 wrong signs in
+PASS count started again after the correct PIN
+PASS 9 + 9 wrong across 16 minutes never waits
+PASS 100 wrong PINs from one address -> 401 each
+PASS that address now waits, even with a correct PIN
+PASS a typed X-Forwarded-For does not get around the wait
+PASS another student behind the same Cloudflare edge signs in
+PASS edge-only header still signs in (no shared address limit)
+PASS only the address wait is left (the number wait was cleared by its correct PIN)
+PASS signup works
+PASS Forgot PIN works
+PASS old PIN is wrong after reset, no secret in reply
+PASS isolated DB dropped
+
+32/32 passed
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

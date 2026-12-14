@@ -1,0 +1,20 @@
+START 09:51:51: python -u tests/hc_memory_t1_p3.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS baseline
+PASS delete + older start between reads (count unchanged): equals old way
+PASS baseline 2
+PASS started_at of an old attempt moved to now: equals old way
+PASS started_at moved back to older: equals old way
+PASS baseline 3
+PASS mock items changed after count: differs until the daily full count
+PASS ...and after the daily full count: equals old way
+PASS baseline 4
+PASS duplicate (set, time) start: equals old way
+PASS duplicate start: memory n follows the real count
+PASS concurrent reads + writes, then one read: equals old way
+PASS no real DB handle touched
+TOTAL 13 PASS 13 FAIL 0

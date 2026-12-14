@@ -1,0 +1,51 @@
+START 11:10:20: bash tests/runners/machine_ui_t1.sh
+
+===== bridge280.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_9b702c7f
+dropped tejas_isolated_book170_9b702c7f
+
+===== ui261.log =====
+home colours {'vars': {'--brand': '', '--brand-text': '#8A1538', '--brand-soft': '#FCEFF1', '--ink': '#0B0B0F', '--page': '#FFFFFF', '--surface': '', '--surface-alt': '#F5F5F7', '--line': '#E6E6EB', '--text-muted': '#5E5E69', '--feature-bg': ''}, 'font': 'Figtree, sans-serif', '[data-testid=bottom-tabs]': {'backgroundColor': 'rgb(10, 10, 12)'}, '.practice-card': {'backgroundImage': 'linear-gradient(rgb(255, 255, 255) 0%, rgb(245, 245, 247) 100%)', 'backgroundColor': 'rgba(0, 0, 0, 0)', 'borderColor': 'rgb(230, 230, 235)', 'borderRadius': '24px'}, '.fy-icon': {'backgroundColor': 'rgb(245, 245, 247)'}}
+shot web_home_practice
+rank colours {'vars': {'--brand': '', '--brand-text': '#8A1538', '--brand-soft': '#FCEFF1', '--ink': '#0B0B0F', '--page': '#FFFFFF', '--surface': '', '--surface-alt': '#F5F5F7', '--line': '#E6E6EB', '--text-muted': '#5E5E69', '--feature-bg': ''}, 'font': 'Figtree, sans-serif', '[data-testid=bottom-tabs]': {'backgroundColor': 'rgb(10, 10, 12)'}}
+shot web_rank_top
+shot web_rank_2
+shot web_my_tests
+shot web_misfire
+shot web_home_top
+shot web_home_end
+shot web_result_top
+shot web_result_2
+rank dark colours {'vars': {'--brand': '', '--brand-text': '#FF6974', '--brand-soft': '#280D13', '--ink': '#F8FAFC', '--page': '#08080A', '--surface': '', '--surface-alt': '#0F0F14', '--line': '#2A2A38', '--text-muted': '#B0B0BF', '--feature-bg': ''}, 'font': 'Figtree, sans-serif', '[data-testid=bottom-tabs]': {'backgroundColor': 'rgb(10, 10, 12)'}}
+shot web_rank_dark_top
+shot web_rank_dark_2
+failed calls [(503, '/dream'), (503, '/dream'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta'), (503, '/me/referral'), (503, '/dream'), (503, '/dream'), (404, '/question-tags/TEST_S173_AN195_ee6e5c'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta')]
+UI exit 0
+UIDONE 11:10:19 bridge alive: no
+
+===== ui281.log =====
+PASS desk jaanch: "Bina jodi wale" toggled 6 times fast, back to the table without a crash
+PASS desk jaanch: filter up to 39%
+PASS desk jaanch: range 30 to 39%
+PASS desk jaanch: status "open" shows only Khuli rows
+PASS desk jaanch: status "passed" shows only Pass rows
+PASS desk jaanch: subject Physics
+PASS desk jaanch: bulk "Chhodo" passes nothing and the start button is back
+PASS desk jaanch: bulk under 20% cannot start
+PASS desk dekho: a tags-only pair opens (no 7 fields, no crash) and closes with Escape
+PASS desk dekho: closed
+PASS desk: no console errors / failed API calls (before the refused bar)
+PASS desk settings: a bar of 15 is not saved (stays 60 or refused in words)
+desk bad [] logs []
+PASS mob jaanch: unpaired list, no horizontal overflow
+PASS mob settings: no horizontal overflow; both switches Off
+PASS mob mocks: no horizontal overflow
+PASS mob: no console errors / failed API calls
+TOTAL 16 PASS 16 FAIL 0
+UI exit 0
+UIDONE 11:10:44 bridge alive: no

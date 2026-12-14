@@ -1,0 +1,37 @@
+START 07:08:07: python -u tests/syllabus_iso27.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS JRN-223 pack: 82 chapters = Physics 29, Chemistry 21, Botany 17, Zoology 15
+PASS JRN-223 subject order P → C → B → Z
+PASS JRN-223 removed NCERT chapters absent (Transport in Plants, Mineral Nutrition, Digestion and Absorption)
+PASS O Experimental Skills last in Physics, Principles Related to Practical Chemistry last in Chemistry
+PASS E every chapter has Class 11 or 12 (chapter_name.CLASS from the pack)
+PASS Q NCERT class spot checks (Waves 11, Electric Charges 12, Solutions 12, Hydrocarbons 11, Plant Growth 11, Sexual Reproduction 12, Zoology Biomolecules 11, Human Reproduction 12)
+PASS JRN-227 Biomolecules is keyed by subject + name: Zoology and Chemistry are two chapters; no subject = no guess
+PASS M aliases map by subject (Kinetic Theory, Ray Optics and Optical Instruments, Cell: The Unit of Life, GOC, Chemistry vs Physics Thermodynamics)
+PASS CLASSES length = chapter count per subject (positional classes cannot drift)
+PASS subject cells: case / spaces ignored; 'Biology' = Botany or Zoology by the name (Biomolecules under Biology = Zoology)
+PASS held reasons: Biomolecules without a subject says it is in Chemistry and Zoology; an unknown subject names the four and still gives closest chapters
+PASS N unknown name → a reason naming the closest matches
+PASS L analysis: an alias and the pack name count as one chapter (Kinetic Theory)
+PASS X pack version recorded (neet-ug v1 + sha256)
+PASS pack shifts = ["Single shift"] stays in the pack (owner data); students never get it (walk)
+PASS JRN-224 Level aur Tags opens for NEET (200, no 404) with four subjects and 82 chapters
+PASS JRN-224 no JEE-only "2027 Jan Attempt" shift row for NEET
+PASS JRN-224 classes list: Physics before Botany; NEET chapter names; class from the pack (Kinetic Theory 11, Sexual Reproduction 12)
+PASS JRN-224 change Kinetic Theory 11 → 12 and reload: it persists (changed, default 11)
+PASS H Chapter-wise catalogue carries the class (owner change shown: 12)
+PASS JEE path refused on NeetLive (404, names NEET UG)
+PASS I Student Choice serves the 82 NEET chapters by subject
+PASS J High chance (owner chapters card) serves the 17 Botany chapters
+PASS K Matched cards (NEET pack) list 29 / 21 / 17 / 15 by subject
+PASS JRN-227 Excel: Kinetic Theory of Gases → Kinetic Theory; Biomolecules (Zoology) stays Zoology; Quantum Gravity held with suggestions
+PASS JRN-227 book: "Kinetic Theory of Gases" → the pack chapter Kinetic Theory (Physics 12); "Quantum Gravity" held with a reason and the closest names
+PASS JRN-228 Chapter split offers the NEET chapters per subject (29 / 21 / 17 / 15)
+dropped tejas_isolated_book170_ac48a75f
+MEASURED {"pack": {"id": "neet-ug", "version": 1, "sha256": "b04269358c43ce55"}, "levels": [200, {"slug": "neet-ug", "name": "NEET UG"}, 82, ["aits", "chapters", "high_chance", "choice", "pyq"]], "classes": [["Physics", 12, "Kinetic Theory", 11], ["Botany", 11, "Sexual Reproduction in Flowering Plants", 12]], "heads": ["question_id", "question_no", "subject", "question_text", "option_a", "option_b", "option_c", "option_d", "correct_option", "type", "topic", "difficulty", "exam", "duration_minutes", "solution_text"], "excel": [200, [["Physics", "Kinetic Theory", ""], ["Zoology", "Biomolecules", ""], ["Physics", "Quantum Gravity", "Chapter 'Quantum Gravity' is not in the NEET UG syllabus for Physics. Closest: Current Electricity, Gravitation, Magnetism and Matter."]]], "book": [["Kinetic Theory", 12, "ready", []], ["Quantum Gravity", 2, "held", ["Chapter 'Quantum Gravity' is not in the NEET UG syllabus for Physics. Closest: Current Electricity, Gravitation, Magnetism and Matter."]]]}
+TOTAL 28 PASS 28 FAIL 0

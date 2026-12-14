@@ -1,0 +1,26 @@
+START 14:24:19: python -u tests/bank_resume1b3.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS setup: Yaad synced with cards still to read
+PASS switch never pressed (Off): the upkeep starts nothing
+PASS a whole upkeep run with Yaad Off: no AI call, its record written
+PASS another worker holds the lease: not started twice
+PASS a worker already running on this server: not started twice
+PASS the upkeep carried on from where it stopped: every card left is read, the one read before is not read again
+PASS and the real paper's four questions were matched in the same run
+PASS nothing left: the next upkeep starts nothing and makes no AI call
+PASS work left but the owner pressed "Roko": nothing starts
+Yaad could not be started again; the next run tries.
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 468, in maintain
+    await yaad_on()  # Yaad reading / whole-database matching left standing by a restart carries on, only while the owner's Yaad switch is On
+    ^^^^^^^^^^^^^^^
+  File "/app/backend/tests/bank_resume1b3.py", line 74, in broken
+    raise RuntimeError('TEST: Yaad resume broken')
+RuntimeError: TEST: Yaad resume broken
+PASS fenced: a broken Yaad resume does not stop the upkeep (its record is written, its lock freed)
+PASS no real DB handle touched
+TOTAL 11 PASS 11 FAIL 0

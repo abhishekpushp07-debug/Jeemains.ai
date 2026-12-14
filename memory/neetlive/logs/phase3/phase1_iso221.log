@@ -1,0 +1,54 @@
+START 09:55:40: python -u tests/phase1_iso221.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS book read: 2 ready mocks
+PASS type list: both mocks of the PDF listed
+PASS type list: rereading progress on each mock
+PASS type list: old fix count hidden while re-reading
+PASS type list: the upload says it is re-reading
+PASS summary: rereading entry with pages
+PASS fix list: rereading entry, its mocks not listed
+PASS Live refused while re-reading (Hinglish reason)
+PASS Schedule refused while re-reading
+PASS after re-read: no rereading key on the mocks
+PASS after re-read: Live accepted again
+PASS lost lock inside a step: 409 goes to the job runner
+PASS lost lock inside a step: book not marked failed
+PASS lost lock inside a step: lock released
+PASS busy PDF: first wait counted, tries kept
+Background job failed (kind=book_step)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 99, in run_job
+    message = await step_guard.guarded(j)  # book_worker.step, let go if it shows no sign of life for 10 minutes
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tejas/step_guard.py", line 134, in guarded
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/app/backend/tests/phase1_iso221.py", line 66, in held
+    async def held(job): raise BUSY
+                         ^^^^^^^^^^
+  File "/app/backend/tejas/jobs.py", line 99, in run_job
+    message = await step_guard.guarded(j)  # book_worker.step, let go if it shows no sign of life for 10 minutes
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tejas/step_guard.py", line 134, in guarded
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/app/backend/tests/phase1_iso221.py", line 66, in held
+    async def held(job): raise BUSY
+                         ^^^^^^^^^^
+  File "/app/backend/tests/phase1_iso221.py", line 54, in busy_step
+    try: await book_worker.step({'payload': {'book_id': bid}})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tejas/book_worker.py", line 175, in step
+    await fence(book,token)
+  File "/app/backend/tests/phase1_iso221.py", line 51, in lost
+    async def lost(book, token): raise BUSY
+                                 ^^^^^^^^^^
+fastapi.exceptions.HTTPException: 409: This book changed or is processing a batch. Reload and retry; saved work is retained.
+PASS busy PDF: after 90 waits it counts as a normal try
+dropped tejas_isolated_book170_f7a0eec6
+TOTAL 17 PASS 17 FAIL 0

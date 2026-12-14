@@ -1,0 +1,40 @@
+{
+  "summary": "Phase 36 (JRN-292..299) independent re-verification, run one at a time through /root/p2/solo.sh. chapter_neet_iso36 TOTAL 57 PASS 57; picture_cache_iso36 13/13; P36 WALK OK (all 12 walk checks true) on a disposable bridge DB (tejas_isolated_book170_75ea9306, dropped); regression sections_neet_iso22 27/27, publish_neet_iso35 33/33, chapters_iso182 58/58. I read the suites: they check what they claim. Split by headings, the 82 names (P29/C21/B17/Z15), the 'Atomic Structure' alias, starts marked by the owner, unknown chapter held, wrong chapter fixed, subject outside NEET refused (422), reviewer 403, Phase 28 minutes 14/10/8/8, Draft to Live under neet-ug:chapters, Library, switch Off then 404 everywhere, switch On, 8-min timer, 35/40, records, sealed organiser (uid 65534, no secrets, network/file/spawn refused), no AI calls. Preview (real app, switch left OFF and never clicked): the TEST student hub shows only Mocks and Results, /exams/neet-ug/chapters says 'This section is not available.', /choice is closed with no 'Chapter-wise tests' link, and /api/exam-navigation/neet-ug/catalogue?kind=chapters gives 404. The owner's Master shows Chapter-wise Tests 'Chhupa hai' with eye aria-label 'Chapter-wise Tests dikhao'. TEST_NEET_FIXTURE_MOCK_1 is Live, 180 questions, 180 min, under Mock Tests. The DB has neet-ug:chapters hidden=true. Routes: 493 paths / 536 ops (owner); signed out gives 401. S1 on 127.0.0.1:8001 (read-only, using an existing submitted attempt of the TEST student on the p35 measure set): the public part gives 200 'public, max-age=31536000, s-maxage=86400, immutable'. The links list, private pack, private question picture /asset/question/0, owner /pages/1/image and a bad signature (404) all give 'private, no-store'. The same part through the preview ingress gives 'no-store, no-cache, must-revalidate', CF-Cache-Status DYNAMIC, server cloudflare. This confirms the platform rewrite; it is not an app bug.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/auth/login (staff)", "issue": "Lockout comes after 10 wrong tries (tejas/auth.py:248 STAFF_WRONG_LIMIT=10), not the 5 in the playbook. It is pre-existing and looks deliberate. Reported for information only."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ChapterSplit chapter table", "issue": "The row index shows c.number (the syllabus chapter number once resolved), not the row's position. After the Botany fix the rows read 01, 03, 03: Plant Kingdom is syllabus #3 and the unknown chapter keeps #3. Two rows share a number, which confuses the owner. Use the position, or label the syllabus number clearly.", "selector": "frontend/src/features/admin/master/ChapterSplit.js:54 .admin-test-index", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "ChapterSplit marker (Physics, 1440)", "issues": ["The chapter-plan title inputs in the left column are too narrow and cut off syllabus names ('Units and Measuremer', 'Motion in a Straight Lin').", "split_physics_marked_1440.png caught the subject listbox still open over 'Questions start on page 8' and 'Add chapter'. It may be a closing animation; please check that it closes after you pick a subject."]},
+      {"screen": "/choice closed (switch Off)", "issues": ["The card shows only the heading 'Student Choice abhi band hai', with no next step or link back to Mock Tests. This is by design for the switch Off, but the card looks bare."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/chapter_neet_iso36.py", "/app/backend/tests/picture_cache_iso36.py", "/app/scripts/neetlive/p36_walk.py", "/app/backend/tests/sections_neet_iso22.py", "/app/backend/tests/publish_neet_iso35.py", "/app/backend/tests/chapters_iso182.py", "/app/backend/tests/t1_preview_p36_check.py"],
+  "action_items": [
+    "Optional: in ChapterSplit.js:54, show the row position (n) rather than c.number, or label the syllabus number, so no two rows share a number.",
+    "Optional: widen the chapter-plan title inputs in the ChapterSplit marker so full NEET chapter names show.",
+    "Test hygiene: p36_walk.py waits for [data-testid=results-score-total] on /results/{id}, but that selector is not on the page, so result_text is None. The page itself shows '35 / 40 · 87.5%'. The walk does not assert on it, so it still says OK. Update the selector so the walk checks the score shown on the page as well as the API."
+  ],
+  "critical_code_review_comments": [
+    "structure.visibility(): the switch-Off section ids are added to _seen['sections'], and hidden_clause() now also applies when only sections are hidden. Verified: with the switch Off, the student gets 404 for the catalogue, my/sets, the set and preflight.",
+    "off_at_start() runs once (migration id site-off-at-start-p36) and skips a section that already has a published test, so a preview that was already On keeps its Live tests. JEELIVE default [] checked by the suite.",
+    "book_publish.py ~283: the minutes override only applies when rules.note starts with 'Default time and marks'. A small change to that wording would silently bring back the flat 60 min. Use a flag instead of a string prefix.",
+    "media_pack: a complete part is public/immutable; an incomplete part is no-store; a bad signature is 404 with private, no-store. All good.",
+    "chapter_neet_iso36 T-check: the seal probe calls pdf_organiser_worker.seal() in a separate process with the worker's env. It tests the seal function, not the real worker after it seals. The source-order check (seal before fitz.open) covers the gap. Acceptable.",
+    "The walk starts, answers and submits through API calls from the page context, not by clicking Submit. The player UI is checked only for the timer (00:08:00)."
+  ],
+  "updated_files": ["/app/backend/tests/t1_preview_p36_check.py (new, read-only preview check)"],
+  "success_rate": {"backend": "100% (57/57, 13/13, 27/27, 33/33, 58/58, preview API 7/7, S1 headers 6/6)", "frontend": "100% (walk 12/12 checks, preview UI 6/6)"},
+  "seed_data_creation": "None on the preview. The only writes were failed staff-login counters for two made-up emails (test_t1_lock*_p36@neetlive.ai), which expire on their own. The isolated suites and the bridge dropped their own tejas_isolated_* DBs.",
+  "test_credentials": "/app/memory/test_credentials.md valid: owner login 200 (bcrypt $2b$, httpOnly+Secure cookies, CORS explicit origin + credentials), TEST student 6000000933/4821 login 200.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run suites only through /root/p2/solo.sh. The preview's neet-ug:chapters must stay hidden=true; it was verified hidden at the end and the eye button was never clicked. Over http to 127.0.0.1:8001 the cookies are Secure, so re-set them on domain 127.0.0.1 (see /tmp/t1_s1.py pattern). Bridge chapter subject counts include the Phase 22 NC seed sets (Botany 3, Zoology 1)."
+}

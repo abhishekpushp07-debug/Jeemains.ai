@@ -1,0 +1,71 @@
+START 06:43:18: python -u tests/analysis_iso195.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS time record stored once, resend changes nothing
+PASS analysis opens
+PASS version 4 (one chapter name, charan 5) with time data and rules
+PASS every scripted tag is right
+PASS every question has exactly one tag
+PASS tag counts
+PASS score and outcomes
+PASS marks ledger
+PASS verdict line
+PASS class ready with all 14 students
+PASS rank and percentile
+PASS score distribution
+PASS 3 things for the next mock
+PASS subject scores of class average, top 10% and topper
+PASS own journey totals
+PASS score potential
+PASS rank at each target
+PASS time totals
+PASS first look vs return
+PASS time share adds up
+PASS pace curves
+PASS slowest five
+PASS answer changes
+PASS streaks
+PASS journey
+PASS journey shows answer change and mark
+PASS question rows
+PASS per-question class numbers
+PASS difficulty levels and where they came from
+PASS performance
+PASS quality extras
+PASS compare with topper
+PASS compare with top10
+PASS compare with average
+PASS leaderboard
+PASS leaderboard never carries answers
+PASS compare with any student: totals and times only
+PASS unknown student is refused politely
+PASS display name saved
+PASS bad names refused
+PASS session carries the name, never as phone
+PASS name on analysis and leaderboard, search by name
+PASS search by rank
+PASS compare shows the display name
+PASS at most 3 name changes a day
+PASS owner can remove a display name
+PASS a student cannot remove names
+PASS learnings saved
+PASS learnings limits
+PASS learnings come back with the analysis
+PASS another student cannot write them
+PASS report PDF
+PASS scorecard image
+PASS report PDF prints a Hindi name and note
+PASS scorecard image with a Hindi name
+PASS question filter
+PASS attempt without a time record
+PASS report PDF without a time record
+PASS another student cannot open it
+PASS signed-out visitor cannot open it
+PASS new finisher is counted
+
+62/62 passed
+dropped tejas_isolated_book170_4a3585e6

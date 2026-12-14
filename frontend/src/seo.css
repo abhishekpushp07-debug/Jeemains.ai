@@ -1,0 +1,119 @@
+/* SEO public pages (seo2.pdf). The build's plain HTML is hidden by the inline rule in public/index.html, not here. */
+.seo-page { max-width:960px; }
+.seo-crumbs ol { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0 0 var(--space-4); padding:0; font-size:var(--text-sm); color:var(--muted); }
+.seo-crumbs li:not(:last-child)::after { content:'›'; margin-left:6px; opacity:.6; }
+.seo-crumbs a { color:var(--brand-text); font-weight:600; text-decoration:none; }
+.seo-crumbs a:hover { text-decoration:underline; }
+.seo-hero { margin-bottom:var(--space-6); }
+.seo-hero h1 { font-size:clamp(2rem,5vw,3.25rem); line-height:1.08; letter-spacing:-.02em; margin:var(--space-2) 0 var(--space-4); }
+.seo-hero p { font-size:1.05rem; line-height:1.7; color:var(--ink-soft,var(--muted)); max-width:72ch; margin:0 0 var(--space-3); }
+.seo-cta { display:flex; flex-wrap:wrap; gap:var(--space-3); margin-top:var(--space-5); }
+.seo-section { padding:var(--space-6); margin-bottom:var(--space-5); border-radius:var(--radius-lg,18px); }
+.seo-section h2 { font-size:1.25rem; margin:0 0 var(--space-3); }
+ /* /how-we-check only: the site-wide h1,h2 -1.8px is for big headings */
+.seo-section p { line-height:1.7; margin:0 0 var(--space-3); }
+.seo-list { margin:0; padding-left:1.2em; line-height:1.8; }
+.seo-list-cols { columns:2 260px; column-gap:var(--space-6); }
+.seo-list li { break-inside:avoid; }
+.seo-list a, .seo-hubs a { color:var(--brand-text); font-weight:600; text-decoration:none; }
+.seo-list a:hover, .seo-hubs a:hover { text-decoration:underline; }
+.seo-list em { color:var(--muted); font-style:normal; font-size:var(--text-sm); }
+.seo-sample { border-top:1px solid var(--line); padding:var(--space-4) 0; }
+.seo-sample:first-of-type { border-top:0; padding-top:0; }
+.seo-sample h3 { font-size:var(--text-sm); text-transform:uppercase; letter-spacing:.06em; color:var(--brand-text); margin:0 0 var(--space-2); }
+.seo-options { margin:0 0 var(--space-3); padding-left:1.6em; line-height:1.8; list-style:upper-alpha; }
+.seo-sample details summary { cursor:pointer; font-weight:700; color:var(--brand-text); }
+.seo-sample details[open] summary { margin-bottom:var(--space-2); }
+.seo-faq h3 { font-size:1rem; margin:var(--space-4) 0 var(--space-1); }
+.seo-faq:first-of-type h3 { margin-top:0; }
+.seo-hubs { display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-5); list-style:none; padding:0; margin:0 0 var(--space-5); }
+@media (max-width:640px) {
+  .seo-section { padding:var(--space-5) var(--space-4); }
+  .seo-hero p { font-size:1rem; }
+}
+/* JEE Main PYQ Google pages (SEO Phase 1 · pocket 3, 6 Dec 2026): src/seo/pyqMarkup.js */
+.pyq-meta { font-size:var(--text-sm) !important; font-weight:600; color:var(--muted) !important; }
+.pyq-stem { font-size:1.06rem; line-height:1.75; overflow-x:auto; margin-bottom:var(--space-4); }
+.pyq-stem .katex-display, .pyq-solution .katex-display { overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+.pyq-visual { font-size:.95rem; color:var(--muted); }
+.pyq-figure { margin:0 0 var(--space-4); }
+.pyq-figure img { display:block; max-width:100%; height:auto; background:#fff; border:1px solid var(--brand-line); border-radius:12px; padding:6px; }
+.pyq-figure figcaption { font-size:var(--text-xs); color:var(--muted); margin-top:6px; }
+.pyq-options li { padding:4px 0; }
+.pyq-reveal > summary { cursor:pointer; font-weight:700; color:var(--brand-text); list-style:none; padding:10px 0; }
+.pyq-reveal > summary::-webkit-details-marker { display:none; }
+.pyq-reveal > summary::before { content:'▸'; display:inline-block; margin-right:.5em; transition:transform .2s ease; }
+.pyq-reveal[open] > summary::before { transform:rotate(90deg); }
+.pyq-key { font-size:1.05rem; }
+.pyq-steps { padding-left:1.3em; line-height:1.75; }
+.pyq-steps li { margin-bottom:var(--space-2); overflow-x:auto; }
+.pyq-solution h3 { font-size:1.05rem; margin:var(--space-4) 0 var(--space-2); }
+.pyq-nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-3); margin:0 0 var(--space-5); font-weight:600; }
+.pyq-nav a { color:var(--brand-text); text-decoration:none; }
+.pyq-nav a:hover { text-decoration:underline; }
+.pyq-keys { width:100%; border-collapse:collapse; font-size:.95rem; }
+.pyq-keys th, .pyq-keys td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--brand-line); }
+.pyq-keys a { color:var(--brand-text); font-weight:600; }
+@media (max-width:640px) { .pyq-nav { flex-direction:column; } .pyq-stem { font-size:1rem; } }
+/* Try It Free (SEO Phase 1 · pocket 6, 6 Dec 2026): src/seo/pyqTry.js */
+.pyq-try-note { font-size:var(--text-sm); font-weight:700; color:var(--brand-text); margin:0 0 var(--space-2); }
+.pyq-options.seo-options { list-style:none; padding-left:0; }
+.pyq-options li { padding:0; margin:0 0 var(--space-2); }
+.pyq-opt { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; font:inherit; line-height:1.6; color:inherit; background:var(--surface-card); border:1.5px solid var(--brand-line); border-radius:14px; padding:10px 14px; cursor:pointer; transition:border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.pyq-opt:hover:not(:disabled) { border-color:var(--brand-text); transform:translateY(-1px); }
+.pyq-opt:focus-visible { outline:2px solid var(--brand-text); outline-offset:2px; }
+.pyq-opt:disabled { cursor:default; color:inherit; opacity:1; }
+.pyq-opt-key { flex:none; display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1.5px solid currentColor; font-weight:800; font-size:.85rem; }
+.pyq-opt-text { min-width:0; overflow-x:auto; padding-top:1px; }
+.pyq-opt.is-key { border-color:var(--success); background:var(--success-soft); }
+.pyq-opt.is-key .pyq-opt-key { color:var(--success); }
+.pyq-opt.is-wrong { border-color:var(--danger); background:var(--danger-soft); }
+.pyq-opt.is-wrong .pyq-opt-key { color:var(--danger); }
+.pyq-try-num label { display:block; font-weight:700; margin-bottom:8px; }
+.pyq-num-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.pyq-try-num input { flex:1 1 160px; max-width:260px; min-width:0; font-size:16px; padding:10px 12px; border:1.5px solid var(--brand-line); border-radius:12px; background:var(--surface-card); color:inherit; }
+.pyq-try-num input:focus-visible { outline:2px solid var(--brand-text); outline-offset:1px; }
+.pyq-verdict { margin:var(--space-3) 0 0; padding:10px 14px; border-radius:12px; font-weight:700; }
+.pyq-verdict:empty { display:none; }
+.pyq-verdict.is-right { color:var(--success); background:var(--success-soft); border:1px solid var(--success-line); }
+.pyq-verdict.is-wrong { color:var(--danger); background:var(--danger-soft); border:1px solid var(--danger-line); }
+.pyq-verdict.is-hint { color:var(--brand-text); border:1px solid var(--brand-line); }
+@media (prefers-reduced-motion:reduce) { .pyq-opt { transition:none; } .pyq-opt:hover:not(:disabled) { transform:none; } }
+/* pocket 6b: real JEELIVE students line (>=30 first attempts) */
+.pyq-stats { margin:var(--space-3) 0 var(--space-2); font-size:var(--text-sm); color:var(--brand-text); }
+.pyq-stats b { font-weight:800; }
+/* pocket 7: chapter-wise pages */
+.pyq-note { margin:var(--space-3) 0 0; font-size:var(--text-sm); color:var(--muted-foreground, inherit); opacity:.9; }
+.pyq-note a, .pyq-meta a { color:var(--brand-text); font-weight:700; }
+.pyq-weights td:not(:first-child), .pyq-weights th:not(:first-child) { text-align:right; white-space:nowrap; }
+@media (max-width:480px) { .pyq-weights th, .pyq-weights td { padding:6px 4px; font-size:.85rem; } }
+/* pocket 8: report a mistake + how we check */
+.pyq-report { margin:var(--space-3) 0 0; font-size:var(--text-sm); }
+.pyq-report a { color:var(--brand-text); font-weight:700; }
+/* pocket 11: Save as PDF — only #pyq-print prints (src/seo/pyqPrint.js) */
+.pyq-print { display:none; }
+@media print {
+  body.pyq-printing > *:not(#pyq-print) { display:none !important; }
+  body.pyq-printing #pyq-print { display:block; color:var(--on-light); background:#fff; font-size:11pt; line-height:1.5; }
+  .pyq-print .pp-head { margin:0 0 14pt; border-bottom:2px solid var(--hero-dark); }
+  .pyq-print .pp-head h1 { font-size:16pt; margin:0 0 4pt; }
+  .pyq-print h1, .pyq-print h2 { letter-spacing:normal; }
+  .pyq-print .pp-q { margin:0 0 12pt; padding:0 0 10pt; border-bottom:1px solid #bbb; }
+  .pyq-print .pp-q h2 { font-size:12pt; margin:0 0 4pt; break-after:avoid; page-break-after:avoid; }
+  /* a long question may carry on to the next page (no half-empty page); each part of it stays whole */
+  .pyq-print .pp-q > div, .pyq-print .pp-q > p, .pyq-print .pp-q img, .pyq-print .pp-opts, .pyq-print .pp-steps li { break-inside:avoid; page-break-inside:avoid; }
+  .pyq-print p, .pyq-print li { orphans:3; widows:3; }
+  .pyq-print .pp-opts { list-style:none; padding-left:0; margin:4pt 0; }
+  .pyq-print .pp-steps { list-style:decimal; padding-left:18pt; margin:4pt 0 0; }
+  .pyq-print img { max-width:100%; max-height:9cm; }
+}
+/* pocket 6c: the quiet sign-up card after 3 tries (signed-out only) */
+.pyq-invite { margin:var(--space-3) 0 0; padding:14px 16px; border:1.5px dashed var(--brand-line); border-radius:14px; background:var(--brand-soft); animation:pyq-in .25s ease-out; }
+.pyq-invite p { margin:0 0 10px; }
+.pyq-invite-go { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+.pyq-invite-login { font-weight:700; color:var(--brand-text); }
+.pyq-invite-off { background:none; border:0; padding:4px 0; font:inherit; font-size:var(--text-sm); color:inherit; opacity:.75; text-decoration:underline; cursor:pointer; }
+@keyframes pyq-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce) { .pyq-invite { animation:none; } }
+
+

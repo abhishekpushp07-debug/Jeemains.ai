@@ -1,0 +1,29 @@
+{
+  "summary": "Retest of the iteration 389 items: all PASS on the public preview URL. New pytest tests/test_iter390_neet_fixture.py passed 5/5. (1) The fixture key now has 180 UUID question ids, and they match the order of the started attempt's questions. As TEST student 6000000933/PIN 4821 through the API: POST /visit 200, and 120 answer PUTs all 200 (n%3==1 correct, n%3==2 wrong, n%3==0 skip). After submit the score was 180/720 = 4*60 - 60, 60 correct, 60 incorrect, 60 skipped. Each subject had 15 correct, 30 attempted, score 45. (2) UI player at 390px on a fresh attempt b4121104: Begin now, then I answered Q1 A (right), Q2 A (wrong) and Q46 B (right, via the Chemistry tab). Each PUT /answers/{uuid} gave 200, and the indicator showed 'All responses saved'. There was no contract error banner and no error elements. The tabs showed Physics 2/45 and Chemistry 1/45. The answers survived a reload. Page width stayed 390, so no sideways scroll. The submit dialog showed '3 answered, 0 unsaved'. Submit gave 202 and opened /results: 7/720, Physics 3, Chemistry 4, Botany 0, Zoology 0, Biology 0/360, 2 correct, 1 incorrect, 177 skipped. This matches the API summary. (3) GET /attempts/{id}/leaderboard gave 200 on both attempts: state 'preparing' right after submit, then 'ready' with n=0 and rank null. The Rank view row shows '—' for rank. No new TypeError in backend.err.log. (4) Sign-in of 6000000933 returns exam 'NEET UG'. (5) Studio: POST sets with NEET UG gave 200, JEE Main gave 422, and publish gave 503 capability_held.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/question-tags/TEST_NEET_FIXTURE_MOCK_1", "issue": "Returns 404 on the results page for the fixture. Harmless, probably no tags were seeded for it."},
+      {"endpoint": "GET /api/dream", "issue": "503. Environmental, ignored as instructed."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Results hero card (390px)", "issues": ["Under the score, the line '+4 correct · -1 wrong · 0 skipped' is the marking scheme. It sits right above the actual Correct/Incorrect/Skipped counts, so it can be misread as counts. Consider a label like 'Marking: +4 / -1 / 0'."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iter390_neet_fixture.py", "/app/test_reports/pytest/iter390.xml"],
+  "action_items": ["Optional: seed question tags for the fixture, or treat the question-tags 404 as empty.", "Optional: relabel the marking-scheme line on the results hero card."],
+  "critical_code_review_comments": [
+    "The leaderboard row for a student shows that student's first counted entry (score 180) even when viewed from a later attempt with score 7. This is probably by design (first attempt counts). Confirm it is intended.",
+    "board_row guard is correct: rank None passes through, and Leaderboard.js renders '—'."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter390_neet_fixture.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Only TEST data: 2 completed attempts on TEST_NEET_FIXTURE_MOCK_1 by TEST student 6000000933 (9bec5904-0664-4d78-b3c3-adcd226b1e68 via API, score 180; b4121104-4521-4371-b80e-e103d252374a via UI, score 7). One TEST-titled draft studio set: 2836986f-cf23-4776-8b73-a24e5882c958 ('TEST iter390 neet', never published). The fixture was not modified. The publish hold was not lifted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "UI player: the navigator is collapsed at 390px. Click [data-testid=player-navigator-toggle] before player-submit-button, then confirm-accept. Moving between questions works with player-next and the subject tab buttons. The results Rank view is ?view=rank, and rows are [data-testid^=a2-board-row-]. Run pytest with -n 0 (pytest.ini adds xdist)."
+}

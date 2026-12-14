@@ -1,0 +1,84 @@
+START 09:32:10: python -u tests/db_audit_iso194.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS C1 gate: 20 auth bursts all 200 (wait line)
+PASS C1 gate: peak <= limit and in_flight back to 0
+PASS C1 gate: waited counted (16) and queue empty
+PASS C1 gate: short wait -> 4 ok, 6 x 503 capacity_busy
+PASS C1 gate: 503 carries Retry-After 2
+PASS C1 gate: timed-out waiters waited ~0.15 s (not immediate)
+PASS C1 gate: after timeouts in_flight 0, queue empty, rejected 6
+PASS C1 gate: 5 waiters queued while full
+PASS C1 gate: cancelled waiters leave the queue
+PASS C1 gate: cancelled waiters leak no slot (in_flight 0)
+PASS C1 gate: next request admitted straight away
+race outcome kept-slot
+PASS C1 gate: handed-over-then-cancelled waiter returns its slot
+PASS C1 gate: read lane 16 ok + 4 immediate 503
+PASS C1 gate: asset lane 8 ok + 2 immediate 503
+PASS C1 gate: read/asset waited 0, in_flight 0
+PASS C1 gate: queue cap limit*64 -> 30 immediate 503, cap waited then 503
+PASS C1 gate: after cap test in_flight 0
+PASS C1 runtime: default waits auth 6 s / live 3 s
+PASS C1 gate: live lane waits before 503
+PASS setup: other-prefix student signs up
+PASS C1 app: 50 parallel sign-ups all 200
+PASS C1 app: auth lane peak <= limit, in_flight 0
+burst seconds 0.31 waited 46 rejected 0
+PASS C6: new sign-ups store _id == id
+PASS C6: sign-in works
+PASS C6: change PIN works
+PASS C6: forgot PIN works
+PASS C6: sign-in with reset PIN
+PASS C2: staff cohort -> state 'unavailable' + staff reason
+PASS C2: record() returns False for staff attempt
+PASS C2: no staff cohort entry written
+PASS C2: student cohort not blocked by staff rule
+PASS C2: student cohort entry recorded
+PASS C2 migration: run_cleanups marks staff-out-of-peer-stats-2026-11 done
+PASS C2 migration: staff entry removed, student entry kept
+PASS C2 migration: affected cohort dirty + new generation; other untouched
+PASS C2 migration: runs only once (second run is a no-op)
+PASS C3: indexes() completes despite a failing unique index
+PASS C3: INDEX_PROBLEMS records tejas_ledgers id failure
+PASS C3: later indexes still built (users email unique)
+PASS C3: integrity report carries index_problems
+PASS C4 setup: custom series
+PASS C4: normal settings save 200 and paper window moved
+PASS C4: paper changed meanwhile -> re-read and saved (200), no half-saved series
+PASS C4: concurrent change kept, window moved, series config saved
+PASS C4: saving the same settings again -> 200, window unchanged
+PASS C4: shrinking days still unassigns the paper (moved 1)
+PASS C7: anon -> 401/403
+PASS C7: reviewer -> 403
+PASS C7: student -> 401/403
+PASS C7: prefix '+916' alone -> 422
+PASS C7: prefix '+915…' -> 422
+PASS C7: created_after too old -> 422
+PASS C7: integer created_after accepted (dry run)
+PASS C7: dry run default -> would_remove 50 accounts / 5 attempts, nothing removed
+PASS C7: real run without confirm -> 422
+PASS C7: wrong confirm -> 422
+PASS C7: nothing removed by rejected calls
+PASS C7 setup: test student session valid before removal
+PASS C7: real run 200, removed 50 accounts + 5 attempts
+PASS C7: removed counts for by-user collections = 5 each, cohort entries 5
+PASS C7: sessions of removed accounts deleted
+PASS C7: no rows left for removed ids
+PASS C7: cohort marked dirty + new generation
+PASS C7: other-prefix account and its data untouched
+PASS C7: old same-prefix account and its data untouched
+PASS C7: removed student session no longer valid
+PASS C7: removed number cannot sign in
+PASS C7: old same-prefix account still signs in
+PASS C7: audit row written
+PASS C7: second real run idempotent (0 accounts)
+dropped tejas_isolated_book170_c8519e54
+TOTAL 71 PASS 71 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+Index on tejas_ledgers id was not built: Index build failed: 27dcf9b6-0502-4aca-a293-703452dbc8ac: Collection tejas_isolated_book170_c8519e54.tejas_ledgers ( efd1de04-0707-477f-84d6-baca794a07da ) :: caused by :: E11000 duplicate key error collection: tejas_isolated_book170_c8519e54.tejas_ledgers index: id_1 dup key: { id: "TEST_DUP" }, full error: {'ok': 0.0, 'errmsg': 'Index build failed: 27dcf9b6-0502-4aca-a293-703452dbc8ac: Collection tejas_isolated_book170_c8519e54.tejas_ledgers ( efd1de04-0707-477f-84d6-baca794a07da ) :: caused by :: E11000 duplicate key error collection: tejas_isolated_book170_c8519e54.tejas_ledgers index: id_1 dup key: { id: "TEST_DUP" }', 'code': 11000, 'codeName': 'DuplicateKey', 'keyPattern': {'id': 1}, 'keyValue': {'id': 'TEST_DUP'}}

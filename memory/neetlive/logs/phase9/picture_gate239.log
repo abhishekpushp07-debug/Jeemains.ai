@@ -1,0 +1,55 @@
+START 14:24:57: python -u tests/picture_gate239.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. a healthy mock goes Live as before
+PASS A. every picture record carries the size and fingerprint of what Supabase holds
+PASS A. each picture was sent once; the proof looked at the folder list once
+PASS A. the proof is noted beside the test: all pictures, in Supabase
+PASS A. Mocks: the Live row carries "Pictures: n / n · Storage: Supabase"
+PASS B. the picture that was not there is found by the proof and saved once more; the mock then goes Live
+PASS B. every picture of the Live mock is in Supabase with its noted size and fingerprint
+PASS B. nothing was held and nothing waits
+One file is stuck (kind=book_step, job=book_step-dbf1c73b-2be8-59fb-a2ee-02591c6db357:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS C. Live pressed: the mock is NOT Live, NOT held, has nothing to fix; its Live request is kept and no test was made
+PASS C. the book says "Atki hai": which mock, how many pictures, what happens next
+PASS C. every picture was saved once more exactly once (two sends each), and the proof looked twice
+PASS C. its job tries again by itself in 15 minutes and kept all its tries
+PASS C. Supabase is NOT rested for everyone
+PASS C. Uploads: the PDF is listed as stuck with Dobara chalao and says it is about the proof
+PASS C. Mocks: its row carries the reason and says it is about the proof; it has no "Pictures" line
+PASS C. Machine: listed under stuck files with the mock's name
+PASS C. Badge: not green; it says the pictures were not proven and does NOT say a file is stuck in Supabase; Supabase itself shows working
+PASS C. another book goes Live meanwhile (the queue is not blocked)
+One file is stuck (kind=book_step, job=book_step-dbf1c73b-2be8-59fb-a2ee-02591c6db357:11, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS C. Dobara chalao while it still happens: stuck again, still Draft, "since" kept, one waiting job
+PASS C. Supabase keeps the pictures now + Dobara chalao: the mock goes Live, nothing left waiting
+PASS C. every picture is in Supabase with its noted size and fingerprint; each was sent once in this try
+PASS C. the screens no longer call anything stuck
+PASS D. setup: "Try as student" saved the Draft's pictures and their records; no test was made
+PASS D. Live: only the three bad pictures are saved again, then the mock goes Live
+PASS D. every picture is in Supabase again with its noted size and fingerprint; no record was added or lost
+Waiting for Supabase (kind=book_step, job=book_step-1af35446-e07a-5966-9d17-750f305588c1:9, next in 30s): Supabase abhi file nahi le raha. Kaam ruka hai, file surakshit hai; Supabase lautte hi apne aap aage chalega. Wajah: Supabase could not list a folder (503): list refused
+PASS E. the book waits for Supabase; the mock is not held and not called stuck
+PASS E. the proof did not rest Supabase for everyone
+PASS E. Supabase answers again: the waiting mock goes Live by itself, no picture is sent twice
+One file is stuck (kind=book_step, job=book_step-ce1701f7-3b67-56fe-861a-45226b3a242c:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: Supabase could not list a folder (400): list refused
+PASS F. the mock stays Draft and says the list was refused, with the code
+PASS F. the list works again + Dobara chalao: Live
+PASS S. a healthy mock is Scheduled for tomorrow; its pictures were proven now, not at its opening time
+One file is stuck (kind=book_step, job=book_step-61eea643-2e46-54a6-96be-6be6bdf1dbc7:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+PASS S. Scheduled while Supabase keeps no picture: no test is made; the mock keeps its chosen time and its row says why
+PASS S. Supabase keeps the pictures + Dobara chalao: Scheduled for the chosen time
+One file is stuck (kind=book_step, job=book_step-baa19af0-c775-5d42-87cd-5c9edd120507:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: Pictures do storage me bati hain (26 Supabase me, 2 Emergent me)
+PASS G. pictures split between the stores: the mock is NOT Live and says so; nothing was sent again
+PASS nothing went to Emergent storage (besides the two pictures this test put there)
+PASS H. without Supabase: the mock goes Live; every picture is in Emergent with its noted size and fingerprint; Supabase is not asked
+PASS H. ...every picture (the option pieces too) was read back from Emergent; the row says Storage: Emergent
+PASS H. one picture gone from Emergent and one with other bytes: only those two are saved again, then the mock goes Live
+One file is stuck (kind=book_step, job=book_step-e3a3243e-29cd-5a91-97f5-a76dbda78645:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage se wapas padhi nahi ja saki
+PASS H. Emergent says yes but keeps no picture: the mock stays Draft and says how many could not be read back
+PASS H. Emergent keeps the pictures now + Dobara chalao: Live
+dropped tejas_isolated_book170_a4d59667
+TOTAL 40 PASS 40 FAIL 0

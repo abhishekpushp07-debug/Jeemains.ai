@@ -1,0 +1,15 @@
+{"phase":"98","passed":12,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[{"type":"note","severity":"low","text":"On the preview ingress, /api/live/status comes back with cache-control 'no-store, no-cache, must-revalidate' plus a Cloudflare __cf_bm Set-Cookie. The app itself on :8001 sends 'public, max-age=5' and no cookie. The platform edge rewrites these headers; the app does not. This ties in with the Phase 101 edge-caching note."},{"type":"note","severity":"low","text":"Email alerts are still pending as a deviation: the switch refuses to turn on (verified)."}],
+"checks":[
+{"criterion":"JRN-489 owner page + 403 + public status","name":"test_tscheck_p98_live_day.py","lane":"backend","status":"passed","evidence":"3/3: GET /api/admin/live-day owner 200 contains 'Platform se nahi milta'; 7 doors give student 403 and visitor 401; /api/live/status data is identical signed-in vs signed-out, public max-age=5 at :8001, no Set-Cookie, no phone/email; PUT switch email on -> refused; banner set, then all-clear 200 -> banner gone"},
+{"criterion":"JRN-489 owner page 390/1440 + runbook","name":"p98-owner-live-day-page","lane":"browser","status":"passed","evidence":"preview: live-numbers, paths, switches, banner card, checklists, 'Platform se nahi milta' all shown; no sideways scroll at 390; 1440 ok; runbook opens"},
+{"criterion":"JRN-489/492/493 student door + banner + Sab theek","name":"p98-student-banner-and-403","lane":"browser","status":"passed","evidence":"student GET live-day 403 and page not shown; owner banner appears on student /home within 35s, all-clear removes it without reload; status afterwards: all switches false, banner null"},
+{"criterion":"JRN-489..497 isolated","name":"tests/live_day_iso98.py","lane":"backend","status":"passed","evidence":"TOTAL 33 PASS 33; banner_worst_seconds 25; dashboard_cpu_ms 4.04"},
+{"criterion":"JRN-490 rehearsal accuracy + cost","name":"tests/live_rehearsal98.py","lane":"backend","status":"passed","evidence":"7/7; diff_pct 0.0 for starts/saves/submits (1000/2800/1000); share_pct 0.167%"},
+{"criterion":"Extension reaches open test","name":"p98_extend_walk.py","lane":"browser","status":"passed","evidence":"6/6 PASS"},
+{"criterion":"JRN-491/492 calm states walk","name":"p98_live_walk.py","lane":"browser","status":"passed","evidence":"22 screens, 0 problems; 'Naye test thodi der' shown; red_box 0; banner_gone true"},
+{"criterion":"JRN-498 regression","name":"answer_batch_iso94.py","lane":"backend","status":"passed","evidence":"30/30"},
+{"criterion":"JRN-498 regression","name":"grade_sweep_iso95.py","lane":"backend","status":"passed","evidence":"18/18"},
+{"criterion":"JRN-498 regression","name":"p95_jrn465_466.py + p92_journey.py","lane":"browser","status":"passed","evidence":"16/16 PASS; P92 problems 0 PASS"},
+{"criterion":"JRN-498 regression","name":"e1_tests -k 'not lifecycle'","lane":"backend","status":"passed","evidence":"92 passed"},
+{"criterion":"JRN-498 Student Choice tile","name":"p93-choice-tile-closed","lane":"browser","status":"passed","evidence":"rerun PASS"}]}

@@ -1,0 +1,48 @@
+START 06:43:38: python -u tests/neet180_iso23.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS REQ-213 profile: subjects P, C, B, Z from the site; JEE default kept in code
+PASS REQ-213 the exam record lists Physics, Chemistry, Botany, Zoology
+PASS REQ-219 upload rules list has NEET UG (180 / +4 / −1)
+PASS JRN-191 the attempt holds 180 questions
+PASS JRN-191 in subject order P → C → B → Z (45 each)
+PASS JRN-192 saves at positions 1, 90 and 180 accepted
+PASS JRN-192 every planned save 200 (120 of 180)
+PASS JRN-192 a full submit (180 answers saved + a full 200-event time batch) is 20421 B, ≤ half the 49152 B limit
+PASS JRN-192 the submit is accepted
+PASS JRN-192 score = 4 × correct − wrong (out of 720)
+PASS JRN-192 each subject correct, in order P → C → B → Z
+PASS JRN-193 analysis answers
+PASS JRN-193 every subject block (8) has the four subjects in order
+PASS JRN-193/194 no Mathematics in the analysis
+PASS JRN-193 analysis PDF
+PASS JRN-193 the PDF names all four subjects
+PASS JRN-193 nothing past the page margins (18 pt)
+PASS JRN-193 no Mathematics in the PDF
+PASS JRN-194 cohorts: four subjects in order, no Mathematics
+PASS JRN-194 my_tests: the NEET UG paper is listed as completed
+PASS JRN-194 series insights order is the profile (P, C, B, Z); the NEET series itself is Phase 30
+PASS JRN-194 /api/my/tests: answers, no Mathematics
+PASS JRN-194 /api/my/misfire/summary: answers, no Mathematics
+PASS JRN-194 /api/my/misfire/mock-home: answers, no Mathematics
+PASS JRN-194 /api/attempts/3d919b36-f85f-4999-8a2c-1bead204f696/question-reports: answers, no Mathematics
+FAIL JRN-194 levels for NEET UG: deferred to Phase 27 (plain 404, no crash, no Mathematics) :: (200, '{"data":{"exam":{"slug":"neet-ug","name":"NEET UG"},"revision":0,"log":[],"strip":{"excel":{"cards":0,"a":null,"b":null},"jod":{"made":false,"ran_at":null,"fresh":false,"running":false,"review":0,"sec')
+PASS JRN-195 owner High Chance page and Botany / Zoology gaps answer (no 500)
+PASS JRN-195 a chapter test of 10 a subject: 14 / 10 / 8 / 8 minutes
+PASS JRN-195 choice subjects P, C, B, Z
+PASS JRN-195 High Chance: a 200-question ask is capped at 180, 45 a subject
+PASS JRN-195 chapter-wise test time (chapter_time) for 10 a subject: 14 / 10 / 8 / 8
+PASS JRN-195 a High Chance ask of 200 (50 a subject) is refused with the 180 / 45 rule
+PASS JRN-197 a NEET upload reads its mock
+PASS JRN-197 its questions keep their printed subject (Botany)
+PASS JRN-197 it gets the NEET rules: exam NEET UG, 180 min, +4 / −1
+PASS JRN-196 Score 650 paper map: 45 a subject in P, C, B, Z order, 180 in all
+PASS JRN-196 Score 650 home: name Score 650, target 650, maximum 720, subjects P C B Z, paper 180, no 200-scale text
+PASS JRN-196 Score 650 series taglines on the 650 scale
+dropped tejas_isolated_book170_e0daa973
+MEASURED {"submit_body": {"bytes": 20421, "limit": 49152, "events": 200}, "result_keys": ["accuracy", "attempt_rate", "attempted", "bonus", "correct", "dropped", "eligible_count", "incorrect", "maximum", "maximum_exact", "penalties", "percentage", "score", "score_exact", "skipped", "subjects", "topics", "total_seconds"], "analysis_subject_blocks": ["analysis.overview.subjects", "analysis.overview.class_subjects", "analysis.performance.subjects", "analysis.quality.by_subject", "analysis.time.by_subject", "analysis.time.share", "analysis.difficulty.by_subject", "analysis.you.subjects"], "pdf": {"pages": 13, "subject_words": {"Physics": 60, "Chemistry": 54, "Botany": 53, "Zoology": 52}, "clipped": []}, "cohort": [200, ["Physics", "Chemistry", "Botany", "Zoology"]], "my_tests": [200, [["NEET UG", "TEST NEET Full Mock 1"]], {"all": 1, "mock": 1}], "/api/my/tests": [200, "{\"data\":{\"items\":[],\"total\":0,\"page\":1,\"pages\":1,\"counts\":{\"progress\":0,\"completed\":1,\"saved\":0},\"kind_counts\":{\"all\":0},\"server_now\":1796885033.482},\"error\":nu"], "/api/my/misfire/summary": [200, "{\"data\":{\"open\":120,\"fixed\":0,\"subjects\":[{\"name\":\"Physics\",\"open\":30,\"fixed\":0},{\"name\":\"Chemistry\",\"open\":30,\"fixed\":0},{\"name\":\"Botany\",\"open\":30,\"fixed\":0},"], "/api/my/misfire/mock-home": [200, "{\"data\":{\"on\":false},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"b88950e1-410b-4d3b-b38a-90f3a4d54a7d\"}}"], "/api/attempts/3d919b36-f85f-4999-8a2c-1bead204f696/question-reports": [200, "{\"data\":[],\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"be98bb3e-01bd-4e81-afb8-0dde7561bf12\"}}"], "levels": [200, "{\"data\":{\"exam\":{\"slug\":\"neet-ug\",\"name\":\"NEET UG\"},\"revision\":0,\"log\":[],\"strip\":{\"excel\":{\"cards\":0,\"a\":null,\"b\":null},\"jod\":{\"made\":false,\"ran_at\":null,\"fresh\":false,\"running\":false,\"review\":0,\"sec"], "upload": {"state": "ready", "mocks": [["Mock 1", "ready", []]], "rules": {"exam": "NEET UG", "minutes": 180.0, "correct": 4.0, "wrong": -1.0, "expected_questions": 3}}, "score": [200, "{\"data\":{\"series\":[{\"series\":\"bloodline\",\"name\":\"Bloodline\",\"tag\":\"Push to 520\",\"live\":false,\"weightage_on\":false,\"mocks\":0,\"done\":0},{\"series\":\"wingfire\",\"name\":\"Wing Fire\",\"tag\":\"Fly to 650\",\"live\":false,\"weightage_on\":false,\"mocks\":0,\"done\":0}],\"name\":\"Score 650\",\"target\":650,\"maximum\":720,\"subje"]}
+TOTAL 39 PASS 38 FAIL 1

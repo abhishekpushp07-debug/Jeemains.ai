@@ -1,0 +1,38 @@
+START 09:51:07: python -u tests/hc_cw320_t1.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_456c90a8 leftover []
+PASS no customer DB handles remain
+PASS more names: none lands under a WRONG unit
+PASS more names: a dropped-from-syllabus chapter never lands under a unit
+INFO unmatched-but-expected: []
+PASS student signup (isolated)
+PASS setup: Physics + Chemistry open, Maths closed
+PASS switch "test": the test account makes a chapter-wise mock (200)
+PASS switch "test", test flag gone: 403 even to make
+PASS same key Random then chapter-wise: same set_id, still the Random mock, daily count +1 once
+PASS 3 makes at once with one key: all 200, one set_id, one paper, daily +1
+PASS review: a twice-ticked chapter is one row; "Zyada" on an unticked chapter ignored (10/6 for 8 -> 5/3)
+PASS review per subject + Zyada: Physics 10/(6x2) for 8 -> 4/4 (tie to Zyada... largest remainder), Chemistry 2
+PASS refused: counts all zero (422)
+PASS refused: "Khud chuno" with a closed subject chapter (422)
+PASS refused: wrong exam on the chapter list
+PASS refused: subject not of the three (422)
+PASS refused: total 0 (422)
+PASS refused: total true (422)
+PASS refused: no chapters (422)
+PASS a body over 64 KB is refused (413) before any work
+PASS a question moved out of a ticked chapter after the review: 6 asked of 5 now -> clear 422/409, nothing made
+PASS fresh counts at once after the change: Kin 11, Opt 5
+PASS daily ':hc' limit full: chapter-wise refused 429, nothing made
+PASS and Random is refused by the same count (429)
+PASS gaps: owner chapters "TEST Kin/Opt" match no unit -> unmatched, units untouched
+PASS gaps: another exam 404
+PASS gaps PUT: unknown field refused (422)
+PASS no real DB handle touched
+INFO names that match no unit (listed apart as "unmatched", not a gap; owner may expect them under the unit shown) []
+INFO "Khud chuno" with a stray total (ignored, not refused) (422, None)
+TOTAL 27 PASS 27 FAIL 0

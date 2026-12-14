@@ -1,0 +1,133 @@
+START 09:29:42: python -m pytest -q -p no:cacheprovider -n0 tests/bench_iter163_perf_baseline.py
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_perf_baseline ______________________________
+
+    def test_perf_baseline():
+        async def go():
+            R['rss_mb_start'] = H.rss_mb()
+            await import_pyq()
+            jan, apr = await pick_papers()
+            phone, p = f'99163{secrets.randbelow(10**5):05d}', f'{secrets.randbelow(10000):04d}'
+            async with client(('10.81.5.10', 1)) as c:
+                r, m = await timed(c, 'POST', '/api/auth/phone/signup', json={'phone': phone, 'pin': p, 'confirm_pin': p}); one('auth.signup', m)
+                assert r.status_code == 200, r.text
+                sid = J(r)['id']
+                H.reset_process_caches()
+                _, m = await timed(c, 'GET', '/api/health'); one('health_first', m)
+                for name, url in [('home.sets', '/api/sets'), ('home.series', '/api/series/all-india-jee'), ('home.auth_me', '/api/auth/me'),
+                                  ('pyq.catalogue', '/api/pyq/jee-main'), ('home.my_sets', '/api/my/sets'), ('history.attempts', '/api/attempts')]:
+                    _, m = await timed(c, 'GET', url); one(name + '_first', m)
+                    await series(c, name + '_warm', 'GET', url)
+            async with client() as g:
+                for name, url in [('guest.sets', '/api/sets'), ('guest.series', '/api/series/all-india-jee')]:
+                    await series(g, name + '_warm', 'GET', url)
+            ja, jq = await paper_flow('january', jan, phone, p)
+            R['rss_mb_after_january'] = H.rss_mb()
+            aa, aq = await paper_flow('april', apr, phone, p)
+            R['rss_mb_after_april'] = H.rss_mb()
+            # modest concurrency 10: cold distinct images on january attempt after cache reset; warm catalogue reads
+            async with client(('10.81.5.11', 1)) as c:
+                assert (await c.post('/api/auth/phone', json={'phone': phone, 'pin': p})).status_code == 200
+                H.reset_process_caches()
+                urls = [f'/api/attempts/{ja}/questions/{q["id"]}/asset/question/0?v=1' for q in jq[5:15]]
+                a0 = H.snap(); t = time.perf_counter()
+                rs = await asyncio.gather(*[timed(c, 'GET', u) for u in urls])
+                one('concurrency10.cold_distinct_images', {'wall_ms': round((time.perf_counter() - t) * 1000, 1), 'statuses': sorted(x[1]['status'] for x in rs),
+                    'p50_ms': pct([x[1]['ms'] for x in rs], 50), 'max_ms': max(x[1]['ms'] for x in rs), **H.diff(a0, H.snap())})
+                t = time.perf_counter()
+                rs = await asyncio.gather(*[timed(c, 'GET', '/api/pyq/jee-main') for _ in range(10)])
+                one('concurrency10.pyq_catalogue_warm', {'wall_ms': round((time.perf_counter() - t) * 1000, 1), 'statuses': sorted({x[1]['status'] for x in rs}),
+                    'p50_ms': pct([x[1]['ms'] for x in rs], 50), 'max_ms': max(x[1]['ms'] for x in rs)})
+                t = time.perf_counter()
+                rs = await asyncio.gather(*[timed(c, 'POST', f'/api/sets/{jan["id"]}/preflight', json={'test_response': 'ok'}) for _ in range(10)])
+                one('concurrency10.preflight_warm', {'wall_ms': round((time.perf_counter() - t) * 1000, 1), 'statuses': sorted({x[1]['status'] for x in rs}),
+                    'p50_ms': pct([x[1]['ms'] for x in rs], 50), 'max_ms': max(x[1]['ms'] for x in rs)})
+                # two students on two different papers (Jan 18.4MB + Apr 13.9MB > 32MB source cache): alternate distinct crops
+                H.reset_process_caches(); a0 = H.snap(); t = time.perf_counter()
+                for k in range(5, 11):
+                    await timed(c, 'GET', f'/api/attempts/{ja}/questions/{jq[k]["id"]}/asset/question/0?v=2')
+                    await timed(c, 'GET', f'/api/attempts/{aa}/questions/{aq[k]["id"]}/asset/question/0?v=2')
+                one('alternating_two_papers_12_distinct_images', {'wall_ms': round((time.perf_counter() - t) * 1000, 1), **H.diff(a0, H.snap())})
+            R['admission_snapshot'] = {k: {kk: v[kk] for kk in ('limit', 'peak', 'admitted', 'rejected', 'failed')} for k, v in H.app.state.admission.snapshot()['lanes'].items()}
+            from tejas import packs, derivatives
+            import tejas_storage, tejas_core
+            R['cache_limits'] = {'pack_cache': packs.cache_stats(), 'source_pdf_cache': {'limit': tejas_storage._source_cache.limit, 'used': tejas_storage._source_cache.size, 'entries': len(tejas_storage._source_cache.data)},
+                                 'core_crop_cache': {'limit': tejas_core._crop_cache.limit, 'used': tejas_core._crop_cache.size}, 'derivative_cache': {'limit': derivatives._cache.limit, 'used': derivatives._cache.size},
+                                 'validation_cache': {'limit': derivatives._validation_cache.limit, 'used': derivatives._validation_cache.size}}
+            R['rss_mb_end'] = H.rss_mb()
+            await explain_all(sid, jan['id'], ja)
+>       run(go())
+
+tests/bench_iter163_perf_baseline.py:285: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/bench_iter163_perf_baseline.py:234: in go
+    await import_pyq()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def import_pyq():
+        async with client() as o:
+            assert (await o.post('/api/auth/login', json={'email': OWNER['email'], 'password': OWNER_PW})).status_code == 200
+            t = time.perf_counter(); a = H.snap(); v = {}; steps = 0
+            for _ in range(200):
+                v = J(await o.post('/api/studio/pyq-import/step', json={})); steps += 1
+>               if v.get('phase') == 'complete':
+                   ^^^^^
+E               AttributeError: 'NoneType' object has no attribute 'get'
+
+tests/bench_iter163_perf_baseline.py:92: AttributeError
+________________ test_event_loop_latency_during_cold_preflight _________________
+
+    def test_event_loop_latency_during_cold_preflight():
+        """Probe: GET /api/health + /api/series every 50ms while a COLD preflight renders ~200 crops in threadpool.
+        High probe latency => GIL/CPU contention starves the event loop for unrelated users."""
+        async def go():
+            jan = R['papers']['january']
+            phone, p = f'99164{secrets.randbelow(10**5):05d}', f'{secrets.randbelow(10000):04d}'
+            async with client(('10.81.5.20', 1)) as c, client(('10.81.5.21', 1)) as g:
+                assert (await c.post('/api/auth/phone/signup', json={'phone': phone, 'pin': p, 'confirm_pin': p})).status_code == 200
+                base = []
+                for _ in range(10):
+                    t = time.perf_counter(); await g.get('/api/health'); base.append((time.perf_counter() - t) * 1000)
+                H.reset_process_caches()
+                done = asyncio.Event(); lat = {'health': [], 'series': []}
+    
+                async def probe():
+                    while not done.is_set():
+                        for k, u in (('health', '/api/health'), ('series', '/api/series/all-india-jee')):
+                            t = time.perf_counter(); await g.get(u); lat[k].append((time.perf_counter() - t) * 1000)
+                        await asyncio.sleep(0.05)
+    
+                async def pre():
+                    t = time.perf_counter()
+                    r = await c.post(f'/api/sets/{jan["id"]}/preflight', json={'test_response': 'ok'})
+                    done.set(); return r.status_code, (time.perf_counter() - t) * 1000
+                pr, (code, pms) = await asyncio.gather(probe(), pre())
+                one('event_loop_probe_during_cold_preflight', {'preflight_ms': round(pms, 1), 'status': code,
+                    'idle_health_p50_ms': pct(base, 50), 'health_p50_ms': pct(lat['health'], 50), 'health_p95_ms': pct(lat['health'], 95),
+                    'health_max_ms': round(max(lat['health']), 1), 'series_p50_ms': pct(lat['series'], 50), 'series_p95_ms': pct(lat['series'], 95),
+                    'series_max_ms': round(max(lat['series']), 1), 'probes': len(lat['health'])})
+>       run(go())
+
+tests/bench_iter163_perf_baseline.py:317: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+>       jan = R['papers']['january']
+              ^^^^^^^^^^^
+E       KeyError: 'papers'
+
+tests/bench_iter163_perf_baseline.py:292: KeyError
+=========================== short test summary info ============================
+FAILED tests/bench_iter163_perf_baseline.py::test_perf_baseline - AttributeEr...
+FAILED tests/bench_iter163_perf_baseline.py::test_event_loop_latency_during_cold_preflight
+2 failed, 1 passed in 12.23s
+
+--- stderr ---

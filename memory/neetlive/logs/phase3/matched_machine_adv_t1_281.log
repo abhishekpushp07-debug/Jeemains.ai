@@ -1,0 +1,50 @@
+START 09:54:14: python -u tests/matched_machine_adv_t1_281.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS 1. every new route refuses a student (403)
+PASS 1. every new route refuses no sign-in (401)
+PASS 1. nothing changed by the refused presses
+PASS 1. mock 0 / 51 refused
+PASS 2. Hatao on a tags-only pair: 200; the same press again (double click, no revision) 409
+PASS 2. cache: the review table right after Hatao has no (Q7, real Q9) (no stale numbers)
+PASS 2. a REMOVED pair is not counted by its tags either (M01-Q07 not paired with real Q9 in the count)
+PASS 2. a wrong (future) revision 409
+PASS 2. same status with the right revision: allowed or refused cleanly (no 500)
+PASS 2. unknown real 404, card not in Matched 404, bad status 422, bad card key 422, too-short real id 422
+PASS 2. unknown real WITH a revision: 404 (not a misleading 409 "kisi aur ne badli")
+PASS 2. no record made for unknown pairs
+PASS 3. pass-above Mathematics 20%+: only the Mathematics pair passed
+PASS 3. pass-above for another shift: 0 passed
+PASS 3. min 101 and an unknown subject refused 422
+PASS 3. pass-above 20%+ mock 1: the removed pair stays REMOVED and listed as removed
+PASS 3. nothing open is left in mock 1 after it
+PASS 3. pressing it again passes 0
+PASS 4. Khud jodo (lower-case id with spaces): M01-Q01 now holds real Q6 by the owner, even though its AI pair with Q3 is 100%
+PASS 4. pressed twice: still one ask for the AI
+PASS 4. subject mismatch 422, Q99 422, card not in Matched 404, unknown real 404, too short 422, junk 422
+PASS 4. AI asked exactly once for the hand pair
+PASS 4. after the AI checked it the hand pair still holds M01-Q01, passed
+PASS 4. Hatao on the hand pair: it leaves the count at once
+PASS 5. bar 20 and 100 accepted; at 100 the bars are 100..20
+PASS 5. bar 19, 101, text, 55.5, -1 refused 422
+PASS 5. settings with a stale revision 409
+PASS 5. bar / switches left out: unchanged (bar 100, both switches Off)
+PASS 6. extra Off: no AI
+PASS 6. extra On: every pair it checked was an open tags-only pair; none the owner had passed
+PASS 6. two more runs: nothing asked again
+PASS 7. allowance used up: no deep call, no second call; the ask waits; the screen says the day's limit
+PASS 8. second checker never saw a pair under 60 or a removed pair
+PASS 8. every pair at 60%+ (not removed) seen once
+PASS 8. Khud jodo pair checked after the allowance rose; DISPUTED by the second AI: issue made, still CONFIRMED (owner's word)
+PASS 8. next run: no second call again
+PASS 10. a passed Khud jodo pair the AI scored 0 is still visible to the owner somewhere in Jaanch (not silently gone)
+PASS 9. report.xlsx: no formula cells; the injected title is plain text
+PASS 9. report has Cache-Control no-store and attachment
+PASS Z. none of the reads / decisions wrote the website's papers, attempts or records
+PASS Z. student /api/attempt-papers/jan-2027: answers and carries nothing of Matched
+PASS Z. student /api/shift-papers: answers and carries nothing of Matched
+PASS Z. no real DB handle touched
+TOTAL 43 PASS 43 FAIL 0

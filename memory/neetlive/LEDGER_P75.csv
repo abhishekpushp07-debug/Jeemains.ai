@@ -1,0 +1,22 @@
+row,file,line,text,status,reason
+1,backend/tejas/matched_ai.py,283,answer_format NUM/MCQ,closed: explained,NEET cards are MCQ only (no numerical card is made: yaad_sync keeps only mcq on an MCQ-only profile; AITS rubric FORMATS = ('mcq',)) so the prompt always says MCQ. JeeLive unchanged.
+2,backend/tejas/matched_cards.py,12,B_KEEP b_theoretical_numerical,closed: explained,A 0-100 rating "theory vs numerical (calculation)" - valid for NEET Physics/Chemistry; not an answer format. Kept.
+3,backend/tejas/matched_cards.py,16,MCQ/numerical comment,closed: explained,Comment: the format is the paper's; on NeetLive it is always MCQ.
+4,backend/tejas/matched_engine.py,65,format mcq/numerical,closed: explained,Real NEET papers are MCQ only (MCQ-only import); the else branch never runs on NeetLive.
+5,backend/tejas/matched_intake.py,76,format mcq/numerical,closed: explained,As row 4.
+6,backend/tejas/matched_publish.py,254,types mcq/integer,closed: explained,A count; integer is 0 on NeetLive.
+7,backend/tejas/matched_rubric.py,11,FORMATS,closed: fixed,FORMATS from the profile: ('mcq',) on NeetLive; ('mcq','numerical') on JeeLive (exam_neet_iso75).
+8,backend/tejas/matched_rubric.py,15,numerical_emphasis rating,closed: explained,Pack score (one of 21): how much calculation the question needs; valid for NEET. Same pack shape on both sites (Witcircle).
+9,backend/tejas/matched_rubric.py,16,numerical_entry rating,closed: explained,Pack score kept for the 21-score shape; on NEET it rates how exactly a computed value decides the option. No numerical answer box exists.
+10,backend/tejas/matched_rubric.py,27,"integer 0..100",closed: false hit,Score scale words; not a question format.
+11,backend/tejas/matched_rubric.py,43,"Integer half-up",closed: false hit,Difficulty rounding; not a question format.
+12,backend/tejas/matched_sources.py,17,FORMAT map,closed: fixed,"A numerical row is a 'format' problem on NeetLive (plain words: Sirf single-correct MCQ chalta hai) (exam_neet_iso75)."
+13,backend/tejas/matched_sources.py,47,'13 Theoretical - Numerical' header,closed: explained,Rating column (row 2).
+14,backend/tejas/matched_sources.py,63,"SAY subject/format",closed: fixed,"NeetLive words from the profile (P/C/B/Z; MCQ only); JeeLive literals kept byte-identical (Hinglish diff 0)."
+15,backend/tejas/matched_store.py,3,docstring,closed: explained,Docstring.
+16,backend/tejas/matched_store.py,42,CONFLICT ab_format,closed: explained,A and B can both only be MCQ on NeetLive; the conflict cannot arise.
+17,backend/tejas/matched_store.py,447,kind mcq/numerical,closed: explained,As row 4.
+18,backend/tejas/matched_store.py,449,format mismatch words,closed: explained,As row 16.
+19,frontend/src/features/admin/matched/MatchedExams.js,11,FORMAT label map,closed: explained,The Exams tab lists the pack's formats: only MCQ on NeetLive (exam_neet_iso75).
+20,frontend/src/features/admin/matched/YaadCardEdit.js,26,scores Number(v),closed: false hit,Number of a 0-100 score; not a question format.
+21,frontend/src/features/admin/matched/YaadCardView.js,48,Numerical/MCQ label,closed: explained,A NEET card is always mcq (no numerical card is made) so it reads MCQ.

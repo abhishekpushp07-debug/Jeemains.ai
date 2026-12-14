@@ -1,0 +1,161 @@
+START 05:34:12: python -m pytest -q -p no:cacheprovider tests/test_iter105_live_series_isolated.py
+bringing up nodes...
+bringing up nodes...
+
+.FF.............FF.F.FFFFF.........................F.                    [100%]
+=================================== FAILURES ===================================
+______________________ test_schedule_62_slots_before_dec1 ______________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_schedule_62_slots_before_dec1():
+        at('2026-11-30', 23, 59, 59)
+        d = data(req('GET', '/api/series/all-india-jee'))
+>       assert d['total'] == 62 and len(d['slots']) == 62
+E       assert (50 == 62)
+
+tests/test_iter105_live_series_isolated.py:123: AssertionError
+__________________ test_assignment_role_matrix_and_validation __________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_assignment_role_matrix_and_validation():
+        at('2026-11-20', 10)
+        p = paper(); STATE['p'] = p
+        assert assign(p['id'], '2026-12-01', who=None).status_code == 401
+        assert assign(p['id'], '2026-12-01', who='A').status_code == 403
+        assert assign(p['id'], '2026-12-01', who='reviewer').status_code == 403
+        assert req('GET', '/api/studio/all-india-jee', 'A').status_code == 403
+        assert assign(p['id'], '2026-11-30').status_code == 422
+        assert assign(p['id'], '2027-02-01').status_code == 422
+        assert req('POST', '/api/studio/all-india-jee/assign', 'owner', json={'set_id': p['id'], 'date': '2026-12-01', 'expected_revision': 1, 'x': 1}).status_code == 422
+>       assert assign(p['id'], '2026-12-01', rev=9).status_code == 409
+E       AssertionError: assert 422 == 409
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+E        +    where <Response [422 Unprocessable Entity]> = assign('TEST_P_edd1adbe70', '2026-12-01', rev=9)
+
+tests/test_iter105_live_series_isolated.py:146: AssertionError
+___________ test_studio_schedule_lists_only_valid_papers_and_no_keys ___________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_studio_schedule_lists_only_valid_papers_and_no_keys():
+        at('2026-11-20', 10)
+… (11 lines cut) …
+        at('2026-11-30', 23, 0)
+        pid = STATE['p']['id']
+>       assert req('GET', f'/api/sets/{pid}').status_code == 404
+E       AssertionError: assert 200 == 404
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = req('GET', '/api/sets/TEST_P_edd1adbe70')
+
+tests/test_iter105_live_series_isolated.py:191: AssertionError
+__________________ test_midnight_still_closed_then_0001_live ___________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_midnight_still_closed_then_0001_live():
+        pid = STATE['p']['id']
+        at('2026-12-01', 0, 0, 0)
+>       assert data(req('GET', '/api/series/all-india-jee'))['slots'][0]['state'] == 'upcoming'
+E       AssertionError: assert 'archive' == 'upcoming'
+E         
+E         - upcoming
+E         + archive
+
+tests/test_iter105_live_series_isolated.py:210: AssertionError
+________________ test_last_start_2059_00_allowed_2059_01_denied ________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_last_start_2059_00_allowed_2059_01_denied():
+        pid = STATE['p']['id']
+        at('2026-12-01', 20, 58)
+        assert req('POST', f'/api/sets/{pid}/preflight', 'B', json={}).status_code == 200
+        assert req('POST', f'/api/sets/{pid}/preflight', 'C', json={}).status_code == 200
+        at('2026-12-01', 20, 59, 0)
+        r = req('POST', f'/api/sets/{pid}/start', 'B', json={'start_key': uuid.uuid4().hex, 'device_checked': True})
+        assert r.status_code == 200, r.text
+        a = data(r); STATE['liveB'] = a['id']
+>       assert a['deadline'] == ist('2026-12-01', 23, 59)  # capped at close, not start+180
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 1796891658.991 == 1796149740.0
+E        +  where 1796149740.0 = ist('2026-12-01', 23, 59)
+
+tests/test_iter105_live_series_isolated.py:249: AssertionError
+___________________ test_resume_after_cutoff_keeps_deadline ____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_resume_after_cutoff_keeps_deadline():
+        pid = STATE['p']['id']
+        at('2026-12-01', 21, 30)
+        r = start(pid, 'B'); assert r.status_code == 200, r.text
+        a = data(r)
+>       assert a['id'] == STATE['liveB'] and a['status'] == 'active' and a['deadline'] == ist('2026-12-01', 23, 59)
+E       AssertionError: assert ('959c8e60-5e7...-c29c5b73ff3d' == '959c8e60-5e7...-c29c5b73ff3d'
+E         
+E           959c8e60-5e79-42f8-ac11-c29c5b73ff3d and 'active' == 'active'
+E         
+E           active and 1796891658.991 == 1796149740.0)
+E        +  where 1796149740.0 = ist('2026-12-01', 23, 59)
+
+tests/test_iter105_live_series_isolated.py:261: AssertionError
+_____________________ test_embargo_until_2359_then_release _____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_embargo_until_2359_then_release():
+>       aid = STATE['liveA']
+              ^^^^^^^^^^^^^^
+E       KeyError: 'liveA'
+
+tests/test_iter105_live_series_isolated.py:266: KeyError
+_______________ test_ended_window_then_midnight_archive_separate _______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_ended_window_then_midnight_archive_separate():
+        pid = STATE['p']['id']
+        at('2026-12-01', 23, 59, 30)
+>       assert data(req('GET', '/api/series/all-india-jee'))['slots'][0]['state'] == 'ended'
+E       AssertionError: assert 'archive' == 'ended'
+E         
+E         - ended
+E         + archive
+
+tests/test_iter105_live_series_isolated.py:291: AssertionError
+___________________________ test_jan31_feb1_boundary ___________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_jan31_feb1_boundary():
+        at('2026-11-25', 9)
+>       q = paper(); r = assign(q['id'], '2027-01-31'); assert r.status_code == 200, r.text
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"data":null,"error":{"code":"http_422","message":"Choose a date from 9 December 2026 to 27 January 2027."},"meta":{"api_version":"1","request_id":"56bb898a-e331-4871-bb8d-e5cd7f7bf41b"}}
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests/test_iter105_live_series_isolated.py:309: AssertionError
+_______________________ test_standard_practice_unchanged _______________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_standard_practice_unchanged():
+        at('2026-12-05', 10)
+        p = paper()
+        assert p['id'] in req('GET', '/api/sets?exam=JEE%20Main').text
+        a = data(start(p['id'], 'C'))
+>       assert a['mode'] == 'practice' and not a.get('series_id') and a['deadline'] == ist('2026-12-05', 10) + 10800
+E       AssertionError: assert ('practice' == 'practice'
+E         
+E           practice and not None and 1796891659.413 == (1796445000.0 + 10800))
+E        +  where None = <built-in method get of dict object at 0xfddcf3c28400>('series_id')
+E        +    where <built-in method get of dict object at 0xfddcf3c28400> = {'id': 'cd73dd99-ebe6-4a24-822e-760d7180b699', 'set_id': 'TEST_P_34d9023c27', 'title': 'TEST Live paper 7a80', 'exam': 'JEE Main', ...}.get
+E        +  and   1796445000.0 = ist('2026-12-05', 10)
+
+tests/test_iter105_live_series_isolated.py:430: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_iter105_live_series_isolated.py::test_schedule_62_slots_before_dec1
+FAILED tests/test_iter105_live_series_isolated.py::test_assignment_role_matrix_and_validation
+FAILED tests/test_iter105_live_series_isolated.py::test_studio_schedule_lists_only_valid_papers_and_no_keys
+FAILED tests/test_iter105_live_series_isolated.py::test_future_paper_hidden_from_public
+FAILED tests/test_iter105_live_series_isolated.py::test_midnight_still_closed_then_0001_live
+FAILED tests/test_iter105_live_series_isolated.py::test_last_start_2059_00_allowed_2059_01_denied
+FAILED tests/test_iter105_live_series_isolated.py::test_resume_after_cutoff_keeps_deadline
+FAILED tests/test_iter105_live_series_isolated.py::test_embargo_until_2359_then_release
+FAILED tests/test_iter105_live_series_isolated.py::test_ended_window_then_midnight_archive_separate
+FAILED tests/test_iter105_live_series_isolated.py::test_jan31_feb1_boundary
+FAILED tests/test_iter105_live_series_isolated.py::test_standard_practice_unchanged
+11 failed, 42 passed in 8.32s

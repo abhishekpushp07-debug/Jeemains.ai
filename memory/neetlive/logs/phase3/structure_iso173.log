@@ -1,0 +1,145 @@
+START 10:05:13: python -u tests/structure_iso173.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS structure collections patched
+PASS student signup
+PASS student sees 3 built-in exams
+PASS create exam 200 hidden
+custom slug tneet
+PASS duplicate exam name 409
+PASS duplicate builtin name 409
+PASS bad colour 422
+PASS student does not see hidden exam
+PASS owner sees hidden exam
+PASS builtin exam PATCH 422
+PASS hidden exam detail student 404
+PASS hidden exam detail owner 200
+PASS jee-main student sections pyq,chapters + its All India series (no live mocks)
+PASS bitsat sections mocks only (no chapters live)
+PASS comedk no sections
+PASS create custom list section
+PASS create custom chapters section
+PASS create section in builtin exam
+PASS section named Results gets non-colliding slug
+PASS bad layout 422
+PASS rename section
+PASS partial section order 409
+PASS full section order 200
+PASS bitsat catalogue ?section=mocks lists legacy mocks
+PASS catalogue ?section=mocks has section.layout
+PASS bitsat catalogue ?kind=mocks lists legacy mocks
+PASS catalogue ?kind=mocks has section.layout
+PASS jee chapters legacy placement
+PASS jee pyq section lists pyq
+PASS jee mocks section empty
+PASS admin section tests list w/ state live
+PASS partial test order 409
+PASS test order 200
+PASS student catalogue follows owner order
+PASS rename test
+PASS display_title in /api/sets/{id}
+PASS display_title in catalogue
+PASS my/sets has catalog_path
+PASS student start bm1
+PASS unlive 200 state unlive
+PASS unlive gone from catalogue
+PASS unlive /api/sets/{id} 404
+PASS unlive /api/my/sets/{id} 404
+unlive resume by same student (active attempt) -> 200
+PASS unlive NEW start (other student) 404
+PASS unlive not in /api/sets list
+PASS existing attempt still readable
+PASS live again
+PASS restored in catalogue
+PASS move within exam 200
+PASS moved test in new section
+PASS moved test gone from old section
+PASS attempts unchanged after move
+PASS move to other exam 409
+PASS non-pyq into PYQ 409
+PASS bitsat sections in owner order (custom first)
+PASS hide section 200
+PASS hidden section not listed
+PASS hidden section catalogue 404 for student
+PASS unplaced lists jee practice test
+PASS admin catalog 200 with counts
+PASS hidden CUST_e6b46b my/sets 404
+PASS hidden CUST_e6b46b preflight 404
+PASS hidden CUST_e6b46b start 404
+PASS hidden CUST_e6b46b /api/sets/id 404
+PASS hidden CUST_e6b46b not in /api/sets
+PASS hidden CUST_e6b46b not in /api/my/sets
+PASS hidden TKEY_7f96ab my/sets 404
+PASS hidden TKEY_7f96ab preflight 404
+PASS hidden TKEY_7f96ab start 404
+PASS hidden TKEY_7f96ab /api/sets/id 404
+PASS hidden TKEY_7f96ab not in /api/sets
+PASS hidden TKEY_7f96ab not in /api/my/sets
+PASS hidden exam catalogue 404 student
+PASS owner can open hidden test
+PASS show exam 200
+PASS student sees shown custom exam after built-ins
+PASS shown exam: only sections with live tests
+PASS shown exam: my/sets 200
+PASS custom section catalogue lists test
+PASS custom exam key-only test NOT in custom list section
+PASS hide again -> student 404
+PASS reviewer 403 /api/admin/catalog
+PASS student 403 /api/admin/catalog
+PASS reviewer 403 /api/admin/catalog/exams/tneet/unplaced
+PASS student 403 /api/admin/catalog/exams/tneet/unplaced
+PASS reviewer 403 /api/admin/overview
+PASS student 403 /api/admin/overview
+PASS reviewer 403 /api/admin/books
+PASS student 403 /api/admin/books
+PASS reviewer 403 /api/admin/schedule/timed
+PASS student 403 /api/admin/schedule/timed
+PASS reviewer 403 /api/studio/reviewers
+PASS student 403 /api/studio/reviewers
+PASS reviewer 403 /api/admin/catalog/sections/bitsat:mocks/tests
+PASS student 403 /api/admin/catalog/sections/bitsat:mocks/tests
+PASS reviewer create exam 403
+PASS reviewer test patch 403
+PASS reviewer held 200
+PASS student held 403
+PASS owner 200 /api/admin/overview
+PASS owner 200 /api/admin/schedule/timed
+PASS owner 200 /api/studio/reviewers
+PASS book create section missing 422
+PASS book create section invalid 422
+PASS book create section pyq 422
+PASS book create section chapters layout accepted as chapter-wise
+PASS book create section custom chapters accepted as chapter-wise
+PASS book destination stored
+PASS same sha returns same book
+STATES {'Mock 1': 'ready', 'Mock 2': 'ready', 'Mock 3': 'held'}
+PASS after reading nothing published
+PASS ready + held detected
+PASS mock rules exam from destination (BITSAT)
+PASS publish held mock 409 with message
+PASS publish one ready mock 200
+PASS only Mock 1 published
+PASS published title == label
+PASS published exam/section
+PASS catalog_order after existing
+PASS student sees existing then new mock
+PASS publish all ready scheduled 200
+PASS book view shows Mock 2 scheduled (per-mock release_at), Mock 3 held
+PASS scheduled set start_at = release_at
+PASS scheduled not visible to students
+PASS book-series path
+PASS publish_ready with nothing ready 409
+PASS legacy publish action must not re-enable auto_publish
+CUSTOM ready Clean mocks are isolated from held content. Review the book map and Attention Needed queue. [('Mock 1', 'ready', [])]
+PASS custom exam book mock ready
+PASS custom rules exam Custom
+PASS custom mock published
+PASS custom set exam == TEST NEET, section
+PASS student can start custom mock
+PASS imports with PYQ section rejected 4xx
+dropped tejas_isolated_book170_5a78cf8f
+TOTAL 133 PASS 133 FAIL 0

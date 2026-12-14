@@ -1,0 +1,18 @@
+START 09:13:59: python -m pytest -q -p no:cacheprovider -n0 tests/test_iter119_denied_headers.py
+.................F                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ test_phone_success_session_flow ________________________
+
+    def test_phone_success_session_flow():
+        r = req('POST', '/api/auth/phone', CANON, json={'phone': '9900000153'})
+>       assert r.status_code == 200, r.text[:200]
+E       AssertionError: {"data":null,"error":{"code":"validation_error","message":"Request fields or values do not match this operation’s contract."},"meta":{"api_version":"1","request_id":"c7ad51c4-f7b9-4d20-842d-e5de216c2c
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests/test_iter119_denied_headers.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_iter119_denied_headers.py::test_phone_success_session_flow
+1 failed, 17 passed in 5.75s
+
+--- stderr ---

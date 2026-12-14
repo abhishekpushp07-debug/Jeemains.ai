@@ -1,0 +1,22 @@
+{
+  "request": "POST /api/attempts/b51701cf-47c4-42cd-a7d6-1431f6632329/solution/open",
+  "body": {
+    "question_id": "48f7903b-a732-5c14-9fe3-b44c6ff7cccf",
+    "request_key": "TESTf21ce28333d24ffab089ede6eb2dff81"
+  },
+  "status": 409,
+  "response": {
+    "data": null,
+    "error": {
+      "code": "solution_open",
+      "message": "Ek solution abhi khula hai. Pehle use band kijiye.",
+      "open_question_id": "84af7e60-759d-583d-938f-fb1742a80768",
+      "deadline": 1796821689.489,
+      "server_now": 1796820609.636
+    },
+    "meta": {
+      "api_version": "1",
+      "request_id": "34504f56-d333-4d6a-87c8-23e7582fee9e"
+    }
+  }
+}

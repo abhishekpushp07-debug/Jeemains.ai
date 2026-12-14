@@ -1,0 +1,50 @@
+START 09:50:05: python -u tests/choice_six_iso276.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS exact Off (as it starts): door A has no shuffle_exact; the owner page says false
+PASS exact Off: an "exact" is refused with its sentence
+PASS exact On: door A and the website page say shuffle_exact true
+PASS exact is read only while Random sawaal is On
+PASS exact: P1 fixed at 5 gives exactly 5; the other 7 come from the random chapter only
+PASS exact: every ticked chapter fixed: exactly their counts
+PASS exact + Zyada: P2 fixed 2; P2 left out of "more"; the 10 others from P1 and PO
+PASS a wrong id in "more" is left out, the paper is made
+PASS exact refused: more than the chapter has
+PASS exact refused: zero
+PASS exact refused: a chapter not ticked
+PASS exact refused: counts above the subject
+PASS exact refused: random part more than the random chapters hold
+PASS exact refused: every chapter fixed, the subject asks more
+PASS exact: "2" as words, true, a list or another subject is refused
+PASS exact for a subject with no count: nothing to do
+PASS the same request_key twice = the same paper
+PASS exact: new ones first in a fixed chapter (the other 8 of 16)
+PASS exact: all had: still exact, the ones had longest ago first, never refused
+PASS Zyada and new first: P2 all had, so all 10 are new ones of P1
+PASS no session: 401
+PASS 2,000 papers, nothing marked: mean from A 4.013 against 4.0, first draw 0.398 against 0.4
+PASS 2,000 papers, A is "Zyada": mean from A 5.639 against 5.631, first draw 0.574 against 0.571
+PASS 2,000 papers, B is "Zyada": mean from A 2.559 against 2.556, first draw 0.243 against 0.25
+PASS 2,000 papers, both marked: mean from A 3.942 against 4.0, first draw 0.387 against 0.4
+PASS My Tests kind=: each kind gives only its rows, as many as the plain list has
+PASS My Tests: a kind it does not know is refused; without kind= it is as before (12 a page)
+PASS My Tests per_page=: 1 a page gives pages = total; 100 gives all; 101 is refused
+PASS Meri details: nothing kept yet
+PASS Meri details: saved and given back as kept
+PASS Meri details: an older "at" changes nothing; the answer is what is kept
+PASS Meri details: another account has its own (none)
+PASS Meri details: null with a newer "at" = removed
+PASS Meri details: a time far ahead, an unknown part or field, no "at" or "at" as words is refused
+PASS Meri details: saved again after the removal
+PASS PYQ pictures: an empty part is a 503 with Retry-After, never cached, its Retry-After readable from any page
+PASS PYQ pictures: other routes keep their 503 as before
+PASS the site's own pages may read Retry-After (CORS expose)
+PASS test account: marked, the class is counted again without him (11 -> 10)
+PASS test account: the kept entry is not removed (only left out of the count)
+PASS test account off: he is counted again (11)
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_8756f71f
+TOTAL 42 PASS 42 FAIL 0

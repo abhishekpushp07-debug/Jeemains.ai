@@ -1,0 +1,61 @@
+{
+  "summary": "SEO plan v2 Phase 1 (public JEE Main PYQ pages) tested end to end on disposable data only. Backend: E1 suite seo_pyq_api.py 32/32 (isolated DB, dropped) + my adversarial HTTP suite against the bridge 51/51 (leaks, slug/part/n validation, held/2026/off 404s, WebP headers, owner 401/422 bodies incl. string bool / missing field / 'by' injection, Off empties list+paper+picture at once) + gate() unit tests 11/12 (1 real gap: an empty official key still passes the gate). Production-like build in the copy /root/p2/rffe: 'prerender: 23 pages (0 guides, 9 PYQ)'; my build checker 164/164 (year/paper/7 question pages in both x.html and x/index.html and identical, sitemap 23 unique = 14 original + 9 PYQ, no private URLs, KaTeX css + every referenced woff2, assetlinks byte-identical + valid JSON, per page unique title, single canonical, no noindex, one H1, KaTeX HTML+MathML, BreadcrumbList + Quiz, MCQ 'Multiple choice' + acceptedAnswer at the official-key position with answerExplanation + 3 suggestedAnswer, numerical 'Flashcard', no internal ids, q3 '<script>' escaped in body/title/description/og/JSON-LD). prerender.js: 5 scenarios on a copy (no env & no .env, .env only, set env wins over .env, 404 HTML, non-JSON) all log the reason and exit 0; broken index.html logs PRERENDER FAILED and exits 0. Browser: E1 walk 37/37 (Chrome 1440 + WebKit iPhone 390); my adversarial walk 44/46 (no-JS readable, no blank frame/double paint at takeover, q7 held / 2024 / q99 / apr-02 all 'not here' + noindex and home canonical removed, back button, q21 numerical, no overflow incl. open solution) — 2 fails are the same finding: tapping prev/next does a full page reload. Owner card 8/8 (master toggle Off/On flips public API, pyq stays On, held 143 'unread', built page keeps its static copy when switched Off after a build). Preview read-only: /api/public/pyq on:false, q1 page 'not here' + noindex, hub draws with 0 paper links, assetlinks served as application/json identical. Bridge stopped with SIGINT, its DB dropped, static server stopped, preview DB untouched (no seo flag).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "tejas/seo_pyq.py gate()", "issue": "No check that the official key is non-empty / valid: a standard MCQ with answer '' (or a non A-D letter) and key_agrees True passes and is published with 'Answer: ' blank; in pyqMarkup the JSON-LD then gets acceptedAnswer: [] and 4 suggestedAnswer (or position 0). Today the only 3 blank keys in the 30 papers are bonus_all (held), so no live impact. Fix: hold with reason 'key' when [k for k in keys if k] is empty or (mcq and any k not in 'ABCD'). Reproduced by tests/test_t1_seo_pyq_gate.py::test_empty_official_key_should_hold."},
+      {"endpoint": "GET /api/media/pyq/... after owner switches Off", "issue": "Pages already built stay on the host until the next publish (by design, the message says so) but their pictures now 404, so those static pages show broken images in the meantime. Consider serving pictures for any question that passed the gate regardless of the switch, or document it in the owner note."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Question page prev/next, 'All questions of …', crumbs, paper list, answer-key links", "issue": "Links inside the dangerouslySetInnerHTML markup are plain <a>, so a tap does a full document reload (window marker lost on Chrome and WebKit) instead of in-app routing. Pages still render correctly (static copy, then API), but each tap re-downloads/boots the app. Fix: a click handler on the PyqPublic container that, for same-origin left-clicks without modifiers, preventDefault()s and calls navigate(a.getAttribute('href')). E1's walk only tested pushState+popstate, not a real tap.", "affected_selectors": [".pyq-next", ".pyq-prev", ".pyq-all", ".pyq-list a", ".pyq-keys a", ".seo-crumbs a"]}
+    ],
+    "design_issues": [
+      {"screen": "Paper page question list (/jee-main/pyq/<paper>)", "issues": ["List link text uses plain() of LaTeX and reads poorly: 'sin^-1x+cos^-1x', '∫_0^1 x^2 dx=(1)/(k)', 'O_2', 'C_3H_8'. Consider math() (KaTeX) for the visible list text and keep plain() only for titles/descriptions/JSON-LD."]},
+      {"screen": "Question page answer summary", "issues": ["Summary marker '▸' sits tight against the text on desktop; minor."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/seo_pyq_api.py",
+    "/app/backend/tests/t1_seo_pyq_adversarial.py",
+    "/app/backend/tests/test_t1_seo_pyq_gate.py",
+    "/app/backend/tests/t1_seo_pyq_build_check.py",
+    "/app/backend/tests/t1_pyq_walk_adv.py",
+    "/app/backend/tests/t1_owner_card.py",
+    "/app/backend/tests/t1_preview_readonly.py",
+    "/app/backend/tests/t1_crumbs_probe.py",
+    "/root/p2/pyq_walk.py",
+    "/app/test_reports/pytest/t1_seo_pyq_gate.xml"
+  ],
+  "action_items": [
+    "gate(): hold questions whose official key is empty (and MCQ keys outside A-D) with reason 'key'",
+    "PyqPublic: intercept same-origin link clicks in the injected markup and use react-router navigate() so prev/next is in-app",
+    "Optional: render maths with KaTeX in the paper page question list; decide picture behaviour for already-built pages after the switch goes Off"
+  ],
+  "critical_code_review_comments": [
+    "seo_pyq.gate(): answer list built from keys without validating non-empty / A-D (see backend minor).",
+    "pyqMarkup.questionPage(): LETTERS.indexOf(k) is not guarded; a non-letter key gives position 0 and text = the raw key in JSON-LD.",
+    "prerender.js is not idempotent: re-running it on an already prerendered build throws 'index.html has no empty #root' (safe: logged, exit 0; normal builds always start from a fresh craco build).",
+    "prerender.js: when /api/guides answers 200 with 0 items nothing is logged (only the failure paths log) — fine, but the summary line '0 guides' is the only signal.",
+    "Unknown PYQ-shaped addresses (e.g. /jee-main/pyq/2025-apr-02-shift-1) are served as index.html with home canonical and no noindex until JS runs (guard skips the PYQ regex); with JS the canonical is removed and noindex added (verified). Acceptable soft-404 for crawlers without JS.",
+    "Production https://jeelive.ai/.well-known/assetlinks.json currently answers text/html (not yet deployed); the build output and preview are correct."
+  ],
+  "updated_files": [
+    "/app/backend/tests/t1_seo_pyq_adversarial.py",
+    "/app/backend/tests/test_t1_seo_pyq_gate.py",
+    "/app/backend/tests/t1_seo_pyq_build_check.py",
+    "/app/backend/tests/t1_pyq_walk_adv.py",
+    "/app/backend/tests/t1_owner_card.py",
+    "/app/backend/tests/t1_preview_readonly.py",
+    "/app/backend/tests/t1_crumbs_probe.py"
+  ],
+  "success_rate": {"backend": "99% (94/95: 32 E1 + 51 adversarial + 11/12 gate unit)", "frontend": "97% (253/256: build 164/164, E1 walk 37/37, adversarial walk 44/46, owner card 8/8, preview 2/2; the 2 fails are one finding)"},
+  "test_credentials": "No real credentials used. Bridge TEST owner from /tmp/seo_bridge.json (removed when the bridge stopped).",
+  "seed_data_creation": "Only the bridge's isolated DB tejas_isolated_book170_15e483a5 and the E1 suite's tejas_isolated_book170_7a91cbe5 — both dropped by their own code (verified absent). Preview DB not written (tejas_site_flags 'seo' still absent).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run order: (1) cd /app/backend && python tests/seo_pyq_api.py; (2) BRIDGE_PORT=8791 python tests/seo_pyq_bridge.py 2400 & (wait READY); (3) python3 /root/p2/pyq_static.py /root/p2/rffe/build 8792 8791 &; (4) rsync to /root/p2/rffe (see E1 note) and REACT_APP_BACKEND_URL=http://127.0.0.1:8792 yarn build there (~3 min, run in background); (5) python tests/t1_seo_pyq_build_check.py /root/p2/rffe/build /app/frontend/public; python tests/t1_seo_pyq_adversarial.py http://127.0.0.1:8791 (owner login needs Origin = preview URL and the Secure cookie sent by hand — handled); PLAYWRIGHT_BROWSERS_PATH=/pw-browsers python3 tests/t1_pyq_walk_adv.py http://127.0.0.1:8792 and tests/t1_owner_card.py; gate unit: python -m pytest tests/test_t1_seo_pyq_gate.py -o addopts='' -p no:cacheprovider. Stop with pkill -INT -f seo_pyq_bridge.py and pkill -f pyq_static.py. Not tested: dark mode of PYQ pages, real (non-fixture) Matched readings (preview has none).",
+  "rca of the issue": "Full reload on prev/next: PyqPublic renders p.inner via dangerouslySetInnerHTML; the <a href> elements are not react-router Links and no delegated click handler exists (the only document click listener, AppleRapidCard, handles Play Store links only), so the browser follows them natively. Empty-key gap: gate() builds keys = [q.answer] and filters blanks but never requires at least one valid key before returning the public question."
+}

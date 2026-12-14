@@ -1,0 +1,49 @@
+START 08:49:35: python -u tests/one_account259.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A the app signs a student up through the website door: 200, a student with an id, no PIN or hash in the answer, in the website envelope (data / error / meta.api_version)
+PASS A the session comes as two cookies (access, refresh), HttpOnly and Secure; there is no bearer token in the body
+PASS A the same number and PIN sign in on the website: the very same id; "who am I" says that id on both sides
+PASS A auth/session gives the same student on both sides
+PASS A no name chosen yet: "display_name" is in every answer that carries the student (sign-up, sign-in, auth/me, auth/session twice, auth/refresh) and is null, never left out
+PASS A signed out: auth/session answers 200 with user null; auth/me answers 401
+PASS B an account made on the website signs in to the app: the very same id
+PASS B the list remembers where each was made (app / web); both are in the ONE student list
+PASS C a second sign-up with a number that has an account is refused from either side (409, a plain sentence); still two accounts
+PASS C the number typed four ways (10 digits, +91, with a space, with a leading 0) is the same account
+PASS C another student's PIN does not open it (401)
+PASS D the name saved on the website (its spaces tidied) is the answer of the PUT and the name the app reads
+PASS D a name that breaks a rule (too short, a sign, a phone number, an official word, too long) is refused: 422 with one plain sentence in error.message; the name stays
+PASS D the name saved from the app is the name the website shows; the id is the same (the five refused tries were not counted)
+PASS D the name taken away on the website: the PUT answers display_name ""; the app and the website then read display_name null (the key stays in the answer)
+PASS D the fourth change of a day is refused: 429 "Naam din mein 3 baar hi badal sakta hai. Kal dobara try karo."; the name stays away
+PASS E the student starts a paper on the website
+PASS E the app opens the very same attempt: same id, same questions, same deadline
+PASS E "Start" pressed again in the app while it runs (no Origin, as the app server sends it): the same attempt, never a second one
+PASS E another student cannot open it (404)
+PASS E an answer saved in the app shows on the website and one saved on the website shows in the app
+PASS E submitted in the app: one result, the same on both sides (wrong -1, right +4, left 0 = 3 of 12)
+PASS E My Tests lists that one attempt on both sides
+PASS E Misfire: the wrong and the left question, under the id <attempt id>:<question id>, the same on both sides
+PASS E a right try in the app is seen on the website; "Samajh gaya" on the website moves it for the app too
+PASS F PIN changed in the app: 200, the same id, the app stays signed in
+PASS F the website session of before is ended (401); the old PIN is refused; the new PIN signs in on the website with the same id
+PASS G Forgot PIN on the website: the same id; the app session of before is ended; the app signs in with the new PIN, the same id
+PASS G after two PIN changes: the same one account, the same id, its paper still in My Tests
+PASS H the app renews its session (auth/refresh): 200, the same id, new cookies
+PASS H sign-out in the app ends that device only: the app is out (401, cannot renew); the website stays signed in
+PASS I a write that says it comes from another website is refused before the PIN is looked at (403 origin_denied); no session is made
+PASS I the same write with no Origin at all (how the app server sends it) is let in
+PASS J five wrong PINs from the app and one from the website are one count for that number: the sixth says 4 tries left
+PASS J the right PIN signs in and clears the count for both sides (the next wrong one says 9 tries left)
+PASS K AS BUILT TODAY: 60 sign-ups in a quarter of an hour that reach the website from ONE address pass; the 61st is refused (429, Retry-After), also when the app server names the phone's own address in front
+PASS K at that moment a browser at another address still signs up, and a right PIN through the app address still signs in (sign-in is not in this count)
+PASS K AS BUILT TODAY: 100 wrong PINs in a quarter of an hour from ONE address (any numbers) make that address wait: a RIGHT PIN through it is refused (429) for 15 minutes; a browser at another address signs in
+PASS at the end: each of the two numbers still has its one account with the id it was given at sign-up
+dropped tejas_isolated_book170_2e1ea880
+TOTAL 39 PASS 39 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

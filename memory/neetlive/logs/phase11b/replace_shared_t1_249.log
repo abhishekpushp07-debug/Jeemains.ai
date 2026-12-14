@@ -1,0 +1,37 @@
+START 16:05:40: python -u tests/replace_shared_t1_249.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles remain
+INFO mocks: ['Mock 1', 'Mock 2']
+PASS book has Mock 1 and Mock 2
+PASS M1 Q2 draft replace
+PASS M1 Q3 draft replace
+PASS M2 Q2 draft replace
+INFO record ids M1: ['9b56ab62-9959-5e82-997e-0269429c0d41', 'e6623ba9-17b9-5a17-b314-1412c7db9429'] M2: ['a112ddc4-e0f1-5127-8bb9-08ed21941c50']
+PASS P2 per-slot records: M1 Q2, M1 Q3, M2 Q2 all have different record ids
+PASS Mock 1 Live
+INFO machine sha Q2/Q3: 0cd27f8f80d3 1a28bc997129
+PASS P2 machine pictures remembered for M1 Q2 and Q3 (and differ)
+INFO P2 undo M1 Q2 while Q3 has the same picture: 200 {"data":{"ok":true,"message":"Solution picture 1: machine wali picture wapas aa gayi."},"error":null,"meta":{"api_version":"1","request_id":"20d13318-c0a1-48aa-88c4-299446ffad5a"}}
+PASS P2 Q3 (not undone) still shows the owner picture on the Live paper
+PASS P2 undo M1 Q2 succeeds (200) and Q2 gets ITS OWN machine picture back
+INFO undo M1 Q3: 200 {"data":{"ok":true,"message":"Solution picture 1: machine wali picture wapas aa gayi."},"error":null,"meta":{"api_version":"1","request_id":"5137c386-b7dd-4113-a821-4490d88d54d5"}}
+PASS P2 undo M1 Q3 succeeds (200) and Q3 gets ITS OWN machine picture back
+PASS P2 Q2 still its machine picture after Q3 undo
+PASS P2 Mock 1 has no replaced solution:0 entries left (badges gone)
+PASS P1 Mock 2 Draft replacement still shows the OWNER picture after Mock 1 undo
+PASS Mock 2 Live
+PASS P1 Mock 2 Live paper shows the OWNER picture for Q2 solution
+PASS MINOR part PUT after ready -> 409 and no part stored
+PASS P3 Live M2 Q2 replace 200
+PASS P3 Live M2 Q3 replace (same picture) 200
+PASS P3 Live paper: Q2 and Q3 both show the new picture (their own saved records)
+PASS P3 Q2/Q3 replacement records are separate
+PASS P3 undo Live M2 Q3 -> 200, Q3 back to its machine picture, Q2 keeps the new one
+PASS P3 undo Live M2 Q2 -> 200, Q2 back to ITS machine picture (not the Draft owner picture), Q3 unchanged
+PASS P3 Mock 1 Live paper unchanged by Mock 2 work
+dropped tejas_isolated_book170_38f154e7
+TOTAL 24 PASS 24 FAIL 0

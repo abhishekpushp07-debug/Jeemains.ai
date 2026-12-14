@@ -1,0 +1,32 @@
+{
+  "summary": "Phase 35 retest of the iteration_393 findings. K4 FIXED on the running preview server: with content_hold on, POST /api/admin/key-corrections/TEST_NEET_FIXTURE_MOCK_1 (invalid body) returned 503 in 0.06-0.08 s and studio publish returned 503 capability_held. With it off, the same body returned 422 in 0.07 s. The hold was left OFF (lifted). K1 FIXED: a same-answer pick on legacy questions Q1, Q2 and Q100 returned 422 'Koi key nahi badli'. The fixture stayed at version 1, with 0 tejas_score_versions and 0 tejas_set_versions. Picker 'Abhi:' wording FIXED ('sahi (A)', 'A / C sab sahi', 'paper se hataya hua'). The UI no longer hardcodes 720 → 716 ('maximum 4 kam ho jayega'). The backend warning is Hinglish and worked out on the new paper. score_changed now includes the maximum, so the student gets a key-change-note after a drop. Celebration banner is only PARTLY FIXED: score and maximum come from original_summary, but pct still comes from the corrected summary. The Original view shows '360 / 720 · 50.3%' (should be 50.0%), reproduced in the bridge UI at 390 px. Suites: publish_neet_iso35 32/32, p35_walk 'P35 WALK OK', test_t1_p35_preview + new test_t1_p35_k1k4 10/10, t1_p35_picker390 ran clean with no page errors and no sideways scroll.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/dream/celebration/{attempt} (tejas/dreams.py:55-77)", "issue": "pct = pct_of(a) reads a['summary'], which is the corrected one, while score and maximum come from original_summary. After a dropped question the banner shows '360 / 720 · 50.3%' instead of 50.0%. good, beat_best and best_before (p['summary']) also use the corrected numbers, so the Original-view celebration is not purely 'as submitted'. Fix: let pct_of take the summary used (original_summary or summary), and use it for pct, good, beat and best_before."},
+      {"endpoint": "POST /api/admin/key-corrections/{id} while held", "issue": "Returns 503 with the hold message and Retry-After, but error.code is 'http_503', not 'capability_held'. The route is held by require_capability (an HTTPException) rather than the ContentSafetyHold middleware ROUTES. Studio publish does return code 'capability_held'. Add the key-corrections route to safety.ROUTES (POST ^/api/admin/key-corrections/[^/]+/?$ → REGRADE/PUBLICATION) or map the HTTPException to the capability_held code, for one consistent contract."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ResultSparkle (Original view)", "issue": "The banner shows '360 / 720 · 50.3%': the percent is from the corrected 716 maximum (backend pct). Seen on the bridge at 390 px.", "selector": "[data-testid='result-sparkle-sub']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_t1_p35_k1k4.py", "/app/backend/tests/test_t1_p35_preview.py", "/app/backend/tests/t1_p35_picker390.py", "/app/backend/tests/publish_neet_iso35.py", "/app/test_reports/pytest/t1_p35_retest.xml"],
+  "action_items": [
+    "dreams.celebration: work out pct (and good/beat/best_before) from the same summary as score and maximum (original_summary when present).",
+    "Optional: make the held key-corrections response use error.code 'capability_held' (add it to safety.ROUTES or a custom error code)."
+  ],
+  "critical_code_review_comments": [
+    "exam_site.released_holds re-reads site.json by mtime. It works, but if mtime is unchanged within the filesystem's mtime resolution (two writes in the same tick) a toggle could be missed. That is very unlikely with the content_hold.py CLI.",
+    "corrections.save_key_corrections norm() now defaults disposition and accepted_answers correctly (K1 verified)."
+  ],
+  "updated_files": ["/app/backend/tests/test_t1_p35_k1k4.py (new)", "/app/backend/tests/test_t1_p35_preview.py (hold assertion: hold message rather than the code string)", "/app/backend/tests/t1_p35_picker390.py (+ sparkle banner capture)"],
+  "success_rate": {"backend": "95% (one minor celebration pct bug, one minor error-code inconsistency)", "frontend": "95%"},
+  "seed_data_creation": "None on preview. Only invalid or same-answer POSTs against TEST_NEET_FIXTURE_MOCK_1 (nothing written: version 1, 0 score/set versions). Bridge runs use throwaway isolated DBs (dropped).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "content_hold is OFF (lifted) on preview. Run t1_p35_picker390 with: BRIDGE_BOOKS=1 BRIDGE_LIVE=1 bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh backend/tests/t1_p35_picker390.py (path relative to /app). Preview pytest: python -m pytest tests/test_t1_p35_k1k4.py tests/test_t1_p35_preview.py -n 0. Known/not re-reported: subject card maximum after a drop (FIX_LIST Phase 49), old reds test_iter105/135/matched_iso246 (not re-run)."
+}

@@ -1,0 +1,161 @@
+START 13:52:58: python -m pytest -q -p no:cacheprovider tests/test_iter144_student_reset.py
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...F..FFFFFFFFFFFFF. [ 88%]
+.FFF.F.FF                                                                [100%]
+=================================== FAILURES ===================================
+_ TestPhaseWhitelist147.test_foreign_phase_rejected_before_get_cas_delete[aborted-valid_hash] _
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+self = <test_iter144_student_reset.TestPhaseWhitelist147 object at 0xf936f84387d0>
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'tejas_isolated_reset144')
+phase = 'aborted', with_hash = True
+
+    @pytest.mark.parametrize('with_hash', [True, False], ids=['valid_hash', 'no_hash'])
+    @pytest.mark.parametrize('phase', ['aborted', 'restored', 'cancelled', 'qa-arbitrary', 'Complete', 'applying ', ''])
+    def test_foreign_phase_rejected_before_get_cas_delete(self, db, phase, with_hash):
+>       seed(db); store = FakeStore(); receipt = do_prepare(db, store)
+        ^^^^^^^^
+
+tests/test_iter144_student_reset.py:977: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_iter144_student_reset.py:211: in seed
+    d.tejas_typecheck.insert_one({'_id': 'string-id', 'v': 1})
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/collection.py:875: in insert_one
+    self._insert_one(
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/collection.py:815: in _insert_one
+    self._database.client._retryable_write(
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:2099: in _retryable_write
+    return self._retry_with_session(retryable, func, s, bulk, operation, operation_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:1969: in _retry_with_session
+    return self._retry_internal(
+/root/.venv/lib/python3.11/site-packages/pymongo/_csot.py:126: in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:2022: in _retry_internal
+    ).run()
+      ^^^^^
+/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/mongo_client.py:2890: in run
+… (4381 lines cut) …
+db = Database(MongoClient(host=['localhost:27017'], document_class=dict, tz_aware=False, connect=True), 'tejas_isolated_reset144')
+binding = '19694e4db4ee7c32b2dde65e34c229a41de4bc9f17a6a4b8df48de070cff6124'
+owner_email = 'qa144-owner@example.test'
+put = <function main.<locals>.<lambda> at 0xfbd0cf1391c0>
+fetch = <function main.<locals>.<lambda> at 0xfbd0cf139120>
+writers_paused = True, include_unlinked = True
+
+    def prepare(db, binding, owner_email, put, fetch, *, writers_paused=False, include_unlinked=False):
+        require_offline(writers_paused)
+        owner = db.tejas_users.find_one({'email': owner_email.lower(), 'role': 'owner'})
+        if not owner:
+            raise RuntimeError('The configured owner account was not found. No data was changed.')
+        plan = build_plan(db, include_unlinked)
+        before = protected_fingerprint(db, plan)
+        reset_id = str(uuid.uuid4())
+        parts, collections = [], {}
+        for info in sorted(db.list_collections(), key=lambda row: row['name']):
+            name = info['name']
+            if name == RECEIPTS or name.startswith('system.'):
+                continue
+            metadata = {'options': info.get('options', {}), 'type': info.get('type', 'collection'),
+                        'indexes': list(db[name].list_indexes()), 'records': 0}
+            stream_hash = hashlib.sha256()
+            buffer, count = bytearray(), 0
+            for row in db[name].find({}).sort('_id', 1):
+                line = backup_encoded(row) + b'\n'
+                buffer.extend(line)
+                stream_hash.update(line)
+                metadata['records'] += 1
+                count += 1
+                if len(buffer) >= 8 * 1024 * 1024:
+                    part = upload_verified(gzip.compress(bytes(buffer), mtime=0), owner['id'], put, fetch)
+                    parts.append({**part, 'collection': name, 'records': count})
+                    buffer, count = bytearray(), 0
+            if count:
+                part = upload_verified(gzip.compress(bytes(buffer), mtime=0), owner['id'], put, fetch)
+                parts.append({**part, 'collection': name, 'records': count})
+            metadata['sha256'] = stream_hash.hexdigest()
+            collections[name] = metadata
+        if before != protected_fingerprint(db, plan) or digest(plan) != digest(build_plan(db, include_unlinked)):
+>           raise RuntimeError('Database changed during backup. Keep writers paused and prepare a fresh snapshot.')
+E           RuntimeError: Database changed during backup. Keep writers paused and prepare a fresh snapshot.
+
+tools/reset_student_data.py:152: RuntimeError
+--------------------------- Captured stdout teardown ---------------------------
+REAL_DB_COUNTS_UNCHANGED True
+=========================== short test summary info ============================
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[aborted-valid_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_handled_failure_releases_lease_immediate_resume
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_crashed_future_lease_blocks_until_expiry[prepared]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[aborted-no_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_crashed_future_lease_blocks_until_expiry[applying]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[restored-valid_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_nested_rival_resumer_blocked_and_lease_not_refreshed[prepared]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[restored-no_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_nested_rival_resumer_blocked_and_lease_not_refreshed[applying]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[cancelled-valid_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_threaded_parallel_resumers_single_writer[prepared]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[cancelled-no_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_threaded_parallel_resumers_single_writer[applying]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[qa-arbitrary-valid_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_lease_lost_mid_apply_stops_next_batch[expire]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[qa-arbitrary-no_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_lease_lost_mid_apply_stops_next_batch[steal]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[Complete-valid_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_lease_expired_before_final_check
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[Complete-no_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_foreign_phase_or_lost_cas_fails_before_deletion[cancelled_no_hash]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[applying -valid_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_foreign_phase_or_lost_cas_fails_before_deletion[restored_with_valid_hash]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[applying -no_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_foreign_phase_or_lost_cas_fails_before_deletion[aborted_with_valid_hash]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[-valid_hash]
+FAILED tests/test_iter144_student_reset.py::TestApplyLease::test_foreign_phase_or_lost_cas_fails_before_deletion[cas_rival_lease]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_foreign_phase_rejected_before_get_cas_delete[-no_hash]
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[part_bitflip]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_complete_replay_idempotent_no_side_effects
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[missing_part]
+FAILED tests/test_iter144_student_reset.py::TestPhaseWhitelist147::test_prepared_still_applies_after_whitelist
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[missing_manifest]
+FAILED tests/test_iter144_student_reset.py::TestDriftAfterPrepare::test_new_student_after_prepare_survives
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[count_tamper]
+FAILED tests/test_iter144_student_reset.py::TestDriftAfterPrepare::test_target_drift_blocks_apply[new_child_attempt]
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[plan_tamper]
+FAILED tests/test_iter144_student_reset.py::TestDriftAfterPrepare::test_target_drift_blocks_apply[new_session]
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[wrong_approval]
+FAILED tests/test_iter144_student_reset.py::TestDriftAfterPrepare::test_target_drift_blocks_apply[mutated_answers]
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[wrong_binding]
+FAILED tests/test_iter144_student_reset.py::TestDriftAfterPrepare::test_target_drift_blocks_apply[mutated_legacy_ledger]
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[wrong_owner_email]
+FAILED tests/test_iter144_student_reset.py::TestDriftAfterPrepare::test_target_drift_blocks_apply[promote_reviewer]
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[other_owner]
+FAILED tests/test_iter144_student_reset.py::TestDriftAfterPrepare::test_target_drift_blocks_apply[promote_owner]
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[manifest_db_name]
+FAILED tests/test_iter144_student_reset.py::TestDriftAfterPrepare::test_target_drift_blocks_apply[phone_promote]
+FAILED tests/test_iter144_student_reset.py::TestFailClosed::test_tamper_blocks_apply_without_deletion[unknown_reset_id]
+FAILED tests/test_iter144_student_reset.py::TestDriftAfterPrepare::test_target_drift_blocks_apply[unlinked_old_activity]
+FAILED tests/test_iter144_student_reset.py::TestManifestIntegrity::test_manifest_records_indexes
+FAILED tests/test_iter144_student_reset.py::TestGuards::test_writers_paused_required_both_actions
+FAILED tests/test_iter144_student_reset.py::TestManifestIntegrity::test_manifest_missing_part_for_targets_blocks[drop_part_reapproved]
+FAILED tests/test_iter144_student_reset.py::TestManifestIntegrity::test_manifest_missing_part_for_targets_blocks[drop_part_rehashed]
+FAILED tests/test_iter144_student_reset.py::TestGuards::test_change_during_backup_blocks_prepare[protected]
+FAILED tests/test_iter144_student_reset.py::TestManifestIntegrity::test_manifest_missing_part_for_targets_blocks[drop_part_and_meta_rehashed]
+FAILED tests/test_iter144_student_reset.py::TestApplyConcurrency::test_partial_crash_then_resume_idempotent
+FAILED tests/test_iter144_student_reset.py::TestManifestIntegrity::test_manifest_missing_part_for_targets_blocks[target_digest_wrong]
+FAILED tests/test_iter144_student_reset.py::TestApplyConcurrency::test_cas_lost_race_refuses
+FAILED tests/test_iter144_student_reset.py::TestManifestIntegrity::test_manifest_missing_part_for_targets_blocks[target_missing_from_part]
+FAILED tests/test_iter144_student_reset.py::TestApplyConcurrency::test_non_target_mutation_during_apply_detected
+FAILED tests/test_iter144_student_reset.py::TestManifestIntegrity::test_manifest_missing_part_for_targets_blocks[duplicate_part]
+FAILED tests/test_iter144_student_reset.py::TestApplyConcurrency::test_protected_change_between_prepare_and_resume_blocks
+FAILED tests/test_iter144_student_reset.py::TestManifestIntegrity::test_manifest_missing_part_for_targets_blocks[collection_count_wrong]
+FAILED tests/test_iter144_student_reset.py::TestScopeProtection::test_owner_row_sharing_orphan_attempt_id_is_protected
+FAILED tests/test_iter144_student_reset.py::TestManifestIntegrity::test_manifest_missing_part_for_targets_blocks[collection_sha_wrong]
+FAILED tests/test_iter144_student_reset.py::TestScopeProtection::test_all_staff_and_phone_staff_rows_sharing_orphan_id_byte_identical
+FAILED tests/test_iter144_student_reset.py::TestScopeProtection::test_unlinked_personal_jobs_captured_shared_ai_retained
+FAILED tests/test_iter144_student_reset.py::TestFullFlowAndRestore::test_prepare_backup_restore_apply_end_to_end
+FAILED tests/test_iter144_student_reset.py::TestScopeProtection::test_legacy_phone_profile_without_role_is_not_targeted
+FAILED tests/test_iter144_student_reset.py::TestJobsKindFilter147::test_shared_jobs_referencing_student_or_orphan_attempt_survive
+FAILED tests/test_iter144_student_reset.py::test_cli_adapter_wiring_prepare_and_apply
+72 failed, 9 passed in 6.45s

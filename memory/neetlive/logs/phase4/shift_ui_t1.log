@@ -1,0 +1,31 @@
+START 11:22:57: bash tests/runners/shift_ui_t1.sh
+
+===== bridge279.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_f6ec9ef7
+TEST DB KEPT: tejas_isolated_book170_f6ec9ef7
+
+===== ui279t1.log =====
+PASS desk: non-xlsx file refused in dialog (toast, no dry box)
+PASS desk: S2 (75 q) dry run: 5 rows, 70 without row Medium
+PASS desk: Chhodo hides the dry box, no POST without dry, dialog stays open
+PASS desk: Escape closes; S2 row still has no level line
+   failed calls: [(422, '/admin/shift-papers/TEST_S2/level-sheet?dry=true')] | console: ['Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)']
+PASS desk: no server error
+PASS mob Master list (before): no horizontal overflow
+PASS mob: non-xlsx file refused in dialog (toast, no dry box)
+PASS mob: S2 (75 q) dry run: 5 rows, 70 without row Medium
+PASS mob dialog dry run (S2): no horizontal overflow
+PASS mob: Chhodo hides the dry box, no POST without dry, dialog stays open
+PASS mob: Escape closes; S2 row still has no level line
+   failed calls: [(422, '/admin/shift-papers/TEST_S2/level-sheet?dry=true')] | console: ['Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)']
+PASS mob: no server error
+PASS mob student: NTA paper page says real 2027 paper; shows 180 min
+PASS mob student paper page: no horizontal overflow
+TOTAL 14 PASS 14 FAIL 0
+UI exit 0
+UIDONE 11:23:13 bridge alive: no

@@ -1,0 +1,41 @@
+START 10:08:00: python -u tests/yaad_night1b4.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS never brought in by the owner: the night refresh does nothing (Yaad never starts by itself)
+PASS setup: Yaad brought in, one card read
+PASS outside the night window (2:10 AM): nothing happens
+PASS outside the night window (5:05 AM): nothing happens
+PASS outside the night window (2 PM): nothing happens
+PASS ... and nothing changed
+PASS 2:35 AM India time: the refresh runs
+PASS one card added: the newly published question
+PASS questions only in the TEST and deleted sets leave matching (no places, marked gone)
+PASS ... kept as records, never deleted
+PASS no reading lost: the card read before is still read
+PASS the refresh made no AI call
+PASS a second run the same night (2:50 AM) does nothing
+PASS next night: four upkeep runs at once (two servers) give exactly one refresh
+Yaad nightly refresh
+Traceback (most recent call last):
+  File "/app/backend/tejas/yaad_sync.py", line 151, in nightly
+    await sync()
+  File "/app/backend/tests/yaad_night1b4.py", line 75, in broken
+    raise RuntimeError('TEST: sync broken')
+RuntimeError: TEST: sync broken
+PASS the refresh fails one night: it says so, never raises
+PASS ... and the next upkeep run of that night tries again
+PASS the 15-minute upkeep starts the night refresh beside its run
+Task exception was never retrieved
+future: <Task finished name='Task-17' coro=<run_later.<locals>.go() done, defined at /app/backend/tejas/jobs.py:279> exception=RuntimeError('TEST: nightly broken')>
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 281, in go
+    await fn(*args)
+  File "/app/backend/tests/yaad_night1b4.py", line 96, in bad
+    raise RuntimeError('TEST: nightly broken')
+RuntimeError: TEST: nightly broken
+PASS fenced: a broken night refresh does not stop the upkeep (its record is written)
+PASS no real DB handle touched
+TOTAL 19 PASS 19 FAIL 0

@@ -1,0 +1,58 @@
+START 15:55:23: python -u tests/guides_iso.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no tejas handle left on the real DB
+PASS guides collection is on the test DB
+PASS empty public list
+PASS empty sitemap is xml without urls
+PASS signed out cannot save
+PASS signed out cannot list the desk
+PASS signed out cannot publish
+PASS reviewer cannot save
+PASS reviewer cannot list the desk
+PASS reviewer cannot publish
+PASS nothing saved by refused callers
+PASS no "# heading" -> 422 with the fix
+PASS heading only -> 422 asks for a paragraph
+PASS owner saves a draft
+PASS a draft is not public
+PASS desk lists the draft
+PASS bold kept as a bold segment
+PASS site link kept
+PASS https link kept
+PASS javascript: link becomes plain text
+PASS <script> stays text, never markup
+PASS practice keeps only the safe link
+PASS meta: description, title, kicker
+PASS blocks: p, h2, ul(2), ol(2), p
+PASS owner publishes
+PASS published guide is public with blocks, no source
+PASS public list: 1, cards without blocks
+PASS full list carries blocks + practice for the build
+PASS sitemap lists /guides and the guide
+PASS publish-on-save
+PASS two public, newest first
+PASS "more" links the other guide
+PASS same slug again updates and stays published
+PASS public sees the update at once
+PASS unpublish
+PASS unpublished guide leaves the site
+PASS ...and the sitemap
+PASS hide
+PASS hidden guide is gone from the site
+PASS hidden guide leaves the desk
+PASS hide keeps the record (deleted_at)
+PASS saving a hidden slug again brings it back as a draft
+PASS hide unknown -> 404
+PASS bad slug -> 422/404
+PASS over 160 KB refused
+PASS Word file -> article text
+PASS Word text saves
+PASS broken Word file -> 422
+PASS reviewer cannot read Word files here
+audit rows -1
+dropped tejas_isolated_book170_4ef07b06
+TOTAL PASS 49 FAIL 0

@@ -1,0 +1,39 @@
+START 08:49:52: python -u tests/picture_aits241.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS setup: a test series of its own exam, shown to students
+PASS A. a healthy PDF mock given a day: its paper is built for that day, as before
+PASS A. every picture was proven before the paper was made; each was sent once
+PASS A. Master: the day shows the built paper; nothing is called stuck
+PASS B. given a day while Supabase keeps none of its pictures: no paper is made; the mock keeps its day and is not held
+PASS B. the PDF says "Atki hai": which mock, how many pictures, what happens next
+PASS B. every picture was saved once more exactly once (two sends each)
+PASS B. its job tries again by itself in 15 minutes and kept all its tries
+PASS B. Supabase is NOT rested for everyone
+PASS B. Master: the day's row names the waiting paper and carries the reason
+PASS B. Master: the day that already has its paper is unchanged
+PASS B. Uploads on the series page: the PDF is listed as stuck, about the proof, with Dobara chalao
+PASS B. a student sees no paper on that day and nothing about the wait
+PASS B. a visitor sees no paper on that day and nothing about the wait
+PASS B. Badge: not green; it says the pictures were not proven; Supabase itself shows working
+PASS B. another PDF's day is built meanwhile (the queue is not blocked)
+PASS B. Dobara chalao while it still happens: stuck again, the day is kept, "since" kept
+PASS B. Supabase keeps the pictures now + Dobara chalao: the paper is built for the day it was given
+PASS B. every picture is in Supabase with its noted size and fingerprint; each was sent once in this try
+PASS B. the screens no longer call anything stuck: the day shows the built paper
+PASS B. a student still cannot open it before its day
+PASS C. setup: a mock that waits for its pictures, with a day
+PASS C. its day opened while it waited: no paper is made late; the mock loses its day and waits for a new one
+PASS C. no picture of it was sent again
+PASS C. nothing is called stuck any more: the day is empty, the PDF does not wait, the badge counts no stuck file
+PASS C. the mock is back in the list of papers without a day
+dropped tejas_isolated_book170_6c04aa0f
+TOTAL 26 PASS 26 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+One file is stuck (kind=book_step, job=book_step-fc98f457-f228-5d2d-992a-62425265bcb8:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+One file is stuck (kind=book_step, job=book_step-fc98f457-f228-5d2d-992a-62425265bcb8:11, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+One file is stuck (kind=book_step, job=book_step-86aa6ec0-1e9a-5e07-9bd5-f29c5a0b91ca:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili

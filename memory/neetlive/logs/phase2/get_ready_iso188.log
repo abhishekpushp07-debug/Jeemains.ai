@@ -1,0 +1,105 @@
+START 08:47:33: python -u tests/get_ready_iso188.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS preflight still 200 and fast
+PASS start get_ready without preflight/device_checked 200
+PASS ready_until = started_at + 60
+PASS deadline = ready_until + minutes*60
+PASS attempt view exposes ready_until
+PASS same start_key -> same attempt
+PASS begin other user 404
+PASS begin 200 sets ready_until=now, deadline=now+600
+PASS second begin no-op same values
+PASS begin persisted
+PASS no get_ready: no ready_until, deadline=start+600
+PASS begin on attempt without ready_until no-op
+PASS practice series-rank unavailable
+PASS My Tests status=embargoed -> 422
+PASS begin on completed attempt does not change
+PASS live window cut: lead ~ end - minutes*60 - start (~20 s)
+PASS live cut deadline capped by competition_end
+PASS regular live: results embargoed + score_released + summary
+PASS regular live series-rank unavailable
+PASS regular live retry locked before end
+PASS live window shorter than paper: no ready_until
+PASS book-mock set built
+PASS book set start get_ready
+PASS pack 200 octet-stream no-store
+PASS pack total == q_refs count in paper order
+PASS pack body length exact
+PASS pack images are PNG
+PASS each pack image == single asset bytes
+PASS offset=1 limit=1 returns 2nd item
+PASS limit 17 -> 422
+PASS pack other user 404
+PASS offset beyond end -> empty items
+pack took 0.0 items 3
+PASS pack after submit: review pictures for the picture pilot (everyone by default), else 409
+PASS series s1 start series_live with ready
+PASS series ready lead 60 (window long)
+PASS series s2 start series_live with ready
+PASS series s3 start series_live with ready
+PASS INFO series solution asset (text paper)
+PASS series_live results full right after submit (not embargoed)
+PASS series s1 score 12
+PASS series-rank sealed release_at=competition_end before close
+PASS series-rank other user 404
+PASS series retry not sealed after submit (200 or no-wrong 400, never 403)
+PASS My Tests series item status completed with score (not embargoed)
+PASS after close: s1 rank 1 of 3
+PASS after close: ties share rank 2 (s2, s3)
+PASS top_percent = 100*rank/total
+PASS preflight still 200 and fast 
+PASS start get_ready without preflight/device_checked 200 
+PASS ready_until = started_at + 60 
+PASS deadline = ready_until + minutes*60 
+PASS attempt view exposes ready_until 
+PASS same start_key -> same attempt 
+PASS begin other user 404 
+PASS begin 200 sets ready_until=now, deadline=now+600 
+PASS second begin no-op same values 
+PASS begin persisted 
+PASS no get_ready: no ready_until, deadline=start+600 
+PASS begin on attempt without ready_until no-op 
+PASS practice series-rank unavailable 
+PASS My Tests status=embargoed -> 422 
+PASS begin on completed attempt does not change 
+PASS live window cut: lead ~ end - minutes*60 - start (~20 s) 
+PASS live cut deadline capped by competition_end 
+PASS regular live: results embargoed + score_released + summary 
+PASS regular live series-rank unavailable 
+PASS regular live retry locked before end 
+PASS live window shorter than paper: no ready_until 
+PASS book-mock set built 
+PASS book set start get_ready 
+PASS pack 200 octet-stream no-store 
+PASS pack total == q_refs count in paper order 
+PASS pack body length exact 
+PASS pack images are PNG 
+PASS each pack image == single asset bytes 
+PASS offset=1 limit=1 returns 2nd item 
+PASS limit 17 -> 422 
+PASS pack other user 404 
+PASS offset beyond end -> empty items 
+PASS pack after submit: review pictures for the picture pilot (everyone by default), else 409 
+PASS series s1 start series_live with ready 
+PASS series ready lead 60 (window long) 
+PASS series s2 start series_live with ready 
+PASS series s3 start series_live with ready 
+PASS INFO series solution asset (text paper) 
+PASS series_live results full right after submit (not embargoed) 
+PASS series s1 score 12 
+PASS series-rank sealed release_at=competition_end before close 
+PASS series-rank other user 404 
+PASS series retry not sealed after submit (200 or no-wrong 400, never 403) 
+PASS My Tests series item status completed with score (not embargoed) 
+PASS after close: s1 rank 1 of 3 
+PASS after close: ties share rank 2 (s2, s3) 
+PASS top_percent = 100*rank/total 
+TOTAL 47 PASS 47 FAIL 0
+dropped tejas_isolated_book170_5bf19344
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

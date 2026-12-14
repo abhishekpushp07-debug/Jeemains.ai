@@ -1,0 +1,29 @@
+{
+  "request": "GET /api/attempts/b51701cf-47c4-42cd-a7d6-1431f6632329/status",
+  "body": null,
+  "status": 200,
+  "response": {
+    "data": {
+      "id": "b51701cf-47c4-42cd-a7d6-1431f6632329",
+      "status": "active",
+      "deadline": 1796821689.489,
+      "server_now": 1796820609.651,
+      "receipt": null,
+      "submitted_at": null,
+      "grading_status": null,
+      "sealed_seq": null,
+      "solution_open": {
+        "question_id": "84af7e60-759d-583d-938f-fb1742a80768",
+        "until": 1796821209.594,
+        "paper_left": 479.8949999809265,
+        "ends_paper": false
+      }
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "e55197ca-d673-406f-9df7-5b370ba2b204"
+    }
+  },
+  "note": "The light clock call: use it on foreground resume and before an automatic submit."
+}

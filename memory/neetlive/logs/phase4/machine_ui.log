@@ -1,0 +1,75 @@
+START 10:56:09: bash tests/runners/machine_ui.sh
+
+===== bridge280.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_b1f10b0f
+dropped tejas_isolated_book170_b1f10b0f
+
+===== ui271.log =====
+PASS desk: owner page "Level aur Tags": five rows, both switches Off
+PASS desk: Off: the Difficulty table is the old one (Moderate 13), no four levels
+PASS desk: Off: Score Potential's risk step says "Tough"
+PASS desk: the owner turns Chapter-wise On
+PASS desk: On: four rows Easy 2, Medium 7, Hard 2, Extremely hard 2; "8 sawaal: sawaal ke card se"
+PASS desk: On: the Difficulty section says no Moderate and no Tough
+PASS desk: On: Score Potential's risk step says "Hard aur Extremely hard", not "Tough"
+PASS desk: On: Qs by Qs shows Q7 as Extremely hard
+PASS desk: On: Compare's "Difficulty par Accuracy" has the four levels
+PASS desk: Off again: the old table is back
+   failed calls: [(404, '/question-tags/TEST_C2')] | console: ['Failed to load resource: the server responded with a status of 404 (Not Found)']
+PASS desk: no failed call for the analysis or the switch, and no server error anywhere
+PASS mob: owner page "Level aur Tags": five rows, both switches Off
+PASS mob owner page: no horizontal overflow
+PASS mob: Off: the Difficulty table is the old one (Moderate 13), no four levels
+PASS mob: Off: Score Potential's risk step says "Tough"
+PASS mob: the owner turns Chapter-wise On
+PASS mob: On: four rows Easy 2, Medium 7, Hard 2, Extremely hard 2; "8 sawaal: sawaal ke card se"
+PASS mob: On: the Difficulty section says no Moderate and no Tough
+PASS mob Difficulty On: no horizontal overflow
+PASS mob: On: Score Potential's risk step says "Hard aur Extremely hard", not "Tough"
+PASS mob: On: Qs by Qs shows Q7 as Extremely hard
+PASS mob Qs by Qs On: no horizontal overflow
+PASS mob: On: Compare's "Difficulty par Accuracy" has the four levels
+PASS mob: Off again: the old table is back
+   failed calls: [(404, '/question-tags/TEST_C2')] | console: ['Failed to load resource: the server responded with a status of 404 (Not Found)']
+PASS mob: no failed call for the analysis or the switch, and no server error anywhere
+TOTAL 25 PASS 25 FAIL 0
+UI exit 0
+UIDONE 10:56:08 bridge alive: no
+
+===== ui280.log =====
+PASS desk mocks: tile 1 shows "pairs / questions (share%)", its average and its bar
+PASS desk mocks: 50 tiles; the rule line names the bar and its steps
+PASS desk mocks: the two-chapter note
+PASS desk mocks: every shift "75 mein se 52 sawaal AITS mein mile"
+PASS desk mocks: mock 1 opened lists its named pairs, highest first
+PASS desk mocks: "Excel report" downloads Matched_report.xlsx
+PASS desk jaanch: the total and the order of the table
+PASS desk jaanch: filter mock 2
+PASS desk jaanch: filter 40% or more
+PASS desk jaanch: "Pass" marks the row
+PASS desk jaanch: "Hatao" takes the pair out of the count
+PASS desk jaanch: the removed list shows it, "Hatayi"
+PASS desk jaanch: "Wapas kholo" brings it back
+PASS desk jaanch: back in the table, open
+PASS desk jaanch: "40% se upar sab pass" asks once, then passes every open pair at 40% or more
+PASS desk dekho: both questions, the 7 fields with points, the second AI
+PASS desk khud jodo: real questions without a pair
+PASS desk khud jodo: another subject is refused, in words
+PASS desk khud jodo: the pair is made and the question leaves this list (the card's old tags pair, if any, is freed)
+PASS desk khud jodo: in the table, passed, made by the owner
+PASS desk: Rehearsal and Abhyaas are no longer in the Matched menu (5 Dec: 2025 / 2026 PYQs are database only)
+PASS desk settings: bar 60; extra check and second checker Off
+PASS desk: no console errors / failed API calls (the refused "Khud jodo" aside)
+desk bad [(422, '/admin/matched/review/hand')] logs ['Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)']
+PASS mob mocks: no horizontal overflow (a mock open)
+PASS mob jaanch: no horizontal overflow
+PASS mob dekho: the pair fits the screen
+PASS mob: no console errors / failed API calls
+TOTAL 27 PASS 27 FAIL 0
+UI exit 0
+UIDONE 10:56:31 bridge alive: no

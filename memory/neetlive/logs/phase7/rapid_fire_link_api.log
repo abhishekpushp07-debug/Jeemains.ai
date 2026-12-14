@@ -1,0 +1,27 @@
+START 13:31:37: python -u tests/rapid_fire_link_api.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+FAIL visitor: back to Rapid Fire as a guest, state kept, no code :: 
+FAIL visitor + prompt=login: the normal sign-in first, then /rapid-fire/continue with the same three values :: 
+FAIL visitor + prompt=signup: the normal sign-up first :: 
+FAIL refused (400): another return address :: (503, None)
+FAIL refused (400): a return address with a query :: (503, None)
+FAIL refused (400): a short state :: (503, None)
+FAIL refused (400): a bad challenge :: (503, None)
+FAIL refused (422): an unknown prompt :: 
+FAIL student: back to Rapid Fire with a one-time code and the state :: 
+PASS nothing personal in the address (no number, no name, no session)
+PASS the redirect is never stored
+Traceback (most recent call last):
+  File "/app/backend/tests/rapid_fire_link_api.py", line 272, in run
+    await main()
+  File "/app/backend/tests/rapid_fire_link_api.py", line 125, in main
+    r1 = await server(k).post('/api/rapid-fire/exchange', json={'code': q['code'], 'verifier': v, 'return_to': RET})
+                                                                        ~^^^^^^^^
+KeyError: 'code'
+FAIL completed without exception :: KeyError('code')
+dropped tejas_isolated_book170_83b94d48
+TOTAL 12 PASS 2 FAIL 10

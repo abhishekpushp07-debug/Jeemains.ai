@@ -1,0 +1,57 @@
+{
+  "summary": "Pocket B (Picture badlo) tested. I only used isolated DBs: no preview or customer DB, no owner account, no paid AI. Backend replace_iso300 passed 46/46. My extra edge probe tests/replace_edges_t1_300.py passed 8/9 and found 1 real bug: undoing a replacement made while the mock was a Draft, after the mock has gone Live, says 'machine wali picture wapas aa gayi' but students keep the owner picture. Pocket A regressions: solution_head300 13/13, book_reader_regressions178 29/29, solution_reread_iso300 20/20. book_publishing_iso170 and book_publishing_ext170 crash at their first upload with 422 'Choose the exam and mock type this upload belongs to.' Their fixture uploads without a section_id, which has been required since commit 882f9b4 (2026-11-15), so this was already broken before this pocket. Not a regression, but those two suites give no regression coverage now. UI, using the isolated bridge cut_bridge210 and the new tests/ui_replace300_t1.py: Draft desktop 32/34 (PDF upload with page nav, PNG upload, mouse crop, whole page, preview and compare, save, toast, badge, cut preview and Proof view show the replaced-piece img, undo). Draft mobile 390x844 17/18 (finger crop works, dialog fits). Reviewer sees no Picture badlo. Live 15/19: the Live warning shows, save switches the picture, and the already-submitted student's results show a different solution picture. After undo they get the machine picture again. Each run's misses: the badge does not show in the open card after save (UX issue below). On Live: the question-tags 404 (expected when no tags exist) and one 401, probably an expired bridge token. No horizontal overflow on 1920x800 or 390x844. Pocket A follow-ups: Dobara padho is disabled in received/reading/uploading. The confirm heading is now readable, but the explanation <p> in light theme is still #5E5E69 on #14141c (2.86:1). ui_reread300 passed 19/19.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/admin/books/{id}/mocks/{mid}/replace/undo", "issue": "Steps: replace a picture while the mock is a Draft, go Live, then press 'Machine wala wapas'. The entry has no 'live' list, so undo() only removes mock.replaced[slot][target] and returns 200 'machine wali picture wapas aa gayi'. The Live set still points s_refs/c_refs at the owner's replacement file, so students keep the owner picture and the badge disappears. Reproduced in tests/replace_edges_t1_300.py (EDGE1). Fix: on a frozen mock, for an entry without 'live', either switch the set ref back or switch the file bytes in place like switch_live does, or refuse with 409 and a clear message.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST .../replace (Live)", "issue": "switch_live() writes the tejas_files row before save_mock(). If save_mock fails (lock token lost), students already see the new picture but mock.replaced has no entry, so the UI cannot undo it. Consider recording the entry first or rolling back on failure."},
+      {"endpoint": "tejas_book_replace_parts", "issue": "Upload parts (up to 20 MB each source) are stored in Mongo and never cleaned up. Add a TTL or cleanup."},
+      {"endpoint": "tests/book_publishing_iso170.py, tests/book_publishing_ext170.py", "issue": "These were already broken: the fixture upload has no section_id, so 422 'Choose the exam and mock type...' on the first upload. They run only 11 and 7 checks before stopping. The fixtures need a section (replace_iso300 already passes section_id=sec)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AllQuestions + ReplaceParts", "issue": "After Replace or undo, the open card does not update: no 'Badli hui' badge or undo button. AllQuestions.saved() then closes the row at 4 s and again at 11 s (made for the fix-save re-check). The owner has to reopen the question to see the badge, and if they reopen within 11 s it closes again. The card also keeps the old revision until the reload, so a second action within 4 s gets 409. Suggest reloading at once without setOpen(null) for replace/undo.", "selector": "[data-testid='held-q-<n>-replace-badge-<target>']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Book workspace confirm card (.book-confirm), light theme", "issues": ["The h2 is now white (fixed), but the explanation <p> is still rgb(94,94,105) on #14141c, contrast 2.86:1. Add e.g. .book-confirm p{color:#c9c9d6}."]},
+      {"screen": "Fix screen on a Live mock", "issues": ["The 'all-questions-frozen' note still says 'Badalne se pehle iska naya sudhaara hua version banao', while Picture badlo now switches pictures directly on Live. The wording contradicts that."]},
+      {"screen": "Replace dialog compare (piece target)", "issues": ["For a piece that has not been replaced, 'Abhi' shows only a text note instead of the current piece picture, so the owner cannot compare side by side."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/replace_iso300.py",
+    "/app/backend/tests/replace_edges_t1_300.py",
+    "/app/backend/tests/ui_replace300_t1.py",
+    "/app/backend/tests/ui_reread_followup_t1.py",
+    "/app/backend/tests/ui_reread300.py",
+    "/root/p2/replace_t1.log",
+    "/root/p2/regr_t1.log"
+  ],
+  "action_items": [
+    "HIGH: fix undo of a Draft-time replacement after the mock went Live (students keep the owner picture while the UI says it is restored). Re-run tests/replace_edges_t1_300.py and expect 9/9.",
+    "MEDIUM: after replace/undo, refresh the open question card in place: show the badge and undo button, and do not collapse the row at 4 s and 11 s.",
+    "LOW: .book-confirm p contrast in light theme.",
+    "LOW: update the 'all-questions-frozen' Live note wording now that Picture badlo works on Live.",
+    "LOW: give the book_publishing_iso170 and book_publishing_ext170 fixtures a section_id so they give regression coverage again."
+  ],
+  "critical_code_review_comments": [
+    "book_replace.undo(): for a frozen mock, an entry without 'live' (made while Draft) does nothing on the Live paper (see the HIGH bug).",
+    "switch_live() then save_mock(): the order can leave a switched file with no record if save_mock fails.",
+    "only_here() looks only in tejas_sets. Any other collection that references file ids (e.g. question bank copies) is not checked.",
+    "Replace sources are cached on disk per pod (12 newest) and rebuilt from Mongo parts. Fine, but the parts are never deleted."
+  ],
+  "updated_files": [
+    "/app/backend/tests/replace_edges_t1_300.py (new)",
+    "/app/backend/tests/ui_replace300_t1.py (new)",
+    "/app/backend/tests/ui_reread_followup_t1.py (new)"
+  ],
+  "success_rate": {"backend": "replace_iso300 100% (46/46); edge probe 89% (8/9, 1 real bug); Pocket A regressions 100%; iso170/ext170 fixtures were already broken", "frontend": "about 90%: core flows all work; misses are the in-place badge UX (every flow), the Live tags 404 + one 401, and light-theme confirm p contrast"},
+  "seed_data_creation": "None in the preview DB. Isolated tejas_isolated_* DBs were created and dropped by the suites and the bridge.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend: cd /app/backend && timeout 900 bash tests/runners/solo.sh python -u tests/replace_iso300.py (46), then bash tests/runners/solo.sh python -u tests/replace_edges_t1_300.py (EDGE1 should pass after the fix). UI: start the bridge with BRIDGE_OUT=/root/p2/uibridge210 setsid nohup python -u tests/cut_bridge210.py 1800 ... (about 100 s to READY), then BRIDGE_OUT=/root/p2/uibridge210 python tests/ui_replace300_t1.py draft mob reviewer live. Each run tidies up after itself by undoing first. Questions are opened on ?all=1 via [data-testid^=all-q-toggle-]. The test waits out the 4 s/11 s auto-collapse with reopen(). Once the UX fix lands, the 'badge appears ... right after save' check should pass. Target testids are lowercase (piece-a, solution-0); replaced-piece-<n>-<A|q> uses uppercase letters. The cut preview is inside cut-q-<n>-toggle. Student check: results page /results/<done_attempt>?view=solutions, hash the img inside solution-content-1. Stop the bridge with kill -INT.",
+  "rca of the issue": "EDGE1: replace() puts entry['live'] only when frozen(mock) at save time. swap_in() at publish copies the Draft replacement file_id into the Live set refs. undo() restores only items in entry['live'] and pops the entry, so a Draft-time replacement that was published is never reverted on the Live set. Repro: tests/replace_edges_t1_300.py steps 1 to 3. Fix: in undo(), when frozen(mock) and the entry has no 'live', treat the Live ref's file (the owner file) as switchable and point it back to the machine bytes (the machine crop/piece file from the mock's machine data), or refuse with 409."
+}

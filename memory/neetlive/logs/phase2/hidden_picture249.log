@@ -1,0 +1,24 @@
+START 08:47:54: python -u tests/hidden_picture249.py
+PASS shown: the made-up page is what its name says (the picture shows)
+PASS hidden_far: the made-up page is what its name says (the picture shows nothing)
+PASS hidden_flat: the made-up page is what its name says (the picture shows nothing)
+PASS hidden_apart: the made-up page is what its name says (the picture shows nothing)
+PASS half: the made-up page is what its name says (the picture shows)
+PASS every made-up page is read without an error
+PASS a picture that shows is counted, at the place it is put
+PASS a picture that shows in part is counted, at the place it is put
+PASS hidden_far: a picture hidden completely is not counted
+PASS hidden_far: the question is read whole and is not held
+PASS hidden_far: the same page with the hidden picture counted (as it was) is held, so this check can see the fault
+PASS hidden_flat: a picture hidden completely is not counted
+PASS hidden_flat: the question is read whole and is not held
+PASS hidden_flat: the same page with the hidden picture counted (as it was) is held, so this check can see the fault
+PASS hidden_apart: a picture hidden completely is not counted
+PASS hidden_apart: the question is read whole and is not held
+PASS hidden_apart: the same page with the hidden picture counted (as it was) is held, so this check can see the fault
+PASS a picture that really runs past the question box still holds the question
+PASS the words and the drawn lines of the page are read the same with or without the hidden picture
+NOT RUN: the owner's book (Mocks 26-50) is not on this machine; its page 2938 was not read
+TOTAL 19 PASS 19 FAIL 0
+
+--- stderr ---

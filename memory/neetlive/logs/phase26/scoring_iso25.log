@@ -1,0 +1,68 @@
+START 06:05:51: python -u tests/scoring_iso25.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS REQ-229 engine right: 720 / 720 (oracle 720)
+PASS REQ-229 engine right: subjects sum to the total and match the oracle
+PASS REQ-229 engine wrong: -180 / 720 (oracle -180)
+PASS REQ-229 engine wrong: subjects sum to the total and match the oracle
+PASS REQ-229 engine blank: 0 / 720 (oracle 0)
+PASS REQ-229 engine blank: subjects sum to the total and match the oracle
+PASS REQ-229 engine mixed: 180 / 720 (oracle 180)
+PASS REQ-229 engine mixed: subjects sum to the total and match the oracle
+PASS REQ-230 engine bonus_all (right): +4 on it, blank included; maximum 720
+PASS REQ-230 engine bonus_all (wrong): +4 on it, blank included; maximum 720
+PASS REQ-230 engine bonus_all (blank): +4 on it, blank included; maximum 720
+PASS REQ-230 engine bonus_all (mixed): +4 on it, blank included; maximum 720
+PASS REQ-231 engine multiple_accepted: two keys answer C → 4; all four answer A → 4
+PASS REQ-231 engine multiple_accepted: two keys answer D → 4; all four answer D → 4
+PASS REQ-231 engine multiple_accepted: two keys answer None → 0; all four answer None → 0
+PASS REQ-231 engine multiple_accepted: an option outside the accepted keys → −1
+PASS REQ-232 engine: an unknown policy raises PolicyError naming the question (no score)
+PASS REQ-232 engine: multiple_accepted with no keys is a PolicyError naming Q7
+PASS REQ-235 engine: `dropped` shrinks the maximum to 716 (why NEET must use bonus_all)
+PASS JRN-207 API right: saves ok, submit ok, 720 / 720
+PASS JRN-207 API right: subject totals match the oracle and add up
+PASS JRN-207 API wrong: saves ok, submit ok, -180 / 720
+PASS JRN-207 API wrong: subject totals match the oracle and add up
+PASS JRN-207 API blank: saves ok, submit ok, 0 / 720
+PASS JRN-207 API blank: subject totals match the oracle and add up
+PASS JRN-207 API mixed: saves ok, submit ok, 180 / 720
+PASS JRN-207 API mixed: subject totals match the oracle and add up
+PASS K ledger frozen at submit: one ledger per attempt, summary = result
+PASS JRN-214 double + concurrent double submit: every reply ok, one receipt
+PASS JRN-214 double submit: exactly one ledger, score as the oracle
+PASS JRN-214 submit + save race (6 runs): a save is either in the one ledger (200 before seal) or refused; the score matches that ledger
+PASS Packet-1 safety hold stays: studio publish and re-grade answer 503 (owner decision, not lifted here)
+PASS JRN-208..211 owner edits (key, bonus_all, two keys, all four), approvals, publish and re-grade are accepted
+PASS L the original ledgers are unchanged after the correction
+PASS L/M right: a new version beside the old (key v2); the re-grade follows the new key = 715, maximum 720
+PASS L right: the original result still reads the old score
+PASS L/M wrong: a new version beside the old (key v2); the re-grade follows the new key = -160, maximum 720
+PASS L wrong: the original result still reads the old score
+PASS L/M blank: a new version beside the old (key v2); the re-grade follows the new key = 4, maximum 720
+PASS L blank: the original result still reads the old score
+PASS L/M mixed: a new version beside the old (key v2); the re-grade follows the new key = 180, maximum 720
+PASS L mixed: the original result still reads the old score
+PASS JRN-208/209 blank student: +4 on bonus_all, 0 on the all-four question (attempted only)
+PASS JRN-209/211 all-wrong student: the corrected key now matches (+4), the second accepted key (+4), all four (+4)
+Scoring policy refused (kind=grade, job=grade-dc272719-0c31-4c7c-a1ad-6fb856096517): Q5 has an unknown scoring policy 'nta_magic'. No score was written. Set one of standard, dropped, bonus_all, multiple_accepted and grade again.
+PASS JRN-210 unknown policy: no score, no ledger, nothing partly written
+PASS JRN-210 the grade job stops at once (failed, no retry) with a clear reason naming Q5 and the policy
+PASS JRN-210 the attempt says grading failed (no score shown)
+PASS JRN-210 the student is told the answer key is being fixed (grading_reason answer_key)
+PASS JRN-210 a re-grade with an unknown policy writes no version (refused before the loop)
+PASS JRN-210 the owner API refuses an unknown policy (422)
+PASS JRN-212 bonus paper: every result = its ledger = the oracle (blank gets +4)
+PASS JRN-212 analysis answers; its score = the ledger
+PASS JRN-212 class stats agree with the ledgers (top / average present as the ledgers give)
+PASS JRN-212 PDF report total = the ledger score out of 720
+PASS JRN-212 series rank with a bonus question = rank of the ledger scores (ties share)
+PASS JRN-213 NEET `dropped`: saved (200) with a warning that the maximum shrinks and NTA gives +4 (bonus_all)
+PASS JRN-213 NEET bonus_all: saved without a warning
+dropped tejas_isolated_book170_8d7b6497
+MEASURED {"right": [720, 720, {"Physics": 180, "Chemistry": 180, "Botany": 180, "Zoology": 180}], "wrong": [-180, 720, {"Physics": -45, "Chemistry": -45, "Botany": -45, "Zoology": -45}], "blank": [0, 720, {"Physics": 0, "Chemistry": 0, "Botany": 0, "Zoology": 0}], "mixed": [180, 720, {"Physics": 45, "Chemistry": 45, "Botany": 45, "Zoology": 45}], "double": [[202, 200, 200, 200], ["2edc524d-7d63-491e-9e15-e5daca3a1e2f", "2edc524d-7d63-491e-9e15-e5daca3a1e2f", "2edc524d-7d63-491e-9e15-e5daca3a1e2f", "2edc524d-7d63-491e-9e15-e5daca3a1e2f"]], "race": [{"submit": 202, "save": 409, "in_ledger": false, "score": 180, "oracle": 180, "ledgers": 1}, {"submit": 202, "save": 200, "in_ledger": true, "score": 184, "oracle": 184, "ledgers": 1}, {"submit": 202, "save": 409, "in_ledger": false, "score": 180, "oracle": 180, "ledgers": 1}, {"submit": 202, "save": 409, "in_ledger": false, "score": 180, "oracle": 180, "ledgers": 1}, {"submit": 202, "save": 409, "in_ledger": false, "score": 180, "oracle": 180, "ledgers": 1}, {"submit": 202, "save": 409, "in_ledger": false, "score": 180, "oracle": 180, "ledgers": 1}], "held": [503, 503], "publish": "{\"data\":{\"ok\":true,\"version\":2},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"2886e053-f8cd-4ac2-bee3-f3b231f8cdce\"}}", "regrade": "{\"data\":{\"id\":\"regrade-TEST_S173_N25_2ea219-v2\",\"kind\":\"regrade\",\"user_id\":\"a0f07bcf-260f-4417-b446-6fe995426dfd\",\"set_id\":\"TEST_S173_N25_2ea219\",\"status\":\"queued\",\"progress\":0,\"created_at\":1796882769", "regrade_job": {"status": "done", "result": null, "error": ""}, "v_right": [715, 715, 715, 720], "v_wrong": [-160, -160, -160, -180], "v_blank": [4, 4, 4, 0], "v_mixed": [180, 180, 180, 180], "unknown": {"submit": 202, "result": {"status": "grading", "grading_status": "failed", "summary": null}, "job": {"status": "failed", "error": "Q5 has an unknown scoring policy 'nta_magic'. No score was written. Set one of standard, dropped, bonus_all, multiple_accepted and grade again.", "last_error": null}, "attempt": {"grading_status": "failed"}}, "analysis_keys": ["analysis_version", "attempt_id", "class", "compare", "copy", "difficulty", "exam", "habits", "journey", "learnings", "mode", "overview", "paper", "performance", "potential", "quality", "questions", "rules", "rules_version", "score_version", "server_now", "set_id", "student", "submitted_at", "time", "time_data", "title", "view", "you"], "class": {"state": "ready", "ranked": true, "n": 5, "computed_at": 1796882780.225814, "min_finishers": 10, "included": true, "above": {"handle": "43c25edff0913906", "score": 720, "name": "Learner 43C25EDF"}}, "cohort": "{\"state\": \"available\", \"sample_size\": 5, \"minimum_sample\": 1, \"rank\": 2, \"percentile\": 80.0, \"rank_formula\": \"1 + number of eligible first-attempt profiles with a strictly higher score. Ties share rank.\", \"percentile_formula\": \"100 \\u00d7 profiles scoring at or below your first-attempt score / eligible profiles. Ties are included.\", \"scope\": \"First submitted original practice attempt per phone profile, same paper/content/key/rules snapshot. Profiles are not verified unique individuals; this is not an official percentile.\", \"provisional\": true, \"reason\": \"\", \"compared_attempt_id\": \"d72e74f4-1cb8-40f0-87a1-84afcde4117a\", \"compared_score\": 185.0, \"viewing_retry\": false, \"computed_at\": 179688278", "pdf": [200, 3691], "ranks": [[["ready", 1, 5, 720.0], ["ready", 5, 5, -175.0], ["ready", 4, 5, 4.0], ["ready", 2, 5, 185.0], ["ready", 2, 5, 185.0]], [1, 5, 4, 2, 2]], "dropped": [200, "NEET: 'dropped' takes Q8 out of the maximum (720 \u2192 716). NTA gives +4 to every candidate for a dropped question: choose 'bonus_all' (Sabko +4) for that. Saved as you chose."]}
+TOTAL 58 PASS 58 FAIL 0

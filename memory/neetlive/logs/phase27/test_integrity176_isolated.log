@@ -1,0 +1,82 @@
+START 06:44:46: python -u tests/test_integrity176_isolated.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+/app/backend/tests/test_integrity176_isolated.py:46: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  assert (await go(0, 'POST', f'/api/sets/{PID}/preflight', {'test_response': 'ok'})).status_code == 200
+PASS 20 concurrent starts by one student -> one open attempt
+/app/backend/tests/test_integrity176_isolated.py:51: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  key = str(uuid.uuid4()); await go(1, 'POST', f'/api/sets/{PID}/preflight', {'test_response': 'ok'})
+PASS 10 concurrent identical start retries -> same attempt
+PASS started attempt stores the shared frozen pack and full answer schema
+PASS 20 racing first saves of one question -> exactly one accepted, rest rejected
+PASS 10 identical save retries -> one stored change, same receipt for all
+/app/backend/tests/test_integrity176_isolated.py:69: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  await go(1, 'PUT', f'/api/attempts/{aid}/answers/{q["id"]}', {'value': sorted(q['options'])[0], 'revision': 1, 'request_id': str(uuid.uuid4())})
+PASS 10 racing submits -> one sealed receipt and one scoring job
+PASS graded score equals the frozen ledger
+PASS 8 racing sign-ups for one number -> exactly one account
+/app/backend/tests/test_integrity176_isolated.py:81: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  await go(2, 'POST', f'/api/sets/{PID}/preflight', {'test_response': 'ok'})
+/app/backend/tests/test_integrity176_isolated.py:82: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  r = await go(2, 'POST', f'/api/sets/{PID}/start', {'start_key': str(uuid.uuid4()), 'device_checked': True})
+PASS after a question edit, a new start freezes the new content
+PASS logout takes effect immediately on this server
+PASS a session revoked elsewhere stops working within the cache window
+/app/backend/tests/test_integrity176_isolated.py:103: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  r = J(await go(5, 'GET', f'/api/competitions/{CID}'))
+PASS leaderboard shares ranks on ties (1,2,2,4,5,5,5,8) and ranks you
+/app/backend/tests/test_integrity176_isolated.py:106: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  await go(6, 'POST', f'/api/sets/{PID}/preflight', {'test_response': 'ok'})
+/app/backend/tests/test_integrity176_isolated.py:107: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  e = J(await go(6, 'POST', f'/api/sets/{PID}/start', {'start_key': str(uuid.uuid4()), 'device_checked': True}))
+PASS repair open_after_time: found then fixed
+PASS repair score_differs: found then fixed
+PASS repair peer_score_differs: found then fixed
+PASS repair peer_entry_orphan: found then fixed
+PASS repair score_record_orphan: found then fixed
+PASS repair session_orphan: found then fixed
+PASS repair job_stopped: found then fixed
+PASS report-only problem is shown, never changed
+PASS wrong shown score restored from the frozen ledger
+PASS wrong ranking entry restored from the frozen ledger
+PASS orphans archived before removal (reversible)
+PASS timed-out attempt closed at its deadline and scored
+PASS score shown without a frozen record is re-scored from sealed answers
+PASS third run: every repairable check is clean
+PASS no missing database safeguards
+PASS lock is released after each run
+/app/backend/tests/test_integrity176_isolated.py:142: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  r = await go(8, 'GET', '/api/admin/integrity')
+PASS students cannot read the data report
+PASS signed-out visitors cannot read the data report
+/app/backend/tests/test_integrity176_isolated.py:147: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  await go(i, 'POST', f'/api/sets/{PID}/preflight', {'test_response': 'ok'})
+/app/backend/tests/test_integrity176_isolated.py:148: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  x = J(await go(i, 'POST', f'/api/sets/{PID}/start', {'start_key': str(uuid.uuid4()), 'device_checked': True}))
+Background job failed (kind=report)
+Traceback (most recent call last):
+  File "/app/backend/tejas/jobs.py", line 164, in run_job
+    path = await run_in_threadpool(put_object, f"tejas/reports/{a['user_id']}/{id}/{lease}.pdf", pdf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 2706, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1100, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/iso_harness_scale176.py", line 84, in fake_put
+    PUTS.append(a[:1]); raise RuntimeError('TEST: storage writes forbidden')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: TEST: storage writes forbidden
+PASS maintenance closes and scores every timed-out attempt, one run at a time
+PASS isolated database dropped
+TOTAL 32 PASS 32 FAIL 0

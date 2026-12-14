@@ -1,0 +1,78 @@
+START 10:56:31: bash tests/runners/matched_ui.sh
+
+===== bridge246.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Traceback (most recent call last):
+  File "/app/backend/tests/matched_bridge246.py", line 74, in <module>
+    asyncio.run(main())
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/backend/tests/matched_bridge246.py", line 55, in main
+    await seed()
+  File "/app/backend/tests/matched_bridge246.py", line 28, in seed
+    rows = {(r['mock'], r['q']): r['values'] for r in S.read('B', Path('/root/matched/tag_cards.xlsx').read_bytes())['rows'] if r['mock'] == 1}
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/matched/tag_cards.xlsx'
+
+===== bridge280.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_b1f10b0f
+dropped tejas_isolated_book170_b1f10b0f
+
+===== ui246.log =====
+BRIDGE NOT READY
+UIDONE 10:56:37 bridge alive: no
+
+===== ui280.log =====
+PASS desk mocks: tile 1 shows "pairs / questions (share%)", its average and its bar
+PASS desk mocks: 50 tiles; the rule line names the bar and its steps
+PASS desk mocks: the two-chapter note
+PASS desk mocks: every shift "75 mein se 52 sawaal AITS mein mile"
+PASS desk mocks: mock 1 opened lists its named pairs, highest first
+PASS desk mocks: "Excel report" downloads Matched_report.xlsx
+PASS desk jaanch: the total and the order of the table
+PASS desk jaanch: filter mock 2
+PASS desk jaanch: filter 40% or more
+PASS desk jaanch: "Pass" marks the row
+PASS desk jaanch: "Hatao" takes the pair out of the count
+PASS desk jaanch: the removed list shows it, "Hatayi"
+PASS desk jaanch: "Wapas kholo" brings it back
+PASS desk jaanch: back in the table, open
+PASS desk jaanch: "40% se upar sab pass" asks once, then passes every open pair at 40% or more
+PASS desk dekho: both questions, the 7 fields with points, the second AI
+PASS desk khud jodo: real questions without a pair
+PASS desk khud jodo: another subject is refused, in words
+PASS desk khud jodo: the pair is made and the question leaves this list (the card's old tags pair, if any, is freed)
+PASS desk khud jodo: in the table, passed, made by the owner
+PASS desk: Rehearsal and Abhyaas are no longer in the Matched menu (5 Dec: 2025 / 2026 PYQs are database only)
+PASS desk settings: bar 60; extra check and second checker Off
+PASS desk: no console errors / failed API calls (the refused "Khud jodo" aside)
+desk bad [(422, '/admin/matched/review/hand')] logs ['Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)']
+PASS mob mocks: no horizontal overflow (a mock open)
+PASS mob jaanch: no horizontal overflow
+PASS mob dekho: the pair fits the screen
+PASS mob: no console errors / failed API calls
+TOTAL 27 PASS 27 FAIL 0
+UI exit 0
+UIDONE 10:56:31 bridge alive: no

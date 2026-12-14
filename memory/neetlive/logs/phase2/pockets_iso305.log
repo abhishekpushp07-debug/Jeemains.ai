@@ -1,0 +1,40 @@
+START 09:32:22: python -u tests/pockets_iso305.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. rule: 25 + 25 + 25 = 180; 3 + 2 + 2 = 17 (each subject's minutes, rounded up); 30 Maths = 96; never above 180
+PASS A. Misfire Mock uses the same rule; chapter and High chance timing unchanged
+PASS A. Student Choice, Physics at 10 min a question: 20 questions would be 200, the paper gets 180; 15 questions get 150 (subject rule kept)
+PASS A. the student's timer on Start is 180 minutes
+PASS A. Misfire Mock: its time is its subjects' minutes (10 a question here), the same rule
+PASS B. Student Choice: 7 more papers in one day are all made (the old limit was 5)
+PASS B. its page says there is no daily limit (daily_limit null) and counts today's papers
+PASS B. the owner's screen no longer has the limit: an old body with daily_limit is accepted and ignored, a body without it saves
+PASS B. only a runaway client stops: at 100 papers in a day a new one is 429 with plain words
+PASS B. the same request_key is still one paper, counted once
+PASS C. High chance: 7 mocks in one day are all made; the owner page has no limit; a save without it (or an old one with it) works and stores none
+PASS D. Misfire Mock keeps its own daily limit (owner sets 1; riya made two today): 429
+PASS E. PYQ paper: the question with no tag and no students' level yet is Medium (difficulty moderate, from "none"), the app field says medium
+PASS E. the tagged ones keep their level, and every question carries the app field (Hard = hard, Moderate = medium)
+PASS E. no "Not rated" left: unlock is empty, "medium" says how many and why; three names, no card bands
+PASS E. a Student Choice paper and a chapter test (level switches Off) are as before: no app level field
+PASS E. BITSAT test with no level anywhere: every question Medium, the app field on every question
+PASS F. Dream College: a full-length Matched paper (75 Q, 300 marks) counts as a full mock; a short one does not; still no rank anywhere
+PASS F. Student Choice, Misfire Mock, High chance and chapter tests still never count
+PASS G. compare: riya with arjun (his series handle): day by day both sides' marks and that day's Rank
+PASS G. names and numbers only: his handle and "Learner" name, never a phone number, account id or his attempt
+PASS G. an empty, wrong or unknown handle, and yourself, are 404 with plain words; no sign-in is 401
+PASS G. a test account is never found by others (404); the test account itself still compares with arjun
+PASS G. my-days answers as before (riya: days 1 and 2 with their attempt)
+PASS H. only the owner marks a store review account (student 403, no sign-in 401, unknown 404); the list shows it
+PASS H. the reviewer presses delete: the same answer as any delete and signed out, but the account is not deleted (no deleted_at, nothing to purge)
+PASS H. the next review signs in again with the same number and PIN
+PASS H. any other student's delete is as before (deleted_at written)
+PASS H. the owner can take the mark off
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_368880a4
+TOTAL 30 PASS 30 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

@@ -1,0 +1,25 @@
+START 09:54:54: python -u tests/namuna_tags305.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Traceback (most recent call last):
+  File "/app/backend/tests/namuna_tags305.py", line 69, in run
+    await main()
+  File "/app/backend/tests/namuna_tags305.py", line 47, in main
+    src = await real_card()
+          ^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/namuna_tags305.py", line 32, in real_card
+    real = json.loads(REAL.read_text())
+                      ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/p2/namuna305/real_card.json'
+FAIL harness completed without exception :: FileNotFoundError(2, 'No such file or directory')
+TEST DB KEPT: tejas_isolated_book170_650a204c
+TOTAL 1 PASS 0 FAIL 1

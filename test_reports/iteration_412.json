@@ -1,0 +1,42 @@
+{
+  "summary": "Phase 84 (Witcircle inbound relays) first check. Preview API: 12/12 pytest pass (status false/false; rank/meta + predict 600 + signed-in dream/mission/rapid-fire all 503 {off:true, calm copy}, never 401 when signed in; predict 800/-1 -> 422; owner PUT rank/rapid_fire On -> 409 naming WITCIRCLE_SERVER_URL, student 403, anon 401; owner card relays Off / server_set false; /auth/me stays 200). witcircle_check.sh: outbound TOTAL 42 PASS 42, inbound TOTAL 29 PASS 29 (SAVE p95 quiet 6.8 / busy 6.5 ms). p84 walk: 'screens 36 BAD 0'. UI (TEST student 9000054055): no bottom-tab-rank / header-nav-rank / home-for-you-rapid-fire at 340/390/1440; bottom tabs = 3 equal columns, no empty slot. /rank: h1 'NEET rank & college predictor', wc-rank-calm exact copy, Try again keeps calm shell, /auth/me 200; /rapid-fire wc-rapid-calm with retry; light + dark, no sideways scroll at 340/390/1440. Owner /super-admin/witcircle: witcircle-relays block shows 'Server: not set', Rank/Rapid Fire Off with disabled 'On karo', relay errors 0, breaker 'Band (theek)'. Preview status still false/false afterwards; no WITCIRCLE_* in backend/.env. Docs contain all goal-6 items. One real UI bug: the student /rank and /rapid-fire browser-tab titles say 'Super Admin'.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "witcircle_relay.clean()", "issue": "Sanitiser is a blocklist. Unknown extra fields go straight to the browser. Probed: a phone sent as an integer ({'contact': 9876543210}) gets through; another student's name in a dict that has a 'state' or 'type' key ({'name':'Riya Verma','state':'Bihar'} under any key) gets through; free-text names in 'note' get through. SHAPES only checks the required fields. Suggest a per-door allowlist of output fields (e.g. rank.{low,expected,high}, colleges[{name,state,quota,course,closing_rank,chance}], meter.{score,max,mocks}, counts{int}, play_url/title/live_players) plus a check on numeric phone-like values."},
+      {"endpoint": "tejas/rapid_fire_link.py", "issue": "APP_API = os.environ['JEELIVE_APP_API'] is NOT forced blank on NeetLive (only app_connect.py is). Line 233 POSTs {APP_API}/rf/website-signout. This is harmless on the preview (JEELIVE_APP_API is empty), but if a live NeetLive env ever carries a JeeLive address, NeetLive would call JeeLive. Apply the same profile.witcircle guard there. app_connect SHARE_LINK_BASE also uses JEELIVE_SHARE_LINK_BASE when set (it is not set on the preview)."},
+      {"endpoint": "signed() in witcircle_relay", "issue": "The signed path is '/inbound/v1/neet-ug/{door}'. If WITCIRCLE_SERVER_URL ever has a path prefix (https://x/api), the request path differs from the signed path and Witcircle's check fails. Either document 'origin only, no path' in WITCIRCLE_INBOUND_V1.md or sign the full URL path."},
+      {"endpoint": "POST /api/witcircle/rank/predict, GET rank/meta", "issue": "Public and unauthenticated, with no rate limit. Once connected, anyone can push unlimited signed calls to Witcircle through NeetLive, and Witcircle failures under that load trip the shared breaker for all students. Consider a per-IP limit."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "NeetRank.js / NeetRapidFire.js", "issue": "They use the admin usePageTitle (lib/pageMeta.js), so the student's browser tab reads 'NEET rank & college predictor · Super Admin · NeetLive.ai' and 'Rapid Fire · Super Admin · NeetLive.ai'. It also races the SEO title: at 1440 light the tab showed 'NEET UG Marks and Expected Rank | NeetLive.ai' instead. Use a student/SEO title helper with no 'Super Admin'.", "selector": "document.title on /rank, /rapid-fire", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin > Witcircle feed relays block", "issues": ["The h2.sol-admin-sub 'Witcircle se wapas (Rank, Rapid Fire)' renders with very tight negative letter-spacing; the words look run together at 1440 and 390.", "The disabled 'On karo' buttons give no reason on the card. A one-line hint ('Server aur key set hone par On ho sakta hai') would help."]},
+      {"screen": "/rapid-fire h1", "issues": ["The h1 text has a leading space (' Rapid Fire') from the icon spacing. Cosmetic only."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_witcircle_relays_preview_p84.py", "/app/test_reports/pytest/p84_preview.xml", "/app/backend/tests/witcircle_inbound_iso84.py", "/app/scripts/neetlive/witcircle_check.sh", "/app/scripts/neetlive/p84_witcircle_walk.py"],
+  "action_items": [
+    "Give NeetRank / NeetRapidFire a student page title without '· Super Admin ·' (do not reuse the admin usePageTitle)",
+    "Harden witcircle_relay.clean() with per-door allowlisted output fields (integer phone and name-with-state leaks get through today)",
+    "Force rapid_fire_link.APP_API blank on NeetLive (profile.witcircle), as app_connect does",
+    "Document or handle the WITCIRCLE_SERVER_URL path-prefix signing case; consider a rate limit on the public rank relay doors",
+    "Optional: fix the cramped letter-spacing of the relays sub-heading and add a reason next to the disabled On buttons"
+  ],
+  "critical_code_review_comments": [
+    "witcircle_relay.py has no leaks: the key and signature never go into replies or the log (the log holds door/reason/ms only, 7-day TTL). The owner view exposes only booleans. 409 when turning anything On without both the address and the key; Off is always allowed; changes are audited; the switch cache is cleared after a PUT (per process, 3 s TTL elsewhere).",
+    "Breaker: 5 failures in a 60 s window open it for 30 s, and fails are cleared on open and on success. With multiple workers the state is per process, which is acceptable but worth noting.",
+    "The isolated proof covers root's rules: the 409s (no key, and key without address), 403/401, connected replies, the p_ pseudonym regex plus a PII scan of the captured requests, the stand-in's own HMAC (bad_sig==0), the leaky reply (phone / Riya / JEE row dropped), the fault matrix 4×20, hang ≤3.5 s, /auth/me 200 before and after, breaker open <50 ms without a call and recovery, the relay log without key/pseudonym/hex64, and save p95 under load. Gaps: the stand-in is never shown to reject a wrong key (a negative self-test would prove its check is not lenient), and the leaky test covers only key-named leaks, not integer phones or names in state-bearing rows.",
+    "useWitcircle returns {rank:true, rapid_fire:false} when not NeetLive, and App.js routes /rank to the old Rank when WITCIRCLE is false, so JeeLive is unchanged (code check only)."
+  ],
+  "updated_files": ["/app/backend/tests/test_witcircle_relays_preview_p84.py (new, read-only preview checks)"],
+  "success_rate": {"backend": "100% (12/12 preview + 42/42 + 29/29 isolated)", "frontend": "~95% (all flows pass; page-title bug)"},
+  "seed_data_creation": "None. No preview data or env changed; only the TEST student and owner logins were used; nothing was turned On.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Preview checks: run `set -a; . frontend/.env; set +a; pytest backend/tests/test_witcircle_relays_preview_p84.py -p no:xdist -o addopts=''`. Isolated suites: `bash scripts/neetlive/witcircle_check.sh` (about 3 min). Walk: p84_witcircle_walk.py (36/0). Retest the document.title on /rank and /rapid-fire, and the clean() allowlist if it is changed."
+}

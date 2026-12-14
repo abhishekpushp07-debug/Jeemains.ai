@@ -1,0 +1,76 @@
+START 09:51:01: python -u tests/hc_cw320.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_7f28eb6b leftover []
+PASS no customer DB handles remain
+PASS student signup (isolated)
+PASS student signup (isolated)
+PASS setup: Physics and Chemistry open, Mathematics closed
+PASS never saved by the owner: "Sab students" (owner's decision, 4 Dec), a plain student's "open" says true
+PASS switch saved Off: "is it open" answers 200 {open: false} (a closed page makes no failed call)
+PASS switch saved Off: the three new doors answer 403 "Chapter-wise abhi shuru nahi hua."
+PASS switch "Sirf test account": a plain student still 403 everywhere
+PASS switch "Sirf test account": the owner's test account (Test account + Aage ke AITS) gets the chapter list, and "open" says true
+PASS switch "Sirf test account": a plain student's "open" says false
+PASS switch "Sab students": a plain student gets it, "open" says true
+PASS the new doors need a sign-in (401)
+PASS chapter list: only open subjects (Physics, Chemistry; closed Mathematics not there)
+PASS chapter list: per chapter MCQ / numerical / total (Kinematics 8 + 4)
+PASS chapter list: questions without a chapter (3 empty + 1 "Physics") are not chapters, only counted
+PASS chapter list: the owner's spellings are not shown to students; each chapter's question ids in list order; 75 and minutes per subject
+PASS review: 12/6/2 questions for 10 -> 6/3/1, marks 40, minutes 24, all new
+PASS review: writes nothing (no paper, no daily count)
+PASS review "Zyada x2" on Rotation: 12/6/(2x2) for 10 -> 5/3/2, marked
+PASS review per subject: Physics 4 from its chapter, Chemistry 6 shared 10/5 -> 4/2; counts and minutes per subject
+PASS review refused: a closed subject's chapter (422 "abhi nahi khule")
+PASS review refused: a subject count with none of its chapters ticked
+PASS review refused: more than 75
+PASS review refused: more than the chapters have (says how many)
+PASS review refused: a chapter no longer in the list (409, fresh counts)
+PASS review refused: both a total and per-subject counts
+PASS review refused: neither a total nor counts
+PASS review refused: fewer asked than "Zyada" chapters
+PASS review refused: an unknown field
+PASS review refused: weightage with chosen questions (each way takes only its own fields)
+PASS review refused: "Khud chuno" with a count or "Zyada"
+PASS review refused: another exam
+PASS weightage mock made: mode "weightage", 10 questions as reviewed (6/3/1), a High chance mock
+PASS weightage mock: same time rule (24 min), +4/-1/0, title says Chapter-wise, chapters and the ask kept on it
+PASS weightage mock: questions copied like any High chance mock (no AI solution, chapter as topic)
+PASS the same daily safety count as High chance (':hc' +1)
+PASS same request key again: the same mock, nothing new
+PASS another student's same key: his own mock, not this one
+PASS the counts he saw differ from now: 409 "Nayi ginti dekh kar dobara banao", nothing made
+PASS a bad request key: 422, nothing made
+PASS the new mock opens at /api/my/sets like any High chance mock, its way (weightage) said
+PASS the new mock starts
+PASS and submits with a result (graded like any High chance mock)
+PASS review after a started mock: new and again counted (6 of Kinematics seen, 6 new left)
+PASS new first: the next 6 are exactly the 6 he never had
+PASS made but not started: still new (a mock never started does not count)
+PASS all 12 had: review says 0 new, 6 again
+PASS then the oldest had first: the 6 of the first mock come back
+PASS chapter-wise remembers ALL started mocks (a question only in his 205th-newest mock still counts as had)
+PASS Random keeps its own memory of the last 200 mocks, unchanged
+PASS "Khud chuno" review across subjects: Physics 3 + Chemistry 2 by chapter
+PASS "Khud chuno" mock: exactly the chosen 5, mode "chapter_pick", both subjects
+PASS "Khud chuno" refused: a question from a chapter not ticked (409)
+PASS "Khud chuno" refused: the same question twice (409)
+PASS "Khud chuno" refused: a chapter-less question (409)
+PASS "Khud chuno" refused: 76 questions (422 "75 se zyada")
+PASS "Khud chuno" refused: none chosen (422)
+PASS a ticked chapter left the list after the review: 409 clear words, nothing made
+PASS fresh chapter list at once: Rotation gone
+PASS a question left but the parts he saw are the same: the mock is made (no needless 409)
+PASS asked for every question, then the list shrank under the review: 409 "ginti badli" (fresh counts), not a dead-end 422; nothing made
+PASS the review without "expected" still says plainly that there are not that many (422)
+PASS today's Random door unchanged: mode random, 5 questions, title without Chapter-wise, no chapter-wise fields
+PASS today's pick door unchanged: mode pick, the 2 chosen, title as before
+PASS the old door does not take the new ways (422, as any unknown way)
+PASS the way of a mock: old ones read Random / Subject as they were; new ones Weightage / Khud chuno
+PASS switch back Off: the three new doors close at once (403)
+PASS no real DB handle touched
+TOTAL 68 PASS 68 FAIL 0

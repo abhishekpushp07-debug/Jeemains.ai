@@ -1,0 +1,31 @@
+START 09:53:53: python -u tests/matched_held_iso301.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. join: 5 attached, 2 held (sawaal badla / copies alag), 1 waiting (mock 2 not on the website), none on a lock
+PASS A. the new-version address: held, with the owner's words; the record is named but nothing is read from it
+PASS A. the address whose copies differ: held until the owner decides in Jod
+PASS A. a normal address is attached as before
+PASS A. each held card has an issue for the owner
+PASS A. summary: 2 "Sawaal badla, card ruka", waiting does not count them
+PASS A. Cards filter: "held" lists the 2, "waiting" only the 1
+PASS A. a second join changes no link and keeps the 2 held
+PASS B. the held cards have no pair: not Q2 (by tags it had real Q6 at 35%), not Q5 (its own words were real Q5's)
+PASS B. the other pairs stand: Q1 ↔ Q3 100% (AI), Q26 ↔ Q1 20% (AI), Q51 ↔ Q2 by tags
+PASS B. the mock still has its 7 questions (a held card is a question with no pair)
+PASS B. the AI's shortlist never saw a held card: no pair doc for Q2 or Q5 though the script named them
+PASS B. the AI never read a held card
+PASS B. nothing a student could be shown carries a held card
+PASS C. "Khud jodo" with a held card: refused with the reason, no pair
+PASS C. "Khud jodo" with a card that is not held still works
+PASS D. an asked deep check of only a held card makes no AI call, and the card is not marked asked
+PASS D. the second checker never takes a held card's pair (even the oldest one at 90%)
+PASS D. the older count still answers with the mock's cards (7 and 1)
+PASS E. after the owner's decision is taken back, Q2 is attached again; Q5 still held
+PASS E. its pairs come back (nothing was lost while it was held): the 90% doc with real Q6 is a candidate again
+PASS Z. a student cannot press join (403)
+PASS Z. the website's records are not written by Matched
+PASS Z. no real DB handle touched
+TOTAL 24 PASS 24 FAIL 0

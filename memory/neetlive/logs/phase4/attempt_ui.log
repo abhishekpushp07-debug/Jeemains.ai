@@ -1,0 +1,60 @@
+START 10:43:33: bash tests/runners/attempt_ui.sh
+
+===== bridge264.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_4ecb61a8
+dropped tejas_isolated_book170_4ecb61a8
+
+===== ui264.log =====
+PASS first page: COMEDK card gone, "2027 JEE MAIN · jan attempt" in the grid
+PASS first page: COMING SOON ribbon on the card (no paper Live)
+PASS first page: the card beside it is STUDENT CHOICE and leads to /choice
+PASS first page: the 2027 card leads to its own page
+PASS first page: the big All India series card is still there
+PASS first page: no COMEDK left in its words
+PASS first page: no sideways overflow
+PASS home: the 2027 card with COMING SOON, no COMEDK card
+PASS empty page: opens while COMING SOON and says papers come after the exam
+PASS home: the STUDENT CHOICE card opens Student Choice
+PASS master: JEE Main has the type "2027 Jan Attempt"
+PASS type page: three papers, each named by date, shift and kind, all Off
+PASS write: asks date, shift and kind instead of a name
+PASS write: a 2026 date keeps the button off
+PASS write: the name is made by itself
+PASS write: the new Draft is in the list under its name
+PASS upload: asks the identity, no year box, one PDF = one shift
+PASS pehchaan: opens with the paper as it is, Save off until something changes
+PASS pehchaan: shift changed, the row is renamed
+PASS live: TEST_M1 switched Live from its row
+PASS live: TEST_M2 switched Live from its row
+PASS owner desk: no page errors
+owner bad [] logs []
+PASS home: COMING SOON goes once a paper is Live
+PASS list: one card a shift, newest date first
+PASS list: date, shift, kind, questions, time and marks on the card
+PASS list: the memory-based line
+PASS list: the renamed paper shows its new shift
+PASS list desk: no sideways overflow
+PASS paper page: 3 questions, 180 minutes, back to the 2027 list
+PASS start: the player opens
+PASS list: the running paper says In progress and Resume
+PASS student desk: no page errors
+student bad [(503, '/dream')] logs ['Failed to load resource: the server responded with a status of 503 (Service Unavailable)']
+PASS NTA: switched Live from its row
+PASS NTA: the memory-based row says "NTA aa gaya · students se chhupa"
+PASS NTA: its shift now shows the NTA paper, the memory-based one is gone
+PASS light page: every word on the card is dark enough to read
+NOTE PYQ Papers card on the light page: {'title': 'rgb(248, 250, 252)', 'facts': 'rgb(224, 225, 234)', 'lines': 'rgb(197, 198, 211)', 'card': 'linear-gradient(rgb(255, 255, 255) 0%, rgb(248, 248, 250) 100%)'}
+PASS dark page: every word on the card is light enough to read
+PASS mob home: four practice cards, no sideways overflow
+PASS mob list: cards fit, no sideways overflow
+PASS mob list: the Start button is inside the screen
+PASS mob master: the type page fits a phone
+PASS mob master: the Pehchaan dialog fits, Save reachable
+TOTAL 42 PASS 42 FAIL 0
+UI exit 0
+UIDONE 10:44:09 bridge alive: no

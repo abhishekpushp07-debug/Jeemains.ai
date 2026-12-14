@@ -1,0 +1,28 @@
+START 10:03:15: python -u tests/storage_read530.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS 530 (Cloudflare page): setup, the mock is ready
+Waiting for Supabase (kind=book_step, job=book_step-68fa81b9-40b4-5f9b-b8a4-e4d9e0f5d92a:9, next in 30s): Supabase abhi file nahi de raha (530). Thodi der mein apne aap phir koshish hogi.
+   observed: ('ready', [], '', False) | book: matching Supabase abhi file nahi de raha (530). Thodi der mein apne aap phir koshish hogi.
+PASS 530 (Cloudflare page): Live pressed while picture reads fail: the mock is NOT held, has nothing to fix, keeps its Live request
+PASS 530 (Cloudflare page): the book says it waits for storage (by itself), with the code
+PASS 530 (Cloudflare page): a read refused once is not called a wrong secret key
+PASS 530 (Cloudflare page): storage answers again: the mock goes Live by itself, nothing for the owner to do
+PASS 403: setup, the mock is ready
+Waiting for Supabase (kind=book_step, job=book_step-e7276adf-1456-5a77-9ffa-7cdeab33050e:9, next in 30s): Supabase abhi file nahi de raha (403). Thodi der mein apne aap phir koshish hogi.
+   observed: ('ready', [], '', False) | book: matching Supabase abhi file nahi de raha (403). Thodi der mein apne aap phir koshish hogi.
+PASS 403: Live pressed while picture reads fail: the mock is NOT held, has nothing to fix, keeps its Live request
+PASS 403: the book says it waits for storage (by itself), with the code
+PASS 403: a read refused once is not called a wrong secret key
+PASS 403: storage answers again: the mock goes Live by itself, nothing for the owner to do
+PASS a 2-read 530 blip: retried at once, the mock goes Live in the same press
+PASS old hold: the Fix page names it a storage hold the owner can retry
+PASS old hold + "Dobara koshish karo" (book retry): the note goes and the mock goes Live
+PASS as on live (Live request off): retry clears the note, the mock is ready (Live ke liye taiyaar), nothing to fix
+PASS ...then the owner presses Live and it goes Live
+PASS a mock with a real content problem (even beside a storage note) is not called a storage hold
+dropped tejas_isolated_book170_b010442d
+TOTAL 16 PASS 16 FAIL 0

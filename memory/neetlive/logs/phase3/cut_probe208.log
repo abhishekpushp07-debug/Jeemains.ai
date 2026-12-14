@@ -1,0 +1,11 @@
+START 09:50:27: python -u tests/cut_probe208.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Traceback (most recent call last):
+  File "/app/backend/tests/cut_probe208.py", line 14, in <module>
+    SRC, FIRST, LAST, SECTION, OUT = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
+                                     ~~~~~~~~^^^
+IndexError: list index out of range

@@ -1,0 +1,83 @@
+START 08:49:09: python -u tests/media_warm_iso217.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+status reply 200 {"data":{"done":1,"skipped":[],"message":"1 mock set Live. Uploaded mocks appear for students in a moment."},"error":null,"meta":{"api_version":"1","request_id":"79a2fcd7-1e0a-4ce1-96fa-49c01b80682f"}}
+PASS paper built (4 options)
+PASS publish progress doc removed after publish
+PASS go-Live warms the picture packs (stats.warmed +1)
+PASS GET /api/sets/{id} 200 fast
+PASS set page within 10 min of warm does not warm again
+PASS GET /api/sets/{id} warms packs in background
+PASS player: picture questions carry no machine text
+PASS player: screen-reader label kept
+PASS probe public cacheable
+PASS links 200 with total/limit/parts
+PASS links not cached by browser/CDN (private, no-store)
+PASS links relative to this server when MEDIA_CDN_URL is empty
+PASS links expire 1-2 days ahead
+PASS links other student 404
+PASS links without sign-in 401
+PASS second student of same paper gets the same links (one CDN copy)
+PASS part 0 200 without cookies
+PASS part 0 public cacheable immutable
+PASS part 0 ACAO * for any origin, no Vary Origin, no cookie
+PASS part 0 bytes == private pack bytes
+PASS part header total == links total, PNG pictures
+PASS repeat request served from memory (no rebuild)
+PASS 20 at once on a cold part -> built once, all 200
+PASS tampered link 404 no-store -4-1796947200-AAAAAAAAAAAAAAAAAAAAAA.bin
+PASS tampered link 404 no-store -4-1796947200-sMBCDNBS6IkQ-m7TMXpFUA.bin
+PASS tampered link 404 no-store -1-1796947200-sMBCDNBS6IkQ-m7TMXpFUA.bin
+PASS tampered link 404 no-store -4-1796947200-sMBCDNBS6IkQ-m7TMXpFUA.bin
+PASS tampered link 404 no-store 05dd3538cb78c96760fb3d12d6682c0f23/x.bin
+PASS expired link 404
+PASS link valid too far ahead 404
+PASS part with one broken picture -> 200, no-store (CDN never keeps it)
+PASS next request complete and public again
+PASS MEDIA_CDN_URL set -> links point at the CDN, same path
+PASS private pack still private no-store
+PASS links after submit: review pictures for the picture pilot (everyone by default), else 409
+PASS results: picture questions carry no machine text
+PASS paper built (4 options) 
+PASS publish progress doc removed after publish 
+PASS go-Live warms the picture packs (stats.warmed +1) 
+PASS GET /api/sets/{id} 200 fast 
+PASS set page within 10 min of warm does not warm again 
+PASS GET /api/sets/{id} warms packs in background 
+PASS player: picture questions carry no machine text 
+PASS player: screen-reader label kept 
+PASS probe public cacheable 
+PASS links 200 with total/limit/parts 
+PASS links not cached by browser/CDN (private, no-store) 
+PASS links relative to this server when MEDIA_CDN_URL is empty 
+PASS links expire 1-2 days ahead 
+PASS links other student 404 
+PASS links without sign-in 401 
+PASS second student of same paper gets the same links (one CDN copy) 
+PASS part 0 200 without cookies 
+PASS part 0 public cacheable immutable 
+PASS part 0 ACAO * for any origin, no Vary Origin, no cookie 
+PASS part 0 bytes == private pack bytes 
+PASS part header total == links total, PNG pictures 
+PASS repeat request served from memory (no rebuild) 
+PASS 20 at once on a cold part -> built once, all 200 
+PASS tampered link 404 no-store -4-1796947200-AAAAAAAAAAAAAAAAAAAAAA.bin 
+PASS tampered link 404 no-store -4-1796947200-sMBCDNBS6IkQ-m7TMXpFUA.bin 
+PASS tampered link 404 no-store -1-1796947200-sMBCDNBS6IkQ-m7TMXpFUA.bin 
+PASS tampered link 404 no-store -4-1796947200-sMBCDNBS6IkQ-m7TMXpFUA.bin 
+PASS tampered link 404 no-store 05dd3538cb78c96760fb3d12d6682c0f23/x.bin 
+PASS expired link 404 
+PASS link valid too far ahead 404 
+PASS part with one broken picture -> 200, no-store (CDN never keeps it) 
+PASS next request complete and public again 
+PASS MEDIA_CDN_URL set -> links point at the CDN, same path 
+PASS private pack still private no-store 
+PASS links after submit: review pictures for the picture pilot (everyone by default), else 409 
+PASS results: picture questions carry no machine text 
+TOTAL 36 PASS 36 FAIL 0
+dropped tejas_isolated_book170_ab1edd47
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

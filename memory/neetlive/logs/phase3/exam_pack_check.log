@@ -1,0 +1,30 @@
+START 10:13:48: python -u tests/exam_pack_check.py
+PASS 1. the JEE Main pack loads and is listed
+PASS 2. grade: all 34,992 cases (every verdict set x same data x transfer x memory) give today's score and grade
+PASS 2. memory paper: never "Same question" in any case
+PASS 2. SWAPPED outside "asked" refused exactly as today
+PASS 2. two models: CONFIRMED / DISPUTED at the lower grade, as today
+PASS 2. the pair check: 4,000 random AI replies accepted / refused exactly as today
+PASS 2. ladder, names, defaults, pool and weights are today's
+PASS 3. level: every value -3..103 and odd inputs give today's level and name
+PASS 3. Difficulty: 60,000 random score sets + every edge give today's value, numerator and missing list
+PASS 3. the score fields are the AITS card's (Difficulty + 21)
+PASS 4. tags: 20,000 random tag sets cleaned / refused exactly like today's fingerprint
+PASS 4. tag fields, choices, required and the word-matching fields are today's
+PASS 4. the words a card is matched on are today's
+PASS 4. printed keys: MCQ letters and numbers normalised exactly as today
+PASS 4. subjects and formats are today's
+SKIP 5. preview DB samples (no database given)
+PASS 6. TEST exam loads: own subjects, shift, sections, chapter list
+PASS 6. TEST exam Difficulty on its own 0-10 scale: (6*60+3*40+50)//100 = 5 -> "high"; 4 -> "low"; 11 refused
+PASS 6. TEST exam tags: its 3 fields only, its choices
+PASS 6. TEST exam tags: its required field empty -> refused
+PASS 6. TEST exam keys: 4-letter choices only; a number is refused (no numerical format)
+PASS 6. TEST exam grades: its own fields, rules, fallback and memory rule
+PASS 6. TEST exam: SWAPPED is not one of its verdicts
+PASS 6. the wall: a card of one exam is never owned by the other
+PASS 7. 16 kinds of broken pack are refused with a reason
+PASS 7. a pack file whose id is not its name is refused; an unknown exam is refused
+PASS 8. the engine files name no exam, subject, section or shift (all packs + a fixed list)
+PASS 8. only the owner-only pockets read the pack (no student path)
+TOTAL 27 PASS 27 FAIL 0

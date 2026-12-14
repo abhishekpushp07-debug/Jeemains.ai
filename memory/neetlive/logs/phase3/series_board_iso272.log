@@ -1,0 +1,31 @@
+START 09:58:34: python -u tests/series_board_iso272.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no sign-in: 401; signed in with no day out yet: an empty answer, state "none"
+PASS board: live attempts of the 2 days whose result is out; a student's first attempt of a day; practice, a staff attempt and the day not out are left out
+PASS board: equal totals share a rank; among them the one who finished his last counted day first is listed first (the day board's rule)
+PASS board: my own row as "you", with my rank, total, days, accuracy and time
+PASS board: one handle a student for the whole series (not his account id); a name or "Learner XXXXXXXX"; no phone number anywhere in the answer
+PASS saved table: the next reads (two students) are answered from the table; it is not counted again
+PASS search: by name, by Rank and by the "Learner" code each find the row
+PASS test account: only the owner marks it (student and reviewer 403, no sign-in 401, unknown 404); a second press writes nothing; the list shows it; no PIN anywhere
+PASS test account: not on another student's series board (and not in its ranks or count); on its own it sees itself at its place
+PASS test account: a search by Rank or name never finds it for another student
+PASS test account: the day's series rank of another student does not count it; its own rank still does
+PASS test account: left out of the CEO's counts
+PASS test account on a day leaderboard: not in another student's rows, its ranks or its count; it still sees itself first
+PASS test account taken off: it is counted with everyone again
+PASS a day's result opens: the table is made again once; Riya's day 3 is counted (450 over 3 days); 3 days, 900 marks
+PASS a score is fixed (integrity marks the table): the next read makes it again; C now leads with 450 + ... = 450
+PASS old rows are never deleted: the table keeps one row a student, read by its newest mark only
+SPEED analysis cold 0.007s warm 0.007s day board 0.008s series board 0.007s
+PASS speed: a saved analysis answers under 1 s; a fresh one under 3 s; both leaderboards under 1 s (in-process)
+PASS confirmation 1: a past day's slot opens later as practice (series_practice after the day), live inside its window
+PASS confirmation 2: a live attempt is "sealed" (held) until its day's result opens, then its rank is ready
+PASS confirmation 3: the get-ready screen is shown for every paper, a past day's practice paper too (the player has no mode condition on it)
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_50da4ba4
+TOTAL 22 PASS 22 FAIL 0

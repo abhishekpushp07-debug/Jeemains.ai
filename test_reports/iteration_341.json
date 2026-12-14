@@ -1,0 +1,37 @@
+{
+  "summary": "Rapid Fire no-sign-in-wall Phase 1 (website side). Every suite ran one at a time through solo.sh, each on its own disposable tejas_isolated_* DB, which it then dropped. Existing rapid_fire_link_api.py: 47/47. My new adversarial suite tests/rapid_fire_link_adv.py: 42 checks, 39 pass, 3 fail. All 3 failures are small mismatches between what the code answers and what the app-team contract (section A) says. Auth regression suites all pass: forgot_pin_iso184 53/53, wrong_pin_iso197 32/32, account_iso273 21/21, one_account259 39/39. My new browser walk tests/ui_rapid_fire_link.py (preview frontend, /api routed to signin_bridge.py, connect intercepted with redirects off and a stub page, so the real arena was never loaded): 32/32. Read-only checks on the preview: GET /api/rapid-fire/state is Off, connect with a bad return_to gives 400, check without the key gives 403. The switch was Off at the end in the bridge DB, and the preview DB was never written.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/rapid-fire/connect", "issue": "A state longer than 128 characters, a 44-character challenge (43 plus '=' padding) or a return_to over 300 characters gets 422 'String should have at most N characters'. The contract (MESSAGE_FOR_APP A.1) and the review request both say 400. Cause: the Query(max_length=128/43/300) limits run before the code's own 400 check. Padding at the 43rd character does get 400 correctly."},
+      {"endpoint": "GET /api/rapid-fire/connect (and the exchange/check answers)", "issue": "The handler sets Referrer-Policy: no-referrer, but the global Protections middleware in server.py (stamped(), headers.update(self.HEADERS)) overwrites it with 'same-origin'. Real answer: 'referrer-policy: same-origin'. The contract A.1 promises no-referrer. Little practical risk, because 'same-origin' already sends no referrer to the app's other domain, but the code does not match the document. server.py already makes this exception for /api/ceo/; /api/rapid-fire/ could be added the same way, or the contract text changed. Cache-Control comes through as 'private, no-store', which is fine."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/rapid-fire/continue (invalid)", "issues": ["Plain grey line at the top of an empty page. The 'Home par jao' link looks like the rest of the text (no colour or underline), so it is hard to see that it can be clicked. Optional polish."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/rapid_fire_link_api.py", "/app/backend/tests/rapid_fire_link_adv.py", "/app/backend/tests/ui_rapid_fire_link.py", "/root/p2/ui_rapid_fire_link.log"],
+  "action_items": [
+    "connect: make overlong state, challenge and return_to answer 400 as the contract says. For example, drop the Query max_length and keep the STATE/CHALLENGE regex plus a length check that raises 400. Or change the contract text to '400/422'.",
+    "Referrer-Policy: either set no-referrer for /api/rapid-fire/ in server.py Protections (as for /api/ceo/) or correct MESSAGE_FOR_APP A.1."
+  ],
+  "critical_code_review_comments": [
+    "Concurrency is correct: find_one_and_update spends a code atomically. In 10 concurrent exchanges exactly one got 200 and only one link row was created.",
+    "A code is spent by any attempt that carries the key, even with a wrong verifier or return_to. That matches the contract. Keyless or wrong-key attempts (including a prefix of the key, the key plus an extra character, and its first 24 characters) get 403 and do not spend the code.",
+    "_alive correctly checks that the session is not revoked and not expired, that pin_version matches (a bump made directly in the DB gives false), and that the student is not blocked or deleted. An ended link stays false even after its session is restored.",
+    "Website sessions last a fixed 7 days (no sliding renewal), so the link TTL of session expiry plus 1 day is consistent.",
+    "ended() reads at most 1000 open links per call. Any beyond that are still reported false by check, because the session is gone.",
+    "Strict contracts hold: an extra field gives 422, an empty links list 422, a string or a number in links 422, and a body over 32KB 413. A batch of exactly 500 ids gets 200."
+  ],
+  "updated_files": ["/app/backend/tests/rapid_fire_link_adv.py (new)", "/app/backend/tests/ui_rapid_fire_link.py (new)"],
+  "success_rate": {"backend": "existing suite 100% (47/47), adversarial suite 93% (39/42, 3 contract mismatches), regression suites 100%", "frontend": "100% (32/32)"},
+  "seed_data_creation": "None in the preview or production DB. Every TEST student and owner lived in tejas_isolated_* DBs, which were dropped (confirmed by the 'dropped' lines).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && bash tests/runners/solo.sh python -u tests/rapid_fire_link_adv.py (42 checks; 3 expected FAILs until the 400-vs-422 and Referrer-Policy items are fixed). Browser walk: bash tests/runners/solo.sh bash tests/runners/signin_ui.sh ui_rapid_fire_link, log in /root/p2/ui_rapid_fire_link.log, screenshots in /app/.screenshots/rf. The walk intercepts /api/rapid-fire/connect with max_redirects=0 so the live arena is never fetched. Not run (already stale before this work, per the brief): test_iter154 and test_iter161. Not reachable: the real app-side /rf/website-signout receiver (mocked), and the 30-second guest switch on the app side.",
+  "test_credentials": "None created permanently. The bridge and suites make their own TEST accounts in disposable DBs."
+}

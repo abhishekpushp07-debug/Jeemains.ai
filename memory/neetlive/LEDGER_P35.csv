@@ -1,0 +1,24 @@
+pocket,name,status,what,proof
+B,Draft under NEET UG › Mock Tests,done,read book appears as book_mock Draft in MasterType list,JRN-284
+C,Preview copy built like publishing,done,POST/GET /api/admin/master/preview/{mid}; 180 questions × 5 pictures,JRN-285
+D,Owner takes the preview as a student,done,preview start/submit; attempt mode 'preview',JRN-285
+E,Preview never counted,done,"no class entry, no score version, no rank (attempt kept as mode preview — DECISIONS)",JRN-285
+F,Publish (status Live),done,"book_mock → published set, NEET UG, +4/−1",JRN-286
+G,Picture proof,done,every question's 5 pictures proven in storage before Live,JRN-286
+H,Missing picture held with reason,done,"saved once more, still missing → stays off Live: 'Is paper ki pictures storage mein saabit nahi hui…'",JRN-287
+I,Retry after storage fixed,done,Dobara (control retry) → Live,JRN-287
+J,Status: Off,done,types list off,JRN-288
+K,Status: Scheduled → Live at its time,done,"scheduled before, live once start_at passes",JRN-288
+L,Students see it Live,done,NEET catalogue lists it; two students scored 360 / 400 by +4 / −1,JRN-289
+M,Publish time measured,done,preview real storage: 49.9 s click → Live (180 q); isolated bridge 5.3–6.6 s,PUBLISH_MEASURE_P35.json
+N,Picture first byte cold / warm,done,"preview: one picture [[200, 133, 'application/octet-stream', 'no-store, no-cache, must-revalidate'], [200, 172, 'application/octet-stream', 'no-store, no-cache, must-revalidate']] (no-store, ingress-bound); index pack 125 / 123 ms",PUBLISH_MEASURE_P35.json
+O,No AI,done,AI calls 0,suite
+P,K1 key-correction picker,done,Super Admin › Key sudhaaro (/super-admin/key/{set}); NEET wording; A–D only; dropped warns 720 → 716,JRN-290 + p35_walk
+Q,K2 versioned ledger + re-grade,done,set version + tejas_set_versions; score version per attempt with score_changed / changed_questions,JRN-290
+R,K2 rank + class stats follow,done,attempt.summary corrected (original_summary kept); class entry replaced; leaderboard 395 / 359,JRN-290
+S,K3 student note,done,result shows 'Answer key update: Physics Q2: sabko +4 (bonus); Physics Q3: naya sahi option D…' at 390 / 1440,JRN-291 + p35_walk
+T,K4 switchable hold,done,site.json released_holds (MACHINE []); LOCAL lifted after tests; content_hold.py on|off; back ON proven at once,JRN-291
+U,Health flag storage_root_ok,done,"/api/health storage_root_ok true/false, never the value",curl
+V,Walk MasterType for NEET,done,Key sudhaaro link on the Live row; picker 180 rows; no sideways at 390 after CSS fix,p35_walk
+W,Sab chuno bulk actions,done,status endpoint takes items[] (bulk) — used for every change here,JRN-288
+X,Eye screens,done,"memory/neetlive/p35_eye/ (mastertype, picker, saved note, result note at 390 / 1440)",looked at

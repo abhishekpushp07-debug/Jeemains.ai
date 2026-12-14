@@ -1,0 +1,103 @@
+START 08:52:10: python -u tests/prof_save176.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+         9505930 function calls (9461930 primitive calls) in 6.483 seconds
+
+   Ordered by: internal time
+   List reduced from 690 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     3974    1.554    0.000    1.554    0.000 {method 'poll' of 'select.epoll' objects}
+     2923    0.318    0.000    0.318    0.000 {method 'recv' of '_socket.socket' objects}
+     6000    0.155    0.000    0.452    0.000 /app/backend/tejas/answers.py:54(save_answer)
+    10000    0.117    0.000    0.466    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:1765(_match)
+    20022    0.101    0.000    0.105    0.000 /usr/local/lib/python3.11/_weakrefset.py:85(add)
+1103545/1099545    0.100    0.000    0.118    0.000 {built-in method builtins.isinstance}
+    28004    0.083    0.000    0.322    0.000 {built-in method builtins.any}
+    64000    0.080    0.000    0.131    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:1542(matches)
+   238000    0.069    0.000    0.096    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_urlparse.py:273(<genexpr>)
+   194000    0.060    0.000    0.082    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_urlparse.py:223(<genexpr>)
+   522000    0.058    0.000    0.058    0.000 /root/.venv/lib/python3.11/site-packages/jwt/api_jws.py:341(<genexpr>)
+50000/22000    0.058    0.000    0.062    0.000 /usr/local/lib/python3.11/http/cookiejar.py:1236(deepvalues)
+     6000    0.054    0.000    1.590    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:416(app)
+    70000    0.054    0.000    0.237    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:1284(matches)
+4000/2000    0.050    0.000    0.724    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/dependencies/utils.py:586(solve_dependencies)
+     8000    0.048    0.000    0.048    0.000 /usr/local/lib/python3.11/json/encoder.py:205(iterencode)
+     3974    0.048    0.000    6.488    0.002 /usr/local/lib/python3.11/asyncio/base_events.py:1859(_run_once)
+   564001    0.048    0.000    0.048    0.000 {method 'get' of 'dict' objects}
+    10000    0.044    0.000    0.086    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_models.py:144(__init__)
+    72000    0.042    0.000    0.058    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:941(_restore_fastapi_scope_key)
+    10000    0.042    0.000    2.618    0.000 /app/backend/tejas/http_limits.py:61(__call__)
+   172000    0.040    0.000    0.061    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_models.py:166(encoding)
+   111516    0.040    0.000    0.040    0.000 {method 'match' of 're.Pattern' objects}
+     4000    0.038    0.000    0.330    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_urlparse.py:213(urlparse)
+    30000    0.036    0.000    0.079    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_models.py:284(__getitem__)
+    46000    0.034    0.000    0.048    0.000 /usr/local/lib/python3.11/email/message.py:427(__setitem__)
+    18000    0.033    0.000    0.041    0.000 /root/.venv/lib/python3.11/site-packages/starlette/datastructures.py:586(__setitem__)
+    10000    0.033    0.000    0.033    0.000 {method 'validate_python' of 'pydantic_core._pydantic_core.SchemaValidator' objects}
+     4000    0.032    0.000    0.068    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_models.py:237(<listcomp>)
+    76000    0.030    0.000    0.041    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:909(_get_fastapi_scope)
+
+
+
+         9505930 function calls (9461930 primitive calls) in 6.483 seconds
+
+   Ordered by: cumulative time
+   List reduced from 690 to 303 due to restriction <'tejas|server|starlette|fastapi|pydantic|motor|pymongo|jwt|httpx'>
+   List reduced from 303 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    10000    0.006    0.000    4.340    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_client.py:1875(put)
+    10000    0.010    0.000    4.334    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_client.py:1485(request)
+    10000    0.011    0.000    3.414    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_client.py:1594(send)
+    10000    0.011    0.000    3.288    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_client.py:1645(_send_handling_auth)
+    10000    0.008    0.000    3.267    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_client.py:1679(_send_handling_redirects)
+    10000    0.030    0.000    3.257    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_client.py:1717(_send_single_request)
+    10000    0.020    0.000    2.886    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_transports/asgi.py:99(handle_async_request)
+    10000    0.008    0.000    2.785    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/applications.py:1197(__call__)
+    10000    0.005    0.000    2.751    0.000 /root/.venv/lib/python3.11/site-packages/starlette/applications.py:92(__call__)
+    10000    0.005    0.000    2.746    0.000 /root/.venv/lib/python3.11/site-packages/starlette/middleware/errors.py:149(__call__)
+    10000    0.006    0.000    2.740    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/telemetry/_asgi.py:149(__call__)
+    10000    0.012    0.000    2.734    0.000 /app/backend/server.py:194(__call__)
+    10000    0.007    0.000    2.700    0.000 /app/backend/tejas/origins.py:66(__call__)
+    10000    0.008    0.000    2.693    0.000 /root/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py:77(__call__)
+    10000    0.015    0.000    2.679    0.000 /root/.venv/lib/python3.11/site-packages/starlette/middleware/cors.py:147(simple_response)
+    10000    0.013    0.000    2.664    0.000 /app/backend/tejas/admission.py:83(__call__)
+    10000    0.007    0.000    2.644    0.000 /app/backend/tejas/import_guard.py:17(__call__)
+    10000    0.013    0.000    2.631    0.000 /app/backend/tejas/safety.py:53(__call__)
+    10000    0.042    0.000    2.618    0.000 /app/backend/tejas/http_limits.py:61(__call__)
+     6000    0.008    0.000    2.375    0.000 /root/.venv/lib/python3.11/site-packages/starlette/middleware/exceptions.py:47(__call__)
+12000/6000    0.008    0.000    2.362    0.000 /root/.venv/lib/python3.11/site-packages/starlette/_exception_handler.py:31(wrapped_app)
+     6000    0.009    0.000    2.358    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/middleware/asyncexitstack.py:15(__call__)
+     6000    0.004    0.000    2.346    0.000 /root/.venv/lib/python3.11/site-packages/starlette/routing.py:672(__call__)
+     6000    0.018    0.000    2.342    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:2766(app)
+     6000    0.004    0.000    1.820    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:1815(handle)
+     6000    0.005    0.000    1.815    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:2863(handle)
+     6000    0.008    0.000    1.810    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:1819(_handle_selected)
+     6000    0.007    0.000    1.772    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:1294(handle)
+     6000    0.009    0.000    1.764    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:141(app)
+     6000    0.022    0.000    1.745    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:144(app)
+     6000    0.054    0.000    1.590    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:416(app)
+     2000    0.009    0.000    0.904    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_client.py:340(build_request)
+4000/2000    0.050    0.000    0.724    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/dependencies/utils.py:586(solve_dependencies)
+     6000    0.019    0.000    0.478    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:351(run_endpoint_function)
+     8000    0.011    0.000    0.477    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:1801(matches)
+    10000    0.117    0.000    0.466    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:1765(_match)
+     8000    0.008    0.000    0.455    0.000 /root/.venv/lib/python3.11/site-packages/fastapi/routing.py:2873(matches)
+     6000    0.155    0.000    0.452    0.000 /app/backend/tejas/answers.py:54(save_answer)
+     2000    0.012    0.000    0.433    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_models.py:383(__init__)
+     2000    0.006    0.000    0.362    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_client.py:391(_merge_url)
+     2000    0.010    0.000    0.359    0.000 /app/backend/tejas/auth.py:171(current)
+     6000    0.012    0.000    0.351    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_urls.py:77(__init__)
+     2000    0.003    0.000    0.339    0.000 /root/.venv/lib/python3.11/site-packages/jwt/api_jwt.py:305(decode)
+     2000    0.006    0.000    0.335    0.000 /root/.venv/lib/python3.11/site-packages/jwt/api_jwt.py:176(decode_complete)
+     4000    0.038    0.000    0.330    0.000 /root/.venv/lib/python3.11/site-packages/httpx/_urlparse.py:213(urlparse)
+
+
+
+cpu_ms_per_save 3.14
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

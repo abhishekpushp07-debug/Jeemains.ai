@@ -1,0 +1,19 @@
+START 09:57:18: python -u tests/replace_edges_t1_300.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles remain
+PASS Draft: Q2 solution replaced
+PASS mock Live
+PASS Live paper uses the Draft replacement
+PASS fix screen still shows Q2 solution:0 as replaced after Live
+PASS publishing remembered the machine picture of the replaced slot
+INFO undo on Live of Draft-time replacement: 200 {"data":{"ok":true,"message":"Solution picture 1: machine wali picture wapas aa gayi."},"error":null,"meta":{"api_version":"1","request_id":"2d653bd5-9acc-4ad9-8333-a12893ba581d"}} | live ref still owner file: True
+PASS EDGE1 undo of a Draft-time replacement on a Live mock either refuses (409) or really puts the machine picture back for students
+PASS Live preview changes no file record
+PASS Live replace twice: both 200, from= original
+PASS undo after two Live replaces restores the ORIGINAL machine record
+dropped tejas_isolated_book170_f18c2c45
+TOTAL 10 PASS 10 FAIL 0

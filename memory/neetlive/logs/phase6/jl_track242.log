@@ -1,0 +1,55 @@
+START 12:49:37: python -u tests/jl_track242.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS signup ok and not slowed by a slow collector (3 s)
+FAIL account_created: one, uid = profile id, props method/exam/ref :: []
+FAIL account_created: event_id is stable for the profile :: 
+FAIL server events: bearer secret, /server, 2 s timeout, ISO UTC time :: []
+PASS signup consent: ticked = granted with time, unticked = unknown, source website
+PASS signup: ref kept on the profile, source untouched
+PASS signup: a ref that does not look right never blocks sign-up
+FAIL ... and is left out of the event :: []
+PASS signup: no marketing boxes sent (the app) -> nothing stored
+PASS signup: unknown consent channel refused 422
+PASS signup: consent must be true/false 422
+PASS wrong PIN: no event
+FAIL login_succeeded {method: phone} :: []
+FAIL preflight_failed {set_id, reason} on a refused preflight :: []
+FAIL preflight ok: no event :: 
+FAIL attempt_started {set_id, exam, mode} when the attempt is saved :: []
+FAIL Begin now: the same event_id again (one attempt = one event) :: []
+FAIL a second Begin sends nothing :: 
+FAIL Start again (same running paper) sends nothing new :: 
+FAIL attempt_submitted {set_id, exam, mode} after the submit :: []
+FAIL a repeated submit reuses the same event_id (collector drops it) :: []
+PASS result still ready as before
+PASS no phone number, PIN or name in any event
+PASS preferences: analytics on, consent per channel
+PASS analytics Off saved
+PASS opted out: no server events at all
+PASS session user carries analytics false (applied at sign-in on any device)
+FAIL back On: events again :: 
+PASS analytics: share must be true/false
+PASS marketing consent: per channel, with time and source
+PASS marketing consent: {'channel': 'fax', 'status': 'granted'} refused 422
+PASS marketing consent: {'channel': 'sms', 'status': 'unknown'} refused 422
+PASS marketing consent: {'channel': 'sms'} refused 422
+PASS staff: no student settings (403)
+PASS no session: 401
+PASS invite link from JLive Command
+PASS invite link cached on the profile (no second call)
+PASS a link not on jeelive.ai is refused (503 sentence)
+PASS collector down: 503 sentence
+FAIL collector down: sign-in still fine and fast; event retried once with the same id :: 0.02
+PASS no secret key: nothing sent
+PASS CEO students: consent on every item
+PASS CEO students: equal times ordered by id (stable pages)
+PASS CEO students sort=active: ties by id too
+PASS CEO students: consent values as stored
+PASS CEO students: never chosen = unknown, source null
+PASS CEO student detail: consent too, old fields kept
+PASS no real DB handle touched
+TOTAL 48 PASS 33 FAIL 15

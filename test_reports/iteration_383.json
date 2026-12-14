@@ -1,0 +1,38 @@
+{
+  "summary": "Phase 28 (chapter time, JRN-231..238) tested on the backend and the UI. Isolated suites were run one at a time with solo.sh. chapter_time_iso28 passed 13/13 (rates P 1.4 / C 1.0 / B 0.8 / Z 0.8; 45×4 = 180; chapter tests 63/45/36/24/14 with a 180 cap; one source for the rates; Score 650 fresh papers follow the rates while the originals stay fixed at 180; Matched gives 180; analysis par Physics 75.6 s / Chemistry 54 / Botany 43.2 / Zoology 43.2; series and PYQ fixed at 180; owner sets 1.5 → new revision → a 45-question chapter test is 68 min → reset; the one-time job changes 0). Regression suites pass: choice_iso229 91/91, exam_neet_iso21 34/34, hc_fix328 15/15, neet180_iso23 39/39. My own p28_walk bridge run gives the right sum line at 390/1440 in light and dark, with no sideways scroll and no page errors. The new public-URL pytest test_p28_chapter_time_public.py passed 10/10 plus 1 skip (Misfire Mock is off on the preview, so mock-home returns {on:false}). It covers: owner settings rates; choice/home, high-chance/chapters and high-chance/bank all give the four NEET rates and no Mathematics; signed-out 401/403; a student PUT gives 403; a 0.4 rate gives 422 and the revision does not change; a stale revision gives 409; owner Physics 1.5 → revision +1 → students see 1.5 after 15 s → reset to 1.4 (revision +1 again, verified) → students see 1.4; openapi has 485 paths / 527 operations. My own Playwright run on the real preview /super-admin/choice: the sum line reads 'Physics 45 × 1.4 = 63 + Chemistry 45 × 1.0 = 45 + Botany 45 × 0.8 = 36 + Zoology 45 × 0.8 = 36 = 180 min' at 1440/390 in light and dark, with no sideways scroll and 0 page errors, and it updates live when you edit (no save). LEDGER_P28 has 38 rows and 0 open. The Phase 28 section is in APP_CONTRACT_NOTES.md and NEETLIVE_GATES.md. I found 1 real defect in the Phase 28 code and fixed it: in t200_papers.paper_doc, an inline comment had swallowed the 'count' and 'maximum' keys.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "Score 650 papers (t200_papers.paper_doc → choice.paper_page GET /api/my/sets/{id})", "issue": "FIXED by T1. The Phase 28 edit put the comment '# ...fresh papers by the rates' in front of \"'count': len(questions), 'maximum': len(questions) * 4,\" on the same line, so every newly made Score 650 paper (original publish and fresh/weightage) was stored without count and maximum. choice.paper_page reads p['count'] and p['maximum'] → KeyError → 500 when a student opens the paper. Reproduced directly: paper_doc(...) had no count/maximum keys. After the fix both keys are present. No suite covered this.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "analysis_rules.standard_par", "issue": "The par weights come from the profile MINUTES, not from the owner's rates (choice.rates()). If the owner changes Physics to 1.5, chapter tests, Choice and the others follow, but the analysis par split stays at 1.4:1.0:0.8:0.8. This goes against 'same rates everywhere'. It is fine as long as the owner never changes the rates; otherwise pass the rates in (it is a sync function, so take per as an argument)."},
+      {"endpoint": "shift_papers.minutes_of docstring / chapter_books", "issue": "The docstring still says 'Physics 2.4, Chemistry 1.6, Maths 3.2' (only in the text, no effect on behaviour). FULL = 75 is the JEE shift size (accepted: Matched shift papers are JEE-only)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Super Admin › Student Choice sum line", "issues": ["When the owner raises a rate (Physics 1.5), the line reads '45 × 1.5 = 67.5 + 45 + 36 + 36 = 180 min'. The parts add up to 184.5, and 180 is only shown because of the cap. Consider '= 184.5 → 180 min (cap)' so the arithmetic is honest.", "On the signed-out /owner-login, the header nav shows 'JEE Main 2027' and 'BITSAT' on the NEET site (probably belongs to the deferred Phase 30/31 label work; noted only)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_p28_chapter_time_public.py", "/app/backend/tests/chapter_time_iso28.py", "/app/test_reports/pytest/p28_public.xml"],
+  "action_items": [
+    "Review the T1 fix in backend/tejas/t200_papers.py paper_doc (count/maximum were inside a comment). Add an isolated check that a Score 650 fresh paper opens through GET /api/my/sets/{id} (paper_page).",
+    "Optional: make analysis_rules.standard_par use the owner's rates (choice.rates()) so a rate change reaches the analysis par too.",
+    "Optional: show the uncapped sum in the admin sum line when it goes over 180.",
+    "Update the stale 2.4/1.6/3.2 docstring in shift_papers.minutes_of."
+  ],
+  "critical_code_review_comments": [
+    "t200_papers.py line 73: code lost inside a trailing comment (fixed). I grepped every Phase 28 diff for other code swallowed by comments: none.",
+    "choice.settings_of keeps a 15 s cache in each process, so with more than one worker the owner's change reaches students in up to 15 s (as the documentation says; I verified it with a 16 s wait).",
+    "analysis_rules.standard_par uses the profile MINUTES, not the live rates (see minor)."
+  ],
+  "updated_files": ["/app/backend/tejas/t200_papers.py", "/app/backend/tests/test_p28_chapter_time_public.py"],
+  "success_rate": {"backend": "100% after the fix (iso28 13/13, public 10/10 + 1 skip, regression 179/179)", "frontend": "100%"},
+  "seed_data_creation": "None. Preview Student Choice settings: Physics was set to 1.5 and then RESET to 1.4 by the test (the revision moved 2 → 4). I verified the final rates are P 1.4 / C 1.0 / B 0.8 / Z 0.8.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The pytest.ini uses xdist: run with plain `python -m pytest file` (-p no:xdist breaks it). The Misfire mock home is at /api/my/misfire/mock-home and returns {on:false} on the preview (Misfire is off). The owner rate-change test changes preview settings and resets them in a finally block, which bumps the revision by 2 on every run. hc_fix328 keeps its isolated DB: I dropped tejas_isolated_book170_6ab8aa47 and pruned kept_test_dbs.txt, so 0 tejas_isolated_* DBs are left. Screenshot paths in browser_automation get rewritten: use plain filenames.",
+  "test_credentials": "Owner preview-owner@neetlive.ai (from /app/memory/test_credentials.md); TEST student 6000000933 / 4821."
+}

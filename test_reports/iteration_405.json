@@ -1,0 +1,42 @@
+{
+  "summary": "Phase 55 (All India NEET series, owner date editor). Main-agent suites reproduced: series_dates_iso55 19/19, series_window_iso55 12/12, series_neet_iso30 35/35, rush_iso55 (RUSH_N=200) 6/6. Bridge walk p55_series_walk: run 1 'P55 SERIES WALK FAIL 1' (day-analysis 340-light console 'Failed to load resource: net::ERR_FAILED'), run 2 'P55 SERIES WALK OK 0' -> flaky, failed 1 of 2 runs. Preview read-only checks pass: /days gives 50 placeholder days 2027-02-01..2027-03-22, words '1 Feb – 22 Mar 2027 (dates to be confirmed)', last_start 20:59, version 1 (never saved). Hub slots match /days. The owner dialog lists 50 days, last start 20:59, audit empty, no locks, and Cancel closes it (Save not pressed). G5 fixtures unchanged: 6000000933 364/360, 9000054054 364/356, board 364#1, 364#1, 88#3. No console errors on landing, /home or the hub. My own adversarial isolated suite (tests/series_dates_adversarial_iso55.py) passes 22 of 26 and found 2 real backend bugs in PUT /dates: (1) moving a day onto a date that another paper's day still holds crashes with DuplicateKeyError and returns 500; (2) non-canonical ISO dates are accepted and stored as typed.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "PUT /api/admin/master/series/{id}/dates", "issue": "Moving a day forward onto a date that another paper's day still holds crashes with DuplicateKeyError (index series_day_unique on tejas_sets {series_id, series_date}), so the owner gets a 500. Repro on a disposable DB: 4 days 01..04 Feb with papers on days 2, 3 and 4. Saving [01, 03, 05, 06] Feb (shift days 2-4 forward) gives 500. Removing a middle day by date ([01, 03, 05] -> [01, 05]) gives the same 500. series_days.save() runs the moves one by one in day order: day 2's paper is set to 03 Feb while day 3's paper is still on 03 Feb. The comment 'a swap of days never collides' is wrong. Postponing the whole series by a day (the most common edit) will always fail once papers are assigned. A part-way failure can also leave papers moved while the schedule doc stays old, because there is no rollback and no transaction. Fix: two-phase move ($unset series_date / set a temporary value on every planned set first, then set the targets), or order the moves so each target is free (moving forward: last day first; moving back: first day first).", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "PUT /api/admin/master/series/{id}/dates", "issue": "_check() uses date.fromisoformat, which on Python 3.11 accepts '20270201' and '2027-W05-1'. These are saved as typed in tejas_series_schedule.dates and in paper series_date, which breaks string matching (day_no, hub slots, $in queries). Fix: require the regex ^\\d{4}-\\d{2}-\\d{2}$, or store parsed.isoformat()."},
+      {"endpoint": "PUT /api/admin/master/series/{id}/dates", "issue": "There is no optimistic concurrency check. The body has no version, so two owner tabs editing at once means the last write wins without a warning. Suggest sending the version and answering 409 when it is stale."},
+      {"endpoint": "PUT /api/admin/master/series/{id}/dates", "issue": "tejas_book_mocks.find({'series_date': old, 'set_id': None}) has no series_id filter, so any book mock with that series_date is moved, including one from another series."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "p55_series_walk day-analysis 340-light", "issue": "Flaky console error 'Failed to load resource: net::ERR_FAILED' (1 of 2 walk runs). Most likely a request that was cut off by navigation or a resource from the bridge. Not reproduced on the second run.", "affected_selectors": []}
+    ],
+    "design_issues": [
+      {"screen": "Series dates dialog", "issues": ["Uses the browser's native date and time inputs (type=date/time), not the shadcn Calendar or Popover, so the picker looks different on each browser. 50 rows to scroll with no quick 'shift all days' control.", "The hint text has '(20:59)' written into the code instead of using d.last_start / the computed value.", "Removing a middle day is only possible by retyping dates, and that hits the 500 above."]},
+      {"screen": "Signed-out hub /series/all-india-neet", "issues": ["While the series is hidden, 'Series coming soon' shows NO dates ('Dates confirm hote hi yahan dikhengi'), and Home shows 'Dates jald'. This is by design (LiveSeries.js comment), but it differs from the review brief's 'coming soon with the same dates'. The words agree across surfaces (none shown). The explainer says 'dates jald'."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/series_dates_adversarial_iso55.py", "/app/backend/tests/test_p55_preview_readonly.py", "/app/test_reports/pytest/p55_preview.xml"],
+  "action_items": [
+    "Fix the series_days.save() move order / two-phase move so that shifting days forward or removing a middle day does not raise DuplicateKeyError (500); add a regression case (shift [01,02,03,04] -> [01,03,05,06] with papers on days 2-4) to series_dates_iso55",
+    "Refuse non-canonical dates in _check() (regex YYYY-MM-DD, or store parsed.isoformat())",
+    "Optional: send the version in PUT /dates for optimistic concurrency; scope the book_mocks move to series_id; stop writing 20:59 into the hint text",
+    "Look into the flaky ERR_FAILED console error in p55_series_walk day-analysis 340-light"
+  ],
+  "critical_code_review_comments": [
+    "series_days.save(): the moves are not atomic and not collision-safe (see the critical issue); the schedule update runs after the moves, with no rollback",
+    "series_days._check(): date.fromisoformat is too lenient on Python 3.11",
+    "The unassign_set() call inside save() can raise 409 part-way through, after earlier moves have already been written"
+  ],
+  "updated_files": ["/app/backend/tests/series_dates_adversarial_iso55.py (new, isolated)", "/app/backend/tests/test_p55_preview_readonly.py (new, read-only preview)"],
+  "success_rate": {"backend": "main suites 72/72 + rush 6/6 = 100%; adversarial 22/26 (2 real bugs)", "frontend": "bridge walk OK on run 2 (flaky 1/2); preview UI checks 100%"},
+  "seed_data_creation": "None on the preview. All writes went to disposable tejas_isolated_* DBs, which were dropped. The preview schedule is still version 1, placeholder true.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the isolated suites one at a time with: cd /app/backend && bash /root/p2/solo.sh python -u tests/<suite>.py. Adversarial suite: tests/series_dates_adversarial_iso55.py. The SWAP-like shift and REMOVE MIDDLE checks crash with DuplicateKeyError until save() is fixed; the alignment block after the shift is a test workaround. Preview pytest: tests/test_p55_preview_readonly.py (pytest.ini runs xdist). Responses are wrapped as {data,error,meta}. Never save dates on the preview series.",
+  "rca of the issue": "series_days.save() builds plan = [(set, id, new_date)] in day-index order and then runs update_one for each in turn. tejas_sets has a unique index on (series_id, series_date). When day i's new date equals day i+1's old date, the first update clashes with the paper that has not moved yet. Repro: see the critical issue. Fix: a two-phase update or a collision-free ordering, ideally in a Mongo transaction together with the schedule update."
+}

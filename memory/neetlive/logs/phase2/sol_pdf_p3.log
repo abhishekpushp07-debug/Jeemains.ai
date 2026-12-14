@@ -1,0 +1,24 @@
+START 08:52:46: python -u tests/sol_pdf_p3.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS student signup (isolated)
+PASS paper A started with 3 questions, Solution offered (never saved = Everyone)
+PASS Q1 solution opened and closed
+PASS Q3 solution opened and closed
+PASS paper A submitted
+PASS result of A: 2 solutions seen (the results page already said so)
+PASS analysis of A: solution_seen count 2 with its seconds
+PASS analysis of A: Q1 and Q3 marked, each with its seconds; Q2 not
+PASS analysis of B (no solution seen): no solution_seen anywhere, exactly as before
+PASS both analysis PDFs download
+PASS PDF of A, cover: "Solution dekha: paper ke dauraan 2 sawaalon ka solution dekha"
+PASS PDF of A, Qs by Qs: the legend and Q1 / Q3 marked with S
+PASS PDF of B: no Solution line, no legend, no S mark
+PASS PDF of A is kept: the second download is the same file
+PASS no real DB handle touched
+TOTAL 15 PASS 15 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

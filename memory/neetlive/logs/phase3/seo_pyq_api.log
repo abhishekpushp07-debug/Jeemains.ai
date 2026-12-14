@@ -1,0 +1,24 @@
+START 09:58:26: python -u tests/seo_pyq_api.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+FAIL two real PYQ papers copied from the preview DB (read only) :: []
+Traceback (most recent call last):
+  File "/app/backend/tests/seo_pyq_api.py", line 119, in run
+    await main()
+  File "/app/backend/tests/seo_pyq_api.py", line 27, in main
+    await H.TDB.tejas_sets.insert_many([dict(s) for s in sets])
+  File "/usr/local/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/pymongo/_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/pymongo/synchronous/collection.py", line 943, in insert_many
+    raise TypeError("documents must be a non-empty list")
+TypeError: documents must be a non-empty list
+FAIL completed without exception :: TypeError('documents must be a non-empty list')
+dropped tejas_isolated_book170_3a361434
+TOTAL 2 PASS 0 FAIL 2

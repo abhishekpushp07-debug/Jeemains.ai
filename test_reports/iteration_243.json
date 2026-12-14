@@ -1,0 +1,62 @@
+{
+  "summary": "Phase 2 QA (charan 5-8), isolated DBs only. The whole Phase 2 chain ran via solo.sh and passed 9/9 suites with the expected counts: chapter_iso275 41/41, choice_six_iso276 42/42, high_chance_iso277 135/135, changed150_iso278 51/51, organic_pdf_iso278 9/9, chapter_ui 24/24, six_ui 17/17, hc_ui 44/44, changed_ui 14/14 (CHAINDONE 01:51). New T1 suites: tests/phase2_adv_t1_278.py (charan 8 adversarial) passed 29 of 30 checks; tests/organic_pdf3_adv_t1_278.py (3-chapter 'Organic Mix 2' real-PDF variation) passed 6/6; tests/ui_changed_adv_t1_278.py (extra owner walk, desk 1920 + 390) passed 15/15. The 3 older walks (chapter_ui, six_ui, changed_ui) were run again after adding the tribeapp block and passed 24/17/14. One functional deviation: a sheet row with a rating score outside 0-100 is accepted (dry run says 'theek', Lagao applies it), and that address gets no level. The plan expects such a sheet to be refused 422 with nothing applied. One QA-rule breach in 3 older walks: they did not block https://tribeapp.pro (fixed in the test files).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/links/jee-main/new-sheet", "issue": "A row whose difficulty rating (e.g. 'Concept depth /100' = 150) or 'Difficulty /100' (150 or -5) is outside 0-100 is NOT refused. The dry run says 'Dry run theek ... 1 rows par dhyaan dijiye' and Lagao applies it. With an invalid rating the card is saved with level None and pending ['concept_depth'], so that changed question stays 'Medium (Score adhoora)'. Cause: in matched_sources.typed(), kind 'score' returns problem 'invalid', which is not in REJECT={'id','id_mismatch','scope','duplicate'}, so question_versions.cards_from() only notes it. The owner's plan says the sheet is 'all rows or none' and a score outside 0-100 should be refused 422. Repro: sheet(CHANGED) from changed150_iso278, set row 14's 'Concept depth /100' to 150, POST ?dry=true gives 200 (levels.none=1), POST without dry gives 200 and is applied."},
+      {"endpoint": "POST /api/admin/links/jee-main/new-sheet", "issue": "A row with AITS ID, Mock and Question all blank on 'Question Tags' is still accepted. Its address is recovered from the Search Evidence row at the same position, which is fragile if the two sheets are sorted differently. Blank Mock OR blank Question alone is accepted because AITS ID names the address (acceptable)."},
+      {"endpoint": "POST /api/admin/links/jee-main/old-versions", "issue": "A mixed list (one current + one stale item) is applied partly: 200, the current item is marked, the stale one is skipped and the message says 'N pate ab list mein nahi the, unhe chhoda'. A list where every item is stale gets 409 and writes nothing (verified). Check this partial apply is what the owner wants."},
+      {"endpoint": "OldItem.old max_length=8", "issue": "An address with more than 8 distinct old copies can never be marked (422). Unlikely, but nothing on screen would explain it."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/super-admin/exam/jee-main/jee-main:aits Badle hue sawaal (desk + 390)", "issues": [
+        "The sheet picker is the browser's native file input ('Choose File / No file chosen'), not styled like the rest of the panel.",
+        "On 390 px the done list is a scroll box with no bottom border or fade. The last card is cut mid-line and the '150 wali sheet' heading starts right under it, so it looks like overlap.",
+        "The sheet's busy state is separate from the mark/undo busy state, so 'Inhe purana version maano' and 'Wapas lo' stay clickable while a sheet is applying (the server single-flights it; this is cosmetic).",
+        "A dry-run box stays on screen after a mark or undo, so its 'joined/waiting' counts can be out of date. Lagao is still allowed when the dry run says '0 badlengi'.",
+        "'Wapas lo' has no confirm (it can be reversed, so this is a minor point)."
+      ]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/phase2_adv_t1_278.py",
+    "/app/backend/tests/organic_pdf3_adv_t1_278.py",
+    "/app/backend/tests/ui_changed_adv_t1_278.py",
+    "/app/backend/tests/runners/changed_ui_t1.sh",
+    "/root/p2/phase2_chain.log",
+    "/root/p2/ui278_t1.log",
+    "/root/p2/t1_walks.log"
+  ],
+  "action_items": [
+    "new-sheet: treat a rating/difficulty score outside 0-100 (problem 'invalid' on a 'score' column) as a reject in the 150-row sheet, i.e. 422 'Sheet nahi lagi' with nothing applied, as plan.md asks. Or explicitly accept it and say so in the dry-run message instead of 'theek'.",
+    "new-sheet: refuse a Question Tags row that has no AITS ID, Mock or Question instead of taking the address from the Search Evidence row at the same position.",
+    "Decide whether a mixed fresh/stale old-versions list should be all-or-none (409) or partial (as now). Write the choice down.",
+    "UI polish: styled file picker; bottom edge/fade on the done-list scroll box on mobile; share the busy state between the sheet and mark/undo; clear the dry-run box after mark/undo.",
+    "Keep the tribeapp.pro block that T1 added to ui_chapter275.py, ui_six276.py and ui_changed278.py. Add it to any new walk."
+  ],
+  "critical_code_review_comments": [
+    "question_versions.cards_from(): only MS.REJECT codes stop the sheet; 'invalid' scores and 'pending' only become notes. This conflicts with the 'all rows or none' promise for the 150-row sheet.",
+    "question_versions.mark(): partial success with a skipped count. The 409 only fires when no item matches.",
+    "question_tags: the 60 s in-process cache (_cache) is not cleared on sheet apply, mark or undo, so students can see stale tags for up to 60 s after the owner applies the sheet. Minor.",
+    "Undo leaves off_at/off_by on the doc when it is marked again (off:false). The history is lossy, though the audit log keeps it.",
+    "ui_chapter275.py, ui_six276.py and ui_changed278.py (and the shared ui_cut210.open_as) did not block https://tribeapp.pro. index.html loads https://tribeapp.pro/api/sdk/v1/jl.js, so chain walks may have contacted the real collector."
+  ],
+  "updated_files": [
+    "/app/backend/tests/phase2_adv_t1_278.py (new)",
+    "/app/backend/tests/organic_pdf3_adv_t1_278.py (new)",
+    "/app/backend/tests/ui_changed_adv_t1_278.py (new)",
+    "/app/backend/tests/runners/changed_ui_t1.sh (new)",
+    "/app/backend/tests/ui_chapter275.py (tribeapp.pro block only)",
+    "/app/backend/tests/ui_six276.py (tribeapp.pro block only)",
+    "/app/backend/tests/ui_changed278.py (tribeapp.pro block only)"
+  ],
+  "success_rate": {"backend": "phase2 chain 9/9 suites (378/378 checks) + T1 adversarial 29/30 + 3-chapter PDF 6/6", "frontend": "100% (walks 24+17+44+14 + T1 walk 15/15)"},
+  "seed_data_creation": "Only in isolated tejas_isolated_book170_* DBs, all kept and appended to /root/p2/kept_test_dbs.txt (phase2_adv_t1_278 x4 runs, organic_pdf3_adv_t1_278, changed_bridge278 x4 including the T1 walk and re-walks). The preview/live DB was never written. No sign-ups on the preview address, no owner account, APP_SERVER_KEY untouched, no paid AI.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Fresh pod: mkdir -p /root/p2 && cp /app/backend/tests/runners/*.sh /root/p2/. Chain: cd /app/backend && setsid nohup bash tests/runners/solo.sh bash tests/runners/phase2_chain.sh > /root/p2/phase2_chain.out 2>&1 < /dev/null & (about 12 min; do not run it in the foreground or the tool call blocks). T1 suites: bash tests/runners/solo.sh python -u tests/phase2_adv_t1_278.py (30 checks; the 'd one bad row' check fails until the score-range reject lands), bash tests/runners/solo.sh python -u tests/organic_pdf3_adv_t1_278.py (6), bash tests/runners/solo.sh bash tests/runners/changed_ui_t1.sh, log in /root/p2/ui278_t1.log (15). The 403 on /api/collect/v1/batch in bridge walks is the first-party collector refusing the bridge; it is harmless. Charan 5-7 spot checks were covered by the existing suites (door 2 never options/answer/solution, My Tests per_page 100 ok / 101 refused, Meri details another account gets none). T1 also checked the tags door: no answers/options/solutions in its output, 404 'Is paper ke tags abhi nahi hain.' when Off."
+}

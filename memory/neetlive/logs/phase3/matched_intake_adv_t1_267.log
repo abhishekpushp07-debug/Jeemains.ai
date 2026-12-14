@@ -1,0 +1,33 @@
+START 09:53:57: python -u tests/matched_intake_adv_t1_267.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. Scheduled paper (future start_at) is taken in and read once per question
+PASS B. moved to Draft on the website: Matched keeps the row, marks site gone with why="draft", out of the count
+PASS B. back to Live: back in the count, no new AI call, every read kept
+PASS C. two parallel /papers on a fresh paper: one holds the lease and the other answers syncing=true
+PASS C. exactly one record per question after parallel calls
+PASS D. "Dobara" on a paper with nothing stopped answers {queued: 0}
+PASS D. "Dobara" with nothing stopped does not read any of that paper's questions again
+Matched real 8d8694f8-758e-5d4e-ac36-c9918434d0a3 stopped at queued (TypeError:reply), try 1
+Matched real 8d8694f8-758e-5d4e-ac36-c9918434d0a3 stopped at queued (TypeError:reply), try 2
+PASS E. one question stopped after two nonsense replies
+PASS E. "Dobara" while AI switch Off: the question is queued again, no AI call, reason "switch" shown
+PASS F. questions moved up/down the paper (same text): not read again
+PASS G. two memory-based papers same shift, one Off + one Live: the Live one stands
+PASS H. with both NTA + memory on same shift: NTA stands
+PASS H. NTA paper to Library: memory-based now stands for the shift, NTA marked site.why="library"
+PASS I. daily AI allowance 0: questions wait, nothing is marked failed, the reason is shown (not "switch")
+PASS I. cap lifted: the waiting questions are read, once each
+PASS J. a 2026 PYQ cannot be added by hand as a real paper
+PASS J. the 15-minute run sets the old by-hand PYQ papers aside (on False, marked database), nothing deleted
+PASS J. ... a 2027 paper by hand and the attempt's own papers are left as they were
+PASS J. ... once: a second run changes nothing and writes no second record
+PASS J. an old PYQ set aside cannot be put back in the count
+PASS K. every Matched route is owner-only: a student gets 403 on all
+PASS K. every Matched route is owner-only: signed-out visitors get 401 on all
+PASS L. students' Jan-2027 list carries no Matched fields
+PASS M. ladder never lists a paper whose site.gone is true
+TOTAL 24 PASS 24 FAIL 0

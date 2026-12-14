@@ -1,0 +1,22 @@
+START 09:51:15: python -u tests/hc_fix328.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS owner page: PHY-004 in "Theek karo" with its id, type, chapter and fixable
+PASS owner page carries the official units for the chapter list
+PASS the held row now keeps what a fix needs: type, 4 options, solution boxes, full text
+PASS student signup (isolated)
+PASS refused: wrong answer 422, chapter not in the syllabus 422, a stale page 409, a student 401/403
+PASS fix: 200 with a plain message
+PASS PHY-004 is in the Physics list: answer D, chapter Laws of Motion, its question and solution pictures, last position
+PASS the held row stays, marked fixed (nothing deleted); the owner page no longer lists it
+PASS a second fix of the same row: 409
+PASS the reader running again over the same PDF: nothing added twice, the fixed row stays fixed
+PASS written in the audit trail
+PASS AI pages a day: 600 until the owner sets it
+PASS owner sets 450: the page shows it and the reader uses it; 0 is refused 422; a student cannot
+PASS today's allowance: at 450 pages read, no more today
+PASS no real DB handle touched
+TOTAL 15 PASS 15 FAIL 0

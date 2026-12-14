@@ -1,0 +1,26 @@
+START 09:59:58: python -u tests/solution_adv_t1_328.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_2331fb94 leftover []
+PASS test account signup (isolated)
+RACE 200 409 None solution_open ['2b827381-3901-52c3-9050-69f24c6b1f24']
+PASS race: two simultaneous opens -> one 200, one 409, exactly one question locked
+PASS save before race ok
+OPEN-vs-SAVE 200 409 solution_open 3
+PASS race: open vs answer change -> if the save won it happened before the open (answer shown in sheet is the locked one)
+REUSED 409 {'code': 'request_key_reused', 'message': 'Yeh request key kisi aur sawaal ke liye use ho chuki hai.', 'deadline': 1796810883.7190003, 'server_now': 1796810403.85}
+PASS request key reused for another question: 409 request_key_reused
+PASS doc 2.7 says every refusal carries deadline: request_key_reused carries deadline
+PASS unknown question: 404 unknown_question
+PASS bad question id: 422
+PASS short request key: 422
+PASS extra field: 422
+PASS another attempt id: 404
+PASS an old build's flagless {} near the old end time is still held back (old phones never lose minutes)
+MANUAL SUBMIT 202 {"data":{"id":"0035310c-572a-4df3-885b-103fbafe79ff","receipt":"0035310c-572a-4df3-885b-103fbafe79ff","status":"completed","submitted_at":1796810403.901,"sealed_seq":0,"grading_status":"queued","comma
+PASS a student pressing Submit himself (manual: true, as the website and the new app send) 10 s after the old end time is accepted
+PASS no real DB handle touched
+TOTAL 14 PASS 14 FAIL 0

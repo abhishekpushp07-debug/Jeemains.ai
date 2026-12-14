@@ -1,0 +1,26 @@
+START 09:58:08: python -u tests/retest_iso186.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS mixed ids+upload with active attempt -> 409 still writing
+PASS mixed 409: body.ids test NOT deleted
+PASS mixed 409: upload + its test NOT deleted
+PASS mixed 409: attempt not marked set_deleted
+PASS deadline 0 active attempt also blocks, nothing deleted
+PASS after expiry mixed delete 200 removes both
+PASS mixed delete counts
+PASS expired attempt kept with set_deleted
+PASS ids active attempt + upload -> 409, upload kept
+PASS series_id without series_date -> 404
+PASS no-date set unchanged
+PASS series_date empty string -> 404
+PASS archived day set -> 404
+PASS archived set unchanged
+PASS valid day set Off 200
+PASS valid day set Live 200
+dropped tejas_isolated_book170_141ee731
+
+TOTAL 17 PASS 17 FAIL 0

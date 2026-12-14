@@ -1,0 +1,22 @@
+START 09:52:21: python -u tests/hc_tagbank324.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_101216e3 leftover []
+PASS the label book is cut by the machine (3 in the list)
+DRY Dry run: Tag Bank mein 4 rows; list ke 3 sawaal mile, 3 badlenge, 1 ko chapter milega. 1 ka chapter kitaab se alag: kitaab wala rahega. 1 rows ke sawaal list mein nahi. Abhi kuch nahi badla; lagane ke liye "Lagao" dabaiye.
+PASS dry run: 3 of the list matched by label, all 3 change, 1 gets a chapter, 1 differs from the book, 1 bank row not in the list
+PASS dry run names the conflict (PHY-003: book Laws of Motion, bank Work, Energy and Power) and the levels it would give
+PASS dry run wrote nothing
+PASS refused: stale page 409, student 401/403, not an .xlsx 422, no "Question Tags" 422, missing columns 422, no Physics rows 422
+APPLY Tag Bank mein 4 rows; list ke 3 sawaal mile, 3 badle, 1 ko chapter mila. 1 ka chapter kitaab se alag: kitaab wala rahega. 1 rows ke sawaal list mein nahi.
+GOT [('PHY-001', 'Kinematics', 'Projectile height', 24, 'easy'), ('PHY-002', 'Rotational Motion', 'Speed from impulse', 55, 'hard'), ('PHY-003', 'Laws of Motion', 'Smooth plane force', 85, 'extremely_hard')]
+PASS Lagao: tag = Primary topic, score = Difficulty, level from the score
+PASS Lagao: the empty chapter took the bank one as the official unit (Centre of Mass -> Rotational Motion); the printed ones stayed
+PASS written in the audit trail
+PASS a second dry run: nothing left to change
+SKIP real book: files not here
+PASS no real DB handle touched
+TOTAL 10 PASS 10 FAIL 0

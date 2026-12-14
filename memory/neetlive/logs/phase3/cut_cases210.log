@@ -1,0 +1,43 @@
+START 09:50:25: python -u tests/cut_cases210.py
+PASS small a-e in the question, capital A-D options: cut cleanly
+PASS   every option holds exactly its own line
+PASS   the question keeps all five statements
+PASS boxes drawn by hand that overlap only on blank paper: accepted
+PASS   every option still holds exactly its own line
+PASS a box drawn by hand over a neighbour's print: refused with the reason
+PASS options two per line that start with small letters: cut cleanly
+PASS   every option holds exactly its own text
+PASS capital statements, small-letter options: the lower set is cut as the options
+PASS labels not lined up: held, never guessed
+PASS   starting boxes sit on the capital labels, not on small letters
+PASS boxes one below another: cut along the printed boxes
+PASS   five printed boxes offered to the fix tool
+PASS   each option is its own box, label left out of the picture
+PASS   the question keeps its statements and loses its heading
+PASS   every piece lies inside its printed box
+PASS boxes two in a line: cut along the printed boxes
+PASS   five printed boxes offered to the fix tool
+PASS   each option is its own box, label left out of the picture
+PASS   the question keeps its statements and loses its heading
+PASS   every piece lies inside its printed box
+PASS boxes four in a line: cut along the printed boxes
+PASS   five printed boxes offered to the fix tool
+PASS   the question keeps its statements and loses its heading
+PASS   every piece lies inside its printed box
+PASS rounded boxes one below another: cut along the printed boxes
+PASS   five printed boxes offered to the fix tool
+PASS   each option is its own box, label left out of the picture
+PASS   the question keeps its statements and loses its heading
+PASS   every piece lies inside its printed box
+PASS rounded boxes two in a line: cut along the printed boxes
+PASS   five printed boxes offered to the fix tool
+PASS   each option is its own box, label left out of the picture
+PASS   the question keeps its statements and loses its heading
+PASS   every piece lies inside its printed box
+PASS boxes two in a line read down the columns: named by the label inside
+PASS something printed between the boxes: held with the boxes ready
+PASS   the printed boxes taken by hand: pieces made, the stray mark reported
+PASS option boxes without labels: held, the five boxes offered
+PASS   the printed boxes taken by hand pass every check
+PASS boxes drawn by hand a little outside the printed boxes: nothing left outside
+TOTAL 41 PASS 41 FAIL 0

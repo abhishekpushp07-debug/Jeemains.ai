@@ -1,0 +1,31 @@
+START 10:09:12: python -u tests/upload_delete_edge235.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS 1A. every malformed body returns 422
+PASS 1A. upload row is unchanged by 17 bad-body attempts
+PASS 1B. non-JSON body is refused with 4xx
+PASS 1C. the exact body {"confirm":"DELETE"} is accepted
+PASS 2A. an unknown id gives 404 on both GET and POST
+PASS 2B. another owner sees 404 on GET and POST (no existence leak via 403)
+PASS 2C. a reviewer is refused on GET and POST (401/403), never 200
+PASS 2D. the other owner's upload is unchanged
+PASS 3A. all 13 bad-path attempts raise ValueError before any request
+PASS 3A. no DELETE/POST reached Supabase during those attempts
+PASS 3B. sb_end_upload refuses http scheme, foreign host, non-upload path, None, empty, garbage
+PASS 4A. concurrent double POST -> one 200 and one 404, no 500
+PASS 4A. the upload is fully gone exactly once
+Clean-up of a deleted upload did not finish (book=neet-live-ai--0nm0jzod, try 1): Supabase could not list a folder (503): Service Unavailable
+PASS 4B. setup: clean-up is open with Supabase down
+Clean-up of a deleted upload did not finish (book=neet-live-ai--0nm0jzod, try 2): Supabase could not list a folder (503): Service Unavailable
+PASS 4B. two parallel resume() -> exactly one sweep claims the lease, no double-delete
+PASS 4C. pending() lists the stuck clean-up with its error text
+PASS 4D. resume() after Supabase is back finishes the open clean-up
+PASS 4D. pending() is empty after finishing
+PASS 5A. GET facts has every counted field
+PASS 5B. reviewer is refused on GET facts
+PASS 5B. another owner gets 404 on GET facts (no leak)
+dropped tejas_isolated_book170_29031f21
+TOTAL 21 PASS 21 FAIL 0

@@ -1,0 +1,16 @@
+START 13:51:54: python -u tests/book_scale_iso171.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+=== group size
+PASS exactly 100 MiB accepted (200)
+PASS 100 MiB book exposes 200 expected parts via chunk_size
+PASS 100 MiB + 1 rejected 422
+PASS 60 MB (previously >50MB) accepted
+PASS listing limits bytes=100MiB pages=None mocks=None
+PASS frontend copy: 100 MB message and the same 100 MiB limit
+=== group size 0.1s
+dropped tejas_isolated_book170_b015cbc8
+TOTAL 6 PASS 6 FAIL 0

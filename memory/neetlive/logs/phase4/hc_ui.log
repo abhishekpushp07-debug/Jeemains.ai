@@ -1,0 +1,63 @@
+START 10:49:57: bash tests/runners/hc_ui.sh
+
+===== bridge277.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_ea6c357a
+TEST DB KEPT: tejas_isolated_book170_ea6c357a
+
+===== ui277.log =====
+PASS desk: owner: High chance page, Physics switch On, the others as left, stats shown
+PASS desk: owner: the Physics list shows 12 questions with chapter, key and level
+PASS desk: owner: High Chance's own PDF upload: TWO buttons (Machine se kaato, AI se padho), no Chapter-wise / Mock-wise choice, no link away, old form gone
+PASS desk: owner: "Neeche" moves Q 1 to Q 2
+PASS desk: owner: "Hatao" takes it off (still shown, greyed, "Wapas lao")
+PASS desk: owner: "Wapas lao" puts it back
+PASS desk: owner: tags sheet dry run first: "1 rows sahi", Hard 1, nothing applied yet
+PASS desk: owner: "Lagao" applies it (Q 9 now TEST UI Waves, score 55)
+PASS desk: owner: chemistry switched On and saved
+PASS desk: owner: Level aur Tags has the High chance row ("tags sheet ke score se")
+PASS desk: student: JEE Main shows the High chance strip; open boxes are links, the rest "Jald aa raha hai"; big button JALD AA RAHA HAI
+PASS desk: Physics 300 opens the Physics page with Random (10 = 24 min · 40 marks)
+PASS desk: + 5 stops at the list's 12
+PASS desk: 10 +5 -5 -1 = 6; the sheet says 24 marks, 15 min, no rank; asked as Physics 6 only
+PASS desk: paper page: HIGH CHANCE MOCK, 6 Q, 15 min, 24 marks, back to High chance
+PASS desk: the player opens; no key or solution on screen
+PASS desk: handed in: marks shown at once ("Your score 0 / 24")
+PASS desk: the Rank view says "Is test par Rank nahi banta" (High chance mock)
+PASS desk: "Sawaal khud chuno": the list under its chapters, never options or solutions
+PASS desk: two ticked: "2 / 75 sawaal"
+PASS desk: pick: asked with mode pick, Physics, 2 ids; made
+PASS desk: pick paper page: 2 Q, 5 min
+PASS desk: a closed subject's page says "Jald aa raha hai"
+   failed calls: [] | console: []
+PASS desk: no failed High chance call and no server error
+PASS mob: owner: High chance page, Physics switch On, the others as left, stats shown
+PASS mob: owner: the Physics list shows 12 questions with chapter, key and level
+PASS mob: owner: High Chance's own PDF upload: TWO buttons (Machine se kaato, AI se padho), no Chapter-wise / Mock-wise choice, no link away, old form gone
+PASS mob owner High chance: no horizontal overflow
+PASS mob: owner: mathematics switched On and saved
+PASS mob: owner: Level aur Tags has the High chance row ("tags sheet ke score se")
+PASS mob: student: JEE Main shows the High chance strip; open boxes are links, the rest "Jald aa raha hai"; big button MOCK BANAO
+PASS mob JEE Main with the strip: no horizontal overflow
+PASS mob: big button: 15 = 5 + 5 + 5, 36 min
+PASS mob: big button: asked as random 5/5/5 and made
+PASS mob: three-subject mock page: 15 Q, 36 min, 60 marks
+PASS mob: Physics 300 opens the Physics page with Random (10 = 24 min · 40 marks)
+PASS mob: + 5 stops at the list's 12
+PASS mob Physics Random: no horizontal overflow
+PASS mob: 10 +5 -5 -1 = 6; the sheet says 24 marks, 15 min, no rank; asked as Physics 6 only
+PASS mob: paper page: HIGH CHANCE MOCK, 6 Q, 15 min, 24 marks, back to High chance
+PASS mob: "Sawaal khud chuno": the list under its chapters, never options or solutions
+PASS mob: two ticked: "2 / 75 sawaal"
+PASS mob Physics pick list: no horizontal overflow
+PASS mob: pick: asked with mode pick, Physics, 2 ids; made
+PASS mob: pick paper page: 2 Q, 5 min
+   failed calls: [] | console: []
+PASS mob: no failed High chance call and no server error
+TOTAL 46 PASS 46 FAIL 0
+UI exit 0
+UIDONE 10:50:39 bridge alive: no

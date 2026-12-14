@@ -1,0 +1,161 @@
+START 08:53:38: python -m pytest -q -p no:cacheprovider tests/test_iter135_hardening_isolated.py
+bringing up nodes...
+bringing up nodes...
+
+F.........F.....F...F.                                                   [100%]
+=================================== FAILURES ===================================
+______________ test_status_header_contract_auth_and_no_hydration _______________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_status_header_contract_auth_and_no_hydration():
+        calls = []
+        oe = PK.entry_for
+    
+        async def spy(*a, **k):
+            calls.append(a[0]); return await oe(*a, **k)
+    
+        async def go():
+            id, _ = await make_attempt()
+            PK.entry_for = spy
+            try:
+                async with client() as c:
+                    own = await c.get(f'/api/attempts/{id}/status', headers=S)
+                    foreign = await c.get(f'/api/attempts/{id}/status', headers=O)
+                    anon = await c.get(f'/api/attempts/{id}/status')
+                    H.OFFSET[0] = 3600
+                    ahead = await c.get(f'/api/attempts/{id}/status', headers=S)
+                    H.OFFSET[0] = 0
+            finally:
+                PK.entry_for = oe
+            return own, foreign, anon, ahead, await db_attempt(id)
+        own, foreign, anon, ahead, d = run(go())
+        j = J(own)
+        EV['status_header'] = {'keys': sorted(j), 'bytes': len(own.content), 'foreign': foreign.status_code, 'anon': anon.status_code,
+                               'ahead_status': J(ahead)['status'], 'server_now_minus_real': round(J(ahead)['server_now'] - time.time(), 2), 'pack_loads': len(calls)}
+>       assert own.status_code == 200 and set(j) == {'id', 'status', 'deadline', 'server_now', 'receipt', 'submitted_at', 'grading_status', 'sealed_seq'}
+E       AssertionError: assert (200 == 200 and {'deadline', ...ver_now', ...} == {'deadline', ...ver_now', ...}
+E        +  where 200 = <Response [200 OK]>.status_code
+E         
+E         Extra items in the left set:
+E         'solution_open'
+… (10 lines cut) …
+        fid, calls = _asset_setup(monkeypatch, good, hashlib.sha256(good).hexdigest())
+        bad_fid = 'TEST_F135_bad_' + uuid.uuid4().hex
+        run(TDB.tejas_files.insert_one({'id': bad_fid, 'kind': 'pdf', 'path': 'TEST/135/bad.pdf', 'sha256': hashlib.sha256(b'other').hexdigest()}))
+        png_fid = 'TEST_F135_png_' + uuid.uuid4().hex
+        run(TDB.tejas_files.insert_one({'id': png_fid, 'kind': 'rendered_png', 'path': 'TEST/135/x.png', 'sha256': hashlib.sha256(b'other').hexdigest()}))
+        legacy_fid = 'TEST_F135_legacy_' + uuid.uuid4().hex
+        run(TDB.tejas_files.insert_one({'id': legacy_fid, 'kind': 'pdf', 'path': 'TEST/135/legacy.pdf'}))
+        ref = lambda f: [{'file_id': f, 'page': 1, 'rect': [0, 0, 1, 1]}]
+    
+        async def go():
+            qs = R.questions(3, bonus=1)
+            qs[0].update(q_refs=ref(fid), s_refs=ref(fid)); qs[1].update(q_refs=ref(bad_fid)); qs[2].update(q_refs=ref(png_fid) + ref(legacy_fid)); qs[3].update(q_refs=ref(fid))
+            a = {'id': 'TEST_A135_' + uuid.uuid4().hex, 'user_id': R.STUDENT['id'], 'set_id': 'TEST_S135_assets', 'title': 'T', 'exam': 'JEE Main', 'mode': 'practice',
+                 'version': 1, 'rules': {'minutes': 10, 'bonus_rule': True}, 'status': 'active', 'answers': {}, 'first_answers': {}, 'server_seq': 0, 'command_count': 0,
+                 'visited': [], 'profile': {}, 'started_at': time.time(), 'deadline': time.time() + 600, 'questions': qs, 'start_key': 'TEST_K135_' + uuid.uuid4().hex}
+            await PK.insert_attempt(a)
+            id = a['id']; u = lambda q, k='question', i=0, sv='': f'/api/attempts/{id}/questions/{q["id"]}/asset/{k}/{i}' + (f'?score_version={sv}' if sv else '')
+            out = {}
+            async with client() as c:
+                out['own_q'] = (await c.get(u(qs[0]), headers=S)).status_code
+                out['foreign_user'] = (await c.get(u(qs[0]), headers=O)).status_code
+                out['foreign_qid'] = (await c.get(f'/api/attempts/{id}/questions/{uuid.uuid4()}/asset/question/0', headers=S)).status_code
+                out['solution_active'] = (await c.get(u(qs[0], 'solution'), headers=S)).status_code
+                out['bonus_locked'] = (await c.get(u(qs[3]), headers=S)).status_code
+                n_before = len(calls)
+                out['pdf_hash_mismatch'] = (await c.get(u(qs[1]), headers=S)).status_code
+                out['crop_calls_on_mismatch'] = len(calls) - n_before
+                out['png_hash_mismatch'] = (await c.get(u(qs[2]), headers=S)).status_code
+                out['legacy_nohash'] = (await c.get(u(qs[2], i=1), headers=S)).status_code
+                # complete with competition embargo in the future by DB clock; app clock ahead must not release
+                await TDB.tejas_attempts.update_one({'id': id}, {'$set': {'competition_end': time.time() + 600}})
+                await c.post(f'/api/attempts/{id}/submit', headers=S)
+                H.OFFSET[0] = 7200
+                out['solution_embargo_skew'] = (await c.get(u(qs[0], 'solution'), headers=S)).status_code
+                st = await c.get(f'/api/attempts/{id}/status', headers=S)
+                H.OFFSET[0] = 0
+                await TDB.tejas_attempts.update_one({'id': id}, {'$set': {'competition_end': 0}})
+                out['solution_released'] = (await c.get(u(qs[0], 'solution'), headers=S)).status_code
+                await TDB.tejas_score_versions.insert_one({'id': 'TEST_SV135_foreign', 'attempt_id': id, 'user_id': R.OTHER['id'], 'pack_id': 'x'})
+                out['foreign_score_version'] = (await c.get(u(qs[0], sv='TEST_SV135_foreign'), headers=S)).status_code
+                leak = st.text
+            return out, leak
+        out, leak = run(go())
+        EV['assets'] = out
+        print('ASSETS', out)
+>       assert out['own_q'] == 200 and out['foreign_user'] == 404 and out['foreign_qid'] == 404 and out['solution_active'] == 403
+E       assert (500 == 200)
+
+tests/test_iter135_hardening_isolated.py:235: AssertionError
+----------------------------- Captured stdout call -----------------------------
+ASSETS {'own_q': 500, 'foreign_user': 404, 'foreign_qid': 404, 'solution_active': 403, 'bonus_locked': 404, 'pdf_hash_mismatch': 503, 'crop_calls_on_mismatch': 0, 'png_hash_mismatch': 503, 'legacy_nohash': 500, 'solution_embargo_skew': 403, 'solution_released': 500, 'foreign_score_version': 404}
+------------------------------ Captured log call -------------------------------
+ERROR    server:server.py:294 Canonical content check failed request_id=neet-live-ai--0nm0jzod
+ERROR    server:server.py:294 Canonical content check failed request_id=neet-live-ai--0nm0jzod
+___________________ test_drain_quantum_bounded_and_ai_paused ___________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xfce7851d0d50>
+
+    def test_drain_quantum_bounded_and_ai_paused(monkeypatch):
+        claimed = []
+        async def fake_run(id, drain=True):
+            claimed.append(id)
+            await TDB.tejas_jobs.update_one({'id': id}, {'$set': {'status': 'done'}})
+        async def go():
+            await TDB.tejas_jobs.insert_many([{'id': f'TEST_q_{i}', 'kind': 'report', 'status': 'queued', 'attempts': 0, 'next_run_at': 0, 'created_at': i} for i in range(40)])
+            monkeypatch.setattr(JB, 'run_job', fake_run)
+            await JB.drain_lane('report')
+            import tejas.mock_solutions as MS
+            return MS.AI_SOLVING_PAUSED
+        paused = run(go())
+        EV['drain'] = {'claimed': len(claimed), 'quantum': JB.JOB_DRAIN_QUANTUM, 'ai_paused': paused}
+>       assert len(claimed) == JB.JOB_DRAIN_QUANTUM == 16 and claimed[0] == 'TEST_q_0' and paused is True
+E       AssertionError: assert (18 == 16)
+E        +  where 18 = len(['TEST_q_0', 'TEST_q_1', 'TEST_q_2', 'TEST_q_3', 'TEST_q_4', 'TEST_q_5', ...])
+E        +  and   16 = JB.JOB_DRAIN_QUANTUM
+
+tests/test_iter135_hardening_isolated.py:448: AssertionError
+_________ test_exam_navigation_history_embargo_and_status_use_db_clock _________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_exam_navigation_history_embargo_and_status_use_db_clock():
+        async def go():
+            id, _ = await make_attempt(deadline_in=600)
+            cid, _ = await make_attempt(deadline_in=600)
+            await AT.finalize(cid, 'submitted')
+            await TDB.tejas_attempts.update_one({'id': cid}, {'$set': {'competition_end': time.time() + 1800, 'summary': {'score': 4, 'TEST': 'embargoed'}}})
+            H.OFFSET[0] = 3600
+            async with client() as c:
+                r = await c.get('/api/exam-navigation/jee-main/history', headers=S)
+            H.OFFSET[0] = 0
+            return id, cid, r, await db_attempt(id)
+        id, cid, r, d = run(go())
+        items = {i['id']: i for i in J(r).get('items', [])} if r.status_code == 200 else {}
+        EV['exam_nav_skew'] = {'http': r.status_code, 'active_reported': items.get(id, {}).get('status'), 'db_status': d['status'],
+                               'embargoed_summary_leaked': items.get(cid, {}).get('summary')}
+        print('NAVSKEW', EV['exam_nav_skew'])
+>       assert r.status_code == 200 and d['status'] == 'active'
+E       assert (404 == 200)
+E        +  where 404 = <Response [404 Not Found]>.status_code
+
+tests/test_iter135_hardening_isolated.py:542: AssertionError
+----------------------------- Captured stdout call -----------------------------
+NAVSKEW {'http': 404, 'active_reported': None, 'db_status': 'active', 'embargoed_summary_leaked': None}
+=============================== warnings summary ===============================
+tests/test_iter135_hardening_isolated.py::test_cron_auth_malformed_duplicate
+  /usr/local/lib/python3.11/asyncio/base_events.py:1937: RuntimeWarning: coroutine 'sleep' was never awaited
+    handle = None  # Needed to break cycles when an exception occurs.
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_iter135_hardening_isolated.py::test_status_header_contract_auth_and_no_hydration
+FAILED tests/test_iter135_hardening_isolated.py::test_assets_authorization_embargo_bonus_and_integrity
+FAILED tests/test_iter135_hardening_isolated.py::test_drain_quantum_bounded_and_ai_paused
+FAILED tests/test_iter135_hardening_isolated.py::test_exam_navigation_history_embargo_and_status_use_db_clock
+4 failed, 18 passed, 1 warning in 7.87s
+
+--- stderr ---

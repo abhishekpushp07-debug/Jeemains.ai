@@ -1,0 +1,120 @@
+{
+ "name": "b0_board_10k_before",
+ "shape": "board",
+ "students": 1000,
+ "workers": 4,
+ "generators": 2,
+ "window_s": 360,
+ "compression": 30.0,
+ "chaos": [],
+ "infra": "none",
+ "pod": {
+  "cores": 4.0,
+  "mem_gb": 8.0,
+  "host_cores": 16,
+  "host_mem_gb": 62.7
+ },
+ "db": "tejas_isolated_book170_l101d0f37e",
+ "timeline": [],
+ "board_states_before_t0": {
+  "ready": 50
+ },
+ "signup_s": 5.2,
+ "t0": 1797190057.0036128,
+ "pod_mem_peak_gb": 5.3,
+ "wall_s": 91.1,
+ "paths": {
+  "board": {
+   "n": 14166,
+   "p50": 17.2,
+   "p95": 28.6,
+   "p99": 51.8,
+   "max": 185.6
+  },
+  "signin": {
+   "n": 1000,
+   "p50": 395.5,
+   "p95": 497.3,
+   "p99": 508.0,
+   "max": 578.9
+  }
+ },
+ "codes": {
+  "board 200": 14166,
+  "signin 200": 1000
+ },
+ "events": {},
+ "generator_cpu_share": [
+  0.128,
+  0.129
+ ],
+ "devices": {
+  "total": 1000,
+  "slow_4g": 248,
+  "reload": 111,
+  "offline_blip": 94,
+  "failed": {}
+ },
+ "db_ops": {
+  "queries": 148487,
+  "getmore": 0,
+  "insert": 0,
+  "update": 40,
+  "remove": 0,
+  "commands": 14184,
+  "read_ms": 31761,
+  "write_ms": 8,
+  "per_student": 162.7
+ },
+ "db_ops_per_student_by_collection": {
+  "tejas_class_entries": 56.87,
+  "tejas_score_versions": 28.33,
+  "tejas_phone_profiles": 21.35,
+  "tejas_attempts": 14.17,
+  "tejas_class_stats": 14.17,
+  "tejas_ledgers": 14.17,
+  "tejas_sessions": 7.17,
+  "tejas_board_meta": 5.81,
+  "tejas_jobs": 0.37,
+  "tejas_board_counts": 0.2,
+  "tejas_live_day": 0.08,
+  "tejas_live_minutes": 0.04
+ },
+ "cpu": {
+  "worker_cpu_s": 169.6,
+  "ms_per_student": 169.6,
+  "worker_util": 0.465,
+  "rss_peak_mb": [
+   228,
+   228,
+   227,
+   227
+  ]
+ },
+ "live_day_vs_tool": {
+  "dashboard": {
+   "starts": 0,
+   "saves": 0,
+   "submits": 0
+  },
+  "tool": {
+   "starts": 0,
+   "saves": 0,
+   "submits": 0
+  },
+  "off_pct": {
+   "starts": null,
+   "saves": null,
+   "submits": null
+  },
+  "minutes_covered": 3
+ },
+ "board_reads_per_min": 9330,
+ "verdict": {
+  "answers_lost_0": true,
+  "score_differences_0": true,
+  "student_visible_errors": 0,
+  "calm_states": 0
+ },
+ "db_dropped": true
+}

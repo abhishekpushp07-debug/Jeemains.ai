@@ -1,0 +1,46 @@
+{
+  "about": "NEET Life Home: three clearly different designs on baby pink + blood red (owner, 2026-12-01). Values for frontend/src/app-theme.css :root.light, the .feature-dark card and the bottom bar. The design agent's first proposal (07_theme_designs.json) was too alike; these three keep its checked reds where possible.",
+  "designs": {
+    "1_blush": {
+      "name": "Design 1 · Blush (baby pink page, blood-red card)",
+      "feel": "Soft and warm: the whole page is baby pink, white cards float on it, the featured card is deep blood red.",
+      "css_variables": {"--page": "#FFE9EF", "--surface-page": "#FFE9EF", "--surface-alt": "#FFDDE6", "--surface-card": "#FFFFFF", "--card-alt": "#FFF3F6",
+        "--ink": "#1A0509", "--text": "#1A0509", "--text-muted": "#6B4A52", "--line": "#F5C2CF", "--blue": "#A3081C", "--brand-text": "#8A0618",
+        "--brand-hover": "#8A0618", "--brand-active": "#6E0412", "--brand-soft": "#FFD6E0", "--brand-line": "#F3B3C3", "--focus-ring": "#A3081C",
+        "--on-brand": "#FFFFFF", "--hero-dark": "#2A0610", "--primary": "352 91% 34%", "--ring": "352 91% 34%", "--accent": "345 100% 93%",
+        "--background": "343 100% 96%", "--secondary": "345 100% 93%", "--muted": "345 100% 93%"},
+      "feature_dark": {"background": "radial-gradient(80% 110% at 100% 0%, rgb(255 140 170 / .22) 0%, transparent 60%), linear-gradient(160deg, #4A0814 0%, #22040A 60%, #300610 100%)",
+        "muted_text": "#F1C9D3", "cta_background": "linear-gradient(180deg, #FF9DB5, #F57E9C)", "cta_text": "#3A0510"},
+      "bottom_tab_bar": {"background": "#2A0610", "border_top": "1px solid rgb(255 255 255 / .08)", "inactive_color": "#D9A9B5", "active_color": "#FFC2D1"},
+      "contrast_notes": "measured (WCAG): ink on page 17.0:1; muted on page 6.7:1; white on #A3081C 8.0:1; #3A0510 on #FF9DB5 8.9:1; card muted on #22040A 12.9:1; tab active on bar 12.3:1"
+    },
+    "2_blood_night": {
+      "name": "Design 2 · Blood Night (dark page, baby-pink accents)",
+      "feel": "Bold and focused: a near-black red page, blood-red featured card, baby-pink buttons and highlights.",
+      "css_variables": {"--page": "#16040A", "--surface-page": "#16040A", "--surface-alt": "#2A0912", "--surface-card": "#22070E", "--card-alt": "#2E0A14",
+        "--ink": "#FFF1F5", "--text": "#FFF1F5", "--text-muted": "#E3B5C2", "--line": "#4A1622", "--blue": "#FFB3C6", "--brand-text": "#FFB3C6",
+        "--brand-hover": "#FFC9D6", "--brand-active": "#FF9DB5", "--brand-soft": "#3A0C18", "--brand-line": "#5A1A2A", "--focus-ring": "#FFB3C6",
+        "--on-brand": "#3A0510", "--hero-dark": "#8A0B1F", "--primary": "345 100% 85%", "--ring": "345 100% 85%", "--accent": "343 65% 14%",
+        "--background": "338 69% 5%", "--foreground": "343 100% 97%", "--card": "345 66% 8%", "--card-foreground": "343 100% 97%",
+        "--secondary": "343 65% 14%", "--secondary-foreground": "343 100% 97%", "--muted": "343 65% 14%", "--muted-foreground": "343 45% 80%", "--border": "348 54% 19%"},
+      "feature_dark": {"background": "radial-gradient(80% 110% at 100% 0%, rgb(255 179 198 / .18) 0%, transparent 60%), linear-gradient(160deg, #A30D26 0%, #6E0716 60%, #8A0B1F 100%)",
+        "muted_text": "#FFD9E2", "cta_background": "linear-gradient(180deg, #FFC9D6, #FFA9BF)", "cta_text": "#4A0814"},
+      "bottom_tab_bar": {"background": "#0E0206", "border_top": "1px solid rgb(255 179 198 / .14)", "inactive_color": "#B98593", "active_color": "#FFC2D1"},
+      "extra_css": ".light .simple-header{background:rgb(22 4 10 / .9)!important;border-bottom-color:#4A1622!important}.light .practice-card{background:linear-gradient(180deg,#2A0912 0%,#1E060D 100%)!important;box-shadow:none!important;color:#FFF1F5}.light .pc-icon{background:#3A0C18!important;color:#FFB3C6!important}.light .header-actions button{background:#2A0912!important;color:#FFF1F5!important;border-color:#4A1622!important}",
+      "contrast_notes": "measured (WCAG): ink on page 18.1:1; muted on page 11.0:1; #3A0510 on #FFB3C6 10.4:1; #4A0814 on #FFC9D6 10.9:1; card muted on #6E0716 9.5:1; muted on cards 10.5:1"
+    },
+    "3_pink_hero": {
+      "name": "Design 3 · Pink Hero (white page, baby-pink card, blood-red bar)",
+      "feel": "Clean and bright: white page, the featured card itself is baby pink with blood-red words, the bottom bar is blood red.",
+      "css_variables": {"--page": "#FFFFFF", "--surface-page": "#FFFFFF", "--surface-alt": "#FFF0F4", "--surface-card": "#FFFFFF", "--card-alt": "#FFF5F8",
+        "--ink": "#14040A", "--text": "#14040A", "--text-muted": "#6A4B53", "--line": "#F2D0D8", "--blue": "#B00B22", "--brand-text": "#8A0618",
+        "--brand-hover": "#940A1D", "--brand-active": "#760716", "--brand-soft": "#FFE3EA", "--brand-line": "#F6C1CE", "--focus-ring": "#B00B22",
+        "--on-brand": "#FFFFFF", "--hero-dark": "#FFC9D6", "--primary": "352 88% 37%", "--ring": "352 88% 37%", "--accent": "345 100% 95%"},
+      "feature_dark": {"background": "radial-gradient(80% 110% at 100% 0%, rgb(255 255 255 / .55) 0%, transparent 60%), linear-gradient(160deg, #FFD3DF 0%, #FFB8CB 100%)",
+        "muted_text": "#6E1424", "cta_background": "linear-gradient(180deg, #C10F28, #9A0A1E)", "cta_text": "#FFFFFF",
+        "text": "#3A0510", "line": "rgb(58 5 16 / .16)", "surface": "rgb(255 255 255 / .5)"},
+      "bottom_tab_bar": {"background": "#8A0618", "border_top": "none", "inactive_color": "#FFC2D1", "active_color": "#FFFFFF"},
+      "contrast_notes": "measured (WCAG): ink on page 20.0:1; #3A0510 on #FFB8CB 10.7:1; #6E1424 on #FFD3DF 8.7:1; white on #9A0A1E 8.6:1; #FFC2D1 on #8A0618 6.6:1; muted on white 7.7:1"
+    }
+  }
+}

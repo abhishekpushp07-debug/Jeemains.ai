@@ -1,0 +1,155 @@
+START 12:22:39: bash tests/runners/rapid_warm_ui.sh
+
+===== bridge_rf_warm.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_1bf1c2dc
+dropped tejas_isolated_book170_1bf1c2dc
+
+===== rfmid.log =====
+PASS laptop767: no header Rapid Fire, header as before
+PASS laptop767: no sideways scroll
+PASS laptop767: no page errors, no failing website calls
+PASS laptop768: header Rapid Fire shows (orb)
+PASS laptop768: its link and its name (screen reader + hover)
+PASS laptop768: header stays one line, same height as without it, nothing overlaps
+PASS laptop768: Home, Rank, My Tests and Mission all still in the header
+PASS laptop768: no sideways scroll
+PASS laptop768: header button opens the browser Rapid Fire in the same tab
+PASS laptop768: no page errors, no failing website calls
+PASS laptop800: header Rapid Fire shows (orb)
+PASS laptop800: its link and its name (screen reader + hover)
+PASS laptop800: header stays one line, same height as without it, nothing overlaps
+PASS laptop800: Home, Rank, My Tests and Mission all still in the header
+PASS laptop800: no sideways scroll
+PASS laptop800: header button opens the browser Rapid Fire in the same tab
+PASS laptop800: no page errors, no failing website calls
+PASS laptop819: header Rapid Fire shows (orb)
+PASS laptop819: its link and its name (screen reader + hover)
+PASS laptop819: header stays one line, same height as without it, nothing overlaps
+PASS laptop819: Home, Rank, My Tests and Mission all still in the header
+PASS laptop819: no sideways scroll
+PASS laptop819: header button opens the browser Rapid Fire in the same tab
+PASS laptop819: no page errors, no failing website calls
+PASS laptop820: header Rapid Fire shows (orb)
+PASS laptop820: its link and its name (screen reader + hover)
+PASS laptop820: header stays one line, same height as without it, nothing overlaps
+PASS laptop820: Home, Rank, My Tests and Mission all still in the header
+PASS laptop820: no sideways scroll
+PASS laptop820: header button opens the browser Rapid Fire in the same tab
+PASS laptop820: no page errors, no failing website calls
+PASS laptop900: header Rapid Fire shows (orb)
+PASS laptop900: its link and its name (screen reader + hover)
+PASS laptop900: header stays one line, same height as without it, nothing overlaps
+PASS laptop900: Home, Rank, My Tests and Mission all still in the header
+PASS laptop900: no sideways scroll
+PASS laptop900: header button opens the browser Rapid Fire in the same tab
+PASS laptop900: no page errors, no failing website calls
+PASS laptop1023: header Rapid Fire shows (orb)
+PASS laptop1023: its link and its name (screen reader + hover)
+PASS laptop1023: header stays one line, same height as without it, nothing overlaps
+PASS laptop1023: Home, Rank, My Tests and Mission all still in the header
+PASS laptop1023: no sideways scroll
+PASS laptop1023: header button opens the browser Rapid Fire in the same tab
+PASS laptop1023: no page errors, no failing website calls
+PASS laptop1024: header Rapid Fire shows (orb)
+PASS laptop1024: its link and its name (screen reader + hover)
+PASS laptop1024: header stays one line, same height as without it, nothing overlaps
+PASS laptop1024: Home, Rank, My Tests and Mission all still in the header
+PASS laptop1024: no sideways scroll
+PASS laptop1024: header button opens the browser Rapid Fire in the same tab
+PASS laptop1024: no page errors, no failing website calls
+PASS ipad_mini768: header Rapid Fire shows (icon)
+PASS ipad_mini768: its link and its name (screen reader + hover)
+PASS ipad_mini768: header stays one line, same height as without it, nothing overlaps
+PASS ipad_mini768: Home, Rank, My Tests and Mission all still in the header
+PASS ipad_mini768: no sideways scroll
+PASS ipad_mini768: header button opens the browser Rapid Fire in the same tab
+PASS ipad_mini768: no page errors, no failing website calls
+PASS ipad_old810: header Rapid Fire shows (icon)
+PASS ipad_old810: its link and its name (screen reader + hover)
+PASS ipad_old810: header stays one line, same height as without it, nothing overlaps
+PASS ipad_old810: Home, Rank, My Tests and Mission all still in the header
+PASS ipad_old810: no sideways scroll
+PASS ipad_old810: header button opens the browser Rapid Fire in the same tab
+PASS ipad_old810: no page errors, no failing website calls
+PASS ipad_new834: header Rapid Fire shows (label)
+PASS ipad_new834: its link and its name (screen reader + hover)
+PASS ipad_new834: header stays one line, same height as without it, nothing overlaps
+PASS ipad_new834: Home, Rank, My Tests and Mission all still in the header
+PASS ipad_new834: no sideways scroll
+PASS ipad_new834: header button opens the browser Rapid Fire in the same tab
+PASS ipad_new834: no page errors, no failing website calls
+PASS android_tab800: header Rapid Fire shows (icon)
+PASS android_tab800: its link and its name (screen reader + hover)
+PASS android_tab800: header stays one line, same height as without it, nothing overlaps
+PASS android_tab800: Home, Rank, My Tests and Mission all still in the header
+PASS android_tab800: no sideways scroll
+PASS android_tab800: header button opens Google Play in a new tab, the page stays
+PASS android_tab800: no page errors, no failing website calls
+PASS android_tab1000: header Rapid Fire shows (label)
+PASS android_tab1000: its link and its name (screen reader + hover)
+PASS android_tab1000: header stays one line, same height as without it, nothing overlaps
+PASS android_tab1000: Home, Rank, My Tests and Mission all still in the header
+PASS android_tab1000: no sideways scroll
+PASS android_tab1000: header button opens Google Play in a new tab, the page stays
+PASS android_tab1000: no page errors, no failing website calls
+PASS android_phone851: no header Rapid Fire, header as before
+PASS android_phone851: Home, Rank, My Tests and Mission all still in the header
+PASS android_phone851: no sideways scroll
+PASS android_phone851: no page errors, no failing website calls
+PASS android_phone915: no header Rapid Fire, header as before
+PASS android_phone915: Home, Rank, My Tests and Mission all still in the header
+PASS android_phone915: no sideways scroll
+PASS android_phone915: no page errors, no failing website calls
+PASS laptop900 signed out: header has no Rapid Fire (as before)
+TOTAL 96 PASS 96 FAIL 0
+UI exit 0
+UIDONE 12:22:39 bridge alive: no
+
+===== rfwarm.log =====
+PASS laptop: signed in, connection warmed after load (dns-prefetch + preconnect to the app server)
+PASS laptop: pointer / finger on Rapid Fire re-warms, fresh tags, no pile-up
+PASS laptop: a second touch within 8 s changes nothing
+PASS laptop: not one request reached the app server (connection only)
+PASS laptop: no page errors
+PASS laptop: signed out, the landing Rapid Fire card is there and was touched
+PASS laptop: signed out, no warm-up (even touching the Rapid Fire card)
+PASS laptop: signed out, not one request to the app server
+PASS iphone: signed in, connection warmed after load (dns-prefetch + preconnect to the app server)
+PASS iphone: pointer / finger on Rapid Fire re-warms, fresh tags, no pile-up
+PASS iphone: a second touch within 8 s changes nothing
+PASS iphone: not one request reached the app server (connection only)
+PASS iphone: no page errors
+PASS iphone: signed out, the landing Rapid Fire card is there and was touched
+PASS iphone: signed out, no warm-up (even touching the Rapid Fire card)
+PASS iphone: signed out, not one request to the app server
+PASS ipad_new: signed in, connection warmed after load (dns-prefetch + preconnect to the app server)
+PASS ipad_new: pointer / finger on Rapid Fire re-warms, fresh tags, no pile-up
+PASS ipad_new: a second touch within 8 s changes nothing
+PASS ipad_new: not one request reached the app server (connection only)
+PASS ipad_new: no page errors
+PASS ipad_new: signed out, the landing Rapid Fire card is there and was touched
+PASS ipad_new: signed out, no warm-up (even touching the Rapid Fire card)
+PASS ipad_new: signed out, not one request to the app server
+PASS android_phone: Android, no warm-up at all
+PASS android_phone: Android, touching Rapid Fire adds nothing
+PASS android_phone: not one request reached the app server (connection only)
+PASS android_phone: no page errors
+PASS android_tab: Android, no warm-up at all
+PASS android_tab: Android, touching Rapid Fire adds nothing
+PASS android_tab: not one request reached the app server (connection only)
+PASS android_tab: no page errors
+PASS sign-out: warmed before signing out
+PASS sign-out: the warm-up tags are gone
+after sign-out the page is at /
+PASS sign-out: same page session kept (no reload) on the landing page
+PASS sign-out: hovering the landing Rapid Fire card afterwards warms nothing
+PASS sign-out: not one request to the app server
+PASS sign-out: no page errors
+TOTAL 38 PASS 38 FAIL 0
+UI exit 0
+UIDONE 12:24:43 bridge alive: no

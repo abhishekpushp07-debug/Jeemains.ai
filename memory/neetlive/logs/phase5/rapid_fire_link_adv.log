@@ -1,0 +1,24 @@
+START 12:15:11: python -u tests/rapid_fire_link_adv.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS Location has no phone/name/user id/sid
+PASS connect 302 has Referrer-Policy no-referrer
+FAIL 10 concurrent exchanges of one code: exactly one 200, nine 400 :: [422, 422, 422, 422, 422, 422, 422, 422, 422, 422]
+Traceback (most recent call last):
+  File "/app/backend/tests/rapid_fire_link_adv.py", line 47, in main
+    ok = next(x for x in rs if x.status_code == 200)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/backend/tests/rapid_fire_link_adv.py", line 157, in run
+    await main()
+RuntimeError: coroutine raised StopIteration
+FAIL completed without exception :: RuntimeError('coroutine raised StopIteration')
+dropped tejas_isolated_book170_f8559ef2
+TOTAL 4 PASS 2 FAIL 2

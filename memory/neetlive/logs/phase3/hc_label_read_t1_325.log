@@ -1,0 +1,12 @@
+START 10:14:00: env MONGO_URL=mongodb://127.0.0.1:1 DB_NAME=dev_dummy python -u tests/hc_label_read_t1_325.py
+PASS baseline 6/6 :: card={'questions': 6, 'keys': 6, 'solutions': 6, 'ready': 6, 'ok': True}
+PASS Answer-led line on question page keeps page a question page :: questions=6 where={'question': [[1, 1]], 'key': [[2, 2]], 'solution': [[3, 8]], 'index': []} (6 questions silently gone if 0)
+PASS 'Answer ... (A)' in question keeps page a question page :: questions=6 where={'question': [[1, 1]], 'key': [[2, 2]], 'solution': [[3, 8]], 'index': []}
+PASS question page with an Answer-led line: questions not silently lost :: card ok=True questions=12 keys=12 ready=12; missing labels (not held anywhere)=[]
+PASS question running onto next page is covered or held :: PHY-006 boxes=[(1, [0.06, 0.815, 0.94, 0.902]), (2, [0.06, 0.064, 0.94, 0.132])] why='' (cut short silently)
+PASS two solutions on one page read own answer :: why={'PHY-001': '', 'PHY-002': '', 'PHY-003': '', 'PHY-004': '', 'PHY-005': ''}
+PASS unicode minus numerical key accepted :: answer='-5' why=''
+PASS odd digit '²' in PAGE column does not crash
+PASS 'Answer Key' capital K on solution page ignored :: why=''
+PASS real Physics text 300/300 ready :: skipped (no real text)
+TOTAL 10 PASS 10 FAIL 0

@@ -1,0 +1,33 @@
+{
+  "summary": "Iteration 304 pockets (tags door for made papers + highlight cards) tested in isolated DBs only (solo.sh lock runner). Main suite tags_made_iso304 29/29; UI walk ui_tags304 15/15 (desk + 390px: cards under Score, Sawaal dekho opens the named questions, solution shows copied question's tags, no nesting warning, no mobile overflow); regressions chapter_iso275 41/41, matched_students_iso290 42/42. New adversarial suite tags_made_adv_t1_304: 18/21. All 3 failures are one older bug in misfire_mock.pool_of, not in the tags pocket. Everything the door itself does passed: an HC-copy Misfire paper shows {concept}, an old choice paper with no test_kind gives the same answer, another exam's paper gives 404, odd pre-start items do not crash it, duplicate copies are handled, card grammar and limits hold for 2/3/15 shifts and mixed years, and no writes were made.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/choice/papers (mode misfire) and GET /api/my/misfire/mock-home", "issue": "Older bug, not from this pocket. Once a student has open Misfire entries from a High chance mock (wrong or skipped answers), misfire_mock.pool_of() raises KeyError('set_id') at line 58: source.update({i['token']: (i['set_id'], i['question_id']) ...}). It reads every non-misfire paper the student owns, and High chance paper items are {token, hc_id, subject, type}, with no set_id or question_id. Result: making a Misfire Mock returns 503 'Sawaal abhi load nahi ho paaye' every time, and the website Misfire Mock tab (mock-home) gives a 500. So a real Misfire Mock can never contain High chance copies, and the door's source_hc_id path for Misfire is never reached in practice.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/question-tags/{id}", "issue": "Caching: the door's 60s cache sits on top of the 30s cache in matched_publish.pointers(). After a shift is unpublished, its card can still show for up to about 90s on the server, and for the whole browser session on the frontend (memo Map in lib/questionTags.js is never cleared, and a failed or 404 read is also remembered as null until reload). Acceptable if intended."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "PaperCards", "issue": "PaperCards removes question_ids that are not in an.questions but still shows the server's text with the original count (e.g. 'Is test ke 2 sawaal...'). Cannot happen with the current server, which only sends paper ids. Note only.", "affected_selectors": ["[data-testid^=a2-paper-card-text-]"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/tags_made_adv_t1_304.py", "/app/backend/tests/tags_made_iso304.py", "/root/p2/ui304.log"],
+  "action_items": [
+    "Fix misfire_mock.pool_of line 58: skip items with no set_id/question_id (High chance items), e.g. {i['token']: (i['set_id'], i['question_id']) for i in items if i.get('set_id') and i.get('question_id')}. Or map HC items so that copy_of keeps source_hc_id (deepcopy already carries it). Then re-run tests/tags_made_adv_t1_304.py: the 3 'M.' checks should pass, and the Misfire copy will show the HC tag through the door."
+  ],
+  "critical_code_review_comments": [
+    "question_tags.made_paper: correct for questions vs pre-start items (order is kept by build_questions), source_hc_id is checked before source_question_id, and test_kind missing / choice / misfire / high_chance are included while matched goes to matched_paper. Good.",
+    "cards_for: tie-break by shift id string (newest), 3+ shifts merged without repeating card-1 ids, ka/ke and aaya/aaye correct, title <=40, text clipped to 120 (a clip can cut mid-word only for an unusual shift id).",
+    "pointers() keeps at most 2 shifts per card (newest). So a question matched in 3+ shifts counts only toward its 2 newest in cards_for. Fine, but worth knowing."
+  ],
+  "updated_files": ["/app/backend/tests/tags_made_adv_t1_304.py"],
+  "success_rate": {"backend": "100% for the tags pocket (29/29 + door checks of the adversarial suite); 18/21 overall in the adversarial suite because of the older Misfire bug", "frontend": "100% (15/15)"},
+  "seed_data_creation": "Only in isolated tejas_isolated_* DBs (listed in /root/p2/kept_test_dbs.txt). Nothing was written to the preview DB.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && bash tests/runners/solo.sh python -u tests/tags_made_adv_t1_304.py (about 2 min). If pool_of is not fixed, the script falls back to a hand-built Misfire doc shaped like copy_of() output. UI: bash tests/runners/solo.sh bash tests/runners/tags_ui304.sh -> /root/p2/ui304.log; screenshots in /app/.screenshots/ui304."
+}

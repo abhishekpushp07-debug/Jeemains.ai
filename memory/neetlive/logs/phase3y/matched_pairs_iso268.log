@@ -1,0 +1,37 @@
+START 10:17:58: python -u tests/matched_pairs_iso268.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS rule: same chapter 20 to 29, same topic 30 to 39, same subtopic 40 to 50; never above 50, never under its range
+PASS rule: the tags two questions share: subtopic, topic, chapter, nothing; a missing topic is never "the same topic"
+PASS rule: a checked pair has the server's score (half up); its tags lift it only when higher and the idea was not called different
+PASS rule: highest first; a card keeps one pair, a real question is used once; at the same % the checked pair first; under 20 is no match
+PASS rule: lowering the bar never changes a pair above it
+PASS A. before any real paper: no pair, every bar 0, the mock's 7 cards seen
+PASS A. owner only: a student 403, no sign-in 401
+PASS A. a mock outside 1 to 50 is 404; not a number 422
+PASS B. a pair the AI checked: its name and the server's score as %
+PASS B. the whole mock, highest % first: 100 (AI), 50 (tags), 35 (tags), 22 (tags), 20 (AI)
+PASS B. a real question is used once in a mock: Q2 shares the subtopic of real Q3 (40%) but Q1 holds it, so Q2 takes its next best (same topic, 35%)
+PASS B. an AITS question with no free real question, or no shared chapter, has no pair
+PASS B. the AI called the idea different: the pair stays at the AI's 20%, the same subtopic does not lift it
+PASS B. the AI called the idea close but scored 15: the tags (same subtopic, same words) give 50, marked as tags
+PASS B. how many pairs stand at each bar
+PASS B. the same real question may stand in another mock too: once per mock
+PASS B. no rung name in a pair: only %
+PASS C. looking at the pairs writes nothing: not the website, not Matched
+PASS C. the old count (seedhi) answers as before
+PASS D. "Hatao": that pair is not counted, by its tags either; Q2 now takes real Q3 and Q1 its next best
+PASS D. the owner's "Not a match" does the same
+PASS D. passed again: the pair is back at 100%
+PASS E. the memory-based paper of a shift that has its NTA paper adds nothing
+PASS E. a second shift: Q3 finds its pair there (same subtopic, 48%); the pairs above it stay as they were
+PASS E. "Count se hatao" on that paper: its pair leaves
+PASS E. "Count mein lao": its pair is back
+PASS E. a question corrected on the website is not paired by its old read
+PASS F. a 2026 PYQ cannot be added as a real paper (owner, 5 Dec): no paper, no pair with it
+PASS Z. the students' paper list answers as before and carries nothing of Matched
+PASS Z. no real DB handle touched
+TOTAL 30 PASS 30 FAIL 0

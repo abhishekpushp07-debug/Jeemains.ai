@@ -1,0 +1,673 @@
+{
+  "dispositions": {
+    "standard": 2245,
+    "multiple_accepted": 2,
+    "bonus_all": 3
+  },
+  "roles": {
+    "anon": [
+      401,
+      401
+    ],
+    "student": [
+      403,
+      403
+    ],
+    "reviewer": [
+      403,
+      403
+    ],
+    "owner_status": [
+      200,
+      {
+        "phase": "ready",
+        "verified_files": 0,
+        "total_files": 30,
+        "inserted_records": 0,
+        "total_records": 90,
+        "published_papers": 0,
+        "total_papers": 30,
+        "questions": 2250,
+        "blocked_sources": [
+          {
+            "filename": "23 jan shift 1 of 2025.pdf",
+            "issues": [
+              {
+                "actual": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41,
+                  42,
+                  43,
+                  44,
+                  45,
+                  46,
+                  47,
+                  51,
+                  52,
+                  53,
+                  54,
+                  55,
+                  56,
+                  57,
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69,
+                  70,
+                  71,
+                  72,
+                  73,
+                  74,
+                  75
+                ],
+                "duplicate": {},
+                "issue": "question_sequence",
+                "missing": [
+                  48,
+                  49,
+                  50
+                ]
+              }
+            ],
+            "reason": "Original source is incomplete or has unresolved mapping issues; not published."
+          }
+        ]
+      }
+    ],
+    "transfers": 0
+  },
+  "import_verify": {
+    "tamper": [
+      409,
+      {
+        "data": null,
+        "error": {
+          "code": "http_409",
+          "message": "A private source PDF differs from its reviewed original. No papers were published."
+        },
+        "meta": {
+          "api_version": "1",
+          "request_id": "3facfadf-8247-4aac-a41b-bd643530188d"
+        }
+      }
+    ],
+    "after_tamper": {
+      "verified_files": 0,
+      "phase": "verifying",
+      "lease_until": 0
+    },
+    "c0": {
+      "tejas_files": 0,
+      "tejas_versions": 0,
+      "tejas_sets": 0
+    },
+    "concurrent": [
+      200,
+      409
+    ],
+    "other_owner": 409,
+    "held": 409,
+    "takeover": 200,
+    "mid_counts": {
+      "tejas_files": 0,
+      "tejas_versions": 0,
+      "tejas_sets": 0
+    },
+    "phase_after_verify": {
+      "phase": "importing",
+      "verified_files": 30,
+      "total_files": 30,
+      "inserted_records": 0,
+      "total_records": 90,
+      "published_papers": 0,
+      "total_papers": 30,
+      "questions": 2250,
+      "blocked_sources": [
+        {
+          "filename": "23 jan shift 1 of 2025.pdf",
+          "issues": [
+            {
+              "actual": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75
+              ],
+              "duplicate": {},
+              "issue": "question_sequence",
+              "missing": [
+                48,
+                49,
+                50
+              ]
+            }
+          ],
+          "reason": "Original source is incomplete or has unresolved mapping issues; not published."
+        }
+      ]
+    },
+    "c1": {
+      "tejas_files": 0,
+      "tejas_versions": 0,
+      "tejas_sets": 0
+    }
+  },
+  "import_append": {
+    "cursor0": 0,
+    "conflict": [
+      409,
+      {
+        "data": null,
+        "error": {
+          "code": "http_409",
+          "message": "Existing content differs; it will not be overwritten."
+        },
+        "meta": {
+          "api_version": "1",
+          "request_id": "7468d27d-49fe-4ea1-88dd-142fc732ef2c"
+        }
+      }
+    ],
+    "conflict_doc_kept": "TEST different",
+    "cursor_after_conflict": 0,
+    "replays": [
+      [
+        8,
+        200,
+        ""
+      ],
+      [
+        36,
+        200,
+        ""
+      ],
+      [
+        64,
+        200,
+        ""
+      ]
+    ],
+    "final": {
+      "phase": "complete",
+      "verified_files": 30,
+      "total_files": 30,
+      "inserted_records": 90,
+      "total_records": 90,
+      "published_papers": 30,
+      "total_papers": 30,
+      "questions": 2250,
+      "blocked_sources": [
+        {
+          "filename": "23 jan shift 1 of 2025.pdf",
+          "issues": [
+            {
+              "actual": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75
+              ],
+              "duplicate": {},
+              "issue": "question_sequence",
+              "missing": [
+                48,
+                49,
+                50
+              ]
+            }
+          ],
+          "reason": "Original source is incomplete or has unresolved mapping issues; not published."
+        }
+      ]
+    },
+    "c": {
+      "tejas_files": 30,
+      "tejas_versions": 30,
+      "tejas_sets": 30
+    },
+    "c_again": {
+      "tejas_files": 30,
+      "tejas_versions": 30,
+      "tejas_sets": 30
+    },
+    "status": {
+      "phase": "complete",
+      "verified_files": 30,
+      "total_files": 30,
+      "inserted_records": 90,
+      "total_records": 90,
+      "published_papers": 30,
+      "total_papers": 30,
+      "questions": 2250,
+      "blocked_sources": [
+        {
+          "filename": "23 jan shift 1 of 2025.pdf",
+          "issues": [
+            {
+              "actual": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75
+              ],
+              "duplicate": {},
+              "issue": "question_sequence",
+              "missing": [
+                48,
+                49,
+                50
+              ]
+            }
+          ],
+          "reason": "Original source is incomplete or has unresolved mapping issues; not published."
+        }
+      ]
+    },
+    "stored_equals": true,
+    "pre_unchanged": true
+  },
+  "catalogue": {
+    "total": 30,
+    "years": [
+      2026,
+      2025
+    ],
+    "first": [
+      {
+        "id": "jee-main-pyq-2026-04-08-s2",
+        "title": "JEE Main PYQ \u00b7 08 Apr 2026 \u00b7 Shift 2",
+        "exam_date": "2026-04-08",
+        "year": 2026,
+        "shift": 2,
+        "count": 75,
+        "minutes": 180.0,
+        "maximum": 300.0,
+        "attempt": null,
+        "latest_result_id": null,
+        "attempt_count": 0
+      },
+      {
+        "id": "jee-main-pyq-2026-04-06-s1",
+        "title": "JEE Main PYQ \u00b7 06 Apr 2026 \u00b7 Shift 1",
+        "exam_date": "2026-04-06",
+        "year": 2026,
+        "shift": 1,
+        "count": 75,
+        "minutes": 180.0,
+        "maximum": 300.0,
+        "attempt": null,
+        "latest_result_id": null,
+        "attempt_count": 0
+      }
+    ],
+    "other_ids_extra": [
+      "TEST_pyq_restricted"
+    ]
+  },
+  "mocks_catalogue_keys": "None",
+  "jan2026_preflight": {
+    "jee-main-pyq-2026-01-21-s1": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.854},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request"
+    ],
+    "jee-main-pyq-2026-01-21-s2": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.86},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_"
+    ],
+    "jee-main-pyq-2026-01-22-s1": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.865},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request"
+    ],
+    "jee-main-pyq-2026-01-22-s2": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.869},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request"
+    ],
+    "jee-main-pyq-2026-01-23-s1": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.874},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request"
+    ],
+    "jee-main-pyq-2026-01-23-s2": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.88},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_"
+    ],
+    "jee-main-pyq-2026-01-24-s2": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.884},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request"
+    ],
+    "jee-main-pyq-2026-01-24-s1": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.893},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request"
+    ],
+    "jee-main-pyq-2026-01-28-s1": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.898},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request"
+    ],
+    "jee-main-pyq-2026-01-28-s2": [
+      200,
+      "{\"data\":{\"ok\":true,\"message\":\"Connection checked. No attempt or timer has started.\",\"server_now\":1796831782.904},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request"
+    ]
+  },
+  "jan2026_render": {
+    "n": 75,
+    "q": [
+      200,
+      "image/png"
+    ],
+    "q_dims": [
+      1601,
+      1207
+    ],
+    "s": [
+      200,
+      "image/png"
+    ],
+    "s_dims": [
+      1491,
+      2401
+    ]
+  },
+  "dispositions_results": {
+    "jee-main-pyq-2026-01-22-s1": {
+      "score": 4,
+      "rows": [
+        {
+          "n": 39,
+          "disp": "bonus_all",
+          "outcome": "bonus",
+          "marks": 4,
+          "source_warning": "This source question is withdrawn. Full credit is awarded under the published scoring policy; it is not an ordinary wrong-answer penalty.",
+          "solution_kind": "supplied_key_only",
+          "solution_asset_count": 2
+        }
+      ]
+    },
+    "jee-main-pyq-2026-04-02-s2": {
+      "score": 4,
+      "rows": [
+        {
+          "n": 61,
+          "disp": "multiple_accepted",
+          "outcome": "correct",
+          "marks": 4,
+          "source_warning": "",
+          "solution_kind": "supplied_worked",
+          "solution_asset_count": 2
+        }
+      ]
+    },
+    "jee-main-pyq-2025-01-22-s1": {
+      "score": 0,
+      "rows": [
+        {
+          "n": 43,
+          "disp": "standard",
+          "outcome": "skipped",
+          "marks": 0,
+          "source_warning": "The supplied PDF prints the answer key but no worked explanation for this question.",
+          "solution_kind": "supplied_key_only",
+          "solution_asset_count": 2
+        }
+      ]
+    }
+  },
+  "q67_mask_diff_rows": [
+    276,
+    287,
+    54,
+    134
+  ],
+  "db_dropped": true,
+  "storage_puts": [],
+  "distinct_storage_gets": 30
+}

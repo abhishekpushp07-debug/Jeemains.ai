@@ -1,0 +1,37 @@
+START 11:02:36: bash tests/runners/hc_ui_chapters319.sh
+
+===== bridge277.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_7c96a96e
+TEST DB KEPT: tejas_isolated_book170_7c96a96e
+
+===== ui319.log =====
+FAIL desk: chapter-wise switch shows three states, Off chosen :: 
+PASS desk: "Sirf test account" saved
+PASS desk: back to Off
+PASS desk: chapters card summary
+PASS desk: each chapter has a row with MCQ / Numerical / Kul
+PASS desk: the downloaded sheet starts with id, number, chapter, tag, score
+PASS desk: the same sheet sent back: dry run, nothing written
+PASS desk: "Chhodo" closes the dry run
+PASS desk hc page: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS desk: no failed API calls
+PASS mob: chapter-wise switch shows three states, Off chosen
+PASS mob: "Sirf test account" saved
+PASS mob: back to Off
+PASS mob: chapters card summary
+PASS mob: each chapter has a row with MCQ / Numerical / Kul
+PASS mob: the downloaded sheet starts with id, number, chapter, tag, score
+PASS mob: the same sheet sent back: dry run, nothing written
+PASS mob: "Chhodo" closes the dry run
+PASS mob hc page: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS mob: no failed API calls
+TOTAL 20 PASS 19 FAIL 1
+UI exit 0
+UIDONE 11:02:53 bridge alive: no

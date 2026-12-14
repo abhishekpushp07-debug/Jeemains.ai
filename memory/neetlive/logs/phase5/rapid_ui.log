@@ -1,0 +1,33 @@
+START 12:16:49: bash tests/runners/rapid_ui.sh
+
+===== bridge260.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_f4385832
+dropped tejas_isolated_book170_f4385832
+
+===== ui260.log =====
+PASS desk: the header's "Rapid Fire" mark is shown and is a link to the app's Google Play page (new tab, no "coming soon"); the bottom bar is not shown
+PASS desk: the header is Home, Rank, My Tests, Mission, then the mark; the four before it still open inside the website
+PASS desk: the header's mark is clicked: a new tab opens at the app's Google Play page (asked once); the new tab cannot reach back into the website; the website stays on Home
+PASS desk: Home's "rapid fire" item is a link to the app's Google Play page (new tab, no "coming soon"); the three items beside it still open My Tests
+PASS desk: Home's "rapid fire" item is clicked: a new tab opens at the app's Google Play page (asked once); the new tab cannot reach back into the website; the website stays on Home
+PASS desk Home: no horizontal overflow
+   failed calls: [] | console: []
+PASS desk: no page error (uncaught exception) during the walk
+PASS phone: the bottom bar is Home, Rank, Rapid Fire, My Tests, Mission; Rapid Fire in the middle is a link to the app's Google Play page (new tab, no "coming soon"); the header mark is not shown
+PASS mob: the word QUIZ (1 Dec look) in the bottom bar is tapped: a new tab opens at the app's Google Play page (asked once); the new tab cannot reach back into the website; the website stays on Home
+PASS phone: the blue gem stands out above the bottom bar
+PASS mob: the top of the gem, above the bar, is tapped: a new tab opens at the app's Google Play page (asked once); the new tab cannot reach back into the website; the website stays on Home
+PASS mob: Home's "rapid fire" item is a link to the app's Google Play page (new tab, no "coming soon"); the three items beside it still open My Tests
+PASS mob: Home's "rapid fire" item is clicked: a new tab opens at the app's Google Play page (asked once); the new tab cannot reach back into the website; the website stays on Home
+PASS mob Home: no horizontal overflow
+PASS phone: the My Tests tab next to it still opens My Tests inside the website, and is lit
+   failed calls: [(503, '/me/referral')] | console: []
+PASS mob: no page error (uncaught exception) during the walk
+TOTAL 16 PASS 16 FAIL 0
+UI exit 0
+UIDONE 12:17:12 bridge alive: no

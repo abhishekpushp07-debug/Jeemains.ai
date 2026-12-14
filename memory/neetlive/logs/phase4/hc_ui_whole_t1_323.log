@@ -1,0 +1,51 @@
+START 11:06:10: bash tests/runners/hc_ui_whole_t1_323.sh
+
+===== bridge277.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_90513e78
+TEST DB KEPT: tejas_isolated_book170_90513e78
+
+===== ui323.log =====
+PASS desk: TWO upload buttons (Machine se kaato, AI se padho), old Chapter-wise/Mock-wise gone
+PASS desk: text says the owner chooses, questions join the list directly
+STATE Line mein | ROW TEST_T1_323_whole · Line mein PDF mil gayi. AI jaldi har page padhna shuru karega. Hatao
+STATE List mein jud gaye | ROW TEST_T1_323_whole · List mein jud gaye · 1/1 page · 3 sawaal mile · 3 list mein Hatao
+STATES SEEN ['Line mein', 'List mein jud gaye']
+PASS desk: row reached "List mein jud gaye"
+INFO "AI padh raha hai" seen on the way (timing only, not counted): False
+PASS desk: the row never showed the machine's English messages while waiting
+ROW TEST_T1_323_whole · List mein jud gaye · 1/1 page · 3 sawaal mile · 3 list mein
+Hatao | RESULT  · 3 sawaal mile · 3 list mein | MSG 
+PASS desk: row shows 1/1 page
+PASS desk: result "3 sawaal mile · 3 list mein"
+PASS desk: finished row says its counts once (no repeated message line)
+PASS desk: no Pages/Chapters link, no Test banao, no Saare tests list mein jodo
+PASS desk: red Hatao on row
+PASS desk: 3 new sawaal in list
+ITEMS ['Kinematics · MCQ · key B · TEST_T1_323_whole · Q1', 'Kinematics · MCQ · key B · TEST_T1_323_whole · Q2', 'Kinematics · MCQ · key B · TEST_T1_323_whole · Q3']
+PASS desk: the 3 list rows carry chapter Kinematics and key B
+PASS desk: confirm counts 0 tests, 3 sawaal
+PASS desk: Haan hatao removes the row and its 3 sawaal
+PASS desk removed area: no horizontal overflow
+PASS desk: Wapas lao brings row and 3 sawaal back
+PASS desk: book row fits the width
+PASS desk hc panel: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS desk: no failed API calls
+PASS mob: TWO upload buttons (Machine se kaato, AI se padho), old Chapter-wise/Mock-wise gone
+PASS mob: text says the owner chooses, questions join the list directly
+PASS mob: confirm counts 0 tests, 3 sawaal
+PASS mob: Haan hatao removes the row and its 3 sawaal
+PASS mob removed area: no horizontal overflow
+PASS mob: Wapas lao brings row and 3 sawaal back
+PASS mob: book row fits the width
+PASS mob hc panel: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS mob: no failed API calls
+TOTAL 27 PASS 27 FAIL 0
+UI exit 0
+UIDONE 11:06:42 bridge alive: no

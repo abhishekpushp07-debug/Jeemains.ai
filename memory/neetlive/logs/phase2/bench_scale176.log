@@ -1,0 +1,24 @@
+START 09:09:58: python -u tests/bench_scale176.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+me {"n": 1000, "wall_s": 2.05, "rps": 487.8, "cpu_ms_per_req": 2.26, "first": {"200": 1000}, "final": {"200": 1000}, "retries": 0, "p50_ms": 96.5, "p95_ms": 447.7, "p99_ms": 462.0, "max_ms": 476.0}
+preflight {"n": 1000, "wall_s": 4.16, "rps": 240.2, "cpu_ms_per_req": 1.98, "first": {"503": 54, "200": 946}, "final": {"200": 1000}, "retries": 66, "p50_ms": 26.6, "p95_ms": 1071.2, "p99_ms": 2886.0, "max_ms": 4148.1}
+start {"n": 1000, "wall_s": 7.43, "rps": 134.6, "cpu_ms_per_req": 7.88, "first": {"200": 1000}, "final": {"200": 1000}, "retries": 0, "p50_ms": 434.7, "p95_ms": 560.3, "p99_ms": 599.9, "max_ms": 653.4}
+start_resume_same_key {"n": 200, "wall_s": 1.84, "rps": 108.6, "cpu_ms_per_req": 9.6, "first": {"200": 200}, "final": {"200": 200}, "retries": 0, "p50_ms": 501.7, "p95_ms": 662.7, "p99_ms": 704.8, "max_ms": 815.5}
+save {"n": 20000, "wall_s": 45.87, "rps": 436.0, "cpu_ms_per_req": 2.6, "first": {"200": 20000}, "final": {"200": 20000}, "retries": 0, "p50_ms": 131.9, "p95_ms": 319.7, "p99_ms": 448.1, "max_ms": 513.5}
+status_poll {"n": 1000, "wall_s": 2.32, "rps": 431.5, "cpu_ms_per_req": 2.55, "first": {"200": 1000}, "final": {"200": 1000}, "retries": 0, "p50_ms": 116.6, "p95_ms": 655.4, "p99_ms": 672.2, "max_ms": 678.9}
+visit {"n": 1000, "wall_s": 1.87, "rps": 535.7, "cpu_ms_per_req": 2.05, "first": {"200": 1000}, "final": {"200": 1000}, "retries": 0, "p50_ms": 98.3, "p95_ms": 245.9, "p99_ms": 263.8, "max_ms": 282.8}
+submit {"n": 1000, "wall_s": 3.72, "rps": 268.5, "cpu_ms_per_req": 3.66, "first": {"202": 1000}, "final": {"202": 1000}, "retries": 0, "p50_ms": 171.2, "p95_ms": 328.0, "p99_ms": 503.2, "max_ms": 1092.1}
+grade_drain {'graded': 1000, 'wall_s': 43.83, 'cpu_ms_per_grade': 12.02}
+leaderboard {"n": 50, "wall_s": 0.2, "rps": 247.2, "cpu_ms_per_req": 3.76, "first": {"200": 50}, "final": {"200": 50}, "retries": 0, "p50_ms": 28.9, "p95_ms": 84.1, "p99_ms": 85.9, "max_ms": 85.9}
+results {"n": 50, "wall_s": 1.26, "rps": 39.8, "cpu_ms_per_req": 25.59, "first": {"200": 50}, "final": {"200": 50}, "retries": 0, "p50_ms": 220.7, "p95_ms": 298.6, "p99_ms": 327.9, "max_ms": 327.9}
+cohort {'wall_s': 0.0, 'sample': 1000, 'entries': 1000}
+login_bcrypt {"n": 40, "wall_s": 2.27, "rps": 17.6, "cpu_ms_per_req": 212.42, "first": {"200": 40}, "final": {"200": 40}, "retries": 0, "p50_ms": 1358.5, "p95_ms": 2261.1, "p99_ms": 2263.9, "max_ms": 2263.9}
+DONE {"start_ok": 1000, "resume_same_attempt": 200, "answers_mismatch_attempts": 0, "db_dropped": true}
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+/app/backend/tests/bench_scale176.py:39: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  t = time.perf_counter(); r = await make(); dt = time.perf_counter() - t

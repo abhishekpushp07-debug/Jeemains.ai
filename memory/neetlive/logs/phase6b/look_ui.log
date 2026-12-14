@@ -1,0 +1,29 @@
+START 12:53:27: bash tests/runners/look_ui.sh
+
+===== bridge261.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_554fb703
+dropped tejas_isolated_book170_554fb703
+
+===== ui261.log =====
+home colours {'vars': {'--brand': '', '--brand-text': '#8A1538', '--brand-soft': '#FCEFF1', '--ink': '#0B0B0F', '--page': '#FFFFFF', '--surface': '', '--surface-alt': '#F5F5F7', '--line': '#E6E6EB', '--text-muted': '#5E5E69', '--feature-bg': ''}, 'font': 'Figtree, sans-serif', '[data-testid=bottom-tabs]': {'backgroundColor': 'rgb(10, 10, 12)'}, '.practice-card': {'backgroundImage': 'linear-gradient(rgb(255, 255, 255) 0%, rgb(245, 245, 247) 100%)', 'backgroundColor': 'rgba(0, 0, 0, 0)', 'borderColor': 'rgb(230, 230, 235)', 'borderRadius': '24px'}, '.fy-icon': {'backgroundColor': 'rgb(245, 245, 247)'}}
+shot web_home_practice
+rank colours {'vars': {'--brand': '', '--brand-text': '#8A1538', '--brand-soft': '#FCEFF1', '--ink': '#0B0B0F', '--page': '#FFFFFF', '--surface': '', '--surface-alt': '#F5F5F7', '--line': '#E6E6EB', '--text-muted': '#5E5E69', '--feature-bg': ''}, 'font': 'Figtree, sans-serif', '[data-testid=bottom-tabs]': {'backgroundColor': 'rgb(10, 10, 12)'}}
+shot web_rank_top
+shot web_rank_2
+shot web_my_tests
+shot web_misfire
+shot web_home_top
+shot web_home_end
+shot web_result_top
+shot web_result_2
+rank dark colours {'vars': {'--brand': '', '--brand-text': '#FF6974', '--brand-soft': '#280D13', '--ink': '#F8FAFC', '--page': '#08080A', '--surface': '', '--surface-alt': '#0F0F14', '--line': '#2A2A38', '--text-muted': '#B0B0BF', '--feature-bg': ''}, 'font': 'Figtree, sans-serif', '[data-testid=bottom-tabs]': {'backgroundColor': 'rgb(10, 10, 12)'}}
+shot web_rank_dark_top
+shot web_rank_dark_2
+failed calls [(503, '/dream'), (503, '/dream'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta'), (503, '/me/referral'), (503, '/dream'), (503, '/dream'), (404, '/question-tags/TEST_S173_AN195_27b4c0'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta')]
+UI exit 0
+UIDONE 12:54:18 bridge alive: no

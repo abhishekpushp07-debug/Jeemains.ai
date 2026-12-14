@@ -1,0 +1,52 @@
+START 09:43:28: python -u tests/attempt_iso264.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS seed: one 2027 Jan Attempt section, kind attempt, slug jan-2027, after the others
+PASS status: public, no paper -> live false (ribbon stays)
+PASS status: unknown attempt -> 404
+PASS list: needs sign-in
+PASS list: empty before any Live paper
+PASS write: a 2026 date is refused here
+PASS write: kind missing is refused
+PASS write: shift 3 is refused
+PASS write: draft is a JEE Main paper with its identity and name
+PASS upload: no identity -> 422
+PASS upload: destination keeps the identity, year 2027, as a PYQ-kind paper
+PASS upload: PYQ Papers upload unchanged (year, no identity)
+PASS status: first Live paper -> live true (ribbon goes)
+PASS list: newest date first, origin and marks given
+PASS PYQ Papers: lists its own paper, never the 2027 attempt papers
+PASS JEE Main hub: no 2027 attempt tile (only its Home card)
+PASS student: starts the memory-based paper
+PASS NTA Live: its shift shows the NTA paper only
+PASS NTA Live: status still live, one card per shift
+PASS NTA Live: memory-based paper page hidden from students
+PASS NTA Live: no new start on the memory-based paper
+PASS NTA Live: the attempt already running is kept (resumes)
+PASS NTA Live: generic catalogue leaves out the hidden memory-based paper
+PASS owner row: memory-based says "NTA aa gaya · students se chhupa"
+PASS owner row: the NTA paper row carries its own identity
+PASS owner: still opens the hidden paper
+PASS clash: a second NTA of the same shift cannot go Live
+PASS NTA Off: owner switches it off
+PASS NTA Off: memory-based paper comes back
+PASS NTA Off: memory-based page open again
+PASS clash: two of the same paper in one press -> only the first goes Live
+PASS edit: date and shift change, the name follows
+PASS edit: a Live paper cannot take a Live identity
+PASS edit: wrong year -> 422
+PASS edit: a PYQ Papers paper is not touched here
+PASS edit: a student cannot
+PASS edit: a PDF draft keeps the new identity for its publication
+PASS publish fields: name and identity copied to the paper
+PASS move: a PYQ Papers paper cannot move into the attempt type
+PASS move: an attempt paper cannot move out
+PASS type hidden by owner: card says COMING SOON again
+PASS type hidden by owner: list empty
+PASS all Off: COMING SOON again
+PASS all Off: the student attempt is still there
+PASS no real DB handle touched
+TOTAL 45 PASS 45 FAIL 0

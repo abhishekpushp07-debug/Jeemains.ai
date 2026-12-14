@@ -1,0 +1,100 @@
+START 10:47:31: bash tests/runners/e_ui.sh
+
+===== bridge239.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+One file is stuck (kind=book_step, job=book_step-2337bbdd-50ac-56de-816a-720947fa4c69:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+One file is stuck (kind=book_step, job=book_step-272fe758-34ba-54df-86c2-226ec622218f:6, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 21 pictures storage me nahi mili
+One file is stuck (kind=book_step, job=book_step-9433af21-5d8f-54c9-8d3b-bd54c8297704:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+READY tejas_isolated_book170_692ea07f {"TEST_THEEK_PDF": ["published", null, null], "TEST_SAMAY_NIKAL_GAYA": ["ready", null, null], "TEST_PICTURES_SAABIT_NAHI": ["matching", "proof", "28 pictures storage me nahi mili"], "TEST_DO_MOCK_SAABIT_NAHI": ["matching", "proof", "21 pictures storage me nahi mili"], "TEST_SERIES_THEEK": ["published", null, null], "TEST_SERIES_SAABIT_NAHI": ["matching", "proof", "28 pictures storage me nahi mili"]}
+dropped tejas_isolated_book170_692ea07f
+
+===== ui239.log =====
+PASS desk: the upload row chip says Atki hai
+PASS desk: the upload row says the pictures were not proven: the mock's name, how many, the 15-minute retry
+PASS desk: ...and does not blame a picture "not going into Supabase"
+PASS desk: the 15-minute alert inside the upload row speaks of the proof
+PASS desk: the row offers Dobara chalao, not "Abhi phir try karo"
+PASS desk: PDF with two unproven mocks: its row names the first and counts the other; no alert before 15 minutes
+PASS desk: the mock's own row: Atki hai, pictures not proven, how many, Dobara chalao
+PASS desk: each of the two mocks of the other PDF says the same with its own count
+PASS desk: the proven Live mock says "Pictures: 28 / 28 · Storage: Supabase"
+PASS desk: an unproven mock has no "Pictures" line
+PASS desk: one mock is Live, three say Atki hai
+PASS desk: the mock whose chosen time passed: chip "Draft · samay nikal gaya", switch Off and usable
+PASS desk: ...its row gives the time that passed, says it will not open late by itself, and what to press
+PASS desk: ...it is not called stuck and its PDF is not in the waiting uploads
+PASS desk: machine panel counts 3 stuck files (two of this type, one of the test series) and lists them with Dobara chalao
+PASS desk: machine panel says the pictures were not proven, with the count
+PASS desk: machine panel counts the other PDF's second mock
+PASS desk: series page: the PDF above the days says Atki hai, pictures not proven, with the count
+PASS desk: series page: day 2 says why its paper is not ready and how to try again
+PASS desk: series page: day 2 names the paper and no longer says "taiyaar ho raha hai"
+PASS desk: series page: day 1 has its built paper with the Live switch and no stuck note
+PASS desk: series page: a day's paper asked to go Live again while its photo is gone: still Off, the day says why and offers Dobara chalao
+PASS desk: written page: the healthy written mock is Live
+PASS desk: written page: Live karo on the mock whose photo is not in storage: the owner is told which question and what to do
+PASS desk: written page: the reason is still on screen 6 seconds later
+PASS desk: written page: that mock is still a Draft with its switch Off; the other one is still Live
+PASS desk: hold: an Off test asked to go Live while its photo is gone: chip "Off · pictures saabit nahi hui", switch still Off
+PASS desk: hold: its row says why it is still Off, names the question and the 15-minute retry, and offers Dobara chalao
+PASS desk: hold: that row has no "Pictures: n / n" line; a healthy Off test has no note
+PASS desk: hold: a test whose pictures are being checked: chip "Off · pictures ki jaanch"; the row says it goes Live by itself
+PASS desk: hold: a test whose chosen time passed while it waited: chip "Off · samay nikal gaya"; it will not open late; no Dobara chalao
+PASS desk: hold: the storage badge says tests are Off because their pictures were not proven, and where the reason is
+PASS desk: Library: before a Live test is restored, the box says students see it only once its pictures are proven
+PASS desk: no failed API calls
+PASS mob: the upload row chip says Atki hai
+PASS mob: the upload row says the pictures were not proven: the mock's name, how many, the 15-minute retry
+PASS mob: ...and does not blame a picture "not going into Supabase"
+PASS mob: the 15-minute alert inside the upload row speaks of the proof
+PASS mob: the row offers Dobara chalao, not "Abhi phir try karo"
+PASS mob: PDF with two unproven mocks: its row names the first and counts the other; no alert before 15 minutes
+PASS mob: the mock's own row: Atki hai, pictures not proven, how many, Dobara chalao
+PASS mob: each of the two mocks of the other PDF says the same with its own count
+PASS mob: the proven Live mock says "Pictures: 28 / 28 · Storage: Supabase"
+PASS mob: an unproven mock has no "Pictures" line
+PASS mob: one mock is Live, three say Atki hai
+PASS mob: the mock whose chosen time passed: chip "Draft · samay nikal gaya", switch Off and usable
+PASS mob: ...its row gives the time that passed, says it will not open late by itself, and what to press
+PASS mob: ...it is not called stuck and its PDF is not in the waiting uploads
+PASS mob type page: no horizontal overflow
+PASS mob: machine panel counts 3 stuck files (two of this type, one of the test series) and lists them with Dobara chalao
+PASS mob: machine panel says the pictures were not proven, with the count
+PASS mob: machine panel counts the other PDF's second mock
+PASS mob: Supabase keeps the pictures + Dobara chalao: the mock is Live, the stuck note is gone, no page reload
+PASS mob: ...and its row now says "Pictures: 28 / 28 · Storage: Supabase"
+PASS mob: Live karo on the mock whose time passed: it goes Live now and the note is gone, no page reload
+PASS mob: series page: the PDF above the days says Atki hai, pictures not proven, with the count
+PASS mob: series page: day 2 says why its paper is not ready and how to try again
+PASS mob: series page: day 2 names the paper and no longer says "taiyaar ho raha hai"
+PASS mob: series page: day 1 has its built paper with the Live switch and no stuck note
+PASS mob: series page: a day's paper asked to go Live again while its photo is gone: still Off, the day says why and offers Dobara chalao
+PASS mob series page: no horizontal overflow
+PASS mob: series page: Supabase keeps the pictures + Dobara chalao: day 2 has its paper, the stuck note is gone, no page reload
+PASS mob: series page: the photo is back + Dobara chalao: day 3's paper is Live again and the note is gone, no page reload
+PASS mob: written page: the healthy written mock is Live
+PASS mob: written page: Live karo on the mock whose photo is not in storage: the owner is told which question and what to do
+PASS mob: written page: the reason is still on screen 6 seconds later
+PASS mob: written page: that mock is still a Draft with its switch Off; the other one is still Live
+PASS mob: hold: an Off test asked to go Live while its photo is gone: chip "Off · pictures saabit nahi hui", switch still Off
+PASS mob: hold: its row says why it is still Off, names the question and the 15-minute retry, and offers Dobara chalao
+PASS mob: hold: that row has no "Pictures: n / n" line; a healthy Off test has no note
+PASS mob: hold: a test whose pictures are being checked: chip "Off · pictures ki jaanch"; the row says it goes Live by itself
+PASS mob: hold: a test whose chosen time passed while it waited: chip "Off · samay nikal gaya"; it will not open late; no Dobara chalao
+PASS mob: hold: the storage badge says tests are Off because their pictures were not proven, and where the reason is
+PASS mob written page: no horizontal overflow
+PASS mob library page: no horizontal overflow
+PASS mob: Library: before a Live test is restored, the box says students see it only once its pictures are proven
+PASS mob: Library: restored while its photo is gone: the owner is told it came back Off and where the reason is
+PASS mob: Library: the test is back in its type, Off, and its row says it did not return to how it was, with the reason
+PASS mob: hold: Live karo on a healthy Off test: Live, with no note, no page reload
+PASS mob: hold: the photo is back + Dobara chalao: the test is Live and the note is gone, no page reload
+PASS mob: Library: the photo is back + Dobara chalao: the restored test is Live again, as before the Library
+PASS mob: no failed API calls
+TOTAL 82 PASS 82 FAIL 0
+UI exit 0
+UIDONE 10:49:12 bridge alive: no

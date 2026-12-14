@@ -1,0 +1,36 @@
+START 11:11:18: bash tests/runners/quiz_ui_t1.sh
+
+===== bridge309.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Traceback (most recent call last):
+  File "/app/backend/tests/tp_bridge309.py", line 50, in <module>
+    asyncio.run(main())
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/backend/tests/tp_bridge309.py", line 28, in main
+    day, sid = await setup(own)
+               ^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/test_pass309.py", line 52, in setup
+    b = await upload(own, aits_slice(), 'TEST_AITS_06_07', section_id='jee-main:aits')
+                          ^^^^^^^^^^^^
+  File "/app/backend/tests/question_records_iso254.py", line 45, in aits_slice
+    src = fitz.open(AITS); doc = fitz.open()
+          ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/pymupdf/__init__.py", line 3006, in __init__
+    raise FileNotFoundError(f"no such file: '{filename}'")
+pymupdf.FileNotFoundError: no such file: '/root/pdfengine/aits/a.pdf'
+
+===== ui313_t1.log =====
+BRIDGE NOT READY
+UIDONE 11:11:25 bridge alive: no

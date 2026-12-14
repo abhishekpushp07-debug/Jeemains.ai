@@ -1,0 +1,60 @@
+START 09:50:31: python -u tests/exam_cards_iso1209.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_cb02810d leftover []
+PASS 1. packs listed: JEE Main, NEET UG, BITSAT
+PASS 2. NEET subjects Physics, Chemistry, Botany, Zoology
+PASS 3. BITSAT has English Proficiency and Logical Reasoning too
+PASS 4. both are MCQ-only packs
+PASS 5. NEET UG: every subject has chapters, none outside the pack, none twice
+PASS 6. NEET UG: level rules and grading read as JEE Main today
+PASS 5. BITSAT: every subject has chapters, none outside the pack, none twice
+PASS 6. BITSAT: level rules and grading read as JEE Main today
+PASS 7. BITSAT: one card per question across both mocks (4 cards)
+PASS 8. the shared question has both mock places
+PASS 9. no TEST, Library or memory test; numerical and subjects outside the pack left out, each counted once
+PASS 9b. a chapter-book test with no kind comes in as Chapter-wise
+PASS 10. reading waits (no AI) and the section is the pack's
+PASS 11. the JEE cards are not touched
+PASS 12. the same text in JEE and BITSAT is two different cards
+PASS 13. a rebuild gives the same cards
+PASS 14. a test gone: its only card keeps, with no place (never deleted)
+PASS 15. JEE Main is refused here (it has Matched › Yaad)
+PASS 16. a JEE paper still sees an old card with no exam written
+PASS 17. a BITSAT or NEET paper never does
+PASS 18. before the join: English and Hindi copies are two cards
+PASS 19. student cannot use exams or joins
+PASS 19. visitor cannot use exams or joins
+PASS 20. owner: exams screen shows each pack with its own database
+PASS 21. an unknown exam is 404, JEE Main 409
+PASS 22. join refused: itself
+PASS 22. join refused: another answer
+PASS 22. join refused: another subject
+PASS 22. join refused: a bad kind
+PASS 22. join refused: an unknown field
+PASS 22. join refused: a missing card
+PASS 23. join refused: that card already has matches
+PASS 24. joined: the Hindi copy's place is on the English card
+PASS 25. the copy keeps its text and reading, no places, never deleted
+PASS 26. the join screen lists the copy
+PASS 27. the copy says where it lives
+PASS 28. "Card banao" again keeps the join
+PASS 29. the same copy cannot be joined twice
+PASS 30. a joined copy cannot take copies itself
+PASS 31. a second active join of one card is refused by the database
+PASS 32. "Alag karo": both cards have their own places again
+PASS 33. a second "Alag karo" is 404
+PASS 34. it can be joined again after undo
+PASS 35. every join, undo and exam build is audited
+PASS 36. BITSAT card list finds the Hindi copy by a word
+PASS 37. ... and a card by its id; JEE Main has no list here
+PASS 38. brief of a BITSAT card (to look at before "Jodo")
+PASS 39. a BITSAT card cannot join a JEE card
+PASS 40. BITSAT: the Hindi copy joins, its place moves
+PASS 41. a BITSAT rebuild keeps the join
+PASS 42. the JEE cards were never written by BITSAT joins
+PASS 43. BITSAT "Alag karo" gives the copy its place back
+TOTAL 52 PASS 52 FAIL 0

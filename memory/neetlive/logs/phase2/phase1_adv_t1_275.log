@@ -1,0 +1,37 @@
+START 08:49:46: python -u tests/phase1_adv_t1_275.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS spoof without secret: x-jeelive-student-ip ignored (peer address used)
+PASS 23-char secret (below 24) is ignored even with a matching header
+PASS exactly 24 chars works; longer/case-changed header rejected; list / loopback ip -> None; global IPv6 accepted
+PASS with secret + app header: wrong-PIN keys = number + the student ip sent (2 keys)
+PASS delete: int PIN, 5 digits, letters, empty body, null -> all 422
+PASS delete lockout: tries 1-9 -> 403 with tries left counting down, 10th -> 429
+PASS delete lockout: then the right PIN is 429 too and the account is NOT deleted
+PASS delete lockout is shared with sign-in (no brute-force side door)
+PASS a running All India live test blocks delete 409
+PASS restore twice: both 200, audit once, name back
+PASS restore does not revive old sessions: old cookie still signed out, fresh sign-in works
+PASS delete again after restore: 200 and profile gets a NEW purge_after
+PASS delete again after restore: tejas_account_deletions record is back to state "waiting" with the new dates
+PASS purge twice: both 200, audit once; after purge sign-in of the old number is not 200
+PASS restore after purge 409
+PASS purge/restore: reviewer 403, student 403, no sign-in 401; unknown id 404
+PASS Forgot PIN after purge does not reach the old account
+PASS purge then signup: brand-new id
+PASS test-account on a staff id 404, unknown DELETE 404, DELETE on an unmarked account 200 (idempotent)
+PASS board with no released day: state none for anyone
+PASS 3-way tie: all rank 1; a student with no counted day gets you=None and is not in n
+PASS search: 21 chars 422; rank 0 / 999 / ".*" / "(" find nothing and do not error
+PASS deleted account: at once its name is gone from series board rows and from search; its marks stay as Learner
+PASS search by Learner code: no duplicate rows
+PASS tie + test account: riya sees n=2 (no arjun); arjun sees n=3 with himself rank 1
+PASS no phone number in any board answer
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_97d27352
+TOTAL 27 PASS 27 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

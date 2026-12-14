@@ -1,0 +1,28 @@
+START 09:51:43: python -u tests/hc_memory_p3.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS nothing started yet: empty, nothing written
+PASS first count: the same as reading every mock (a mock made and never started does not count)
+PASS the memory keeps ids and times only, up to the newest start
+PASS ... and nothing of the never-started mock
+PASS an old mock started today counts with today's time
+PASS a retry of an old mock moves its questions to the new time
+PASS a start written a minute late is not missed
+PASS nothing new: no mock is read again and nothing is written
+PASS an attempt with an old time added afterwards is counted (everything counted again once)
+PASS an attempt that went away no longer counts, as with the old way
+PASS another kind of paper (Student Choice) never counts
+PASS the other student's own count
+PASS another student's mocks never mix in
+PASS five reads at once after new starts: every answer right
+PASS ... and the memory right afterwards
+PASS 300 mocks: the same answer
+TIMES later read: 5.0 ms at 300 mocks, 6.3 ms at 600; old way 20 ms, 36 ms
+PASS 600 mocks: the same answer, and the later read is faster than the old way
+PASS history doubled: the later read does not grow with it (the old way does)
+PASS one new start on 600 mocks: right, and faster than the old way
+PASS no real DB handle touched
+TOTAL 20 PASS 20 FAIL 0

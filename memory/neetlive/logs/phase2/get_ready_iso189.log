@@ -1,0 +1,41 @@
+START 08:47:43: python -u tests/get_ready_iso189.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+files coll ok True
+PASS PUT answer during countdown -> 409
+PASS 409 message "Your paper opens in a few seconds"
+PASS 409 Retry-After header
+PASS nothing saved during countdown
+PASS PUT answer after /begin -> 200 saved
+PASS PUT answer after countdown elapsed -> 200
+PASS submit ok (200/202)
+PASS no get_ready attempt saves immediately
+PASS pskip set built
+PASS baseline pack has >=2 items
+PASS pack with 1 failing crop -> 200 (not 500)
+PASS failing crop omitted, others returned, header lists only rendered
+PASS remaining images PNG
+PASS pack with missing source files -> 503 vault_unavailable (the app retries), never a 500
+PASS pack recovers after restore
+PASS PUT answer during countdown -> 409 
+PASS 409 message "Your paper opens in a few seconds" 
+PASS 409 Retry-After header 
+PASS nothing saved during countdown 
+PASS PUT answer after /begin -> 200 saved 
+PASS PUT answer after countdown elapsed -> 200 
+PASS submit ok (200/202) 
+PASS no get_ready attempt saves immediately 
+PASS pskip set built 
+PASS baseline pack has >=2 items 
+PASS pack with 1 failing crop -> 200 (not 500) 
+PASS failing crop omitted, others returned, header lists only rendered 
+PASS remaining images PNG 
+PASS pack with missing source files -> 503 vault_unavailable (the app retries), never a 500 
+PASS pack recovers after restore 
+TOTAL 15 PASS 15 FAIL 0
+dropped tejas_isolated_book170_0b2df346
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

@@ -1,0 +1,161 @@
+START 10:06:57: python -m pytest -q -p no:cacheprovider -n0 tests/test_iter122_jee_transfer_isolated.py
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                                  [100%]
+==================================== ERRORS ====================================
+___________________ ERROR at setup of test_isolation_guards ____________________
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+______________ ERROR at setup of test_bundle_integrity_and_scope _______________
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+________________ ERROR at setup of test_tampered_bundle_blocked ________________
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+______________ ERROR at setup of test_bundle_not_publicly_routed _______________
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+_____________ ERROR at setup of test_role_matrix_denied[None-401] ______________
+… (235 lines cut) …
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+_______________ ERROR at setup of test_unrelated_data_untouched ________________
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+_____________ ERROR at setup of test_repeat_after_complete_is_noop _____________
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+_____________ ERROR at setup of test_catalogue_counts_after_import _____________
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+________ ERROR at setup of test_preexisting_conflict_blocks_fresh_start ________
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+_ ERROR at setup of test_malformed_legacy_record_blocks_safely[tejas_sets-bad0] _
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+_ ERROR at setup of test_malformed_legacy_record_blocks_safely[tejas_files-bad1] _
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+_ ERROR at setup of test_malformed_legacy_record_blocks_safely[tejas_chapter_books-bad2] _
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+________ ERROR at setup of test_fresh_start_works_after_legacy_removed _________
+
+    @pytest.fixture(scope='module', autouse=True)
+    def isolated():
+>       saved = (J.storage_request, J.hashlib, tejas_storage.request)
+                 ^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'tejas.jee_transfer' has no attribute 'storage_request'
+
+tests/test_iter122_jee_transfer_isolated.py:87: AttributeError
+=========================== short test summary info ============================
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_isolation_guards - At...
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_bundle_integrity_and_scope
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_tampered_bundle_blocked
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_bundle_not_publicly_routed
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_role_matrix_denied[None-401]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_role_matrix_denied[student-403]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_role_matrix_denied[reviewer-403]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_role_matrix_denied[unverified_owner-403]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_strict_empty_payload_rejects_data[payload0]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_strict_empty_payload_rejects_data[payload1]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_strict_empty_payload_rejects_data[payload2]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_strict_empty_payload_rejects_data[x]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_strict_empty_payload_rejects_data[1]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_oversized_body_rejected
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_get_status_no_writes
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_storage_failures_block_without_inserts[size-409]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_storage_failures_block_without_inserts[header-409]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_storage_failures_block_without_inserts[hash-409]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_storage_failures_block_without_inserts[storage_error-503]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_timeout_keeps_single_bounded_verifier[None]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_timeout_keeps_single_bounded_verifier[storage_error]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_next_step_works_after_background_completion
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_verify_all_81_before_any_insert
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_concurrent_steps_single_lease
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_stale_lease_blocks_until_expiry
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_other_owner_cannot_drive_receipt
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_baseline_change_blocks_phase_switch
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_first_batch_and_crash_retry_dedupe
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_race_different_record_conflict_409_no_overwrite
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_complete_import - Att...
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_imported_records_exact
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_unrelated_data_untouched
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_repeat_after_complete_is_noop
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_catalogue_counts_after_import
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_preexisting_conflict_blocks_fresh_start
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_malformed_legacy_record_blocks_safely[tejas_sets-bad0]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_malformed_legacy_record_blocks_safely[tejas_files-bad1]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_malformed_legacy_record_blocks_safely[tejas_chapter_books-bad2]
+ERROR tests/test_iter122_jee_transfer_isolated.py::test_fresh_start_works_after_legacy_removed
+39 errors in 2.76s

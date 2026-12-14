@@ -1,0 +1,161 @@
+START 10:28:56: bash tests/runners/d_look_reg.sh
+
+===== bridge196_d.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_71b6d95e
+dropped tejas_isolated_book170_71b6d95e
+
+===== bridge273.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_d175436d
+TEST DB KEPT: tejas_isolated_book170_d175436d
+
+===== d_look_reg.log =====
+=== ui_analysis2_t1.py mobile
+PASS [390] qs phone cards shown, table hidden
+PASS [390] bottom bar in viewport
+WF HTML <div class="recharts-responsive-container" x-file-name="charts" x-line-number="125" x-component="ResponsiveContainer" x-id="charts_125" x-dynamic="false" style="width: 100%; height: 270px; min-width: 0px;"><div style="width: 0px; overflow-x: visible;"><div width="316" height="270" class="recharts-wr
+WATERFALL TICKS [['Abhi', 90.16666412353516, 112.16666412353516], ['Careless', 124.5, 166.5], ['Risk', 179.8333282470703, 200.8333282470703], ['Time', 222.1666717529297, 246.1666717529297], ['Target', 263, 294], ['Max', 312.8333435058594, 333.8333435058594]]
+PASS [390] waterfall x labels do not overlap
+SWIPE target SPAN
+PASS [390] swipe left -> difficulty
+SWIPE2 target SPAN false
+PASS [390] swipe right -> time
+PASS [390] drill dialog fits
+PASS [390] drill->solution
+ERRORS ['API 503 https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/dream', 'Failed to load resource: the server responded with a status of 503 (Service Unavailable)', 'API 404 eet-mock-live--064ec8ar.preview.emergentagent.com/api/question-tags/TEST_S173_AN195_0315ed', 'Failed to load resource: the server responded with a status of 404 (Not Found)', 'API 503 https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/dream', 'Failed to load resource: the server responded with a status of 503 (Service Unavailable)', 'API 503 https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/dream', 'Failed to load resource: the server responded with a status of 503 (Service Unavailable)', 'API 503 https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/dream', 'Failed to load resource: the server responded with a status of 503 (Service Unavailable)', 'API 404 eet-mock-live--064ec8ar.preview.emergentagent.com/api/question-tags/TEST_S173_AN195_0315ed', 'Failed to load resource: the server responded with a status of 404 (Not Found)']
+
+7 passed, 0 failed
+=== exit 0 (ui_analysis2_t1.py mobile)
+=== ui_analysis2_t1.py desktop
+PASS [1920] visible a2-top-bar
+PASS [1920] visible a2-section-title
+… (97 lines cut) …
+84 passed, 0 failed
+=== exit 0 (ui_analysis2_t1.py desktop)
+=== ui_student217.py
+misfire-desk order {'grid_before_card': True, 'card_before_foryou': True, 'y': [1084.484375, 1112.484375, 1271.484375, 1457.984375], 'href': '/misfire'}
+PASS misfire-desk: card between practice grid and For you
+misfire-desk card text MISFIRE13 OPEN13 sawaal dobara solve karne hainPhysics 7Mathematics 4Chemistry 2
+PASS misfire-desk: card text "sawaal dobara solve karne hain"
+PASS misfire-desk: subject chips
+PASS misfire-desk: count chip visible (the app shows it on phones too, 5 Dec)
+misfire-desk counts 13 0
+misfire-desk chemistry items 2
+PASS misfire-desk: subject filter narrows list
+PASS misfire-desk: chapter filter present
+PASS misfire-desk: found MCQ item
+misfire-desk wrong A Galat. Sahi jawab: D
+PASS misfire-desk: wrong shows "Galat. Sahi jawab"
+PASS misfire-desk: show solution button
+PASS misfire-desk: right state shown
+PASS misfire-desk: item left open list
+misfire-desk open after 12
+PASS misfire-desk: item in Samajh gaya tab with reopen
+PASS misfire-desk: reopen removes from fixed tab
+misfire-desk chapter subjects 3 rows 9 ['Laws of MotionPhysics · 1 paper · 3 sawaal13marks gaye0%sahiEk hi paper', 'KinematicsPhysics · 1 paper · 4 sawaal10marks gaye50%sahiEk hi paper', 'ElectrostaticsPhysics · 1 paper · 3 sawaal9marks gaye33%sahiEk hi paper']
+PASS misfire-desk: chapter report 3 subjects + rows
+PASS misfire-desk: trend word shown
+PASS misfire-desk: no page errors
+FAIL misfire-desk: no 4xx/5xx :: [(503, '/dream')]
+misfire-mob order {'grid_before_card': True, 'card_before_foryou': True, 'y': [1131.75, 1159.75, 1343.75, 1552.5], 'href': '/misfire'}
+PASS misfire-mob: card between practice grid and For you
+misfire-mob card text MISFIRE13 OPEN13 sawaal dobara solve karne hainPhysics 7Mathematics 4Chemistry 2
+PASS misfire-mob: card text "sawaal dobara solve karne hain"
+PASS misfire-mob: subject chips
+PASS misfire-mob: count chip visible (the app shows it on phones too, 5 Dec)
+PASS misfire-mob: home no overflow
+misfire-mob counts 13 0
+misfire-mob chemistry items 2
+PASS misfire-mob: subject filter narrows list
+PASS misfire-mob: chapter filter present
+PASS misfire-mob: found MCQ item
+misfire-mob wrong A Galat. Sahi jawab: D
+PASS misfire-mob: wrong shows "Galat. Sahi jawab"
+PASS misfire-mob: show solution button
+PASS misfire-mob: right state shown
+PASS misfire-mob: item left open list
+misfire-mob open after 12
+PASS misfire-mob: item in Samajh gaya tab with reopen
+PASS misfire-mob: reopen removes from fixed tab
+PASS misfire-mob: misfire no overflow
+misfire-mob chapter subjects 3 rows 9 ['Laws of MotionPhysics · 1 paper · 3 sawaal13marks gaye0%sahiEk hi paper', 'KinematicsPhysics · 1 paper · 4 sawaal10marks gaye50%sahiEk hi paper', 'ElectrostaticsPhysics · 1 paper · 3 sawaal9marks gaye33%sahiEk hi paper']
+PASS misfire-mob: chapter report 3 subjects + rows
+PASS misfire-mob: trend word shown
+PASS misfire-mob: chapter report no overflow
+PASS misfire-mob: no page errors
+FAIL misfire-mob: no 4xx/5xx :: [(503, '/dream')]
+PASS results-desk: no share gate without flag
+results-desk tabs ['results-attempt-immutable-notice', 'a2-subject-vs-table', 'results-analytics-tabs', 'results-analytics-tab-overview', 'results-analytics-tab-ledger', 'results-analytics-tab-offline', 'bottom-tabs', 'bottom-tab-home', 'bottom-tab-rank', 'bottom-tab-rapid-fire', 'bottom-tab-quiz-orb', 'bottom-tab-my-tests', 'bottom-tab-mission']
+PASS results-desk: no page errors
+results-desk bad [(503, '/dream'), (404, '/question-tags/TEST_S173_AN195_0315ed')]
+TOTAL 39 PASS 37 FAIL 2
+=== exit 0 (ui_student217.py)
+=== ui_misfire_empty217.py
+PASS chapter report empty state
+empty text MisfireHar paper ke galat aur chhode sawaal ek jagah. Dobara solve karo; sahi ho jaye toh "Samajh gaya" dabao aur sawaal list se hat jayega.Galtiyan13Samajh gaya0Chapter reportAbhi koi graded paper nahi hai. Ek mock do, report yahan banegi.
+PASS no-chapters note shown
+PASS subject card still shown with Behtar
+no-chapters text karo; sahi ho jaye toh "Samajh gaya" dabao aur sawaal list se hat jayega.Galtiyan13Samajh gaya0Chapter report2 paper milakarPhysics50%sahi · 40 marks gayeBehtar ho raha haiIn papers mein chapter ka naam nahi likha tha, isliye sirf subject ki report hai. Chapter-wise tests do, chapter yahan dikhenge.
+home card with 0 open visible? True MISFIREmock do, galtiyan yahan aayengi
+PASS misfire empty state
+empty list text Koi galti baaki nahi. Agla mock do; jo galat ya chhoot jaye, yahan aa jayega.
+PASS no page errors
+TOTAL 5 PASS 5 FAIL 0
+=== exit 0 (ui_misfire_empty217.py)
+=== account_ui.sh
+PASS desk: public /delete-account opens without sign-in: the steps, 3 facts, "Sign in karke delete karo"
+PASS desk: the dialog says what happens (3 facts); "Haan, delete karo" stays off until 4 digits
+PASS desk: a wrong PIN shows "PIN galat" and the student stays signed in
+PASS desk: the right PIN: "Aapka account delete ho gaya … 30 din" page
+PASS desk: Profile after delete asks to sign in again
+PASS desk: owner sees "Delete maanga · … tak hatega" with Wapas lao and Abhi hatao
+PASS desk: Wapas lao brings the row back to normal
+FAIL desk: no server error (the wrong-PIN 403 and the signed-out session after delete are expected) :: [(503, '/me/referral'), (403, '/me/account/delete')]
+PASS mob: public /delete-account opens without sign-in: the steps, 3 facts, "Sign in karke delete karo"
+PASS mob /delete-account: no horizontal overflow
+PASS mob: the dialog says what happens (3 facts); "Haan, delete karo" stays off until 4 digits
+PASS mob: a wrong PIN shows "PIN galat" and the student stays signed in
+PASS mob delete dialog: no horizontal overflow
+PASS mob: the right PIN: "Aapka account delete ho gaya … 30 din" page
+PASS mob: Profile after delete asks to sign in again
+PASS mob: owner sees "Delete maanga · … tak hatega" with Wapas lao and Abhi hatao
+PASS mob Students deleted row: no horizontal overflow
+PASS mob: Wapas lao brings the row back to normal
+FAIL mob: no server error (the wrong-PIN 403 and the signed-out session after delete are expected) :: [(503, '/me/referral'), (403, '/me/account/delete')]
+TOTAL 19 PASS 17 FAIL 2
+UI exit 0
+UIDONE 10:31:34 bridge alive: no
+DREG_DONE 10:31:34 bridge196 alive: no
+
+===== ui273.log =====
+PASS desk: public /delete-account opens without sign-in: the steps, 3 facts, "Sign in karke delete karo"
+PASS desk: the dialog says what happens (3 facts); "Haan, delete karo" stays off until 4 digits
+PASS desk: a wrong PIN shows "PIN galat" and the student stays signed in
+PASS desk: the right PIN: "Aapka account delete ho gaya … 30 din" page
+PASS desk: Profile after delete asks to sign in again
+PASS desk: owner sees "Delete maanga · … tak hatega" with Wapas lao and Abhi hatao
+PASS desk: Wapas lao brings the row back to normal
+FAIL desk: no server error (the wrong-PIN 403 and the signed-out session after delete are expected) :: [(503, '/me/referral'), (403, '/me/account/delete')]
+PASS mob: public /delete-account opens without sign-in: the steps, 3 facts, "Sign in karke delete karo"
+PASS mob /delete-account: no horizontal overflow
+PASS mob: the dialog says what happens (3 facts); "Haan, delete karo" stays off until 4 digits
+PASS mob: a wrong PIN shows "PIN galat" and the student stays signed in
+PASS mob delete dialog: no horizontal overflow
+PASS mob: the right PIN: "Aapka account delete ho gaya … 30 din" page
+PASS mob: Profile after delete asks to sign in again
+PASS mob: owner sees "Delete maanga · … tak hatega" with Wapas lao and Abhi hatao
+PASS mob Students deleted row: no horizontal overflow
+PASS mob: Wapas lao brings the row back to normal
+FAIL mob: no server error (the wrong-PIN 403 and the signed-out session after delete are expected) :: [(503, '/me/referral'), (403, '/me/account/delete')]
+TOTAL 19 PASS 17 FAIL 2
+UI exit 0
+UIDONE 10:31:34 bridge alive: no

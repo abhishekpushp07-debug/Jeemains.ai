@@ -1,0 +1,19 @@
+START 09:43:48: python -u tests/bank_engine_iso1208.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS exam wall: the card of another exam is never a candidate
+PASS before the shift only: a card seen after the shift and the paper's own question are never candidates
+PASS memory-based paper: never "Same question" (all-same pair stays at Twin)
+PASS NTA paper: an all-same pair is "Same question"
+PASS two checkers differ: the lower grade stands, both verdicts kept
+PASS audit trail on the pair: both checkers, rule version
+PASS same input, same grade: every stored verdict grades to the very same grade again
+PASS the unread card came by its words; the worker read no card itself (database reading in use)
+PASS again on the same input: no call at all, every grade as it was
+PASS the database grows: only the new card is shortlisted and checked (each pair once)
+PASS no real model call
+PASS no real DB handle touched
+TOTAL 12 PASS 12 FAIL 0

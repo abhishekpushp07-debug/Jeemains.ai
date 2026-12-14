@@ -1,0 +1,39 @@
+START 09:56:34: python -u tests/publish_fail_iso211.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Book step failed (book=neet-live-ai--0nm0jzod)
+Traceback (most recent call last):
+  File "/app/backend/tejas/book_worker.py", line 228, in step
+    more=cutting or await publish_batch(book,token,source) or more
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tejas/book_worker.py", line 88, in publish_batch
+    await publish_ready(book,token,source,mock.id)
+  File "/app/backend/tejas/book_publish.py", line 476, in publish_ready
+    questions,_=await source_questions(book,mock,raw,guard)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tejas/book_publish.py", line 367, in source_questions
+    try:saved=dict(await asyncio.gather(*tasks))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tejas/book_publish.py", line 354, in save
+    try:out=key,await crop_ref(book,mock,crop,region,role,again)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/publish_fail_iso211.py", line 30, in boom
+    raise RuntimeError('TEST forced crop failure')
+RuntimeError: TEST forced crop failure
+status 200 {"data":{"done":1,"skipped":[],"message":"1 mock set Live. Uploaded mocks appear for students in a moment."},"error":null,"meta":{"api_version":"1","request_id":"3289709f-1f4b-41d3-a3a4-491f9e94fb43"}
+doc progress [(0, 21), (0, 21), (0, 21), (0, 21), (0, 21), (0, 21)] crop calls 21 mock state ready set None
+PASS progress doc seen during the failing publish
+PASS crop failure happened
+PASS no orphan progress doc after failed publish
+PASS mock not published after failure
+row status publishing None
+PASS type_mocks row has no stale publish_progress
+PASS progress doc seen during the failing publish 
+PASS crop failure happened 
+PASS no orphan progress doc after failed publish 
+PASS mock not published after failure 
+PASS type_mocks row has no stale publish_progress 
+TOTAL 5 PASS 5 FAIL 0

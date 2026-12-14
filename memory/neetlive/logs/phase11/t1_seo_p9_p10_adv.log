@@ -1,0 +1,57 @@
+START 15:57:11: python -u tests/t1_seo_p9_p10_adv.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS cron GET -> 405
+PASS cron anon with bad body must be 401 (auth before envelope; maintenance cron gives 401)
+PASS cron anon with non-JSON body -> 401
+PASS cron lowercase "bearer" refused
+PASS cron secret with trailing space refused
+PASS cron secret as X-Webhook-Secret only refused
+PASS cron with empty server secret: even "Bearer " refused
+PASS cron bad envelope (array body) refused 400/422
+PASS cron bad envelope (wrong event) refused 400/422
+PASS cron bad envelope (missing run_id, no header) refused 400/422
+PASS cron bad envelope (run_id 201 chars) refused 400/422
+PASS cron bad envelope (run_id int) refused 400/422
+PASS cron bad envelope (run_id empty) refused 400/422
+IndexNow skipped: preview, INDEXNOW_SITE_URL or INDEXNOW_KEY not set; nothing sent.
+PASS cron good -> accepted
+PASS cron same run_id -> duplicate
+PASS cron X-Webhook-Id header wins over body run_id (dup of t1-run-1)
+IndexNow skipped: preview, INDEXNOW_SITE_URL or INDEXNOW_KEY not set; nothing sent.
+PASS indexnow receipts are namespaced: run_id used by indexnow first
+PASS maintenance receipt store not shared (_id prefixed)
+PASS preview cron: nothing left the machine
+PASS preview cron: no IndexNow state written
+PASS owner state on preview: live False, never ran
+PASS reviewer POST 403
+PASS anon POST 401
+PASS owner send on preview: "Preview: kuch nahi bheja", nothing sent, extra body ignored or refused
+PASS owner send audited
+PASS live() is False when FRONTEND_URL is missing (fail closed)
+PASS live() is False for another preview host (emergentcf.cloud)
+PASS search-students days=abc -> 422
+PASS search-students days=-1 -> 422
+PASS search-students days=1.5 -> 422
+PASS search-students days=365 -> 200
+PASS search-students days=1 -> 200
+PASS search-students (default) -> 200
+PASS anon 401 / reviewer 403
+PASS default days = 30
+INFO engines {'Google': 7, 'Other search': 2, 'Bing': 1, 'Yahoo': 1} landings [{'name': 'Home', 'count': 7}, {'name': 'PYQ paper', 'count': 1}, {'name': 'Unknown', 'count': 1}, {'name': 'Other pages', 'count': 1}, {'name': 'PYQ chapter', 'count': 1}] signups 18 from_search 11
+PASS uppercase WWW.GOOGLE.COM counted as Google
+PASS cn.bing.com counted Bing; bing.com.evil.net and notbing.com not
+PASS r.search.yahoo.com Yahoo, yandex.ru / search.brave.com Other search
+PASS google.evil.com NOT counted as Google (spoof-like host)
+PASS accounts.google.com / mail.google.com NOT counted as search
+PASS trailing-slash paper landing counted as PYQ paper
+PASS /how-we-check -> Other pages; missing landing -> Unknown
+PASS TEST_ display_name left out; no created_at left out; 8-day-old out of 7d
+PASS no names / phones / ids in answer
+PASS top_pages at most 5
+PASS nothing written to profiles
+dropped tejas_isolated_book170_7bbeabe2
+TOTAL 46 PASS 46 FAIL 0

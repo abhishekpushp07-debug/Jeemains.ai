@@ -1,0 +1,35 @@
+{
+  "summary": "Matched (AITS JEE Main) Super Admin, iteration 246. Re-ran the isolated backend suite matched_iso246.py: 84/84 passed. Re-ran the isolated browser walk matched_ui.sh: 21/21 passed (desktop and 390px mobile, no console errors, no horizontal overflow). Regression: choice_iso229.py 91/91 passed. Added T1 pure tests of the ladder, tag_tier, grade and combine: 8/8 passed. Read the code: every one of the 23 /api/admin/matched/* routes uses Depends(owner), and owner() refuses any role other than 'owner' (403 for students and reviewers; 401 with no sign-in, checked on the preview URL). The Matched AI is started only from owner routes (summary, join, reread, settings, ai/run). It has its own ThreadPoolExecutor and its own tejas_matched_ai_daily allowance. The frontend route 'matched' is wrapped in gate() (owner only), and the nav link only shows for the owner; the reviewer sees reviewer-scope-note. No student or public page imports Matched. matched_*.py contains no drop, delete_many or delete_one. Only the test harnesses drop their own tejas_isolated_* DB, with an assert that the name starts with tejas_isolated_ and is not REAL_DB. The backend is running and its error log shows no import errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/admin/matched/summary", "issue": "This GET has a side effect: it calls A.kick() and may start the AI worker on every page open. It is harmless because of the lease and the daily allowance, but a read route should not start work."},
+      {"endpoint": "matched_engine shifts[].hits", "issue": "The shift hits are counted only up to the owner's set gate (A..D). They do not use the gate after it loosens, so the shift table and the mock tiles use different scales. This could be on purpose; worth a label."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "50 Mocks tiles", "issues": ["Every mock that stays short shows 'Same chapter · dheela' (loosened), even mocks with 0/75 attached and 0 read. Consider showing 'abhi padha nahi' when attached = 0, so the tile does not look as if it was checked down to chapter level."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/matched_iso246.py", "/app/backend/tests/ui_matched246.py", "/app/backend/tests/test_matched_ladder_t1.py", "/app/test_reports/pytest/matched_ladder_t1.xml", "/root/p2/ui246.log"],
+  "action_items": [
+    "Optional: move A.kick() out of GET /summary (or keep it, and document it).",
+    "Optional: add an explicit reviewer-403 check to matched_iso246.py. The code is correct, but only the student 403 is tested now.",
+    "Optional: tile wording for mocks with nothing attached or read yet."
+  ],
+  "critical_code_review_comments": [
+    "mock_view ladder is correct. It starts at the owner's gate and moves one rung at a time through LADDER[gate..F]. It stops at the first rung where the cumulative count reaches the aim. If no rung reaches the aim, it falls back to F. The each{} count per rung is never relabelled. State is ok if count >= aim, low if count >= floor, short otherwise. Verified with 8 pure tests.",
+    "Tag-tier matching (S/T/F) is set-based against all counted real papers of the subject. Many AITS cards can hit the same real question, so the S, T and F rungs fill up easily. This matches the owner's 'down to the chapter' wish, but the number shown counts cards that share a chapter tag, not one-to-one matches.",
+    "Settings check: 1 <= floor <= aim <= 75 is enforced in the store (422 otherwise).",
+    "4 leftover tejas_isolated_book170_* DBs exist in local Mongo. My runs ended cleanly, and these were most likely left by earlier interrupted runs. They are harmless, but the owner of those runs may want to clean them up (by exact name only)."
+  ],
+  "updated_files": ["/app/backend/tests/test_matched_ladder_t1.py"],
+  "success_rate": {"backend": "100% (84/84 + 91/91 + 8/8)", "frontend": "100% (21/21)"},
+  "seed_data_creation": "None in the preview DB. Only the harnesses' disposable tejas_isolated_* DBs, which they dropped themselves.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Matched: run 'bash tests/runners/solo.sh python -u tests/matched_iso246.py' (84, about 60 s), then 'bash tests/runners/matched_ui.sh' → /root/p2/ui246.log (21, about 2 min, bridge on 127.0.0.1:8786). Pure ladder tests: 'python -m pytest tests/test_matched_ladder_t1.py' (8). The preview DB has no real AITS or PYQ papers, so the 40-45 target cannot be shown on real data."
+}

@@ -1,0 +1,100 @@
+START 08:49:21: python -u tests/misfire_adv_t1_241.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A all Off -> 404
+PASS A pick On, misfire Off: exact old body, no misfire key
+PASS A pick On + misfire On: same + misfire true (exact bool)
+PASS A misfire back Off: data byte-identical to before
+PASS A odd params / no session never 5xx
+PASS S limit 9 saved (switch stays Off)
+PASS S save without limit keeps 9
+PASS S save without any misfire field keeps On + 9
+PASS S limit 1 -> 200
+PASS S limit 50 -> 200
+PASS S limit 0 -> 422
+PASS S limit 51 -> 422
+PASS S limit 5.0 -> 422
+PASS S limit '5' -> 422
+PASS S limit -1 -> 422
+PASS S misfire null = unchanged (200, still On)
+PASS S misfire 1 (int) refused
+PASS C strict body: float count -> 422, not 5xx
+PASS C strict body: bool count -> 422, not 5xx
+PASS C strict body: null count -> 422, not 5xx
+PASS C strict body: string count -> 422, not 5xx
+PASS C strict body: extra subject -> 422, not 5xx
+PASS C strict body: extra top key -> 422, not 5xx
+PASS C strict body: 101 chapter names -> 422, not 5xx
+PASS C strict body: 201-char name -> 422, not 5xx
+PASS C strict body: chapters as string -> 422, not 5xx
+PASS C strict body: chapter name not str -> 422, not 5xx
+PASS C strict body: extra chapter subject -> 422, not 5xx
+PASS C strict body: counts as list -> 422, not 5xx
+PASS C counts null -> 422 range sentence
+PASS C 26 in one subject -> range sentence
+PASS C empty request_key -> 422
+PASS C 201-char request_key -> 422
+PASS C 100 chapter names (1 real) accepted
+PASS C only an unknown chapter -> 422 exact empty sentence
+PASS C count for a subject with 0 open -> 422 empty sentence
+PASS C Physics 2 + Chemistry 5 (none open) -> given Chemistry 0
+PASS C refused bodies took no slot (only the 2 made)
+PASS C chapters of a 0-count subject ignored -> same mock
+PASS C empty chapter list = no filter -> same mock
+PASS C same key, real chapter filter -> 409 exact sentence
+PASS C repeats took no extra slot
+PASS L 8 parallel new keys, 3 slots left -> exactly 3 made, 5 x 429
+PASS L 429s carry the exact daily sentence
+PASS L numbers unique, no gaps, titles match
+PASS L same key x5 in parallel -> one mock
+PASS L ... one slot only (limit reached exactly)
+PASS L limit full: repeat of a made key still 200 same mock
+PASS L limit full: new key 429
+PASS L switch Off: repeat of a made key -> same mock (200)
+PASS L switch Off: same key other body -> 409 SAME
+PASS I other student: my/sets 404
+PASS I other student: start 404
+PASS I other student: preflight refused
+PASS I other student: list empty
+PASS I other student: home shows 0 open, 0 made
+PASS I other student with no open questions -> 422 empty
+PASS I other student: results of his attempt 404
+PASS I other student: asset of his attempt refused
+PASS I same request_key, two students: separate (no 409 leak)
+PASS X Student Choice pick paper of TEST_C2 made
+PASS X home: 3 open Chemistry from the choice paper
+PASS X mock from the choice questions: 3 given
+PASS X copies point at the original sealed question (TEST_C2)
+PASS X copies keep text and options of the original
+PASS X owner stats: Student Choice numbers unchanged by the misfire mock
+PASS X owner stats: misfire block counted it
+PASS X all right -> understood 3/3
+PASS X the choice-paper entries moved to fixed
+PASS R two parallel result reads: same card 1/4
+PASS R one outcome row for the attempt
+PASS R result: test_kind misfire, title Misfire Mock #n
+PASS R second fresh attempt counts only newly moved (1/4)
+PASS R fixed_by marks: q0 by attempt 1, q1 by attempt 2
+PASS R retry started
+PASS R retry result: no misfire field
+PASS R retry: nothing moved (q2,q3 still open)
+PASS R retry: no outcome row
+PASS R list: attempt = newest fresh attempt (not the retry)
+PASS E my tests row: test_kind misfire
+PASS E exam history row: test_kind misfire
+PASS E cohort: "Is test par Rank nahi banta."
+PASS E dreams.is_full false
+PASS E /api/my/chapters unchanged in papers count by mock attempts
+PASS E no misfire entries created from mock attempts
+PASS P picture chapter mock made
+PASS P picture asset loads in the mock attempt
+PASS P list: 20 a page, 2 pages, newest first, numbers cover all
+PASS P list: numbers 1..n with no gaps
+PASS P list: bad page -> 422, never 5xx
+PASS no real DB handle touched
+TOTAL 91 PASS 91 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

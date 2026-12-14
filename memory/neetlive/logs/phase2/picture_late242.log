@@ -1,0 +1,33 @@
+START 08:51:08: python -u tests/picture_late242.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. setup: scheduled, pictures not proven: it waits with its time ("Atki hai")
+PASS A. its time passed while it waited: no test is made late; the mock is Draft again without a time
+PASS A. nothing was cut or sent for a paper that will not open
+PASS A. Mocks: its row is Draft, carries the time that passed, and is not called stuck
+PASS A. nothing is called stuck any more: the PDF does not wait, the badge counts no stuck file
+PASS A. it is written down once (audit)
+PASS A. the owner presses Live karo: it goes Live now; the note about the passed time is gone
+PASS B. setup: scheduled while Supabase is away: the book waits for Supabase, the mock keeps its time
+PASS B. Supabase is back after the chosen time: the mock does NOT open late; Draft, with the time that passed
+PASS B. the owner chooses a new time: Scheduled for it; the old note is gone; no picture is sent again
+PASS C. its time passed while its pictures were being saved: no test is made; Draft, with the time that passed
+PASS C. the pictures that were saved are kept (each sent once, all in Supabase with size and fingerprint)
+PASS C. Live karo afterwards: Live now, proven, and no picture is sent a second time
+PASS D. setup: both mocks wait with their own times; the PDF names both
+PASS D. the first mock missed its time: Draft; it did not stop the second, which is Scheduled for its own time
+PASS D. the PDF is not called stuck; exactly one test was made of it
+PASS E. a healthy mock scheduled for tomorrow is Scheduled for that time, as before
+PASS E. Live karo (no time chosen) is never touched by this rule
+PASS F. a mock released on purpose after its time is published now, as before (not stopped by this rule)
+dropped tejas_isolated_book170_be222a00
+TOTAL 19 PASS 19 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+One file is stuck (kind=book_step, job=book_step-35c52c3c-ef5f-574e-98d6-fce312eedaf9:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili
+Waiting for Supabase (kind=book_step, job=book_step-05fac4cb-7016-5d0e-a0cd-9ac042bf8a7c:9, next in 30s): Supabase abhi file nahi le raha. Kaam ruka hai, file surakshit hai; Supabase lautte hi apne aap aage chalega. Wajah: Supabase could not list a folder (503): list refused
+One file is stuck (kind=book_step, job=book_step-4e5e3ba3-79ef-5ed1-9750-2e74fec12136:6, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 21 pictures storage me nahi mili
+One file is stuck (kind=book_step, job=book_step-4e5e3ba3-79ef-5ed1-9750-2e74fec12136:8, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 21 pictures storage me nahi mili

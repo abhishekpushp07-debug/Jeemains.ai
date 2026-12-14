@@ -1,0 +1,114 @@
+START 11:24:25: bash tests/runners/tp_ui.sh
+
+===== bridge309.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Traceback (most recent call last):
+  File "/app/backend/tests/tp_bridge309.py", line 50, in <module>
+    asyncio.run(main())
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/backend/tests/tp_bridge309.py", line 28, in main
+    day, sid = await setup(own)
+               ^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/test_pass309.py", line 52, in setup
+    b = await upload(own, aits_slice(), 'TEST_AITS_06_07', section_id='jee-main:aits')
+                          ^^^^^^^^^^^^
+  File "/app/backend/tests/question_records_iso254.py", line 45, in aits_slice
+    src = fitz.open(AITS); doc = fitz.open()
+          ^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/pymupdf/__init__.py", line 3006, in __init__
+    raise FileNotFoundError(f"no such file: '{filename}'")
+pymupdf.FileNotFoundError: no such file: '/root/pdfengine/aits/a.pdf'
+
+===== ui309.log =====
+BRIDGE NOT READY
+UIDONE 11:24:32 bridge alive: no
+
+===== ui328.log =====
+PASS desk: owner High chance: "AI se PDF padhna" with today / limit
+PASS desk: AI pages a day saved as 450
+PASS desk: "Theek karo": answer D + chapter, "List mein jodo": the row leaves the list
+PASS desk owner high chance: no horizontal overflow
+PASS desk: owner High chance: no failed calls or page errors
+PASS m390: owner High chance: "AI se PDF padhna" with today / limit
+PASS m390 owner high chance: no horizontal overflow
+PASS m390: owner High chance: no failed calls or page errors
+PASS desk: from Start: Get Ready shows the Solution rules
+PASS desk: from Start: the Solution button is on the first question without a reload
+PASS desk: from Start: the block came with the start reply (no extra read needed)
+PASS m390: from Start: Get Ready shows the Solution rules
+PASS m390: from Start: the Solution button is on the first question without a reload
+PASS m390: from Start: the block came with the start reply (no extra read needed)
+PASS desk: test account: the Solution button is on the question card
+PASS desk: the rule card shows in the player
+PASS desk: no confirm box: the sheet opens on the first press
+PASS desk: sheet: answer, the solution page picture, paper clock stopped, own countdown, lock line
+PASS desk: the sheet is on top of the page (nothing of the player shows through)
+PASS desk solution sheet: no horizontal overflow
+PASS desk: after closing: "Solution result mein milega", button off, lock note on the question
+PASS desk: "Mark for review" still changes on the locked question
+PASS desk: the locked answer stays A (B is not taken)
+PASS desk player after solution: no horizontal overflow
+PASS desk: result: the "Solution dekha" note, the filter and the mark on Q1
+PASS desk: the filter shows only the seen question
+PASS desk: no failed calls or page errors
+PASS m390: test account: the Solution button is on the question card
+PASS m390: the rule card shows in the player
+PASS m390: no confirm box: the sheet opens on the first press
+PASS m390: sheet: answer, the solution page picture, paper clock stopped, own countdown, lock line
+PASS m390: the sheet is on top of the page (nothing of the player shows through)
+PASS m390: phone: the sheet is full screen
+PASS m390 solution sheet: no horizontal overflow
+PASS m390: after closing: "Solution result mein milega", button off, lock note on the question
+PASS m390: "Mark for review" still changes on the locked question
+PASS m390: the locked answer stays A (B is not taken)
+PASS m390 player after solution: no horizontal overflow
+PASS m390: no failed calls or page errors
+PASS m340: test account: the Solution button is on the question card
+PASS m340: the rule card shows in the player
+PASS m340: no confirm box: the sheet opens on the first press
+PASS m340: sheet: answer, the solution page picture, paper clock stopped, own countdown, lock line
+PASS m340: the sheet is on top of the page (nothing of the player shows through)
+PASS m340: phone: the sheet is full screen
+PASS m340 solution sheet: no horizontal overflow
+PASS m340: after closing: "Solution result mein milega", button off, lock note on the question
+PASS m340: "Mark for review" still changes on the locked question
+PASS m340: the locked answer stays A (B is not taken)
+PASS m340 player after solution: no horizontal overflow
+PASS m340: no failed calls or page errors
+PASS m390: a normal student (switch on test accounts only): no Solution button, no rule card
+PASS m390: normal student: no "Mere mocks" (chapter-wise on test account only)
+PASS desk: Mere mocks: newest first with counts and a Start / Resume / Result button
+PASS desk high chance with mere mocks: no horizontal overflow
+PASS desk: the row button opens that paper (player or result)
+PASS m340: Mere mocks: newest first with counts and a Start / Resume / Result button
+PASS m340 high chance with mere mocks: no horizontal overflow
+PASS m340: the row button opens that paper (player or result)
+PASS desk: owner Solution page: every kind with Off / test / all, choice on test, opens counted
+PASS desk owner solution page: no horizontal overflow
+PASS desk: Matched › Yaad: the seven sections, switch, limits 38-51
+PASS desk yaad: no horizontal overflow
+PASS desk: Matched › Poora database: shift list (empty here)
+PASS desk bank: no horizontal overflow
+PASS desk: owner pages: no failed calls or page errors
+PASS m390: owner Solution page: every kind with Off / test / all, choice on test, opens counted
+PASS m390 owner solution page: no horizontal overflow
+PASS m390: Matched › Yaad: the seven sections, switch, limits 38-51
+PASS m390 yaad: no horizontal overflow
+PASS m390: Matched › Poora database: shift list (empty here)
+PASS m390 bank: no horizontal overflow
+PASS m390: owner pages: no failed calls or page errors
+TOTAL 73 PASS 73 FAIL 0 32d8
+UI exit 0
+UIDONE 11:24:25 bridge alive: no

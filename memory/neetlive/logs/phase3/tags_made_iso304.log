@@ -1,0 +1,37 @@
+START 10:06:17: python -u tests/tags_made_iso304.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. tags switch Off (as it starts): a Student Choice paper and a Misfire Mock are 404
+PASS A. the chapter test's own door (TEST_C2) still answers as before, no cards while no shift is published
+PASS B. Student Choice paper: 200 under its own id, with no sign-in
+PASS B. its ids are the ids its own result gives (Q1 and Q7 of TEST_C2; Q9 another subject and TEST_P1 Q1 with no card: none)
+PASS B. each question shows exactly the tags and notes of the question it was copied from (source chip included)
+PASS B. in the paper's own order, words only, within the app's limits
+PASS B. updated_at is the newest card shown
+PASS C. Misfire Mock: 200; its TEST_C2 copies with a card show that card's tags, its PYQ copies show none
+PASS D. tags live on the question: the owner changes Q1's topic, the paper made earlier shows the new one, and updated_at moves
+PASS E. a Student Choice paper not started yet answers from what it will copy (its items), with the same ids
+PASS E. on Start its questions carry those same ids
+PASS F. a High chance mock is made (pick, Physics)
+PASS F. High chance: its own tag from the tags sheet, as concept, cut at a word to 40 letters; no tag and "unknown" show nothing
+PASS F. its updated_at is when the owner last saved High chance, ids are the mock's own
+PASS F. a tag given later shows on the mock made earlier, and updated_at moves
+PASS G. chapter test with 3 shifts: card 1 the shift with the most (S1: Q1, Q2), card 2 the other two shifts together, words made by the website
+PASS G. the pointers are under the questions, updated_at is the newest shift
+PASS H. Student Choice paper: one card a shift (both one question; the newest first), and the pointer under each copy
+PASS H. High chance mock: no Matched card (its questions are not AITS cards)
+PASS I. tags switch Off: no tags or notes, but the JEE questions and the cards stay (they follow Matched's publish)
+PASS I. tags switch Off: the High chance mock is 404 again
+PASS J. S1 taken back: its card and pointers go at once, two cards left, one a shift (the newer first)
+PASS J. every shift taken back and tags Off: every one of these doors is 404 again
+PASS K. an unknown id is 404, a bad id refused
+PASS K. the highlight words: one card a shift, a bad shift id kept as it is, never longer than the limits
+PASS K. six shifts of one question each: two cards, the newest shift first, the other five shifts together
+PASS L. the door wrote nothing: TEST_C2 and the made papers are as they were
+PASS L. nor the High chance list or mock
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_c8272f00
+TOTAL 29 PASS 29 FAIL 0

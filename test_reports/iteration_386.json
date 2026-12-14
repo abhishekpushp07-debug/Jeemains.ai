@@ -1,0 +1,23 @@
+{
+  "summary": "Iteration 386, a retest of Phase 30 (JRN-246..252) after the iteration 385 fixes. All 6 fixes are verified. Every suite ran one at a time through /root/p2/solo.sh on throw-away tejas_isolated_* DBs. Each DB printed 'dropped', and 0 isolated DBs are left. Suites: series_dates_iso187 47/47 (fixed clock, was 37/47), series_neet_iso30 35/35, master_jee_series_iso181 17/17, library_aits_iso180 125/125. NEET bridge: p30_walk.py and an extended t1_p30_walk.py ran at 390 and 1440, with no page errors and no sideways scroll. (1) In the explainer, series-modal-rules says '180 questions · 720 marks · 180 minutes'. series-modal-description says 'All India NEET Test Series · dates jald' while coming soon. Once Live, it says '· 1 Feb – 22 Mar 2027 (dates to be confirmed)'. (2) The SlotCard code uses PROFILE.paper. A grep finds no '75 questions' in frontend/src (only the JEE rank tools have '300 marks'). The bridge had no early slots to show it on screen. (3) After the owner's PUT {shown:true} (200), series-placeholder-dates shows 'Dates abhi pakki nahi hain (to be confirmed)…'. The Home card reads kicker 'STARTS 1 FEB · TBC', series-feature-dates '1 Feb – 22 Mar (TBC) · one mock a day' and CTA 'Opens 1 Feb (TBC)'. A date edit still returns 409 (by design). (5) The .series-coming-soon h2 has letter-spacing 'normal'. (6) lib/exams.js: SITE.series blanks dates, start, start_short and dates_short before merging the site values. Regressions on the public preview (390): /series/all-india-jee?ref=ab redirects to /series/all-india-neet?ref=ab. /series/all-india-jee/analysis/abc123?x=1 goes to the login page with next=/series/all-india-neet/analysis/abc123?x=1. /series/all-india-neet-2026-27 redirects to /series/all-india-neet. /exams/neet-ug/aits redirects to the hub on the bridge; on the preview, a guest goes to the login page. Coming-soon shows. The real preview data is unchanged: coming_soon true, placeholder_dates true, set_id null on all 50 slots. Master path line: 'Website aur App: Home › NEET UG › All India NEET Test Series', plus the placeholder note. Routes are 492 paths / 534 routes counted on include_in_schema routes (537 / 495 counting 3 hidden ones: openapi.json, /j/{code}, rapid-fire/connect). There are 7 old all-india-jee student routes and 7 all-india-neet aliases. ledger_p30: 42 rows, 0 open. Student series APIs (history, streak, my-days, insights, leaderboard) return 200 with no JEE words.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Series hub (Live with placeholder dates)", "issues": ["Optional, low: the hub's progress card ('Starts 1 Feb. No early points…', 'Pehla test 1 Feb') and the TODAY card kicker 'STARTS 1 FEB' have no TBC mark. The series-placeholder-dates note sits right below them, so this is acceptable as it is."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/series_dates_iso187.py", "/app/backend/tests/series_neet_iso30.py", "/app/scripts/neetlive/t1_p30_walk.py", "/app/scripts/neetlive/p30_walk.py"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "lib/exams.js: when another site's SITE.series leaves out title, short, slug or id, it still borrows JeeLive's values (JEE_SERIES_CFG spread). Only the date words are blanked. NeetLive sets all of them, so nothing breaks today. Consider failing closed (an empty title) as the dates now do.",
+    "On the hub, 'JEE' still appears in the 1440 page body. It comes from the site-wide nav/footer words that are deferred to Phase 31, not from the series surfaces."
+  ],
+  "updated_files": ["/app/scripts/neetlive/t1_p30_walk.py (extended: Home kicker/dates/CTA, placeholder note, explainer description, h2 letter-spacing, owner hub view)"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "None in the real DB. Only the bridge-created TEST owner and students in disposable tejas_isolated_* DBs, all dropped.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The route count matching the gate figure is 492/534 on app.state.route_contracts filtered by route.include_in_schema; the raw total is 495/537. The bridge walk is: cd /app/backend && bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/p30_walk.py scripts/neetlive/t1_p30_walk.py. The 'api_hub' regex in t1_p30_walk only reads the first 400 chars of the response, so it shows []. The bridge has no papers assigned, so no day cards or early SlotCards render."
+}

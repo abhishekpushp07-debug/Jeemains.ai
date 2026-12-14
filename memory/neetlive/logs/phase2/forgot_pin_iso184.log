@@ -1,0 +1,64 @@
+START 08:47:19: python -u tests/forgot_pin_iso184.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS second session signed in before reset
+PASS reset 200 with user body
+PASS reset sets access + refresh cookies
+PASS reset body has no hash
+PASS /me works with reset cookies
+PASS signup session revoked after reset
+PASS other login session revoked after reset
+PASS old PIN fails 401 with Forgot PIN text
+PASS new PIN signs in, same id
+PASS earlier attempt row kept
+PASS profile marked reset via forgot_pin, version 1, cost 8
+PASS only one profile for the number
+PASS unknown number 404 message
+PASS no profile created for unknown
+PASS reset mismatch -> 422
+PASS reset 3-digit -> 422
+PASS reset letters -> 422
+PASS reset 5-digit -> 422
+PASS reset extra field -> 422
+PASS reset missing confirm -> 422
+PASS reset invalid phone -> 422
+PASS reset unicode digits -> 422
+PASS reset int pin -> 422
+PASS PIN unchanged after rejected resets
+PASS 6th reset 429 with Retry-After
+PASS limit is per number (other number fine)
+PASS second reset new PIN works
+PASS legacy no-PIN profile cannot sign in
+PASS legacy reset sets first PIN
+PASS legacy signs in with new PIN
+PASS change PIN 200 + new cookies
+PASS changer still signed in
+PASS change PIN revokes other session
+PASS changed PIN works
+PASS changing another number's PIN 403
+PASS change PIN unauthenticated 401
+PASS new signup stores $2b$08$
+PASS wrong PIN on cost-12 profile 401, hash untouched
+PASS cost-12 PIN signs in and is rehashed to $2b$08$
+PASS rehashed PIN still signs in
+PASS staff hashpw still cost 12
+PASS owner cost-12 login works
+PASS owner email cannot use reset (422)
+PASS owner session cannot change student PIN (403)
+PASS ready non-chapter PDFs hidden before archive
+INFO archive by ids -> book archived? None {"data":{"tests":2,"uploads":0,"message":"2 tests moved to the Library. Students' old scores are kept."},"error":null,"m
+PASS archive whole section moves its PDFs to the Library
+PASS restore upload 200
+PASS restore test 200 (brings its PDF back)
+PASS bk184-arch listed as done with Library message
+PASS bk184-viaset listed as done with Library message
+PASS bk184-arch message counts 1 mock (singular)
+PASS never-archived ready PDF still hidden
+dropped tejas_isolated_book170_f3b1bc69
+TOTAL 53 PASS 53 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

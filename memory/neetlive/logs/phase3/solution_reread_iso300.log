@@ -1,0 +1,28 @@
+START 10:00:04: python -u tests/solution_reread_iso300.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles remain
+PASS isolated exam + mock section made
+PASS fresh upload: Q1 solution on page 5, Q2 on page 6, Q3 on page 7
+PASS fresh upload: no "original solution expected" issue
+PASS earlier reader reproduces the bug: Q2 has no solution, page 6 sits under Q1
+PASS earlier reader: mock held
+PASS owner repair saved on page 4
+PASS reviewer cannot press Dobara padho
+PASS owner Dobara padho accepted
+PASS after Dobara padho: Q1 page 5, Q2 page 6, Q3 page 7
+PASS after Dobara padho: Q2 solution issue gone
+PASS after Dobara padho: mock no longer held
+PASS owner-repaired page kept exactly (revision + provenance)
+PASS machine page 5 was read again
+PASS book finished reading, rereading flag cleared
+PASS audit row written for the re-read
+PASS fixed mock goes Live
+PASS second Dobara padho accepted
+PASS published mock pages untouched by Dobara padho
+PASS published paper untouched by Dobara padho
+dropped tejas_isolated_book170_bb68d95e
+TOTAL 20 PASS 20 FAIL 0

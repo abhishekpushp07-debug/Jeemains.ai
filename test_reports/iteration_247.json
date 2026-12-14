@@ -1,0 +1,34 @@
+{
+  "summary": "Pocket A (Solution-N reader fix + owner 'Dobara padho' reread) verified. Customer case re-run independently (read-only) over /root/p2/revised.pdf: MOCK1 solutions found 75 missing [] multi-page {} q55 [135] q54 [134]; Q62->p142, Q65->p145; TOTAL pages 3803 same 3728 changed 75; NON-SOLUTION count 0; all 75 CHANGED lines are solution->solution (N-1 -> N) shifts; output byte-identical to the earlier run. Reader unit checks 13/13, reader regressions 29/29, reader_v7_edges213 OK. Isolated e2e solution_reread_iso300 20/20 (bug reproduced with earlier reader, reread fixes it, owner repair kept, reviewer blocked, audit row, published mock pages/paper untouched). New UI walk via isolated bridge 19/19 (button visible/enabled, disabled when state=uploading, dialog heading+explanation, confirm works with empty reason, sends action 'reread', toast shown, cancel closes, no overflow desktop 1920x800 / mobile 390x844). Bridge stopped with kill -INT and dropped its own DB.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/books/{id}/control (reread, 2nd press while reading)", "issue": "Pressing Dobara padho again right after the first press hit the book lock and returned the generic 409 'This book changed or is processing a batch...' instead of the reread-specific Hinglish message. Not wrong, just less clear."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BookPublishing action bar", "issue": "book-reread is disabled only for state 'uploading'; it stays enabled while state is received/reading or payload.rereading, so the owner can press it and only learns from a 409 toast. Consider also disabling while reading/rereading.", "selector": "[data-testid='book-reread']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Book workspace confirm card (light theme, mobile seen)", "issues": [".book-confirm has hard-coded dark background #14141c but the h2 uses var(--ink) (dark in light theme): the 'Dobara padho' heading is nearly invisible against the dark card. Applies to all .book-confirm dialogs (existing style, not new to this pocket)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/ui_reread300.py", "/app/backend/tests/solution_head300.py", "/app/backend/tests/solution_reread_iso300.py", "/root/p2/aits_real.log", "/root/p2/iso300_t1.out"],
+  "action_items": [
+    "Optional: fix .book-confirm h2 contrast in light theme (give heading a light color inside the dark card, or theme the card).",
+    "Optional: disable 'Dobara padho' while book.state in received/reading or rereading; show the specific 409 message when the lock is busy."
+  ],
+  "critical_code_review_comments": [
+    "book_worker.reread keeps pages of mocks with published_generation using m.pages (current generation). If a mock has a newer draft generation whose pages differ from the published one, the published generation's pages are not protected by this list (the published paper/set itself is untouched, so impact is low).",
+    "reread() hard-deletes page maps before save_book; if save_book fails on the lock token the maps are gone while state is not 'reading'. The next retry/resume re-reads missing pages, so it self-heals, but ordering could be noted."
+  ],
+  "updated_files": ["/app/backend/tests/ui_reread300.py (new)"],
+  "success_rate": {"backend": "100%", "frontend": "100% (19/19); 1 design + 1 low UX note"},
+  "seed_data_creation": "None in preview DB. Isolated tejas_isolated_* DBs created by solo.sh/bridge and dropped by them.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Customer book 10f0e606... was not touched (aits_real.py is read-only; Dobara padho not pressed on it). UI walk: BRIDGE_OUT=/root/p2/uibridge210 python tests/ui_reread300.py after starting tests/cut_bridge210.py (presses reread on f.draft book; uploading state simulated by patching the GET book response). Picture replacement not tested (not built).",
+  "rca of the issue": "Replaced Chemistry questions had solution pages headed 'Solution N' instead of 'Question N'; the earlier reader only recognised 'Question N' anchors, so those pages were appended to the previous solution (N-1) and N got no solution. Fix: SOLUTION_HEAD/solution_head() used only when page_role=='solution'. Confirmed on real PDF: exactly 75 pages change, all solution N-1 -> N."
+}

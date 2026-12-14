@@ -1,0 +1,65 @@
+START 10:05:01: python -u tests/structure_imports_iso174.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+custom exam tn174 key TEST NEET174
+PASS pdf import 202
+PASS pdf import record destination bitsat:mocks
+PASS pdf import processed ready, exam BITSAT
+PASS schedule pdf import 200
+PASS set catalog_section_id + catalog_order after existing
+PASS set exam BITSAT
+PASS imported set listed in admin section tests
+admin state for import ['scheduled']
+PASS jee paper reads JEE Main
+PASS mismatch builtin destination 409 clear message
+PASS mismatch created no set
+PASS custom paper ready
+PASS custom schedule 200
+PASS custom set exam == custom exam key
+PASS custom section lists imported set
+import view exam after schedule (custom): JEE Main
+PASS pdf import section chapters layout 422
+PASS pdf import section unknown 422
+PASS pdf import section custom chapters 422
+PASS pdf import section pyq 422
+PASS reviewer pdf import 403
+pdf import without section_id -> 202
+PASS import without section has no destination
+PASS template combined 200 xlsx
+PASS xlsx import 202
+PASS xlsx destination stored
+PASS xlsx ready BITSAT 3
+PASS xlsx schedule 200
+PASS xlsx set placed after pdf set
+PASS xlsx in admin section tests
+PASS xlsx mismatch 409
+PASS xlsx custom exam key + order 2
+PASS xlsx chapters section accepted (Excel fits chapter sections)
+PASS chapter book list-layout section 422
+PASS chapter book pyq section 422
+PASS chapter book unknown section 422
+PASS chapter book missing request_id 422
+PASS chapter book non-pdf name 422
+PASS chapter book extra field 422
+PASS reviewer chapter upload 403
+PASS chapter upload chapters section 202
+PASS chapter book destination stored
+junk chapter book status/message: failed Chapter book could not be read safely. Use a searchable supported chapter book.
+PASS chapter mismatch -> failed with clear message, no sets
+PASS chapter ok -> ready, sets placed in bitsat:chapters exam BITSAT
+PASS chapter sets stay draft/not live (nothing auto-publishes)
+PASS custom chapters section -> set exam == custom key
+PASS book 2 ready
+PASS mock 1 scheduled; counts.scheduled==1
+PASS book-level release_at not set by per-mock schedule
+PASS mock 2 published now, mock 1 still scheduled
+PASS after its release_at mock 1 shows published
+PASS legacy publish 200 and auto_publish False
+book doc auto_publish (db): False
+PASS resume_mock keeps per-mock scheduled state (release in future)
+dropped tejas_isolated_book170_b42eacad
+TOTAL 51 PASS 51 FAIL 0

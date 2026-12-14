@@ -1,0 +1,93 @@
+START 10:50:41: bash tests/runners/hc_ui_cw_t1_321.sh
+
+===== bridge_t1_321.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_70d010a1
+TEST DB KEPT: tejas_isolated_book170_70d010a1
+
+===== ui321t1.log =====
+PASS desk: Tab reaches the Weightage big button with a visible focus ring
+PASS desk: next Tab goes to the Khud chuno big button
+PASS desk: Enter on the big button opens the chapters step
+PASS desk: back link on chapters goes to the High chance page
+PASS desk: chapters step has subject tabs for the two open subjects
+PASS desk: 3 chapters across two subjects ticked
+PASS desk: Subject-wise shows Physics and Chemistry cards
+PASS desk: bar says 3 sawaal, Phy 3 · Chem 0
+PASS desk subject-wise: no horizontal overflow
+PASS desk: review with Chemistry 0: only Physics rows, adds up to 3, no Zyada line for the 0 subject
+PASS desk: the Subject-wise mock (Chemistry 0) is made
+PASS desk: Subject-wise and the counts are remembered on reload
+PASS desk: all subjects 0 -> "Review dekho" disabled
+PASS desk: back link on the count step goes to chapters (ticks kept)
+PASS desk: Sab chuno Physics -> 20 Physics chapters (+1 Chemistry kept)
+PASS desk: Khud chuno lists all 84 questions of the 21 ticked chapters
+PASS desk: the 76th tap refuses: hc-cw-pick-full shown, bar 75 / 75
+PASS desk pick full: no horizontal overflow
+PASS desk: untick one -> 74 / 75 and the "full" line goes
+PASS desk: review of 75 chosen: adds up to 75, 300 marks
+PASS desk: "Badlo" closes the review, the picks stay
+PASS desk: back link on Khud chuno goes to its chapters step
+PASS desk: unticking the Physics chapters drops their picks (0 / 75)
+PASS desk: [all of 2 chapters] review shows 4 + 4
+PASS desk: (owner) one question of TEST Physics import topic 5 taken off
+PASS desk: [all of 2 chapters] after the take-off: 409 line + fresh counts (3 + 4), page caps at 7, no stale error
+PASS desk: [all of 2 chapters] after a page reload the total caps at 7
+PASS desk: [3 chapters, 8 of 12] review adds up to 8
+PASS desk: (owner) 3 questions of TEST Physics import topic 9 taken off
+PASS desk: "Haan, mock banao" -> 409 line "Chune hue chapters ki ginti abhi badli hai"
+PASS desk: the review shows fresh counts (first chapter 1, still 8 in all) with the line
+PASS desk: second "Haan, mock banao" makes the mock with the fresh counts
+PASS desk: mocks made but never started leave coverage at 0% (Physics, Chemistry)
+PASS desk: closed Maths box has no coverage bar
+PASS desk: dark mode: doors and coverage text readable (contrast >= 4.5)
+PASS desk: dark mode: chapters step readable (contrast >= 4.5)
+PASS desk: dark mode: review box readable (contrast >= 4.5)
+BAD CALLS [(409, '/high-chance/chapterwise/papers'), (409, '/high-chance/chapterwise/papers')] LOGS ['Failed to load resource: the server responded with a status of 409 (Conflict)', 'Failed to load resource: the server responded with a status of 409 (Conflict)']
+PASS desk: only the expected 409 failed, no page errors
+PASS mob: Tab reaches the Weightage big button with a visible focus ring
+PASS mob: next Tab goes to the Khud chuno big button
+PASS mob: Enter on the big button opens the chapters step
+PASS mob: back link on chapters goes to the High chance page
+PASS mob: chapters step has subject tabs for the two open subjects
+PASS mob: 3 chapters across two subjects ticked
+PASS mob: Subject-wise shows Physics and Chemistry cards
+PASS mob: bar says 3 sawaal, Phy 3 · Chem 0
+PASS mob subject-wise: no horizontal overflow
+PASS mob: review with Chemistry 0: only Physics rows, adds up to 3, no Zyada line for the 0 subject
+PASS mob: the Subject-wise mock (Chemistry 0) is made
+PASS mob: Subject-wise and the counts are remembered on reload
+PASS mob: all subjects 0 -> "Review dekho" disabled
+PASS mob: back link on the count step goes to chapters (ticks kept)
+PASS mob: Sab chuno Physics -> 20 Physics chapters (+1 Chemistry kept)
+PASS mob: Khud chuno lists all 80 questions of the 21 ticked chapters
+PASS mob: the 76th tap refuses: hc-cw-pick-full shown, bar 75 / 75
+PASS mob pick full: no horizontal overflow
+PASS mob: untick one -> 74 / 75 and the "full" line goes
+PASS mob: review of 75 chosen: adds up to 75, 300 marks
+PASS mob: "Badlo" closes the review, the picks stay
+PASS mob: back link on Khud chuno goes to its chapters step
+PASS mob: unticking the Physics chapters drops their picks (0 / 75)
+PASS mob: [all of 2 chapters] review shows 4 + 4
+PASS mob: (owner) one question of TEST Physics import topic 6 taken off
+PASS mob: [all of 2 chapters] after the take-off: 409 line + fresh counts (3 + 4), page caps at 7, no stale error
+PASS mob: [all of 2 chapters] after a page reload the total caps at 7
+PASS mob: [3 chapters, 8 of 12] review adds up to 8
+PASS mob: (owner) 3 questions of TEST Physics import topic 12 taken off
+PASS mob: "Haan, mock banao" -> 409 line "Chune hue chapters ki ginti abhi badli hai"
+PASS mob: the review shows fresh counts (first chapter 1, still 8 in all) with the line
+PASS mob: second "Haan, mock banao" makes the mock with the fresh counts
+PASS mob: mocks made but never started leave coverage at 0% (Physics, Chemistry)
+PASS mob: closed Maths box has no coverage bar
+PASS mob: dark mode: doors and coverage text readable (contrast >= 4.5)
+PASS mob: dark mode: chapters step readable (contrast >= 4.5)
+PASS mob: dark mode: review box readable (contrast >= 4.5)
+BAD CALLS [(409, '/high-chance/chapterwise/papers'), (409, '/high-chance/chapterwise/papers')] LOGS ['Failed to load resource: the server responded with a status of 409 (Conflict)', 'Failed to load resource: the server responded with a status of 409 (Conflict)']
+PASS mob: only the expected 409 failed, no page errors
+TOTAL 76 PASS 76 FAIL 0
+UI exit 0
+UIDONE 10:51:55 bridge alive: no

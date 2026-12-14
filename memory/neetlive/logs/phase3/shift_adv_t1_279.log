@@ -1,0 +1,55 @@
+START 09:59:44: python -u tests/shift_adv_t1_279.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS H1 "Q no" header accepted, printed numbers 101..106 match
+INFO "Q. No." header -> 422 Pehli row mein "Question" (sawaal ka number) ka column chahiye.
+PASS H2 printed-number paper: Q1 (place) refused 422 naming the row
+PASS H3 non-unique printed numbers: place in paper used (Q1..Q6 ok, all hard)
+INFO both "Question" and "Q" columns -> 422 "Question Tags" mein sawaal ke number ke 2 column hain (Question, Q). Ek hi rakhiye.
+PASS H4 two question-number columns in one sheet are refused (ambiguous)
+PASS S1 >300 rows: 422 says 300
+PASS S2 CSV text named .xlsx: 422
+PASS S3 over 5 MB: 422 "5 MB"
+PASS S4 .XLSX upper-case name accepted
+PASS S5 header only (no rows): 422
+INFO decimal score 45.5 -> 422 Sheet nahi lagi, kuch nahi badla. row 2: score 0–100 ka poora number nahi.
+PASS S6 bad set id pattern: 404/422 not 500
+PASS S7 nothing written by any refusal or dry run
+PASS C1 Lagao on A1: 200
+PASS C2 Lagao on A2 (second paper, 3 rows): 200
+INFO C3 switch Off: updated_at moved on sheet? False False
+PASS C4 switch On 200
+PASS C5 right after switch On (no forget): both papers carry levels, sum == count
+PASS C6 A1 levels from sheet
+PASS C7 A2 3 rows hard, 3 without row Medium
+PASS C8 updated_at moved on switch flip
+PASS C9 dry run of the same sheet again: changed 0
+PASS C10 replace sheet while On -> list fresh immediately
+PASS C11 Level row: 2 Live papers... no_sheet 0, questions 12
+PASS C12 switch Off -> levels gone at once
+PASS C13 signed-in list private no-store; anon has no student fields
+PASS R1 owner marks Z a test account
+INFO analysis class for X (first attempt): {'state': 'ready', 'n': 2, 'rank': None, 'percentile': None, 'your_rank': None}
+PASS R0 analysis page rank of X = 1 (Z is a test account)
+PASS R2 first = first attempt (12), rank 1 of 2 (test account Z not counted)
+PASS R3 Y: rank 2 of 2
+PASS R4 leaderboard from re-attempt: you = first attempt 12, rank 1, n 2
+PASS R5 newest attempt + attempt_count 2 + latest_result_id newest
+PASS N1 memory A3 starts while NTA not Live
+INFO list right after NTA Live (no forget): ['TEST_A1', 'TEST_A2', 'TEST_A3']
+PASS N2 list: A4 (official) replaces A3
+PASS N3 W "start" again on hidden A3 -> resumes the running attempt (200 same id)
+PASS N4 save on running hidden-paper attempt: 200
+PASS N5 submit works, score 8
+PASS N6 new student start on hidden A3: 404 exact Hinglish sentence
+INFO owner start on hidden A3 -> 200 
+PASS N7 sheet on the hidden memory paper: owner may still set it (200)
+PASS N8 hidden paper sheet does not leak to list; A4 no sheet -> no levels
+INFO W list after NTA: A3 attempt visible? False | A4 attempt None
+INFO right after owner hides section (no forget): tile off papers 0
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_44f5d212
+TOTAL 38 PASS 38 FAIL 0

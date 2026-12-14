@@ -1,0 +1,111 @@
+START 14:26:51: python -u tests/storage_badge236.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. two checks: both stores write and read back, with times
+PASS A. every Supabase check uses a NEW file name (never the old fixed health/check.bin)
+PASS A. the check file is removed after each check: nothing is left in Supabase
+PASS A. Emergent keeps ONE check file name (a file cannot be removed there)
+PASS A. control: ONE file name written twice can be read back stale (the old "Read back different bytes")
+PASS A. five checks in a row under that same condition: never "Read back different bytes"
+PASS A. the check can remove ONLY its own check files: ten other names are refused before any request
+PASS A. sweep: only check files older than an hour go; a fresh one, the old fixed file and any other file stay
+PASS B. first look: the small-file route and Emergent are checked and fine
+PASS B. the big-file route was never tried: the badge is YELLOW and says so (not green by default)
+PASS B. "Badi file ka test": about 7 MB goes by the real piece route in 2 pieces, is read back, then removed
+PASS B. now GREEN, with its one reason line
+PASS B. all of it is ONE record in the database (both routes, Emergent, timings, when it was checked)
+PASS B. a reviewer cannot read the status, re-check or run the big test
+PASS B. the answer carries no storage path, upload address or key
+PASS B. another server wrote "Supabase does not answer": THIS server shows the same red, though its own memory says fine
+PASS B. ...and it stays red while this server has no newer proof
+PASS B. this server then saves a real file: within one watch round the record is right again
+Supabase miss (file waits): Supabase did not save the file (503): Service Unavailable
+Waiting for Supabase (kind=book_step, job=book_step-b29e1997-2db0-53a0-a0e7-68ffe9f86cac:1, next in 30s): Supabase abhi file nahi le raha. Kaam ruka hai, file surakshit hai; Supabase lautte hi apne aap aage chalega. Wajah: Supabase did not save the file (503): Service Unavailable
+PASS B. setup: Supabase away, a PDF waits, THIS server rests Supabase, the job notes when its wait began
+PASS B. the other server's good check ends this server's rest and wakes its lane within one watch round (30 s)
+PASS B. ...and the PDF that waited is read; the job forgets its wait
+Supabase miss (health check): Supabase did not save the file (503): Service Unavailable
+PASS C. RED: Supabase does not answer
+PASS C. RED: the project is blocked (billing): says what and where to look
+PASS C. Supabase back: GREEN again at once
+PASS C. YELLOW: Supabase answers slowly
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file (400): TEST: Supabase returns this one file
+One file is stuck (kind=book_step, job=book_step-acdac958-953c-5272-9d77-98631cfab91e:9, next in 900s): Yeh file Supabase mein nahi ja rahi (atki hai). File surakshit hai aur baaki kitaabein chal rahi hain. Wajah: Supabase did not save the file (400): TEST: Supabase returns this one file
+PASS C. YELLOW: one picture is stuck in Supabase; both routes still show working and Supabase is not rested
+PASS C. the picture goes through on Dobara chalao: GREEN again
+PASS C. a file that waits 2 minutes does not change the colour; from 10 minutes the badge is YELLOW
+PASS C. a paper import and a report that have waited 10 minutes for storage are counted too
+PASS C. YELLOW: a PDF stopped because its own work went silent; said apart, not blamed on storage
+PASS C. YELLOW: the big-file test fails while pictures still go: says why in plain words
+PASS C. ...Supabase is NOT rested for anyone, the half upload is ended, no test file is left
+PASS C. a real PDF saved by the piece route is proof too: the big-file line is fine again without a test
+PASS C. ...and so is a PDF that went in one request after the piece route failed twice
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file in one request (400): one request refused
+PASS C. YELLOW: a real PDF is returned on BOTH big-file routes: the big-file line says fail, Supabase is not rested
+PASS C. the route works again: one test turns the line back to fine
+PASS C. YELLOW, not red: Emergent (the fallback) does not answer while Supabase works
+PASS C. YELLOW: only the check file is returned while Supabase answers: nothing is rested, it is not called "away"
+Supabase miss (health check): Supabase did not save the file (503): Service Unavailable
+PASS C. Supabase away for 10 minutes: the loud alert line is on; off again when it is back
+PASS D. Machine: the stuck picture is in the list: when, which file, which store, which route, why
+PASS D. the failed big-file test and the PDF that had to wait are listed too, each with its route
+PASS D. the check files that failed are listed as "Jaanch file", for Supabase and for Emergent
+PASS D. no storage path, id or key in the list
+PASS D. only the last 20 are kept, newest first
+PASS D. the same failure of the files of one upload is ONE line with a count (it cannot push the others out)
+PASS D. one broken file asked for again and again is noted once a minute; a missing file is said plainly
+Storage notes could not be written this time (1 notes are kept for the next try).
+Storage notes could not be written this time (1 notes are kept for the next try).
+Storage notes could not be written this time (1 notes are kept for the next try).
+Storage notes could not be written this time (1 notes are kept for the next try).
+Storage notes could not be written this time (1 notes are kept for the next try).
+PASS D. 12 notes written while another server changes the record 60 times: no line is lost, none is doubled
+PASS D. the last 20 check timings of each store are kept; the badge gives real numbers for both
+PASS E. outside a started server the scheduled check does nothing
+PASS E. the big-file route was never proven: the scheduled check tests it by itself
+PASS E. ...and not again at the next check while it is proven
+PASS E. proven more than 24 hours ago: tested again (once a day)
+PASS E. the route failed: tested again by itself, at most every 15 minutes
+PASS E. a PDF waits on the big-file route: the route is tested by itself
+PASS E. never while Supabase itself does not answer
+PASS E. nobody looked for 10 minutes: the scheduled check checks the stores (the record does not go stale)
+PASS E. once a day check files left behind are swept
+PASS E. a big-file test is already running (on any server): a second one is refused, the badge says it is running
+PASS E. a big-file test slower than the button waits: the button gets its answer without a result, the badge says the test is running
+PASS E. ...the test carries on behind and writes its result into the record; its turn is given back, no test file is left
+PASS E. without Supabase set up: the test is refused plainly; the badge is yellow "Emergent", not red
+PASS F. an import that waits for Supabase notes when its wait BEGAN and keeps that time across tries
+PASS F. ...and forgets it once it is through
+PASS nothing at all went to Emergent storage
+dropped tejas_isolated_book170_7c8d7970
+TOTAL 64 PASS 64 FAIL 0

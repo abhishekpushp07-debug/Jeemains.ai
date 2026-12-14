@@ -1,0 +1,37 @@
+{
+  "cron": {
+    "malformed_event": [
+      400,
+      "{\"data\":null,\"error\":{\"code\":\"validation_error\",\"message\":\"Request fields or values do not match this operation\u2019s contra"
+    ],
+    "missing_id_both": [
+      400,
+      "{\"data\":null,\"error\":{\"code\":\"http_400\",\"message\":\"Invalid schedule envelope\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"9"
+    ],
+    "non_object": [
+      400,
+      "{\"data\":null,\"error\":{\"code\":\"validation_error\",\"message\":\"Request fields or values do not match this operation\u2019s contra"
+    ],
+    "malformed_noauth": [
+      401,
+      "{\"data\":null,\"error\":{\"code\":\"http_401\",\"message\":\"Unauthorized\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"30fb191d-f786-"
+    ],
+    "valid_noauth": [
+      401,
+      "{\"data\":null,\"error\":{\"code\":\"http_401\",\"message\":\"Unauthorized\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"59860f8c-0755-"
+    ],
+    "header_only": [
+      200,
+      "{\"data\":{\"accepted\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"91516d5f-b986-4d5a-a910-545c359642a7\"}}"
+    ],
+    "header_dup": [
+      200,
+      "{\"data\":{\"accepted\":true,\"duplicate\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"d4dade2b-ca8c-42f3-ab1a-"
+    ],
+    "extra_field": [
+      200,
+      "{\"data\":{\"accepted\":true},\"error\":null,\"meta\":{\"api_version\":\"1\",\"request_id\":\"c34577d1-cab5-45ff-ad5d-ab35b9ea3d85\"}}"
+    ],
+    "ran": 2
+  }
+}

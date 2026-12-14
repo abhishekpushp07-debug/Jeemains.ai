@@ -1,0 +1,32 @@
+START 12:16:27: python -u tests/hc_gaps320.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_3888f752 leftover []
+PASS no customer DB handles remain
+PASS syllabus: the official 2026 unit counts (Physics 20, Chemistry 20, Mathematics 14), numbered in order
+PASS matching: usual book names count under the right unit (Ray + Wave Optics -> Optics, ITF -> Trigonometry, s-Block and Modern Physics -> none)
+PASS student signup (isolated)
+PASS gaps: 200, starts at 10, the source said
+PASS gaps: Optics = Ray Optics 6 + Wave Optics 3 = 9 -> "few" (under 10), its chapters named
+PASS gaps: Kinematics 12 -> fine; Current Electricity 2 -> few and "Numerical nahi"
+PASS gaps: 17 units with no question at all, 2 with too few
+PASS gaps: your chapters under 10, fewest first
+PASS gaps: MCQ but no numerical flagged apart
+PASS gaps: a chapter matching no unit is listed apart, never counted as a gap
+PASS gaps: reads only (the page revision did not move)
+PASS gaps: an empty subject -> every one of its 20 units "Koi sawaal nahi"
+PASS gaps: owner only (student 401/403), a wrong subject 404
+PASS too-few number refused: an old page (409)
+PASS too-few number refused: 0 (422)
+PASS too-few number refused: 301 (422)
+PASS too-few number refused: words (422)
+PASS too-few number refused: true (422)
+PASS too-few number: owner only
+PASS too-few number saved (5), the page back, audited
+PASS after 5: Optics 9 is fine, Current Electricity 2 still few; chapters under 5 only
+PASS the same number for all three subjects
+PASS no real DB handle touched
+TOTAL 24 PASS 24 FAIL 0

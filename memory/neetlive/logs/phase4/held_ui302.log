@@ -1,0 +1,36 @@
+START 10:51:57: bash tests/runners/held_ui302.sh
+
+===== bridge302.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_45a44f89
+dropped tejas_isolated_book170_45a44f89
+
+===== ui302.log =====
+PASS desk home: held tile shows 2 and its label
+PASS desk home: waiting tile excludes held
+PASS desk cards: state filter offers held "Sawaal badla, card ruka"
+PASS desk cards: held filter lists M01-Q02 and M01-Q05 only
+PASS desk panel: reason (badal gaya) and "Card ruka hai (neeche wajah): AI ise nahi padhega." shown
+PASS desk panel: "AI dobara padhe" disabled for a held card
+PASS desk panel Q5: "differs" reason shown
+PASS desk cards: waiting filter excludes held cards
+PASS desk mocks: mock 1 has no row for a held card
+PASS desk no 4xx/5xx or console errors
+PASS mob home: held tile shows 2 and its label
+PASS mob home: waiting tile excludes held
+PASS mob cards: state filter offers held "Sawaal badla, card ruka"
+PASS mob cards: held filter lists M01-Q02 and M01-Q05 only
+PASS mob panel: reason (badal gaya) and "Card ruka hai (neeche wajah): AI ise nahi padhega." shown
+PASS mob panel: "AI dobara padhe" disabled for a held card
+PASS mob panel Q5: "differs" reason shown
+PASS mob cards: waiting filter excludes held cards
+PASS mob: no sideways overflow on Cards
+PASS mob mocks: mock 1 has no row for a held card
+PASS mob no 4xx/5xx or console errors
+TOTAL 21 PASS 21 FAIL 0
+UI exit 0
+UIDONE 10:52:20 bridge alive: no

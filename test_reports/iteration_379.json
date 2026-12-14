@@ -1,0 +1,30 @@
+{
+  "summary": "Retest of the iteration 378 findings for Phase 24. I ran 1 disposable NEET bridge (solo.sh + neet_bridge_run.sh) with scripts/neetlive/t1_p24_retest.py. The only script change: the solution-tab wait after a click went from 300 to 900 ms, to allow for the background transition. All 4 earlier findings are FIXED. (1) [data-testid=player-question-subject] exists at 340/390, light and dark, and is subject-coloured. Light: Physics #2350D9, Chemistry #C2410C, Botany #0E7C45, Zoology #A3164F. Dark: #5B83F0, #FA771E, #22A06B, #E879A9. Each has a 10% tinted background. (2) The current player tab has a real tint: a 22% colour-mix, e.g. Zoology light is about rgb(235,204,216), against white rgb(255,255,255) for the other tabs. It also has a coloured border, an inset underline and weight 800 vs 600, and aria-pressed=true. Subject-split rows have a real card background (seen in the dark screenshot). (3) Each solution tab has its own --tab-accent. The active fill is Chemistry rgb(250,119,30), Botany rgb(14,124,69)/(34,160,107) dark, Zoology rgb(163,22,79) light / rgb(232,121,169) dark. Text is white in light and #0B122B in dark. (4) In ChoiceStart.js:33, choice-open-chapters uses /exams/${HOME_EXAM}/chapters (code review). The regression checks all pass (details in verified_passing).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Solutions subject tabs (light)", "issues": ["The active Chemistry tab has white text on #FA771E (about 2.8:1), below WCAG AA 4.5:1 for 14px text. The player already uses --subj-chemistry-line (#C2410C, about 5.2:1 with white) in light mode. Suggest that the light-mode solution-tab rule for Chemistry also uses var(--subj-chemistry-line, var(--subj-chemistry)). Low priority."]}
+    ]
+  },
+  "verified_passing": [
+    "Player 340/390 light + 340 dark: the badge testid exists and the badge class carries the subject tone. Exactly 1 navigator part is visible at both widths. The strip has 4px padding (first tab left=4, last right=336/386), scrollWidth equals clientWidth, there is no sideways scroll and there are no JEE words.",
+    "Results light/dark: the split shows Physics 48/180, Chemistry 44/180, Botany 44/180, Zoology 44/180, and 'Biology total (Botany + Zoology)' 88/360. The total is /720.",
+    "/choice closed (390): NEET UG wording. The link /exams/neet-ug/chapters lands on the NEET chapter-wise page. No JEE/Maths words, including the footer.",
+    "/choice open at 1440 light, 390 dark and 340 light: 'NEET UG · CHAPTER-WISE SAWAAL', '180 sawaal tak · +4/−1', P/C/B/Z, no banned words, no sideways scroll. The Random mock POSTs /api/choice/papers with exam:'neet-ug' and opens /sets/<id>.",
+    "Owner: GET/PUT /api/admin/choice/neet-ug return 200. /api/admin/choice/jee-main returns 404. UI Save sends PUT to neet-ug. 'Score 650' shows in the admin nav (light and dark) and in the My Tests chips (Sab, Chapter-wise, Student Choice, Score 650, PYQ).",
+    "Coming-soon pages: /super-admin/levels, /super-admin/score-200, /score-200 and /score-200/neet-series-x all render the coming-soon card.",
+    "openapi: 200, 483 paths, 525 operations. ledger_p23.py: 272 rows, 0 open (fixed 23, explained 160, deferred 89). The prior LEDGER_P23.csv was restored after the run.",
+    "No console or page errors in any context. 0 tejas_isolated_* DBs are left."
+  ],
+  "test_report_links": ["/app/scripts/neetlive/t1_p24_retest.py", "/root/p2/t1r379.log"],
+  "action_items": ["Optional (low): in light mode, use --subj-chemistry-line for the active Chemistry solution tab fill, for text contrast."],
+  "critical_code_review_comments": [".coming-soon-card svg uses var(--brand, var(--subj-botany)). --brand is still undefined, so the icon always takes the Botany green fallback. This is harmless, but use --blue or --brand-text if a brand colour is wanted."],
+  "updated_files": ["/app/scripts/neetlive/t1_p24_retest.py (solution tab wait 300->900ms)"],
+  "success_rate": {"backend": "n/a", "frontend": "100%"},
+  "seed_data_creation": "Disposable bridge DB only (dropped). Choice revision bumps happened in the bridge DB.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && timeout 298 bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/t1_p24_retest.py (T1_ONLY=player,results etc. to limit steps). Never run two bridges at once. Deferred items: footer 'JEE Guides' (Phase 31), native date input, C4 (Phase 49)."
+}

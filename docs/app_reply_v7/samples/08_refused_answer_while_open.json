@@ -1,0 +1,25 @@
+{
+  "request": "PUT /api/attempts/b51701cf-47c4-42cd-a7d6-1431f6632329/answers/48f7903b-a732-5c14-9fe3-b44c6ff7cccf",
+  "body": {
+    "value": "C",
+    "marked": false,
+    "revision": 1,
+    "request_id": "TEST66e8b09d12124341a4fb0e0729291adf"
+  },
+  "status": 409,
+  "response": {
+    "data": null,
+    "error": {
+      "code": "solution_open",
+      "message": "Ek solution abhi khula hai. Pehle use band kijiye.",
+      "open_question_id": "84af7e60-759d-583d-938f-fb1742a80768",
+      "deadline": 1796821689.489,
+      "server_now": 1796820609.638
+    },
+    "meta": {
+      "api_version": "1",
+      "request_id": "ec2ab553-8923-43ca-ad19-39f2161f369d"
+    }
+  },
+  "note": "While a sheet is open no answer changes on any question; a mark-only save still works."
+}

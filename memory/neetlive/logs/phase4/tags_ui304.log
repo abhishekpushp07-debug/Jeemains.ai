@@ -1,0 +1,36 @@
+START 11:00:12: bash tests/runners/tags_ui304.sh
+
+===== bridge304.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_8358effe 6262a8d1-fb4e-49cf-9887-4641c93017f8
+TEST DB KEPT: tejas_isolated_book170_8358effe
+
+===== ui304.log =====
+PASS desk: Student Choice result: two cards under the Score, the website's words, one a shift
+PASS desk: the cards sit right under the Score block
+PASS desk: "Sawaal dekho" opens exactly the question that card names
+PASS desk: tapping it opens its solution, with the tags of the question it was copied from
+PASS desk: chapter test result: card 1 the shift with the most, card 2 the rest together
+PASS desk: the second card opens its two questions (Q7 and Q3)
+   failed calls: [(503, '/dream'), (503, '/dream')] | console: ['Failed to load resource: the server responded with a status of 503 (Service Unavailable)', 'Failed to load resource: the server responded with a status of 503 (Service Unavailable)']
+PASS desk: no failed call for the tags or the analysis, no page error, no wrong HTML nesting
+PASS mob: Student Choice result: two cards under the Score, the website's words, one a shift
+PASS mob: the cards sit right under the Score block
+PASS mob overview with cards: no horizontal overflow
+PASS mob: "Sawaal dekho" opens exactly the question that card names
+PASS mob: tapping it opens its solution, with the tags of the question it was copied from
+PASS mob: chapter test result: card 1 the shift with the most, card 2 the rest together
+PASS mob: the second card opens its two questions (Q7 and Q3)
+   failed calls: [(503, '/dream'), (503, '/dream')] | console: ['Failed to load resource: the server responded with a status of 503 (Service Unavailable)', 'Failed to load resource: the server responded with a status of 503 (Service Unavailable)']
+PASS mob: no failed call for the tags or the analysis, no page error, no wrong HTML nesting
+TOTAL 15 PASS 15 FAIL 0
+UI exit 0
+UIDONE 11:00:33 bridge alive: no
+
+===== ui306.log =====
+BRIDGE NOT READY
+UIDONE 11:00:11 bridge alive: no

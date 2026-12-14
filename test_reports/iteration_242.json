@@ -1,0 +1,39 @@
+{
+  "summary": "Phase 1 (charan 1-4) QA. (1) Ran the main agent's chain through solo.sh: levels_iso271 63/63, series_board_iso272 22/22, account_iso273 20/20, levels_ui 25/25, series_ui 16/16, account_ui 19/19, mission_ui 21/21. All PASS, CHAINDONE 23:08:55. (2) Wrote my own adversarial suite tests/phase1_adv_t1_275.py on the isolated harness: 26 of 27 PASS. The one failure is a real bug in account delete: if a student deletes, the owner restores, and the student deletes again, the tejas_account_deletions record keeps state 'restored' and the first request's dates. (3) Opened the public /delete-account page on the preview URL without signing in, at 1920 and 390 px. It renders and has no horizontal overflow. (4) Reviewed the code and the main agent's mobile screenshots (Mission popup, Poori series, delete dialog, Students rows).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/me/account/delete (after POST /api/admin/students/{id}/restore)", "issue": "Steps: delete, then restore, then delete again. The second delete returns 200 and the profile gets a new deleted_at and purge_after. But the tejas_account_deletions record stays {state:'restored', requested_at:<old>, purge_after:<old>, restored_at}. The cause is the '$setOnInsert' upsert in delete_me: the record already exists, so nothing is written. The request record is then wrong (it says 'restored' while the account is waiting for removal, with stale dates) until a purge sets it to 'removed'. Fix: use '$set' {requested_at, purge_after, state:'waiting'} plus '$unset' restored_at (and removed_at)."},
+      {"endpoint": "POST /api/admin/students/{id}/restore", "issue": "Small race: the audit 'owner_account_restored' and the record's state:'restored' are written even if update_one matched nothing because a purge landed in between. Check modified_count before writing the audit and the record."},
+      {"endpoint": "GET /api/series/all-india-jee/leaderboard?q=", "issue": "The 'found' list joins the Learner-code (handle prefix) matches and the display-name matches without removing duplicates. A short hex term that is also a name prefix (for example 'ab', 'dee', 'faa') can list the same student twice. Remove duplicates by _id."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Poori series board at 390px", "issues": ["The table's last column (ACC/accuracy) is cut off at the right edge. It scrolls inside the table and the page does not overflow, but nothing shows the user there is more to the right. Add a fade or scroll hint, or drop or shorten a column on mobile."]},
+      {"screen": "/delete-account public page", "issues": ["The note '30 din ke andar account wapas laane ke liye JEELIVE.AI se sampark kijiye' gives no way to make contact (no email, form or link). Store reviewers usually expect one.", "That footnote is small light-grey text with fairly low contrast."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/phase1_adv_t1_275.py", "/root/p2/adv275.log", "/root/p2/phase1_chain.log"],
+  "action_items": [
+    "account_delete.delete_me: when the deletion record already exists (re-delete after restore), reset it to state 'waiting' with the new requested_at and purge_after, and unset restored_at.",
+    "account_delete.restore: write the audit and set the record to 'restored' only when the profile update actually changed something.",
+    "series_board.leaderboard: remove duplicate rows from 'found' by _id.",
+    "Optional: add a contact method to /delete-account and a horizontal-scroll hint on the mobile Poori series table."
+  ],
+  "critical_code_review_comments": [
+    "phone.app_server/client_ip work as specified. Without APP_SERVER_KEY, or with one under 24 characters, or with a wrong, case-changed or missing header, the x-jeelive-student-ip header is ignored. With the right key: a comma list or a non-global address gives None, and a global IPv6 address is accepted.",
+    "delete_me checks the PIN before the running-test check, and the wrong-PIN counter is shared with sign-in. After 10 wrong PINs the delete route returns 429, the right PIN is then refused too, and sign-in is locked as well. Good: no brute-force side door.",
+    "test_accounts uses a 30 s cache per process. On a server with several workers, a mark or unmark takes up to 30 s to show on other workers. This is acceptable but not documented in the UI toast.",
+    "The old ShareGate is gone; only the old share_gate.<id> localStorage key is still honoured, in gate.js."
+  ],
+  "updated_files": ["/app/backend/tests/phase1_adv_t1_275.py"],
+  "success_rate": {"backend": "99% (chain 105/105 backend checks; adversarial 26/27)", "frontend": "100% (chain UI 81/81; public /delete-account renders at desktop and 390px)"},
+  "seed_data_creation": "Only TEST sign-ups inside an isolated tejas_isolated_* DB, which was kept (name appended to /root/p2/kept_test_dbs.txt with the tag phase1_adv_t1_275). Nothing written to the preview DB. No sign-up or sign-in on the preview URL.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the chain: cd /app/backend && setsid nohup bash tests/runners/solo.sh bash tests/runners/phase1_chain.sh > /root/p2/phase1_chain.out 2>&1 < /dev/null & (about 4 min, CHAINDONE in /root/p2/phase1_chain.log). Run the adversarial suite: bash tests/runners/solo.sh python -u tests/phase1_adv_t1_275.py (about 1-2 min, 27 checks). Its check 'delete again after restore: tejas_account_deletions record is back to state waiting' should pass once the fix is in. I did not drive the bridges in the browser myself; I relied on the chain's UI walks and their screenshots.",
+  "rca of the issue": "account_delete.delete_me writes the record with asks.update_one({'_id': id}, {'$setOnInsert': {...,'state':'waiting'}}, upsert=True). $setOnInsert applies only when a new document is inserted. After a restore the document already exists with state 'restored', so a second delete leaves it unchanged. Reproduce with tests/phase1_adv_t1_275.py: sign up, delete, restore, sign in, delete, then read tejas_account_deletions. Fix: use $set on every new request."
+}

@@ -1,0 +1,29 @@
+{
+  "iteration": 16,
+  "phase": "89",
+  "passed": 11,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "notes": [
+    "JRN-422: no-JS /exams/neet-ug has the title, description, og and twitter tags, but it is served as 'noindex, nofollow' with no canonical. It is not in the sitemap, and /exams/jee-main redirects to it. The criterion lists /exams/neet-ug as needing a canonical. Decide whether it should be an indexable page with canonical https://neetlive.ai/exams/neet-ug, or whether the redirect should point at /neet-ug/free-mock-tests.",
+    "Unknown paths: with no JS they get the app shell at HTTP 200 with canonical https://neetlive.ai/. noindex is only added by inline JS at runtime. In the browser, noindex and the not-found text are confirmed. This is an accepted platform deviation.",
+    "My first sitemap scan flagged /neet-ug/pyq and /neet-ug/free-mock-tests only because my own regex was too broad. Both are legitimate public NEET URLs; no TEST or JEE URLs are in the sitemap."
+  ],
+  "action_items": [
+    {"item": "seed_not_run_by_tester", "severity": "low", "detail": "Testing policy forbids running seed or reset scripts, so seed_preview_p87.py was not run before or after. p89_pyq_sample.py turned the TEST scope back Off itself ('real switches still Off'). Run seed_preview_p87.py yourself if you want fixtures reset."}
+  ],
+  "checks": [
+    {"criterion": "JRN-420 sitemap", "name": "p89_site_check.py + independent curl :8789/sitemap.xml", "lane": "backend", "status": "passed", "evidence": "Site check: TOTAL 19 PASS 19. Sitemap parses as XML: 16 locs, all https://neetlive.ai, no super-admin/api/jee/TEST guide/PYQ entries. Split logic (50k/50MB) passed in iso89 (REQ-463)."},
+    {"criterion": "JRN-421 robots", "name": "curl :8789/robots.txt", "lane": "backend", "status": "passed", "evidence": "Allow / ; Disallow /super-admin, /studio, /api/ ; Allow /api/media/guides/ ; one line: Sitemap: https://neetlive.ai/sitemap.xml"},
+    {"criterion": "JRN-422 titles/meta/JSON-LD", "name": "curl no-JS /, /guides, guide, /exams/neet-ug", "lane": "backend", "status": "passed", "evidence": "Home: Organization + WebSite JSON-LD with name neetlive.ai and 'Crack NEET with Live Power'. Canonicals on neetlive.ai. og and twitter tags present. No JEE/IIT/JoSAA/BITSAT/Maths/shift words in titles or descriptions. See the /exams/neet-ug note."},
+    {"criterion": "JRN-423/424 404 + old paths", "name": "curl :8789 /exams/jee-main,/series/all-india-jee,/score-200,/no-such-page", "lane": "backend", "status": "passed", "evidence": "Each old path is a refresh-0 page with NEET canonical, noindex,follow and location.replace. build/404.html exists. Unknown path: 200 app shell (platform deviation). Site check confirms all 15 redirect files."},
+    {"criterion": "JRN-423/424 404 + old paths", "name": "p89-old-paths-and-404", "lane": "browser", "status": "passed", "evidence": "On the :8789 static host: /exams/jee-main -> /exams/neet-ug with no 'JEE Main' text; /score-200 -> /score-650; /series/all-india-jee -> /series/all-india-neet; unknown path shows not-found with meta robots noindex. Passed on 2nd authoring; the 1st failed on my own waitForURL usage, not the app."},
+    {"criterion": "JRN-425 IndexNow preview safety", "name": "p89-indexnow-preview-never-sends", "lane": "browser", "status": "passed", "evidence": "Clicking 'Abhi bhejo' returned POST {refused:'preview never sends', sent:false} and the message showed on screen. The seo-neet-help card says 'Google ke liye'. Random .txt on preview -> 404. /api/public/indexnow-key -> 200."},
+    {"criterion": "JRN-426 IndexNow live path", "name": "tests/seo_indexnow_iso89.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 24 PASS 24 FAIL 0"},
+    {"criterion": "JRN-427 10 sample PYQ pages", "name": "p89_pyq_sample.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 6 PASS 6. Keys match the ledger. No forbidden words, phones or ids. TEST scope Off -> pages 404 and sitemap empty. Real switches Off."},
+    {"criterion": "JRN-428 records + regression", "name": "iso87 + e1_tests + G10 docs + yarn build", "lane": "backend", "status": "passed", "evidence": "seo_pyq_guides_iso87 59/59. e1_tests: 65 passed (g8_fixture deselected). yarn build done. /app/memory/neetlive/G10_GATE.md and G10_OWNER_SUMMARY.md exist and mention 3.33.130.190/15.197.148.33, Deploy/Domain and Search Console."},
+    {"criterion": "JRN-428 regression", "name": "g9-preview-rank-rapid-off", "lane": "browser", "status": "passed", "evidence": "reran-persisted PASSED"},
+    {"criterion": "JRN-428 regression", "name": "owner-matched-tabs-neet", "lane": "browser", "status": "passed", "evidence": "reran-persisted PASSED, no bad words, no sideways scroll"}
+  ]
+}

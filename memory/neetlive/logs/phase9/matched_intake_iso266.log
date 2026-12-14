@@ -1,0 +1,66 @@
+START 14:24:51: python -u tests/matched_intake_iso266.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A. before any paper: the attempt list is empty and nothing is written
+PASS A. owner only: a student 403, no sign-in 401
+PASS B. a Draft never comes in
+PASS C. a Live paper comes in by itself with its name, shift and kind, and stands for its shift
+PASS C. one record per question, all waiting; the switch being off is said; no AI call
+PASS C. looked at again (the page, the first page, the 15-minute run): nothing is written twice
+PASS C. the website itself is not written (papers, attempts, records, uploads, files)
+PASS C. it is not in the by-hand list; it cannot be added by hand (404) or given another kind in Matched (422)
+PASS D. every question read once: 6 reads, 6 shortlists, 2 deep checks (never more than 3 calls a question)
+PASS D. the line: read 6 / 6, shortlist 6, checked 6, stopped 0, 2 pairs
+PASS D. an identical question on a memory-based paper is held at B
+PASS D. a second run, the page and the 15-minute run read nothing again
+Matched real b87a1173-43ac-59fa-ba31-e77761e9bc4e stopped at queued (TypeError:reply), try 1
+Matched real b87a1173-43ac-59fa-ba31-e77761e9bc4e stopped at queued (TypeError:reply), try 2
+Matched real 42ca0064-fad2-5f5d-856d-fb7f090c90b6 stopped at read (TypeError:reply), try 1
+Matched real 42ca0064-fad2-5f5d-856d-fb7f090c90b6 stopped at read (TypeError:reply), try 2
+PASS E. two questions stop after 2 tries each, each named with its step; the third goes on
+PASS E. a stopped question is not tried in a loop
+PASS E. "Dobara": a student 403; a paper Matched does not hold 404
+PASS E. "Dobara": both go on from the step that stopped; what was read is not read again
+PASS F. a question without a subject is held and named, not read; the other one is read
+PASS F. subject given on the website: it is read, once
+PASS G. the NTA paper stands for its shift as soon as it is a test; the memory-based one keeps its reads and pairs
+PASS G. newest date first; within a shift the NTA paper first
+PASS G. the count takes one paper per shift, the NTA one
+PASS G. unread questions of a memory-based paper wait once the NTA paper is there
+PASS G. the AI reads the NTA papers, each question once, and not the waiting memory-based one
+PASS G. "Count se hatao" on the NTA paper: the memory-based one stands again and its waiting questions are read, once
+PASS H. Pehchaan changed to NTA on the website: Matched follows, the pair is regraded B -> A, no AI call
+PASS I. switched Off on the website: still a test, still counted, its reads kept, no AI call
+PASS J. a corrected question is read once more, only it; its old read is kept aside and not counted
+PASS J. put back as it was: its first read returns, nothing is read again
+PASS K. a question taken out of the paper leaves the line; its read is kept
+PASS L. moved to the Library: put aside with its reads, out of the count
+PASS L. restored from the Library: back in the count, nothing read again
+PASS M. deleted on the website: Matched keeps the row and everything it read, marked as gone; the other paper of the shift stands
+PASS M. a paper whose row is not on the website any more is marked the same way; nothing raises
+PASS N. no page opened: the 15-minute run brings the paper in
+PASS N. the provider is away: nothing is marked failed, the questions wait, the reason is shown
+PASS N. the next 15-minute run picks them up by itself; each is read once
+PASS X. put aside while being read: the read is kept and the question stays aside
+PASS X. when its paper stands again it goes on from the shortlist: never read twice
+Matched real 3136ebed-8205-5519-bd66-910e9333e771 stopped at read (TypeError:reply), try 1
+Matched real 3136ebed-8205-5519-bd66-910e9333e771 stopped at shortlisted (TypeError:reply), try 1
+PASS Y. one nonsense reply at the shortlist and one at the deep check: each step has its own two tries, the question is not stopped
+PASS Q. another server is at the intake: both pages are told to ask again, the paper is not taken in twice
+PASS Q. free again: the paper comes in and the page stops asking
+PASS O. AITS line before the Jod: 0 of 50 mocks on the website, Jod not made, cards never joined
+PASS O. the website's Jod was made: the cards are held against it by themselves
+PASS O. each attached AITS question is read once
+PASS O. the same Jod is not joined a second time
+PASS O. "Jod banao" pressed again on the website: joined once more, by itself
+PASS O. "Dobara jodo" by hand still answers; no AITS question is read twice
+PASS P. an old PYQ paper is offered for adding by hand and is not taken in by itself
+PASS P. a 2025 / 2026 PYQ cannot be added as a real paper: it is our database (owner, 5 Dec)
+PASS P. ... so it has no real-paper buttons (not in Matched)
+PASS Z. the students' paper list answers as before (one card per shift, NTA first)
+PASS Z. Matched never deleted a read: every record it made is still there
+PASS Z. no real DB handle touched
+TOTAL 53 PASS 53 FAIL 0

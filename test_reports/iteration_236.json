@@ -1,0 +1,35 @@
+{
+  "summary": "Tested Misfire Mock (JEE Main, website side), only through the isolated harness and bridge, one suite at a time via solo.sh. Step 1 chain: misfire_iso240 114/115 (1 flaky check, see RCA), choice_iso229 91/91, choice_adversarial_t1_232 80/80, db_audit_iso194 71/71, UI walk 26/26 (desktop, admin, 390px). Reran misfire_iso240 16 times in total: it failed 3 of 16 times, always on the same P4 check, and the cause is the test data, not the product. Step 2: new adversarial suite tests/misfire_adv_t1_241.py, 91 checks. It passed 91/91 once and 90/91 once: the one failure is a real minor bug in how the mock list is sorted. Its probes covered: Door A data byte-identical with pick On and misfire Off, and never a 5xx; strict body types (floats, bools, nulls, strings, extra keys, 101 names, 201-char name, empty or 201-char request_key); counts for a subject with no open questions; chapters for a 0-count subject are ignored and give the same fingerprint; the exact 409, 422 and 429 sentences; refused requests take no slot; 8 parallel new keys with 3 slots left give exactly 3 mocks, numbered with no gaps; 5 parallel same-key requests make one mock and use one slot; with the switch Off, a repeated key still returns its mock and the same key with another body gets SAME; two students cannot see or use each other's mocks (my/sets, start, preflight, results, asset, list, request_key namespace); a mock made from a Student Choice paper's questions copies from the original sealed question, and its right answers move the choice-paper entries; two parallel result reads count understood once and leave one outcome row; a second fresh attempt counts only the questions it newly moved; a retry adds no field, moves nothing and writes no outcome row; the list shows the newest fresh attempt, not the retry; saving owner settings without the misfire fields keeps them; misfire_daily_limit bounds 1/50 pass and 0/51/5.0/'5'/-1 are refused; owner Student Choice stats leave out misfire papers; My Tests, exam history and result rows say test_kind misfire; cohort says 'Is test par Rank nahi banta.'; dreams.is_full is false; /api/my/chapters is unchanged by mock attempts; picture assets load in the mock attempt; 2 pages of 20; bad page values give 422. Step 3: I did not extend the UI walk. I reviewed the chain's screenshots (setup, result, mobile) and they look clean. Real preview DB checked read-only at the end: tejas_choice_settings 0, tejas_choice_papers 0, tejas_choice_days 0, tejas_misfire_mock_results 0.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/my/misfire/mocks", "issue": "Order is not stable when mocks are made in parallel. The sort is created_at desc, then id desc, and id is a random uuid5. Two mocks made in the same millisecond (seen: #4 and #5 both created_at 1795864974.477) can show as ...6, 4, 5, 3... Also, the number is given after insert, so created_at order and number order can differ. The app and website show 'Misfire Mock #n' cards, so the order looks wrong. Fix: sort by [('created_at',-1),('number',-1),('id',-1)], or by number desc (numbers only go up for each user). Reproduced in 1 of 2 runs of misfire_adv_t1_241 (check 'P list: 20 a page ... newest first')."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "flaky_tests": [
+    {"test": "tests/misfire_iso240.py P4 '... and its result shows the same card'", "failure_rate": "3 of 16 runs", "cause": "The test's data, not the product. m6 (pocket 2) is ONE random Physics question taken from the pool. In pocket 4, attempt a3 answers every m1 question right, and a2 answers m2's first two right. When m6's question is also in m1 or m2, it is already fixed before a6, so settle correctly records understood 0 / total 1. The test hard-codes {understood:1,total:1}. Captured in a failing run: outcome row {understood:0,total:1}, card {understood:0,total:1}, no exception in card."}
+  ],
+  "test_report_links": ["/app/backend/tests/misfire_adv_t1_241.py", "/root/p2/t1_adv241_1.log", "/root/p2/t1_adv241_2.log", "/root/p2/mf_chain.log", "/root/p2/ui240.log"],
+  "action_items": [
+    "GET /api/my/misfire/mocks: add number desc as a tie-break (or sort by number desc) so parallel-made mocks always list newest number first.",
+    "tests/misfire_iso240.py P4: make m6 from a chapter or question that m1 and m2 do not contain, or expect understood == (1 if m6's entries have fixed_by == a6 else 0). The check is currently flaky, about 1 run in 5."
+  ],
+  "critical_code_review_comments": [
+    "misfire_mock.make: order of checks is sound. An existing key is answered before the switch, range and limit checks (idempotent, no extra slot). The limit is pre-checked and then reserved atomically after build, so a refused or empty request takes no slot. The slot is given back if insert fails.",
+    "settle: race-safe. Single-document atomic update_many on status open, then moved = fixed_by this attempt, then one outcome row per attempt via _id with a DuplicateKey read-back. Verified with parallel result reads.",
+    "mock_home calls sync(u) and pool_of (up to 5000 rows plus attempts and papers lookups) on every Mock tab open. Fine now; consider caching if the tab is polled.",
+    "numbered(): a non-saver repeat waits up to 3 s (15 x 0.2 s) for the saver's number. Acceptable."
+  ],
+  "updated_files": ["/app/backend/tests/misfire_adv_t1_241.py (new, test only)"],
+  "success_rate": {"backend": "99% (chain 357/358 + adversarial 91/91 on one run; the only real defect found is the minor list tie-break)", "frontend": "100% (26/26 existing walk; not extended)"},
+  "seed_data_creation": "None in the real DB. All data lived in throw-away tejas_isolated_* DBs, which were dropped. Leftover isolated DBs tejas_isolated_book170_*, tejas_isolated_window177_* are older and not from this run.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run one at a time: bash /root/p2/solo.sh python -u tests/misfire_adv_t1_241.py (91 checks, ~20 s); misfire_iso240.py (115); mf_chain.sh (~70 s). UI walk extensions NOT done yet: verbatim EMPTY sentence for an unknown chapter, 'Aur dikhao' paging, Resume of a running mock, result-misfire-no-rank on the Real-exam rank tab.",
+  "rca of the issue": "List order: misfire_mock.mocks sorts [('created_at',-1),('id',-1)]. database_now() can return the same timestamp for parallel requests, and id is a random uuid5 from the request_key, so ties are broken at random. Also, number is given by numbered() after insert, so an earlier insert can get a later number. Fix: add number to the sort. Flaky P4: explained under flaky_tests (test data overlap, not product behavior)."
+}

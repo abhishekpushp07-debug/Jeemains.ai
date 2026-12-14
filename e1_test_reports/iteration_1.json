@@ -1,0 +1,13 @@
+{"passed":8,"failed":0,"retest_needed":false,
+"bugs":[],
+"action_items":[{"type":"note","severity":"low","detail":"Super Admin 'Matched' inner sub-tabs are not role=tab; only the top tab was opened (0 JeeLive requests). frontend/build chunks 781/910 contain the text 'jeelive.ai' only as brand words in UI strings (e.g. 'mock abhi jeelive.ai se jud raha hai', 'Super Admin · JEELIVE.AI'), no URLs - expected until G2/G3"}],
+"checks":[
+{"criterion":"JRN-102/103 no JeeLive host in code/config/build","name":"host-scan (rg)","lane":"backend","status":"passed","evidence":"118 source hits, all file:line present in HOST_LEDGER.csv (381 rows all classed harmless); frontend/build: no downloads/, no a32d1aae... key file, only brand-word text matches; env/crons 0 hits"},
+{"criterion":"JRN-104 student 0 JeeLive requests","name":"student-zero-jeelive-requests","lane":"browser","status":"passed","evidence":"390px; new TEST student 6000068363/4821 signed up -> /home; /exams /rank /mission /my-tests /profile rendered; 0 jeelive/tribeapp requests; no Rapid Fire on home; 503s from dream/mission handled calmly"},
+{"criterion":"JRN-105 Super Admin 0 JeeLive requests","name":"admin-zero-jeelive-requests","lane":"browser","status":"passed","evidence":"1440px owner login -> /super-admin; Storage: Emergent badge visible; 11 top tabs incl Matched clicked; 0 jeelive requests"},
+{"criterion":"JRN-109 outside connections off","name":"test_tscheck_outside_off.py","lane":"backend","status":"passed","evidence":"GET /api/dream 503, /api/mission/me 503 <2s, /api/auth/me 200; rapid-fire state one_sign_in:false, check/exchange not-available; /api/ceo/v1/summary no key -> 401/503 no data"},
+{"criterion":"Crons NeetLive-only","name":"test_tscheck_cron.py","lane":"backend","status":"passed","evidence":"POST /api/cron/maintenance no auth 401, fake bearer 401; webhook-cron.log tail: tejas-maintenance http=200, seo-indexnow http=200"},
+{"criterion":"JRN-96 IndexNow keys","name":"test_tscheck_indexnow_health.py::test_key","lane":"backend","status":"passed","evidence":"preview /<INDEXNOW_KEY>.txt 200 with key; /a32d1aaef965f4a45233cd0c11928cf1.txt does not serve old key"},
+{"criterion":"JRN-110 G1 closed in memory","name":"memory-files-check","lane":"backend","status":"passed","evidence":"NEETLIVE_GATES.md:236 'G1 verdict ... G1 closed'; G1_OWNER_SUMMARY.md exists; /root/p2/old_secrets absent"},
+{"criterion":"Health and contracts","name":"test_tscheck_indexnow_health.py::test_health_openapi","lane":"backend","status":"passed","evidence":"GET /api/health 200; /api/openapi.json 401 signed out, 200 as owner"}
+]}

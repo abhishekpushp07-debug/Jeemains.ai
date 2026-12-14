@@ -1,0 +1,31 @@
+START 08:46:52: python -u tests/account_iso273.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS app server: with its secret (24+ characters) the student address it sends is counted, never its own
+PASS app server: no secret set, a short secret, or a wrong / missing secret: the address is read exactly as today
+PASS app server: a private or missing student address with the right secret counts no address (only the per-number limit)
+PASS app server: the app side's own header X-JL-Relay works too; then the first X-Forwarded-For entry it wrote is the student
+PASS the same student signed in on a second device
+PASS wrong PIN: 403 (not 401: the session is fine) with the tries left; staff: 403; an unknown field: 422; the account is untouched
+PASS a timed test of his is running: 409 "Pehle chalta hua test submit karo", nothing changes
+PASS delete: 200 with the 30-day message (an old untimed practice left open does not stop it); cookies cleared
+PASS at once: signed out on both devices
+PASS at once: sign-in with the right PIN 403 "delete ho chuka"; a new account on the number 409; Forgot PIN 403
+PASS at once: his name left the leaderboard (display name gone; kept only for "Wapas lao" until removal)
+PASS the record: only dates, the account id and a state, never the number
+PASS asked again after delete: no session, 401
+PASS Super Admin › Students: the row shows the delete and its removal date
+PASS Wapas lao: staff 403; the owner brings it back, the name returns, the number and PIN sign in again
+PASS Abhi hatao: number, name, PIN gone; Mission friends' numbers gone; his test marks stay without a name
+PASS after removal Wapas lao: 409
+PASS after removal the same number makes a new account; nothing old joins it
+PASS Abhi hatao on an account that never asked: 409
+PASS the server's maintenance removes an account whose 30 days are over, and only that one
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_d6a45900
+TOTAL 21 PASS 21 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

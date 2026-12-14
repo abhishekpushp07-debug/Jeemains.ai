@@ -1,0 +1,347 @@
+# NeetLive · the final 12 phases (25 pockets each)
+
+Written Dec 2026, after Phases 1–91 were closed (G1–G10 closed, G11 Phase 91 closed). This plan replaces the remaining rows of `G11_G12.md` (Phases 93–100). Those rows are kept as source material.
+
+Rules for every phase and pocket:
+- Every phase has its own `phase{N}/requirement.md` + `journeys.md`, written just before the phase starts, from this plan and what was actually built.
+- A pocket is one small, isolated change with its own test. It must not disturb another pocket's files or behaviour. A pocket that touches the exam player, answer saving, grading or scores needs the full student journey + the save/submit suites before and after.
+- Standard rules:
+  - guards `p62_guards.sh` green apart from the recorded inherited suites
+  - routes never removed
+  - speed ≤ +5% except intended wins
+  - Hinglish and testids unchanged unless the owner asked
+  - the preview compiles after every edit, and `yarn build` is green at save points
+  - TEST data only, and measuring tools use only their own disposable DB
+  - spend 0 unless a paid step is owner-triggered
+  - JeeLive unchanged (profile-gated) unless shared-safe and proven
+  - no git reset / checkout / stash
+  - no commit / push / deploy by agents; the owner saves to `neetlive` and deploys
+- Every phase ends with the builder's own checks, then an independent check by the orchestrator's tester. A phase is closed only when that check passes.
+- Honesty rule: 10,000,000 concurrent students is a design target. It is claimed only as far as measured.
+- Pocket A of every phase is "read the phase docs and the code it touches; write the before numbers". Pocket Y of every phase is "records: gate file, owner summary in plain words, CHANGELOG, DECISIONS, PENDING_OWNER, resume note".
+
+---
+
+## Phase 93 · Paper delivery at scale (in progress)
+- A · Read docs + code; before numbers (start bytes, reads, CPU)
+- B · Immutable allow-listed pack per paper revision
+- C · Allow-list check fails the build on any key / solution / correct / owner field
+- D · New revision on every owner change (question, picture, key, publish)
+- E · Strong ETag + 304 for the pack
+- F · Tiny personal start response (attempt id, window, own answers)
+- G · Per-process pack cache keyed by revision
+- H · Single-flight build per revision (thundering herd)
+- I · Shared cache layer with MongoDB fallback
+- J · Pre-open warm-up of a series day's packs
+- K · Public cache for the live-window state
+- L · Content-hash picture URLs, WebP where safe
+- M · `MEDIA_CDN_URL` optional (unset = today exactly)
+- N · Fake CDN host proof on a disposable DB
+- O · CDN down → API fallback inside the player
+- P · Picture ETag / 304
+- Q · Start rate limit 10 / min per student, calm 429
+- R · ≤ 2 DB reads per warm start (profiler)
+- S · 1,000 starts in 50 s, 4 workers, cold pack
+- T · Cache-down rush (all starts succeed from MongoDB)
+- U · Scan: no personal data or keys in any shared cache / pack
+- V · Witcircle feed + app contracts byte-compatible (42/42, 31/31)
+- W · Full student journey before / after (words, testids, grading)
+- X · Before / after table + ADR update in CAPACITY_10M
+- Y · Records
+
+## Phase 94 · Answer saves at scale
+- A · Read docs + code; before numbers (save bytes, writes, CPU, p95)
+- B · Save contract review: what one save carries, idempotency key per answer change
+- C · Client coalescing: answers batched by time window, never lost
+- D · Server idempotency: the same save twice = one write
+- E · Ordering: an older save never overwrites a newer one (sequence number)
+- F · Write shape: one small update per batch, no read-before-write
+- G · Local durable queue on the device (survives refresh and tab close)
+- H · Offline mode: answers kept while the network is gone, sent on return
+- I · Calm save-state indicator (unchanged words where it exists)
+- J · Save rate budget per student, calm back-off (never drop an answer)
+- K · Server back-pressure: 503 + retry-after under overload, client retries with jitter
+- L · Write-concern choice recorded (durability vs speed, ADR)
+- M · Indexes checked for the save path
+- N · Last-minute save + submit race: the final answers always win
+- O · Timer end: auto-submit sends the queued answers first
+- P · Chaos: kill a worker mid-save, 0 lost answers
+- Q · Chaos: drop 30% of requests, 0 lost answers
+- R · Chaos: MongoDB primary step-down on the disposable replica set, 0 lost answers
+- S · Rush: 200 students × 180 answers, 4 workers, p95 and writes / s
+- T · Device check at 340 / 390 on slow 4G, CPU 4×
+- U · Player journey before / after (words, testids, grading identical)
+- V · Witcircle / app save contract unchanged (or additive only)
+- W · Answer-loss audit tool for the owner (compares device log vs server for a TEST attempt)
+- X · Before / after table + ADR
+- Y · Records
+
+## Phase 95 · Submit, grading and results storm
+- A · Read docs + code; before numbers (submit CPU, writes, result 515 kB)
+- B · Submit is accepted fast; grading is safe to repeat (idempotent)
+- C · Grading queue with workers, ordered per attempt
+- D · Batch grading for a series day's last-minute storm
+- E · Result summary first (score, subjects), detail on demand
+- F · Result payload slimmed (target ≤ 60 kB summary), with no field lost for any screen
+- G · Analysis 2.0 built on demand and cached per attempt + key version
+- H · PDF built on demand, cached, rate-limited
+- I · Share picture on demand, cached
+- J · Key correction regrade as background batches with progress for the owner
+- K · Regrade never blocks students; old results show until the new ones are ready
+- L · Results calm "taiyar ho raha hai" state for the few seconds grading takes
+- M · Submit retry from the device is safe (no double attempt)
+- N · Auto-submit at window end handled by the server even if the device is gone
+- O · Series result release time honoured exactly
+- P · Chaos: worker dies mid-grading, the job resumes, the score is identical
+- Q · Storm: 1,000 submits in 60 s, 4 workers, p95 and queue drain time
+- R · Score identity check: 1,000 TEST attempts graded old vs new, 0 differences
+- S · Corrected key default + original one tap away (unchanged rule) re-proven
+- T · My Tests list stays fast with many attempts (paging)
+- U · Witcircle `results` feed unchanged / additive
+- V · Device check of result screens at 340 / 390 / 1440, light + dark
+- W · Full journey before / after
+- X · Before / after table + ADR
+- Y · Records
+
+## Phase 96 · Leaderboard and rank at scale
+- A · Read docs + code; before numbers (95.9 ms CPU, 16 reads + 7 writes per call)
+- B · Board design: precomputed per paper + key version (ADR)
+- C · Incremental update on each graded submit (no full recompute)
+- D · Snapshot per paper, served from cache, refreshed on a short timer
+- E · Viewer's own place computed cheaply (count above score)
+- F · Ties exactly as today (board_basis_iso54 rules)
+- G · Key-version switch rebuilds the board in the background
+- H · Class / cohort stats from the same snapshot
+- I · Compare-with-friend from the snapshot (same numbers as today)
+- J · Series day board after release only (unchanged rule)
+- K · Staff / test accounts never on boards (unchanged)
+- L · Board page size + paging for very large papers
+- M · Public-safe board fields only (no phone, no PIN)
+- N · Board consistency checker for the owner (snapshot vs truth)
+- O · Load: 10,000 board reads / min on the disposable DB, CPU per read
+- P · Load: boards during a submit storm
+- Q · Chaos: cache down → slower but correct board
+- R · Correctness: board_basis_iso54 17/17 + new snapshot suite
+- S · Witcircle `rank` feed unchanged / additive
+- T · Owner board screens unchanged words
+- U · Device check at 340 / 390 / 1440
+- V · Full journey before / after (place, Compare, class stats identical)
+- W · CAPACITY_10M leaderboard row re-measured
+- X · Before / after table + ADR
+- Y · Records
+
+## Phase 97 · Sign-in, session and public routes at scale
+- A · Read docs + code; before numbers (session check cost, sign-in cost)
+- B · Session check made cheap (signed token check before DB, cached revocation list)
+- C · PIN / phone sign-in storm limits (per phone, per address), calm copy
+- D · Sign-up storm on a live morning (rate limit + queue)
+- E · Brute-force guard on PIN (lockout rules unchanged or stricter, never lock real students out by address alone)
+- F · Owner sign-in hardening (rate limit, audit)
+- G · Public routes cache plan (catalogue, hubs, series days, guides) with safe max-age
+- H · Public JSON doors carry no personal data (scan)
+- I · Bot / scraper guard on public pages (rate limit, no student impact)
+- J · Health endpoint cheap; `/health` alias if the platform probe needs it
+- K · Request size limits re-checked (http_limits)
+- L · CORS fail-closed re-proven (deployment host, neetlive.ai, www)
+- M · Cookie flags (Secure, HttpOnly, SameSite) re-proven
+- N · Session expiry and sign-out everywhere unchanged
+- O · Load: 5,000 session checks / s on 4 workers
+- P · Load: 500 sign-ins / min
+- Q · Chaos: cache down → sign-in still works
+- R · Witcircle app sign-in doors unchanged (the app reads NeetLive like JeeLive)
+- S · Student journey sign-in → test → result before / after
+- T · Owner journey before / after
+- U · Device check of sign-in at 340 / 390 / 1440
+- V · Security self-review of auth paths (written findings, fixed or recorded)
+- W · CAPACITY_10M session + public rows re-measured
+- X · Before / after table + ADR
+- Y · Records
+
+## Phase 98 · Live-day operations (owner control room)
+- A · Read docs + code; list what the owner must see on a live day
+- B · Live dashboard: students in test now, starts / min, saves / min, submits / min
+- C · Error and slow-request counters per path (last 5 min)
+- D · Queue depths (grading, regrade, PDF)
+- E · Cache hit rates (pack, board, public)
+- F · Kill switches: pause new starts, pause PDFs, pause share pictures (each audited)
+- G · Degrade modes: analysis later, board later (students see calm copy)
+- H · Student status banner the owner can set (calm, Hinglish)
+- I · Pre-open checklist for a series day (packs warm, pictures OK, key hidden, times right)
+- J · Post-close checklist (all submitted, grading drained, release time set)
+- K · Extend-window tool for an incident (audited, per day)
+- L · Late-start policy unchanged, shown on the dashboard
+- M · Incident log with timeline
+- N · Runbook in plain Hinglish (what to press when)
+- O · Alerts the owner can read (email via Emergent-managed Resend, off by default)
+- P · Daily integrity check (attempts vs answers vs results)
+- Q · Backup status card (last backup time, from the platform where available)
+- R · Owner-only, students get 403 (proven)
+- S · Dashboard costs ≤ 1% of server CPU (measured)
+- T · Rehearsal of a TEST live day on the disposable DB with the dashboard open
+- U · Device check of owner screens at 390 / 1440
+- V · Hinglish owner labels reviewed
+- W · Full student journey unaffected
+- X · Ops record in memory
+- Y · Records
+
+## Phase 99 · Witcircle connection readiness
+- A · Read feed v1, inbound v1, handover; list gaps vs what Witcircle will need
+- B · App doors parity table: every JeeLive app door works on NeetLive for NEET (the Witcircle app can read NeetLive like JeeLive)
+- C · App doors for NEET 4 subjects / 720 / A–D verified one by one
+- D · Feed v1 freeze: contract version, change rules, deprecation rules
+- E · Sandbox mode: a TEST-only feed key + TEST data set Witcircle's team can try safely
+- F · Key rotation: two keys accepted during a switch-over, old one retired
+- G · Feed paging at scale (10M results rows): cursor stability proven
+- H · Feed rate limits + back-pressure for Witcircle's puller
+- I · Feed results / rank volumes measured on the disposable DB (bytes / day)
+- J · Push "something changed" pings (optional, off by default) to cut polling
+- K · Pictures via CDN hash URLs in the feed (ties to Phase 93)
+- L · Inbound relay: contract-change tolerance (unknown fields ignored, missing fields calm)
+- M · Inbound relay load: 1,000 rank calls / min through the breaker
+- N · Owner card: feed health, puller lag, last cursor
+- O · Data deletion: a deleted student's pseudonym gets a tombstone in the feed
+- P · Privacy re-scan of every feed and relay
+- Q · Handover pack v2 (sandbox steps, rotation steps, examples in Python + JS)
+- R · Stand-in Witcircle full + delta + rotation + deletion proof
+- S · JeeLive app doors unchanged on JeeLive
+- T · Feed / relay off states re-proven on preview
+- U · Witcircle connect-day checklist (what the owner pastes in the secure screen, what to press)
+- V · Real-connect pocket kept parked until Witcircle gives address, key, contract
+- W · Full student journey unaffected
+- X · APP_CONTRACT_NOTES + WITCIRCLE docs updated
+- Y · Records
+
+## Phase 100 · Scale infrastructure switch-over paths (owner accounts later)
+- A · Read CAPACITY_10M; list each infrastructure piece and its switch-over path
+- B · CDN: config shape, cache rules, purge-by-hash not needed, runbook
+- C · CDN switch-over test with a stand-in host (on / off / fallback)
+- D · Shared cache (Redis-type): adapter with in-process fallback, config by env
+- E · Shared cache stand-in proof (local Redis on the disposable box if available)
+- F · MongoDB: index review for every hot path
+- G · MongoDB: read-preference plan (replicas for public reads, primary for writes)
+- H · MongoDB: sharding / partition plan for attempts + answers (ADR, not applied)
+- I · MongoDB: connection-pool sizing per worker (measured)
+- J · Worker count + process model plan (ADR)
+- K · Queue backend adapter (in-DB queue today, managed queue later)
+- L · Object storage throughput measured for pictures
+- M · Env names list for each piece (names only, never values)
+- N · Health card per piece (connected / fallback)
+- O · Fallback when any piece is missing = today's behaviour exactly
+- P · Cost estimate per piece per live day (labelled estimate)
+- Q · Owner shopping list in plain words (what to buy, tier, why)
+- R · Switch-over runbook per piece
+- S · Roll-back runbook per piece
+- T · Proof: all pieces in fallback = today's numbers
+- U · Proof: stand-ins on = intended numbers
+- V · No secret in code or logs (scan)
+- W · Full student journey unaffected
+- X · CAPACITY_10M updated
+- Y · Records (real accounts parked as owner-pending)
+
+## Phase 101 · Measured load rehearsal (G11 closed)
+- A · Read every G11 record; rehearsal plan with targets
+- B · Load tool: realistic NEET live-day shape (starts, saves, submits, boards)
+- C · Load tool: device mix (slow 4G share, reloads, offline blips)
+- D · Disposable environment sized as large as this pod allows (recorded)
+- E · Rehearsal 1: 1,000 students full paper flow
+- F · Rehearsal 2: 5,000 students (or the pod ceiling), full flow
+- G · Rehearsal 3: storm-only (last-minute submits)
+- H · Chaos during rehearsal: worker kill, cache down, slow DB
+- I · Zero lost answers check over every rehearsal
+- J · Score identity check over every rehearsal
+- K · p50 / p95 / p99 for start, save, submit, result, board
+- L · CPU, memory, DB ops per student measured at load
+- M · Bottleneck found at the ceiling, named
+- N · Fixes for any bottleneck found (small pockets, re-run)
+- O · Extrapolation to 10M with stated assumptions (estimate label)
+- P · Gap list: what needs the owner's infrastructure to go further
+- Q · Live-day dashboard checked against the load tool's own numbers
+- R · Witcircle feed under load (puller running during rehearsal)
+- S · Public pages under load (crawler-style traffic)
+- T · Rehearsal repeatable by script
+- U · Honest capacity statement for the owner (measured vs estimate)
+- V · Full student journey after rehearsal
+- W · Guards + all suites
+- X · CAPACITY_10M final
+- Y · Records; G11 closed
+
+## Phase 102 · Content readiness and the owner's handbook
+- A · Read every content tool's owner summary; list every owner task
+- B · Owner handbook (Hinglish, plain): upload a mock, a PYQ, a chapter book
+- C · Handbook: answer keys, corrections, regrade
+- D · Handbook: series dates, release times, live day
+- E · Handbook: Score 650, High Chance, Matched, Misfire, Student Choice
+- F · Handbook: Guides, PYQ pages, Google switches
+- G · Handbook: Witcircle connect day
+- H · Content QA checker: a paper is publish-ready (180 = 45 × 4, A–D, key complete, pictures OK)
+- I · Content QA checker for chapter-wise sets (Student Choice pool ready)
+- J · Bulk publish safety (preview of what goes live)
+- K · First-real-paper dry run on a disposable DB with a TEST copy of an owner-style PDF
+- L · TEST fixture clean-up plan for production (nothing TEST ever shows)
+- M · Production "empty state" screens checked (no content yet = calm copy, no errors)
+- N · Super Admin home: "What to do next" list from real state
+- O · Owner search across Super Admin (find a paper / student fast)
+- P · Owner mobile view check of key Super Admin screens (390)
+- Q · Super Admin Hinglish labels reviewed word for word
+- R · Student empty-state screens checked at 340 / 390 / 1440
+- S · Student Choice tile + closed state re-proven (owner change)
+- T · Every owner switch listed with its default and where it lives
+- U · Handbook available inside Super Admin (read-only page)
+- V · Full owner journey: upload → check → publish → student sees → correct key → regrade
+- W · Full student journey
+- X · Handbook files in memory + Super Admin
+- Y · Records
+
+## Phase 103 · Final sweep (quality, safety, trust)
+- A · Read every gate record; build the parity table (JeeLive tool → NeetLive status)
+- B · Inherited failing suites `test_iter105` / `test_iter135` / `exam_pack_check`: fix or retire with written reason
+- C · Security self-review: auth, owner doors, uploads, storage, feed, relays (findings fixed or recorded)
+- D · Privacy review: what personal data is stored, where, for how long
+- E · Data deletion request flow re-proven (student delete / restore)
+- F · Backup + restore drill on a disposable DB (export → restore → identical)
+- G · Accessibility pass on student screens (labels, contrast, focus, tap targets)
+- H · Words sweep: no JEE / IIT / JoSAA / BITSAT / Maths / shift / AI on student screens
+- I · Brand sweep: logo, colours, teal glass limited, dark mode
+- J · Console-error sweep on every student and owner screen
+- K · 404 / empty / error states sweep
+- L · Every switch default re-proven (Off where decided)
+- M · Every TEST fixture removable by one command (proven)
+- N · Production config check list (env names, storage root, CORS, domain)
+- O · Dependency audit (known-vulnerable packages, no behaviour change)
+- P · Log hygiene: no PIN, key, signature, phone in logs (scan)
+- Q · Speed final: every path vs the start of G11
+- R · Page weight final vs Phase 92
+- S · Walk: every screen 340 / 390 / 1440, light + dark
+- T · Full e1 + guards + all iso suites green
+- U · JeeLive unchanged check (all JeeLive suites, same results)
+- V · Pending owner list reviewed, merged and in plain words
+- W · Independent full regression by the orchestrator's tester
+- X · Final parity + quality record
+- Y · Records
+
+## Phase 104 · Launch and handover (G12 closed)
+- A · Read every record; launch checklist
+- B · Owner saves to GitHub `neetlive` (steps in plain words)
+- C · Owner deploys (steps in plain words)
+- D · Read-only production check: health, storage root, CORS, sign-in page loads
+- E · Domain check: neetlive.ai + www resolve to Emergent, TLS valid
+- F · Canonical / sitemap / robots on the real domain
+- G · IndexNow key file on the real domain (only after the owner sets the key)
+- H · Production switches: all Off as decided, owner turns on what they want
+- I · Production has no TEST fixture visible
+- J · First owner sign-in on production (owner does it, steps given)
+- K · First real paper published by the owner (handbook), checked read-only
+- L · First real student test on production (owner does it), checked read-only
+- M · Live-day dashboard visible on production
+- N · Witcircle connect day (only if Witcircle has sent address, key, contract)
+- O · Search Console verified + sitemap submitted (owner)
+- P · JeeLive unchanged: production JeeLive untouched (read-only check where possible)
+- Q · Handover record: what exists, where, how to run every check
+- R · Handover: every owner switch and every owner task
+- S · Handover: open items with owners (platform, Witcircle, owner)
+- T · Handover: how to resume work (resume notes, suites, fixtures)
+- U · Final capacity statement (measured vs estimate)
+- V · Final changelog
+- W · Final independent smoke test on preview
+- X · G12 closed record
+- Y · Records; project closed

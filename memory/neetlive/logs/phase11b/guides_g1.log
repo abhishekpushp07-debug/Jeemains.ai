@@ -1,0 +1,61 @@
+START 16:06:02: bash tests/runners/guides_g1.sh
+
+===== bridge_g1.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_d98efa3d
+dropped tejas_isolated_book170_d98efa3d
+
+===== guides_g1.log =====
+PASS mob: /guides lists the 2 published guides (not the draft)
+PASS mob: /guides H1 + title
+FAIL mob: /guides canonical  -> https://neet-live-ai--0nm0jzod.preview.emergentagent.com/guides
+PASS mob: card opens the article
+PASS mob: article H1
+PASS mob: body: h2, list, bold, link; <script> shown as text
+FAIL mob: article title, description, canonical, indexable  -> {'t': 'TEST Where your mock score leaks | JEELIVE.AI', 'd': 'First paragraph with bold words and PYQ papers.', 'c': 'https://neet-live-ai--0nm0jzod.preview.emergentagent.com/guides/test-mock-score-leak', 'r': ''}
+PASS mob: practice links back to the free mocks
+PASS mob: "more guides" links the other one
+PASS mob article: no horizontal overflow
+PASS mob: signed out, a draft is "not found" and noindex
+PASS mob: unknown slug -> not found with a way back
+PASS mob: signed out: no page errors
+mob anon bad [(404, '/guides/test-draft-guide'), (404, '/guides/test-draft-guide'), (404, '/guides/no-such-guide-here'), (404, '/guides/no-such-guide-here')]
+PASS mob: owner previews the draft (banner, noindex)
+PASS mob: desk counts 2 published · 1 draft
+PASS mob: a bad paste explains itself and keeps the text
+PASS mob: pasted article saves as a draft
+PASS mob: Publish turns it live
+PASS mob desk: no horizontal overflow
+PASS mob: the new guide is on /guides
+PASS mob: hide removes it from the desk
+PASS mob: owner: no page errors
+mob owner bad [(404, '/guides/test-draft-guide'), (404, '/guides/test-draft-guide'), (422, '/admin/guides')]
+PASS desk: /guides lists the 2 published guides (not the draft)
+PASS desk: /guides H1 + title
+FAIL desk: /guides canonical  -> https://neet-live-ai--0nm0jzod.preview.emergentagent.com/guides
+PASS desk: card opens the article
+PASS desk: article H1
+PASS desk: body: h2, list, bold, link; <script> shown as text
+FAIL desk: article title, description, canonical, indexable  -> {'t': 'TEST Where your mock score leaks | JEELIVE.AI', 'd': 'First paragraph with bold words and PYQ papers.', 'c': 'https://neet-live-ai--0nm0jzod.preview.emergentagent.com/guides/test-mock-score-leak', 'r': ''}
+PASS desk: practice links back to the free mocks
+PASS desk: "more guides" links the other one
+PASS desk: signed out, a draft is "not found" and noindex
+PASS desk: unknown slug -> not found with a way back
+PASS desk: signed out: no page errors
+desk anon bad [(404, '/guides/test-draft-guide'), (404, '/guides/test-draft-guide'), (404, '/guides/no-such-guide-here'), (404, '/guides/no-such-guide-here')]
+PASS desk: owner previews the draft (banner, noindex)
+PASS desk: desk counts 2 published · 1 draft
+PASS desk: a bad paste explains itself and keeps the text
+PASS desk: pasted article saves as a draft
+PASS desk: Publish turns it live
+PASS desk: the new guide is on /guides
+PASS desk: hide removes it from the desk
+PASS desk: owner: no page errors
+desk owner bad [(404, '/guides/test-draft-guide'), (404, '/guides/test-draft-guide'), (422, '/admin/guides')]
+TOTAL PASS 36 FAIL 4
+UI exit 0
+UIDONE 16:06:47 bridge alive: no

@@ -1,0 +1,182 @@
+{
+ "where": "this preview pod: 16 vCPU shared, local MongoDB (one mongod), 4 uvicorn worker processes on 127.0.0.1, the load generator on the same pod; 200 TEST students, 50 requests in flight at most",
+ "workers": 4,
+ "students": 200,
+ "at_once": 50,
+ "saves_per_student": 20,
+ "paths": {
+  "signup": {
+   "requests": 200,
+   "ok": 200,
+   "codes": {
+    "200": 200
+   },
+   "rps_at_concurrency": 194.5,
+   "p50_ms": 228.0,
+   "p95_ms": 295.4,
+   "bytes_out_avg": 313,
+   "bytes_in_avg": 61,
+   "db_reads_per_req": 2.0,
+   "db_writes_per_req": 3.0,
+   "cpu_ms_per_req": 17.05
+  },
+  "session_check": {
+   "requests": 200,
+   "ok": 200,
+   "codes": {
+    "200": 200
+   },
+   "rps_at_concurrency": 227.0,
+   "p50_ms": 165.9,
+   "p95_ms": 417.8,
+   "bytes_out_avg": 313,
+   "bytes_in_avg": 0,
+   "db_reads_per_req": 2.0,
+   "db_writes_per_req": 1.0,
+   "cpu_ms_per_req": 2.65
+  },
+  "preflight": {
+   "requests": 200,
+   "ok": 200,
+   "codes": {
+    "200": 200
+   },
+   "rps_at_concurrency": 205.2,
+   "p50_ms": 173.5,
+   "p95_ms": 492.2,
+   "bytes_out_avg": 205,
+   "bytes_in_avg": 2,
+   "db_reads_per_req": 1.14,
+   "db_writes_per_req": 1.0,
+   "cpu_ms_per_req": 3.05
+  },
+  "start": {
+   "requests": 200,
+   "ok": 200,
+   "codes": {
+    "200": 200
+   },
+   "rps_at_concurrency": 203.9,
+   "p50_ms": 208.5,
+   "p95_ms": 335.2,
+   "bytes_out_avg": 76190,
+   "bytes_in_avg": 57,
+   "db_reads_per_req": 3.06,
+   "db_writes_per_req": 2.04,
+   "cpu_ms_per_req": 11.8
+  },
+  "paper_open": {
+   "requests": 200,
+   "ok": 200,
+   "codes": {
+    "200": 200
+   },
+   "rps_at_concurrency": 215.9,
+   "p50_ms": 171.2,
+   "p95_ms": 407.4,
+   "bytes_out_avg": 82670,
+   "bytes_in_avg": 0,
+   "db_reads_per_req": 1.02,
+   "db_writes_per_req": 0.0,
+   "cpu_ms_per_req": 11.5
+  },
+  "answer_save": {
+   "requests": 4000,
+   "ok": 4000,
+   "codes": {
+    "200": 4000
+   },
+   "rps_at_concurrency": 366.5,
+   "p50_ms": 98.5,
+   "p95_ms": 317.4,
+   "bytes_out_avg": 411,
+   "bytes_in_avg": 83,
+   "db_reads_per_req": 1.37,
+   "db_writes_per_req": 1.0,
+   "cpu_ms_per_req": 2.7
+  },
+  "submit_and_grade": {
+   "requests": 200,
+   "ok": 200,
+   "codes": {
+    "202": 200
+   },
+   "rps_at_concurrency": 264.0,
+   "p50_ms": 146.3,
+   "p95_ms": 328.5,
+   "bytes_out_avg": 314,
+   "bytes_in_avg": 16,
+   "db_reads_per_req": 6.21,
+   "db_writes_per_req": 4.4,
+   "cpu_ms_per_req": 9.1
+  },
+  "result": {
+   "requests": 200,
+   "ok": 200,
+   "codes": {
+    "200": 200
+   },
+   "rps_at_concurrency": 102.8,
+   "p50_ms": 438.9,
+   "p95_ms": 603.3,
+   "bytes_out_avg": 515055,
+   "bytes_in_avg": 0,
+   "db_reads_per_req": 4.97,
+   "db_writes_per_req": 0.0,
+   "cpu_ms_per_req": 32.2
+  },
+  "leaderboard": {
+   "requests": 200,
+   "ok": 199,
+   "codes": {
+    "200": 199,
+    "503": 1
+   },
+   "rps_at_concurrency": 36.4,
+   "p50_ms": 1276.2,
+   "p95_ms": 1712.7,
+   "bytes_out_avg": 179,
+   "bytes_in_avg": 0,
+   "db_reads_per_req": 15.95,
+   "db_writes_per_req": 7.0,
+   "cpu_ms_per_req": 95.9
+  },
+  "public_routes": {
+   "requests": 400,
+   "ok": 400,
+   "codes": {
+    "200": 400
+   },
+   "rps_at_concurrency": 198.3,
+   "p50_ms": 195.8,
+   "p95_ms": 497.2,
+   "bytes_out_avg": 571,
+   "bytes_in_avg": 0,
+   "db_reads_per_req": 2.03,
+   "db_writes_per_req": 1.0,
+   "cpu_ms_per_req": 3.65
+  }
+ },
+ "graded": 200,
+ "grading": {
+  "all_ready_after_s": 7.4,
+  "result_polls": 504,
+  "note": "grading runs in the workers as a background job after submit"
+ },
+ "worker_rss_mb": [
+  206.4,
+  206.7,
+  207.4,
+  209.1
+ ],
+ "pictures": {
+  "paper": "Mock 1",
+  "questions": 180,
+  "question_pictures": 1080,
+  "question_picture_bytes": 3128312,
+  "solution_pictures": 180,
+  "solution_picture_bytes": 747772,
+  "avg_picture_bytes": 3076
+ },
+ "measured_at": "2026-12-12 16:10 UTC"
+}

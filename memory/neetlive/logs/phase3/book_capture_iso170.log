@@ -1,0 +1,26 @@
+START 09:44:14: python -u tests/book_capture_iso170.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+dropped tejas_isolated_book170_3dc71247
+Traceback (most recent call last):
+  File "/app/backend/tests/book_capture_iso170.py", line 45, in <module>
+    asyncio.run(run())
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/backend/tests/book_capture_iso170.py", line 21, in run
+    raw = build_pdf(mocks); b = await upload(own, raw, 'TEST_QA170 Browser Book'); _, v = await complete(own, b['id'])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/backend/tests/book_publishing_iso170.py", line 89, in upload
+    assert r.status_code == 200, r.text
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: {"data":null,"error":{"code":"http_422","message":"Choose the exam and mock type this upload belongs to."},"meta":{"api_version":"1","request_id":"8473613a-928a-46c2-acbe-510803b5b999"}}

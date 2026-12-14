@@ -1,0 +1,53 @@
+START 09:55:46: python -u tests/phase2_adv_t1_278.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS setup: 150 offers
+PASS b anon 401, student/reviewer 403 on old-versions, undo, new-sheet (dry and real) and the list
+PASS b after refused calls nothing changed anywhere
+PASS a every stale/foreign list refused 409
+PASS a nothing written by refused lists (no version, no audit, records same)
+PASS a the same copy listed twice is the same list (accepted)
+PASS a unknown body field refused 422 (strict contract)
+PASS e split, before sheet: new copies (paper + Organic Mix) no level ("no_new_card"), old copy its old card, unchanged Q29 its card, unsplit Q28 Medium "differs"
+INFO OM1 tags before sheet: 404 {"data":null,"error":{"code":"http_404","message":"Is paper ke tags abhi nahi hain."},"meta":{"api_version":"1","request_id":"e0afb4c9-9183-4d0d-9273-af8fe7769c
+PASS e tags door: the split new question shows no tags (never the old card's words)
+INFO OLDCH tags: 200 {"data":{"updated_at":0,"questions":[{"question_id":"b39f0584-f071-55ac-bb45-44ec68c56245","tags":{"topic":"TEST old topic 27","concept":"TEST old concept 27"}},{"question_id":"7a2c3bce-4c26-52a2-ad28-0b87d424c8e2","tags":{"topic":"TEST old topic 29","concept":"TEST old concept 29"}},{"question_id":
+PASS h tags door never carries answers/options/solutions
+PASS h tags door for anon: not wider than for a student
+PASS h tags door Off: 404 "Is paper ke tags abhi nahi hain."
+PASS d dry run (151 rows incl. an unchanged Q29 row): 200 dry_run, writes nothing (no new_cards, no settings, no audit, no level mark, all collections same)
+INFO dry run says: Dry run theek: 151 rows sahi hain, 151 badlengi. 1 badle hue sawaalon ko inka level milega. 150 pate abhi "purana version" nahi maane gaye; wahan yeh tab lagega. Abhi kuch nahi badla; lagane ke liye "Lagao" dabaiye.
+INFO bad row Mock 0 422 {"data":null,"error":{"code":"http_422","message":"Sheet nahi lagi, kuch nahi badla. row 9: AITS ID aur Mock/Question alag hain."},"meta":{"api_version":"1","request_id":"d6f66efa-1b5a-43b1-bf36-1b7adb705941"}}
+INFO bad row Question text 422 {"data":null,"error":{"code":"http_422","message":"Sheet nahi lagi, kuch nahi badla. row 10: Score 0–100 ka poora number nahi. AITS ID aur Mock/Question alag hain."},"meta":{"api_version":"1","request_id":"1e6a2552-058d-4b40-aa63-
+INFO bad row Question 99 422 {"data":null,"error":{"code":"http_422","message":"Sheet nahi lagi, kuch nahi badla. row 11: Mock 1–50 aur Q 1–75 ke bahar."},"meta":{"api_version":"1","request_id":"53f3982c-b29e-4be5-b0da-4359ea88b306"}}
+INFO bad row AITS ID+Mock+Question blank 422 {"data":null,"error":{"code":"http_422","message":"Sheet nahi lagi, kuch nahi badla. row 12: AITS ID ka roop galat hai (jaise AITS-M01-Q01). AITS ID, Mock aur Question teeno khaali."},"meta":{"api_version":"1","request_id":"564507
+INFO bad row AITS ID bad form 422 {"data":null,"error":{"code":"http_422","message":"Sheet nahi lagi, kuch nahi badla. row 13: AITS ID ka roop galat hai (jaise AITS-M01-Q01)."},"meta":{"api_version":"1","request_id":"54255a84-41e5-44ac-8e86-1d04dd0a229a"}}
+INFO bad row Difficulty /100 = 150 422 {"data":null,"error":{"code":"http_422","message":"Sheet nahi lagi, kuch nahi badla. row 7: Score 0–100 ka poora number nahi."},"meta":{"api_version":"1","request_id":"a30099cd-9303-424c-b8bb-2060c524d9fd"}}
+INFO bad row Difficulty /100 = -5 422 {"data":null,"error":{"code":"http_422","message":"Sheet nahi lagi, kuch nahi badla. row 8: Score 0–100 ka poora number nahi."},"meta":{"api_version":"1","request_id":"75cbfcb6-4f31-40a5-9237-c3c701d1c51d"}}
+INFO bad row rating "Concept depth /100" = 150 422 {"data":null,"error":{"code":"http_422","message":"Sheet nahi lagi, kuch nahi badla. row 14: Score 0–100 ka poora number nahi. Difficulty ke chhe score mein se koi khaali hai."},"meta":{"api_version":"1","request_id":"f13dd737-651
+INFO bad row rating "Concept depth /100" blank 422 {"data":null,"error":{"code":"http_422","message":"Sheet nahi lagi, kuch nahi badla. row 15: Difficulty ke chhe score mein se koi khaali hai."},"meta":{"api_version":"1","request_id":"72774e3c-66ec-4fd5-9800-0482ee372fb8"}}
+PASS d one bad row (Mock 0, text Question, Q99, blank address, bad AITS ID, score out of 0-100 or blank): refused 422 (dry and real), nothing applied
+INFO only Mock or only Question blank (AITS ID still names the address): {'Mock': 422, 'Question': 422}
+PASS d >10 MB, .xls name, .csv, junk .xlsx, empty file: all 422 with words
+PASS d after bad files nothing applied
+PASS e "Lagao" 151 rows: 200
+PASS e after sheet: split address new copies NEW level, old copy still OLD level
+PASS e unchanged address Q29 keeps its old card even though the sheet has a row for it (score 50)
+PASS e an address not yet marked: neither copy takes the new sheet's level (still Medium "differs")
+PASS c undo: 200, record kept with off:true, address offered again
+PASS c undo unknown exam 404, unknown id 404
+PASS c after undo a stale list is still 409
+PASS c marking again works: one decision doc (off:false), levels back
+INFO mixed list -> 409 {"data":null,"error":{"code":"http_409","message":"Yeh list ab badal gayi hai (naya upload ya Draft). Page dobara kholiye."},"meta":{"api_version":"1","request_id":"592ef5bd-c03a-4804-b21d-90d5d3672c3
+PASS a mixed list (1 fresh + 1 stale): all or none, 409 and neither is marked (the owner opens the page again)
+PASS all remaining marked: 150 done
+INFO collections changed across mark/undo/sheet: ['tejas_audits', 'tejas_level_settings', 'tejas_matched_settings', 'tejas_operations', 'tejas_question_records']
+PASS f no paper, test, attempt, ledger, score, timer or frozen paper collection changed
+PASS f old chapter attempt/test frozen exactly
+PASS g started Student Choice paper keeps its questions (same doc)
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_39e8f6d7
+TOTAL 30 PASS 30 FAIL 0

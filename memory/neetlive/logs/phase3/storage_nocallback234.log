@@ -1,0 +1,13 @@
+START 10:13:56: python -u tests/storage_nocallback234.py
+Supabase returned one file (stuck; Supabase is not rested): Supabase did not save the file in one request (400): one request refused
+PASS no place kept, both big-file routes return the file: it is STUCK in this one call, with the code and the 15-minute step
+PASS ...Supabase is not rested for anyone and nothing was half-saved
+Supabase returned one file (file; Supabase is not rested): Supabase big-file upload stopped at 0 of 12583146 bytes (400).
+PASS a caller that DOES keep the place is unchanged: its first try waits as "this file only"
+Supabase miss (file waits): Supabase did not save the file in one request (503): one request refused
+PASS no place kept, but the last answer is Supabase's own fault (503): it WAITS for Supabase, it is not called stuck
+Supabase miss (file waits): Supabase bucket could not be made (503): Service Unavailable
+PASS Supabase itself away: it WAITS (not stuck) and Supabase is rested
+PASS piece route broken but the one-request route works: the file is saved exactly
+PASS healthy Supabase: saved by the piece route
+TOTAL 7 PASS 7 FAIL 0

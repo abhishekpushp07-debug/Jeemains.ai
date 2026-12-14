@@ -1,0 +1,47 @@
+START 09:59:52: python -u tests/shift_iso279.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A time: a part paper by the ratio (C M P C M P = 2x1.6 + 2x3.2 + 2x2.4 = 14.4 -> 15 min)
+PASS A time: a whole paper (75) 180; 74 Maths capped at 180; no subject known -> None (left as it is)
+PASS A start-up rule: the attempt papers take the ratio once (old time kept), a PYQ paper is not touched
+PASS A start-up rule: runs once only (a later time is never replaced)
+PASS B anon: 200, tile on, one row a shift (NTA over memory-based on 22 Jan s2), in date order
+PASS B anon row: set_id, source memory / official, count, of 75, minutes, maximum, title, updated_at (unix seconds)
+PASS B anon: no student state and no levels (switch Off, no sheet)
+PASS B anon: a PYQ Papers paper is never in it
+PASS B signed in, nothing taken: attempt null, attempt_count 0, latest_result_id null, first null; private
+PASS C paper page: test_kind "shift", its minutes
+PASS C attempt and result: test_kind "shift"; +4 each (6 right = 24)
+PASS C My Tests: the row says test_kind "shift" and kind=shift finds it
+PASS C signed in after two attempts: newest attempt (completed, result), count 2, latest result the newest
+PASS C first: the FIRST finished attempt is the ranked one (24 / 24), rank 1 of 2 once the class is counted
+PASS C first (another student): his own first attempt only, rank 2 of 2
+PASS C rank door: the first attempt "ready", n 2, you.rank 1 (24); the re-attempt shows the same board, you = the first attempt (24, not -1)
+PASS C a paper that left the list (NTA came): no new start, one sentence for the student
+PASS C an older attempt with kind "pyq" on this paper still has its home
+PASS D dry run: 200, levels from the six scores (else "Difficulty /100"), Q6 without a row counts Medium; nothing written
+PASS D one bad row or a bad file: 422, nothing applied (dry and real)
+PASS D the refusal names the row and says nothing changed
+PASS D only the owner, only a 2027 Jan Attempt paper
+PASS D "Lagao": the sheet is on the paper (5 rows), audited, a level mark moved
+PASS D Master row: the paper's level sheet in one line; a paper without one has none
+PASS D switch Off: the sheet is on, but the list still has no levels
+PASS D switch Off: the analysis is the students' results, as today (no card level)
+PASS E Level aur Tags: a "2027 Jan Attempt" row with its switch (Off), 2 Live papers, 1 without a sheet, 5 by the sheet, 1 Medium (no row)
+PASS E the owner's Medium list: Q6 of the paper, "no row"
+PASS E a student cannot press the switch
+PASS E switch On (audited)
+PASS E list: the paper with a sheet carries its 4 levels (sum = count), updated_at moved; the NTA paper without a sheet has none
+PASS E analysis: every question from the sheet (Q6 without a row: Medium), the same 4 counts as the list
+PASS E a paper without a sheet, switch On: its students' results as today
+PASS E a row whose subject is not the question's: that question Medium (lock shut), said in the dry run
+PASS E a new sheet replaces the old one (2 rows: the rest Medium)
+PASS F nothing a student holds changed: questions, paper version and time, and every attempt (answers, score, clock) the same
+PASS F switch Off again: no levels on the list
+PASS G type hidden by the owner: tile off, no papers
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_e1098fe9
+TOTAL 39 PASS 39 FAIL 0

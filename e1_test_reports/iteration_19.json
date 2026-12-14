@@ -1,0 +1,25 @@
+{
+  "iteration": 19,
+  "phase": "94",
+  "passed": 10,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "item": "PUT /answers/{qid} timing (own, localhost, 2 runs x 220 sequential samples on a fresh TEST attempt): p50 55.0 ms, p95 58.0-59.0 ms. The spread is tight and has one peak, so I couldn't reproduce the 'bimodal noise' the builder described. There is no pre-Phase-94 build to time against, so I can't confirm or rule out a +19% regression. The numbers do show no runaway tail. Suggestion: run the same interleaved A/B with the batch_save flag off and on."},
+    {"type": "note", "severity": "low", "item": "Writes fell only 9% (measured old 160.6 -> new 146.5 writes per paper; DB operations -54%). The CAPACITY_10M honest note matches this. The 60% target is deferred to Phase 100."}
+  ],
+  "checks": [
+    {"criterion": "JRN-446 compatibility", "name": "test_tscheck_p94_batch.py::test_compat_no_header_404_and_put_keys", "lane": "backend", "status": "passed", "evidence": "POST /answers/batch without X-NL-Batch -> 404; PUT /answers/{qid} -> 200, reply keys inside {accepted, server_now, current_revision, duplicate, command_state, deadline}"},
+    {"criterion": "JRN-447/448 batching + idempotency + ordering; JRN-455/456 owner audit", "name": "test_tscheck_p94_batch.py::test_batch_idempotent_ordering_and_audit", "lane": "backend", "status": "passed", "evidence": "batch with Q1 rev2 A + rev1 C -> 200; same batch again -> 200 duplicate:true; later Q1 rev1 D ignored; owner POST /api/owner/answer-audit -> 200 differences:0; student -> 401/403. Builder answer_batch_iso94: TOTAL 30 PASS 30"},
+    {"criterion": "JRN-455/456 own PUT timing", "name": "test_tscheck_p94_batch.py::test_put_timing", "lane": "backend", "status": "passed", "evidence": "PUT n=220 p50=55.0ms p95=58.0ms; rerun p50=55.0ms p95=59.0ms"},
+    {"criterion": "JRN-447/449/452 browser batching, reload, fast submit (390 px, preview)", "name": "p94-batch-save-reload-submit", "lane": "browser", "status": "passed", "evidence": "fresh TEST student 6000029426: 8 answer events -> 6 POST /answers/batch, all with X-NL-Batch:1, 0 PUTs; indicator 'All responses saved'; answered Q7 and reloaded at once -> physics 7/45 kept; answered Q8 and submitted at once -> 'Your score 32 / 720' (8 correct); no 5xx or page errors"},
+    {"criterion": "JRN-449/450/451/452 device scenarios", "name": "scripts/neetlive/p94_device.py", "lane": "backend", "status": "passed", "evidence": "6 scenarios, 0 problems; S4 first retry 24.2 s after a 503 with Retry-After, all 6 arrived; S5 116 ms from key to submit, graded 5; S6 timer end, 3 unsent graded"},
+    {"criterion": "JRN-453 chaos", "name": "tests/chaos_iso94.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 4 PASS 4: kill/drop/offline_refresh/stepdown, 0 answers lost of 36000, 0 score mismatches"},
+    {"criterion": "JRN-454 grading identity", "name": "tests/replay_iso94.py 200 (seed 1000)", "lane": "backend", "status": "passed", "evidence": "200 streams score_differences 0, final_answer_differences 0; writes/paper 160.6 -> 146.5 (-9%), reads 160.6 -> 1.0, DB operations -54%; TOTAL 5 PASS 5"},
+    {"criterion": "JRN-457 regression e1_tests", "name": "e1_tests (-k 'not lifecycle')", "lane": "backend", "status": "passed", "evidence": "74 passed in 32.9s (includes the 3 new p94 tests); iso_tscheck_g9 signed 16/16 and inbound 10/10"},
+    {"criterion": "JRN-457 Witcircle regression", "name": "tests/witcircle_feed_iso83.py + witcircle_inbound_iso84.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 42 PASS 42; TOTAL 31 PASS 31"},
+    {"criterion": "JRN-457 Student Choice tile still 'jaldi khulega'", "name": "p93-choice-tile-closed", "lane": "browser", "status": "passed", "evidence": "re-ran the saved check: PASSED"}
+  ],
+  "notes": "Offline 60 s (JRN-450) is covered by the builder's device test only; I did not repeat it in the browser. The full-journey PDF/analysis steps are not in my new check; they are covered by the existing neet-paper-journey check, which I didn't re-run so the 9000054055 fixture stays untouched. Fixtures: only fresh TEST students (60000xxxxx, marked test) and their own attempts."
+}

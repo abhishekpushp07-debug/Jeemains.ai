@@ -1,0 +1,58 @@
+START 10:15:30: python -u tests/book_publishing_rules_iso170.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+10-mock processed 10.4s pages=31 states=['published', 'published', 'published', 'published', 'published', 'published', 'published', 'published', 'published', 'published']
+PASS 10 mocks detected
+PASS 10 clean mocks all publish (per-mock layout)
+PASS repair published Mock 2 page immutable 409
+PASS repeated Q1 across mocks distinct ids/sets
+PASS 10-mock keys preserved
+50-mock processed 46.8s pages=151 state=published msg=Clean mocks are isolated from held content. Review the book map and Attention Needed queue detected=50 published=50
+PASS 50-mock book structure detected (50)
+PASS 50 clean mocks ALL auto-publish (short native key pages)
+51-mock processed 47.4s pages=154 state=published msg=Clean mocks are isolated from held content. Review the book map and Attention Needed queue detected=51 published=51
+PASS 51-mock book now ALLOWED (171: no mock cap), all 51 published
+SCAN 1 {"Mock 1": ["published", []], "Mock 2": ["held", ["Unmapped pages in or beside this mock\u2019s source ranges need review: 7"]]}
+PASS scanned page counted
+PASS scanned page in Mock 2 does not hold clean Mock 1
+PASS no automatic paid AI for scanned page
+PASS reading allowance 200
+PASS reading used exactly 1 mocked call, page AI-proposed
+PASS reused approval id for different work 409
+PASS restart of running allowance -> failed, no extra call
+PASS pause_mock withdraws set
+PASS control without reason 422
+RULES {"Mock 1": ["held", ["Confirm printed examination rules, count, duration, marking and solution coverage."]], "Mock 2": ["held", ["Page 6: Answer visible near Q1; separate it from the question crop.", "Page 6, Q1: answer or solution visible in question region."]], "Mock 3": ["held", ["Confirm printed examination rules, count, duration, marking and solution coverage."]]}
+PASS optional "attempt any" instruction held
+PASS answer visible in question crop held
+PASS missing printed rules held
+PASS rule evidence page outside book 422
+PASS bitsat_bonus on Custom/3q accepted then held
+PASS unsupported bonus held with message
+PASS custom section-scoring rules 200
+Mock3 after rules published []
+PASS Mock 3 publishes after rule clarification
+PASS per-section scoring copied to questions
+PASS Custom exam retained
+PASS shared passage repair saved
+PASS shared passage exposing key held
+PASS question overlapping key region held
+sched state scheduled []
+PASS future schedule => scheduled (not visible yet)
+PASS student cannot see before release
+PASS student sees after release
+missed held True ['Missed scheduled release. Choose a new release decision; it will not launch late automatically.']
+PASS missed release held, not launched late
+PASS release_now publishes missed mock
+PASS competitive missed window release_now 409
+PASS competitive mock scheduled
+PASS competitive preflight in window 200
+PASS competitive start in window
+PASS key crop embargoed until competition end
+comp results 200 {"data":{"id":"33cb2277-c883-5484-98a0-a2f580097032","title":"Mock 1","status":"embargoed","release_at":1796823165.996,"receipt":"33cb2277-c883-5484-98a0-a2f580
+PASS results do not reveal key before close
+dropped tejas_isolated_book170_6be537cf
+TOTAL 41 PASS 41 FAIL 0

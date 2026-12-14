@@ -1,0 +1,66 @@
+START 09:49:55: python -u tests/choice_shuffle_adv_t1_270.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS take(): n unique from the pool, new ones first (200 random sizes)
+PASS weighted(): all asked = all, none twice
+PASS take(): zero asked -> nothing
+PASS no session -> 401
+PASS both Off: shuffle -> 409 CLOSED
+PASS owner: all switches on
+PASS other exam -> 422 NO_EXAM
+PASS exam letter case strict -> 422
+PASS exam over 40 chars -> 422
+PASS mode "Shuffle" -> 409 CLOSED (unknown mode is closed)
+PASS mode "SHUFFLE" -> 409 CLOSED (unknown mode is closed)
+PASS mode "shuffled" -> 409 CLOSED (unknown mode is closed)
+PASS mode "random2" -> 409 CLOSED (unknown mode is closed)
+PASS mode "" -> 409 CLOSED (unknown mode is closed)
+PASS mode > 20 chars -> 422
+PASS request_key 7 chars -> 422 BAD_KEY
+PASS request_key with space -> 422 BAD_KEY
+PASS request_key special char -> 422 BAD_KEY
+PASS request_key > 100 chars -> 422 (Pydantic max=200 lets 101 in, KEY regex rejects)
+PASS request_key > 200 chars -> 422 (Pydantic)
+PASS request_key [A-Za-z0-9_-] passes
+PASS same key second time: same paper, no extra slot
+PASS big body is actually > 48 KB
+PASS body > 48 KB -> 413
+PASS chapter id > 200 chars -> 422 (strict)
+PASS >100 chapter ids in a subject -> 422
+PASS 100 dupes (all TEST_P1) -> paper made
+PASS strict: counts as list -> 422
+PASS strict: counts as null -> 422
+PASS strict: chapters as null -> 422
+PASS strict: extra body key -> 422
+PASS strict: more as list of strings -> 422
+PASS strict: more inner as string -> 422
+PASS strict: counts.Physics huge float -> 422
+PASS strict: chapters.Physics as string -> 422
+PASS strict: Subject key lowercase -> 422
+PASS raw Infinity in body -> 400
+PASS refused asks do not use a daily slot
+PASS 12 racing requests one key -> exactly one paper
+PASS DB: only one paper doc for the racing key
+PASS shuffle note on paper: fresh <= asked
+PASS shuffle note holds chapters per subject
+PASS draw(): all-marked == plain random, 10 unique from P1/P2
+PASS draw(): more id not in ticked chapters -> plain random on ticked
+PASS weightage: n=2 -> n unique questions from P1 and P2
+PASS weightage: n=3 -> n unique questions from P1 and P2
+PASS weightage: n=4 -> n unique questions from P1 and P2
+PASS weightage: n=7 -> n unique questions from P1 and P2
+PASS weightage: n=9 -> n unique questions from P1 and P2
+PASS weightage: n=11 -> n unique questions from P1 and P2
+PASS weightage: n=16 -> n unique questions from P1 and P2
+PASS pick with empty question_ids -> 422 NONE_PICKED
+PASS shuffle_more Off: "more" ignored, paper still made
+PASS shuffle Off: shuffle -> 409 CLOSED
+PASS shuffle Off: random still 200
+PASS door A: shuffle Off removes shuffle word
+PASS door A: shuffle On alone adds shuffle, not shuffle_more
+PASS door A: both switches on -> both words
+PASS no real DB handle touched
+TOTAL 59 PASS 59 FAIL 0

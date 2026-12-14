@@ -1,0 +1,31 @@
+START 10:13:58: python -u tests/book_reader_regressions178.py
+PASS answer key heading page classified as answer_key
+PASS 15 key cells bound to Mock 26
+PASS context role is key after the key page
+PASS sentence-ending 'answer.' does not switch solutions to keys
+PASS both Question 74 and 75 solutions found
+PASS numbered steps and Q-symbols on a solution page are not new solutions
+PASS long solution stays open for the next page
+PASS no review issue for a plain solution continuation
+PASS 'Q2 = 1' is not a question heading
+PASS 'q2/q1) for' is not a question heading
+PASS 'Q10' symbol is not a question heading
+PASS 'Q. 2.2 g of Q' (a decimal after a symbol) is not a question heading
+PASS 'Question 10' is a heading
+PASS 'Q10.' is a heading
+PASS formula '5)', wrapped '3. Find…' and stray '511.' are not questions
+PASS row-wise two-column options A,C,B,D read as one A-D set
+PASS no review issues on a clean page
+PASS 3x3 matrix with TeX bracket pieces stays inside its own question crop
+PASS stacked 2x2 matrix on the first line stays inside its own question crop
+PASS raised root sign above the anchor row is inside Q98, no crossing issue
+PASS 'Q1. (B)' key lines keep their printed answers
+PASS 'could then answer / a different' is not a printed key
+PASS 'The correct option is' followed by option list is not a key
+PASS 'Answer: (b) and (d).' statement letters are not option keys
+PASS 'Answer: (B)' on one line is a printed key
+PASS options labelled (1)/(2) inside A-D options stay A-D
+PASS numerical-section match list (A)–(E) is an integer question, not MCQ
+PASS a sentence starting 'Physics agrees: …' is not a subject heading
+PASS passage printed above a new subject heading belongs to that subject
+TOTAL 29 PASS 29 FAIL 0

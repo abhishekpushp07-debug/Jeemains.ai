@@ -1,0 +1,64 @@
+START 09:50:47: python -u tests/hc_chapters319.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_c1a10d93 leftover []
+PASS no customer DB handles remain
+PASS rule: case and extra spaces are one chapter
+PASS rule: empty and made-up chapters are "Chapter nahi diya"
+PASS near: "Rotational Motion" / "Rotation Motion"
+PASS near: "Ray-Optics" / "Ray Optics" and "&" / "and"
+PASS not near: "Alkanes" / "Alkenes", "Parabola" / "Hyperbola", "Electrostatics" / "Magnetostatics"
+PASS near: a one-letter / digit word that is the meaning is never warned (p/s block, d and f / p block, 1D/2D, I/II)
+PASS near: same words in another order warned
+PASS similar(): pairs by shown names
+PASS student signup (isolated)
+PASS card: 200 with the subject
+PASS card: the unshown question is not counted (13 of 14)
+PASS card: 4 spellings of Ray Optics are one chapter, MCQ 3 + Numerical 1, its most used spelling shown
+PASS card: "Chapter nahi diya" = 2 empty + 1 "Physics" (MCQ 2, Numerical 1)
+PASS card: a chapter-wise PDF's own name counts for its 2 questions
+PASS card: "Rotational Motion" / "Rotation Motion" warned as near names, not merged
+PASS card: built once per list revision (a write outside a list change is not seen yet)
+PASS card: after a list change it is built again
+PASS card: an empty subject has no chapters
+PASS card: an unknown subject is 404
+PASS download: an .xlsx with its file name, nothing written
+PASS download: columns id, number, chapter, tag, score
+PASS download: every listed question in list order with its id and number
+PASS download: chapter as stored, a chapter-wise PDF's name for its empty ones, the made-up one as it is
+PASS download: a chapter starting with "=" stays words, never a formula
+PASS download: owner only (student 401/403)
+PASS download matches the card: a made-up name on a chapter-wise PDF question shows the PDF's name
+PASS round trip: the downloaded sheet sent back unedited -> 0 changes
+PASS round trip Lagao: no old row gets the PDF's name or a tidied spelling (stored chapters as they were)
+PASS upload: id goes first (wrong number ignored); the 2 empty-chapter rows of the download left out and counted
+PASS upload: a row of a question taken off since is left out (not an error), counted
+PASS upload Lagao: applied by id
+PASS upload Lagao: the list as applied is remembered
+PASS number-only sheet, list unchanged since the last sheet: no warning
+PASS number-only sheet after the list changed: warning with the moved count (1 of 2)
+PASS the owner can still press Lagao after the warning (warning in the message)
+PASS a row with a tag but no chapter is still an error (422), the left-out count said too
+PASS upload with an old page: 409, nothing written
+PASS number-only sheet, no sheet applied yet but a question left: a careful warning
+PASS switch: never saved by the owner = "Sab students" (owner's decision, 4 Dec)
+PASS switch: old page 409
+PASS switch: only off / test / all (422)
+PASS switch: owner only (student 401/403)
+PASS never saved: a plain student gets chapter-wise
+PASS the owner saves Off: his choice wins
+PASS switch Off: nobody gets chapter-wise
+PASS switch: "Sirf test account" saved, page says so, audited
+PASS switch test: a plain student does not get it
+PASS switch test: "Test account" alone (no Aage ke AITS) does not get it
+PASS switch test: the owner's test account (both marks) gets it
+PASS switch all: every student gets it
+PASS switch back Off: nobody, at once
+PASS new join from a chapter-wise PDF's test: its questions keep the chapter's name
+PASS "Saare tests list mein jodo" from a chapter-wise PDF: the chapter name too
+PASS student door 2 unchanged: an empty chapter still reads as before ('Physics'), keys the same
+PASS no real DB handle touched
+TOTAL 56 PASS 56 FAIL 0

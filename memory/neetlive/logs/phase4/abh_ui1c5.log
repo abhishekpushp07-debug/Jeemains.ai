@@ -1,0 +1,161 @@
+START 10:41:01: bash tests/runners/abh_ui1c5.sh
+
+===== bridge1c5.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_db5ed23d
+
+===== ui1c5.log =====
+PASS desk: Yaad: what is left to read and its finish (Baaki: 9 card · ~9 AI calls sirf padhne ke (shift milaane ke)
+PASS desk: Yaad: per section "AITS se 1"
+PASS desk: Yaad: its own daily AI limit (600)
+PASS desk yaad: no horizontal overflow
+PASS desk: Abhyaas: the finished run is listed
+PASS desk: before it starts: the AI calls are shown (lagbhag 9–21 AI calls)
+PASS desk: "Abhyaas chalao" is ready
+PASS desk abhyaas list: no horizontal overflow
+PASS desk: the new run appears
+PASS desk: ... and finishes (its calls and time shown)
+PASS desk: the result: five checks
+PASS desk: ... each question with its nearest matches
+PASS desk: ... time and AI calls, kept apart (Poora · 3/3 jaanche · 8 AI calls · 0 sec · aaj ke Yaad se, is shift ke)
+PASS desk: ... no Publish button on it
+PASS desk abhyaas result: no horizontal overflow
+PASS desk: "Abhyaas hatao" hides it from the list
+PASS desk: "Chhupe hue bhi dikhao" shows it, marked
+PASS desk: "Wapas lo" brings it back
+PASS desk: no failed calls or page errors
+PASS m390: Yaad: what is left to read and its finish (Baaki: 9 card · ~9 AI calls sirf padhne ke (shift milaane ke)
+PASS m390: Yaad: per section "AITS se 1"
+PASS m390: Yaad: its own daily AI limit (600)
+PASS m390 yaad: no horizontal overflow
+PASS m390: Abhyaas: the finished run is listed
+PASS m390: before it starts: the AI calls are shown (lagbhag 9–21 AI calls)
+PASS m390: "Abhyaas chalao" is ready
+PASS m390 abhyaas list: no horizontal overflow
+PASS m390: the result: five checks
+PASS m390: ... each question with its nearest matches
+… (201 lines cut) …
+PASS iphone: ✕ closes it
+PASS iphone: stays closed on the same visit
+PASS iphone logo clicked on the homepage: not there before 5 s
+PASS iphone logo clicked on the homepage: appears about 5 s after the homepage opens
+PASS iphone: not on other pages
+PASS iphone homepage opened again: not there before 5 s
+PASS iphone homepage opened again: appears about 5 s after the homepage opens
+PASS iphone after a reload: not there before 5 s
+PASS iphone after a reload: appears about 5 s after the homepage opens
+PASS iphone: a tap elsewhere (theme button) closes it
+PASS iphone: ...and that tap still does its job (theme changed)
+PASS iphone: stays closed after being ignored on this visit
+PASS iphone: no page errors
+PASS iphone_se: not there before 5 s
+PASS iphone_se: appears about 5 s after the homepage opens
+PASS iphone_se: signin-pop-title visible inside the card
+PASS iphone_se: signin-pop-phone visible inside the card
+PASS iphone_se: signin-pop-pin visible inside the card
+PASS iphone_se: signin-pop-submit visible inside the card
+PASS iphone_se: signin-pop-forgot visible inside the card
+PASS iphone_se: signin-pop-signup visible inside the card
+PASS iphone_se: signin-pop-privacy visible inside the card
+PASS iphone_se: signin-pop-close visible inside the card
+PASS iphone_se: Sign up opens /signup, Forgot PIN /forgot-pin
+PASS iphone_se: a sheet from the bottom, full width, fits the screen
+PASS iphone_se: no sideways scroll
+PASS iphone_se: inputs 16 px or more (iPhone does not zoom)
+PASS iphone_se: the note and the helper line 11 px or more
+PASS iphone_se: the pop-up does not take the keyboard focus
+PASS iphone_se: opaque card
+PASS iphone_se: the page behind still scrolls, the card stays
+PASS iphone_se: ✕ closes it
+PASS iphone_se: stays closed on the same visit
+PASS iphone_se logo clicked on the homepage: not there before 5 s
+PASS iphone_se logo clicked on the homepage: appears about 5 s after the homepage opens
+PASS iphone_se: not on other pages
+PASS iphone_se homepage opened again: not there before 5 s
+PASS iphone_se homepage opened again: appears about 5 s after the homepage opens
+PASS iphone_se after a reload: not there before 5 s
+PASS iphone_se after a reload: appears about 5 s after the homepage opens
+PASS iphone_se: a tap elsewhere (theme button) closes it
+PASS iphone_se: ...and that tap still does its job (theme changed)
+PASS iphone_se: stays closed after being ignored on this visit
+PASS iphone_se: no page errors
+PASS laptop sign-in: not there before 5 s
+PASS laptop sign-in: appears about 5 s after the homepage opens
+PASS laptop: a wrong PIN shows the sign-in message inside the card
+PASS laptop: the card stays open after a wrong PIN
+PASS laptop: signing in in the card opens Home, signed in
+PASS laptop: the card is gone once signed in
+PASS laptop: signed in, no pop-up on the homepage
+PASS laptop after signing out on the homepage itself: not there before 5 s
+PASS laptop after signing out on the homepage itself: appears about 5 s after the homepage opens
+PASS laptop: Sign up opens the sign-up page
+PASS laptop: no pop-up on the sign-up page
+PASS laptop sign-in: no page errors
+PASS iphone sign-in: not there before 5 s
+PASS iphone sign-in: appears about 5 s after the homepage opens
+PASS iphone: signing in in the card opens Home, signed in
+PASS iphone: the card is gone once signed in
+PASS iphone: signed in, no pop-up on the homepage
+PASS iphone after signing out on the homepage itself: not there before 5 s
+PASS iphone after signing out on the homepage itself: appears about 5 s after the homepage opens
+PASS iphone: Sign up opens the sign-up page
+PASS iphone: no pop-up on the sign-up page
+PASS iphone sign-in: no page errors
+PASS ipad_new sign-in: not there before 5 s
+PASS ipad_new sign-in: appears about 5 s after the homepage opens
+PASS ipad_new: signing in in the card opens Home, signed in
+PASS ipad_new: the card is gone once signed in
+PASS ipad_new: signed in, no pop-up on the homepage
+PASS ipad_new after signing out on the homepage itself: not there before 5 s
+PASS ipad_new after signing out on the homepage itself: appears about 5 s after the homepage opens
+PASS ipad_new: Sign up opens the sign-up page
+PASS ipad_new: no pop-up on the sign-up page
+PASS ipad_new sign-in: no page errors
+PASS laptop signed out on /home: not there before 5 s
+PASS laptop signed out on /home: appears about 5 s after the homepage opens
+PASS laptop signed out on /home: no page errors
+PASS iphone signed out on /home: not there before 5 s
+PASS iphone signed out on /home: appears about 5 s after the homepage opens
+PASS iphone signed out on /home: no page errors
+PASS mac signed out on /home: not there before 5 s
+PASS mac signed out on /home: appears about 5 s after the homepage opens
+PASS mac signed out on /home: no page errors
+PASS laptop: Log in before 5 s -> login page, no pop-up there
+PASS laptop forgot: not there before 5 s
+PASS laptop forgot: appears about 5 s after the homepage opens
+PASS laptop: Forgot PIN opens the new-PIN page
+PASS laptop dark: not there before 5 s
+PASS laptop dark: appears about 5 s after the homepage opens
+PASS laptop dark: opaque card
+PASS laptop other ways: no page errors
+PASS iphone switch On: not there before 5 s
+PASS iphone switch On: appears about 5 s after the homepage opens
+PASS iphone switch On: tapping the Play badge closes the sign-in card...
+PASS iphone switch On: ...and still opens the Apple card
+PASS iphone switch On: the sign-in card stays closed after it
+PASS iphone switch On: no page errors
+PASS android_phone: no sign-in pop-up
+PASS android_phone: no page errors
+PASS android_phone_side: no sign-in pop-up
+PASS android_phone_side: no page errors
+PASS android_tab: no sign-in pop-up
+PASS android_tab: no page errors
+PASS android_phone switch On: no sign-in pop-up
+PASS android_phone switch On: the Android glimpse Home, as before
+PASS android_phone switch On: no page errors
+PASS android_tab switch On: no sign-in pop-up
+PASS android_tab switch On: the Android glimpse Home, as before
+PASS android_tab switch On: no page errors
+PASS bot: no sign-in pop-up
+PASS bot: no page errors
+PASS laptop signed in: no sign-in pop-up
+PASS laptop signed in: no page errors
+PASS iphone signed in: no sign-in pop-up
+PASS iphone signed in: no page errors
+TOTAL 295 PASS 295 FAIL 0
+UI exit 0
+UIDONE 10:41:00 bridge alive: no dropped tejas_isolated_book170_4e82193f

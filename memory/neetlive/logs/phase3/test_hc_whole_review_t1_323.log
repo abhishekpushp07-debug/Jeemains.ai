@@ -1,0 +1,18 @@
+START 10:06:27: python -m pytest -q -p no:cacheprovider -n0 tests/test_hc_whole_review_t1_323.py
+
+==================================== ERRORS ====================================
+____________ ERROR collecting tests/test_hc_whole_review_t1_323.py _____________
+tests/test_hc_whole_review_t1_323.py:8: in <module>
+    from tejas import hc_ai_read as R
+tejas/hc_ai_read.py:15: in <module>
+    from .db import db
+tejas/db.py:10: in <module>
+    os.environ["MONGO_URL"], maxPoolSize=DB_POOL, minPoolSize=0,
+    ^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:679: in __getitem__
+    ???
+E   KeyError: 'MONGO_URL'
+=========================== short test summary info ============================
+ERROR tests/test_hc_whole_review_t1_323.py - KeyError: 'MONGO_URL'
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.46s

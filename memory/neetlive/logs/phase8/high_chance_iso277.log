@@ -1,0 +1,143 @@
+START 13:51:58: python -u tests/high_chance_iso277.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS door 1 as it starts: every subject closed, count 0, 75 top, the minutes
+PASS door 1: no session 401; another exam 404
+PASS door 2 as it starts: 404 with its sentence; a made-up subject 404
+PASS door 3 as it starts: 422 "Physics ke high chance sawaal abhi nahi khule hain."
+PASS owner page as it starts: revision 0, all closed and empty, no daily limit (owner, 30 Nov), level switch Off, no mock
+PASS owner page: a student 403, no session 401
+PASS open switch: an empty list cannot be opened (409, its sentence)
+PASS settings: an unused limit far outside any number (an old client's 0..50 is accepted and ignored), "true" or 1 for open, a subject missing: all 422
+PASS settings: a student 403
+PASS Level aur Tags: its own High chance row with a switch, Off as it starts, 0 questions
+PASS upload: high_chance must be Physics, Chemistry or Mathematics (422)
+PASS upload: a reviewer is refused (403)
+PASS Physics Excel upload accepted (202)
+PASS Chemistry PDF upload (questions + solutions with answer key) accepted (202)
+PASS Physics upload read by the real organiser: ready, 12 questions, no issues
+PASS Chemistry upload read by the real organiser: ready, 6 questions, no issues
+PASS Mathematics upload read by the real organiser: ready, 60 questions, no issues
+PASS the upload is marked high_chance Physics and made no test
+PASS High chance uploads are not in the Studio imports list
+PASS a High chance upload cannot be scheduled or put live as a test (409, its sentence)
+PASS owner page: the upload shows ready, 12 questions, 0 in the list
+PASS add: another subject's upload is refused (404)
+PASS add: an old page (stale revision) 409, nothing added
+PASS add: "12 sawaal Physics ki list mein jude."
+PASS add again: nothing twice ("0 sawaal ...")
+PASS add Chemistry: its questions join its list
+PASS add Mathematics: its questions join its list
+PASS owner list: Q 1..12 in upload order, key shown to the owner only (A / 5), source "upload · Qn"
+PASS audit: each add written
+PASS order: a list missing one or with one twice is refused (409)
+PASS order: the last question moved to the top (Q 1)
+PASS tags sheet refused (422), nothing changed: a number not in the list
+PASS tags sheet refused (422), nothing changed: a question twice
+PASS tags sheet refused (422), nothing changed: score 101
+PASS tags sheet refused (422), nothing changed: score in words
+PASS tags sheet refused (422), nothing changed: no chapter
+PASS tags sheet refused (422), nothing changed: no chapter column
+PASS tags sheet: a .csv or a file that is not a workbook is refused (422)
+PASS tags sheet: an old page (stale revision) 409, nothing changed
+PASS tags sheet dry run: 9 rows, 9 would change, the levels counted (Easy 2, Medium 2, Hard 2, Extremely hard 2, no score 1); nothing written, no new revision
+PASS tags sheet dry run: a bad sheet says what is wrong (422), as the real one would
+PASS tags sheet: "9 sawaal ke chapter, tag aur score lag gaye."
+PASS tags sheet: score 20 37 38 50 51 59 60 100 -> Easy Easy Medium Medium Hard Hard Extremely hard Extremely hard; no score = no level (Medium)
+PASS tags sheet: a question left out keeps what it had (its upload's chapter, no level)
+PASS tags sheet dry run of the same sheet again: 0 would change
+PASS Level aur Tags row: 78 questions, 8 with a level from the sheet, the rest "Medium" with the reason "Score nahi diya"
+PASS Level aur Tags: the owner's list of the "Medium" ones
+PASS Physics opened: door 1 says Physics open 12; Chemistry and Maths closed with their counts
+PASS door 2: 12 questions on 1 page, Q 1..12 in the owner's order
+PASS door 2: never options, answer or solution
+PASS door 2: chapter from the tags sheet, else the upload's; type mcq / integer; words shown
+PASS door 2: ids hc-phy-…, the same on a second read
+PASS door 2: page 2 404; no session 401
+PASS door 2: a closed subject 404 for a student; the owner still sees its list
+PASS random Physics 5: the same request_key twice = the same paper, one slot
+PASS the mock: test_kind high_chance, 5 Q, +4/-1/0, 12 minutes, 20 marks, title "High chance · Physics · 5 Q · <day>"
+PASS the mock holds copies: own UUID ids, numbered 1..5, its chapter as topic, no per-question scoring or AI solution, the list id kept
+PASS the mock: single-correct first, then numerical; not in the tests catalogue
+PASS door 3 refused: counts missing a subject (422, its sentence)
+PASS door 3 refused: all 0 (422, its sentence)
+PASS door 3 refused: a count in words (422, its sentence)
+PASS door 3 refused: true as a count (422, its sentence)
+PASS door 3 refused: a negative count (422, its sentence)
+PASS door 3 refused: 3.5 (422, its sentence)
+PASS door 3 refused: sum 76 (422, its sentence)
+PASS door 3 refused: a closed subject (422, its sentence)
+PASS door 3 refused: more than the list has (422, its sentence)
+PASS door 3 refused: pick: no id (422, its sentence)
+PASS door 3 refused: pick: an id twice (422, its sentence)
+PASS door 3 refused: pick: an id not in the list (422, its sentence)
+PASS door 3 refused: pick: 76 ids (422)
+PASS door 3 refused: pick: a closed subject (422, its sentence)
+PASS door 3 refused: pick: another subject (422, its sentence)
+PASS door 3 refused: a mode it does not know (422, its sentence)
+PASS door 3: another exam 422, a bad request_key 422, no session 401
+PASS refused asks used no slot
+PASS pick 3 (one numerical, two MCQ): exactly those, MCQ first in list order, ceil(7.2) = 8 minutes, mode pick
+PASS GET /api/my/sets: test_kind high_chance, "JEE Main · High chance mock", +4/-1/0
+PASS another student: my/sets 404, start 404
+PASS the catalogue never lists a High chance mock
+PASS no daily limit: the 6th High chance mock of the day is made
+PASS an old key still gives its own mock (no new one)
+PASS High chance keeps its own day count (Student Choice's untouched)
+PASS all three open: door 1 says so; no daily limit on the owner page
+PASS minutes P/C/M 1/1/1: 8 (the count never lowered), P then C then M
+PASS title with three subjects: "High chance · 3 Q · <day>"
+PASS minutes P/C/M 4/3/3: 24 (the count never lowered), P then C then M
+PASS minutes P/C/M 10/0/0: 24 (the count never lowered), P then C then M
+PASS minutes P/C/M 0/6/0: 10 (the count never lowered), P then C then M
+PASS minutes P/C/M 0/0/56: 180 (cut at 180, the count never lowered), P then C then M
+PASS minutes P/C/M 0/0/57: 180 (cut at 180, the count never lowered), P then C then M
+PASS minutes P/C/M 12/6/57: 180 (cut at 180, the count never lowered), P then C then M
+PASS minutes P/C/M 1/0/0: 3 (the count never lowered), P then C then M
+PASS Chemistry 7 of 6: "Chemistry ke high chance sawaal itne nahi hain. Ginti kam karo."
+PASS a mock made and never started counts nothing as seen
+PASS new first: the second Physics 6 has none of the first 6
+PASS all 12 had: never refused; the 6 had longest ago come first (the first mock's)
+PASS Physics 12 when all are had: all 12 once
+PASS seen: the started mocks' 12 questions
+PASS preflight: 200
+PASS start: test_kind high_chance, 5 questions, no key or solution sent
+PASS marks at once: 3 right, 1 wrong, 1 left = 11 / 20; test_kind high_chance on the result
+PASS no rank: "Is test par Rank nahi banta."
+PASS no leaderboard: no rows
+PASS no class or cohort entry for a High chance mock
+PASS My Tests kind=high_chance: its row, test_kind high_chance, never comparable
+PASS Dream College meter: never a full mock, even at 75 Q / 300
+PASS analysis opens; level switch Off: no question carries a card level
+PASS owner page says the level switch is On
+PASS level switch On: each question shows its tags-sheet level; no score = Medium
+PASS level switch Off again: as before
+PASS Misfire: the wrong and the left question of the mock come in, under their chapters
+PASS report a wrong question: accepted
+PASS AI solutions door answers for a High chance mock
+PASS take off: an old page 409
+PASS taken off: door 1 count 11, door 2 without it, the owner still sees it (no number, "Wapas lao")
+PASS taken off: a pick with it is refused (GONE); Physics 12 is now too many
+PASS a mock made before it was taken off keeps it and starts
+PASS take off again: nothing changes, no new revision
+PASS put back: at the end of the list (Q 12), count 12 again
+PASS take off: an id that is not a list question 404
+PASS take off: a student 403
+PASS audit: taken off and put back written
+PASS door 2 Chemistry lists 6 questions with 1 picture link(s) (one TEST picture added)
+PASS picture: https, opens with no cookie, an image, public cache, any origin
+PASS picture: a changed link 404; a made-up name 404
+PASS picture of a question taken off: 404
+PASS owner page numbers: 23 mocks today, 23 in all, 4 students
+PASS Student Choice's numbers leave High chance mocks out
+PASS Student Choice untouched: its door A still closed (404)
+PASS audit: settings saves written
+PASS no daily limit: 6 racing asks with 4 keys: exactly 4 mocks, one per key, counted 4
+PASS all closed again: door 1 closed, door 2 404, door 3 refused
+PASS a mock made earlier still opens when the subject is closed
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_6ec6f798
+TOTAL 135 PASS 135 FAIL 0

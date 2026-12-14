@@ -1,0 +1,52 @@
+START 12:54:19: bash tests/runners/rapid_ui.sh
+
+===== bridge260.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_923b92d7
+dropped tejas_isolated_book170_923b92d7
+
+===== ui260.log =====
+FAIL desk: the header's "Rapid Fire" mark is shown and is a link to the app's Google Play page (new tab, no "coming soon"); the bottom bar is not shown :: {'tag': 'A', 'href': None, 'target': None, 'rel': '', 'label': 'Rapid Fire', 'title': 'Rapid Fire · app on Google Play', 'role': None, 'text': 'RAPID FIRE'}
+PASS desk: the header is Home, Rank, My Tests, Mission, then the mark; the four before it still open inside the website
+FAIL desk: the header's mark is clicked: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+FAIL desk: Home's "rapid fire" item is a link to the app's Google Play page (new tab, no "coming soon"); the three items beside it still open My Tests :: ({'tag': 'A', 'href': None, 'target': None, 'rel': '', 'label': 'Rapid Fire', 'title': '', 'role': None, 'text': 'DUEL\nrapid fire'}, ['/profile?tab=progress', '/profile?tab=saved', '/profile?tab=completed'])
+FAIL desk: Home's "rapid fire" item is clicked: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+PASS desk Home: no horizontal overflow
+   failed calls: [] | console: []
+PASS desk: no page error (uncaught exception) during the walk
+FAIL phone: the bottom bar is Home, Rank, Rapid Fire, My Tests, Mission; Rapid Fire in the middle is a link to the app's Google Play page (new tab, no "coming soon"); the header mark is not shown :: ({'tag': 'A', 'href': None, 'target': None, 'rel': '', 'label': 'Rapid Fire', 'title': 'Rapid Fire · app on Google Play', 'role': None, 'text': 'QUIZ'}, ['A:bottom-tab-home', 'A:bottom-tab-rank', 'A:bottom-tab-rapid-fire', 'A:bottom-tab-my-tests', 'A:bottom-tab-mission'])
+FAIL mob: the word QUIZ (1 Dec look) in the bottom bar is tapped: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+PASS phone: the blue gem stands out above the bottom bar
+FAIL mob: the top of the gem, above the bar, is tapped: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+FAIL mob: Home's "rapid fire" item is a link to the app's Google Play page (new tab, no "coming soon"); the three items beside it still open My Tests :: ({'tag': 'A', 'href': None, 'target': None, 'rel': '', 'label': 'Rapid Fire', 'title': '', 'role': None, 'text': 'DUEL\nrapid fire'}, ['/profile?tab=progress', '/profile?tab=saved', '/profile?tab=completed'])
+FAIL mob: Home's "rapid fire" item is clicked: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+PASS mob Home: no horizontal overflow
+PASS phone: the My Tests tab next to it still opens My Tests inside the website, and is lit
+   failed calls: [(503, '/me/referral')] | console: []
+PASS mob: no page error (uncaught exception) during the walk
+TOTAL 16 PASS 7 FAIL 9
+UI exit 0
+UIDONE 12:55:20 bridge alive: no
+
+===== ui261.log =====
+home colours {'vars': {'--brand': '', '--brand-text': '#8A1538', '--brand-soft': '#FCEFF1', '--ink': '#0B0B0F', '--page': '#FFFFFF', '--surface': '', '--surface-alt': '#F5F5F7', '--line': '#E6E6EB', '--text-muted': '#5E5E69', '--feature-bg': ''}, 'font': 'Figtree, sans-serif', '[data-testid=bottom-tabs]': {'backgroundColor': 'rgb(10, 10, 12)'}, '.practice-card': {'backgroundImage': 'linear-gradient(rgb(255, 255, 255) 0%, rgb(245, 245, 247) 100%)', 'backgroundColor': 'rgba(0, 0, 0, 0)', 'borderColor': 'rgb(230, 230, 235)', 'borderRadius': '24px'}, '.fy-icon': {'backgroundColor': 'rgb(245, 245, 247)'}}
+shot web_home_practice
+rank colours {'vars': {'--brand': '', '--brand-text': '#8A1538', '--brand-soft': '#FCEFF1', '--ink': '#0B0B0F', '--page': '#FFFFFF', '--surface': '', '--surface-alt': '#F5F5F7', '--line': '#E6E6EB', '--text-muted': '#5E5E69', '--feature-bg': ''}, 'font': 'Figtree, sans-serif', '[data-testid=bottom-tabs]': {'backgroundColor': 'rgb(10, 10, 12)'}}
+shot web_rank_top
+shot web_rank_2
+shot web_my_tests
+shot web_misfire
+shot web_home_top
+shot web_home_end
+shot web_result_top
+shot web_result_2
+rank dark colours {'vars': {'--brand': '', '--brand-text': '#FF6974', '--brand-soft': '#280D13', '--ink': '#F8FAFC', '--page': '#08080A', '--surface': '', '--surface-alt': '#0F0F14', '--line': '#2A2A38', '--text-muted': '#B0B0BF', '--feature-bg': ''}, 'font': 'Figtree, sans-serif', '[data-testid=bottom-tabs]': {'backgroundColor': 'rgb(10, 10, 12)'}}
+shot web_rank_dark_top
+shot web_rank_dark_2
+failed calls [(503, '/dream'), (503, '/dream'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta'), (503, '/me/referral'), (503, '/dream'), (503, '/dream'), (404, '/question-tags/TEST_S173_AN195_27b4c0'), (503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta')]
+UI exit 0
+UIDONE 12:54:18 bridge alive: no

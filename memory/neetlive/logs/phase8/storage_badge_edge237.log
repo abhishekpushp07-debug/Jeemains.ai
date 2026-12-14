@@ -1,0 +1,22 @@
+START 13:51:41: python -u tests/storage_badge_edge237.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS 1. three concurrent GET /health: only ONE new probe is sent to Supabase (asyncio.shield)
+PASS 2. a probe whose DELETE fails: the check itself passes (ok) and one check file is left behind
+PASS 2. the daily sweep removes a check file left behind by a failed delete
+PASS 3. control: a check_lease still in the future blocks the next probe
+PASS 3. a check_lease whose time is in the past (a crashed server) does NOT block the next probe
+PASS 3. after a successful probe the record's check_lease is 0 again
+PASS 4. control: a big_lease still in the future refuses a new test with 409
+PASS 4. a big_lease whose time is in the past does NOT block the next big-file test
+PASS 4. after a big-file test the record's big_lease is 0 again
+PASS 5. summary() on EMPTY record: level=yellow, mode=unknown, one jaanch-reason, shape has all three sub-blocks
+PASS 5. ...all three sub-blocks are safe defaults: supabase.ok=False, big.state=unknown, emergent.ok=False
+PASS 5. summary() on PARTIAL record (only emergent set, no small/big): still yellow, still "jaanch chal rahi"
+PASS 6. 50 failure notes at once: the list is capped at 20, newest first
+PASS 7. 25 probes in a row: readings are capped at 20 per store
+dropped tejas_isolated_book170_83f447ab
+TOTAL 14 PASS 14 FAIL 0

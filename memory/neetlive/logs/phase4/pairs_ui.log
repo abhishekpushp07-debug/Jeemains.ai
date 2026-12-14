@@ -1,0 +1,31 @@
+START 11:10:54: bash tests/runners/pairs_ui.sh
+
+===== bridge266.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_b135c76f
+Matched real 42ca0064-fad2-5f5d-856d-fb7f090c90b6 stopped at read (TypeError:reply), try 1
+Matched real 42ca0064-fad2-5f5d-856d-fb7f090c90b6 stopped at read (TypeError:reply), try 2
+dropped tejas_isolated_book170_b135c76f
+
+===== ui257.log =====
+BRIDGE NOT READY
+UIDONE 11:10:53 bridge alive: no
+
+===== ui268.log =====
+PASS desk (set-up): the two papers that count are read
+FAIL desk: a mock opened shows its named pairs: 4 of its 4 cards :: Mock 01: 4 / 4 (100%) · ausat 75%
+PASS desk: a pair the AI checked: name, 100%, "AI ki jaanch"
+FAIL desk: a pair by tags: 40 to 50%, "tags se" :: ['Mock 01 · Q2 ↔ 22 Jan 2027 · Shift 1 · Q3 · 50% tags seKhuli', 'Mock 01 · Q51 ↔ 22 Jan 2027 · Shift 1 · Q2 · 50% tags seKhuli']
+PASS desk: how many pairs stand at 60% and at 40%
+desk bad [] logs []
+FAIL desk: walk finished without exception :: TypeError("'async_generator' object is not iterable")
+PASS mob: the named pairs of the mock
+PASS mob: no horizontal overflow (a mock with its pairs)
+PASS mob: no console errors / failed API calls
+TOTAL 9 PASS 6 FAIL 3
+UI exit 0
+UIDONE 11:11:10 bridge alive: no

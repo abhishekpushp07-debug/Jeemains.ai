@@ -1,0 +1,36 @@
+START 12:49:55: python -m pytest -q -p no:cacheprovider tests/test_guides_parse_t1.py
+bringing up nodes...
+bringing up nodes...
+
+
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_guides_parse_t1.py ________________
+tests/test_guides_parse_t1.py:15: in <module>
+    from tejas.guides import parse, safe_href, inline  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tejas/guides.py:29: in <module>
+    ORIGIN = site.origin()
+             ^^^^^^^^^^^^^
+tejas/site.py:7: in origin
+    u = urlsplit(os.environ['FRONTEND_URL'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:679: in __getitem__
+    ???
+E   KeyError: 'FRONTEND_URL'
+________________ ERROR collecting tests/test_guides_parse_t1.py ________________
+tests/test_guides_parse_t1.py:15: in <module>
+    from tejas.guides import parse, safe_href, inline  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tejas/guides.py:29: in <module>
+    ORIGIN = site.origin()
+             ^^^^^^^^^^^^^
+tejas/site.py:7: in origin
+    u = urlsplit(os.environ['FRONTEND_URL'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen os>:679: in __getitem__
+    ???
+E   KeyError: 'FRONTEND_URL'
+=========================== short test summary info ============================
+ERROR tests/test_guides_parse_t1.py - KeyError: 'FRONTEND_URL'
+ERROR tests/test_guides_parse_t1.py - KeyError: 'FRONTEND_URL'
+2 errors in 1.36s

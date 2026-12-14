@@ -1,0 +1,46 @@
+START 09:56:26: python -u tests/pockets_adv_t1_305.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS G. compare: riya with arjun (his series handle): day by day both sides' marks and that day's Rank
+PASS G. names and numbers only: his handle and "Learner" name, never a phone number, account id or his attempt
+PASS G. an empty, wrong or unknown handle, and yourself, are 404 with plain words; no sign-in is 401
+PASS G. a test account is never found by others (404); the test account itself still compares with arjun
+PASS G. my-days answers as before (riya: days 1 and 2 with their attempt)
+PASS ADV compare: UPPERCASE handle and handle with spaces around find the same friend
+PASS ADV compare: weird handles (40 chars, 17 hex, 15 hex, unicode, path, two handles, NUL) are 404, never 500
+PASS ADV compare: a 41+ char handle is refused (4xx, not 500)
+PASS INFO compare: 41+ char handle status (404 would match the other plain-words answers)
+   41-char handle -> 404 {"data":null,"error":{"code":"http_404","message":"Yeh dost poori series ke leaderboard mein nahi mila. Leaderboard mein naam dhoondo, phir Compare dabao."},"me
+PASS ADV compare: the owner (staff, no series days) asking is not a 500
+   owner compare -> 200 {"data":{"series_id":"all-india-jee-2026-27","you":{"handle":null,"name":"Aap","days":[]},"them":{"handle":"e2fe44cfa99c92fa","name":"Learner E2FE44CF","days":[
+PASS ADV compare: a student who never sat the series compares with arjun: 200, own days empty, his days listed
+   fresh you side -> {'handle': None, 'name': 'Aap', 'days': []}
+PASS ADV review mark on an already deleted student: refused (4xx), or if accepted the delete is not silently kept/undone
+   mark deleted student -> 409 {"data":null,"error":{"code":"http_409","message":"Is student ne account delete maanga hai. Pehle \"Wapas lao\" dabaiye, phir Store review account lagaiye."},"m | profile {'deleted_at': 1796810191.2551742, 'purge_after': 1799402191.2551742}
+PASS ADV review mark twice is idempotent (200, 200)
+PASS ADV taking off a mark that is not there is 200 (idempotent), not 500
+   audit rows for arjun on: None
+PASS ADV review account with a wrong PIN: 403 and still signed in (PIN rule unchanged)
+PASS ADV the reviewer deletes, signs in, deletes again: both 200, account still there
+PASS ADV students list: only the owner, review_account only true on the marked one
+PASS ADV setup: owner sets Maths 10 min a question
+PASS ADV Choice 30 Maths at 10 min = 300 -> paper 180 min
+PASS ADV rule: 75 Maths at 3.2 = 240 -> 180; 1 Physics = 3 (2.4 rounded up); 0 questions = 0
+PASS ADV Choice 10 Maths at 3.2 = 32 min
+PASS ADV setup: Misfire limit 1
+PASS ADV same day: Misfire past its limit is 429, Student Choice and High chance keep making papers
+PASS ADV at the Choice ceiling an already-made key still returns its paper; High chance has its own count
+PASS ADV High chance ceiling 100 -> 429
+PASS ADV old client daily_limit 0 / 5 / -1 / 1000 in PUT /api/admin/choice/jee-main: accepted and ignored
+PASS ADV old client daily_limit 5 in PUT /api/admin/high-chance/jee-main/settings: accepted and not stored
+PASS ADV old client daily_limit 0 / 100 to High chance is also accepted and ignored (like Student Choice)
+   choice first-of-day race: lost 0 of 30 []
+PASS ADV race: 5 fresh students x 6 first papers of the day at once (different keys) are all made (no false 429)
+   hc first-of-day race: lost 0 of 24 []
+PASS ADV race: High chance, 4 fresh students x 6 first mocks at once are all made (no false 429)
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_4d1ecde5
+TOTAL 31 PASS 31 FAIL 0

@@ -1,0 +1,324 @@
+{
+  "version": "1.0.0",
+  "project": "JEELIVE.AI (JLive) - Level aur Tags & Four-Level System Blueprint",
+  "instructions_to_main_agent": [
+    "Do NOT redesign existing pages. This blueprint is an additive and surgical design contract for (1) the new Super Admin page 'Level aur Tags' and (2) the reusable four-level color/chip system across Super Admin and Student Analysis.",
+    "Follow verbatim Hinglish labels requested by the Super Admin: 'Level aur Tags', 'Sawaal ka ghar', 'Level kahan se', 'Switch', 'Row par kya dikhta hai', 'AITS (All India)', 'Chapter-wise', 'Student Choice, Misfire Mock', '2027 Jan Attempt', 'PYQ Papers, BITSAT', 'dekhne wali list', 'Medium maane gaye', 'sheet lagi / nahi lagi', 'students ke result se', 'AITS ke card se, Jod ke raaste', 'Owner ki level sheet se; tab tak students ke result se', 'Level Chapter-wise ke switch ke saath chalta hai', 'AITS ke analysis mein chapter ke naam'.",
+    "Keep existing plain CSS + CSS variables design system intact (--line, --surface-card, --surface-alt, --ink, --text-muted, --brand-text, --brand-soft, --brand-line, --blue). Use Shadcn Switch with custom row styling.",
+    "Support desktop and 390px mobile screens strictly without any horizontal overflow or side-scroll.",
+    "Every interactive and key informational element MUST include a data-testid attribute in kebab-case."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": {
+    "anti_patterns": [
+      "No generic AI centered cards or full-screen decorative gradients.",
+      "Do NOT use transition: all. Specify transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease.",
+      "Do NOT use pure #000000 or un-tinted grays.",
+      "Do NOT use emoji anywhere for icons or status indicators. Use Lucide icons only (CheckCircle2, AlertTriangle, AlertCircle, Clock, ExternalLink, RefreshCw, ChevronDown, ChevronRight, Info, ShieldCheck, Sparkles).",
+      "Do NOT hide desktop navigation or desktop controls behind mobile hamburger menus.",
+      "Strictly preserve 390px mobile viewport: ensure flex-wrap: wrap or column layout on narrow screens, min-width: 0 on children, and table horizontal containers with .mt-scroll or .a2-scroll where tables exist."
+    ],
+    "testing_contract": "All interactive buttons, switches, links, pagination, expandable triggers, chips, and count badges must carry role-based data-testid values."
+  },
+  "four_level_system": {
+    "concept": "Unified 4-level taxonomy across entire JEELIVE platform: Easy, Medium, Hard, Extremely hard (Super Admin 'Level aur Tags', Matched Cards, Student Analysis Difficulty, Qs by Qs, Compare).",
+    "naming_and_tones": {
+      "easy": {
+        "label_en": "Easy",
+        "label_hi": "Easy",
+        "description": "Hara (Green) - Direct formula, high accuracy questions",
+        "light": {
+          "text": "#0D5A2E",
+          "bg": "#DCF5E6",
+          "border": "#A3E2BD",
+          "solid": "#0E7C45",
+          "tone_token": "--lvl-easy",
+          "apca_contrast": "High contrast > 4.5:1 on light background"
+        },
+        "dark": {
+          "text": "#6EE7B0",
+          "bg": "rgba(110, 231, 176, 0.12)",
+          "border": "rgba(110, 231, 176, 0.32)",
+          "solid": "#34D399",
+          "tone_token": "--lvl-easy",
+          "apca_contrast": "Luminance > 60% on dark obsidian #120709 / #14141C"
+        }
+      },
+      "medium": {
+        "label_en": "Medium",
+        "label_hi": "Medium",
+        "description": "Amber (Pila/Ochre) - Standard JEE Main benchmark difficulty",
+        "light": {
+          "text": "#7A4100",
+          "bg": "#FFF3CD",
+          "border": "#F3D182",
+          "solid": "#B46504",
+          "tone_token": "--lvl-medium",
+          "apca_contrast": "High contrast > 4.5:1 on light background"
+        },
+        "dark": {
+          "text": "#FCD34D",
+          "bg": "rgba(251, 191, 36, 0.12)",
+          "border": "rgba(251, 191, 36, 0.32)",
+          "solid": "#FBBF24",
+          "tone_token": "--lvl-medium",
+          "apca_contrast": "Luminance > 65% on dark background"
+        }
+      },
+      "hard": {
+        "label_en": "Hard",
+        "label_hi": "Hard",
+        "description": "Naarangi (Vibrant Orange) - Multi-concept, tricky calculations",
+        "light": {
+          "text": "#943A00",
+          "bg": "#FFEAD2",
+          "border": "#FDBA74",
+          "solid": "#EA580C",
+          "tone_token": "--lvl-hard",
+          "apca_contrast": "High contrast > 4.5:1 on light background"
+        },
+        "dark": {
+          "text": "#FB923C",
+          "bg": "rgba(251, 146, 60, 0.12)",
+          "border": "rgba(251, 146, 60, 0.32)",
+          "solid": "#F97316",
+          "tone_token": "--lvl-hard",
+          "apca_contrast": "Luminance > 60% on dark background"
+        }
+      },
+      "extremely_hard": {
+        "label_en": "Extremely hard",
+        "label_hi": "Extremely hard",
+        "description": "Gehra Laal (Deep Crimson / Maroon) - Rank decider, high negative-marking traps",
+        "light": {
+          "text": "#800A1D",
+          "bg": "#FEE2E2",
+          "border": "#FCA5A5",
+          "solid": "#B91C1C",
+          "tone_token": "--lvl-extreme",
+          "apca_contrast": "High contrast > 5.5:1 on light background"
+        },
+        "dark": {
+          "text": "#FDA4AF",
+          "bg": "rgba(244, 63, 94, 0.14)",
+          "border": "rgba(244, 63, 94, 0.36)",
+          "solid": "#F43F5E",
+          "tone_token": "--lvl-extreme",
+          "apca_contrast": "Luminance > 55% on dark background"
+        }
+      }
+    },
+    "css_tokens": [
+      ":root {",
+      "  --lvl-easy-text: #0D5A2E; --lvl-easy-bg: #DCF5E6; --lvl-easy-line: #A3E2BD; --lvl-easy-solid: #0E7C45;",
+      "  --lvl-medium-text: #7A4100; --lvl-medium-bg: #FFF3CD; --lvl-medium-line: #F3D182; --lvl-medium-solid: #B46504;",
+      "  --lvl-hard-text: #943A00; --lvl-hard-bg: #FFEAD2; --lvl-hard-line: #FDBA74; --lvl-hard-solid: #EA580C;",
+      "  --lvl-extreme-text: #800A1D; --lvl-extreme-bg: #FEE2E2; --lvl-extreme-line: #FCA5A5; --lvl-extreme-solid: #B91C1C;",
+      "}",
+      ":root.dark, .dark {",
+      "  --lvl-easy-text: #6EE7B0; --lvl-easy-bg: rgba(110,231,176,0.12); --lvl-easy-line: rgba(110,231,176,0.32); --lvl-easy-solid: #34D399;",
+      "  --lvl-medium-text: #FCD34D; --lvl-medium-bg: rgba(251,191,36,0.12); --lvl-medium-line: rgba(251,191,36,0.32); --lvl-medium-solid: #FBBF24;",
+      "  --lvl-hard-text: #FB923C; --lvl-hard-bg: rgba(251,146,60,0.12); --lvl-hard-line: rgba(251,146,60,0.32); --lvl-hard-solid: #F97316;",
+      "  --lvl-extreme-text: #FDA4AF; --lvl-extreme-bg: rgba(244,63,94,0.14); --lvl-extreme-line: rgba(244,63,94,0.36); --lvl-extreme-solid: #F43F5E;",
+      "}"
+    ],
+    "chip_component_classes": {
+      "base": "lvl-chip inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold tracking-wide border whitespace-nowrap",
+      "dot": "lvl-dot w-2 h-2 rounded-full flex-none",
+      "variants": {
+        "easy": "lvl-chip-easy text-[var(--lvl-easy-text)] bg-[var(--lvl-easy-bg)] border-[var(--lvl-easy-line)]",
+        "medium": "lvl-chip-medium text-[var(--lvl-medium-text)] bg-[var(--lvl-medium-bg)] border-[var(--lvl-medium-line)]",
+        "hard": "lvl-chip-hard text-[var(--lvl-hard-text)] bg-[var(--lvl-hard-bg)] border-[var(--lvl-hard-line)]",
+        "extremely_hard": "lvl-chip-extreme text-[var(--lvl-extreme-text)] bg-[var(--lvl-extreme-bg)] border-[var(--lvl-extreme-line)]"
+      }
+    }
+  },
+  "super_admin_level_aur_tags": {
+    "page_title": "Level aur Tags",
+    "page_subtitle": "JEE Main ke har 'ghar' ki ek row; sab yahin se sambhalta hai. Har switch shuru mein Off rehta hai aur press history audit hoti hai.",
+    "kicker": "SUPER ADMIN CONTROL",
+    "layout_structure": {
+      "container": ".admin-page max-w-5xl mx-auto flex flex-col gap-6 p-4 sm:p-6 pb-24",
+      "section_1_status_strip": {
+        "title": "Taaza Haalat (Top Status Strip)",
+        "dom_class": "admin-panel mt-status-strip",
+        "style": "background: var(--surface-card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px;",
+        "elements": [
+          {
+            "id": "excel-status",
+            "test_id": "status-excel-import-time",
+            "label": "Excel Kab Lagi",
+            "content": "AITS Master Sheet · Aaj 11:20 AM (50 Papers, 3,750 Qs)",
+            "icon": "Clock"
+          },
+          {
+            "id": "jod-freshness",
+            "test_id": "status-jod-freshness",
+            "label": "Jod Freshness",
+            "content": "Jod taaza hai · Last matched 15 min pehle",
+            "badge": {
+              "status": "fresh",
+              "text": "Taaza",
+              "class": "bg-[#DCF5E6] text-[#0D5A2E] dark:bg-[rgba(110,231,176,0.15)] dark:text-[#6EE7B0]"
+            },
+            "icon": "ShieldCheck"
+          },
+          {
+            "id": "quick-links",
+            "test_id": "status-quick-links",
+            "label": "Seedhe Link",
+            "links": [
+              {
+                "text": "Matched › Upload",
+                "href": "/admin/matched?tab=upload",
+                "test_id": "link-matched-upload"
+              },
+              {
+                "text": "Jod Screen",
+                "href": "/admin/matched?tab=pairs",
+                "test_id": "link-jod-screen"
+              },
+              {
+                "text": "Dekhne wali list",
+                "href": "#dekhne-wali-list",
+                "test_id": "link-dekhne-wali-list"
+              }
+            ]
+          },
+          {
+            "id": "legacy-jod-switch-status",
+            "test_id": "status-legacy-jod-switch",
+            "label": "Purana Jod Switch",
+            "content": "'AITS ke analysis mein chapter ke naam': On",
+            "action_text": "Jod par dekho ›",
+            "href": "/admin/matched?tab=settings",
+            "icon": "ExternalLink"
+          }
+        ]
+      },
+      "section_2_ghar_rows": {
+        "title": "JEE Main ke Sawaal ke Ghar",
+        "dom_class": "flex flex-col gap-3",
+        "rows": [
+          {
+            "id": "aits",
+            "test_id": "ghar-row-aits",
+            "ghar_name": "AITS (All India)",
+            "level_source": "Card se (Excel)",
+            "has_switch": true,
+            "default_switch": "Off",
+            "switch_test_id": "switch-ghar-aits",
+            "switch_label": "Level Switch",
+            "audit_note": "Aakhri badlaav: Super Admin (2 hours ago)",
+            "primary_count_line": "Kitne sawaal card se: 3,420 (91.2%) · Medium maane gaye: 180 sawaal · Abhi website par nahi: 150 sawaal",
+            "expandable_fallback": {
+              "available": true,
+              "label": "180 'Medium maane gaye' sawaal dekho aur reasons samjho",
+              "trigger_test_id": "toggle-fallback-aits"
+            }
+          },
+          {
+            "id": "chapter_wise",
+            "test_id": "ghar-row-chapter-wise",
+            "ghar_name": "Chapter-wise",
+            "level_source": "AITS ke card se, Jod ke raaste",
+            "has_switch": true,
+            "default_switch": "Off",
+            "switch_test_id": "switch-ghar-chapter-wise",
+            "switch_label": "Level Switch",
+            "audit_note": "Aakhri badlaav: Off (kisi ne nahi badla)",
+            "primary_count_line": "Kitne sawaal card se: 3,110 · Jod se attach: 2,940 · Medium maane gaye: 170",
+            "expandable_fallback": {
+              "available": true,
+              "label": "170 fallback sawaal + 'dekhne wali list' link",
+              "trigger_test_id": "toggle-fallback-chapter-wise"
+            }
+          },
+          {
+            "id": "student_choice",
+            "test_id": "ghar-row-student-choice",
+            "ghar_name": "Student Choice, Misfire Mock",
+            "level_source": "Apne sawaal ke ghar se",
+            "has_switch": false,
+            "info_badge": "Level Chapter-wise ke switch ke saath chalta hai",
+            "primary_count_line": "Alag switch ki zaroorat nahi hai. Yeh direct Chapter-wise level rule ko inherit karta hai."
+          },
+          {
+            "id": "jan_2027",
+            "test_id": "ghar-row-jan-2027",
+            "ghar_name": "2027 Jan Attempt",
+            "level_source": "Owner ki level sheet se; tab tak students ke result se",
+            "has_switch": true,
+            "is_phase_2": true,
+            "default_switch": "Off",
+            "switch_test_id": "switch-ghar-jan-2027",
+            "primary_count_line": "Paper sheet status: 12 papers me sheet lagi hai · 8 papers me sheet nahi lagi (student results se fall-back)"
+          },
+          {
+            "id": "pyq_bitsat",
+            "test_id": "ghar-row-pyq-bitsat",
+            "ghar_name": "PYQ Papers, BITSAT",
+            "level_source": "Students ke result se",
+            "has_switch": false,
+            "info_badge": "Sirf jaankari (No Switch)",
+            "primary_count_line": "Real exam percentiles aur accuracy algorithm se level calculate hota hai. Koi manual override switch nahi."
+          }
+        ]
+      },
+      "section_3_fallback_drawer_modal": {
+        "component_name": "FallbackMediumQuestionsList",
+        "description": "Expandable list of questions forced to 'Medium' with precise reason code and pagination",
+        "reasons": [
+          "Card mein difficulty blank thi (Missing Level in Excel)",
+          "Jod map nahi hua (Unmatched AITS Question)",
+          "Format mismatch / unparseable level string",
+          "Subject confidence score below threshold"
+        ],
+        "columns": ["Sawaal ID", "Paper / Mock", "Subject & Chapter", "Reason for Fallback", "Action"],
+        "pagination": "50 per page with Pichhe / Aage buttons"
+      },
+      "section_4_audit_log_modal": {
+        "component_name": "SwitchAuditHistoryModal",
+        "description": "Har press ka record: kisne, kab, kya On/Off kiya",
+        "fields": ["Waqt (Timestamp)", "Admin User", "Ghar Name", "Badlaav (Off → On / On → Off)", "IP/Device"]
+      }
+    }
+  },
+  "reusable_touchpoints": {
+    "matched_super_admin": {
+      "cards_table_column": "Difficulty column displays Four-Level chip (Easy/Medium/Hard/Extremely hard) instead of raw text",
+      "level_count_grid": {
+        "title": "Cards Level Distribution (4 Levels × 3 Subjects)",
+        "test_id": "matched-level-count-grid",
+        "dimensions": "4 rows (Easy, Medium, Hard, Extremely hard) × 3 columns (Physics, Chemistry, Maths) + Total column",
+        "layout": "Grid with compact 1px border cards and matching level tone dots"
+      }
+    },
+    "student_analysis_difficulty_tab": {
+      "file_path": "frontend/src/components/analysis/Difficulty.js",
+      "row_count_change": "Difficulty tab structure expands from 3/4 rows to exact 4 standard rows: Easy, Medium, Hard, Extremely hard (plus unrated row if present)",
+      "table_selector": "[data-testid='a2-difficulty-table']",
+      "qs_by_qs_chip": "Qs by Qs question detail header shows corresponding level chip with exact accessible colors",
+      "compare_table": "Compare body displays four-level comparative breakdown (Marks gained/lost across all 4 levels)"
+    }
+  },
+  "mobile_390px_rules": {
+    "screen_width": "390px (iPhone 12/13/14/15/16 baseline)",
+    "no_side_scroll": "Strict overflow-x: hidden on main container. Tables enclosed in .mt-scroll or .a2-scroll with touch-scrollable horizontal tracks.",
+    "switch_row_stacking": {
+      "desktop": "Row layout: Left title + source badge, Right switch, Full-width bottom count line",
+      "mobile_390": "Flex column: Header line with Ghar name and Switch aligned horizontally at the top, level source pill underneath, count line with 12px text wrapping cleanly without clipping."
+    },
+    "touch_targets": "Switches have min-height 44px container and 36x20px switch toggle; buttons min-height 42px."
+  },
+  "micro_interactions": {
+    "switch_toggle": "Instant toggle state with smooth thumb translation (transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)). Shows Sonner toast: 'AITS Level Switch ON ho gaya' with undo option.",
+    "row_hover": "Subtle border-color transition to var(--brand-line) with -1px translateY on desktop.",
+    "expandable_list": "Smooth accordion expansion using max-height or radix collapsible with rotating chevron indicator (rotate-180)."
+  },
+  "file_targets_for_implementation": {
+    "new_page": "/app/frontend/src/features/admin/master/LevelAndTags.js",
+    "admin_css_additions": "/app/frontend/src/admin.css",
+    "matched_integration": "/app/frontend/src/features/admin/matched/MatchedCards.js",
+    "analysis_integration": "/app/frontend/src/components/analysis/Difficulty.js"
+  }
+}

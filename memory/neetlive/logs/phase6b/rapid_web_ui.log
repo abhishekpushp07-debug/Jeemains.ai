@@ -1,0 +1,76 @@
+START 12:55:21: bash tests/runners/rapid_web_ui.sh
+
+===== bridge_rf.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_c316269a
+dropped tejas_isolated_book170_c316269a
+
+===== rfweb.log =====
+PASS desk signed out: the header is as before (no Rapid Fire mark)
+Traceback (most recent call last):
+  File "/app/backend/tests/ui_rapid_web.py", line 172, in <module>
+    asyncio.run(main())
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/backend/tests/ui_rapid_web.py", line 166, in main
+    await signed_out(pw, dev)
+  File "/app/backend/tests/ui_rapid_web.py", line 97, in signed_out
+    await card.scroll_into_view_if_needed()
+  File "/root/.venv/lib/python3.11/site-packages/playwright/async_api/_generated.py", line 13062, in scroll_into_view_if_needed
+    await self._impl_obj.scroll_into_view_if_needed(
+  File "/root/.venv/lib/python3.11/site-packages/playwright/_impl/_locator.py", line 636, in scroll_into_view_if_needed
+    return await self._with_element(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/playwright/_impl/_locator.py", line 123, in _with_element
+    handle = await self.element_handle(timeout=timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/playwright/_impl/_locator.py", line 334, in element_handle
+    handle = await self._frame.wait_for_selector(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/playwright/_impl/_frame.py", line 395, in wait_for_selector
+    await self._channel.send(
+  File "/root/.venv/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.venv/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.scroll_into_view_if_needed: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_test_id("landing-rapid-fire-card")
+
+UI exit 1
+UIDONE 12:56:09 bridge alive: no
+
+===== ui260.log =====
+FAIL desk: the header's "Rapid Fire" mark is shown and is a link to the app's Google Play page (new tab, no "coming soon"); the bottom bar is not shown :: {'tag': 'A', 'href': None, 'target': None, 'rel': '', 'label': 'Rapid Fire', 'title': 'Rapid Fire · app on Google Play', 'role': None, 'text': 'RAPID FIRE'}
+PASS desk: the header is Home, Rank, My Tests, Mission, then the mark; the four before it still open inside the website
+FAIL desk: the header's mark is clicked: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+FAIL desk: Home's "rapid fire" item is a link to the app's Google Play page (new tab, no "coming soon"); the three items beside it still open My Tests :: ({'tag': 'A', 'href': None, 'target': None, 'rel': '', 'label': 'Rapid Fire', 'title': '', 'role': None, 'text': 'DUEL\nrapid fire'}, ['/profile?tab=progress', '/profile?tab=saved', '/profile?tab=completed'])
+FAIL desk: Home's "rapid fire" item is clicked: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+PASS desk Home: no horizontal overflow
+   failed calls: [] | console: []
+PASS desk: no page error (uncaught exception) during the walk
+FAIL phone: the bottom bar is Home, Rank, Rapid Fire, My Tests, Mission; Rapid Fire in the middle is a link to the app's Google Play page (new tab, no "coming soon"); the header mark is not shown :: ({'tag': 'A', 'href': None, 'target': None, 'rel': '', 'label': 'Rapid Fire', 'title': 'Rapid Fire · app on Google Play', 'role': None, 'text': 'QUIZ'}, ['A:bottom-tab-home', 'A:bottom-tab-rank', 'A:bottom-tab-rapid-fire', 'A:bottom-tab-my-tests', 'A:bottom-tab-mission'])
+FAIL mob: the word QUIZ (1 Dec look) in the bottom bar is tapped: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+PASS phone: the blue gem stands out above the bottom bar
+FAIL mob: the top of the gem, above the bar, is tapped: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+FAIL mob: Home's "rapid fire" item is a link to the app's Google Play page (new tab, no "coming soon"); the three items beside it still open My Tests :: ({'tag': 'A', 'href': None, 'target': None, 'rel': '', 'label': 'Rapid Fire', 'title': '', 'role': None, 'text': 'DUEL\nrapid fire'}, ['/profile?tab=progress', '/profile?tab=saved', '/profile?tab=completed'])
+FAIL mob: Home's "rapid fire" item is clicked: a new tab opens at the app's Google Play page :: TimeoutError('Timeout 8000ms exceeded while waiting for event "page"')
+PASS mob Home: no horizontal overflow
+PASS phone: the My Tests tab next to it still opens My Tests inside the website, and is lit
+   failed calls: [(503, '/me/referral')] | console: []
+PASS mob: no page error (uncaught exception) during the walk
+TOTAL 16 PASS 7 FAIL 9
+UI exit 0
+UIDONE 12:55:20 bridge alive: no

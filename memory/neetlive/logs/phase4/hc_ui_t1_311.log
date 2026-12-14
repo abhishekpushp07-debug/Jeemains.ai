@@ -1,0 +1,49 @@
+START 11:05:00: bash tests/runners/hc_ui_t1_311.sh
+
+===== bridge277.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_086ff5cb
+TEST DB KEPT: tejas_isolated_book170_086ff5cb
+
+===== ui311t1_hc.log =====
+FAIL desk: Physics panel shows PDF upload (main machine) and no old machine link :: 
+FAIL walk desk: completed :: TimeoutError('Locator.get_attribute: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator("[data-testid=\\"hc-admin-subject-physics\\"] [data-testid=\\"hc-admin-kind-chapters\\"]")\n')
+FAIL mob: Physics panel shows PDF upload (main machine) and no old machine link :: 
+FAIL walk mob: completed :: TimeoutError('Locator.get_attribute: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator("[data-testid=\\"hc-admin-subject-physics\\"] [data-testid=\\"hc-admin-kind-chapters\\"]")\n')
+TOTAL 4 PASS 0 FAIL 4
+UI exit 0
+UIDONE 11:06:09 bridge alive: no
+
+===== ui318.log =====
+PASS desk: owner header says "~300 sawaal"
+PASS desk: one button: the whole PDF is read (AI stand-in) and its 3 sawaal join the list by themselves; red "Hatao" on the row
+PASS desk: its 3 sawaal are in the list (none twice)
+PASS desk: "Hatao" is red
+PASS desk: the confirm box counts: 0 tests (a poori PDF makes none), 3 sawaal, and says nothing is deleted for good
+PASS desk: "Nahi" closes the box and changes nothing
+PASS desk: "Haan, hatao": the PDF row and its 3 sawaal leave; "Hataaye hue (1)" shows, closed
+PASS desk: its sawaal say "PDF ke saath gaya" instead of a Wapas lao button
+PASS desk removed area: no horizontal overflow
+PASS desk: "Wapas lao": the PDF row and its 3 sawaal are back; "Hataaye hue" gone
+PASS desk hc panel: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS desk: no failed API calls
+PASS mob: owner header says "~300 sawaal"
+PASS mob: its 3 sawaal are in the list (none twice)
+PASS mob: "Hatao" is red
+PASS mob: the confirm box counts: 0 tests (a poori PDF makes none), 3 sawaal, and says nothing is deleted for good
+PASS mob: "Nahi" closes the box and changes nothing
+PASS mob: "Haan, hatao": the PDF row and its 3 sawaal leave; "Hataaye hue (1)" shows, closed
+PASS mob: its sawaal say "PDF ke saath gaya" instead of a Wapas lao button
+PASS mob removed area: no horizontal overflow
+PASS mob: "Wapas lao": the PDF row and its 3 sawaal are back; "Hataaye hue" gone
+PASS mob hc panel: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS mob: no failed API calls
+TOTAL 23 PASS 23 FAIL 0
+UI exit 0
+UIDONE 11:04:59 bridge alive: no

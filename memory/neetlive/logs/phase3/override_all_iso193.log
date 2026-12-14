@@ -1,0 +1,42 @@
+START 09:55:16: python -u tests/override_all_iso193.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+held held ['Page 3, Q2: source region needs review.', 'Physics Q1: original solution expected but not captured; attach its regions.', 'Physics Q3: ambiguous worked-solution start/continuations.']
+PASS setup: mock held with soft issues only
+PASS problems returns total=3
+PASS problems Q2 solution_pages contains 3
+PASS anon confirm-all -> 401/403
+PASS reviewer confirm-all -> 403
+PASS wrong confirm -> 422
+PASS missing confirm -> 422
+PASS stale revision -> 409
+PASS unknown mock -> 404
+PASS rejected calls left confirmed empty
+PASS owner confirm-all -> 200 + message
+PASS all 3 coverage keys confirmed, no dupes
+PASS soft-only mock becomes ready after recheck
+audit row False
+PASS second confirm-all 200, still 3 keys
+PASS hard issue (missing key) kept after confirm-all
+PASS only hard issue remains
+PASS published mock -> 409 frozen
+PASS fresh held mock: Q2 card has Page 3 issue + solution_pages [3]
+PASS signup 200
+PASS Forgot PIN live -> 409 new message
+PASS signed-in Change PIN live (deadline future) -> 409
+PASS signed-in Change PIN live (deadline 0) -> 409
+PASS old PIN still valid after both 409s
+PASS session still valid after 409
+PASS expired deadline -> Change PIN 200
+PASS competition ended -> Change PIN 200
+PASS submitted attempt -> Change PIN 200
+PASS submitted attempt -> Forgot PIN 200
+PASS practice active -> Change PIN 200
+PASS other number Change PIN not blocked
+dropped tejas_isolated_book170_e0504a75
+
+TOTAL 31 PASS 31 FAIL 0

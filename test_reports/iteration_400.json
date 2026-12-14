@@ -1,0 +1,41 @@
+{
+  "summary": "Phase 42 (G4 proof of content, JRN-323..325) independent verification. JRN-323: tests/g4_proof_iso42.py run by me via solo.sh -> TOTAL 259 PASS 259 FAIL 0 (~3.6 min). Verified by code + log that it uses ONE isolated DB: every road module imports the same iso_harness_book170 (H) and the same RESULTS/check from book_publishing_iso170; the proof calls each road's main() (not run()), so no road drops/recreates a DB; the log shows exactly one 'dropped tejas_isolated_book170_94955856' at the end and only that DB name. Per-road checks counted via RESULTS slices: Fix list 39/39, Draft->Live->score->Key sudhaaro->re-grade->note 33/33, ChapterSplit 57/57, PYQ import/Write/paste 32/32, PYQ Live 25/25, 2027 one-paper 11/11, Picture badlo 24/24, Library 24/24 (=245) + 1 between-roads 2027-free check + 8 per-road gates + 5 record/regression/AI checks = 259. Exceptions inside a road are caught and recorded as a failing check, so a crashing road cannot silently pass. Listed in REGRESSION_SET.txt. JRN-324: main agent's p42_preview_walk -> 'P42 PREVIEW WALK OK []' at 1440 and 390 (login 200, no JEE/BITSAT/COMEDK, no sideways scroll, no page errors). Because that walk only checks text presence, I additionally verified (read-only): Mocks page shows 'Mock 1 · ... PDF se · TEST NEET G4 Draft mock (fixture)' with toggle Off + STATUS Draft + 'Student ki tarah try karo' (DB: book state ready, mock state ready, published_generation 0, live_exam False) and TEST NEET UG Full Mock (fixture) Live; PYQ page shows 'NEET UG PYQ · 2025' Live (180 sawaal, DB status published, 180 Qs); Key sudhaaro page lists Physics Q1.. with A–D; Machine popover opens at 390 with Hinglish rows; neet-ug:chapters hidden:true and a TEST student's hub shows only [neet-ug:mocks, neet-ug:pyq]; TEST_NEET_FIXTURE_MOCK_1 still published. No preview data changed by me. Stuck uploads: bridge walk p39_machine_walk -> \"removed {'archived': True, 'removed': False, 'other_archived': None}\" and 'P39 MACHINE WALK OK []'. Extra isolated suite of mine (t1_stalled_dismiss_restore_iso400.py) 7/7: dismiss archives only that upload (not removed), second dismiss 404, it is listed in GET /api/admin/library uploads, POST /api/admin/library/restore brings it back with paused restored to its prior value, reviewer cannot dismiss, other upload untouched, no AI. JRN-325: G4_GATE.md (phase table 33–39 with iterations 391–399, + 42 row), G4_OWNER_SUMMARY.md (plain words + 'Your first real paper' 7 steps), FIX_LIST.md L1–L5 CLOSED (Phase 39 S1, iteration 399), DECISIONS.md 3 Phase 42 lines - all present. Routes on preview (owner openapi) 495 paths / 538 ops; /api/openapi.json signed-out 401; yarn build (CI unset) rc 0 (only pre-existing eslint exhaustive-deps warnings). Owner summary claims checked against code: 100 MB limit (book_pdf.py), rights checkbox (upload-rights), +4/-1 out of 720, Dobara chalao / Library mein bhejo on Machine, Chapter-wise Off - true; two small wording mismatches listed below.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "isolated test DBs", "issue": "8 leftover tejas_isolated_book170_* databases exist in local Mongo from earlier runs (not created by this iteration's runs - each of my runs dropped its own). Harmless, but disposable DBs from killed/old runs are piling up."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "PYQ Papers list (/super-admin/exam/neet-ug/neet-ug:pyq)", "issues": ["Card heading reads 'Mocks' on the PYQ Papers page (cosmetic; existing label, not changed per Hinglish rule)"]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/g4_proof_iso42.py",
+    "/app/backend/tests/t1_stalled_dismiss_restore_iso400.py",
+    "/app/backend/tests/t1_p42_preview_db_check.py",
+    "/app/scripts/neetlive/p42_preview_walk.py",
+    "/app/scripts/neetlive/p39_machine_walk.py"
+  ],
+  "action_items": [
+    "G4_OWNER_SUMMARY.md step 1 says wait for \"Read N of N pages\" but the product shows \"N / N page padhe gaye\" (MasterType.js readLine) - quote the real on-screen words so the owner can find them.",
+    "G4_OWNER_SUMMARY.md step 2 says 'Make sure the count shows 180 (45 per subject)'; the mock row shows '180 sawaal · 180 saaf kate' with no per-subject count visible in the row - either say where the 45-per-subject count is shown or reword.",
+    "Optional: p42_preview_walk only checks that the Draft title text appears on the Mocks page; consider asserting the row's status is Draft/Off and the PYQ row is Live (I verified this manually)."
+  ],
+  "critical_code_review_comments": [
+    "g4_proof_iso42: the 'same database' guarantee is by construction (shared H module, main() not run()); no explicit assertion of H.TEST_DB identity per road - acceptable, verified via log (single drop).",
+    "free_2027 moves the TEST one-paper clock with update_many({}) on the isolated DB only - fine in TEST, rule itself unchanged (DECISIONS.md line 112)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/t1_stalled_dismiss_restore_iso400.py (new, TEST-only isolated)",
+    "/app/backend/tests/t1_p42_preview_db_check.py (new, read-only)"
+  ],
+  "success_rate": {"backend": "100% (259/259 g4 proof, 7/7 dismiss/restore, machine walk OK)", "frontend": "100% (preview walk OK at 1440+390; manual Draft/Live/Key/Machine checks OK)"},
+  "seed_data_creation": "None on the preview. Isolated suites created TEST data only in disposable DBs, which they dropped.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Phase 42 accepted at iteration 400. Run g4 proof: cd /app/backend && timeout 1500 bash /root/p2/solo.sh python -u tests/g4_proof_iso42.py (expect 259/259). Route count must be taken from the preview's /api/openapi.json as owner (H.app in the harness shows 488/531 because it is a different app assembly). PYQ 2025 fixture set id 978049ee-6885-4574-adff-34a14898a281. Preview has 0 stalled uploads, so machine-remove-* is only exercised in the bridge walk / my isolated test."
+}

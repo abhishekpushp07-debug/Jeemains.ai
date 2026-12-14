@@ -1,0 +1,49 @@
+START 09:48:35: python -u tests/chapter_iso275.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS name: the number goes, the words stay
+PASS name: "Previous-year paper" is never a chapter
+PASS class: the app's list
+PASS name: the result gives every question of "09 ... chapter 9" one chapter name, no number (two carried none, one had the number)
+PASS name: the analysis has one chapter row under that name, and knows its paper (set_id)
+PASS name: Qs by Qs topics carry no number
+PASS name: TEST_C2's analysis unchanged in its chapter (topic had no number), set_id given
+PASS Misfire: the 4 wrong / left questions of chapter 9 are under its one name
+PASS Misfire: an old row "02 ..." and a new one are one chapter in the list, no name starts with a number
+PASS Misfire: the filter finds the old and the new rows by either name, the same count as the list
+PASS chapter report: one row per chapter, the old numbered rows folded into it
+PASS Misfire Mock: the chapter list has one name per chapter, no number
+PASS Misfire Mock: asked with "09 ..." it still picks chapter 9, and its questions say the one name
+PASS name: the test itself was not written
+PASS tags door: Off as it starts, so 404 (no sign-in needed to ask)
+PASS tags switch: On is written with who and when, one audit row
+PASS tags switch: the levels stay as they were (no home switch moved)
+PASS tags switch: the analysis is the same as before
+PASS tags door: On, anyone gets the 8 questions whose card is joined (Q9 another subject, Q10-Q13 not joined: none)
+PASS tags door: Q1 topic, sub-topic, type, skill (heaviest rating) and the source of a day whose result is out
+PASS tags door: a concept is cut at a word to at most 40 letters
+PASS tags door: notes Trap and Nirnayak kadam; "unknown" shortcut left out
+PASS tags door: the owner's edit wins (Q2 topic)
+PASS tags door: a day still to come never shows as a source (Q3)
+PASS tags door: words only, no level, score or rating in it
+PASS tags door: updated_at is the newest card shown
+PASS tags door: 404 for a PYQ paper, an All India day not out, a day with no card, BITSAT and an unknown paper (student-made papers: tags_made_iso304)
+PASS tags door: a bad id is refused
+PASS tags switch: Off again, the door is 404 at once
+PASS tags door: a signed-in student gets the same
+PASS class: the owner's list has each Live JEE Main chapter-wise test with its class by the app's list
+PASS class: no BITSAT, archived, Student Choice, Misfire Mock or All India paper in it
+PASS class: a student is refused, a stranger must sign in
+PASS class: the owner changes chapter 9 to Class 11, it shows as changed, one audit row
+PASS class: the chapter list (website and app) gives class_level: the owner's choice, else the app's list
+PASS class: 13, "12" as words, or nothing is refused
+PASS class: a test that is not chapter-wise is not found
+PASS class: it can be left empty
+PASS class: the test itself is never written
+PASS nothing was written into TEST_C2, its frozen paper, the answers or the marks
+PASS no real DB handle touched
+TEST DB KEPT: tejas_isolated_book170_f210ed1b
+TOTAL 41 PASS 41 FAIL 0

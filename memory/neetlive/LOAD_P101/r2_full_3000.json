@@ -1,0 +1,159 @@
+{
+ "name": "r2_full_3000",
+ "shape": "full",
+ "students": 3000,
+ "workers": 4,
+ "generators": 2,
+ "window_s": 600,
+ "compression": 18.0,
+ "chaos": [],
+ "infra": "none",
+ "pod": {
+  "cores": 4.0,
+  "mem_gb": 8.0,
+  "host_cores": 16,
+  "host_mem_gb": 62.7
+ },
+ "db": "tejas_isolated_book170_l1019c68ff",
+ "timeline": [
+  [
+   602.2,
+   "window closed: boards open"
+  ],
+  [
+   644.0,
+   "STOPPED: pod memory 7.04 GB > 7.04 GB (88 % of the limit)"
+  ]
+ ],
+ "signup_s": 15.7,
+ "t0": 1797190731.894572,
+ "memory_ceiling_hit": true,
+ "pod_mem_peak_gb": 7.04,
+ "crawler": {
+  "requests": 11094,
+  "codes": {
+   "200": 11090,
+   "503": 4
+  },
+  "p50": 4.4,
+  "p95": 16.1
+ },
+ "puller": {
+  "rounds": 123,
+  "calls": 1975,
+  "errors": {
+   "RuntimeError('chapter-wise: 503 {\"data\":null,\"error\":{\"code\":\"capacity_busy\",\"me": 1
+  },
+  "mismatches": 0,
+  "items": 4
+ },
+ "wall_s": 644.0,
+ "paths": {},
+ "codes": {},
+ "events": {},
+ "generator_cpu_share": [],
+ "devices": {
+  "total": 0,
+  "slow_4g": 0,
+  "reload": 0,
+  "offline_blip": 0,
+  "failed": {}
+ },
+ "answers": {
+  "answers_sent": 0,
+  "answers_lost": 0,
+  "attempts_scored": 0,
+  "score_differences": 0,
+  "score_differences_seen_on_phone": 0
+ },
+ "db_ops": {
+  "queries": 235887,
+  "getmore": 12,
+  "insert": 14860,
+  "update": 30078,
+  "remove": 0,
+  "commands": 81862,
+  "read_ms": 62286,
+  "write_ms": 118161,
+  "per_student": 120.9
+ },
+ "db_ops_per_student_by_collection": {
+  "tejas_attempts": 37.92,
+  "tejas_phone_profiles": 24.33,
+  "tejas_sessions": 22.9,
+  "tejas_jobs": 7.4,
+  "tejas_class_entries": 4.16,
+  "tejas_ledgers": 3.49,
+  "tejas_sets": 2.17,
+  "tejas_feed_meta": 1.91,
+  "tejas_audits": 1.68,
+  "tejas_catalog_sections": 1.46,
+  "tejas_catalog_exams": 1.41,
+  "tejas_class_stats": 1.32,
+  "tejas_series": 1.29,
+  "tejas_score_versions": 1.05,
+  "tejas_attempt_timeline": 1.04,
+  "tejas_users": 1.04,
+  "tejas_preflight": 1.0,
+  "tejas_site_flags": 0.7,
+  "tejas_feed_log": 0.66,
+  "tejas_feed_nonces": 0.66,
+  "tejas_feed_rate": 0.66,
+  "tejas_board_counts": 0.64,
+  "tejas_board_meta": 0.64,
+  "tejas_reviews": 0.5,
+  "tejas_series_schedule": 0.24,
+  "tejas_live_day": 0.18,
+  "tejas_operations": 0.13,
+  "tejas_feed_items": 0.11,
+  "tejas_live_minutes": 0.1,
+  "tejas_guides": 0.06,
+  "tejas_hc_settings": 0.01,
+  "tejas_choice_papers": 0.01,
+  "tejas_choice_settings": 0.01,
+  "tejas_hc_items": 0.01,
+  "tejas_matched_mocks": 0.01,
+  "tejas_matched_shifts": 0.01,
+  "tejas_matched_students": 0.01,
+  "tejas_yaad_cards": 0.01,
+  "tejas_packs": 0.0,
+  "tejas_profiles": 0.0,
+  "tejas_student_packs": 0.0
+ },
+ "cpu": {
+  "worker_cpu_s": 593.0,
+  "ms_per_student": 197.7,
+  "worker_util": 0.23,
+  "rss_peak_mb": [
+   229,
+   226,
+   228,
+   221
+  ]
+ },
+ "live_day_vs_tool": {
+  "dashboard": {
+   "starts": 3000,
+   "saves": 50526,
+   "submits": 1935
+  },
+  "tool": {
+   "starts": 0,
+   "saves": 0,
+   "submits": 0
+  },
+  "off_pct": {
+   "starts": null,
+   "saves": null,
+   "submits": null
+  },
+  "minutes_covered": 12
+ },
+ "verdict": {
+  "answers_lost_0": true,
+  "score_differences_0": true,
+  "student_visible_errors": 0,
+  "calm_states": 0
+ },
+ "db_dropped": true
+}

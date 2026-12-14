@@ -1,0 +1,54 @@
+START 11:17:03: bash tests/runners/rapid_warm_ui.sh
+
+===== bridge_rf_warm.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_f9f517d1
+dropped tejas_isolated_book170_f9f517d1
+
+===== rfwarm.log =====
+PASS laptop: signed in, connection warmed after load (dns-prefetch + preconnect to the app server)
+PASS laptop: pointer / finger on Rapid Fire re-warms, fresh tags, no pile-up
+PASS laptop: a second touch within 8 s changes nothing
+PASS laptop: not one request reached the app server (connection only)
+PASS laptop: no page errors
+PASS laptop: signed out, the landing Rapid Fire card is there and was touched
+PASS laptop: signed out, no warm-up (even touching the Rapid Fire card)
+PASS laptop: signed out, not one request to the app server
+PASS iphone: signed in, connection warmed after load (dns-prefetch + preconnect to the app server)
+PASS iphone: pointer / finger on Rapid Fire re-warms, fresh tags, no pile-up
+PASS iphone: a second touch within 8 s changes nothing
+PASS iphone: not one request reached the app server (connection only)
+PASS iphone: no page errors
+PASS iphone: signed out, the landing Rapid Fire card is there and was touched
+PASS iphone: signed out, no warm-up (even touching the Rapid Fire card)
+PASS iphone: signed out, not one request to the app server
+PASS ipad_new: signed in, connection warmed after load (dns-prefetch + preconnect to the app server)
+PASS ipad_new: pointer / finger on Rapid Fire re-warms, fresh tags, no pile-up
+PASS ipad_new: a second touch within 8 s changes nothing
+PASS ipad_new: not one request reached the app server (connection only)
+PASS ipad_new: no page errors
+PASS ipad_new: signed out, the landing Rapid Fire card is there and was touched
+PASS ipad_new: signed out, no warm-up (even touching the Rapid Fire card)
+PASS ipad_new: signed out, not one request to the app server
+PASS android_phone: Android, no warm-up at all
+PASS android_phone: Android, touching Rapid Fire adds nothing
+PASS android_phone: not one request reached the app server (connection only)
+PASS android_phone: no page errors
+PASS android_tab: Android, no warm-up at all
+PASS android_tab: Android, touching Rapid Fire adds nothing
+PASS android_tab: not one request reached the app server (connection only)
+PASS android_tab: no page errors
+PASS sign-out: warmed before signing out
+PASS sign-out: the warm-up tags are gone
+after sign-out the page is at /
+PASS sign-out: same page session kept (no reload) on the landing page
+PASS sign-out: hovering the landing Rapid Fire card afterwards warms nothing
+PASS sign-out: not one request to the app server
+PASS sign-out: no page errors
+TOTAL 38 PASS 38 FAIL 0
+UI exit 0
+UIDONE 11:19:08 bridge alive: no

@@ -1,0 +1,44 @@
+{
+  "summary": "Iteration 305 pockets (180-min cap, no daily limit for Student Choice / High chance, PYQ/BITSAT Medium floor, Matched counts in Dream College, Class 11/12 tabs, AITS friend compare, store review account). Everything ran in isolated tejas_isolated_* DBs through solo.sh. Results: pockets_iso305 30/30. Regression chain305: 10 of 11 suites fully green (choice_adversarial_t1_232 78, choice_shuffle_iso269 90, choice_shuffle_adv_t1_270 59, high_chance_iso277 135, misfire_iso240 115, levels_iso271 63, matched_students_iso290 42, series_board_iso272 22, account_iso273 21, tags_made_iso304 29). choice_iso229 got 89/91 in the chain; 3 more runs gave 91, 89 and 91, so it is flaky. Two separate causes: (a) a real race in choice.reserve that gives a false 429, (b) a randomly drawn paper in the test. New adversarial suite tests/pockets_adv_t1_305.py: 30/31. New browser walk tests/ui_pockets305.py (desk 1920x800 + mob 390x844): 60/60, passed in 2 runs. UI 7 (Matched rank view) was not reached because the bridge has no Matched attempt; only the code was read.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/choice/papers (also /api/high-chance/papers and Misfire, which use the same choice.reserve)", "issue": "Race in reserve(): the first update_one(upsert=True) of a student's day uses the filter {_id, keys:{$ne:key}, count:{$lt:limit}}. When two requests with DIFFERENT request_keys race to create that day's document, the loser gets DuplicateKeyError. The except branch only returns True if the loser's own key is already in keys, so the loser gets a false 429 ('100 papers a day') even though it is only the first or second paper of the day. Reproduced in choice_iso229 ('8 racing requests (6 keys)' -> [200,200,200,200,200,429,200,200]) in 1 of 4 runs. The 'owner stats 12 papers' failure in the same run follows from it. Mongo does not retry this upsert itself because the filter is not a pure _id equality. Fix: on DuplicateKeyError, run the same update_one again once without upsert, and use the key check only after that.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/admin/students/{id}/review-account", "issue": "Marking a student who has already asked for deletion (deleted_at and purge_after set) answers 200 with 'kabhi mitega nahi'. deleted_at and purge_after stay, so the purge will still delete the account and the message is wrong. The UI hides the button on deleted rows, so only direct API calls reach this. Suggest 409 'Pehle Wapas lao', or clear the pending delete."},
+      {"endpoint": "PUT /api/admin/high-chance/jee-main/settings", "issue": "daily_limit is still validated ge=1, le=50 (high_chance.py:74). An old client sending 0 or 100 gets 422. Student Choice's ChoiceSettingsPayload accepts -1000..1000 and ignores it. 5 is accepted and not stored (correct). Suggest the same loose 'accept and ignore' range."},
+      {"endpoint": "GET /api/series/all-india-jee/compare", "issue": "A handle longer than 40 characters returns 422 with the English pydantic message 'String should have at most 40 characters'. Every other bad handle gets the plain 404 NOT_FOUND sentence. Uppercase, padded, 17- or 15-hex, unicode, path and NUL handles all behave correctly (404, or 200 for the case/space variants)."},
+      {"endpoint": "GET /api/series/all-india-jee/history (my_tests.history_item line 146)", "issue": "The bridge seed attempts (pockets_iso305.att) have no 'title', and history_item reads a['title'] directly, which gives a KeyError 500 in the bridge. Real series attempts carry a title, so this is mostly a harness gap, but a .get() would make it safe. Add 'title' to att() in tests/pockets_iso305.py."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Friend compare panel (mobile)", "issues": ["About 40 px of extra empty space between the intro note and the tally grid, because the .fc grid gap is added on top of the .fc-tally padding. Cosmetic only."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/pockets_adv_t1_305.py", "/app/backend/tests/ui_pockets305.py", "/root/p2/chain305/summary.txt", "/root/p2/ui305.log", "/root/p2/adv305.out", "/root/p2/c229_runs.txt"],
+  "action_items": [
+    "Fix the choice.reserve DuplicateKeyError race (retry the update without upsert before the key check). It affects Student Choice, High chance and Misfire.",
+    "Refuse (409) or handle a review-account mark on a student who already asked for deletion.",
+    "Loosen HighChanceSettings daily_limit validation to 'accept and ignore' like Student Choice (old clients).",
+    "Optional: return the plain 404 sentence for compare handles over 40 characters (drop max_length or catch it); make history_item use a.get('title'); add 'title' to the att() test seed.",
+    "Optional: make choice_iso229 'un-started paper with a gone chapter' deterministic. p10 is a random draw that sometimes takes no TEST_C1 question, so disabling TEST_C1 leaves it at 200 (about 1 in 4 runs)."
+  ],
+  "critical_code_review_comments": [
+    "choice.reserve: the except DuplicateKeyError branch is wrong for concurrent first inserts with different keys (see the HIGH issue).",
+    "test_accounts._review does not look at deleted_at or purged, so it marks deleted or purged profiles.",
+    "series_streak.compare: it gives no own days for staff (access_type check) and the owner gets 200 with you.days=[]. That is fine, and no phone number or attempt_id leaks (checked).",
+    "dreams.is_full: a Matched paper counts at >= 90% of 75 questions and >= 150 marks, the same threshold as other full mocks, so a 68-question Matched paper also counts. This matches the existing rule, but note it in case the owner meant exactly 75.",
+    "Frontend: the ClassTabs counts are page-local, but ExamSection asks per_page=100 for jee-main chapters, so a subject with more than 100 chapter tests would undercount. Not an issue today."
+  ],
+  "updated_files": ["/app/backend/tests/pockets_adv_t1_305.py (new)", "/app/backend/tests/ui_pockets305.py (new)"],
+  "success_rate": {"backend": "pockets 30/30; adversarial 30/31; chain 10/11 suites green, choice_iso229 flaky (91/91 in 2 of 4 runs)", "frontend": "60/60 (100%), 2 runs"},
+  "flaky_tests": ["choice_iso229 'C: 8 racing requests (6 keys)': failed in 1 of 4 runs, a real app race (HIGH issue)", "choice_iso229 'un-started paper with a gone chapter -> 409' plus 'preflight says the same': failed in 1 of 4 runs, a random-draw test design issue"],
+  "seed_data_creation": "Only inside isolated DBs (kept, listed in /root/p2/kept_test_dbs.txt). Nothing in the preview DB was touched; no deploy, no paid AI.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run the walk with: bash tests/runners/solo.sh bash tests/runners/pockets_ui305.sh tests/ui_pockets305.py desk mob (result in /root/p2/ui305.log, expect TOTAL 60). Run the adversarial suite with: bash tests/runners/solo.sh python -u tests/pockets_adv_t1_305.py (expect 31 once the HC daily_limit range is loosened). The walk filters /dream 503 and the bridge-only /series/.../history 500 out of its 5xx check. Screenshots are in /app/.screenshots/ui305; the faded look in early shots was the 0.25 s entrance animation. To check the reserve race fix, run choice_iso229 several times. A fresh-student race of 6 different keys did not reproduce it in-process (0/54 lost); choice_iso229's mix of 6 keys over 8 requests did.",
+  "rca of the issue": "False 429: reserve() upserts with a filter that contains $ne/$lt. Two concurrent first-of-day upserts both try to insert _id user:day, and one fails with E11000. The handler then reads the doc and returns key in keys, which is False for a request carrying a different key. Repro: choice_iso229 racing block (1 of 4). Mitigation: on DuplicateKeyError, retry update_one(filter, update) without upsert, and only if that matches nothing fall back to the key-in-keys check."
+}

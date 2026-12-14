@@ -1,0 +1,20 @@
+START 09:47:56: python -u tests/catalogue262.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles
+PASS a student signs up
+PASS per_page not sent: 12 on a page, 30 in all, 3 pages (as before)
+PASS the three pages of 12 give every chapter test once
+PASS per_page=100: all 30 in one answer, in the same order as the pages of 12; pages 1
+PASS per_page=100: an item has exactly the fields it had
+PASS per_page=100: subject_counts and section are as without it
+PASS per_page=5: page 2 is the 6th to the 10th, 6 pages; page 6 is the last five; page 7 is empty
+PASS per_page=100 with a subject: that subject's 10 only
+PASS per_page 0, 101, -1 or a word is refused (422), never silently changed
+PASS a paper this student began (the 20th) carries its attempt in the answer of 100 and on page 2 of 12; no other does
+PASS signed out: 401, as before
+dropped tejas_isolated_book170_9844494a
+TOTAL 12 PASS 12 FAIL 0

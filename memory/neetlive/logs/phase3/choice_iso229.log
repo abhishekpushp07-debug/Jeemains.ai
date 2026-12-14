@@ -1,0 +1,98 @@
+START 09:49:51: python -u tests/choice_iso229.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A: both Off -> 404
+PASS A: no session -> 401
+PASS A: unsupported exam -> 404
+PASS B: both Off -> 404
+PASS C: both Off -> 409 closed sentence
+PASS owner view: student refused
+PASS owner view: defaults Off, 75, no daily limit (owner, 30 Nov), minutes
+PASS pool: only live JEE Main chapter tests
+PASS pool: dropped and bonus questions left out
+PASS pool: chapter title without its number
+PASS owner save: bad minutes 422
+PASS owner save: both On
+PASS owner save: stale revision 409
+PASS owner save: student refused
+PASS owner save: audit row
+PASS A: exact contract answer
+PASS B: page 1 of 1, 48 items
+PASS B: chapter block
+PASS B: never options/answer/solution
+PASS B: item shape
+PASS B: ids stable over two reads
+PASS B: page beyond end 404
+PASS B: TEST_P9 not choosable -> 404
+PASS B: TEST_P8 not choosable -> 404
+PASS B: TEST_B1 not choosable -> 404
+PASS B: TEST_PL not choosable -> 404
+PASS B: nope12345 not choosable -> 404
+PASS B: old-look MCQ words cut at (A), no picture
+PASS B: old-look MCQ without (A) left out, numerical whole crop
+PASS B: picture link absolute https, <= 900
+PASS B: picture loads with no cookie, public cache
+PASS B: tampered picture link 404
+PASS B: still answered after picture
+PASS C: pick 3P+2C+2M -> set_id (no Origin header)
+PASS C: same request_key -> same paper
+PASS C: one quota slot for one key
+PASS C: 3P+2C+2M = 17 minutes, +4/-1/0, max 28
+PASS C: order P, C, M; MCQ before numerical
+PASS C: not in tejas_sets
+PASS C: pick 76 ids -> 422 sentence
+PASS C: pick unknown id -> 422 sentence
+PASS C: pick duplicate id -> 422 sentence
+PASS C: pick empty -> 422 sentence
+PASS C: random 2 -> 422 sentence
+PASS C: random 76 -> 422 sentence
+PASS C: random 0 -> 422 sentence
+PASS C: random 10 = 4+3+3, 24 minutes
+PASS C: random 75 = 25+25+25, 180 minutes, max 300
+PASS C: random about 4 MCQ to 1 numerical
+PASS C: random spreads over chapters
+PASS C: random items unique
+PASS C: random 11 = 4+4+3
+PASS C: 5th paper of the day ok
+PASS C: 6th paper ok too (no daily limit)
+PASS C: an old key still returns its paper
+PASS C: 8 racing requests (6 keys) -> exactly 6 papers, each key counted once
+PASS website home: own count, chapters
+PASS website home: riya made 6, no limit sent
+PASS my/sets: owner reads, test_kind choice
+PASS my/sets: another student 404
+PASS start: another student 404
+PASS preflight: owner ok
+PASS start: owner starts, test_kind choice, 7 questions
+PASS start: no answers delivered
+PASS frozen copy: subject sections, own ids, numbering 1..7
+PASS frozen copy: source map + topic kept, per-question scoring dropped
+PASS submit accepted
+PASS results: test_kind choice, 4x4 - 1 = 15 / 28
+PASS cohort: "Is test par Rank nahi banta."
+PASS class stats: none for choice
+PASS cohort entries: none for choice
+PASS my tests: test_kind choice, not comparable
+PASS Dream: never a full mock
+PASS Dream: a long chapter test never counts either
+PASS Dream: a real full mock still counts
+PASS Dream: website mocks list leaves the choice paper out
+PASS report: lands on the source chapter question
+PASS ai solutions read for a choice paper
+PASS second start reuses the frozen copy
+PASS un-started paper with a gone chapter -> 409 sentence (fresh read, no cache reset)
+PASS preflight says the same
+PASS pick Off: A says pick false
+PASS pick Off: B 404
+PASS pick Off: C pick 409
+PASS both Off: A 404 again
+PASS both Off: an already made paper still opens
+PASS owner stats: 12 papers (no daily limit), 2 creators
+PASS catalogue never lists a made paper
+PASS random over the owner per-subject top -> its own sentence
+PASS no slot used by a refused paper
+PASS no real DB handle touched
+TOTAL 91 PASS 91 FAIL 0

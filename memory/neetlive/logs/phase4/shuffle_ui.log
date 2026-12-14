@@ -1,0 +1,93 @@
+START 10:58:57: bash tests/runners/shuffle_ui.sh
+
+===== bridge269.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_c993a295
+dropped tejas_isolated_book170_c993a295
+
+===== ui269.log =====
+PASS start: the new way sits beside the two old ways
+PASS no chapter ticked: the way opens the chapters, no Random sawaal button yet
+PASS chapters: the Random sawaal button appears once a chapter is ticked
+PASS chapters: the old bar is as before (3 chapters, Sawaal chuno)
+PASS counts: 30 to start = Physics 15 + Chemistry 15
+PASS counts: what each subject holds
+PASS counts: no row for Maths, and it is said
+PASS bar: 30 sawaal · 1 ghanta, Phy 15 · Chem 15
+PASS total 15 = 8 + 7, 31 min
+PASS a subject changed by hand: 13 + 6 = 19
+PASS the total changed: shared equally again (10 + 10)
+PASS 75: Chemistry gives its 25, Physics the rest (50)
+PASS 75: nothing can go over the paper's top
+PASS one subject can take the whole paper: Chemistry 0, its minus stops
+PASS "zyada": offered where a subject has two or more ticked chapters only
+FAIL "zyada": a tap marks the chapter :: TEST Physics chapter 2
+Zyada ×2
+FAIL sheet: 15 sawaal, 31 min, 60 marks, 1 chapter "zyada" :: Poore 60 marks. Sahi jawab +4, galat -1, chhoda hua 0. 1 chapter "Zyada ×2": unke har sawaal ka chance doguna. Ginti pakki nahi hoti.
+PASS a 422 sentence is shown as the website wrote it, the sheet stays
+PASS door C was asked with mode shuffle, the counts, the ticked chapters and the "zyada" chapter
+PASS the retry carried the same request_key
+PASS paper page: STUDENT CHOICE, 15 Q, 31 min, 60 marks
+PASS paper page: back to Student Choice
+PASS start: the player opens
+FAIL after the paper: today 1 / 5, the chapters stay ticked :: Aaj 1 paper bane · Roz ki koi had nahi: jitne chaho utne paper banao
+PASS ticked chapters: the way opens the counts at once, "zyada" is remembered
+PASS no chapter "zyada": no "more" is sent
+PASS desk: no page overflow
+PASS desk: no console errors
+PASS owner: 2 Random sawaal papers counted
+PASS owner: both new switches show On
+PASS owner: Random sawaal Off takes "zyada" with it
+PASS owner: saved (revision 2)
+PASS owner: no console errors
+PASS switch Off: the new way is gone, the old ways stay
+PASS switch Off: its address opens the chapters, no Random sawaal button
+PASS mob: the Random sawaal button sits above the bottom bar, on screen
+PASS mob: chapters no sideways overflow
+PASS mob: 30 to start = Physics 15 + Maths 15, 1 ghanta 24 min
+PASS mob: counts no sideways overflow
+PASS mob: a count button is big enough for a thumb (40 px)
+PASS mob: bottom bar on screen above the tabs
+PASS mob: the last line is not hidden behind the bar
+PASS mob: the sheet's button is reachable
+PASS mob: paper made: 30 Q, 84 min; "zyada" chapter sent
+PASS mob: no console errors
+PASS only: Home shows the Student Choice card with its own line
+PASS only: the new way and the chapters way; no picking, no random mock
+PASS only: the old bar still leads to the chapter tests
+PASS only: one small chapter: the paper starts at all its 13 questions, 21 min
+PASS only: "zyada" Off: no mark, no hint
+PASS only: Physics and Maths are said to give nothing
+PASS only: paper made: 13 Q, 21 min, no "more" sent
+PASS only: no console errors
+TOTAL 53 PASS 50 FAIL 3
+UI exit 0
+UIDONE 10:59:25 bridge alive: no
+
+===== ui279.log =====
+PASS desk: Master row of each built paper has "Level sheet"
+PASS desk: the dialog says no sheet yet (students' results, as today)
+PASS desk: a sheet with a bad row: refused, no "Lagao" offered
+PASS desk: dry run first ("5 rows sahi", Q6 Medium), 2 Easy · 2 Medium · 1 Hard · 1 Extremely hard
+PASS desk: "Lagao": the row says its levels
+PASS desk: Level aur Tags: "2027 Jan Attempt" row with a switch; 5 by the sheet, 1 Medium, 2 papers, 1 without a sheet
+PASS desk: the switch goes On
+PASS desk: the owner's Medium list: Q6, "Sheet mein row nahi"
+   failed calls: [(422, '/admin/shift-papers/TEST_S1/level-sheet?dry=true')] | console: ['Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)']
+PASS desk: no server error (only the expected 422 for the bad sheet)
+PASS desk: student paper page names it a real 2027 paper
+PASS mob: Level aur Tags: "2027 Jan Attempt" row with a switch; 5 by the sheet, 1 Medium, 2 papers, 1 without a sheet
+PASS mob Level aur Tags: no horizontal overflow
+PASS mob: the row keeps its levels
+PASS mob: the dialog shows the sheet that is on
+PASS mob level sheet dialog (on): no horizontal overflow
+   failed calls: [] | console: []
+PASS mob: no server error (only the expected 422 for the bad sheet)
+PASS mob: student paper page names it a real 2027 paper
+TOTAL 17 PASS 17 FAIL 0
+UI exit 0
+UIDONE 10:58:57 bridge alive: no

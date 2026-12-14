@@ -1,0 +1,57 @@
+START 09:57:30: python -u tests/replace_iso300.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS no customer DB handles remain
+PASS fixture: Draft mock ready with cut pieces
+PASS problems view lists replaced (empty) per question
+PASS chunked image upload completes (more than one part)
+PASS PDF upload completes with 2 pages
+PASS non-picture file is refused on complete (422)
+PASS upload page 2 renders as PNG
+PASS page outside the upload 404
+PASS reviewer cannot replace (403)
+PASS another owner cannot use this book or upload (404)
+PASS reviewer cannot upload a replacement source
+PASS empty box refused (422)
+PASS a piece the question does not have is refused (409)
+PASS a solution picture the question does not have is refused (409)
+PASS stale revision refused on save (409)
+PASS preview: PNG at the width of the old solution picture
+PASS preview changes nothing
+PASS Draft solution picture saved
+PASS problems view marks solution:0 replaced
+PASS fix screen now shows the owner picture for solution 0
+PASS replacement saved as its own picture (rendered_png, source_mask none)
+PASS Draft option A piece saved
+PASS option A replacement served at the exact piece box size
+PASS Draft undo: option A back to the machine piece
+PASS undo of something never replaced 404
+PASS Draft option B piece saved (to be used when Live)
+PASS mock goes Live
+PASS Live paper: Q2 solution picture is the owner picture
+PASS Live paper: Q1 option B piece is the owner picture, A is the machine piece
+PASS Live paper lists the owner pictures in its file ids
+PASS student starts the Live mock
+PASS student gets the owner solution picture after submit
+PASS Live undo of a Draft-time replacement: student gets the machine picture again
+PASS same owner picture chosen again on Live: student gets it again
+PASS and undo brings the machine picture back once more
+PASS Live preview says live and keeps the old width
+PASS Live solution picture switched
+PASS saved record: new path beside the old, old place kept in replaced.from
+PASS old picture still in storage (never overwritten)
+PASS Live paper itself unchanged (same refs, same pack)
+PASS servers told (picture number went up)
+PASS student who already gave the paper now gets the new picture
+PASS Live question piece switched at its exact box size
+PASS option C printed the same in Q2/Q3 (one shared picture) is refused and left as it was
+PASS Live undo restores the machine picture record exactly
+PASS student gets the machine picture again
+PASS servers told again on undo
+PASS shared picture refused (409) and left exactly as it was
+PASS audit rows for replace and undo
+dropped tejas_isolated_book170_38c5b64f
+TOTAL 49 PASS 49 FAIL 0

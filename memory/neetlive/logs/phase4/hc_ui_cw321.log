@@ -1,0 +1,111 @@
+START 11:02:54: bash tests/runners/hc_ui_cw321.sh
+
+===== bridge277.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_dfcc5664
+TEST DB KEPT: tejas_isolated_book170_dfcc5664
+
+===== ui319.log =====
+FAIL desk: chapter-wise switch shows three states, Off chosen :: 
+PASS desk: "Sirf test account" saved
+PASS desk: back to Off
+PASS desk: chapters card summary
+PASS desk: each chapter has a row with MCQ / Numerical / Kul
+PASS desk: the downloaded sheet starts with id, number, chapter, tag, score
+PASS desk: the same sheet sent back: dry run, nothing written
+PASS desk: "Chhodo" closes the dry run
+PASS desk hc page: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS desk: no failed API calls
+PASS mob: chapter-wise switch shows three states, Off chosen
+PASS mob: "Sirf test account" saved
+PASS mob: back to Off
+PASS mob: chapters card summary
+PASS mob: each chapter has a row with MCQ / Numerical / Kul
+PASS mob: the downloaded sheet starts with id, number, chapter, tag, score
+PASS mob: the same sheet sent back: dry run, nothing written
+PASS mob: "Chhodo" closes the dry run
+PASS mob hc page: no horizontal overflow
+BAD CALLS [] LOGS []
+PASS mob: no failed API calls
+TOTAL 20 PASS 19 FAIL 1
+UI exit 0
+UIDONE 11:02:53 bridge alive: no
+
+===== ui321.log =====
+PASS owner saves chapter-wise Off (never saved = "Sab students" since 4 Dec)
+PASS desk: switch Off: the High chance page makes no failed call
+PASS desk: switch Off: no chapter-wise buttons, today's page as before (boxes there)
+PASS desk: switch Off: no coverage badge on the boxes
+PASS desk: switch Off: the chapter-wise page says "Chapter-wise abhi band hai"
+PASS owner turns chapter-wise to "Sab students"
+PASS desk: the two big buttons are there
+PASS desk: the Physics box shows the coverage bar "..% list dekh li" (closed subjects none)
+PASS desk: chapters step lists the open subject's chapters with counts
+PASS desk: search finds a chapter by name
+PASS desk: "Sab chuno" ticks them all, the bar counts
+PASS desk: count step: 10 asked, the bar says so
+PASS desk: "Zyada x2" on a chapter
+PASS desk: "Subject-wise" shows the subject count
+PASS desk: review box: per chapter, adds up to 10, new and again, marks 40
+PASS desk review: no horizontal overflow
+PASS desk: "Haan, mock banao" opens the new mock
+PASS desk: the ticks are remembered on this browser
+PASS desk: Khud chuno shows the ticked chapters' questions, without options
+PASS desk: 3 chosen, the bar says 3 / 75
+PASS desk pick: no horizontal overflow
+PASS desk: Khud chuno review: exactly the 3 chosen
+PASS desk: the Khud chuno mock opens
+PASS desk: a chapter that left the list loses its tick quietly, with one line
+PASS desk: "Theek hai" closes the line; the stored ticks no longer have it
+PASS desk chapters: no horizontal overflow
+PASS desk: asked for every question of the ticked chapters, the review shows them all
+CHAPTERS 200
+PASS desk: owner removes one of those questions while the review box is open
+PASS desk: "Haan, mock banao" says the counts changed (not a dead end)
+PASS desk: the review refreshes by itself with one question less, no stale error, the "ginti badli" line stays
+PASS desk: then "Haan, mock banao" makes the mock
+PASS desk: (owner puts the question back)
+BAD CALLS [] LOGS ['Failed to load resource: the server responded with a status of 409 (Conflict)']
+PASS desk: no failed API calls, no page errors
+PASS mob: the two big buttons are there
+PASS mob: the Physics box shows the coverage bar "..% list dekh li" (closed subjects none)
+PASS mob: chapters step lists the open subject's chapters with counts
+PASS mob: search finds a chapter by name
+PASS mob: "Sab chuno" ticks them all, the bar counts
+PASS mob: count step: 10 asked, the bar says so
+PASS mob: "Zyada x2" on a chapter
+PASS mob: "Subject-wise" shows the subject count
+PASS mob: review box: per chapter, adds up to 10, new and again, marks 40
+PASS mob review: no horizontal overflow
+PASS mob: "Haan, mock banao" opens the new mock
+PASS mob: the ticks are remembered on this browser
+PASS mob: Khud chuno shows the ticked chapters' questions, without options
+PASS mob: 3 chosen, the bar says 3 / 75
+PASS mob pick: no horizontal overflow
+PASS mob: Khud chuno review: exactly the 3 chosen
+PASS mob: the Khud chuno mock opens
+PASS mob: a chapter that left the list loses its tick quietly, with one line
+PASS mob: "Theek hai" closes the line; the stored ticks no longer have it
+PASS mob chapters: no horizontal overflow
+PASS mob: asked for every question of the ticked chapters, the review shows them all
+CHAPTERS 200
+PASS mob: owner removes one of those questions while the review box is open
+PASS mob: "Haan, mock banao" says the counts changed (not a dead end)
+PASS mob: the review refreshes by itself with one question less, no stale error, the "ginti badli" line stays
+PASS mob: then "Haan, mock banao" makes the mock
+PASS mob: (owner puts the question back)
+BAD CALLS [] LOGS ['Failed to load resource: the server responded with a status of 409 (Conflict)']
+PASS mob: no failed API calls, no page errors
+PASS owner turns chapter-wise back Off
+PASS mob: switch Off: the High chance page makes no failed call
+PASS mob: switch Off: no chapter-wise buttons, today's page as before (boxes there)
+PASS mob: switch Off: no coverage badge on the boxes
+PASS mob: switch Off: the chapter-wise page says "Chapter-wise abhi band hai"
+TOTAL 65 PASS 65 FAIL 0
+UI exit 0
+UIDONE 11:03:39 bridge alive: no

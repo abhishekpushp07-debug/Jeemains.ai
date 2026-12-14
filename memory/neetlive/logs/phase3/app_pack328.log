@@ -1,0 +1,15 @@
+START 09:43:20: python -u tests/app_pack328.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS student signup (isolated)
+PASS test account signup (isolated)
+CHAPTERS [('kinematics', 2), ('laws of motion', 1)]
+PASS samples written
+PASS every refused sample is a structured error with code and message
+PASS every Solution sample with a body carries deadline or an error deadline
+PASS no real DB handle touched
+STATUS {'01_attempt_with_solution_block.json': 200, '02_solution_state.json': 200, '03_answer_save_receipt.json': 200, '04_solution_open.json': 200, '05_solution_open_same_key_again.json': 200, '06_solution_content.json': 200, '07_refused_solution_open_second.json': 409, '08_refused_answer_while_open.json': 409, '09_mark_only_while_open.json': 200, '10_visit_while_open.json': 200, '11_status_light_clock.json': 200, '12_solution_close.json': 200, '13_refused_content_after_close.json': 409, '14_refused_answer_locked.json': 409, '15_mark_only_on_locked.json': 200, '16_refused_already_seen.json': 409, '17_refused_auto_submit_early.json': 409, '18_submit.json': 202, '19_result_solution_flags.json': 200, '20_refused_open_after_submit.json': 409, '21_normal_student_no_solution.json': 200, '22_refused_switch_off.json': 403, '23_owner_solution_page.json': 200, '24_hc_chapterwise_open_closed.json': 200, '25_hc_chapterwise_open.json': 200, '26_hc_refused_closed_for_normal_student.json': 403, '27_hc_chapters.json': 200, '28_hc_refused_too_many.json': 422, '29_hc_review.json': 200, '30_hc_refused_changed.json': 409, '31_hc_make_chapterwise.json': 200, '32_hc_my_mocks.json': 200, '33_hc_coverage.json': 200}
+TOTAL 6 PASS 6 FAIL 0

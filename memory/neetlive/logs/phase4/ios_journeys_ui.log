@@ -1,0 +1,121 @@
+START 10:52:45: bash tests/runners/ios_journeys_ui.sh
+
+===== bridge_iosj.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS student signup (isolated)
+PASS test account signup (isolated)
+READY tejas_isolated_book170_0a9aa837
+
+===== iosj.log =====
+engine: WebKit 27.2
+PASS iphone15 landing opens
+PASS iphone15 landing: no sideways scroll
+PASS iphone15 login opens
+PASS iphone15 login: no sideways scroll
+PASS iphone15 login: phone opens the phone keypad, PIN the number keypad and stays hidden
+PASS iphone15 login: typing works in both fields (nothing sent)
+PASS iphone15 sign-up opens
+PASS iphone15 sign-up: no sideways scroll
+PASS iphone15 free mock tests opens
+PASS iphone15 free mock tests: no sideways scroll
+PASS iphone15 AITS opens
+PASS iphone15 AITS: no sideways scroll
+PASS iphone15 signed out: no page errors, no failing website calls
+PASS iphone15 paper: Start -> Get Ready -> Begin opens the player
+PASS iphone15 paper: tapping option A selects it
+PASS iphone15 player: no sideways scroll
+PASS iphone15 paper: after a reload the answer is still A (saved by the server)
+PASS iphone15 paper: submit -> result with a score
+PASS iphone15 result: "Revise in Rapid Fire" is there
+PASS iphone15 result: no sideways scroll
+PASS iphone15 result: solutions open
+PASS iphone15 solutions: no sideways scroll
+PASS iphone15 paper journey: no page errors, no failing website calls
+PASS iphone_se landing opens
+PASS iphone_se landing: no sideways scroll
+PASS iphone_se login opens
+PASS iphone_se login: no sideways scroll
+PASS iphone_se login: phone opens the phone keypad, PIN the number keypad and stays hidden
+PASS iphone_se login: typing works in both fields (nothing sent)
+PASS iphone_se sign-up opens
+PASS iphone_se sign-up: no sideways scroll
+PASS iphone_se free mock tests opens
+PASS iphone_se free mock tests: no sideways scroll
+PASS iphone_se AITS opens
+PASS iphone_se AITS: no sideways scroll
+PASS iphone_se signed out: no page errors, no failing website calls
+PASS iphone_se paper: Start -> Get Ready -> Begin opens the player
+PASS iphone_se paper: tapping option A selects it
+PASS iphone_se player: no sideways scroll
+PASS iphone_se paper: after a reload the answer is still A (saved by the server)
+PASS iphone_se paper: submit -> result with a score
+PASS iphone_se result: "Revise in Rapid Fire" is there
+PASS iphone_se result: no sideways scroll
+PASS iphone_se result: solutions open
+PASS iphone_se solutions: no sideways scroll
+PASS iphone_se paper journey: no page errors, no failing website calls
+PASS ipad_new landing opens
+PASS ipad_new login opens
+PASS ipad_new login: phone opens the phone keypad, PIN the number keypad and stays hidden
+PASS ipad_new login: typing works in both fields (nothing sent)
+PASS ipad_new sign-up opens
+PASS ipad_new free mock tests opens
+PASS ipad_new AITS opens
+PASS ipad_new signed out: no page errors, no failing website calls
+PASS ipad_new paper: Start -> Get Ready -> Begin opens the player
+FAIL ipad_new paper: tapping option A selects it :: 
+FAIL ipad_new paper: after a reload the answer is still A (saved by the server) :: 
+PASS ipad_new paper: submit -> result with a score
+PASS ipad_new result: "Revise in Rapid Fire" is there
+PASS ipad_new result: solutions open
+PASS ipad_new paper journey: no page errors, no failing website calls
+PASS mac_safari landing opens
+PASS mac_safari login opens
+PASS mac_safari login: phone opens the phone keypad, PIN the number keypad and stays hidden
+PASS mac_safari login: typing works in both fields (nothing sent)
+PASS mac_safari sign-up opens
+PASS mac_safari free mock tests opens
+PASS mac_safari AITS opens
+PASS mac_safari signed out: no page errors, no failing website calls
+PASS mac_safari paper: Start -> Get Ready -> Begin opens the player
+PASS mac_safari paper: tapping option A selects it
+PASS mac_safari paper: after a reload the answer is still A (saved by the server)
+PASS mac_safari paper: submit -> result with a score
+PASS mac_safari result: "Revise in Rapid Fire" is there
+PASS mac_safari result: solutions open
+PASS mac_safari paper journey: no page errors, no failing website calls
+TOTAL 76 PASS 74 FAIL 2
+UI exit 0
+dropped tejas_isolated_book170_0a9aa837 still there: False
+UIDONE 10:54:31 bridge alive: no
+
+===== ui266.log =====
+PASS desk: AITS line on the first page: 1 / 50 mocks on the website, Jod taaza
+PASS desk: the cards joined the Jod by themselves (4)
+PASS desk: the three attempt papers came in by themselves, newest date first, NTA before memory-based
+PASS desk: the NTA paper is read by itself: Padhe 4 / 4, jaanch 4, 1 jodi
+PASS desk: "Ginti isi se" on the NTA paper only
+PASS desk: the memory-based paper of that shift says who stands for it and waits
+PASS desk: an Off paper is read too and shows Off
+PASS desk: the stopped question is named with its step
+PASS desk: "Dobara" sends it on: ruke 0, jaanch 3
+PASS desk: nothing stopped is left on that paper
+PASS desk: "Count se hatao" on the NTA paper: the memory-based one stands and is read
+PASS desk: "Count mein lao": the NTA paper stands again
+PASS desk: "Sawaal dekho": 4 questions, one pair to pass or remove
+PASS desk: the 2026 PYQ paper is shown as our database, with no add buttons (5 Dec)
+PASS desk: "Dobara jodo" answers and the line stays
+PASS desk: no console errors / failed API calls
+desk bad [] logs []
+PASS mob: the attempt papers and their lines
+PASS mob: no horizontal overflow (Real papers)
+PASS mob: the questions table does not widen the page
+PASS mob: no horizontal overflow (first page with the AITS line)
+PASS mob: no console errors / failed API calls
+TOTAL 21 PASS 21 FAIL 0
+UI exit 0
+UIDONE 10:52:45 bridge alive: no

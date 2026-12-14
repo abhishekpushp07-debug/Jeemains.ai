@@ -1,0 +1,14 @@
+START 06:09:27: python -u tests/t200_machine308.py
+Traceback (most recent call last):
+  File "/app/backend/tests/t200_machine308.py", line 60, in <module>
+    main()
+  File "/app/backend/tests/t200_machine308.py", line 26, in main
+    raw = SRC.read_bytes()
+          ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/p2/t200src/Bloodline_Question_Bank.pdf'

@@ -1,0 +1,49 @@
+START 09:54:36: python -u tests/matched_trial_iso1208.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS 0. other callers of the shared model call are unchanged: costs is an optional last argument, default None
+PASS A. a student 403, no sign-in 401 (view and start)
+PASS A. an unknown paper 404, an empty name 422
+PASS B. the paper list counts what is left to read
+PASS B. start answers at once with the report running
+Matched real e51a62ce-4ece-5d9e-8ca8-94be625d609f stopped at queued (ValueError:picture), try 1
+Matched real e51a62ce-4ece-5d9e-8ca8-94be625d609f stopped at queued (ValueError:picture), try 2
+PASS B. 5 read, the picture question never sent to the AI: 5 calls, all reads, no AITS / shortlist / deep call
+PASS B. the picture question stops after 2 tries with its reason; the others stand at "read" (matching stays for later)
+PASS B. report: done, 5 / 6 read, 1 not read, 5 calls, $0.50, seconds counted
+PASS B. the Google-page gate: 4 ready, 1 held for the key, the picture miss named
+PASS B. the AITS card waiting in the line was not read, the lease is free
+PASS C. all read: 422 with the reason, no call
+Astra request failed: category=provider_response status=400 type=E400 parameter_markers=[]
+Matched real 7c710490-4645-5891-aba3-fa035a44b380 stopped at queued (reply:provider_response:400), try 1
+Astra request failed: category=provider_response status=400 type=E400 parameter_markers=[]
+Matched real 7c710490-4645-5891-aba3-fa035a44b380 stopped at queued (reply:provider_response:400), try 2
+Astra request failed: category=provider_response status=400 type=E400 parameter_markers=[]
+Matched real 4c1a16e7-18bd-5a31-9c00-1c1a7872bcd5 stopped at queued (reply:provider_response:400), try 1
+PASS D. 3 calls only, then stopped with the reason on the screen
+PASS D. question 1 stopped after 2 tries, question 2 had 1 try, 6 wait untouched; the reason is kept (category + HTTP status)
+PASS D. no money counted for a request the AI refused
+PASS E. all 8 read in 8 calls, report done 8 / 8
+Astra request failed: category=provider_response status=None type=ValueError parameter_markers=[]
+Matched real 22704ec4-4ff4-5958-9c32-55ac20392a84 stopped at queued (reply:provider_response), try 1
+Astra request failed: category=provider_response status=None type=ValueError parameter_markers=[]
+Matched real 22704ec4-4ff4-5958-9c32-55ac20392a84 stopped at queued (reply:provider_response), try 2
+Astra request failed: category=provider_response status=None type=ValueError parameter_markers=[]
+Matched real 14eb89bc-a841-5928-9a65-17087fb95686 stopped at queued (reply:provider_response), try 1
+PASS F. junk: stopped after 3 calls, $0.30 counted
+PASS G. AI busy: 409 with the reason, the view says busy
+PASS H. allowance 0: stopped with the allowance note, no call
+Astra request failed: category=provider_response status=400 type=E400 parameter_markers=[]
+Matched real 284c2ab3-4564-52e8-9e05-15df6bea7b97 stopped at queued (reply:provider_response:400), try 1
+Astra request failed: category=provider_response status=400 type=E400 parameter_markers=[]
+Matched real 284c2ab3-4564-52e8-9e05-15df6bea7b97 stopped at queued (reply:provider_response:400), try 2
+Astra request failed: category=provider_response status=400 type=E400 parameter_markers=[]
+Matched real 7788cfc9-a263-52da-9b97-74fb4e9a6ea4 stopped at queued (reply:provider_response:400), try 1
+PASS I. drain: 3 calls, then the note; 4 questions wait; the AITS card not tried
+Astra request failed: category=provider_response status=400 type=E400 parameter_markers=[]
+PASS Z. provider_failure: same message as before, plus category and status
+PASS Z. no real DB handle touched
+TOTAL 21 PASS 21 FAIL 0

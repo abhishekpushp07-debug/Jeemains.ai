@@ -1,0 +1,51 @@
+START 09:50:53: python -u tests/hc_chapters319_t1.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_2d47f50b
+PASS no customer DB handles remain
+INFO near: same chapter NOT warned (false negatives) :: []
+INFO near: different chapters warned (false positives) :: []
+PASS near: basic plural / & / punctuation variants warned
+PASS near: never warns a name against itself-key and similar() is symmetric-safe
+PASS key_of: "N/A", "-", "none", "Chapter nahi diya" are none bucket
+PASS key_of: a real chapter that contains a subject word is kept ("Physics of Waves")
+PASS student signup (isolated)
+PASS card: owner only (student 401/403)
+PASS card: signed out 401/403
+PASS card: unknown exam 404
+PASS card: subject missing 422
+PASS download: unknown subject 404
+PASS download: signed out 401/403
+PASS upload: student 401/403
+INFO card :: {'chapters': [('Optics', 2), ('Laws of Motion', 2), ('Work Energy', 1)], 'none': {'mcq': 1, 'numerical': 0, 'total': 1}, 'from_pdf': 2}
+PASS card: stored made-up "Physics" with a chapter-wise PDF counts under the PDF name
+PASS card: "Optics"/"optics" one chapter (MCQ 1 + Num 1)
+PASS card: totals add up (chapters + none = total)
+PASS download: second sheet "Padhiye"
+INFO download chapters :: ['Optics', 'optics', None, 'Laws of Motion', 'Laws of Motion', 'Work Energy']
+PASS download: stored "Physics" row shows what? (card says Laws of Motion)
+INFO download vs card mismatch on made-up stored name :: {'download': 'Laws of Motion', 'card': 'Laws of Motion'}
+INFO round trip dry (same file back) :: {'status': 200, 'changed': 0, 'rows': 5, 'left_out': {'gone': 0, 'empty': 1}, 'message': 'Dry run theek: 5 rows sahi hain, 0 sawaal badlenge. Abhi kuch nahi badla; lagane ke liye "Lagao" dabaiye. 1 khaali rows chhodi.'}
+PASS round trip dry: 200, the empty-chapter row left out
+PASS round trip dry: an untouched downloaded sheet reports 0 changes
+PASS round trip dry: nothing written
+PASS id unknown but number valid: id wins -> 422 "nahi mila" (no fallback to number)
+PASS same id twice -> 422 "do baar"
+PASS id row and number row pointing at the same question -> 422 "do baar"
+PASS score 101 -> 422
+PASS only empty rows -> 422 "koi bhari row nahi" and the left-out count said
+PASS card rebuilt after tags sheet Lagao (new chapter shown, none bucket smaller)
+PASS reorder 200
+PASS number-only sheet after a reorder: warned (2 moved)
+INFO no snapshot + reorder only: warning :: 
+PASS switch test: student door 2 answer identical to Off
+PASS switch all: student door 2 answer identical to Off
+PASS switch: same state again is 200 and audited again
+INFO switch: unknown extra field :: 422
+PASS switch back off
+INFO allowed(None) with Off :: False
+PASS no real DB handle touched
+TOTAL 34 PASS 34 FAIL 0

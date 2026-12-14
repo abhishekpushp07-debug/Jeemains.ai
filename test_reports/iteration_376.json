@@ -1,0 +1,29 @@
+{
+  "summary": "Phase 23 backend RETEST, run only on disposable isolated DBs through /root/p2/solo.sh, one suite at a time. The preview DB was not written, no JeeLive host was contacted, and nothing was deployed or committed. iteration_375 HIGH is FIXED: the owner GET /api/admin/high-chance/neet-ug returns 200 with units for all 4 subjects, PUT settings with all 4 subjects returns 200 (revision 1), settings missing Zoology still return 422, and gaps for Botany and Physics return 200. p23_extra_t1_iso passed 19/19 twice. neet180_iso23 passed 39/39. p23_probe_t1 passed 14/15; the only failure is the deferred FIG-8 rule. Regressions are green: high_chance_iso277 135/135, misfire_iso240 115/115, choice_iso229 91/91. Minors verified FIXED: misfire summary and /my/chapters break ties in profile order (P,C,B,Z in both runs, and the sort key is now deterministic); Score 650 taglines read 'Push to 520' / 'Fly to 650' (JEE still gives 160/200 via score_target); t200_check uses PAPER/PER/NUMQ from the profile and recipe.get (no 'Mathematics' KeyError); learning_progress EXAM_COUNTS has 'NEET UG': (180, 0). Ledger: `ledger_p23.py` gives rows 273, fixed 23, deferred 89, explained 161, open 0, matching the claim. I checked all 23 'fixed' rows by script: each current line matches the ledger text and does not appear in git HEAD (0 suspects). The deferrals are recorded honestly: FIG 8 goes to Phase 26 (ledger t200_engine.py:16 deferred, FIX_LIST.md:91, GATES:430), and Levels for neet-ug go to Phase 27 (FIX_LIST.md:92, GATES:430; neet180 asserts the plain 404).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "memory/product/phase23/requirement.md REQ-216 / line 21", "issue": "The requirement text still says levels report all four subjects. It has no note that levels for neet-ug are deferred to Phase 27. The deferral is recorded only in FIX_LIST and GATES."},
+      {"endpoint": "GET /api/admin/high-chance/neet-ug/gaps?subject=Botany", "issue": "Returns 200 with units [], but the 'source' field still says 'NTA JEE Main 2026 syllabus (Paper 1)' for a NEET subject. This is cosmetic until the Phase 33 NEET syllabus."},
+      {"endpoint": "tejas/t200_papers.refresh_mocks:95", "issue": "The blocked filter still matches the hard-coded string \"'75' in x\". It is harmless because len(rows) != PAPER is added separately, but it is a leftover JEE size."},
+      {"endpoint": "tejas/t200_engine.check_paper", "issue": "DEFERRED to Phase 26, as recorded: FIG=8 still rejects a NEET-shaped paper ('credited figure 8 nahi' for each subject). The probe flags it as expected."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/p23_extra_t1_iso.py", "/app/backend/tests/neet180_iso23.py", "/app/backend/tests/p23_probe_t1.py", "/app/backend/tests/high_chance_iso277.py", "/app/backend/tests/misfire_iso240.py", "/app/backend/tests/choice_iso229.py"],
+  "action_items": [
+    "Optional: add a 'deferred to Phase 27' note to REQ-216 for levels in requirement.md",
+    "Optional: make the hc_gaps 'source' label depend on the profile (or leave it blank when there are no units for the subject)",
+    "Optional: replace \"'75' in x\" in t200_papers.refresh_mocks with str(PAPER)"
+  ],
+  "critical_code_review_comments": [
+    "The UNITS guards (.get(subject, ())) in hc_fix, hc_gaps and hc_ai_read are correct and minimal. hc_ai_read.chapters with an empty units list sends the AI an empty unit list for NEET subjects. That is acceptable only while NEET High Chance stays closed (Phase 33).",
+    "misfire.py imports SUBJECTS inside the function in two different styles (inline import in summary, ORDER_RANK() helper in chapters). This duplication is small but should be unified."
+  ],
+  "updated_files": ["/app/test_reports/iteration_376.json"],
+  "success_rate": {"backend": "100% of non-deferred checks (p23_extra 19/19 x2, neet180 39/39, probe 14/15 with 1 deferred, regressions 341/341)", "frontend": "skipped (Phase 24)"},
+  "seed_data_creation": "None in the preview DB. Isolated DBs were dropped by the suites. The high_chance_iso277 kept DB (tejas_isolated_book170_37e4bbc3) was dropped by hand and its line removed from /root/p2/kept_test_dbs.txt. The probe DB tejas_isolated_t1probe does not exist. There are now 0 tejas_isolated_* DBs and the kept list is empty.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run suites via `cd /app/backend && bash /root/p2/solo.sh python -u tests/X.py`. Run the probe with MONGO_URL=mongodb://127.0.0.1:27017 DB_NAME=tejas_isolated_t1probe; its 1 FAIL (FIG 8) is the deferral to Phase 26. high_chance_iso277 keeps its DB: drop it and clean /root/p2/kept_test_dbs.txt afterwards."
+}

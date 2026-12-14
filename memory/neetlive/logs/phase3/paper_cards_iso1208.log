@@ -1,0 +1,19 @@
+START 09:55:36: python -u tests/paper_cards_iso1208.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS intake runs
+PASS unfinished: a Draft paper gives no paper card
+PASS paper facts: Memory / NTA, date and shift kept
+PASS every question one card, queued for its one reading
+PASS one question changed: only that one is read again (old reading set aside), the other 3 keep theirs
+Matched real 4320f3af-2b30-53f2-a888-0c182a04a8f7 stopped at read (KeyError:paths), try 1
+Matched real 4320f3af-2b30-53f2-a888-0c182a04a8f7 stopped at read (KeyError:paths), try 2
+Matched real 3293bf68-890f-5449-ac62-d73f8533453e stopped at read (KeyError:paths), try 1
+PASS database: the NTA paper joins once published; the memory-based paper never does
+PASS the PDF engine's papers unchanged by all of it (except the owner's own correction)
+PASS no model call
+PASS no real DB handle touched
+TOTAL 9 PASS 9 FAIL 0

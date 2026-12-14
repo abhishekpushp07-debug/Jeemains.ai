@@ -1,0 +1,43 @@
+START 09:43:44: python -u tests/bank327.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_8821ae62 leftover []
+PASS closest order: rung first, then score, then DIRECT; at most 4
+PASS more than 51 firm: the closest 51 shown, the rest kept as "aur bhi pakke"
+PASS fewer than 38: filled Same concept > subtopic > topic, then Same chapter only to reach 38 (red)
+PASS a tie: a card not used yet goes first
+PASS the same input in another order gives the same choice
+SECTIONS {'AITS': {'section': 'AITS', 'cards': 1, 'read': 1, 'reused': 1, 'left': 0, 'figures': 0, 'calls': 0}, 'PYQ': {'section': 'PYQ', 'cards': 5, 'read': 0, 'reused': 0, 'left': 5, 'figures': 0, 'calls': 5}, 'High Chance': {'section': 'High Chance', 'cards': 1, 'read': 0, 'reused': 0, 'left': 1, 'figures': 0, 'calls': 1}, 'Chapter-wise': {'section': 'Chapter-wise', 'cards': 4, 'read': 0, 'reused': 0, 'left': 4, 'figures': 0, 'calls': 4}, 'Bloodline': {'section': 'Bloodline', 'cards': 1, 'read': 0, 'reused': 0, 'left': 1, 'figures': 0, 'calls': 1}, 'Wing Fire': {'section': 'Wing Fire', 'cards': 0, 'read': 0, 'reused': 0, 'left': 0, 'figures': 0, 'calls': 0}, 'Mocks': {'section': 'Mocks', 'cards': 0, 'read': 0, 'reused': 0, 'left': 0, 'figures': 0, 'calls': 0}}
+PASS sync: every section counted (TEST copy left out)
+PASS the same question in two sections is one card with both places (oldest first)
+PASS an AITS question already read by Matched keeps that reading (never read again)
+PASS no card from the TEST copy
+PASS owner sets the shift limits (test: 2–3)
+YAAD {'cards': 11, 'read': 11, 'unread': 0, 'failed': 0, 'today': {'calls': 28, 'opus': 26, 'figure': 0, 'second': 2, 'chars': 108600}, 'reals': {'done': 4}, 'note': ''}
+PASS "Padhai chalao": every card read once (Opus stand-in); today's calls counted
+VIEW [{'key': 'read', 'ok': True, 'text': '4/4 padhe, 4/4 jaanche'}, {'key': 'rung', 'ok': True, 'text': 'Koi match Same topic se neeche nahi'}, {'key': 'before', 'ok': True, 'text': 'Har source shift se pehle website par tha'}, {'key': 'count', 'ok': True, 'text': '2 match (seema 2–3)'}, {'key': 'same', 'ok': True, 'text': 'Dobara chalane par wahi list'}] [(1, [('Twin', 'ai', 'Kinematics 1 · Q 1'), ('Twin', 'ai', 'High Chance Physics PHY-045'), ('Same chapter', 'tags', 'Kinematics 1 · Q 2'), ('Same chapter', 'tags', 'Bloodline · Mock 03 · Q 7')]), (2, [('Twin', 'ai', 'AITS Mock 12 · Q 5')]), (3, [('Same subtopic', 'tags', 'JEE Main 2025 · 22 Jan S1 · Q 7')]), (4, [('Same subtopic', 'tags', 'Kinematics 1 · Q 2'), ('Same subtopic', 'tags', 'Bloodline · Mock 03 · Q 7'), ('Same chapter', 'tags', 'Kinematics 1 · Q 1'), ('Same chapter', 'tags', 'High Chance Physics PHY-045')])]
+PASS Q1 (projectile): closest is a Same-question-level pair checked by both AI, sources oldest first, both copies listed
+PASS Q2 (lens): the AITS question matches; the copy put on the website after the shift never comes
+PASS Q3 (wave pulse): only a tag rung (Same topic / chapter), shown with its real name
+PASS Q4: nothing near is shown as nothing (never "Not a match")
+PASS the real paper never matches itself
+PASS Pakki jaanch all green: 4/4 read and checked, no Same chapter, all before the shift, count 2–3, same again
+PASS the same list when read again
+PASS "Hatao": that claim goes and the next closest takes its place
+PUBLISH 200 {"data":{"message":"Publish ho gaya: 4 mein se 2 sawaalon ki aatma pehle se hamare app par thi. App 2 minute mein le lega.","id":"2027-01-21-s1","matched":2,"paper_id":"matched-2027-01-21-s1","updated_at":1796809427},"error":null,"meta":{"api_version":"1","request_id":"b2f8b8ab-43dd-41e0-acc0-5d16e7
+PASS publish (checks green)
+APP ITEM {"n": 1, "subject": "Physics", "chapter": "Kinematics", "jee": {"text": "A particle is projected with speed 20 m/s at 30 degrees above the horizontal. Its time of flight is", "images": [], "options": ["1 s", "2 s", "3 s", "4 s"], "correct": "B", "solution": "Worked: A particle is projected with speed 20 m/"}, "ours": [{"text": "A ball is thrown with speed 40 m/s at 30 degrees above the horizontal. Its time of flight is", "images": [], "options": ["2 s", "4 s", "6 s", "8 s"], "correct": "B", "solution": "Worked: A ball is thrown with speed 40 m/s at 30", "source": "Kinematics 1 · Q 1", "tag": "Twin", "question_key": "Yd3b3de4294c3e7d31c58", "rung": "B", "score": 100.0, "locations": [{"section": "Chapter-wise", "label": "Kinematics 1 · Q 1", "set_id": "TEST_ch1", "question_id": "c1", "number": 1}], "question_id": "mq-398f1a7737bbdded38f97052"}, {"text": "A ball is thrown with speed 40 m/s 
+PASS the app's shift: headline, each JEE question with up to 4 of ours, each with source line, rung name, Yaad id and all places
+PASS the list carries the headline too
+PASS "Attempt all matched" paper made from the matches
+PASS run again with nothing new: no AI call at all (read once, kept)
+NEW CALLS 9 [1, 1, 1, 1]
+PASS a new card in Yaad: it is read once, and only the new card goes to the shortlist (old ones never again)
+PASS no student data ever went to the AI
+PASS the old AITS count is untouched (no AITS pairs written)
+PASS a student cannot open the owner doors
+PASS no real DB handle touched
+TOTAL 29 PASS 29 FAIL 0

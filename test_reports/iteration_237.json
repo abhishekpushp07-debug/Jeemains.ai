@@ -1,0 +1,53 @@
+{
+  "summary": "JLive Command tracking (jl.js snippet, identify/reset, forwarded events, server events, analytics opt-out, marketing consent, invite link, CEO consent + tie-break). All runs were isolated and run one at a time through /root/p2/solo.sh. Main agent suites: jl_track242.py passed 47/47, jl_ui.sh passed 22/22, misfire_iso240 passed 115/115, choice_iso229 passed 91/91, db_audit_iso194 passed 71/71. New T1 adversarial backend suite jl_adv_t1_243.py passed 52/52. New T1 UI walk ui_jl_t1_243.py (on bridge 8785, desk/tab/mob) passed 31/31. No functional bugs found. Two checks first failed because of test mistakes: /api/events returns 204, which is its unchanged contract, and the test had a name starting TEST_, which the CEO API filters out. Both checks were corrected and now pass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/events", "issue": "The brief says the site events 'still return 200', but they return 204 No Content. This is the unchanged contract (activity.py status_code=204, same before this work). It is not a bug; the wording in the brief is off."},
+      {"endpoint": "CEO /api/ceo/v1/students consent", "issue": "A channel left unticked at sign-up is stored as {status:'unknown', at:null, source:'website'}. A channel never offered (an older profile) shows {status:'unknown', at:null, source:null}. Both are 'unknown', but source differs, which may confuse the dashboard. Consider source:null whenever the status is unknown."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Analytics opt-out across devices", "issue": "The server-side opt-out (analytics_opt_out) is copied to the browser's jl.js only when the student opens /profile (ProfileSettings calls jlConsent after GET /me/preferences). If a student turned analytics off on device A and then signs in on device B, jl.js on B keeps sending page_view and forwarded events until he opens Profile. Server events are correctly skipped. Suggested fix: apply the choice at setUser and at /auth/session restore, for example by adding an 'analytics' flag to the session user or calling /me/preferences there.", "affected_selectors": ["profile-share-analytics"]},
+      {"flow": "jl.identify for staff", "issue": "auth.js calls jl.identify(id) for every signed-in user, staff included. Server events skip staff, but browser jl.js events from owner/admin sessions are attributed to staff ids. Consider identifying only when access_type === 'unverified_phone', or opting staff out.", "affected_selectors": []}
+    ],
+    "design_issues": [
+      {"screen": "/signup", "issues": ["The four update checkboxes are drawn as circles, so they look like radio buttons. Users may think only one channel can be picked. A rounded-square checkbox would read better."]},
+      {"screen": "/privacy and sign-up notice", "issues": ["The text says 'no third-party trackers', but index.html also loads PostHog (us.i.posthog.com, left untouched by design). The claim is not strictly accurate. Owner may want to reword it, e.g. 'no advertising trackers'."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/jl_adv_t1_243.py",
+    "/app/backend/tests/ui_jl_t1_243.py",
+    "/app/backend/tests/runners/jl_ui_t1.sh",
+    "/app/backend/tests/jl_track242.py",
+    "/root/p2/ui242.log",
+    "/root/p2/ui243_t1.log"
+  ],
+  "action_items": [
+    "(Recommended, privacy) Apply the profile's analytics opt-out to jl.js at sign-in and session restore, not only when /profile is opened.",
+    "(Optional) Skip jl.identify, or opt out jl.js, for staff sessions.",
+    "(Optional) Reword 'no third-party trackers' on /privacy and on the sign-up notice, because PostHog is also loaded.",
+    "(Optional) Make the source field consistent for 'unknown' consent in the CEO API."
+  ],
+  "critical_code_review_comments": [
+    "jl_track.track_server: fire-and-forget is correct. It reads the profile at send time, so staff (no phone profile) and opted-out students are skipped. It does one retry with the same event_id on 5xx or a network error, and no retry on 4xx (verified). clean() caps props at 30, cuts strings to 200 characters, and drops None/dict/list (verified).",
+    "phone.signup: ref is limited to max_length 64 by Pydantic (65 characters gives 422). A value that fails REF ^[A-Za-z0-9_-]{1,32}$ is dropped silently, for example 33-64 characters, <script>, $where, spaces or unicode (verified). The referral codes from the collector are 4-16 alphanumeric characters, so REF accepts more than real codes need. This is harmless.",
+    "me_prefs.referral: the code and link are checked with strict regexes. A 'data' wrapper is accepted. A 500, non-JSON, a 17-character code or an injected link gives the 503 sentence and nothing is cached (verified). Each student's code is cached on their own profile.",
+    "attempts: attempt_started uses the same uuid5 for Start and Begin. attempt_submitted is sent only when status == completed. preflight_failed is not sent for staff or opted-out students (verified).",
+    "ProfileSettings is rendered only for access_type unverified_phone, so staff see no 403 noise (verified)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/jl_adv_t1_243.py (new)",
+    "/app/backend/tests/ui_jl_t1_243.py (new)",
+    "/app/backend/tests/runners/jl_ui_t1.sh (new, also copied to /root/p2)"
+  ],
+  "success_rate": {"backend": "100% (47 + 52 new + 277 regression checks)", "frontend": "100% (22 + 31 new browser checks)"},
+  "seed_data_creation": "None in the real DB. Every student, attempt and profile was created in throw-away tejas_isolated_* DBs, which were dropped afterwards. jl_adv_t1_243 counted the real preview DB (profiles/attempts/events/sessions) before and after, read-only, and the counts were unchanged. No 981112429x or 9822243xxx numbers exist in the real DB. Old empty leftover DBs (tejas_isolated_book170_19f082e9, tejas_isolated_window177_*) were already there before this run and were not touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "test_credentials": "None permanent (see /app/memory/test_credentials.md, JLive Command section). The bridge cookies are in /tmp/uibridge242/bridge.json while the bridge runs.",
+  "context_for_next_testing_agent": "Run one at a time: cd /app/backend && bash /root/p2/solo.sh python -u tests/jl_adv_t1_243.py (52 checks; tejas.jl_track.post is mocked, about 25 s), then bash /root/p2/solo.sh bash /root/p2/jl_ui_t1.sh (log /root/p2/ui243_t1.log, 31 checks; tribeapp.pro and wa.me are blocked; it injects a fake window.jl.ref to check that ref reaches the sign-up body). Note: POST /api/events returns 204 by contract. CEO lists hide profiles whose name or display_name starts with TEST_, so never give a test student a TEST_ name when checking CEO output. Nothing ever called the real collector: post() is monkeypatched in every suite and the browser routes block tribeapp.pro."
+}

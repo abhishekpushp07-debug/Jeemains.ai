@@ -1,0 +1,24 @@
+pocket,name,status,what,proof
+B,Five pictures per question,done,"question + A–D per question, 900 pieces on the 180-question TEST paper; order q,A,B,C,D",cutter_neet_iso34 JRN-277
+C,PNG source + WebP copy,done,"every stored picture is PNG; pictures.webp_of gives the lossless pixel-checked WebP copy (made from the PNG, cached by hash)",JRN-277
+D,Dedup by hash,done,file id = book + picture sha + role; building the paper again stores 0 new files,JRN-277
+E,"Crop-boundary check, precise reason",done,"reader reason now says what was crossed and where (a picture / a line of text / a diagram or table, which edge, % down the page); prefix kept for hidden_picture249",book_reader.py
+F,Held cut with a precise reason,done,Chemistry Q50: 'Option C ke bahut door daayin taraf kuch chhapa hai…' (cutter Held); mock held naming the question,JRN-278
+G,New hold: figure touching an option label,done,eye check found a diagram printed against option A cut INTO option A as 'ok'; cutter now holds it ('…ke label se ek bada chitra ya table juda hua chhapa hai…'); CUT_VERSION 3→4,JRN-278 touching (18 questions held)
+H,Fix list: Fix karna hai,done,"held TEST NEET mock listed, laptop + 390, no sideways scroll, no errors",p34_walk + screens
+I,Fix list: Live ke liye taiyaar,done,clean TEST NEET mock listed,p34_walk
+J,FixMock names question + reason,done,FixMock page shows Q50 and the reason at 390 and 1440,p34_walk
+K,Hissa flow,done,owner's boxes (C takes the figure) preview ok → saved → re-cut 'manual' → mock ready → moves to Live ke liye taiyaar; new C picture holds the figure,JRN-280 + p34_walk
+L,Re-check after fix,done,mock re-matched with 0 issues,JRN-280
+M,Cutter version recorded,done,book payload + view cutter_version (4); every cut carries v,JRN-277
+N,Cut time per question,done,0.0047 s / question in the sealed worker (180 cut requests),CUT_MEASURE_P34.json
+O,Pictures and bytes per paper,done,"1260 pictures (900 pieces + whole-question + solution); PNG 3876084 B, WebP 3033624 B; pieces PNG 1452367 B / WebP 1268940 B",CUT_MEASURE_P34.json
+P,Eye check: Botany diagrams,done,p34_eye/botany_diagrams.png — diagram/table inside the question picture,looked at
+Q,Eye check: Zoology diagrams,done,p34_eye/zoology_diagrams.png,looked at
+R,Eye check: Chemistry formulas,done,p34_eye/chemistry_formulas.png,looked at
+S,Eye check: hissa result,done,p34_eye/hissa_fix_q50.png and Fix screens at 390 / 1440,looked at
+T,No AI,done,AI calls counted: 0,JRN-277..281
+U,Hinglish labels unchanged,done,"hinglish_diff_p31 0 (new Held reason is a new string, no label changed)",guard
+V,Storage folder check (root),done,see NEETLIVE_GATES Phase 34 'Storage folder',code + DB scan
+W,Cut-failure ledger,done,CUT_FAILURES_P34.csv,file
+X,Notes for Phase 39,done,NEET_READER_NOTES.md › Phase 34 cutter,file

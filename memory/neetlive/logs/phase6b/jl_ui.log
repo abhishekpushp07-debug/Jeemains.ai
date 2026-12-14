@@ -1,0 +1,38 @@
+START 12:52:43: bash tests/runners/jl_ui.sh
+
+===== bridge242.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_0122a72e
+dropped tejas_isolated_book170_0122a72e
+
+===== ui242.log =====
+FAIL jl.js: the snippet loads it from the collector (request seen, blocked here) :: []
+FAIL jl.init with the public key and endpoint :: []
+PASS sign-up: four update boxes, none ticked
+PASS sign-up: analytics notice under the form
+FAIL after sign-up: jl.identify(user id), never the phone :: []
+PASS sign-up saved WhatsApp granted, others unknown
+FAIL rank tool open is forwarded as rank_tool_opened {tool} :: []
+PASS page_open is not forwarded (jl.js counts pages itself)
+PASS privacy page: analytics notice
+PASS profile: invite link from JLive Command
+PASS profile: WhatsApp share carries the message and link
+PASS profile: Share usage analytics on by default
+PASS profile: WhatsApp updates shows On (from sign-up)
+FAIL WhatsApp share -> share_sheet_opened {target whatsapp, from profile} :: []
+FAIL analytics Off: saved, jl.optOut, jl_optout=1 :: {'analytics': False, 'consent': {'whatsapp': {'status': 'granted', 'at': '2026-12-09T12:52:53Z', 'source': 'website'}, 'sms': {'status': 'unknown', 'at': None, 'source': 'website'}, 'call': {'status': 'unknown', 'at': None, 'source': 'website'}, 'email': {'status': 'unknown', 'at': None, 'source': 'website'}}}
+FAIL analytics On again: jl.optIn, jl_optout=0 :: 
+PASS consent toggles: SMS granted, WhatsApp denied
+FAIL sign out: jl.reset :: 
+FAIL desk: no 5xx and no page errors :: ([(503, '/rank/x/adv/meta'), (503, '/rank/x/wb/meta')], [])
+FAIL returning student: session restore calls jl.identify(id) :: []
+PASS session user carries his analytics choice
+FAIL turned Off on another device: jl.optOut at restore, no identify :: 
+PASS staff session: never identified to JLive Command
+PASS mob profile: no horizontal overflow
+PASS mob signup: no horizontal overflow
+TOTAL 25 PASS 14 FAIL 11

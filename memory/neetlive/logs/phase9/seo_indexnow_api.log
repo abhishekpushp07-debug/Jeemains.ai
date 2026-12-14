@@ -1,0 +1,16 @@
+START 14:26:09: python -u tests/seo_indexnow_api.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Traceback (most recent call last):
+  File "/app/backend/tests/seo_indexnow_api.py", line 117, in run
+    await main()
+  File "/app/backend/tests/seo_indexnow_api.py", line 42, in main
+    key_file = Path('/app/frontend/public') / f'{X.KEY}.txt'
+                                                 ^^^^^
+AttributeError: module 'tejas.seo_indexnow' has no attribute 'KEY'
+FAIL completed without exception :: AttributeError("module 'tejas.seo_indexnow' has no attribute 'KEY'")
+dropped tejas_isolated_book170_e0205b05
+TOTAL 1 PASS 0 FAIL 1

@@ -1,0 +1,35 @@
+START 05:34:44: python -u tests/matched_iso246.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS rule v1: section 7 example Twin
+PASS rule v1: swapped asked + close method = C1 85
+PASS rule v1: close variant 72.5 = C2
+PASS rule v1: identical = A, memory-based paper holds it at B
+PASS rule v1: transfer NO stops at D; all different = E
+PASS rule v1: one changed set-up element = C2 90
+PASS rule v1: two models combine at the lower grade
+PASS rule v1: SWAPPED only for asked
+PASS ladder: 10 at C2 < 45 -> gate loosens to F, 50 matched, ok
+PASS ladder: aim 25 reached at D (30) -> stops there, not further
+PASS ladder: aim met at the owner gate -> no loosening
+PASS ladder: even the chapter rung short -> state short, gate at F
+PASS tags: subtopic > topic > chapter
+PASS pool: family bonus ranks, text top kept, unrelated card kept only by text_top
+Traceback (most recent call last):
+  File "/app/backend/tests/matched_iso246.py", line 350, in run
+    await main()
+  File "/app/backend/tests/matched_iso246.py", line 146, in main
+    pk = P.read(Path(FILES['pack']).read_bytes())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/matched/pack.zip'
+FAIL harness completed without exception :: FileNotFoundError(2, 'No such file or directory')
+TOTAL 15 PASS 14 FAIL 1

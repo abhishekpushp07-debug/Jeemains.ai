@@ -1,0 +1,161 @@
+START 09:07:51: python -m pytest -q -p no:cacheprovider tests/test_iter141_preflight_api_isolated.py
+bringing up nodes...
+bringing up nodes...
+
+FF.FFFFFFF.FF                                                            [100%]
+=================================== FAILURES ===================================
+___________________ test_cold_warm_per_user_records_no_leak ____________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_cold_warm_per_user_records_no_leak():
+        reset()
+        async def go():
+            async with T.client() as c:
+                g0 = len(T.GETS); a, ta = await pf(c, S); g1 = len(T.GETS); b, tb = await pf(c, O); g2 = len(T.GETS)
+                return a, ta, b, tb, g1 - g0, g2 - g1, await rec(S['x-test-user'] and 'TEST_U139_s'), await rec('TEST_U139_o')
+        a, ta, b, tb, gc, gw, rs, ro = run(go())
+        EV['api_cold_s'], EV['api_warm_other_user_s'], EV['gets_cold'], EV['gets_warm'] = ta, tb, gc, gw
+        assert a.status_code == 200 and b.status_code == 200, (a.text, b.text)
+>       assert gc == 1 and gw == 0
+E       assert (0 == 1)
+
+tests/test_iter141_preflight_api_isolated.py:78: AssertionError
+______________________ test_four_concurrent_api_coalesced ______________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_four_concurrent_api_coalesced():
+        reset()
+        async def go():
+            async with T.client() as c:
+                g0 = len(T.GETS); t = time.perf_counter()
+                rs = await asyncio.gather(*[pf(c, F[i]) for i in range(4)])
+                return [r[0].status_code for r in rs], round(time.perf_counter() - t, 3), len(T.GETS) - g0, \
+                    [await rec('TEST_U141_f%d' % (i + 1)) for i in range(4)]
+        codes, wall, gets, recs = run(go())
+        EV['api_concurrent4'] = {'codes': codes, 'wall_s': wall, 'gets': gets}
+>       assert codes == [200] * 4 and gets == 1 and all(recs)
+E       assert ([200, 200, 200, 200] == [200, 200, 200, 200]
+E         
+E         Use -v to get more diff and 0 == 1)
+
+… (123 lines cut) …
+            async with T.client() as c:
+                out = []
+                for _ in range(2):
+                    g0 = len(T.GETS); r, _ = await pf(c, F[5]); out.append((r.status_code, len(T.GETS) - g0, r.text[:100]))
+                return out, await rec('TEST_U141_f6')
+        out, record = run(go()); EV.setdefault('negatives', {})[name] = out
+>       assert all(o[0] == code and o[1] == gets for o in out), out
+E       AssertionError: [(200, 0, '{"data":{"ok":true,"message":"Connection checked. No attempt or timer has started.","server_now":179'), (200, 0, '{"data":{"ok":true,"message":"Connection checked. No attempt or timer has started.","server_now":179')]
+E       assert False
+E        +  where False = all(<generator object test_negative_last_ref_no_write.<locals>.<genexpr> at 0xfe6952930f20>)
+
+tests/test_iter141_preflight_api_isolated.py:152: AssertionError
+_______ test_negative_last_ref_no_write[missing_page_key-<lambda>-400-1] _______
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+name = 'missing_page_key', mut = <function <lambda> at 0xfe69534e2200>
+code = 400, gets = 1
+
+    @pytest.mark.parametrize('name,mut,code,gets', [
+        ('foreign_file', lambda q: q['s_refs'].append({'file_id': 'TEST_foreign141', 'page': 1, 'rect': [0, 0, 10, 10]}), 400, 0),
+        ('bad_coords', lambda q: q['s_refs'][-1].update(rect=[0, 0, 99999, 99999]), 400, 1),
+        ('invalid_page', lambda q: q['s_refs'][-1].update(page=999), 400, 1),
+        ('bad_omit', lambda q: q['s_refs'][-1].update(omit_rects=[[-50, -50, -10, -10]]), 400, 1),
+        ('missing_page_key', lambda q: q['s_refs'][-1].pop('page'), 400, 1),
+    ])
+    def test_negative_last_ref_no_write(name, mut, code, gets):
+        reset()
+        async def go():
+            await TDB.tejas_sets.replace_one({'id': PID}, _last(mut))
+            async with T.client() as c:
+                out = []
+                for _ in range(2):
+                    g0 = len(T.GETS); r, _ = await pf(c, F[5]); out.append((r.status_code, len(T.GETS) - g0, r.text[:100]))
+                return out, await rec('TEST_U141_f6')
+        out, record = run(go()); EV.setdefault('negatives', {})[name] = out
+>       assert all(o[0] == code and o[1] == gets for o in out), out
+E       AssertionError: [(200, 0, '{"data":{"ok":true,"message":"Connection checked. No attempt or timer has started.","server_now":179'), (200, 0, '{"data":{"ok":true,"message":"Connection checked. No attempt or timer has started.","server_now":179')]
+E       assert False
+E        +  where False = all(<generator object test_negative_last_ref_no_write.<locals>.<genexpr> at 0xfe6952932260>)
+
+tests/test_iter141_preflight_api_isolated.py:152: AssertionError
+_______________________ test_hash_mismatch_503_no_write ________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_hash_mismatch_503_no_write():
+        reset(); T.TAMPER.add(FILE['path'])
+        async def go():
+            async with T.client() as c:
+                na = await TDB.tejas_attempts.count_documents({})
+                g0 = len(T.GETS); a, _ = await pf(c, F[5]); g1 = len(T.GETS); b, _ = await pf(c, F[5]); g2 = len(T.GETS)
+                m, _ = await pf(c, F[5], 'TEST_mock141')
+                nb = await TDB.tejas_attempts.count_documents({}); assert await rec('TEST_U141_f6') is None
+                T.TAMPER.clear(); ok, _ = await pf(c, F[5]); await TDB.tejas_preflight.delete_many({'user_id': 'TEST_U141_f6'})  # recovers once the source verifies (failure was not cached)
+                return (a.status_code, str(a.json().get('error')), b.status_code, m.status_code, await rec('TEST_U141_f6', 'TEST_mock141'),
+                        g1 - g0, g2 - g1, na == nb, ok.status_code)
+>       o = run(go()); EV['hash_mismatch'] = o
+            ^^^^^^^^^
+
+tests/test_iter141_preflight_api_isolated.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.11/asyncio/base_events.py:654: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def go():
+        async with T.client() as c:
+            na = await TDB.tejas_attempts.count_documents({})
+            g0 = len(T.GETS); a, _ = await pf(c, F[5]); g1 = len(T.GETS); b, _ = await pf(c, F[5]); g2 = len(T.GETS)
+            m, _ = await pf(c, F[5], 'TEST_mock141')
+>           nb = await TDB.tejas_attempts.count_documents({}); assert await rec('TEST_U141_f6') is None
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: assert {'user_id': 'TEST_U141_f6', 'set_id': 'jee-main-pyq-2026-01-21-s1', 'at': 1796807277.282, 'revision': 1, ...} is None
+
+tests/test_iter141_preflight_api_isolated.py:164: AssertionError
+______________________ test_missing_file_404_same_as_old _______________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_missing_file_404_same_as_old():
+        async def go():
+            await TDB.tejas_files.delete_one({'id': FID})
+            async with T.client() as c:
+                a, _ = await pf(c, F[5]); m, _ = await pf(c, F[5], 'TEST_mock141')
+                return a.status_code, m.status_code, a.json().get('error'), m.json().get('error'), await rec('TEST_U141_f6')
+        o = run(go()); EV['missing_file'] = o
+>       assert o[0] == 404 and o[1] == 404 and o[2] == o[3] and o[4] is None, o
+E       AssertionError: (200, 200, None, None, {'user_id': 'TEST_U141_f6', 'set_id': 'jee-main-pyq-2026-01-21-s1', 'at': 1796807278.134, 'revision': 1, ...})
+E       assert (200 == 404)
+
+tests/test_iter141_preflight_api_isolated.py:214: AssertionError
+_______________________ test_non_pyq_uses_original_path ________________________
+[gw0] linux -- Python 3.11.18 /root/.venv/bin/python
+
+    def test_non_pyq_uses_original_path():
+        reset()
+        async def go():
+            async with T.client() as c:
+                g0 = len(T.GETS); r, t = await pf(c, S, 'TEST_mock141'); return r.status_code, len(T.GETS) - g0, t
+        o = run(go()); EV['non_pyq'] = o
+        n = len({json.dumps(r, sort_keys=True) for q in SET['questions'] for k in ('q_refs', 's_refs') for r in q[k]})
+>       assert o[0] == 200 and o[1] == n, (o, n)
+E       AssertionError: ((200, 0, 0.004), 197)
+E       assert (200 == 200 and 0 == 197)
+
+tests/test_iter141_preflight_api_isolated.py:225: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_iter141_preflight_api_isolated.py::test_cold_warm_per_user_records_no_leak
+FAILED tests/test_iter141_preflight_api_isolated.py::test_four_concurrent_api_coalesced
+FAILED tests/test_iter141_preflight_api_isolated.py::test_revision_requires_fresh_preflight
+FAILED tests/test_iter141_preflight_api_isolated.py::test_negative_last_ref_no_write[foreign_file-<lambda>-400-0]
+FAILED tests/test_iter141_preflight_api_isolated.py::test_negative_last_ref_no_write[bad_coords-<lambda>-400-1]
+FAILED tests/test_iter141_preflight_api_isolated.py::test_negative_last_ref_no_write[invalid_page-<lambda>-400-1]
+FAILED tests/test_iter141_preflight_api_isolated.py::test_negative_last_ref_no_write[bad_omit-<lambda>-400-1]
+FAILED tests/test_iter141_preflight_api_isolated.py::test_negative_last_ref_no_write[missing_page_key-<lambda>-400-1]
+FAILED tests/test_iter141_preflight_api_isolated.py::test_hash_mismatch_503_no_write
+FAILED tests/test_iter141_preflight_api_isolated.py::test_missing_file_404_same_as_old
+FAILED tests/test_iter141_preflight_api_isolated.py::test_non_pyq_uses_original_path
+11 failed, 2 passed in 7.67s
+
+--- stderr ---

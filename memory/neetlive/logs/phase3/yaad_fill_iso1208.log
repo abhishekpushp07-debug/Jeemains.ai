@@ -1,0 +1,47 @@
+START 10:07:49: python -u tests/yaad_fill_iso1208.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS door: anonymous 401
+PASS door: student 403 (view)
+PASS door: student 403 (Card banao)
+PASS before: the screen opens with nothing built
+PASS build: 200 with the message
+PASS counts: each section has as many cards as its source questions
+PASS counts: 7 cards in all (the shared question once), the TEST-titled paper none
+PASS one card: the same question in PYQ and Chapter-wise is one card with both places
+PASS no money: no model call at all
+PASS sources: no source record changed
+PASS AITS sheet: path from the AITS sheet (the AI reading does not replace it)
+PASS AITS level: the pack formula on the sheet scores (37 = Easy, as today)
+PASS AITS scores: each of the six inputs kept with where it came from
+PASS AITS tags: the reading already paid for, from the AITS reading; card full
+PASS AITS Source B only: its own Difficulty 55 gives Hard; no reading -> tags still empty
+PASS PYQ: the asli-paper reading already paid for fills tags and path (no level anywhere -> level still empty)
+PASS PYQ: that reading becomes the card reading (never paid again)
+PASS High Chance: chapter and level (score 55 -> Hard) from the High Chance sheet; topic and tags still empty
+PASS Score 200: path and level (Easy) from the DNA
+PASS website: only the chapter label the website shows; the rest left empty
+PASS screen: per-field sources counted
+PASS again: a second press changes nothing (same cards, nothing reused twice)
+PASS owner first: the owner level and path beat the sheet and the formula
+PASS AI fills only the empty: tags filled; the sheet level and chapter stay; a topic of another chapter is not taken
+PASS AI over the website label: same chapter, topic and subtopic filled
+PASS sources: still unchanged after three presses
+PASS no money: still no model call
+PASS audit: each press written
+PASS Yaad screen as before: opens, its own counts unchanged
+PASS list: all 7 cards, one page
+PASS list: by section
+PASS list: only the full ones
+PASS list: by words (any case) finds the shared card
+PASS list: by Yaad id
+PASS list: a wrong state is refused
+PASS card: facts, every field with its source, names from the pack
+PASS card: every place it sits
+PASS card: unknown id 404, bad id 422
+PASS card: student 403
+PASS no real DB handle touched
+TOTAL 40 PASS 40 FAIL 0

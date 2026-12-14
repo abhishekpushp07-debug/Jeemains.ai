@@ -1,0 +1,27 @@
+{
+  "summary": "Frontend retest of the App-first glimpse after the owner's correction (any tap on a second page goes straight to Play Store; direct links go straight to Play Store). Only isolated harnesses were used. The real preview DB and the switch were not touched. E1's walk ui_af314.py: 72/72 PASS (Android glimpse, tablet, signed-in, owner, iPhone/iPad, desktop, switch Off). My T1 probe ui_af314_t1.py (rewritten for the new behaviour): 51/54. Of the 3 fails, 2 were mistakes in my probe: /rank has no back link by design, and the write-call check counted the known /collect/v1/batch telemetry noise. The third is a real but low-priority edge case: on /home/ (trailing slash), the Home grid cards go to Play Store. All 5 iteration_314 fixes are verified: Radix tab click, tap, arrows, Home/End and focus are blocked and Enter/Space goes to Play Store; unknown-exam-home goes Home; no /high-chance/bank call; the iPhone card now has margins, rounded corners and readable spacing; the GUEST sentinel is in the code.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AppFirst.js verdict()", "issue": "PAGES accepts '/home/' (trailing slash), but verdict() checks path==='/home' exactly. On /home/ every grid card (PYQ, SCORE 200, 2027, CHOICE) and the AITS card open Play Store instead of their pages. Fix: normalise the path, e.g. path.replace(/\\/+$/,'')||'/' in useGuard/verdict. The same applies to the HEADER_OK and back checks.", "selector": "[data-testid=exam-home-exam-card-grid] a on /home/", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Glimpse /series/all-india-jee", "issues": ["The streak card's 'Sign in' link (streak-signin-link -> /login?next=...) opens Play Store, as the 'any tap -> Play' rule says, even though /login works in the glimpse. Confirm this is what the owner wants, or mark it data-glimpse-free.", "The bottom bar keeps HOME highlighted on the series page (pre-existing, cosmetic)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/ui_af314.py", "/app/backend/tests/ui_af314_t1.py", "/app/backend/tests/runners/af_ui_t1.sh", "/root/p2/ui315_e1.log", "/root/p2/ui314_t1.log"],
+  "action_items": ["Optional (LOW): normalise the trailing slash in AppFirst.js verdict()/useGuard so /home/ behaves like /home.", "Confirm with the owner that the 'Sign in' link inside the series page should go to Play Store and not /login."],
+  "critical_code_review_comments": [
+    "AppFirst.js is small and clear. The capture-phase hold/click/keydown/submit guard works: tab focus does not move (document.activeElement is not the tab after a click), and touch scrolling is not blocked because touchstart is not preventDefault'ed.",
+    "entry is module-level and set once per page load. SPA navigation to a non-glimpse route (/profile via pushState) correctly bounces to /home, not Play. Sign-out from a directly opened /profile goes to the glimpse Home (entry.out=false).",
+    "Edge case: a user whose session has expired and who opens /profile directly resolves as signed out, so entry.out=true sends them to Play Store, not login. Probably acceptable.",
+    "Direct links use window.location.replace. Back from Play Store returns to the previous page (Home) with no loop. Verified."
+  ],
+  "updated_files": ["/app/backend/tests/ui_af314_t1.py"],
+  "success_rate": {"backend": "not retested (frontend only; E1 reports app_first314 45/45)", "frontend": "123/123 real checks (72/72 E1 walk + 51/51 T1 probe; the 3 probe fails are 1 LOW edge bug and 2 probe mistakes)"},
+  "seed_data_creation": "None on the real DB. The bridge used a throw-away tejas_isolated_* DB (left in place, as designed).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run serially: cd /app/backend && bash tests/runners/solo.sh bash tests/runners/af_ui.sh (-> /root/p2/ui314.log) and then af_ui_t1.sh (-> /root/p2/ui314_t1.log), each ~2 min, in the background. In the T1 probe, the '/rank has back link' check and the write-call check (which needs to filter /collect/v1/batch) are probe mistakes; adjust them. Home grid hrefs: /exams/jee-main/pyq, /score-200, /exams/jee-main/jan-2027, /choice."
+}

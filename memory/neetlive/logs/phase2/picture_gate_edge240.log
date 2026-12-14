@@ -1,0 +1,26 @@
+START 08:50:47: python -u tests/picture_gate_edge240.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS E1. AITS series day blocked by proof failure: not repeated here, it has its own suite (tests/picture_aits241.py)
+PASS E2. mock 2 Live, mock 1 Draft with kind "proof"; storage_wait.mocks names only mock 1; more == 0
+PASS E3. crop_ref with `again` on byte-identical picture keeps sha256/size/path; object bytes unchanged
+PASS E4a. records without `size` and objects present: mock goes Live, no re-send for those
+PASS E4a. (observation) size still missing for untouched records since nothing was re-saved
+PASS E4b. object missing + size missing: saved once, record carries size and object is back
+PASS E5a. prove() on locked PYQ returns None and makes zero storage calls
+PASS E5b. the locked PYQ appears in mocks list and locked=True
+PASS E5b. the locked PYQ does NOT get a `pictures` field even though a proofs row exists
+PASS E6. reviewer gets 401/403 on owner routes
+PASS E7. after proof failure: Supabase not rested, 0 strikes, no new Emergent keys
+PASS E8a. health is yellow, reasons mention proof, do not mention Supabase atki hai, held.stuck >= 1
+PASS E8b. after mock goes Live: held.stuck == 0 and no "saabit nahi hui" reason
+PASS E9. Live row carries every historical field; `pictures` is present as an optional extra
+dropped tejas_isolated_book170_79b2c3e8
+TOTAL 14 PASS 14 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+One file is stuck (kind=book_step, job=book_step-3692fdf9-0fc4-54a5-8ec0-a7112783fa2f:6, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 21 pictures storage me nahi mili
+One file is stuck (kind=book_step, job=book_step-1ddbce60-5842-5141-a0aa-25ae4ae1aca7:9, next in 900s): Is paper ki pictures storage mein saabit nahi hui, isliye yeh Live nahi hua. Baaki kaam chal raha hai. Wajah: 28 pictures storage me nahi mili

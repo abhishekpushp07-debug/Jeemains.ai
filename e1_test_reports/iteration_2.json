@@ -1,0 +1,24 @@
+{
+  "phase": "20",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "notes": [
+    "503 console errors on Home/Rank/Mission come from the missing NeetLive app server (Rank/Dream/Mission try-again is by design per spec_deviations).",
+    "owner-brand-page first runs failed because of the tester's own assertions (a wait that ended too early, then English 'before' text when the page uses Hinglish 'pehle / ab'). After fixing the assertions it passed. These were not app bugs.",
+    "Owner session cookies are Secure, so the backend tests pass them to the client explicitly."
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "NeetLive logo and title", "name": "brand-logo-title-og", "lane": "browser", "status": "passed", "evidence": "header img alt NeetLive.ai visible at 390 and 1440; title 'NeetLive.ai — Free NEET UG mock tests'; og/twitter image https://<preview>/brand/neetlive-social-1200x630.png -> 200"},
+    {"criterion": "No JeeLive brand name visible", "name": "no-jeelive-brand-walk", "lane": "browser", "status": "passed", "evidence": "innerText+title scan of /, /owner-login, /home (new TEST student), /exams, /series/all-india-jee, /mission: 0 matches for /jeelive/i"},
+    {"criterion": "Teal glass replaced baby pink", "name": "teal-glass-no-pink", "lane": "browser", "status": "passed", "evidence": "header backdrop-filter 'blur(14px) saturate(1.4)', bg rgba(233,247,245,0.62) on landing+home; 0 elements in the pink range"},
+    {"criterion": "Dark mode is navy", "name": "dark-mode-navy-persists", "lane": "browser", "status": "passed", "evidence": "body bg rgb(11,18,43) after toggle and after reload, html.dark kept"},
+    {"criterion": "Readable text", "name": "readable-text-contrast", "lane": "browser", "status": "passed", "evidence": "28 text elements on Home + series hub, light + dark: 0 below 4.5:1 (3:1 for large text), 0 white-on-orange"},
+    {"criterion": "No sideways scroll on small phones", "name": "no-sideways-scroll-340", "lane": "browser", "status": "passed", "evidence": "scrollWidth 340 = viewport on landing, /home, /exams, /series/all-india-jee, /high-chance"},
+    {"criterion": "Owner brand page", "name": "owner-brand-page", "lane": "browser", "status": "passed", "evidence": "owner /super-admin/brand shows Colour board (15 swatches), Logos (9), Side by side '166 jode', Download PDF, 48 images loaded, 0 broken; signed-out GET /api/admin/brand 401/403"},
+    {"criterion": "Owner brand page", "name": "test_tscheck_brand_page.py", "lane": "backend", "status": "passed", "evidence": "owner GET /api/admin/brand 200, GET /api/admin/brand/sheet.pdf 200 %PDF; signed-out 401/403; new TEST student 401/403 on both; GET /api/health 200 (4 passed)"},
+    {"criterion": "Still no JeeLive traffic", "name": "student-zero-jeelive-requests", "lane": "browser", "status": "passed", "evidence": "student walk landing/home/exams/rank/mission/my-tests/profile: 0 requests to jeelive.ai / jeelive-mobile.emergent.host / tribeapp.pro; the no-jeelive-brand-walk also logged 0; /api/health 200"}
+  ]
+}

@@ -1,0 +1,33 @@
+START 09:47:48: python -u tests/card_phase2_iso1209.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_60be3cfe leftover []
+PASS cards built (no AI)
+PASS edit options: the subject's chapter list, tag choices, the scale
+PASS checks refuse: chapter not in the list, missing F1, score off the scale, unknown level, unknown score field
+PASS "Badlo": path, tags and scores are the owner's; Difficulty by the formula on them
+PASS the owner's level beats the formula
+PASS "Mera hatao" gives the level back to the formula
+PASS emptying one owner score gives it back (Difficulty waits for it)
+PASS saving the same value again: "Kuch nahi badla"
+PASS the paper's facts never change
+PASS another card is untouched
+PASS each save is kept on the card and in the audit log
+PASS the Excel: every card, the address filled, the fields as the card shows them
+PASS one section only
+PASS one upload only (its own sheet)
+PASS the same sheet back unchanged: nothing would change
+PASS check first (dry): two cards, what part, one under the owner's edit; nothing written
+PASS "Lagao": the changed cells come from the card sheet
+PASS the owner's own edit stays above the sheet; an empty cell took nothing away
+PASS the same filled sheet again: nothing changes
+PASS a wrong level, a score off the scale, an unknown card: refused with their rows, nothing changed (all or none)
+PASS not an .xlsx: refused
+PASS the upload list: each upload with its cards, still empty and to read, and the price first
+PASS "AI se padhwayein": needs the owner's yes, and waits for the approved sample (no money spent)
+PASS students and visitors cannot use any of it
+PASS no real DB handle touched
+TOTAL 25 PASS 25 FAIL 0

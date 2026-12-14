@@ -1,0 +1,16 @@
+{"passed":8,"failed":0,"retest_needed":false,
+"bugs":[],
+"action_items":[
+{"type":"note","severity":"low","detail":"Player A-D shortcut did not register right after clicking 'Next question' (focus on the button); worked after focusing the question. Minor keyboard focus polish, not blocking."},
+{"type":"note","severity":"low","detail":"Results/analysis pages log a few 503s (held capabilities by design) and one 404; pages render fully."}
+],
+"checks":[
+{"criterion":"NEET UG is the only exam","name":"test_tscheck_neet_conversion.py::test_catalogue_neet_only","lane":"backend","status":"passed","evidence":"GET /api/catalog/exams 200 items=[neet-ug]"},
+{"criterion":"NEET UG only / Series moved / No JEE words (public pages)","name":"neet-redirects-and-no-jee-words","lane":"browser","status":"passed","evidence":"390px: /exams,/exams/jee-main,bitsat,comedk -> /exams/neet-ug; /series/all-india-jee -> /series/all-india-neet 'Series coming soon'; 0 banned words"},
+{"criterion":"Series moved to NEET","name":"test_tscheck_neet_conversion.py::test_series_neet","lane":"backend","status":"passed","evidence":"GET /api/series/all-india-jee 200 title 'All India NEET Test Series'"},
+{"criterion":"Full 180-q paper e2e / MCQ only / No JEE words on instructions, player, result, analysis","name":"neet-fixture-paper-e2e","lane":"browser","status":"passed","evidence":"390px TEST student: /sets/TEST_NEET_FIXTURE_MOCK_1 shows '180 questions · 180 minutes · maximum 720'; tabs Physics/Chemistry/Botany/Zoology 0/45; no numeric input; key '5' no change; key 'a' answers; one answer saved in each subject, 'All responses saved'; 340px scrollWidth=340, 1 nav part visible; submit -> result 'Your score 15 / 720' (4 correct,1 wrong), P3 C4 B4 Z4, Biology total 8/360; analysis shows 4 subjects, no Maths; banned-word hits {} on all pages"},
+{"criterion":"Scoring NEET +4/-1 out of 720 / MCQ only","name":"test_tscheck_neet_scoring.py::test_neet_scoring_720","lane":"backend","status":"passed","evidence":"180 mcq, subjects 45x4; 25 correct + 7 wrong via key -> summary score 93 (=4*25-7) maximum 720; subjects P35 C20 B20 Z18 sum 93; PUT answer '42' -> 400 'Choose an available option.'; submit 202; /analysis 200 no Mathematics"},
+{"criterion":"Studio accepts NEET UG","name":"test_tscheck_studio_neet.py::test_studio_neet_ug","lane":"backend","status":"passed","evidence":"POST /api/studio/sets exam 'NEET UG' 200; publish 503 capability_held; TEST set deleted by its own id"},
+{"criterion":"Studio refuses JEE Main","name":"test_tscheck_studio_neet.py::test_studio_refuses_jee","lane":"backend","status":"passed","evidence":"POST /api/studio/sets exam 'JEE Main' -> 422 validation_error"},
+{"criterion":"Backend contract and health","name":"test_tscheck_neet_conversion.py::test_health_openapi","lane":"backend","status":"passed","evidence":"/api/health 200 neetlive.ai; openapi signed-out 401, owner 200, 492 paths"}
+]}

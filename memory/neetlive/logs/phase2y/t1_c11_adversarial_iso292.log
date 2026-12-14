@@ -1,0 +1,54 @@
+START 09:35:32: python -u tests/t1_c11_adversarial_iso292.py
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A0 matched paper rows exist with kind matched
+PASS A1 kind + subject: only that paper and subject
+PASS A2 kind + chapter: only that paper and chapter
+PASS A3 kind + unknown subject = empty, no error
+PASS A4 status=fixed + kind=matched lists only the fixed matched row
+PASS A5 status=fixed + kind=shift is empty
+PASS A6 fixed kinds list counts only fixed rows
+PASS A7 bad kind 'matched;drop' -> 422
+PASS A7 bad kind 'MATCHED' -> 422
+PASS A7 bad kind 'xxxxxxxxxxxx' -> 422
+PASS A8 queued + ready-but-unsynced both count as waiting (2)
+PASS A9 once the ready one is taken only the queued one waits (1)
+PASS A10 an unknown grading_status never waits
+PASS A11 a queued Misfire Mock never waits
+PASS B1 a retake (parent_attempt) on the same day is never the day's paper
+PASS B2 two test accounts above the student: rank 1 of 2
+PASS B3 a day whose class was built on old rules is not shown
+PASS B4 a test account already left out of the build is not taken out twice (tied 90s: rank 1 of 2)
+PASS B5 nothing of the test accounts leaks
+PASS E1 a 23-character token keeps the door closed (503)
+PASS E2 exactly 24 characters opens it
+PASS E3 lowercase "bearer" accepted (scheme is case-insensitive)
+PASS E4 extra spaces around the token accepted
+PASS E5 "Bearer" with no token -> 401
+PASS E6 token without scheme -> 401
+PASS E7 token prefix only -> 401
+PASS E8 Basic scheme -> 401
+PASS E9 page beyond pages: 200 with empty items and true totals
+PASS E10 since in the future: 200, zero rows, pages 1
+PASS E11 page=0 refused (422)
+PASS E12 since with time part refused (422)
+PASS E13 daily days=401 refused (422)
+PASS E14 daily days=1: one row = today (IST)
+PASS E15 error answers carry no-referrer too
+PASS F1 GET x/adv/../meta is refused and never sent on
+PASS F1 GET x/adv/%2e%2e/meta is refused and never sent on
+PASS F1 GET x/ADV/meta is refused and never sent on
+PASS F1 GET x/adv/meta/ is refused and never sent on
+PASS F1 GET x//adv/meta is refused and never sent on
+PASS F1 GET x/adv/meta%00 is refused and never sent on
+PASS F1 GET x/wb/../../rf/access is refused and never sent on
+PASS F2 POST body > 16 KB -> 413, never sent on
+PASS F3 POST body exactly 16 KB is relayed
+PASS F4 GET on a POST-only tool refused
+PASS F5 POST on meta refused
+TOTAL 45 PASS 45 FAIL 0
+
+--- stderr ---
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.

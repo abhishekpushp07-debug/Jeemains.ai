@@ -1,0 +1,37 @@
+{
+  "summary": "Phase 81 G8 NeetLive Matched check on the preview, read-only. Nothing was pressed or saved: no Publish, Students tak, Lagao, upload, Padhai, Card banao, Taaza karo, Pass/Reject or Save. The only state I changed was the theme toggle, which I set back to light. Backend: 19/19 pytest passed (tests/test_matched_g8_p81_t1.py). Real papers: the auto row 'TEST G8 NEET paper (fixture)' is NTA, counted ('Ginti isi se'), site state unlive/Off, and reads 'Padhe 10 / 10 · shortlist 10 · jaanch 10 · ruke 0 · jodiyan 8'. Its row has no 'Shift'. Jaanch shows '4 jodiyan', not 8: Mock 01 Q1..Q4 ↔ '2 May 2027 · NEET UG paper' Q1..Q4, each 100% with status Khuli. The database holds 8 SUGGESTED pairs (2 per card), but each card counts once. 'Bina jodi wale real sawaal' lists 6 (Q5..Q10), not 2. Cards tab: 4 TEST cards, AITS-M01-Q001..Q004. 50 Mocks: 'Mock 01 4/4 (100%) ausat 100%'. Students tak: the card select reads 'off'. The TEST paper row reads '2 May 2027 · NEET UG paper · NTA · Students ko nahi dikhta' (not published), and the ready line reads '0 sawaal taiyaar · 4 jodi Pass ka intezaar · 0 Series din ka intezaar' (no 'AITS din'). Yaad › Card dekho: the new filters yaad-card-filter-subject (Saare subjects/Physics/Chemistry/Botany/Zoology) and yaad-card-filter-level (Saare levels/Easy/Medium/Hard/Extremely hard) sit next to the section filter. I cycled every value: '0 card · page 1/1', no error. The API rejects bad values with 422. Student 9000062062/6262: GET /api/matched returns {shifts:[],mocks:[],card:'off'}. POST /api/sets/TEST-g8-neet-paper/start with a valid start_key returns 404 'This set is not available to start.' GET /api/sets/TEST-g8-neet-paper returns 404. 7 admin matched endpoints return 403. Student /matched shows a calm empty state ('NEET UG 2027 ke paper ke baad yahan matched sawaal aayenge.', Papers · 0, Mocks · 0) with no AI/model/gpt/Claude/JEE/shift/AITS/January words at 1440, 390 and 340, light and dark. Owner tabs (papers, review, cards, mocks, students, yaad) at 1440, 390 and 340 px, light and dark: no shift/January/JEE/AITS words other than the AITS-Mxx-Qxxx ids, and no sideways scroll. The only console errors were Cloudflare edge 429s during the fast sweep.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/matched-students/mocks", "issue": "PER_SUBJECT=25 and MOCK_TOP=75 (matched_publish.py line 33) are JEE values carried over. NEET has 4 subjects × 45 = 180, so 25 per subject × 4 subjects is capped at 75 and the 4th subject (Zoology, last in order) gets starved. The UI text 'ek mock mein 75 tak, har subject 25 tak' repeats these values. This is not exercised on the preview because nothing is published."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Jaanch for the G8 fixture", "issue": "The review brief expects Jaanch to show 8 pairs, but it shows '4 jodiyan' (the counted best pair per card; 8 stored pairs, 2 per card), and 'Bina jodi wale' lists 6 real questions rather than the 2 with no card. This looks like the design (a card counts once). Please confirm that the 8-pair / 2-unpaired wording in test_credentials.md matches what the owner sees.", "affected_selectors": ["matched-tab-review"]}
+    ],
+    "design_issues": [
+      {"screen": "Students tak (dark mode)", "issues": ["The 'Home ka card' native select (matched-students-card) is a small grey browser-default box with low contrast in dark mode. The other selects look themed."]},
+      {"screen": "Students tak row", "issues": ["The paper row shows only '2 May 2027 · NEET UG paper', not the paper title ('TEST G8 NEET paper (fixture)'), so the owner can't tell two papers on the same date apart."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_matched_g8_p81_t1.py", "/app/test_reports/pytest/pytest_p81.xml"],
+  "action_items": [
+    "Change the matched mock caps PER_SUBJECT/MOCK_TOP (and the 'ek mock mein 75 tak, har subject 25 tak' copy) to NEET values, or take them from the exam profile.",
+    "Confirm the Jaanch count wording: the fixture describes 8 pairs and 2 no-card questions, but the owner sees 4 counted pairs and 6 'bina jodi' questions.",
+    "Optional: theme the 'Home ka card' select for dark mode, and show the paper title in the Students tak row."
+  ],
+  "critical_code_review_comments": [
+    "YaadMain (MatchedYaad.js line 24): the string 'shift milaane ke calls alag' sits outside nl(), so 'shift' would show on NeetLive once there are Yaad cards left to read (c.calls>0). It is hidden on the preview (0 Yaad cards).",
+    "The owner Real papers trial line names the model ('AI (gpt-6-astra) …'). It is owner-only and allowed, but noted.",
+    "GET /api/matched/{sid} answers 422 (pattern) for a set id; the 404 check was done via /api/sets/{id}/start."
+  ],
+  "updated_files": ["/app/backend/tests/test_matched_g8_p81_t1.py"],
+  "success_rate": {"backend": "100% (19/19)", "frontend": "100% of requested checks passed; 1 count-wording mismatch and 2 minor design notes"},
+  "test_credentials": "Owner preview-owner@neetlive.ai (test_credentials.md); student 9000062062/6262. Both worked.",
+  "seed_data_creation": "None. Read-only. The student start probe got 404, so no attempt was created.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "API replies come wrapped in {data,error,meta}. Owner Students tak data: GET /api/admin/matched-students. The papers auto row is in data.auto. Review: GET /api/admin/matched/review (?unpaired=true). POST /api/sets/{id}/start needs {start_key} (8-100 chars), otherwise 422. Card dekho is under tab=yaad. The only [data-testid*=theme] element is the dark toggle. Cloudflare 429s show up on fast sweeps."
+}

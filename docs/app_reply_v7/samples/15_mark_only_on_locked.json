@@ -1,0 +1,35 @@
+{
+  "request": "PUT /api/attempts/b51701cf-47c4-42cd-a7d6-1431f6632329/answers/84af7e60-759d-583d-938f-fb1742a80768",
+  "body": {
+    "value": "A",
+    "marked": true,
+    "revision": 2,
+    "request_id": "TEST657d30c40baa4c0aa45e3e66fcfc15c4"
+  },
+  "status": 200,
+  "response": {
+    "data": {
+      "accepted": {
+        "value": "A",
+        "marked": true,
+        "confidence": null,
+        "revision": 2,
+        "request_id": "TEST657d30c40baa4c0aa45e3e66fcfc15c4",
+        "normalized_value": "A",
+        "accepted_at": 1796820610.867,
+        "server_seq": 3
+      },
+      "server_now": 1796820610.867,
+      "current_revision": 2,
+      "duplicate": false,
+      "command_state": "applied",
+      "deadline": 1796821090.752
+    },
+    "error": null,
+    "meta": {
+      "api_version": "1",
+      "request_id": "72dc9176-285c-4aab-abb9-dadcebd73892"
+    }
+  },
+  "note": "A locked question: the same answer with \"marked\" changed is a mark-only save and works."
+}

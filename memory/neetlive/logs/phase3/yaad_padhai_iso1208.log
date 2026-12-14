@@ -1,0 +1,38 @@
+START 10:08:04: python -u tests/yaad_padhai_iso1208.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS door: anonymous 401, student 403 (view, start, stop, retry, review)
+PASS before "Card banao": no reading (409, says why)
+PASS price first: 22 cards to read (the High Chance card has a sheet level but no tags), estimate from the one-question check
+PASS "Poora" waits for the sample
+PASS start needs the "haan"
+PASS full refused before the sample (409)
+PASS sample: mixed, every group of section x subject x picture there
+PASS sample starts
+PASS sample done: 11 read, 1 put aside for its missing picture (no call), 11 calls, $1.10, times saved
+PASS picture missing: never sent, kept aside with the reason
+PASS a read card: tags, path and level (formula on the reading's six ratings) filled; picture words kept; the old reading slot filled
+PASS price now from what was measured
+PASS "Poora" still waits for 10 "Theek"
+PASS review: only on a read card (409 on the held one)
+PASS after 10 "Theek" and 1 "Galat": "Poora" opens
+PASS Card dekho: "Namoona" lists the 12
+PASS 3 useless replies in a row: the run stops itself with the reason; nothing failed for good (each had one try)
+PASS resume: the rest read; the card failing twice put aside as failed
+PASS sheet first: the High Chance level stays the sheet's; the reading only gave its tags
+PASS retry one: only that card read again
+PASS retry all: the held picture card read now that its picture comes
+PASS new cards wait: counted as still to read, the upkeep starts nothing, no call
+PASS money cap: a reply costing far past 1.5x the estimate stops the run before the next card
+PASS one run at a time (409 while running)
+PASS Roko: stops after the card in hand; what was read is kept
+PASS daily limit: the run pauses with the reason, no call past the limit
+PASS upkeep: tries again, still within the limit (no call), still paused
+PASS upkeep after the limit is raised: the owner's run carries on to the end
+PASS no real model call at all
+PASS audit: every press written
+PASS no real DB handle touched
+TOTAL 31 PASS 31 FAIL 0

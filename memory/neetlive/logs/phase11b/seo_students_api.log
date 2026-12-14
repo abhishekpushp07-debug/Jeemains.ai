@@ -1,0 +1,21 @@
+START 16:05:58: python -u tests/seo_students_api.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS signed out: 401
+PASS reviewer: 403
+PASS days 0 refused (422)
+PASS days 366 refused (422)
+PASS 7 days: 200
+PASS 7 days: 14 sign-ups (TEST_, owner-test, older left out)
+PASS 7 days: 6 from search (Google x3 incl. Google app, Bing, DuckDuckGo, search.yahoo; look-alikes and mail/accounts not)
+PASS engines split
+PASS first page kinds (a trailing slash is still the paper)
+PASS top page first: the q2 page with 2
+PASS no names or numbers in the answer
+PASS 30 days: the 20-day-old Google sign-up counts, Home kind
+PASS nothing written
+dropped tejas_isolated_book170_8a33d00e
+TOTAL 13 PASS 13 FAIL 0

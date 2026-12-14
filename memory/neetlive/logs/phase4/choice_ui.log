@@ -1,0 +1,81 @@
+START 10:45:39: bash tests/runners/choice_ui.sh
+
+===== bridge229.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_ca519ae3
+dropped tejas_isolated_book170_ca519ae3
+
+===== ui229.log =====
+PASS home: Student Choice card shows while a way is open
+PASS choice: both ways shown
+PASS choice: no daily limit, nothing made yet
+PASS choice: 25+25+25 = 3 ghante
+PASS chapters: 3 ticked
+PASS search: nothing for kinetic, said so
+PASS search: finds across subjects
+PASS questions: Physics chapter 1 lists 48 (dropped + bonus left out)
+PASS questions: never options or solutions
+PASS questions: numerical picture loads
+PASS questions: old-look MCQ words only
+PASS bar: 3 / 75 sawaal
+PASS bar: 2P + 1C = 7 min · 12 marks
+PASS review: total 3 and 7 min
+PASS make: stays on the paper page
+PASS paper page: STUDENT CHOICE, 3 Q, 7 min, 12 marks
+PASS paper page: back to Student Choice
+PASS start: the player opens
+PASS random: 15 = 5+5+5, 36 min
+PASS random: 2 refused on screen
+PASS random paper page: 15 Q, 36 min
+PASS choice: today 2 papers made, still no daily limit
+PASS desk: no page overflow
+PASS desk: no console errors
+PASS owner: stats today 2
+PASS owner: pool lists 7 chapters
+PASS owner: saved both Off (revision 2)
+PASS both Off: Home has no Student Choice card
+PASS both Off: /choice says closed
+PASS mob: start page no sideways overflow
+PASS mob: chapters no overflow
+PASS mob: bottom bar on screen above the tabs
+PASS mob: questions no overflow
+PASS mob: random dialog button reachable
+PASS mob: no console errors
+TOTAL 35 PASS 35 FAIL 0
+UI exit 0
+UIDONE 10:46:11 bridge alive: no
+
+===== ui275.log =====
+PASS desk: owner page: the "Tags students ko" row is On, with who changed it
+PASS desk: owner: Class 11 / 12 list, chapter 9 is Class 12 and chapter 2 Class 11 by the app's list
+PASS desk: owner: chapter 9 changed to Class 11 shows "aapne badla"
+PASS desk: owner: back to Class 12
+PASS desk: Qs by Qs: Q1 shows up to 3 card tags (topic, sub-topic, concept)
+PASS desk: Qs by Qs: Q9 (its card is another subject) shows no tag
+PASS desk: Performance: the Topic-wise table has the card topics (Alpha 3, Beta 4, the owner's topic 1)
+PASS desk: Solutions: Q1 shows its tags with the source, and the notes Trap and Nirnayak kadam
+PASS desk: chapter 9 test: its chapter row says the one name, no "09"
+   failed calls: [] | console: ['Failed to load resource: the server responded with a status of 404 (Not Found)']
+PASS desk: no failed call for the tags, the classes or the analysis, and no server error
+PASS mob: owner page: the "Tags students ko" row is On, with who changed it
+PASS mob: owner: Class 11 / 12 list, chapter 9 is Class 12 and chapter 2 Class 11 by the app's list
+PASS mob: owner: chapter 9 changed to Class 11 shows "aapne badla"
+PASS mob owner page: no horizontal overflow
+PASS mob: owner: back to Class 12
+PASS mob: Qs by Qs: Q1 shows up to 3 card tags (topic, sub-topic, concept)
+PASS mob: Qs by Qs: Q9 (its card is another subject) shows no tag
+PASS mob Qs by Qs: no horizontal overflow
+PASS mob: Performance: the Topic-wise table has the card topics (Alpha 3, Beta 4, the owner's topic 1)
+PASS mob Performance: no horizontal overflow
+PASS mob: Solutions: Q1 shows its tags with the source, and the notes Trap and Nirnayak kadam
+PASS mob Solutions: no horizontal overflow
+PASS mob: chapter 9 test: its chapter row says the one name, no "09"
+   failed calls: [] | console: ['Failed to load resource: the server responded with a status of 404 (Not Found)']
+PASS mob: no failed call for the tags, the classes or the analysis, and no server error
+TOTAL 24 PASS 24 FAIL 0
+UI exit 0
+UIDONE 10:45:39 bridge alive: no

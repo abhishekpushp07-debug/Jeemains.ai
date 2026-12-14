@@ -1,0 +1,15 @@
+START 10:13:54: python -u tests/hc_near_t1_p3.py
+Traceback (most recent call last):
+  File "/app/backend/tests/hc_near_t1_p3.py", line 4, in <module>
+    from tejas.hc_chapters import near, key_of
+  File "/app/backend/tejas/hc_chapters.py", line 13, in <module>
+    from . import high_chance as HC
+  File "/app/backend/tejas/high_chance.py", line 18, in <module>
+    from .auth import current, owner
+  File "/app/backend/tejas/auth.py", line 10, in <module>
+    from .db import db, users, sessions, uid, now
+  File "/app/backend/tejas/db.py", line 10, in <module>
+    os.environ["MONGO_URL"], maxPoolSize=DB_POOL, minPoolSize=0,
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "<frozen os>", line 679, in __getitem__
+KeyError: 'MONGO_URL'

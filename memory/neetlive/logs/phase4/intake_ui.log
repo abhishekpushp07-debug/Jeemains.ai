@@ -1,0 +1,39 @@
+START 10:52:21: bash tests/runners/intake_ui.sh
+
+===== bridge266.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_d20bdc75
+Matched real 42ca0064-fad2-5f5d-856d-fb7f090c90b6 stopped at read (TypeError:reply), try 1
+Matched real 42ca0064-fad2-5f5d-856d-fb7f090c90b6 stopped at read (TypeError:reply), try 2
+dropped tejas_isolated_book170_d20bdc75
+
+===== ui266.log =====
+PASS desk: AITS line on the first page: 1 / 50 mocks on the website, Jod taaza
+PASS desk: the cards joined the Jod by themselves (4)
+PASS desk: the three attempt papers came in by themselves, newest date first, NTA before memory-based
+PASS desk: the NTA paper is read by itself: Padhe 4 / 4, jaanch 4, 1 jodi
+PASS desk: "Ginti isi se" on the NTA paper only
+PASS desk: the memory-based paper of that shift says who stands for it and waits
+PASS desk: an Off paper is read too and shows Off
+PASS desk: the stopped question is named with its step
+PASS desk: "Dobara" sends it on: ruke 0, jaanch 3
+PASS desk: nothing stopped is left on that paper
+PASS desk: "Count se hatao" on the NTA paper: the memory-based one stands and is read
+PASS desk: "Count mein lao": the NTA paper stands again
+PASS desk: "Sawaal dekho": 4 questions, one pair to pass or remove
+PASS desk: the 2026 PYQ paper is shown as our database, with no add buttons (5 Dec)
+PASS desk: "Dobara jodo" answers and the line stays
+PASS desk: no console errors / failed API calls
+desk bad [] logs []
+PASS mob: the attempt papers and their lines
+PASS mob: no horizontal overflow (Real papers)
+PASS mob: the questions table does not widen the page
+PASS mob: no horizontal overflow (first page with the AITS line)
+PASS mob: no console errors / failed API calls
+TOTAL 21 PASS 21 FAIL 0
+UI exit 0
+UIDONE 10:52:45 bridge alive: no

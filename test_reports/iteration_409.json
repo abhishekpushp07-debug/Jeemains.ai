@@ -1,0 +1,32 @@
+{
+  "summary": "Phase 78 NeetLive Matched check on the preview, read-only. Nothing was pressed or saved: no Lagao, upload, Dobara jodo, Padhna shuru karo, AI chalao, Card banao, Taaza karo, Save or switch. The only state I changed was the theme toggle, which I set back to light. Backend: 19/19 pytest passed (tests/test_matched_neet_p78_t1.py, GET only plus PUT {} guard probes). Settings are bar 60, aim 108, floor 96, with ai_on, extra_on and second_on all false. The trial price object is {calls_per_question:3, per_question:null, from:'estimate', papers:{}}. The TEST student 9000062062/6262 gets 403 on summary, papers, review, issues and trial; a signed-out visitor gets 401. Frontend: there are 12 tabs with the right labels, and tab 'january' reads 'NEET paper din'. The kicker reads 'NEET UG · SERIES × NEET UG 2027' and the summary line reads 'Series: 0 / 50 mock website par'. I checked all 12 tabs at 1440, 390 and 340 px in light and dark: no visible shift, January, JEE, AITS or Mathematics, no sideways scroll, and no console errors apart from Cloudflare edge 429s. Settings: inputs read 60, 108 (hint '1 se 180') and 96, and the three switches are aria-checked=false. 50 Mocks rule line: '…sirf us mock ka bar 10-10 neeche aata hai (50%, 40%, 30%, 20%), 20 se neeche kabhi nahi. Kisi jodi ka % nahi badalta. 0 paper count mein…'. Real papers help line: 'Master › NEET UG › NEET UG 2027 ka paper test bante hi…', with no JEE Main and no Ek shift. The PYQ line names 'Series', not AITS. In the trial block the select offers only 'Paper chuniye' and the start button is disabled, so the 'Daam pehle' line (matched-trial-price) could not be seen live; I checked it in code instead (it renders on pick, before any press). The real-papers table (head 'Din') does not render because there are no shift rows; the code uses HAS_SHIFTS ? 'Shift' : 'Din'.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/admin/matched/settings", "issue": "There is no GET route, so it returns 405 Method Not Allowed for everyone, owner included. Only PUT /settings exists. The brief expected an owner GET; the owner's settings are actually served inside GET /api/admin/matched/summary under data.settings (and match the brief). Either add an owner GET or correct the brief. The 401/403 guard on this path could only be checked through /summary and PUT."},
+      {"endpoint": "GET /api/admin/matched/papers", "issue": "The TEST PYQ 2025 fixture ('NEET UG PYQ · 2025', set 978049ee-…) comes back with date '' because pyq_date is empty. The Real papers line therefore reads '1 PYQ paper (2026: 0, 2025: 0)', and the year counts don't add up to the total. The year counts use pyq_date only, and NEET PYQs may carry only a year. Fall back to pyq_year, or fix the fixture."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Matched tabs at 390/340 when the edge sends 429", "issues": ["The whole panel turns into 'This request could not finish. Please try again.' with a Try again button. That is acceptable error handling; noted only so the next run isn't surprised."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_matched_neet_p78_t1.py", "/app/test_reports/pytest/iter409.xml"],
+  "action_items": [
+    "Optional: add an owner-only GET /api/admin/matched/settings, or update the brief and docs to say settings come from GET /summary → data.settings.",
+    "Minor: the PYQ year counts on the Real papers tab should fall back to pyq_year when pyq_date is empty (it currently reads '1 PYQ paper (2026: 0, 2025: 0)')."
+  ],
+  "critical_code_review_comments": [
+    "MatchedPapers.js line 57: a paper with an empty date counts as 'old' (''<'2027'), so it joins the PYQ total but no year count.",
+    "MatchedTrial.js: the price line depends on d.price.papers[pick]. A paper that is in the select but not in the price map (no reals) would show no price at all. Consider a fallback line."
+  ],
+  "updated_files": ["/app/backend/tests/test_matched_neet_p78_t1.py"],
+  "success_rate": {"backend": "100% (19/19; brief's GET /settings route does not exist)", "frontend": "100% of reachable checks; trial price line and Din table head not reachable (no data)"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "API replies come wrapped in {data,error,meta}. Settings come from GET /api/admin/matched/summary → data.settings. Sign in as owner with POST /api/auth/login using the credentials in test_credentials.md. Tabs live at /super-admin/matched?tab=<key>. The only [data-testid*=theme] element is the dark toggle. Cloudflare 429s show up after many fast loads; pause about 2.5 s between tabs. The trial select is empty on the preview, so the price line can't be seen without a 2027 paper."
+}

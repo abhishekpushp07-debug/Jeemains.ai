@@ -1,0 +1,10 @@
+{"passed":7,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[{"type":"note","severity":"low","detail":"Did not run seed_preview_g5.py (testing-agent rule: never run seed scripts). The fixture state was confirmed instead: my-tests-default-tab, run AFTER the e1 suite, shows 6000000933 opening on the In progress tab. Separately, p95_calm logs a 422 on /question-tags/...?soft=1. The harness counts it as non-fatal, so this is not treated as a bug."}],
+"checks":[
+{"criterion":"p95_calm harness","name":"p95_calm.py","lane":"backend","status":"passed","evidence":"CALM P95 screens 6 problems 0 · PASS; calm_line_seen true, quick_score '0 / 720', ready_after true"},
+{"criterion":"JRN-465 regrade + JRN-466 auto-submit/release","name":"p95_jrn465_466.py","lane":"backend","status":"passed","evidence":"JRN465/466 P95 rows 16 PASS 16 FAIL 0; series day rank sealed/board embargoed until release; live exam embargoed until close"},
+{"criterion":"Bug fix: original score in summary","name":"grade_sweep_iso95.py","lane":"backend","status":"passed","evidence":"TOTAL 18 PASS 18; 'PASS E: after a key change the summary view matches the full result for the latest key AND for original (they differ)'"},
+{"criterion":"e1 regression suite","name":"e1_tests -k 'not lifecycle'","lane":"backend","status":"passed","evidence":"77 passed in 26.73s"},
+{"criterion":"Fixture restored + protected","name":"my-tests-default-tab","lane":"browser","status":"passed","evidence":"Run after the e1 suite: 6000000933 opens with my-tests-tab-progress active; 9000054055 opens on completed"},
+{"criterion":"Submit shows score card first","name":"p95-submit-score-card-first","lane":"browser","status":"passed","evidence":"summary fetch 200 (2610B) before full results 200 (519KB); no console errors"},
+{"criterion":"Fixture protected after e1","name":"my-tests-default-tab (post-e1 ordering)","lane":"browser","status":"passed","evidence":"Same run as above, ordered after pytest; in-progress tab still populated"}]}

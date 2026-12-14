@@ -1,0 +1,86 @@
+START 09:49:47: python -u tests/choice_adversarial_t1_232.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A: default Off -> 404
+PASS A: weird exam value never 5xx
+PASS A: missing exam -> 404 not 5xx
+PASS owner GET: reviewer 403
+PASS owner PUT: reviewer 403
+PASS owner GET: unknown exam 404
+PASS owner save both On
+PASS owner save stale revision 0 -> 409
+PASS owner save future revision -> 409
+PASS owner save max_questions 0 -> 422
+PASS owner save max_questions 76 -> 422
+PASS owner save max_per_subject 0 -> 422
+PASS owner save pick as string -> 422
+PASS owner save extra key -> 422
+PASS A: keys exactly 5
+PASS A: minutes keys/values
+PASS B: 320-question chapter capped to 6 pages of 50
+PASS B: page 6 ok
+PASS B: page 7 -> 404
+PASS B: page 0 -> 422
+PASS B: page abc -> 422
+PASS B: no session -> 401
+PASS B: every item keys exactly {id,number,type,text,stem}
+PASS B: stems {url,w,h} both-or-neither
+PASS B: types only mcq/integer, text str
+PASS pic: valid link 200
+PASS pic: expired exp (valid sig) -> 404
+PASS pic: wrong index (valid sig) -> 404
+PASS pic: exp 10 days ahead (valid sig) -> 404
+PASS pic: other set id (valid sig) -> 404
+PASS C: random count float -> 422
+PASS C: random count bool -> 422
+PASS C: random count string -> 422
+PASS C: random count null -> 422
+PASS C: request_key 7 chars -> 422
+PASS C: request_key 101 chars -> 422
+PASS C: request_key bad char -> 422
+PASS C: request_key space -> 422
+PASS C: request_key empty -> 422
+PASS C: unknown mode refused (4xx)
+PASS C: extra key -> 422
+PASS C: other exam -> 422
+PASS C: no session -> 401
+PASS C: >48KB body -> 413
+PASS C: none of the refused calls used quota
+PASS C: request_key 8 chars ok
+PASS C: request_key 100 chars ok
+PASS C: 6 racing same-key -> 1 paper
+PASS C: same-key race -> 1 db paper
+PASS C: same key, other body -> still same paper
+PASS minutes: 10P+10C+10M = 72
+PASS minutes: 25 Maths = 80
+PASS minutes: 75 Maths = 180 (240 by the subject rule, 180 at most: owner, 30 Nov)
+PASS 75 Maths: MCQ first then numerical
+PASS my/sets no Origin -> 200 choice
+PASS my/sets other student 404
+PASS preflight other student 404
+PASS start other student 404
+PASS start no Origin -> 200, 75 q, 180 min
+PASS attempt of another student: results 404/403
+PASS cohort reason
+PASS my/tests: items carry test_kind
+PASS INFO-ONLY un-live within 30 s pool cache: Start of the new paper
+PASS un-live after cache: pick -> 422 GONE
+PASS owner save max_per_subject 5
+PASS A: shows max_per_subject 5
+PASS cap: pick 6 Physics -> 422 sentence
+PASS cap: pick 5P+5M ok
+PASS cap: random 15 -> 5+5+5
+PASS cap: random 20 over 3x5 refused 422 (not a silent paper over the cap)
+INFO random 20 with cap 5 says: Ek paper me zyada se zyada 15 sawaal ho sakte hain.
+PASS max_questions 10: random 11 -> 422 RANGE 10
+PASS max_questions 10: pick 11 -> 422 TOO_MANY 10
+PASS no daily limit (owner, 30 Nov): an old daily_limit 2 in a save is ignored, three papers ok
+PASS home: made_today 3, no limit sent
+PASS s4 who made many today: still 200
+PASS pick Off: B 404
+PASS pick Off: random still 200
+PASS no real DB handle touched
+TOTAL 78 PASS 78 FAIL 0

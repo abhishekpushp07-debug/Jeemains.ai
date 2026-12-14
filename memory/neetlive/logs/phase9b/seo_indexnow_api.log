@@ -1,0 +1,38 @@
+START 14:39:17: python -u tests/seo_indexnow_api.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS the key is 32 hex and its file holds exactly the key
+PASS signed out: 401
+PASS reviewer: 403
+IndexNow skipped: preview, INDEXNOW_SITE_URL or INDEXNOW_KEY not set; nothing sent.
+PASS preview never sends
+PASS preview: state says live False
+PASS fail closed: no FRONTEND_URL never sends
+PASS fail closed: https://jeelive.ai.evil.com never sends
+PASS fail closed: http://localhost:3000 never sends
+PASS fail closed: https://evil.example never sends
+PASS the emergent.host deploy address counts as live
+PASS live: one POST with host, key, keyLocation
+PASS live: only jeelive.ai addresses, &amp; unescaped
+PASS live: reply says sent 3
+PASS the send is audited
+PASS state: total 3, last 3, by owner, no address list in the reply
+PASS nothing new: no POST
+PASS IndexNow says 429: told, not remembered
+PASS next send: exactly the changed + the new address
+PASS sitemap missing: told, no POST
+PASS network down: told
+PASS cron: no auth 401
+PASS cron: no auth + empty body still 401
+PASS cron: no auth + not JSON still 401
+PASS cron: wrong auth 401
+PASS cron: bad envelope 400
+PASS cron: accepted
+PASS cron: the background send told IndexNow the one new page
+PASS cron: state by cron
+PASS cron: the same run again is a duplicate, no second send
+dropped tejas_isolated_book170_260c68b7
+TOTAL 29 PASS 29 FAIL 0

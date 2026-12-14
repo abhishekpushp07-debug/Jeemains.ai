@@ -1,0 +1,26 @@
+START 09:52:39: python -u tests/hc_whole322.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_f9abc7a4 leftover []
+PASS student signup (isolated)
+PASS "poori" only for High Chance, and only one way (other uses 422, nothing made)
+PASS upload: High Chance Physics, its own place "whole", marked poori
+STATE published 3 page padhe · 5 sawaal mile · 4 list mein jude · 1 theek karne hain.
+PASS every page read by AI and kept (3 of 3), the book done
+PASS the main reader and cutter never ran for it (no machine pages, no machine mocks)
+PASS 4 usable questions in the Physics list, in book order, chapter "Laws of Motion" from the printed heading
+PASS keys joined: (2) -> B, numerical 12, A, C
+PASS question 3 ran onto page 2: two picture pieces; question 1 has its solution picture
+PASS pictures are private crop files of the original page (same kind as the machine makes)
+PASS question 5 (no key anywhere) kept for the owner with the reason, never in the list
+PASS owner message says it plainly
+PASS owner opens Physics
+PASS a student makes a Random mock of these 4 and starts it like any mock
+PASS all answered right, submitted, marked 16/16 like any mock
+PASS today's AI pages used up: it waits (reading), says so, reads nothing
+PASS the next day (allowance back) it carries on by itself from where it stopped and finishes
+PASS no real DB handle touched
+TOTAL 17 PASS 17 FAIL 0

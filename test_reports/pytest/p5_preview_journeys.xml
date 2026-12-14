@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="8" time="2.692" timestamp="2026-12-09T12:37:21.749966+00:00" hostname="agent-env-2801d880-dd4f-47b1-b3f1-aa522becb9c4"><testcase classname="tests.test_p5_preview_journeys" name="test_health" time="0.329" /><testcase classname="tests.test_p5_preview_journeys" name="test_openapi_signed_out_401" time="0.143" /><testcase classname="tests.test_p5_preview_journeys" name="test_openapi_owner_480_522" time="1.223" /><testcase classname="tests.test_p5_preview_journeys" name="test_owner_me_role" time="0.077"><failure message="AssertionError: None&#10;assert None in ('owner', 'super_admin', 'admin')&#10; +  where None = &lt;built-in method get of dict object at 0xfbd1fa1af580&gt;('role')&#10; +    where &lt;built-in method get of dict object at 0xfbd1fa1af580&gt; = {'data': {'id': '2567350d-48cf-4067-ba44-16c924ef3f04', 'name': 'Tejas Owner', 'email': 'preview-owner@neetlive.ai', 'role': 'owner', ...}, 'error': None, 'meta': {'api_version': '1', 'request_id': '3188a550-056d-435b-9bd3-74182e60531d'}}.get">owner = &lt;requests.sessions.Session object at 0xfbd1faa3b150&gt;
+
+    def test_owner_me_role(owner):
+        r = owner.get(f'{BASE_URL}/api/auth/me')
+        assert r.status_code == 200
+        body = r.json(); u = body.get('user', body)
+&gt;       assert u.get('role') in ('owner', 'super_admin', 'admin'), u.get('role')
+E       AssertionError: None
+E       assert None in ('owner', 'super_admin', 'admin')
+E        +  where None = &lt;built-in method get of dict object at 0xfbd1fa1af580&gt;('role')
+E        +    where &lt;built-in method get of dict object at 0xfbd1fa1af580&gt; = {'data': {'id': '2567350d-48cf-4067-ba44-16c924ef3f04', 'name': 'Tejas Owner', 'email': 'preview-owner@neetlive.ai', 'role': 'owner', ...}, 'error': None, 'meta': {'api_version': '1', 'request_id': '3188a550-056d-435b-9bd3-74182e60531d'}}.get
+
+test_p5_preview_journeys.py:58: AssertionError</failure></testcase><testcase classname="tests.test_p5_preview_journeys" name="test_old_login_refused_no_session" time="0.239" /><testcase classname="tests.test_p5_preview_journeys" name="test_cron_right_secret_2xx" time="0.159" /><testcase classname="tests.test_p5_preview_journeys" name="test_cron_wrong_secret_401" time="0.131" /><testcase classname="tests.test_p5_preview_journeys" name="test_student_signup_signin_mark_test" time="0.290"><failure message="KeyError: 'id'">owner = &lt;requests.sessions.Session object at 0xfbd1faa3b150&gt;
+
+    def test_student_signup_signin_mark_test(owner):
+        phone = '60000' + ''.join(random.choice('0123456789') for _ in range(5))
+        pin = '%04d' % random.randint(1000, 9999)
+        s = requests.Session(); s.headers.update(ORIGIN)
+        r = s.post(f'{BASE_URL}/api/auth/phone/signup', json={'phone': phone, 'pin': pin, 'confirm_pin': pin})
+        print('signup', r.status_code, 'phone 60000*****')
+        assert r.status_code == 200, r.text[:200]
+        me = s.get(f'{BASE_URL}/api/auth/me'); assert me.status_code == 200
+&gt;       u = me.json().get('user', me.json()); sid = u['id']; STATE['sid'] = sid
+                                                    ^^^^^^^
+E       KeyError: 'id'
+
+test_p5_preview_journeys.py:97: KeyError</failure></testcase></testsuite></testsuites>

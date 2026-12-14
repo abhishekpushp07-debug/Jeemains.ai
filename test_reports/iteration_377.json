@@ -1,0 +1,54 @@
+{
+  "summary": "Phase 24 frontend (JRN-199..206) tested through the disposable NEET bridge (3 serial solo.sh runs: E1's p24_walk + c4_ipad_tap (chromium), my independent t1_p24_walk.py + c4_ipad_tap (webkit)). The player, result, Score 650 / Level aur Tags coming-soon pages, PYQ Draft/Live note, ledger and route count all pass. One requirement gap: /choice shows JEE wording on NEET (closed card says 'Tab tak JEE Main ke chapter-wise tests do' and links to /exams/jee-main/chapters). E1's walk missed it because it treats every 'JEE' hit as the accepted footer. The open Choice state (NEET subjects, counts 180/45) could not be reached because Choice is closed in the bridge, so it is NOT verified.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "StudentChoice closed card (features/StudentChoice.js:38-39)", "issue": "On NEET it reads 'Tab tak JEE Main ke chapter-wise tests do' and the button goes to /exams/jee-main/chapters, a JEE route. This breaks REQ-228 / JRN-202 (no JEE wording). Not in LEDGER_P24.csv, because the ledger grep only looked for Mathematics/PCM.", "selector": "[data-testid=choice-closed], [data-testid=choice-closed-chapters]", "priority": "HIGH"}
+    ],
+    "integration_issues": [
+      {"flow": "Student Choice on NEET", "issue": "lib/choice.js:50 posts exam:'jee-main' to /choice/papers, and AdminChoice.js:40 loads /admin/choice/jee-main. Choice is wired to the JEE exam slug, so the NEET Choice open state is either unreachable or would build JEE papers. Not verifiable in the bridge (Choice is closed there).", "affected_selectors": ["[data-testid=choice-page]"]}
+    ],
+    "design_issues": [
+      {"screen": "Player subject tabs (340/390/1440, light & dark)", "issues": ["The current tab is only a 12% colour tint and is hard to tell apart from the other tabs, especially in dark mode (aria-pressed is correct). Consider a stronger fill or bolder underline.", "At 340px the tabs run edge to edge: the Physics and Zoology tabs touch the screen edges (no side padding).", "The question subject Badge (Player.js:371) is the same generic green for every subject (for example the 'Zoology' chip is green, not deep rose). It is not subject-coloured."]},
+      {"screen": "Solutions subject tabs", "issues": ["neet-subjects.css:22-23 gives both Botany and Zoology --tab-accent:var(--ui-green), and Chemistry is also green (vibrant-ui.css:97). So Zoology is not deep rose and Chemistry is not orange in the solution tabs."]},
+      {"screen": "Super Admin nav / My Tests", "issues": ["The Super Admin nav label still says 'Score 200' (AdminWorkspace.js:32) while the page says 'Score 650 jald aa raha hai'.", "The My Tests filter chip says 'Score200' (Profile.js:27). Both should use PROFILE.score_name."]},
+      {"screen": "PYQ write dialog", "issues": ["'Exam ki date' uses the browser's native date picker (mm/dd/yyyy), not the shadcn calendar. This was there before Phase 24."]}
+    ]
+  },
+  "verified_passing": [
+    "JRN-199: set-paper-line = '180 questions · 180 minutes · maximum 720' (340/390, light/dark). Tabs are in P/C/B/Z order with 'x / 45' counters. 180 palette buttons.",
+    "At 340 and 390 (light and dark) only the current part is visible. Clicking Chemistry / Botany / Zoology / Physics goes to Q46 / Q91 / Q136 / Q1, sets aria-pressed=true and shows only that part. The tab strip is 340/340 wide and nothing scrolls sideways. At 1440 all 4 parts are visible.",
+    "Keyboard: ArrowRight Q45→Q46 turns Chemistry current, 'a' answers Q45, 'm' marks Q46. ArrowLeft Q46→Q45 turns Physics current. A click answer updates the tab counter to 'Physics 1 / 45'.",
+    "window.__paletteRender = {items:180, ms 56-78} on every run (target ≤100).",
+    "Subject colours (computed border-bottom): light Physics #2350D9, Chemistry line #C2410C, Botany #0E7C45, Zoology #A3164F. Dark #5B83F0, #FA771E, #22A06B, #E879A9.",
+    "Result: '/ 720' is shown. Split rows Physics/Chemistry/Botany/Zoology '36 / 180' match the API summary (score 144/720, 9 correct × 4 each). Biology total '72 / 360' = Botany + Zoology and sits beside them. The E1 run gave 64/60/60/60 and Biology 120/360. Light and dark, no sideways scroll.",
+    "The Analysis and Solutions views list the subjects in P→C→B→Z order. The solution tabs show 'Physics 45 … Zoology 45'. Misfire filters show P/C/B/Z (Galtiyan 144).",
+    "/score-200 and /score-200/neet-series-x show score-coming-soon 'Score 650 jald aa raha hai' (180 sawaal, 720 mein se). 'Wapas jao' goes to /home. No page errors.",
+    "Owner /super-admin/levels shows levels-coming-soon and /super-admin/score-200 shows score-admin-coming-soon (light and dark).",
+    "PYQ write-year note: 2024 → data-state=draft '(Draft)', 2025 → live '(Live)', 2023/2026/'20' → no note. Save stays enabled.",
+    "/high-chance: NEET UG with P/C/B/Z and 'Mock 180 sawaal'. No Maths.",
+    "C4 iPad tap at 834x1194 with touch selects A and stays selected after reload, in both Chromium and WebKit, so it could not be reproduced (accepted as recorded for Phase 49).",
+    "openapi.json: 401 signed out; as owner 200 with 483 paths / 525 operations (preview backend and bridge).",
+    "ledger_p24.py: rows 113 = fixed 61 / explained 15 / deferred 37, open 0.",
+    "No tejas_isolated_* DBs left (mongosh count 0). No pageerrors in any walk."
+  ],
+  "test_report_links": ["/app/scripts/neetlive/t1_p24_walk.py", "/app/scripts/neetlive/p24_walk.py", "/app/scripts/neetlive/c4_ipad_tap.py", "/tmp/t1_mywalk2.txt", "/tmp/t1_e1walk.txt"],
+  "action_items": [
+    "StudentChoice.js:38-39: replace 'JEE Main' with the profile/exam name and the /exams/jee-main/chapters link with the home exam's chapters route. Add this hit to LEDGER_P24 and change the p24_walk bad-word check so it ignores only the footer 'JEE Guides' instead of every 'JEE' hit.",
+    "Wire Student Choice (lib/choice.js exam:'jee-main', AdminChoice /admin/choice/jee-main) to the home exam slug, or show a NEET coming-soon. Then let a walk open the Choice open state to check the 4 NEET subject cards and counts.",
+    "Make Zoology deep rose and Chemistry orange in the solution subject tabs (neet-subjects.css:22-23).",
+    "Use PROFILE.score_name for the Super Admin nav 'Score 200' and the My Tests 'Score200' chip.",
+    "Optional: give the current subject tab a stronger look, colour the question subject badge by subject, and add side padding to the 340px tab strip."
+  ],
+  "critical_code_review_comments": [
+    "SubjectTabs/SubjectSplit each define their own slug(); examProfile.js already exports subjectSlug. Reuse it (DRY).",
+    "SubjectSplit's Biology total shows a score but no maximum when one subject's maximum is null. That is fine, but the total only exists if both Botany and Zoology are present.",
+    "In p24_walk.py, BAD matches 'JEE' and the footer always contains 'JEE Guides', so every page reports ['JEE'] and real JEE wording is hidden (this is how the Choice bug was missed)."
+  ],
+  "updated_files": ["/app/scripts/neetlive/t1_p24_walk.py (new, TEST-only walk)"],
+  "success_rate": {"backend": "not tested (frontend only)", "frontend": "~92% (1 HIGH wording/route bug on /choice; Choice open state not verifiable)"},
+  "seed_data_creation": "None in the real DB. All data was in disposable tejas_isolated_* bridge DBs, dropped by the bridge (3 runs, all 'dropped'). Read-only owner login against the preview backend for openapi count only.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run walks with: cd /app/backend && timeout 298 bash /root/p2/solo.sh bash /app/scripts/neetlive/neet_bridge_run.sh scripts/neetlive/t1_p24_walk.py (C4_ENGINE=webkit for the iPad tap). The bridge has 7 phones, so use different phone indexes per script inside one run. Choice is closed in the bridge, so the open state needs a bridge seed with Choice enabled for NEET. In player tests at ≤420px the navigator is collapsed (offsetParent null), so count buttons as attached, not visible."
+}

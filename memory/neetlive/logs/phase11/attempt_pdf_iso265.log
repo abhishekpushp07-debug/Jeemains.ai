@@ -1,0 +1,28 @@
+START 15:57:19: python -u tests/attempt_pdf_iso265.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS pdf: read into one Draft of 3 questions, nothing held
+PASS draft row: Draft, named by its identity
+PASS draft: students see nothing, the card still says COMING SOON
+PASS draft row: identity changed on the row, the name follows
+PASS Live: the paper is built
+PASS Live: built with the changed identity and its name
+PASS Live: a JEE Main paper of this type, time by the ratio (part paper), +4 / -1, as many questions as printed (3)
+PASS Live: the card loses COMING SOON
+PASS Live: students get the paper with its kind and marks
+PASS Live: never in PYQ Papers
+PASS Live row: the built paper keeps its identity
+PASS built paper: its Draft can no longer be renamed (409)
+PASS student: starts the paper
+PASS clash: a second PDF of the same date, shift and kind stays Draft, with the reason
+PASS NTA Live: the shift shows the NTA paper only
+PASS NTA Live: the memory-based paper is closed to a new student
+PASS NTA Live: the attempt already running is kept
+PASS NTA Live: the memory-based row says why it is hidden
+PASS NTA Off: the memory-based paper is back
+PASS nothing deleted: three uploads, two built papers, the one attempt
+PASS no real DB handle touched
+TOTAL 21 PASS 21 FAIL 0

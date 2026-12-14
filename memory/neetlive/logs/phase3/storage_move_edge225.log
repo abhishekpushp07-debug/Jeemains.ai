@@ -1,0 +1,13 @@
+START 10:02:19: python -u tests/storage_move_edge225.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS two concurrent begin() -> exactly one run
+PASS good import beyond the first 20+ failing imports still gets copied
+PASS run not "done" while a copyable file remains
+PASS a book a worker holds is not switched under it
+PASS after the worker lets go, the next copy switches it (and it stays switched)
+PASS Emergent copy of race book still present
+TOTAL 6 PASS 6 FAIL 0

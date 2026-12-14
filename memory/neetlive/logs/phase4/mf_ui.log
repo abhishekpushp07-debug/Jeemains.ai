@@ -1,0 +1,43 @@
+START 10:56:39: bash tests/runners/mf_ui.sh
+
+===== bridge240.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_c4e79bb8 122
+dropped tejas_isolated_book170_c4e79bb8
+
+===== ui240.log =====
+PASS misfire: Mock tab shows while the switch is On
+PASS mock tab: URL keeps ?tab=mock
+PASS mock tab: Physics open count
+PASS mock tab: Make disabled at 0
+PASS mock tab: 15 questions, 28 min live
+PASS mock tab: count caps at 25
+PASS mock tab: a chapter chip ticks
+PASS made: paper page "Maange 15, mile 15"
+PASS made: 15 questions, 28 minutes, 60 marks
+PASS made: MISFIRE MOCK eyebrow, no Save button
+PASS back: Mock tab with card #1, not started
+PASS back: card facts maange/mile
+PASS back: today count 1
+PASS start: the normal player opens
+PASS result: "Samajh gaya 3 / 15" card
+PASS list: #1 shows its score and Result
+PASS Samajh gaya tab: 3 questions moved
+PASS switch Off: no Mock tab, page falls back to Galtiyan
+PASS desk: no API errors or page errors
+PASS admin: Misfire Mock section shows
+PASS admin: switch reads Off (turned Off in the walk)
+PASS admin: stats 1 mock, 1 result
+PASS admin: saved On with limit 6, Student Choice untouched
+PASS mob: all four tabs visible, Mock on
+PASS mob mock tab: no horizontal overflow
+PASS mob: list card fits
+PASS result: Rank tab says no rank for a Misfire Mock
+PASS list: a running mock shows "Chal raha hai" and Resume
+PASS list: Resume opens the same running paper
+PASS make: the server sentence is shown word for word
+TOTAL 30 PASS 30 FAIL 0

@@ -1,0 +1,42 @@
+START 10:55:15: bash tests/runners/levels_ui.sh
+
+===== bridge271.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_def105b3 c76d8506-ab5d-4add-9a8d-f810d273da19
+TEST DB KEPT: tejas_isolated_book170_def105b3
+
+===== ui271.log =====
+PASS desk: owner page "Level aur Tags": five rows, both switches Off
+PASS desk: Off: the Difficulty table is the old one (Moderate 13), no four levels
+PASS desk: Off: Score Potential's risk step says "Tough"
+PASS desk: the owner turns Chapter-wise On
+PASS desk: On: four rows Easy 2, Medium 7, Hard 2, Extremely hard 2; "8 sawaal: sawaal ke card se"
+PASS desk: On: the Difficulty section says no Moderate and no Tough
+PASS desk: On: Score Potential's risk step says "Hard aur Extremely hard", not "Tough"
+PASS desk: On: Qs by Qs shows Q7 as Extremely hard
+PASS desk: On: Compare's "Difficulty par Accuracy" has the four levels
+PASS desk: Off again: the old table is back
+   failed calls: [(404, '/question-tags/TEST_C2')] | console: ['Failed to load resource: the server responded with a status of 404 (Not Found)']
+PASS desk: no failed call for the analysis or the switch, and no server error anywhere
+PASS mob: owner page "Level aur Tags": five rows, both switches Off
+PASS mob owner page: no horizontal overflow
+PASS mob: Off: the Difficulty table is the old one (Moderate 13), no four levels
+PASS mob: Off: Score Potential's risk step says "Tough"
+PASS mob: the owner turns Chapter-wise On
+PASS mob: On: four rows Easy 2, Medium 7, Hard 2, Extremely hard 2; "8 sawaal: sawaal ke card se"
+PASS mob: On: the Difficulty section says no Moderate and no Tough
+PASS mob Difficulty On: no horizontal overflow
+PASS mob: On: Score Potential's risk step says "Hard aur Extremely hard", not "Tough"
+PASS mob: On: Qs by Qs shows Q7 as Extremely hard
+PASS mob Qs by Qs On: no horizontal overflow
+PASS mob: On: Compare's "Difficulty par Accuracy" has the four levels
+PASS mob: Off again: the old table is back
+   failed calls: [(404, '/question-tags/TEST_C2')] | console: ['Failed to load resource: the server responded with a status of 404 (Not Found)']
+PASS mob: no failed call for the analysis or the switch, and no server error anywhere
+TOTAL 25 PASS 25 FAIL 0
+UI exit 0
+UIDONE 10:56:08 bridge alive: no

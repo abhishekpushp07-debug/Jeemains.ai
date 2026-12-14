@@ -1,0 +1,11 @@
+START 10:08:12: python -u tests/aits_real247.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+Traceback (most recent call last):
+  File "/app/backend/tests/aits_real247.py", line 137, in <module>
+    asyncio.run(main(sys.argv[1], sys.argv[2]))
+                     ~~~~~~~~^^^
+IndexError: list index out of range

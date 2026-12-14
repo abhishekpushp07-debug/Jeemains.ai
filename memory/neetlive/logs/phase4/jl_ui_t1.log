@@ -1,0 +1,44 @@
+START 11:07:14: bash tests/runners/jl_ui_t1.sh
+
+===== bridge242.log =====
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+READY tejas_isolated_book170_fecd533f
+dropped tejas_isolated_book170_fecd533f
+
+===== ui243_t1.log =====
+PASS desk: invite + privacy cards visible
+PASS desk profile: no horizontal overflow
+FAIL desk: My Tests tabs sit below the new cards :: ({'x': 330, 'y': 342.125, 'width': 1260, 'height': 215.84375}, {'x': 330, 'y': -617.859375, 'width': 413.328125, 'height': 63})
+PASS desk: My Tests Completed tab opens (URL + total line)
+PASS desk: My Tests search still filters
+PASS desk: site events POST /api/events returned 204 (unchanged contract)
+PASS desk: direct POST /api/events (rank_tool_open) 204
+PASS desk: no 5xx / page errors
+PASS tab: invite + privacy cards visible
+PASS tab profile: no horizontal overflow
+FAIL tab: My Tests tabs sit below the new cards :: ({'x': 24, 'y': 1168.125, 'width': 720, 'height': 235.84375}, {'x': 24, 'y': 208.140625, 'width': 233.328125, 'height': 63})
+PASS tab: My Tests Completed tab opens (URL + total line)
+PASS tab: My Tests search still filters
+PASS tab: site events POST /api/events returned 204 (unchanged contract)
+PASS tab: direct POST /api/events (rank_tool_open) 204
+PASS tab: no 5xx / page errors
+PASS mob: invite + privacy cards visible
+PASS mob profile: no horizontal overflow
+FAIL mob: My Tests tabs sit below the new cards :: ({'x': 20, 'y': 267.0625, 'width': 350, 'height': 411.59375}, {'x': 20, 'y': -766.609375, 'width': 110, 'height': 63})
+PASS mob: My Tests Completed tab opens (URL + total line)
+PASS mob: My Tests search still filters
+PASS mob: site events POST /api/events returned 204 (unchanged contract)
+PASS mob: direct POST /api/events (rank_tool_open) 204
+PASS mob: no 5xx / page errors
+PASS staff profile: no Invite/Privacy cards (no 403 noise)
+PASS signup: a box ticks, and unticks again
+PASS signup: the four channels are labelled
+PASS signup body: ref from jl.ref() and consent picks sent
+PASS signup body: no name or extra PII added
+PASS signup without jl.ref (jl.js blocked): sign-up still works, no ref, nothing ticked
+PASS mob privacy: no horizontal overflow
+TOTAL 31 PASS 28 FAIL 3

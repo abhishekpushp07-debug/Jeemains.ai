@@ -1,0 +1,45 @@
+START 10:03:35: python -u tests/storage_read530_adv.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS A sb_get 520 -> StorageWaiting scope away (not a hold)
+PASS A sb_get 522 -> StorageWaiting scope away (not a hold)
+PASS A sb_get 524 -> StorageWaiting scope away (not a hold)
+PASS A sb_get 530 -> StorageWaiting scope away (not a hold)
+PASS A sb_get 400/statusCode 404 (genuinely missing) -> plain StorageError code 404, not a wait
+PASS A sb_get 401 -> StorageWaiting blocked with the secret key text
+PASS A sb_get 402 -> blocked (billing text)
+PASS A sb_get 540 -> blocked (paused text)
+PASS A sb_get 403 -> away, no secret-key text
+PASS A sb_get 400 wrapping statusCode 403 -> away
+Waiting for Supabase (kind=book_step, job=book_step-7606f801-a1e4-52b5-8224-f1bb2cbaf94e:9, next in 30s): Supabase abhi file nahi de raha (522). Thodi der mein apne aap phir koshish hogi.
+PASS B 522 on reads during Live: mock not held, keeps Live request
+PASS B 522: book storage_wait names (522)
+PASS B 522: storage back -> goes Live by itself
+Waiting for Supabase (kind=book_step, job=book_step-1f11ff81-22f0-57aa-9129-ced74446eb8f:9, next in 30s): Supabase abhi file nahi de raha (401). Thodi der mein apne aap phir koshish hogi.
+PASS B 401 on reads during Live: mock not held, keeps Live request
+PASS B 401: book storage_wait names (401) and the key
+PASS B 401: storage back -> goes Live by itself
+   404 observed: ('held', ['Supabase file unavailable (404). Retry later.'], 'Supabase file unavailable (404). Retry later.', False)
+PASS B genuine missing picture (404): mock is held (a real fault, not a silent wait)
+   404 problems storage_hold = False ['Supabase file unavailable (404). Retry later.']
+PASS B genuine missing picture (404): NOT labelled a storage hold ("no mistake, just retry")
+PASS C storage_hold false (bool) for a non-held ready mock
+PASS C real general issue + storage note -> storage_hold false
+PASS C newer wait-note text alone -> storage_hold true
+PASS C reviewer GET problems on a storage-held mock: 200 and storage_hold present
+   reviewer control retry -> 403 {"data":null,"error":{"code":"http_403","message":"Only the owner can publish or manage reviewer access."},"meta":{"api_version":"1","request_id":"4e862a27-5f12
+PASS C reviewer cannot press book retry (control is owner-only)
+PASS C owner retry with a stale revision is refused (409/422), nothing changes
+PASS C owner retry clears the storage hold (Live request off -> ready)
+PASS D setup: three ready mocks in one book
+PASS D setup: mock 1 is Live
+PASS D book retry: the Live mock is untouched (state, set, generation)
+PASS D book retry: the Live set keeps its status and questions
+PASS D book retry: the storage-held mock is ready, nothing to fix
+PASS D book retry: the untouched ready mock stays ready, not Live by itself
+PASS D book retry: the book ends settled (not stuck in matching / no storage wait)
+dropped tejas_isolated_book170_7eec3b1d
+TOTAL 32 PASS 32 FAIL 0

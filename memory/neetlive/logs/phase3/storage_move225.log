@@ -1,0 +1,35 @@
+START 10:02:11: python -u tests/storage_move225.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+PASS before: pictures render from Emergent with ETags + an asset_revision
+PASS copy is owner-only (reviewer refused)
+PASS status counts every old file (5 files, 1 book, 1 chapter book, 1 import source)
+PASS status shows no storage paths
+Supabase miss (health check): Supabase connection failed: ConnectError
+PASS Start while Supabase is down: clear 409 from a fresh check
+Supabase miss (file waits): Supabase big-file upload stopped at 0 of 96 bytes (no answer).
+PASS Supabase drops mid-run: the copy waits (not failed), nothing switched
+PASS Supabase back: the copy carries on by itself and finishes
+PASS copied files point to Supabase (same key) and remember where they came from
+PASS Supabase holds byte-exact copies
+PASS Emergent copies are all still there (nothing deleted)
+PASS book, chapter book and import sources switched too (with moved_from)
+PASS wrong-hash and missing files stay on Emergent (not switched)
+PASS owner sees which files could not be copied and why
+PASS remaining after the copy = just the 2 that could not be copied
+PASS after the copy: every picture has the SAME ETag (read from Supabase now)
+PASS after the copy: asset_revision unchanged (no re-download)
+PASS a copied picture is really read from Supabase now
+PASS a picture missing everywhere is just left out of the pack (app shows its retry box), the others still come
+PASS a picture that really changed: asset_revision changes
+PASS second copy: the changed picture moves too, the 2 broken ones are tried again and listed again
+Supabase miss (file waits): Supabase big-file upload stopped at 0 of 96 bytes (no answer).
+PASS Roko: a waiting copy stops
+PASS a stopped copy does NOT restart by itself on a Supabase wake
+PASS Copy after Roko carries on and finishes
+PASS only one copy runs at a time
+dropped tejas_isolated_book170_3b534aa0
+TOTAL 24 PASS 24 FAIL 0

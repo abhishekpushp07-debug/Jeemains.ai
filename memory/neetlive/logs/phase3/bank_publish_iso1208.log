@@ -1,0 +1,28 @@
+START 09:43:56: python -u tests/bank_publish_iso1208.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_d341dd6a leftover []
+PASS the start: "Naya Matched students ko" is Off, the shift is green
+PASS Off: nothing reaches students by itself
+PASS On: the green shift goes to students by itself (marked automatic)
+PASS students see the paper's kind (Asli / Memory) and how many matches came from each section
+PASS again with nothing changed: nothing written (same revision)
+PASS "Hatao": the match leaves the owner list and the students' page; nothing new takes its place
+PASS a removed match never comes back after another run
+PASS "Wapas lo": it is back for students
+PASS "Saare hatao": every match of that question is gone (owner and students)
+PASS "Saare wapas lo": they are back
+PASS a source taken off the website: its match leaves the students' page
+PASS a check fails: the page students already see stays as it was, the reason is kept for the owner
+PASS NTA and memory-based for one shift: the NTA one stands
+PASS "Poora paper hatao" on the NTA paper: the memory-based one comes back for students (never a Same question)
+PASS NTA paper back: it hides the memory-based one again
+PASS "Sirf ek AI se bhejo": the new pair is checked by the first AI only
+PASS a stuck question: never sent by itself; "Ruke sawaal chhod kar bhejo" is the owner's choice
+PASS Off again: nothing new reaches students by itself
+PASS a student cannot use any of the new owner doors
+PASS no real DB handle touched
+TOTAL 20 PASS 20 FAIL 0

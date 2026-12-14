@@ -1,0 +1,36 @@
+START 10:08:36: python -u tests/hc_upload311.py
+Wildcard CORS_ORIGINS ignored; only explicitly configured origins are trusted.
+import skipped book_pdf_worker No module named 'pdf_organiser_worker'
+import skipped chapter_book_organiser_worker No module named 'pdf_organiser_worker'
+import skipped excel_organiser_worker No module named 'pdf_organiser_worker'
+import skipped smart_pdf_worker No module named 'pdf_organiser_worker'
+DB tejas_isolated_book170_fa4b2b52 leftover []
+PASS no customer DB handles remain
+PASS student signup (isolated)
+PASS wrong subject, wrong mock type, replace, year, time: all 422
+PASS nothing was created by refused uploads
+PASS mock-wise: destination is High Chance Physics (no student section)
+PASS mock-wise: tests are made by themselves (auto) and no high_chance key left in payload
+PASS same PDF again to High Chance Physics: same upload carries on
+PASS mock-wise: machine read and cut both mocks, both tests made
+PASS mock-wise: each test is private to High Chance (qa_only, owner only, in no section)
+PASS owner page: the PDF shows with its state and 2 tests made
+PASS owner page: both tests listed with 3 sawaal each, 0 added
+PASS Chemistry sees no Physics upload or test
+PASS student cannot open the private test (404/403)
+PASS student cannot start the private test
+PASS student catalog does not list High Chance tests
+PASS owner catalog does not list High Chance tests
+PASS JEE Main Mock Tests section shows neither the High Chance PDF nor its tests
+PASS Fix list still opens (200)
+PASS a Physics High Chance test cannot join Chemistry (404)
+PASS List mein jodo: its 3 Physics sawaal join
+PASS pressing again adds nothing twice
+PASS AITS and other machine tests are not offered in High Chance
+PASS and cannot be joined (404)
+PASS ordinary upload: unchanged destination and stays Draft (no auto)
+PASS ordinary upload: its mock waits as Draft, no test made
+PASS same PDF to a normal mock type or another subject is its own upload
+FAIL chapter-wise: real chapter PDF present :: /root/pdfengine/chemistry_chapterwise.pdf
+PASS no real DB handle touched
+TOTAL 28 PASS 27 FAIL 1

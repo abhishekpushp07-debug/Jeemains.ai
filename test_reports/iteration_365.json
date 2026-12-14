@@ -1,0 +1,36 @@
+{
+  "summary": "Phase 16 + 16.1 (colours only) verification. Most items pass: guard test 3 passed; colour_apply NL_PHASE=16 and NL_PHASE=15 check left 0 (482 / 866 kept with a reason); all 482 COLOUR_KEPT_P16 rows have their literal on the stated line (I checked every row, plus 10 random rows by hand); tokens.py / tokens_dark.py / tokens_new.py bad 0; no #F8C8DC/#FCE4EE/#FFF4F8/#F3C4D8 in any frontend/src CSS (components/** included); --subj-zoology #A3164F (light); the player palette block (red / green / violet ROUND / round + green underline / current ring, legend matches), result tabs royal blue + white, and the Report download card royal blue with a white PDF badge and go button are all confirmed in CSS and in the pictures; the glass block has @supports and prefers-reduced-transparency fallbacks, and I checked the reduced-transparency fallback live with CDP (solid #121A38, no blur). Walk compares: p16 134/134 and p161 56/56 show only the expected super_admin ±1 testid. I re-ran the 16.1 bridge walk (/root/p2/p16_t.json): only the expected home/exams_hub 390 36px flip and super_admin ±1; contrast 0 below on flat grounds; frames p95 max 16.8 ms over 20 views. The contrast walk does not cover text on gradients or glass (410 elements 'not computable'), and that is where both real defects are: (1) the light-theme bottom bar's inactive labels are 2.70:1; (2) the Score 200 WingFire subtitle and tab are about 1.1:1. The NEETLIVE_GATES.md Phase 16 block matches the evidence, but there is no Phase 16.1 evidence block.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Phone bottom bar (16.1 dark glass), light theme", "issue": "Inactive labels RANK / MY TESTS / MISSION are #86868F on --glass-bg-dark rgba(18,26,56,.82). Over the white light-theme page this gives about rgb(61,67,92), so contrast is 2.70:1 (measured live at 390, /home). Must be ≥ 4.5 against the worst case behind the glass. Before 16.1 the bar was solid navy (~4.8:1). In dark theme, over navy, it is 4.81:1, and the solid fallback #121A38 gives 4.73:1 (marginal).", "selector": ".bottom-tabs a:not(.active)", "priority": "HIGH"},
+      {"component": "Score 200 hub WingFire card", "issue": "'— Fly to 200' (.s2-card.wf .s2-card-tab, color var(--warning) = #C2410C) and 'Built for 50+ correct' (p, #C2410C at .92) sit on the deep-orange face (~rgb(178,89,34)): about 1.1:1, unreadable in both themes (live screenshot and p16_after/score200 jpgs). The white title on deep orange is fine. The walk logs these as 'gradient, read from pictures' and missed them.", "selector": ".s2-card.wf .s2-card-tab, .s2-card.wf p", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Series hub streak card, dark theme", "issues": ["'Best 0' star icon is invisible: the dark token --medal-gold-ink is #FBBF24, the same as --medal-gold, so the glyph is gold on gold. Already like this in p15_after, so not a 16.1 regression, but still a defect."]},
+      {"screen": "Home / landing featured card", "issues": [".sf-stats keeps its own backdrop-filter:blur(14px) inside .feature-dark, which 16.1 now blurs too. Two blurred layers are stacked, against the addendum's 'no glass layer stacked on another glass layer'. Frames are still fine."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_p16_import_order.py", "/root/p2/p16_t.json", "/root/p2/p16_t/"],
+  "action_items": [
+    "Bottom bar: make inactive labels readable over the dark glass in the light theme. Either raise the label colour (e.g. #B8BFD6 or rgb(255 255 255 / .72) gives ≥ 4.5 over the worst-case composite) or raise the glass alpha. Re-measure with the white page behind it.",
+    "Score 200 WingFire: use white / near-white ink for .s2-card.wf .s2-card-tab and .s2-card.wf p (not --warning on the orange face). Add gradient faces to the contrast walk, or sample the face colour behind the text.",
+    "Dark --medal-gold-ink: use navy ink (--on-medal) on gold fills so the series-hub star glyph shows.",
+    "Drop backdrop-filter from .sf-stats (app-theme.css:251) now that the .feature-dark parent is glass.",
+    "Add the Phase 16.1 evidence block to memory/NEETLIVE_GATES.md: p161_ref vs p161_cmp compare, frames p95 (16.8 ms), /root/p2/p161_speed.txt, CSS gzip, text-on-glass contrast. Add the teal ruling to memory/neetlive/DECISIONS.md (addendum step 1). Only line 329 mentions 16.1 today.",
+    "colour_map.py check reports 'missing 465 stale 1776' (unknown/no target 0, 31 'wide count differs'). JRN-153e asks for 0 unmapped: confirm this is acceptable or refresh the map."
+  ],
+  "critical_code_review_comments": [
+    "--glass-bg-dark is .82, not the addendum's .58. That is documented in TOKENS_NEW.md, but the alpha is still too low for the grey labels over white.",
+    "TOKENS.md line 110 heading still says 'baby-pink grouping ground'. Cosmetic.",
+    "Player screens are not part of the P161 walk set. I checked the player teal (.solution-rules uses --brand-soft, now teal) only in code; there are no post-16.1 player pictures.",
+    "The frame-time probe uses rAF in headless Chromium, which caps at 60 Hz (p95 16.7–16.8). This shows no long frames, but it cannot measure compositor-only jank from blur."
+  ],
+  "updated_files": ["/app/test_reports/iteration_365.json"],
+  "success_rate": {"backend": "100% (3/3 guard tests)", "frontend": "~85% (2 HIGH contrast defects, 1 gate-record gap)"},
+  "seed_data_creation": "None in the live DB. The bridge walk used a disposable isolated DB (tejas_isolated_book170_b36fb327), which it dropped itself. Live checks logged in as the existing TEST student +91 60000 00933 (no data changed).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Re-check the bottom-bar inactive label contrast over a white page (light theme, /home 390) and the Score 200 WingFire tab / subtitle. Then check that the NEETLIVE_GATES.md 16.1 block exists. Fresh 16.1 walk pictures: /root/p2/p16_t (56 views). Expected and NOT bugs: JEE wording, Super Admin colours, JS inline colours, the home/exams_hub 390 36px flip, super_admin ±1 testid."
+}

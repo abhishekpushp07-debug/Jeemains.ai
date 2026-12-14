@@ -1,0 +1,161 @@
+START 10:06:39: python -m pytest -q -p no:cacheprovider -n0 tests/test_iter106_private_import_series_isolated.py
+.FFFF.FFFFFFFF.FF.                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_assign_roles_and_validation_no_partial_sets _______________
+
+    def test_assign_roles_and_validation_no_partial_sets():
+        g = S['good']['id']
+        assert assign(g, '2026-12-05', who='A').status_code == 403
+        assert assign(g, '2026-12-05', who='reviewer').status_code == 403
+        assert assign(g, '2026-12-05', who=None).status_code == 401
+        assert assign(g, '2026-11-30').status_code == 422
+        assert assign(g, '2027-02-01').status_code == 422
+>       assert assign(g, '2026-12-05', rev=1).status_code == 409  # stale revision for rev0 import
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 422 == 409
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+E        +    where <Response [422 Unprocessable Entity]> = assign('08b4cf25-ec6e-4e5a-9a50-9847260b8a14', '2026-12-05', rev=1)
+
+tests/test_iter106_private_import_series_isolated.py:102: AssertionError
+_____________ test_assign_private_import_creates_hidden_series_set _____________
+
+    def test_assign_private_import_creates_hidden_series_set():
+        g = S['good']['id']
+>       r = assign(g, '2026-12-05'); assert r.status_code == 200, r.text
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: {"data":null,"error":{"code":"http_422","message":"Choose a date from 9 December 2026 to 27 January 2027."},"meta":{"api_version":"1","request_id":"7105d5d2-db5f-4584-865f-f956e6eb8fcb"}}
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests/test_iter106_private_import_series_isolated.py:115: AssertionError
+__________________________ test_hidden_before_opening __________________________
+
+    def test_hidden_before_opening():
+        g = S['good']['id']
+        for t in (('2026-11-20', 10), ('2026-12-04', 23, 59, 59), ('2026-12-05', 0, 0, 59)):
+            at(*t)
+>           sl = slot('2026-12-05')
+                 ^^^^^^^^^^^^^^^^^^
+
+tests/test_iter106_private_import_series_isolated.py:133: 
+… (55 lines cut) …
+tests/test_iter106_private_import_series_isolated.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+day = '2026-12-05', who = None
+
+    def slot(day, who=None):
+        path = '/api/studio/all-india-jee' if who == 'owner' else '/api/series/all-india-jee'
+>       return next(s for s in data(req('GET', path, who))['slots'] if s['date'] == day)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_iter106_private_import_series_isolated.py:43: StopIteration
+____________ test_pause_blocks_new_starts_active_attempt_unaffected ____________
+
+    def test_pause_blocks_new_starts_active_attempt_unaffected():
+        g = S['good']['id']
+        at('2026-12-05', 10)
+>       c = data(start(g, 'C')); S['liveC'] = c['id']
+                                              ^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_iter106_private_import_series_isolated.py:239: TypeError
+________________ test_next_day_archive_despite_imported_end_at _________________
+
+    def test_next_day_archive_despite_imported_end_at():
+        g = S['good']['id']
+        at('2026-12-05', 23, 59, 0)
+>       assert data(req('POST', f"/api/attempts/{S['liveA']}/submit", 'A')) is not None
+                                                 ^^^^^^^^^^
+E       KeyError: 'liveA'
+
+tests/test_iter106_private_import_series_isolated.py:266: KeyError
+_________________________ test_history_mode_isolation __________________________
+
+    def test_history_mode_isolation():
+        h = data(req('GET', '/api/series/all-india-jee/history', 'A'))
+>       assert {i['mode'] for i in h['items']} == {'series_live'} and h['latest_result_id'] == S['liveA']
+E       AssertionError: assert (set() == {'series_live'}
+E         
+E         Extra items in the right set:
+E         'series_live'
+E         Use -v to get more diff)
+
+tests/test_iter106_private_import_series_isolated.py:289: AssertionError
+_____________ test_future_unassign_withdrawn_private_and_reassign ______________
+
+    def test_future_unassign_withdrawn_private_and_reassign():
+        at('2026-11-20', 10)
+        f = imp(); assert assign(f['id'], '2026-12-15').status_code == 200
+        assert req('DELETE', f"/api/studio/all-india-jee/{f['id']}", 'owner').status_code == 200
+        s = sset(f['id'])
+        assert s['status'] == 'withdrawn' and s['live_enabled'] is False and s['series_import'] is True and 'series_date' not in s
+        assert req('GET', f"/api/sets/{f['id']}", 'A').status_code in (403, 404)
+        assert f['id'] not in str(data(req('GET', '/api/sets', 'A')))
+        # re-enable via importer toggle must not expose an unassigned private import
+        toggle(f['id'], True)
+        assert req('GET', f"/api/sets/{f['id']}", 'A').status_code in (403, 404)
+        assert f['id'] not in str(data(req('GET', '/api/sets', 'A')))
+        rev = sset(f['id'])['revision']
+        cand = [p for p in data(req('GET', '/api/studio/all-india-jee', 'owner'))['papers'] if p['id'] == f['id']]
+        assert cand and cand[0]['revision'] == rev
+        assert assign(f['id'], '2026-12-16', rev=rev).status_code == 200
+        s = sset(f['id'])
+        assert s['series_date'] == '2026-12-16' and s['live_enabled'] and s['status'] == 'published' and s['start_at'] == ist('2026-12-16', 0, 1) and s['end_at'] == ist('2026-12-16', 23, 59)
+        assert slot('2026-12-16')['set_id'] is None
+        at('2026-12-16', 9)
+>       assert data(start(f['id'], 'A'))['mode'] == 'series_live'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_iter106_private_import_series_isolated.py:314: TypeError
+____________________ test_saved_ai_tag_readonly_keys_frozen ____________________
+
+    def test_saved_ai_tag_readonly_keys_frozen():
+        from tejas.manual_solutions import fingerprint
+        g = S['good']['id']
+>       s = sset(g); q = s['questions'][0]
+                         ^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_iter106_private_import_series_isolated.py:320: TypeError
+___________________ test_report_import_view_status_after_day ___________________
+
+    def test_report_import_view_status_after_day():
+        # informational: importer view label for a series import after its day closed (archive)
+        print('IMPORT_VIEW_STATUS_AFTER_DAY', S.get('view_status_after_day'))
+>       assert S.get('view_status_after_day') in ('live', 'scheduled', 'unlive', 'ended', 'archive')
+E       AssertionError: assert None in ('live', 'scheduled', 'unlive', 'ended', 'archive')
+E        +  where None = <built-in method get of dict object at 0xfd75d615c9c0>('view_status_after_day')
+E        +    where <built-in method get of dict object at 0xfd75d615c9c0> = {'good': {'id': '08b4cf25-ec6e-4e5a-9a50-9847260b8a14', 'title': 'TEST Private Import 08b4cf', 'format': 'pdf', 'fingerprint': 'TEST', ...}}.get
+
+tests/test_iter106_private_import_series_isolated.py:344: AssertionError
+----------------------------- Captured stdout call -----------------------------
+IMPORT_VIEW_STATUS_AFTER_DAY None
+__________________ test_iter107_import_view_archive_after_day __________________
+
+    def test_iter107_import_view_archive_after_day():
+>       assert S.get('view_status_after_day') == 'archive', S.get('view_status_after_day')
+E       AssertionError: None
+E       assert None == 'archive'
+E        +  where None = <built-in method get of dict object at 0xfd75d615c9c0>('view_status_after_day')
+E        +    where <built-in method get of dict object at 0xfd75d615c9c0> = {'good': {'id': '08b4cf25-ec6e-4e5a-9a50-9847260b8a14', 'title': 'TEST Private Import 08b4cf', 'format': 'pdf', 'fingerprint': 'TEST', ...}}.get
+
+tests/test_iter106_private_import_series_isolated.py:349: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_iter106_private_import_series_isolated.py::test_assign_roles_and_validation_no_partial_sets
+FAILED tests/test_iter106_private_import_series_isolated.py::test_assign_private_import_creates_hidden_series_set
+FAILED tests/test_iter106_private_import_series_isolated.py::test_hidden_before_opening
+FAILED tests/test_iter106_private_import_series_isolated.py::test_duplicate_date_and_race_no_partial
+FAILED tests/test_iter106_private_import_series_isolated.py::test_plain_importer_regression_and_no_conversion
+FAILED tests/test_iter106_private_import_series_isolated.py::test_studio_candidates_omit_opened_or_used
+FAILED tests/test_iter106_private_import_series_isolated.py::test_live_day_full_180_cap_resume
+FAILED tests/test_iter106_private_import_series_isolated.py::test_pause_blocks_new_starts_active_attempt_unaffected
+FAILED tests/test_iter106_private_import_series_isolated.py::test_next_day_archive_despite_imported_end_at
+FAILED tests/test_iter106_private_import_series_isolated.py::test_history_mode_isolation
+FAILED tests/test_iter106_private_import_series_isolated.py::test_future_unassign_withdrawn_private_and_reassign
+FAILED tests/test_iter106_private_import_series_isolated.py::test_saved_ai_tag_readonly_keys_frozen
+FAILED tests/test_iter106_private_import_series_isolated.py::test_report_import_view_status_after_day
+FAILED tests/test_iter106_private_import_series_isolated.py::test_iter107_import_view_archive_after_day
+14 failed, 4 passed in 5.98s

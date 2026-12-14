@@ -1,0 +1,18 @@
+{"iteration":17,"phase":"91/92","passed":10,"failed":0,"retest_needed":true,
+"bugs":[],
+"action_items":[
+{"severity":"low","item":"e1_tests g6 series/live (3 tests) fail only because the fixture dates are stale ('fixture is from another IST day: re-run seed_preview_g6.py'; slots start 2026-12-12, expected 2026-12-13). I did not re-seed; the main agent should re-run seed_preview_g6.py and then re-run. 62 other tests passed."},
+{"severity":"low","item":"The p89-old-paths-and-404 check had a dead saved URL (127.0.0.1:8789). I pointed it at the preview URL and it passed there."},
+{"severity":"info","item":"The JRN-434 student journey (sign in, start, answer, submit, result 720, PDF, share, 340/390/1440 light/dark) was proven by p92_journey on a disposable DB. On preview I covered the hub and the completed fixture through g8-earlier-gates-hold. I did not run a new preview attempt, to avoid writing to preview data."}],
+"checks":[
+{"criterion":"JRN-429","name":"capacity-doc-review","lane":"backend","status":"passed","evidence":"CAPACITY_10M.md: banner 'design target, NOT achieved'; sections tagged [measured]/[estimate]; 9-row ledger with ADR-1..9, Phases 93-96; cost $3k-10k a live paper marked planning estimate"},
+{"criterion":"JRN-430","name":"capacity_iso91 --compare + capacity_10m.py","lane":"backend","status":"passed","evidence":"COMPARE PASS []; SHED_503 {}; TOTAL 11 PASS 11 FAIL 0; capacity_10m prints peak cores 4,795, 95,900 conns, 39.1 TB/day"},
+{"criterion":"JRN-431","name":"p92-no-admin-chunks-390","lane":"browser","status":"passed","evidence":"390px preview: landing + signed-in /home + /exams/neet-ug: admin/studio chunks [], chart/pdf chunks on landing [], posthog requests 0; journey after-mode posthog on player/result 0"},
+{"criterion":"JRN-432","name":"weight_guard_iso92 + p92_budget check","lane":"backend","status":"passed","evidence":"weight_guard TOTAL 11 PASS 11; BUDGET PASS (9 routes, 0 over) after real build --tag check --runs 3"},
+{"criterion":"JRN-433","name":"weight-doc+measure","lane":"backend","status":"passed","evidence":"WEIGHT_P92.md: landing LCP 2168->2152 ms (≤4.0 s), CLS 0 on key screens; my run's result route cls 0, admin_code_chunks []"},
+{"criterion":"JRN-434","name":"p92_walk + p92_journey","lane":"backend","status":"passed","evidence":"WALK P92 screens 150 identical 150 PASS; JOURNEY P92 problems 0 PASS; only the designed 404 on /api/choice/bank"},
+{"criterion":"JRN-435","name":"g9-preview-rank-rapid-off","lane":"browser","status":"passed","evidence":"passed; console 404/503 noise"},
+{"criterion":"JRN-435","name":"owner-matched-tabs-neet","lane":"browser","status":"passed","evidence":"all tabs bad [] sw 0 at 390/1440"},
+{"criterion":"JRN-435","name":"g8-earlier-gates-hold","lane":"browser","status":"passed","evidence":"NEET UG hub shows the TEST fixture completed, 720 marks"},
+{"criterion":"JRN-435","name":"p89-old-paths-and-404","lane":"browser","status":"passed","evidence":"jee->neet, score-200->650, series redirect, 404 noindex (after the URL was repointed to preview)"},
+{"criterion":"JRN-435","name":"e1_tests","lane":"backend","status":"blocked","evidence":"62 passed, 3 failed: g6 fixture date stale (environment/fixture, not a code regression)"}]}
