@@ -4,7 +4,6 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useWho } from "@/src/duel/api";
 import { PressScale } from "@/src/glass/Glass";
 import { useTabContentPad } from "@/src/nav/tabSpace";
 import { useTheme } from "@/src/theme";
@@ -20,7 +19,6 @@ export function TrophyRoom() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const pad = useTabContentPad();
-  const who = useWho();
   // The arena's "Quests" sticker opens Trophy on Rewards (daily quests and Diamond Rush), as the old app did.
   const [seg, setSeg] = useState<(typeof SEGS)[number][0]>(() => (takeArenaPart() === "rewards" ? "rewards" : "ranks"));
   return (
@@ -37,7 +35,7 @@ export function TrophyRoom() {
         </View>
       </View>
       <ScrollView contentContainerStyle={[styles.body, { paddingBottom: pad }]} showsVerticalScrollIndicator={false}>
-        {seg === "ranks" ? <RanksSection guest={!who.token} /> : seg === "rewards" ? <RewardsSection /> : <MyMatches />}
+        {seg === "ranks" ? <RanksSection guest={false} /* Phase 37a: all boards for guests too */ /> : seg === "rewards" ? <RewardsSection /> : <MyMatches />}
       </ScrollView>
     </View>
   );

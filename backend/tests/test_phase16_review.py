@@ -84,7 +84,7 @@ def test_join_and_handover():
         code = S.get(f"{BASE}/rf/gangs/{gid}", headers=D).json()["invite_code"]
         r7 = S.post(f"{BASE}/rf/gangs/{gid}/join", headers=G7, json={"code": code})
         assert r7.status_code == 403 and "friends" in r7.json()["detail"].lower()
-        assert S.post(f"{BASE}/rf/gangs/{gid}/join", headers=GUEST, json={"code": code}).status_code == 401
+        assert S.post(f"{BASE}/rf/gangs/{gid}/join", headers=GUEST, json={"code": code}).status_code == 403  # Phase 37a: a guest stranger meets the same friends rule
         assert S.post(f"{BASE}/rf/gangs/{gid}/join", headers=F, json={"code": code}).json() == {"ok": True}
         det = S.get(f"{BASE}/rf/gangs/{gid}", headers=F).json()
         assert det["member"] and len(det["members"]) == 3 and det["members"][0]["you"]

@@ -27,6 +27,8 @@ export function useWater(exam?: Exam) {
 /** The ink of the sheet a control sits on (none: not on a sheet; deep fields of the lab default to white). */
 const SheetInk = createContext<WaterInk | null>(null);
 export const useSheetInk = () => useContext(SheetInk);
+/** Phase 36c: the shared glass sheet gives its text the glass ink the same way. */
+export const SheetInkProvider = SheetInk.Provider;
 
 const SHEET_R = 30;
 /** The water-glass sheet. Text inside reads `useSheetInk()` (white on deep water, deep ink on NEET's pale water). */

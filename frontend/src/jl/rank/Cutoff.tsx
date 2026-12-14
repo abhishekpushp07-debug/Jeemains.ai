@@ -3,7 +3,7 @@
 // and WBJEE have their own panel (Phase 30, the reference switch). The form starts from Meri details (./profile).
 // A score is optional: with it only the rows the student can reach stay, tagged Safe, Likely or Borderline.
 // The server does all the working out (POST /api/rank/cutoff), so the app and the website always agree.
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { ErrorBox, T } from "@/src/jl/components/ui";
 import { rankColors as colors, space } from "@/src/jl/theme";
@@ -43,19 +43,38 @@ const ABOUT: Record<CutoffExam, string> = {
   bitsat: "BITS round-wise cutoff publish nahi karta, isliye 2022 se 2026 tak ke final cutoff score dikhenge. Category se cutoff nahi badalta.",
 };
 
-export function Cutoff({ states, onWorld }: { states: string[]; onWorld: () => void }) {
+export type Focus = { exam: string; key: string; at: number } | null; // Phase 39b: a college handed over by its College cover
+
+export function Cutoff({ states, onWorld, focus }: { states: string[]; onWorld: () => void; focus?: Focus }) {
   const [st, setSt] = useState<State>(DEFAULT);
   const [picker, setPicker] = useState<"key" | "state" | null>(null);
   const [x, setX] = useState<XExam | null>(null); // JEE Advanced / WBJEE have their own panel
   const saves = useProfileSaves();
+  const handed = useRef(false);
   useEffect(() => {
     storage.getItem<string | null>(SAVED.cutoff, null).then(raw => {
+      if (handed.current) return; // a handed-over college already set the state from storage
       if (raw) try {
         const v = JSON.parse(raw);
         setSt({ ...DEFAULT, ...v, jee: { ...PICK, ...v.jee }, comedk: { ...PICK, ...v.comedk }, bitsat: { ...PICK, ...v.bitsat } });
       } catch { /* keep defaults */ }
     });
   }, [saves]);
+  useEffect(() => {
+    if (!focus) return;
+    if (focus.exam === "adv" || focus.exam === "wb") { setX(focus.exam); return; }
+    if (focus.exam !== "jee" && focus.exam !== "comedk" && focus.exam !== "bitsat") return;
+    const e: CutoffExam = focus.exam;
+    handed.current = true;
+    setX(null);
+    void storage.getItem<string | null>(SAVED.cutoff, null).then(raw => {
+      let v: State = DEFAULT;
+      try { if (raw) { const o = JSON.parse(raw); v = { ...DEFAULT, ...o, jee: { ...PICK, ...o.jee }, comedk: { ...PICK, ...o.comedk }, bitsat: { ...PICK, ...o.bitsat } }; } } catch { /* defaults */ }
+      const next: State = { ...v, exam: e, [e]: { ...v[e], by: "college", college: focus.key } };
+      storage.setItem(SAVED.cutoff, JSON.stringify(next));
+      setSt(next);
+    });
+  }, [focus?.at]); // eslint-disable-line react-hooks/exhaustive-deps
   const patch = (x: Partial<State>) => setSt(prev => { const next = { ...prev, ...x }; storage.setItem(SAVED.cutoff, JSON.stringify(next)); return next; });
   const exam = st.exam, p = st[exam], w = WORDS[exam];
   const pick = (x: Partial<Pick>) => patch({ [exam]: { ...p, ...x } });
@@ -77,7 +96,7 @@ export function Cutoff({ states, onWorld }: { states: string[]; onWorld: () => v
   return <>
     <Switch prefix="cut-exam" value={x ?? exam} onChange={e => { if (isX(e)) setX(e); else { setX(null); patch({ exam: e }); } }}
       items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }, ...X_ITEMS]} />
-    {x ? <XCutoff exam={x} /> : <>
+    {x ? <XCutoff exam={x} focus={focus?.exam === x ? focus : null} /> : <>
     <ErrorBox error={lists.error ?? undefined} retry={lists.retry} testID="cut-options-error" />
     <Strip form title="Kiska cut off dekhna hai?" testID="cut-form">
       <Switch prefix="cut-by" value={p.by} onChange={by => pick({ by })} items={[{ key: "college", label: w.college.tab }, { key: "branch", label: w.branch.tab }]} />

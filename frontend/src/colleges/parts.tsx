@@ -36,7 +36,7 @@ export function monogram(short: string, type: string) {
 type CoverOf = { short: string; type: string; hero?: Picture | null; hero_thumb?: string; preview?: string };
 /** The college's picture: its hero photo when it has one, otherwise an elegant generated cover — a soft gradient in its
  * colour, its monogram in fine type and a hairline glass rim. Never a plain grey box. */
-export function Cover({ c, size = "thumb", mono = 22, style, testID }: { c: CoverOf; size?: "thumb" | "full"; mono?: number; style?: StyleProp<ViewStyle>; testID?: string }) {
+export function Cover({ c, size = "thumb", mono = 22, style, testID }: { c: CoverOf; size?: "thumb" | "mid" | "full"; mono?: number; style?: StyleProp<ViewStyle>; testID?: string }) {
   const pic = c.hero ?? (c.hero_thumb ? { kind: "real" as const, thumb: c.hero_thumb, full: c.hero_thumb, preview: "", colour: c.preview ?? "", width: 0, height: 0, caption: c.short, credit: null } : null);
   if (pic) return <Photo pic={pic} size={size} style={style} testID={testID} />;
   const tone = toneOf(c.type, c.preview);
@@ -51,12 +51,13 @@ export function Cover({ c, size = "thumb", mono = 22, style, testID }: { c: Cove
 }
 
 /** A picture: its tiny preview first (or its colour), then the WebP from our server, kept in the disk cache. */
-export function Photo({ pic, size = "thumb", style, testID }: { pic?: Picture | null; size?: "thumb" | "full"; style?: StyleProp<ViewStyle>; testID?: string }) {
+export function Photo({ pic, size = "thumb", style, testID }: { pic?: Picture | null; size?: "thumb" | "mid" | "full"; style?: StyleProp<ViewStyle>; testID?: string }) {
   const moves = useMoves();
   const { colors } = useTheme();
+  const uri = (size === "mid" ? pic?.mid ?? pic?.full : pic?.[size]) ?? ""; // "mid": 720 px (Phase 39b), the 1080 px until a picture has one
   return <View testID={testID} style={[{ backgroundColor: pic?.colour ?? colors.surfaceSecondary, overflow: "hidden" }, style]}>
-    {pic ? <Image source={{ uri: img(pic[size]) }} placeholder={{ uri: pic.preview }} placeholderContentFit="cover" contentFit="cover" cachePolicy="disk"
-      transition={moves ? 220 : 0} style={StyleSheet.absoluteFill} accessibilityLabel={pic.caption} recyclingKey={pic[size]} /> : null}
+    {pic ? <Image source={{ uri: img(uri) }} placeholder={pic.preview ? { uri: pic.preview } : undefined} placeholderContentFit="cover" contentFit="cover" cachePolicy="disk"
+      transition={moves ? 220 : 0} style={StyleSheet.absoluteFill} accessibilityLabel={pic.caption} recyclingKey={uri} /> : null}
   </View>;
 }
 

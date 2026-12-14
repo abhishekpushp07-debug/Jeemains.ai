@@ -9,6 +9,10 @@ const MAX_KEPT = 200;
 const LIST = "witcards.rf.kept";
 const roundKey = (id: string) => `witcards.rf.round.${id}`;
 let sending: Promise<number> | null = null;
+// Phase 37c: no line → tried again in 30 s while the app is open, so a reconnect sends the kept rounds without waiting
+// for the next Quiz / Battles visit. The server keys each round by its request id, so a repeat never counts twice.
+let retry: ReturnType<typeof setTimeout> | null = null;
+const retrySoon = (who: Who) => { if (!retry) retry = setTimeout(() => { retry = null; void sendRounds(who).catch(() => 0); }, 30_000); };
 // The result of a kept round waits for this: when its round is accepted, the confirmed reward shows (REQ-256).
 type Sent = (requestId: string, sprint: Sprint) => void;
 const listeners = new Set<Sent>();
@@ -43,7 +47,7 @@ export function sendRounds(who: Who): Promise<number> {
           } else s = await rf<Sprint>("/sessions/offline", who, { method: "POST", body: whole });
           sent++;
           listeners.forEach((fn) => fn(id, s));
-        } catch (e) { if (noLine(e)) break; } // a round refused for good is let go
+        } catch (e) { if (noLine(e)) { retrySoon(who); break; } } // a round refused for good is let go
       }
       await storage.removeItem(roundKey(id));
       await storage.setItem(LIST, JSON.stringify((await ids()).filter((x) => x !== id)));

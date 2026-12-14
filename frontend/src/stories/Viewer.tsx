@@ -20,12 +20,14 @@ import { radius, space, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import type { Slide } from "./api";
 import { StoryPage, type PageControls, type Shown } from "./StoryPage";
+import { useInviteBusy } from "@/src/account/invite/Invite";
 
 export const SPRING = { damping: 20, stiffness: 180, mass: 0.8 };
 const noop = () => {};
 export const BACKDROP = "#000000"; // behind the sheet while it is pulled down: black in every theme, as in the reference
 
 export function Viewer({ stories, start, onClose, onRapid }: { stories: StoryItem[]; start: number; onClose: () => void; onRapid: (s: Slide) => void }) {
+  useInviteBusy(true); // Phase 37b: never mid-story; an invitation raised now waits for the close
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();

@@ -2,7 +2,7 @@
 // reference app's own card screen and result (its layout, card, clock, streak gem, gem flare, reward panel, words),
 // on Wit Cards' tested rules — the server deals (or, offline or slower than 4000 ms, the phone's own cards), a 20 s
 // ring per card, the formula that would give the answer away waits (REQ-280), kept rounds sync later, the celebrations
-// come one at a time (result → cheer squad → level-up → save prompt for a guest).
+// come one at a time (result → cheer squad → level-up → then, for a guest, maybe the gentle invitation, Phase 37b).
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { type LayoutChangeEvent, ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -12,7 +12,7 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { FadeIn, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 
 import { useAccount } from "@/src/account/AccountProvider";
-import { SaveProgressPrompt, useSaveProgressPrompt } from "@/src/account/SaveProgressPrompt";
+import { inviteMoment, useInviteBusy } from "@/src/account/invite/Invite";
 import { CardClock } from "@/src/jl/rapid/CardClock";
 import { RapidDiagram } from "@/src/jl/rapid/Diagram";
 import { LevelUpOverlay, RewardPanel } from "@/src/jl/components/game";
@@ -120,7 +120,6 @@ function Round() {
   const picks = decodePicks(p.picks);
   const size = (CARD_COUNTS as readonly number[]).includes(Number(p.n)) ? Number(p.n) : 30;
   const reqId = useRef(p.r || uuid()).current;
-  const prompt = useSaveProgressPrompt();
 
   const [cards, setCards] = useState<PlayCard[]>([]);
   const [session, setSession] = useState<Sprint | null>(null);
@@ -151,6 +150,7 @@ function Round() {
   const celebrated = useRef(false);
   const levelUp = useRef(false);
   const askSave = useRef(false);
+  useInviteBusy(stage !== "free"); // never mid-game: only once the result and its celebrations are on screen
   levelUp.current = !!done?.reward?.level_up;
   useEffect(() => {
     if (!done || !done.summary) return;
@@ -166,8 +166,8 @@ function Round() {
   const closeCheer = useCallback(() => setStage((st) => (st === "cheer" ? (levelUp.current ? "level" : "free") : st)), []);
   const closeLevel = useCallback(() => setStage((st) => (st === "level" ? "free" : st)), []);
   useEffect(() => {
-    if (stage === "free" && askSave.current) { askSave.current = false; prompt.onGameFinished(); } // REQ-233
-  }, [stage]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (stage === "free" && askSave.current) { askSave.current = false; inviteMoment("rapid"); } // Phase 37b: a value moment, on the result screen
+  }, [stage]);
   // A kept round (REQ-256): once the line is back and it is accepted, the confirmed reward replaces the note.
   const unconfirmed = !!done?.kept && !done.reward;
   useEffect(() => {
@@ -404,7 +404,6 @@ function Round() {
       {flare ? <GemFlare key={`${i}-${flare}`} color={flare} onDone={() => setFlare(null)} /> : null}
       <CheerSquad open={stage === "cheer" && !exit} title={done?.rival?.verdict === "win" ? "VICTORY" : "What a run!"} onClose={closeCheer} />
       {stage === "level" && !exit && done?.reward ? <LevelUpOverlay level={done.reward.level_after ?? 1} onClose={closeLevel} /> : null}
-      <SaveProgressPrompt {...prompt} solid open={prompt.open && stage === "free" && !exit && !unconfirmed} />
     </ArenaBg>
   );
 }

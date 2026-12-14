@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useWho } from "@/src/duel/api";
 import { Category, CATEGORY_LABEL, fmt, Level, rk } from "@/src/rank/api";
 import { storage } from "@/src/utils/storage";
+import { inviteMoment } from "@/src/account/invite/Invite";
 
 export type JeeDetails = { marks: string; pct: string; rank: string; level: Level; category: Category; female: boolean; pwd: boolean; state: string | null };
 /** Phase 30, optional (the reference profile's fields): COMEDK marks / rank and the BITSAT score, as typed. */
@@ -68,6 +69,7 @@ export function useRankDetails() {
     const next: Details = { jee, at: Date.now(), ...(more ?? {}) };
     const got = await rk<Details>("/profile/rank-details", who, { method: "PUT", body: next });
     publish(got.at >= next.at ? got : next);
+    if (!who.token) inviteMoment("rank"); // Phase 37b: a Rank result kept in Meri details
   };
   return { details: d, save };
 }

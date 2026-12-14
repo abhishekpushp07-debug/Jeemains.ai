@@ -1,6 +1,7 @@
 // Home (Revision 2, the old app's placement; Revision 3 adds the big cards): header, greeting, Stories row, "Explore",
 // the 2×2 grid, then Rank's three big cards — Cut off, Rank World, Target marks — in that order. Home scrolls; the bar
 // stays in view. (The countdown, Dream college and share cards in src/home/BigCards.tsx are kept, off Home.)
+// Phase 39b: the Dream ring leads the Stories row for NEET too (a medical Dream college).
 import { useRouter } from "expo-router";
 import { useWindowDimensions, View } from "react-native";
 import Animated, { FadeInDown, useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
@@ -21,6 +22,8 @@ import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { RANK_TOOLS, RankToolId } from "@/src/rank/rankTools";
 import { T } from "@/src/type/Text";
 
+// Phase 36a: the Rank cards in coloured glass (layout and words unchanged).
+const SKIN = { cutoff: "teal", world: "blood", target: "orange" } as const;
 const ART: Record<RankToolId, (size: number) => React.ReactNode> = {
   cutoff: (s) => <GlassStack size={s} />,
   world: (s) => <GlassDial size={s} />,
@@ -54,7 +57,7 @@ export default function Home() {
           <Greeting compact={compact} />
         </Animated.View>
         <Animated.View entering={enter(1)} style={{ marginTop: compact ? 18 : 28 }}>
-          <StoriesRow stories={stories[ex]} width={width - side * 2} bleed={side} dream={ex === "JEE"} />
+          <StoriesRow stories={stories[ex]} width={width - side * 2} bleed={side} dream />
         </Animated.View>
         <Animated.View entering={enter(2)} style={{ marginTop: compact ? 22 : 30, gap: compact ? 10 : 14 }}>
           <T testID="home-explore-label" variant="section" accessibilityRole="header">Explore</T>
@@ -63,7 +66,7 @@ export default function Home() {
         <View testID="home-big-cards" onLayout={(e) => { cardsY.value = e.nativeEvent.layout.y; }} style={{ marginTop: compact ? 22 : 30, gap: compact ? 12 : 16 }}>
           {RANK_TOOLS.map((t) => (
             <Reveal key={t.id} scrollY={scrollY} viewH={viewH} offsetY={cardsY}>
-              <FeatureCard testID={`rank-card-${t.id}`} compact={compact} eyebrow="Rank" title={t.title} subtitle={t.line(ex)} art={ART[t.id](compact ? 92 : 108)} onPress={() => router.navigate({ pathname: "/rank", params: { tool: t.id } })} />
+              <FeatureCard testID={`rank-card-${t.id}`} skin={SKIN[t.id]} compact={compact} eyebrow="Rank" title={t.title} subtitle={t.line(ex)} art={ART[t.id](compact ? 92 : 108)} onPress={() => router.navigate({ pathname: "/rank", params: { tool: t.id } })} />
             </Reveal>
           ))}
         </View>

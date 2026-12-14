@@ -24,7 +24,7 @@ export function ChallengeBanner() {
   pathRef.current = path;
 
   useEffect(() => {
-    if (!account || !uid) return;
+    if (!uid) return; // Phase 37a: guests get friend challenges too
     let stop = false;
     const look = () => {
       if (AppState.currentState !== "active") return;
@@ -41,6 +41,6 @@ export function ChallengeBanner() {
     return () => { stop = true; clearInterval(t); };
   }, [account?.name, who.token, uid]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!account) return null;
+  if (!uid) return null;
   return <ScreenMotion><PaletteContext.Provider value={rapidColors}><Banner floating /></PaletteContext.Provider></ScreenMotion>;
 }

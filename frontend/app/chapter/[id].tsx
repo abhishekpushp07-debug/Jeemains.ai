@@ -54,7 +54,7 @@ export default function ChapterPage() {
   useEffect(() => { if (chapter && cards.length) rememberPack({ chapter, cards, glyphs, next }); }, [chapter, cards, glyphs, next]);
   const perSub = useMemo(() => cards.reduce<Record<string, number>>((m, c) => ({ ...m, [c.subtopic_key]: (m[c.subtopic_key] ?? 0) + 1 }), {}), [cards]);
   const seenHere = cards.filter((c) => seen.includes(c.id)).length;
-  if (chapter === undefined) return <Page wash="water" testID="chapter-page" title=""><Loading testID="chapter-loading" /></Page>;
+  if (chapter === undefined) return <Page wash="water" testID="chapter-page" title=""><Loading testID="chapter-loading" shape="chapter" /></Page>;
   if (chapter === null) return <Page wash="water" testID="chapter-page" title="Chapter"><T variant="callout" tone="secondary">Chapter not found</T></Page>;
   const starred = fav_chapters.includes(chapter.id);
   const hue = hues[subjectHueKey(chapter.group ?? chapter.subject)];

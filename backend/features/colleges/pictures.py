@@ -37,6 +37,7 @@ IMAGES, DRAWINGS = "college_images", "college_drawings"
 REVIEW = storage.__file__.replace("features/colleges/storage.py", "data/colleges/pictures_review.json")
 DRAW_SRC = storage.__file__.replace("features/colleges/storage.py", "data/colleges/drawings/sources.json")
 FULL_W, THUMB_W, FULL_MAX, THUMB_MAX, PREVIEW_MAX = 1080, 360, 150_000, 25_000, 2_000
+MID_W, MID_MAX = 720, 70_000  # Phase 39b (Q-388): the story viewer's photo pages on phones
 REPRESENTATIVE = "Representative photo, not this campus"
 SKIP = re.compile(r"logo|emblem|seal|crest|coat of arms|\bmap\b|locator|plan\b|diagram|chart|graph|\.svg|\.pdf|\.djvu|\.gif|\.tif|document|certificate|letter|"
                   r"signature|stamp|portrait|selfie|people|students|crowd|group photo|team|ceremony|convocation|professor|director|minister|"
@@ -96,8 +97,8 @@ def _categories(c: dict) -> list:
     return cats
 
 
-def _candidates(c: dict, reject: set) -> list:
-    """Free-licence campus photos of this college, best first."""
+def _candidates(c: dict, reject: set, min_width: int = 800) -> list:
+    """Free-licence campus photos of this college, best first (Phase 42b: the research Commons finder asks min_width 1200)."""
     params = dict(action="query", prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=1600,
                   iiextmetadatafilter="LicenseShortName|License|LicenseUrl|Artist|Credit|ImageDescription|ObjectName|Categories|NonFree")
     pages = []
@@ -114,7 +115,7 @@ def _candidates(c: dict, reject: set) -> list:
         seen.add(p["title"])
         m = ii.get("extmetadata", {})
         text = " ".join([p["title"], _plain(m.get("ImageDescription", {}).get("value", "")), _plain(m.get("Categories", {}).get("value", ""))])
-        if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < 800 or SKIP.search(text):
+        if ii.get("mime") not in ("image/jpeg", "image/png") or ii.get("width", 0) < min_width or SKIP.search(text):
             continue
         lic, author = licence(m), _plain(m.get("Artist", {}).get("value", ""))
         if not lic or not author:
@@ -124,7 +125,8 @@ def _candidates(c: dict, reject: set) -> list:
             continue
         score = bonus + hits + min(ii["width"], 4000) / 2000 + (1 if re.search(r"campus|building|gate|hall|hostel|library|lake|main|view|aerial", text, re.I) else 0)
         out.append({"title": p["title"], "score": score, "url": ii.get("thumburl") or ii["url"], "page": ii.get("descriptionurl"), "license": lic[0],
-                    "license_url": lic[1], "author": author[:200], "width": ii["width"],
+                    "license_url": lic[1], "author": author[:200], "width": ii["width"], "height": ii.get("height"), "found_in": "category" if bonus else "search",
+                    "categories": _plain(m.get("Categories", {}).get("value", ""))[:300],
                     "caption": re.sub(r"\.(jpe?g|png)$", "", p["title"].removeprefix("File:"), flags=re.I).replace("_", " ")[:140]})
     return sorted(out, key=lambda x: -x["score"])
 
@@ -151,18 +153,20 @@ def _webp(img: Image.Image, width: int, limit: int) -> bytes:
 def make(data: bytes) -> dict:
     """One downloaded picture -> full / thumb WebP and the tiny inline preview."""
     img = Image.open(io.BytesIO(data)).convert("RGB")
-    full, thumb = _webp(img, FULL_W, FULL_MAX), _webp(img, THUMB_W, THUMB_MAX)
+    full, thumb, mid = _webp(img, FULL_W, FULL_MAX), _webp(img, THUMB_W, THUMB_MAX), _webp(img, MID_W, MID_MAX)
     tiny = _webp(img, 24, PREVIEW_MAX)
     w, h = Image.open(io.BytesIO(full)).size
-    return {"full": full, "thumb": thumb, "preview": "data:image/webp;base64," + base64.b64encode(tiny).decode(), "width": w,
+    return {"full": full, "thumb": thumb, "mid": mid, "preview": "data:image/webp;base64," + base64.b64encode(tiny).decode(), "width": w,
             "height": h, "sha": hashlib.sha256(data).hexdigest()}
 
 
 def _store(prefix: str, pic: dict) -> dict:
     keys = {}
-    for k in ("full", "thumb"):
-        keys[k] = storage.put(f"{storage.PREFIX}{prefix}-{pic['sha'][:12]}-{k}.webp", pic[k])
+    for k in ("full", "thumb", "mid"):
+        if k in pic:
+            keys[k] = storage.put(f"{storage.PREFIX}{prefix}-{pic['sha'][:12]}-{k}.webp", pic[k])
     return {"key_full": keys["full"], "key_thumb": keys["thumb"], "bytes_full": len(pic["full"]), "bytes_thumb": len(pic["thumb"]),
+            **({"key_mid": keys["mid"], "bytes_mid": len(pic["mid"])} if "mid" in keys else {}),
             "width": pic["width"], "height": pic["height"], "preview": pic["preview"], "sha": pic["sha"]}
 
 

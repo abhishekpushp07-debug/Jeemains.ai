@@ -1,5 +1,5 @@
 // Celebrations (Phase 14, REQ-270–278), kept light: the cheer squad (the old app's 8-count routine on our own modest
-// illustration), the Phoenix flight with sparks when a diamond is won (never blocks the next card), the combo meter
+// illustration), the diamond flight with sparks when a diamond is won (Phase 36a: the Quiz disc's diamond) (never blocks the next card), the combo meter
 // and the next-diamond chip. Reduce Motion or Smooth Mode: still versions. Sound off: silent.
 import { memo, useEffect } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
@@ -13,7 +13,7 @@ import { PaletteContext, rapidColors } from "@/src/jl/theme";
 import { useSquad } from "@/src/cup/squad";
 import { useWho } from "@/src/duel/api";
 import { useMotion } from "@/src/motion/MotionProvider";
-import { PhoenixKey } from "@/src/objects/Phoenix";
+import { DiamondKey } from "@/src/objects/DiamondKey";
 import { GEMS } from "@/src/rapid/api";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
@@ -59,7 +59,7 @@ export function PhoenixFlight({ gem, onDone }: { gem: string | null; onDone: () 
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Animated.View testID="phoenix-flight" style={[styles.flight, fly]}>
-        <PhoenixKey size={64} active running />
+        <DiamondKey size={64} active running />
         {[0, 1, 2, 3].map((i) => <View key={i} style={[styles.spark, { backgroundColor: colors.gold, left: -10 - i * 12, top: 30 + (i % 2) * 10, opacity: 0.8 - i * 0.18 }]} />)}
         <T variant="caption" style={{ color: colors.gold }}>{gem} diamond!</T>
       </Animated.View>

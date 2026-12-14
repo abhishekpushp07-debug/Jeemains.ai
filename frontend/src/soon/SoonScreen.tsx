@@ -13,12 +13,15 @@ import { useMotion } from "@/src/motion/MotionProvider";
 import { useTabContentPad } from "@/src/nav/tabSpace";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { useWaterHue, WaterWash } from "@/src/tint/water";
 
 type Action = { label: string; testID: string; onPress: () => void };
 
-export function SoonScreen({ id, title, subtitle, art, mode = "tab", note = SOON_NOTE, action, eyebrow }: {
-  id: string; title: string; subtitle?: string; eyebrow?: string; art: (size: number) => React.ReactNode; mode?: "tab" | "page"; note?: string; action?: Action;
+/** `water` (Phase 36c): the Water Glass finish (pearl-aqua page, the card in the exam's water hue). */
+export function SoonScreen({ id, title, subtitle, art, mode = "tab", note = SOON_NOTE, action, eyebrow, water }: {
+  id: string; title: string; subtitle?: string; eyebrow?: string; art: (size: number) => React.ReactNode; mode?: "tab" | "page"; note?: string; action?: Action; water?: boolean;
 }) {
+  const hue = useWaterHue();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const tabPad = useTabContentPad();
@@ -30,6 +33,7 @@ export function SoonScreen({ id, title, subtitle, art, mode = "tab", note = SOON
   const back = () => (router.canGoBack() ? router.back() : router.replace("/home"));
   return (
     <Screen testID={`${id}-screen`} opaque={mode === "page"}>
+      {water ? <WaterWash /> : null}
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 16, paddingBottom: pad, paddingHorizontal: compact ? 18 : 20 }]} showsVerticalScrollIndicator={false}>
         {mode === "page" ? (
           <View style={styles.backRowTop}>
@@ -40,10 +44,10 @@ export function SoonScreen({ id, title, subtitle, art, mode = "tab", note = SOON
         <T testID={`${id}-title`} variant="display" accessibilityRole="header">{title}</T>
         {subtitle ? <T testID={`${id}-subtitle`} variant="callout" tone="secondary" style={styles.sub}>{subtitle}</T> : <View style={styles.subGap} />}
         <Animated.View entering={animate ? FadeInDown.duration(380) : undefined}>
-          <GlassCard testID={`${id}-soon-card`} style={[styles.card, compact && styles.cardCompact]}>
+          <GlassCard testID={`${id}-soon-card`} tint={water ? hue : undefined} style={[styles.card, compact && styles.cardCompact]}>
             {art(compact ? 132 : 168)}
             <GlassPill testID={`${id}-soon-note`} style={styles.pill}>
-              <Icon name="sparkle" size={14} color={colors.brandPrimary} />
+              <Icon name="sparkle" size={14} color={water ? hue.stroke : colors.brandPrimary} />
               <T testID={`${id}-note-text`} variant="label" style={styles.noteText}>{note}</T>
             </GlassPill>
             {action ? (

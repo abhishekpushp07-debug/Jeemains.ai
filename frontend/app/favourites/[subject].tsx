@@ -11,6 +11,7 @@ import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { T } from "@/src/type/Text";
 import { Chapter, loadChapterCards, loadCounts, loadSyllabus, subjectChapters, useMarks, WitCard } from "@/src/witcards/data";
 import { Page } from "@/src/witcards/Page";
+import { EmptyState } from "@/src/kit/WaterKit";
 import { WitCardView } from "@/src/witcards/WitCardView";
 
 export default function Favourites() {
@@ -42,7 +43,7 @@ export default function Favourites() {
 
   return (
     <Page wash="water" testID="favourites-page" title="Favourites" subtitle={SUBJECTS[sid].name}>
-      {!favChapters.length && !favCards.length ? <T testID="favourites-empty" variant="callout" tone="secondary">Star a card or chapter to keep it here</T> : null}
+      {!favChapters.length && !favCards.length ? <EmptyState kind="favourites" testID="favourites-empty-art"><T testID="favourites-empty" variant="callout" tone="secondary" style={{ textAlign: "center" }}>Star a card or chapter to keep it here</T></EmptyState> : null}
       {favChapters.map((c) => (
         <PressScale key={c.id} testID={`fav-chapter-${c.id}`} accessibilityRole="button" onPress={() => router.push(`/chapter/${c.id}`)}>
           <GlassCard style={{ padding: 14 }} tint={wHue}><Marker color={h[subjectHueKey(c.group ?? c.subject)].stroke} top={14} bottom={14} left={6} /><T variant="headline">{c.name}</T><T variant="caption" tone="secondary">{c.class}</T></GlassCard>

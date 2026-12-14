@@ -68,7 +68,7 @@ def test_profile_h2h_last_and_feed():
 
 
 def test_feed_needs_account_and_blocks_hide():
-    assert requests.get(f"{B}/rf/feed", headers={"X-Guest-Id": "zz" + uuid.uuid4().hex[:12]}).status_code == 401
+    assert requests.get(f"{B}/rf/feed", headers={"X-Guest-Id": "zz" + uuid.uuid4().hex[:12]}).status_code == 200  # Phase 37a: guests have a feed
     a, b = account("Tqf Chir"), account("Tqf Devi")
     befriend(a, b)
     duel_won_by(b, a)

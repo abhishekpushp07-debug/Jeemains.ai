@@ -116,9 +116,10 @@ def test_friends_cup_errors():
         MADE.append((cid, h5))
         s = requests.post(f"{B}/rf/cups/{cid}/start", headers=h5)
         assert s.status_code == 403 and s.json()["detail"] == "Only the player who opened the cup can start it."
-        # guest cannot open a friends cup
+        # Phase 37a: a guest opens friends cups too; with nobody picked it gets the same answer as an account
         hg, _ = guest()
-        assert create(hg, kind="private", pids=[]).status_code in (401, 403)
+        r = create(hg, kind="private", pids=[])
+        assert r.status_code == 400 and r.json()["detail"] == "Pick friends or a gang for your cup."
     finally:
         requests.post(f"{B}/rf/cups/{cid}/leave", headers=h5)
         requests.post(f"{B}/rf/cups/{cid}/leave", headers=h4)

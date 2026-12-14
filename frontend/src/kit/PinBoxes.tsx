@@ -10,6 +10,7 @@ import { SPRING } from "@/src/kit/feedback";
 import { SweepLine, useMoves } from "@/src/kit/motion2";
 import { useMotion } from "@/src/motion/MotionProvider";
 import { useTheme } from "@/src/theme";
+import { useWaterHue } from "@/src/tint/water";
 import { T } from "@/src/type/Text";
 
 type Props = { value: string; onChangeText: (v: string) => void; label: string; testID: string; onSubmitEditing?: () => void; returnKeyType?: "next" | "done" | "go"; autoFocus?: boolean; checking?: boolean };
@@ -33,14 +34,16 @@ export const PinBoxes = forwardRef<ComponentRef<typeof TextInput>, Props>(functi
   );
 });
 
+// Phase 36c: glass boxes; the focused one glows in the exam's water hue (luminous rim + soft glow).
 function Box({ digit, active, testID }: { digit?: string; active: boolean; testID: string }) {
   const { colors } = useTheme();
+  const hue = useWaterHue();
   const { animate } = useMotion();
   const s = useSharedValue(1);
   useEffect(() => { s.value = animate ? withSpring(active ? 1.04 : 1, SPRING) : 1; }, [active, animate, s]);
   const st = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
-    <Animated.View testID={testID} style={[styles.box, { backgroundColor: colors.glassTop, borderColor: active ? colors.sapphire : colors.hairline }, st]}>
+    <Animated.View testID={testID} style={[styles.box, { backgroundColor: colors.glassTop, borderColor: active ? hue.stroke : colors.hairline }, st]}>
       {active ? <BoxGlow /> : null}
       {digit ? <Animated.View entering={animate ? FadeInUp.springify().damping(14) : undefined} style={[styles.dot, { backgroundColor: colors.inputText }]} /> : null}
     </Animated.View>
@@ -49,12 +52,12 @@ function Box({ digit, active, testID }: { digit?: string; active: boolean; testI
 
 /** The active box's soft glow, breathing on its own layer (mounted only on the active box). */
 function BoxGlow() {
-  const { colors } = useTheme();
+  const hue = useWaterHue();
   const moves = useMoves();
   const g = useSharedValue(moves ? 0 : 1);
   useEffect(() => { if (moves) g.value = withRepeat(withTiming(1, { duration: 1100, easing: Easing.inOut(Easing.quad) }), -1, true); }, [moves, g]);
   const glow = useAnimatedStyle(() => ({ opacity: 0.45 + g.value * 0.55 }));
-  return <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.glow, { boxShadow: `0 0 14px ${colors.sapphireFill}`, borderColor: colors.sapphire }, glow]} />;
+  return <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.glow, { boxShadow: `0 0 14px ${hue.wash.replace(/[\d.]+\)$/, "0.55)")}`, borderColor: hue.stroke }, glow]} />;
 }
 
 const styles = StyleSheet.create({

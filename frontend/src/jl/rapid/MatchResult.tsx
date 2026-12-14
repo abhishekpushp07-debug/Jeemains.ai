@@ -19,7 +19,7 @@ import { go, ordinal, sendChallenge, useFriends } from "./social";
 import { encodePicks } from "./scope";
 import { useBadla } from "./HeadToHead";
 import { EXAM } from "@/src/jl/exam";
-import { GuestNudge } from "./GuestDoor";
+import { InviteAt } from "@/src/account/invite/Invite";
 
 const MISS: Record<string, string> = { timed_out: "Timed out", skipped: "Skipped" };
 
@@ -117,7 +117,7 @@ export function MatchResult({ d, uid, historical, onDone }: { d: any; uid: strin
         {c.explain ? <RapidText testID={`duel-review-explain-${k}`} size={11} w="regular" color={arena.muted} text={c.explain} /> : null}
       </View>) : null}
       <Note testID="duel-practice-note">Practice match. It never changes exam marks, ranks or your series streak.</Note>
-      <GuestNudge testID="duel-guest-nudge" />
+      <InviteAt moment="rapid" />
     </ScrollView>
 
     <View style={styles.dock}>

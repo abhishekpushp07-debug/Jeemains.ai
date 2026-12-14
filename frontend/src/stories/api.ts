@@ -136,7 +136,7 @@ async function flush() {
       const sent = new Set(ids);
       pending = { ...pending, [ring]: (pending[ring] ?? []).filter((x) => !sent.has(x)) };
       merge(out.read);
-    } catch { return; /* kept on the phone, sent next time */ }
+    } catch { flushSoon(30_000); return; /* kept on the phone; Phase 37c: tried again every 30 s, so a reconnect sends it */ }
   }
   saveRead();
 }

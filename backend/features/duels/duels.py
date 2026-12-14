@@ -20,7 +20,7 @@ from core.db import get_db
 from features.store.look import look_of
 from features.accounts.merge import register
 from features.duels.gangs import record_war
-from features.duels.social import SIGN_IN, are_friends, blocked_between, make_pid, profile
+from features.duels.social import are_friends, blocked_between, make_pid, profile
 from features.rapid.router import (CARD_SECONDS, COUNTS, MAX_PICKS, Pick, cards_of, chapters_for, choose, label_of, normalise, player, pool,
                                    seen_cards)
 from features.rewards.service import award, crown_of, level_of
@@ -377,8 +377,7 @@ class AnswerIn(BaseModel):
 @router.post("")
 async def create(body: DuelIn, response: Response, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     uid = await player(authorization, x_guest_id)
-    if body.mode == "invite" and not uid.startswith("a:"):
-        raise HTTPException(401, SIGN_IN)
+    # Phase 37a: a guest makes invite codes too
     ensure_live()
     db = get_db()
     mine = await db["rf_duels"].find_one({"request_ids": body.request_id, "players.uid": uid}, {"_id": 0})
@@ -417,8 +416,7 @@ async def create(body: DuelIn, response: Response, authorization: Optional[str] 
 @router.post("/join")
 async def join(body: JoinIn, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     uid = await player(authorization, x_guest_id)
-    if not uid.startswith("a:"):
-        raise HTTPException(401, SIGN_IN)
+    # Phase 37a: a guest joins by code too
     ensure_live()
     db = get_db()
     code = body.code.strip().upper()

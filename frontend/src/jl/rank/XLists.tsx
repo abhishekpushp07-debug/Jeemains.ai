@@ -23,14 +23,14 @@ function Gate({ exam, prefix, children }: { exam: XExam; prefix: string; childre
 
 const collegeOptions = (m: XMeta) => m.colleges.map(c => ({ key: String(c.id), title: c.short, sub: `${c.kind} · ${c.city} · ${c.programs} branches`, find: c.name }));
 
-export function XCutoff({ exam }: { exam: XExam }) {
-  return <Gate exam={exam} prefix="xcut">{m => <XCutoffBody key={exam} m={m} />}</Gate>;
+export function XCutoff({ exam, focus }: { exam: XExam; focus?: { key: string; at: number } | null }) {
+  return <Gate exam={exam} prefix="xcut">{m => <XCutoffBody key={`${exam}-${focus?.at ?? 0}`} m={m} start={focus ? Number(focus.key) : null} />}</Gate>;
 }
 
-function XCutoffBody({ m }: { m: XMeta }) {
+function XCutoffBody({ m, start }: { m: XMeta; start: number | null }) {
   const [p, set] = useXProfile(m.exam);
   const [by, setBy] = useState<"college" | "branch">("college");
-  const [college, setCollege] = useState<number | null>(null);
+  const [college, setCollege] = useState<number | null>(start); // Phase 39b: the College cover's college
   const [group, setGroup] = useState<string | null>(null);
   const [picker, setPicker] = useState(false);
   const [body, setBody] = useState<XBody | null>(null);

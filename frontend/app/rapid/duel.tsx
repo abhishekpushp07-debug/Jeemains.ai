@@ -10,7 +10,7 @@ import Animated, { FadeIn, useReducedMotion, ZoomIn } from "react-native-reanima
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAccount } from "@/src/account/AccountProvider";
-import { SaveProgressPrompt, useSaveProgressPrompt } from "@/src/account/SaveProgressPrompt";
+import { inviteMoment, useInviteBusy } from "@/src/account/invite/Invite";
 import { Duel, duelShareText, useDuel, useWho } from "@/src/duel/api";
 import { useNote } from "@/src/note/Note";
 import { decodePicks, Exam, rf, RfCard, RfError, uuid } from "@/src/rapid/api";
@@ -45,7 +45,6 @@ function DuelScreen() {
   const note = useNote();
   const who = useWho();
   const { account, ready } = useAccount();
-  const prompt = useSaveProgressPrompt();
   const [id, setId] = useState<string | null>(p.id || null);
   const [error, setError] = useState("");
   const [packed, setPacked] = useState(0);
@@ -103,11 +102,12 @@ function DuelScreen() {
   const me = d?.players.find((x) => x.you);
   useEffect(() => { if (me && me.answered > idx && !shown && !busy.current) setIdx(me.answered); /* never while an answer is out: the reveal belongs to that card */ }, [me?.answered]); // eslint-disable-line react-hooks/exhaustive-deps
   const finished = d?.status === "finished";
+  useInviteBusy(!!d && !finished); // never mid-match (Phase 37b)
   useEffect(() => {
     if (!finished || asked.current) return;
     asked.current = true;
     playSfx(d?.you_won ? "win" : "wrong");
-    if (!account && !d?.cup_id) setTimeout(() => prompt.onGameFinished(), 1200); // a cup match goes straight back to the cup
+    if (!account && !d?.cup_id) setTimeout(() => inviteMoment("rapid"), 1200); // Phase 37b: on the result; a cup match goes straight back to the cup
   }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const playing = d?.status === "ready" && d.start_at != null && now >= d.start_at && !!me && (!me.done || !!shown) && !me.forfeit; // the last reveal stays up
@@ -273,7 +273,6 @@ function DuelScreen() {
         <RaisedButton testID="duel-leave-stay" label="Keep playing" height={56} onPress={() => setLeave(false)} />
         <RaisedButton testID="duel-leave-confirm" tone="danger" label={d?.status === "waiting" ? "Stop" : "Leave match"} onPress={() => void leaveNow()} />
       </Sheet>
-      <SaveProgressPrompt {...prompt} solid />
     </ArenaBg>
   );
 }

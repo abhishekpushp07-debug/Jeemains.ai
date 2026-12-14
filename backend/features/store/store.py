@@ -335,7 +335,7 @@ async def showcase(me: str, uid: str, p: dict, ds: list) -> dict:
     if p.get("cups_won"):
         out["squad"] = squad_of(p)
     if me == uid:
-        out["friend_code"] = await friend_code_of(uid) if uid.startswith("a:") else None
+        out["friend_code"] = await friend_code_of(uid)  # Phase 37a: guests have a Friend Code too
         out["friend_count"] = await db()["rf_friends"].count_documents({"uid": uid})
     else:
         out["relation"] = {"friend": await are_friends(me, uid), "follows_you": bool(await db()["rf_friends"].find_one({"uid": uid, "fid": me}, {"_id": 1})),

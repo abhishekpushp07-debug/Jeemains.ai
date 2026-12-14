@@ -28,7 +28,7 @@ def _uid(phone):
 
 def test_badla_guest_refused_and_shape():
     r = requests.get(f"{BASE}/rf/badla?exam=JEE", headers={"X-Guest-Id": "g-p23guest0001"})
-    assert r.status_code == 401
+    assert r.status_code == 200 and r.json()["items"] == []  # Phase 37a: guests have Badla too
     r = requests.get(f"{BASE}/rf/badla?exam=JEE", headers=_signin(T.phone(1), T.pin(1)))
     assert r.status_code == 200 and r.json()["max"] == 5 and isinstance(r.json()["items"], list)
 

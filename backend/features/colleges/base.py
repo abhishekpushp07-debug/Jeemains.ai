@@ -105,6 +105,16 @@ def export() -> dict:
     return {"count": len(rows), "sha256": sha}
 
 
+MED_OUT = BACKEND / "data" / "colleges" / "medical_base_v1.json"  # Phase 39a: the medical list (empty until imports fill it)
+
+
+def load_medical() -> list:
+    body = MED_OUT.read_bytes()
+    if hashlib.sha256(body).hexdigest() != (MED_OUT.parent / "medical_base_v1.sha256").read_text().split()[0]:
+        raise RuntimeError("data/colleges/medical_base_v1.json failed its checksum")
+    return json.loads(body)["colleges"]
+
+
 def load() -> list:
     """The exported list, verified against its checksum."""
     body = OUT.read_bytes()

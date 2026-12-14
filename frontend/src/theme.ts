@@ -228,6 +228,47 @@ const light: typeof dark = {
 
 export const palettes = { dark, light };
 
+/** Phase 36a: Home story rings: a vivid complementary gradient per subject (the same in both themes), slowly turning. */
+/** Phase 36a follow-up: JEELIVE's Quiz key (the same in both themes, like the dock it rises from) and its gold label. */
+export const quizKey = {
+  disc: "#0B0B0D", glow: "#4D7CFF", rim: "#8FA7F5", rimGlow: "rgba(143,167,245,0.75)",
+  core: "#FFEFCD", coreEdge: "#FF8A2A", glint: "#FFFFFF",
+  label: { light: "#9A6412", dark: "#FFC24D" }, // gold; the light bar's is deeper to stay readable
+  labelGlow: "rgba(255,122,47,0.6)", // the navy bar's soft fire glow under "QUIZ"
+};
+
+export const storyRing = {
+  band: ["#FDCB52", "#FA7E1E", "#D62976", "#962FBF"] as readonly string[], // Phase 36a2: Instagram-like gold → orange → magenta → purple
+  gloss: "rgba(255,255,255,0.28)", ray: "rgba(255,255,255,0.85)", clear: "rgba(255,255,255,0)",
+  /** each ring's bold icon colour on navy's lucent droplet */
+  icon: { Physics: "#62C8FF", Chemistry: "#C9A2FF", Maths: "#FFB45C", Botany: "#6EE59B", Zoology: "#FF7D93", Dream: "#FFC6A0", Biology: "#6EE59B" } as Record<string, string>,
+  /** Phase 36a2: the Home face is a glossy pearl water droplet. Light: a translucent pearl-white body; navy: lucent
+   *  glass with a pearl sheen (never a dark disc). `tint` is each subject's faint colour, `iconLight` its deeper icon. */
+  pearl: {
+    light: { top: "rgba(255,255,255,0.97)", bottom: "rgba(233,241,247,0.94)", spec: "rgba(255,255,255,1)", reflect: "rgba(255,255,255,0.85)", edge: "rgba(110,130,160,0.22)", tint: 0.2 },
+    dark: { top: "rgba(255,255,255,0.22)", bottom: "rgba(190,205,255,0.09)", spec: "rgba(255,255,255,0.7)", reflect: "rgba(255,255,255,0.3)", edge: "rgba(0,0,20,0.35)", tint: 0.26 },
+  },
+  tint: { Physics: "rgba(60,150,230,1)", Chemistry: "rgba(140,90,220,1)", Maths: "rgba(240,140,60,1)", Botany: "rgba(60,180,110,1)", Zoology: "rgba(230,90,120,1)", Biology: "rgba(60,180,110,1)", Dream: "rgba(220,110,150,1)" } as Record<string, string>,
+  iconLight: { Physics: "#1D63A8", Chemistry: "#6236AD", Maths: "#A84E12", Botany: "#1C7040", Zoology: "#A82C4A", Biology: "#1C7040", Dream: "#A33E64" } as Record<string, string>,
+};
+
+/** Phase 36a: Home's three Rank cards in coloured glass: Cut off light-teal, Rank (World) blood-red with white text,
+ *  Target royal gold. `ink: "white"` cards draw their words in white in both themes. */
+export const rankSkin = {
+  teal: { light: { from: "rgba(190,240,234,0.92)", to: "rgba(226,248,245,0.9)", rim: "rgba(43,166,181,0.45)", glow: "rgba(43,166,181,0.22)" },
+    dark: { from: "rgba(43,166,181,0.26)", to: "rgba(30,110,140,0.18)", rim: "rgba(134,221,234,0.42)", glow: "rgba(134,221,234,0.18)" } },
+  blood: { light: { from: "rgba(184,18,46,0.96)", to: "rgba(122,8,30,0.96)", rim: "rgba(255,150,160,0.55)", glow: "rgba(255,120,130,0.3)" },
+    dark: { from: "rgba(170,16,42,0.92)", to: "rgba(100,6,24,0.92)", rim: "rgba(255,150,160,0.45)", glow: "rgba(255,120,130,0.24)" } },
+  /** Phase 36a2: the Target card is glossy tangerine-orange glass (not yellow / gold) */
+  orange: { light: { from: "rgba(255,178,92,0.97)", to: "rgba(252,128,36,0.96)", rim: "rgba(214,92,14,0.55)", glow: "rgba(255,232,200,0.6)" },
+    dark: { from: "rgba(255,178,92,0.97)", to: "rgba(252,128,36,0.96)", rim: "rgba(255,196,140,0.6)", glow: "rgba(255,232,200,0.5)" } }, // (unused: the orange card keeps its light glass in navy)
+};
+/** Phase 36a2: the deep ink of the words on the light tangerine card (≥ 4.5:1 on its deepest orange) */
+export const orangeInk = { ...light, text: "#3A1606", textSecondary: "rgba(58,22,6,0.92)", textTertiary: "rgba(58,22,6,0.9)", textLarge: "#3A1606", textHalo: "transparent",
+  onSurface: "#3A1606", hairline: "rgba(58,22,6,0.28)", surfaceSecondary: "rgba(255,255,255,0.32)" };
+export const whiteInk = { ...dark, text: "#FFFFFF", textSecondary: "rgba(255,255,255,0.9)", textTertiary: "rgba(255,255,255,0.8)", textLarge: "#FFFFFF", textHalo: "transparent",
+  onSurface: "#FFFFFF", hairline: "rgba(255,255,255,0.4)", surfaceSecondary: "rgba(255,255,255,0.16)" };
+
 /** Phase 34h Story streak flame: ember → gold when today is done; a richer static glow on milestones. */
 export const flame = {
   ember: "#E2412B", gold: "#F6B23C", rim: "rgba(246,178,60,0.55)",
@@ -245,6 +286,8 @@ export const story = {
   seg: { done: "#FFFFFF", next: "rgba(255,255,255,0.28)" },
   chip: "rgba(255,255,255,0.12)", chipRim: "rgba(255,255,255,0.24)",
   shimmer: "rgba(255,255,255,0.14)",
+  // Phase 39b, the College Story viewer: info cards are calm glass over a dimmed backdrop photo; photo captions sit on a scrim
+  dim: "rgba(0,0,0,0.64)", panel: "rgba(14,16,26,0.62)", scrim: ["rgba(0,0,0,0)", "rgba(0,0,0,0.78)"] as const, chromeScrim: ["rgba(0,0,0,0.88)", "rgba(0,0,0,0.6)", "rgba(0,0,0,0)"] as const, link: "#9CC8FF",
   palette: {
     ...dark, text: "#FFFFFF", textSecondary: "rgba(255,255,255,0.84)", textTertiary: "rgba(255,255,255,0.64)", textLarge: "#FFFFFF", textHalo: "transparent",
     onSurface: "#FFFFFF", iconMuted: "rgba(255,255,255,0.72)", hairline: "rgba(255,255,255,0.18)", glassTop: "rgba(255,255,255,0.10)", rimBright: "rgba(255,255,255,0.3)", muted: "rgba(255,255,255,0.64)",
@@ -347,6 +390,8 @@ export const water = {
   rim: { light: { JEE: "rgba(200,245,250,0.85)", NEET: "rgba(255,255,255,0.95)" }, dark: { JEE: "rgba(150,225,240,0.42)", NEET: "rgba(245,190,220,0.42)" } },
   /** only the light NEET sheet carries a soft lift (it is pale on a pale page) */
   lift: "0 14px 30px -16px rgba(150,70,110,0.32), 0 2px 8px -3px rgba(40,120,120,0.16)",
+  /** Phase 36c: the dim behind the shared glass sheet */
+  scrim: { light: "rgba(20,40,60,0.28)", dark: "rgba(0,0,0,0.5)" },
   ink: {
     deep: { on: "#FFFFFF", soft: "rgba(255,255,255,0.84)", faint: "rgba(255,255,255,0.22)", track: "rgba(255,255,255,0.14)" },
     pale: { on: "#1F3B5C", soft: "rgba(31,59,92,0.82)", faint: "rgba(31,59,92,0.16)", track: "rgba(255,255,255,0.55)" },
@@ -354,9 +399,6 @@ export const water = {
   refraction: { deep: "rgba(255,255,255,0.15)", pale: "rgba(255,255,255,0.6)" },
   /** a static caustic: a brighter thread inside the refraction band and a soft light ripple under the top edge */
   caustic: { deep: { thread: "rgba(255,255,255,0.18)", ripple: "rgba(255,255,255,0.14)" }, pale: { thread: "rgba(255,255,255,0.75)", ripple: "rgba(255,255,255,0.7)" } },
-  /** Phase 34f chapter-story rings: the exam's water gradient while a subtopic has unseen cards; pearl-grey once seen */
-  ring: { JEE: ["#2BA6B5", "#F6B98A"], NEET: ["#E58DB0", "#3CB4AA"] } as Record<"JEE" | "NEET", readonly [string, string]>,
-  ringSeen: { light: "#C9D3DB", dark: "rgba(214,226,255,0.26)" },
   confetti: ["#2BA6B5", "#F6B98A", "#E58DB0", "#F2C46B", "#8FD9CB"],
   /** the chosen Class pill's faint inner glow: teal for JEE, pink-teal for NEET */
   pillGlow: { JEE: "inset 0 0 10px rgba(43,166,181,0.38)", NEET: "inset 3px 0 10px -2px rgba(236,140,180,0.42), inset -3px 0 10px -2px rgba(60,180,170,0.38)" },

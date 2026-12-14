@@ -4,8 +4,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import { call } from "@/src/account/api";
 import { useAccount } from "@/src/account/AccountProvider";
-import { istDay, readDays, summarize, writeDays, type Days, type Streak } from "@/src/witcards/streak";
+import { GOAL, istDay, MILESTONES, readDays, summarize, writeDays, type Days, type Streak } from "@/src/witcards/streak";
 import { storage } from "@/src/utils/storage";
+import { inviteMoment } from "@/src/account/invite/Invite";
 
 export type Subtopic = { id: string; name: string; section: string | null };
 export type Chapter = { id: string; name: string; subject: string; group?: string; class: string; order: number; subtopics: Subtopic[] };
@@ -113,8 +114,16 @@ export function MarksProvider({ children }: { children: React.ReactNode }) {
   }, [token]);
 
   const flip = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
-  const toggleCard = useCallback((id: string) => save((m) => ({ ...m, fav_cards: flip(m.fav_cards, id) }), true), [save]);
-  const toggleChapter = useCallback((id: string) => save((m) => ({ ...m, fav_chapters: flip(m.fav_chapters, id) }), true), [save]);
+  const toggleCard = useCallback((id: string) => {
+    const first = !latest.current.fav_cards.length && !latest.current.fav_chapters.length;
+    save((m) => ({ ...m, fav_cards: flip(m.fav_cards, id) }), true);
+    if (first && !token) inviteMoment("favourite"); // Phase 37b: the first favourite is a value moment
+  }, [save, token]);
+  const toggleChapter = useCallback((id: string) => {
+    const first = !latest.current.fav_cards.length && !latest.current.fav_chapters.length;
+    save((m) => ({ ...m, fav_chapters: flip(m.fav_chapters, id) }), true);
+    if (first && !token) inviteMoment("favourite"); // Phase 37c (REQ-899): a first starred chapter is the same moment
+  }, [save, token]);
   const markSeen = useCallback((id: string, story?: boolean) => {
     if (latest.current.seen.includes(id)) return;
     save((m) => ({ ...m, seen: [...m.seen, id] }), false);
@@ -124,6 +133,8 @@ export function MarksProvider({ children }: { children: React.ReactNode }) {
       const today = istDay();
       daysRef.current = { ...daysRef.current, [today]: (daysRef.current[today] ?? 0) + 1 };
       setDays(daysRef.current); void writeDays(daysRef.current);
+      const run = summarize(daysRef.current);
+      if (daysRef.current[today] === GOAL && MILESTONES.includes(run.current)) inviteMoment("streak"); // Phase 37b: waits for the story to close
     }
   }, [save, token]);
   const streak = useMemo(() => (account ? server ?? summarize({}) : summarize(days)), [account, server, days]);

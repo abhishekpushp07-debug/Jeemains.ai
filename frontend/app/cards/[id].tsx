@@ -14,6 +14,7 @@ import { loadChapterCards, loadSyllabus, useMarks, WitCard } from "@/src/witcard
 import { WitCardView } from "@/src/witcards/WitCardView";
 import { Loading, Page } from "@/src/witcards/Page";
 import { findChapter, OFFLINE_CARDS } from "@/app/chapter/[id]";
+import { GlassError } from "@/src/kit/WaterKit";
 
 export default function CardsPage() {
   const { id, sub } = useLocalSearchParams<{ id: string; sub?: string }>();
@@ -78,8 +79,8 @@ export default function CardsPage() {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chips} contentContainerStyle={styles.chipRow}>
         {["all", ...subs].map((k) => <Chip key={k} k={k} label={k === "all" ? "All" : names[k] ?? k} selected={sel === k} onPick={choose} />)}
       </ScrollView>
-      {cards === null ? <View style={{ paddingHorizontal: 16 }}><Loading testID="cards-loading" /></View> : offline ? (
-        <T testID="cards-offline" variant="callout" tone="secondary" style={{ paddingHorizontal: 16 }}>{OFFLINE_CARDS}</T>
+      {cards === null ? <View style={{ paddingHorizontal: 16 }}><Loading testID="cards-loading" shape="deck" /></View> : offline ? (
+        <GlassError textTestID="cards-offline" text={OFFLINE_CARDS} style={{ marginHorizontal: 16 }} />
       ) : (
         <View style={styles.deckBox}>
         {/* Phase 27b (n1): the deck opens by fanning up from the bottom and settling on the first card. */}

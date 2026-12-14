@@ -5,8 +5,6 @@ import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAccount } from "@/src/account/AccountProvider";
-import { SaveProgressPrompt } from "@/src/account/SaveProgressPrompt";
-import { PrimaryButton } from "@/src/account/ui";
 import { useWho } from "@/src/duel/api";
 import { EmblemBadge, GangPreview, RecordLine } from "@/src/duel/gangs";
 import { GlassCard, RoundButton } from "@/src/glass/Glass";
@@ -26,9 +24,8 @@ export default function JoinGang() {
   const [p, setP] = useState<GangPreview | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
-  const [ask, setAsk] = useState(false);
   useEffect(() => {
-    if (!ready || !account) return;
+    if (!ready) return; // Phase 37a: a guest joins gangs too
     void rf<GangPreview | { member: true }>(`/gangs/${gid}?code=${encodeURIComponent(code || "")}`, who)
       .then((v) => (v.member ? router.replace({ pathname: "/rapid/gang/[gid]", params: { gid } }) : setP(v as GangPreview))).catch((e) => setErr(e.message));
   }, [ready, account?.name]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -44,12 +41,7 @@ export default function JoinGang() {
         <T variant="headline">Wit Cards gang invite</T>
       </View>
       <View style={styles.body}>
-        {ready && !account ? (
-          <GlassCard style={styles.card}>
-            <T variant="callout" tone="secondary">Save your progress first: gangs need a free Wit Cards account.</T>
-            <PrimaryButton testID="join-gang-sign-in" label="Save your progress" onPress={() => setAsk(true)} />
-          </GlassCard>
-        ) : !p && !err ? <Skeleton rows={2} height={90} testID="join-gang-loading" /> : (
+        {!p && !err ? <Skeleton rows={2} height={90} testID="join-gang-loading" /> : (
           <GlassCard style={styles.card}>
             {p ? (
               <>
@@ -62,7 +54,6 @@ export default function JoinGang() {
           </GlassCard>
         )}
       </View>
-      <SaveProgressPrompt open={ask} notNow={() => setAsk(false)} close={() => setAsk(false)} />
     </Screen>
   );
 }

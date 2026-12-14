@@ -50,7 +50,12 @@ export type XProfile = { category: string; female: boolean; pwd: boolean; home: 
 const BLANK: XProfile = { category: "GEN", female: false, pwd: false, home: true, tfw: false, marks: "", rank: "", catRank: "", pwdRank: "", jeeRank: "", go: 0 };
 const KEY = (e: XExam) => `rank.x.${e}.v1`;
 const store: Record<XExam, XProfile> = { adv: BLANK, wb: BLANK };
-const loaded = new Set<XExam>();
+const loading: Partial<Record<XExam, Promise<void>>> = {};
+const load = (e: XExam) => (loading[e] ??= storage.getItem<string | null>(KEY(e), null).then(raw => {
+  if (raw) try { store[e] = { ...BLANK, ...JSON.parse(raw), go: store[e].go }; emit(); } catch { /* keep blank */ }
+}));
+/** The saved details once read (Phase 39b: a College cover's college opens its sheet straight from them). */
+export const loadXProfile = (e: XExam) => load(e).then(() => store[e]);
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach(l => l());
 
@@ -62,13 +67,7 @@ export function setXProfile(e: XExam, p: Partial<XProfile>) {
 }
 
 export function useXProfile(e: XExam): [XProfile, (p: Partial<XProfile>) => void] {
-  useEffect(() => {
-    if (loaded.has(e)) return;
-    loaded.add(e);
-    storage.getItem<string | null>(KEY(e), null).then(raw => {
-      if (raw) try { store[e] = { ...BLANK, ...JSON.parse(raw), go: store[e].go }; emit(); } catch { /* keep blank */ }
-    });
-  }, [e]);
+  useEffect(() => { void load(e); }, [e]);
   const p = useSyncExternalStore(l => { listeners.add(l); return () => { listeners.delete(l); }; }, () => store[e]);
   return [p, x => setXProfile(e, x)];
 }

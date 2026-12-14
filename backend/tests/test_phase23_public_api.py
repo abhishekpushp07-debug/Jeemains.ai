@@ -20,7 +20,7 @@ def jee():
 # Badla: guest refused
 def test_badla_guest_401():
     r = requests.get(f"{BASE}/rf/badla?exam=JEE", headers={"X-Guest-Id": "g-t1p23guest01"})
-    assert r.status_code == 401
+    assert r.status_code == 200  # Phase 37a: guests have Badla too
 
 
 # Badla: no auth at all

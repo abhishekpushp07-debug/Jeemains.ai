@@ -13,6 +13,7 @@ import { RemoveButton, Strip, Switch, Tag } from "./controls";
 import { useAccent } from "./accent";
 import { CollegeSearch, Option } from "./CollegeSearch";
 import { CompareCollege, toggleCollege, useCompareColleges } from "./colleges";
+import { inviteMoment } from "@/src/account/invite/Invite"; // signed-in players never see it
 import { CollegeBranches, FULL, lakh } from "./CollegeBranches";
 import { Dash, TableRow, tableStyles } from "./compareKit";
 
@@ -81,6 +82,7 @@ export function CollegeCompare({ profile, onBranches }: { profile: JeeProfileIn;
     if (!o) return;
     const there = list.some(c => c.id === o.c.id);
     toggleCollege(o.c);
+    if (!there && list.length >= 1) inviteMoment("compare"); // Phase 37c (REQ-898): a 2nd college, like the College page
     if (there) setPick(p => p.filter(x => x !== o.c.id));
     else if (touched.current && pick.length < MAX) setPick(p => [...p, o.c.id]); // untouched: the newest 3 are ticked anyway
   };

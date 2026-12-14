@@ -5,12 +5,13 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { StyleSheet, View } from "react-native";
 import Animated, { FadeInDown, FadeOut } from "react-native-reanimated";
 
-import { GlassSurface } from "@/src/glass/Glass";
+import { GlassCard, GlassSurface } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
 import { useMotion } from "@/src/motion/MotionProvider";
 import { useTabContentPad } from "@/src/nav/tabSpace";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
+import { useWaterHue } from "@/src/tint/water";
 
 const NoteContext = createContext<(text: string) => void>(() => {});
 export const useNote = () => useContext(NoteContext);
@@ -39,19 +40,25 @@ export function NoteProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Phase 36c: on Wit Cards screens the note is the shared glass toast (water-glass pill, the exam's water hue on its
+// mark); Rapid Fire's screens keep their own look.
 function Note({ text, instant }: { text: string; instant: boolean }) {
   const { colors } = useTheme();
   const { animate } = useMotion();
   const bottom = useTabContentPad();
+  const hue = useWaterHue();
+  const rapid = usePathname().startsWith("/rapid");
+  const row = (
+    <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.row}>
+      <Icon name="info" size={17} color={rapid ? colors.onSurface : hue.ink === "#FFFFFF" ? hue.stroke : hue.ink} />
+      <T testID="note-toast-text" variant="label">{text}</T>
+    </View>
+  );
   return (
     <View pointerEvents="none" style={[styles.wrap, { bottom }]}>
       <Animated.View entering={animate ? FadeInDown.springify().damping(16).stiffness(220) : undefined} exiting={animate && !instant ? FadeOut.duration(180) : undefined}>
-        <GlassSurface testID="note-toast" style={styles.pill}>
-          <View accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.row}>
-            <Icon name="info" size={17} color={colors.onSurface} />
-            <T testID="note-toast-text" variant="label">{text}</T>
-          </View>
-        </GlassSurface>
+        {rapid ? <GlassSurface testID="note-toast" style={styles.pill}>{row}</GlassSurface>
+          : <GlassCard testID="note-toast" radius={23} tint={hue} style={styles.pill}>{row}</GlassCard>}
       </Animated.View>
     </View>
   );

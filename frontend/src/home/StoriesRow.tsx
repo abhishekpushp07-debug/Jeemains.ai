@@ -12,8 +12,8 @@ import { PressScale, tapFeedback } from "@/src/glass/Glass";
 import { StoryItem, StorySubject } from "@/src/home/homeConfig";
 import { Icon, IconName } from "@/src/icons/Icon";
 import { useNote } from "@/src/note/Note";
-import { GlassRing } from "@/src/objects/GlassObjects";
-import { radius, useTheme } from "@/src/theme";
+import { StoryRing } from "@/src/objects/StoryRing";
+import { radius, storyRing, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { hasContent, isDone, useStoriesHome, useStoriesTick } from "@/src/stories/api";
 
@@ -28,6 +28,7 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
   useStoriesTick();
   const col = width / 4; // the approved ring size; the fifth ring peeks in from the right
   const ring = Math.min(70, Math.floor(col - 10));
+  const n = stories.length + (dream ? 1 : 0), lead = dream ? 1 : 0; // the shine visits the rings in turn
   return (
     <ScrollView
       testID="home-stories-row"
@@ -36,8 +37,8 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
       style={[styles.row, { marginHorizontal: -bleed }]}
       contentContainerStyle={{ paddingHorizontal: bleed - 2 }}
     >
-      {dream ? <DreamRing col={col} ring={ring} running={running} /> : null}
-      {stories.map((s) => {
+      {dream ? <DreamRing col={col} ring={ring} running={running} slot={{ i: 0, n }} /> : null}
+      {stories.map((s, k) => {
         const live = hasContent(s.id), done = live && isDone(s.id);
         return (
         <PressScale
@@ -49,9 +50,9 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
           style={[styles.item, { width: col }]}
         >
           <View testID={live ? `story-ring-${s.id}-${done ? "seen" : "new"}` : undefined}>
-            <GlassRing size={ring} running={running} seen={done}>
+            <StoryRing size={ring} running={running} seen={done} pearl={storyRing.tint[s.subject]} slot={{ i: k + lead, n }}>
               <RingFace item={s} />
-            </GlassRing>
+            </StoryRing>
             {live ? null : <SoonTag />}
           </View>
           <T testID={`story-label-${s.id}`} variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{`${s.subject}\nClass ${s.cls}`}</T>
@@ -63,11 +64,11 @@ export function StoriesRow({ stories, width, bleed, dream = false }: { stories: 
 }
 
 /** Phase 32 (REQ-823): the first ring is the student's Dream college: its photo, or "+ Dream" to pick one in Colleges. */
-function DreamRing({ col, ring, running }: { col: number; ring: number; running: boolean }) {
-  const { colors } = useTheme();
+function DreamRing({ col, ring, running, slot }: { col: number; ring: number; running: boolean; slot: { i: number; n: number } }) {
   const { dream } = useDream();
+  const light = useTheme().scheme === "light";
   const c = dream.college;
-  const inner = Math.round(ring * 0.8);
+  const inner = ring - 6;
   return (
     <PressScale
       testID="story-ring-dream"
@@ -76,20 +77,20 @@ function DreamRing({ col, ring, running }: { col: number; ring: number; running:
       onPress={() => { tapFeedback(); router.push(c ? `/colleges/${c.id}` : "/colleges"); }}
       style={[styles.item, { width: col }]}
     >
-      <GlassRing size={ring} running={running}>
+      <StoryRing size={ring} running={running} pearl={storyRing.tint.Dream} slot={slot}>
         {c ? <Photo pic={c.hero} style={{ width: inner, height: inner, borderRadius: inner / 2 }} testID="story-ring-dream-photo" />
-          : <View style={styles.face}><Icon name="plus" size={18} color={colors.iconMuted} /></View>}
-      </GlassRing>
+          : <View style={styles.face}><Icon name="plus" size={20} strokeWidth={2.2} color={light ? storyRing.iconLight.Dream : storyRing.icon.Dream} /></View>}
+      </StoryRing>
       <T testID="story-label-dream" variant="caption" tone="secondary" numberOfLines={2} style={[styles.label, { width: col - 4 }]}>{c ? `Mera Dream\n${c.short}` : "+ Dream\nCollege"}</T>
     </PressScale>
   );
 }
 
 function RingFace({ item }: { item: StoryItem }) {
-  const { colors } = useTheme();
+  const { scheme } = useTheme(); // 36a2: deeper subject-tone icons on the light pearl; bright ones on navy's lucent glass
   return (
     <View style={styles.face}>
-      <Icon name={ICON[item.subject]} size={15} color={colors.iconMuted} />
+      <Icon name={ICON[item.subject]} size={19} strokeWidth={2.2} color={scheme === "light" ? storyRing.iconLight[item.subject] : storyRing.icon[item.subject]} />
       <T variant="caption" style={styles.cls}>{item.cls}</T>
     </View>
   );

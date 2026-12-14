@@ -20,7 +20,7 @@ import { useTarget } from "./TargetMarks";
 import { branchLabel } from "./InputCard";
 import { shareX } from "./share";
 import { Cells, Notes, ProfileFields, RowCard, ScoreFields, useXMeta, xStyles, YouLine } from "./XParts";
-import { toXBody, XBody, xCollege, xEstimate, XExam, XItem, XMeta, xPredict, XResult, useXProfile } from "./xApi";
+import { loadXProfile, toXBody, XBody, xCollege, xEstimate, XExam, XItem, XMeta, xPredict, XResult, useXProfile } from "./xApi";
 
 function MetaGate({ exam, prefix, children }: { exam: XExam; prefix: string; children: (m: XMeta) => React.ReactNode }) {
   const { meta, error, retry } = useXMeta(exam);
@@ -95,11 +95,11 @@ function XRankBody({ m, onColleges }: { m: XMeta; onColleges: (e: XExam) => void
   </>;
 }
 
-export function XColleges({ exam }: { exam: XExam }) {
-  return <MetaGate exam={exam} prefix="xc">{m => <XCollegesBody key={exam} m={m} />}</MetaGate>;
+export function XColleges({ exam, focus }: { exam: XExam; focus?: { key: string; at: number } | null }) {
+  return <MetaGate exam={exam} prefix="xc">{m => <XCollegesBody key={exam} m={m} focus={focus ?? null} />}</MetaGate>;
 }
 
-function XCollegesBody({ m }: { m: XMeta }) {
+function XCollegesBody({ m, focus }: { m: XMeta; focus: { key: string; at: number } | null }) {
   const [p, set] = useXProfile(m.exam);
   const [open, setOpen] = useState(true);
   const [body, setBody] = useState<XBody | null>(null);
@@ -116,7 +116,17 @@ function XCollegesBody({ m }: { m: XMeta }) {
     const b = toXBody(m, src, true);
     if (typeof b === "string") { setProblem(b); setOpen(true); return; }
     setProblem(null); setPage(1); setBody(b); setOpen(false);
+    if (pending.current !== null) { setSheet(pending.current); pending.current = null; }
   };
+  // Phase 39b: a College cover's college: its sheet, now if the form is filled, else right after
+  const pending = useRef<number | null>(null);
+  useEffect(() => {
+    if (!focus) return;
+    if (body) { setSheet(Number(focus.key)); return; }
+    pending.current = Number(focus.key);
+    // Saved details that already make a valid form: shown straight away, so the sheet opens at once.
+    void loadXProfile(m.exam).then(saved => { if (typeof toXBody(m, saved, true) === "string") setOpen(true); else show(saved); });
+  }, [focus?.at]); // eslint-disable-line react-hooks/exhaustive-deps
   // The Rank predictor's "Is score se colleges dekho" hands its marks over: show straight away.
   useEffect(() => { if (p.go) show(p); }, [p.go]); // eslint-disable-line react-hooks/exhaustive-deps
   const d = t.data && q ? t.data : null;

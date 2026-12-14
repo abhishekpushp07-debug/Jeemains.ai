@@ -6,7 +6,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PressScale, RoundButton } from "@/src/glass/Glass";
 import { Icon, IconName } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
-import { BounceIcon, Skeleton } from "@/src/kit/feedback";
+import { BounceIcon } from "@/src/kit/feedback";
+import { GlassSkeleton, type SkeletonShape } from "@/src/kit/WaterKit";
 import { useTheme } from "@/src/theme";
 import { InnerWash } from "@/src/tint/tint";
 import { SheetButton, useSheetInk, WaterSheet, WaterWash } from "@/src/tint/water";
@@ -69,8 +70,9 @@ export function IconAction({ testID, icon, label, onPress, on }: { testID: strin
   );
 }
 
-export function Loading({ testID }: { testID: string }) {
-  return <View testID={testID} style={{ paddingTop: 4 }}><Skeleton rows={5} testID={`${testID}-skeleton`} /></View>; // kit: skeleton shimmer
+/** Phase 36c: a glass shimmer skeleton shaped like what is coming (chapter rows, a chapter, a card deck). */
+export function Loading({ testID, shape = "chapters" }: { testID: string; shape?: SkeletonShape }) {
+  return <View testID={testID} style={{ paddingTop: 4 }}><GlassSkeleton shape={shape} testID={`${testID}-skeleton`} /></View>;
 }
 
 const styles = StyleSheet.create({

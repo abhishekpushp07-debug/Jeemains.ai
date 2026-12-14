@@ -8,6 +8,8 @@
 // - A card counts as seen after 2 s (the Wit Cards seen sync). Leaving a topic's last card: a "Topic done ✓ k / m"
 //   chip. After the last topic: the finish card (pearl shimmer, light confetti, Rapid Fire, Agla chapter).
 // - Reduce Motion: the faces cross-fade (no cube), no confetti, no shimmer; the timing is unchanged.
+// Phase 39b: the same engine runs the College Story viewer through `mode` (its own pages, per-page timing, seen marks,
+// names and end card); without a mode it is exactly the Chapter Stories viewer.
 import { LinearGradient } from "expo-linear-gradient";
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
@@ -26,23 +28,39 @@ import { useMarks, type WitCard } from "@/src/witcards/data";
 import { WitCardView } from "@/src/witcards/WitCardView";
 import { StreakChip } from "./Flame";
 import type { Pack, Ring } from "./model";
+import { useInviteBusy } from "@/src/account/invite/Invite";
 
 export const AUTO_MS = 60000, SEEN_MS = 2000;
 const STORY_THEME = { scheme: "dark" as const, colors: story.palette };
 const W_MAX = 560;
 
-type Props = { pack: Pack; rings: Ring[]; start: number; startCard: number; onClose: () => void; onRapid: () => void; onNext: () => void };
+/** Phase 39b: what a non-chapter story set brings to the engine. A ring's `cards` are its pages (any objects with an id). */
+export type StoryMode = {
+  tid: string; // testID prefix ("college-story")
+  exam: "JEE" | "NEET"; // the top glow
+  autoMs: (page: any) => number; // when an untouched page moves on (6 s photo, 60 s info)
+  bleed: (page: any) => boolean; // a full-bleed page: no scroll, the page fills the face
+  render: (page: any, at: { width: number; active: boolean; ring: Ring }) => React.ReactNode;
+  backdrop?: (ring: Ring, page: any) => React.ReactNode; // behind a scrolling page
+  names: (ring: Ring, k: number, m: number, i: number) => [string, string, string];
+  onSeen: (ring: Ring) => void;
+  finish: (active: boolean) => React.ReactNode;
+  startAt?: (ring: Ring) => number;
+};
+type Props = { pack?: Pack; rings: Ring[]; start: number; startCard: number; onClose: () => void; onRapid?: () => void; onNext?: () => void; mode?: StoryMode };
 
-export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid, onNext }: Props) {
+export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid, onNext, mode }: Props) {
+  useInviteBusy(true); // Phase 37b: never mid-story; an invitation raised now waits for the close
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const still = useMotion().reduceMotion;
   const { seen, markSeen, streak } = useMarks();
-  const ex = pack.chapter.id.startsWith("neet-") ? "NEET" : "JEE";
+  const ex = mode ? mode.exam : pack!.chapter.id.startsWith("neet-") ? "NEET" : "JEE";
+  const P = mode?.tid ?? "chapter-story";
   const n = rings.length + 1; // the topics, then the finish card
   const [index, setIndex] = useState(start);
   // Where each topic stands: its first unseen card, decided once (the opening topic: the card asked for).
-  const [pos, setPos] = useState<number[]>(() => rings.map((r, k) => (k === start ? startCard : Math.max(0, r.cards.findIndex((c) => !seen.includes(c.id))))));
+  const [pos, setPos] = useState<number[]>(() => rings.map((r, k) => (k === start ? startCard : mode ? mode.startAt?.(r) ?? 0 : Math.max(0, r.cards.findIndex((c) => !seen.includes(c.id))))));
   const [paused, setPaused] = useState(false), [held, setHeld] = useState(false);
   const [done, setDone] = useState<string | null>(null); // the "Topic done" chip's text while it shows
   const x = useSharedValue(start), at = useSharedValue(start), dy = useSharedValue(0), axis = useSharedValue(0);
@@ -60,14 +78,14 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
   const go = useCallback((to: number, from?: string) => {
     if (to >= n || to < 0) { if (to >= n) onClose(); else x.value = withSpring(index, SPRING); return; }
     if (to !== index) {
-      if (to === index + 1 && ring && from) {
+      if (to === index + 1 && ring && from && !mode) {
         const k = rings.filter((r) => fullySeen(r, from)).length;
         setDone(`Topic done ✓ ${k} / ${rings.length}`);
       }
       setIndex(to); tapFeedback();
     }
     x.value = still ? withTiming(to, { duration: 220, reduceMotion: ReduceMotion.Never }) : withSpring(to, SPRING);
-  }, [n, index, onClose, x, still, ring, rings, fullySeen]);
+  }, [n, index, onClose, x, still, ring, rings, fullySeen, mode]);
   useEffect(() => { if (!done) return; const t = setTimeout(() => setDone(null), 1600); return () => clearTimeout(t); }, [done]);
 
   const step = useCallback((dir: 1 | -1) => {
@@ -81,14 +99,19 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
 
   // Seen after 2 s in front; the hidden 60 s moves on (paused by the button or a hold; reset by scrolling).
   const cardId = card?.id ?? "";
-  useEffect(() => { if (!cardId) return; const t = setTimeout(() => markSeen(cardId, true), SEEN_MS); return () => clearTimeout(t); }, [cardId, markSeen]);
+  const seenRef = useRef(mode?.onSeen); seenRef.current = mode?.onSeen;
+  useEffect(() => {
+    if (!cardId) return;
+    const t = setTimeout(() => (seenRef.current && ring ? seenRef.current(ring) : markSeen(cardId, true)), SEEN_MS);
+    return () => clearTimeout(t);
+  }, [cardId, markSeen]); // eslint-disable-line react-hooks/exhaustive-deps
   // Phase 34h: today's 5th new card seen in here raises the tiny flame chip for 1.5 s.
   const doneAtOpen = useRef(streak.today_done);
   const [flameChip, setFlameChip] = useState(0);
   useEffect(() => {
-    if (!streak.today_done || doneAtOpen.current) return;
+    if (mode || !streak.today_done || doneAtOpen.current) return;
     doneAtOpen.current = true; setFlameChip(Math.max(1, streak.current));
-  }, [streak.today_done, streak.current]);
+  }, [streak.today_done, streak.current, mode]);
   useEffect(() => { if (!flameChip) return; const t = setTimeout(() => setFlameChip(0), 1500); return () => clearTimeout(t); }, [flameChip]);
   const timer = useRef<{ t: ReturnType<typeof setTimeout> | null; left: number; since: number; id: string }>({ t: null, left: AUTO_MS, since: 0, id: "" });
   const stepRef = useRef(step); stepRef.current = step;
@@ -100,13 +123,14 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
   }, []);
   const stop = useCallback(() => { const tm = timer.current; if (tm.t) { clearTimeout(tm.t); tm.t = null; tm.left = Math.max(0, tm.left - (Date.now() - tm.since)); } }, []);
   const running = !!card && !paused && !held;
+  const ms = mode && card ? mode.autoMs(card) : AUTO_MS;
   useEffect(() => {
     const tm = timer.current;
-    if (tm.id !== cardId) { tm.id = cardId; tm.left = AUTO_MS; if (tm.t) { clearTimeout(tm.t); tm.t = null; } }
+    if (tm.id !== cardId) { tm.id = cardId; tm.left = ms; if (tm.t) { clearTimeout(tm.t); tm.t = null; } }
     if (running) arm(); else stop();
     return stop;
-  }, [cardId, running, arm, stop]);
-  const resetOnScroll = useCallback(() => { timer.current.left = AUTO_MS; if (running) arm(); }, [running, arm]);
+  }, [cardId, running, arm, stop, ms]);
+  const resetOnScroll = useCallback(() => { timer.current.left = ms; if (running) arm(); }, [running, arm, ms]);
 
   const pan = Gesture.Pan().manualActivation(true)
     .onTouchesDown((e) => { const t = e.allTouches[0]; if (t) { sx.value = t.absoluteX; sy.value = t.absoluteY; } })
@@ -154,10 +178,10 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
   const hold = useCallback((on: boolean) => { setHeld(on); chrome.value = withTiming(on ? 0 : 1, { duration: 150 }); }, [chrome]);
   const chromeStyle = useAnimatedStyle(() => ({ opacity: chrome.value }));
   const visible = [index - 1, index, index + 1].filter((k) => k >= 0 && k < n);
-  const seenAll = pack.cards.filter((c) => seen.includes(c.id)).length;
+  const seenAll = pack ? pack.cards.filter((c) => seen.includes(c.id)).length : 0;
 
   return (
-    <View testID="chapter-story-viewer" style={styles.root}>
+    <View testID={`${P}-viewer`} style={styles.root}>
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: BACKDROP }, backdrop]} />
       <Animated.View style={[styles.sheet, { backgroundColor: story.bg }, sheet]}>
         <ThemeContext.Provider value={STORY_THEME}>
@@ -165,12 +189,12 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
           <GestureDetector gesture={pan}>
             <View style={styles.fill}>
               {visible.map((k) => (
-                <Face key={k} k={k} x={x} W={W} still={still} fade testID={`chapter-story-face-${k}`}>
+                <Face key={k} k={k} x={x} W={W} still={still} fade testID={`${P}-face-${k}`}>
                   {k < rings.length ? (
                     <TopicPage ring={rings[k]} k={k} m={rings.length} i={k === index ? i : Math.min(pos[k] ?? 0, rings[k].cards.length - 1)} active={k === index}
-                      pack={pack} onTap={stepAt} onHold={hold} onScrolled={resetOnScroll} top={top} chrome={chromeStyle} />
-                  ) : (
-                    <Finish active={k === index} still={still} seen={seenAll} total={pack.cards.length} name={pack.chapter.name} next={pack.next?.name ?? null} onRapid={onRapid} onNext={onNext} />
+                      pack={pack} onTap={stepAt} onHold={hold} onScrolled={resetOnScroll} top={top} chrome={chromeStyle} mode={mode} />
+                  ) : mode ? mode.finish(k === index) : (
+                    <Finish active={k === index} still={still} seen={seenAll} total={pack!.cards.length} name={pack!.chapter.name} next={pack!.next?.name ?? null} onRapid={onRapid!} onNext={onNext!} />
                   )}
                 </Face>
               ))}
@@ -178,11 +202,11 @@ export function ChapterViewer({ pack, rings, start, startCard, onClose, onRapid,
           </GestureDetector>
           <Animated.View style={[styles.buttons, { top: insets.top + 18 }, chromeStyle]}>
             {card ? (
-              <PressScale testID="chapter-story-pause" onPress={() => setPaused((p) => !p)} accessibilityRole="button" accessibilityLabel={paused ? "Play" : "Pause"} hitSlop={8} style={styles.btn}>
+              <PressScale testID={`${P}-pause`} onPress={() => setPaused((p) => !p)} accessibilityRole="button" accessibilityLabel={paused ? "Play" : "Pause"} hitSlop={8} style={styles.btn}>
                 {paused ? <Icon name="skip" size={20} color={story.palette.onSurface} /> : <PauseIcon />}
               </PressScale>
             ) : null}
-            <PressScale testID="chapter-story-close" onPress={onClose} accessibilityRole="button" accessibilityLabel="Story band karo" hitSlop={8} style={styles.btn}>
+            <PressScale testID={`${P}-close`} onPress={onClose} accessibilityRole="button" accessibilityLabel="Story band karo" hitSlop={8} style={styles.btn}>
               <Icon name="close" size={24} color={story.palette.onSurface} />
             </PressScale>
           </Animated.View>
@@ -205,10 +229,11 @@ const PauseIcon = () => (
 );
 
 /** One topic's story: its segments, its name and the card in front (scrolls inside the face when long). */
-const TopicPage = memo(function TopicPage({ ring, k, m, i, active, pack, onTap, onHold, onScrolled, top, chrome }: {
-  ring: Ring; k: number; m: number; i: number; active: boolean; pack: Pack; onTap: (px: number) => void; onHold: (on: boolean) => void; onScrolled: () => void;
-  top: SharedValue<number>; chrome: ReturnType<typeof useAnimatedStyle>;
+const TopicPage = memo(function TopicPage({ ring, k, m, i, active, pack, onTap, onHold, onScrolled, top, chrome, mode }: {
+  ring: Ring; k: number; m: number; i: number; active: boolean; pack?: Pack; onTap: (px: number) => void; onHold: (on: boolean) => void; onScrolled: () => void;
+  top: SharedValue<number>; chrome: ReturnType<typeof useAnimatedStyle>; mode?: StoryMode;
 }) {
+  const P = mode?.tid ?? "chapter-story";
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { fav_cards, toggleCard } = useMarks();
@@ -229,36 +254,45 @@ const TopicPage = memo(function TopicPage({ ring, k, m, i, active, pack, onTap, 
   };
   const [chromeH, setChromeH] = useState(insets.top + 76); // the card starts under the bars and the names, however they wrap
   const segs = useMemo(() => ring.cards.map((c, j) => ({ id: c.id, on: j <= i })), [ring.cards, i]);
+  const bleed = !!mode && !!card && mode.bleed(card);
+  const names = mode ? mode.names(ring, k, m, i) : [`${ring.section ? `${ring.section} ` : ""}${ring.name}`, pack!.chapter.name, `Card ${i + 1} / ${ring.cards.length} · Topic ${k + 1} / ${m}`];
+  const tapProps = { onPress: (e: any) => onTap(e.nativeEvent.pageX), onLongPress: () => { long.current = true; onHold(true); }, delayLongPress: 260,
+    onPressOut: () => { if (long.current) { long.current = false; onHold(false); } }, accessibilityRole: "none" as const };
   return (
-    <View testID={`chapter-story-topic-${ring.key}`} style={styles.fill}>
-      <ScrollView ref={ref} style={styles.fill} contentContainerStyle={{ paddingTop: chromeH + 8, paddingBottom: insets.bottom + 40, minHeight: H }} showsVerticalScrollIndicator={false}
+    <View testID={`${P}-topic-${ring.key}`} style={styles.fill}>
+      {mode && card && !bleed ? mode.backdrop?.(ring, card) : null}
+      {bleed ? (
+        <Pressable testID={active ? `${P}-tap` : undefined} {...tapProps} style={StyleSheet.absoluteFill}>
+          {mode!.render(card, { width: W, active, ring })}
+        </Pressable>
+      ) : <ScrollView ref={ref} style={styles.fill} contentContainerStyle={{ paddingTop: chromeH + 8, paddingBottom: insets.bottom + 40, minHeight: H }} showsVerticalScrollIndicator={false}
         onScroll={onScroll} scrollEventThrottle={64} onLayout={(e) => { const v = e.nativeEvent.layout.height; setBox((b) => (b.view === v ? b : { ...b, view: v })); }}
         onContentSizeChange={(_, h) => setBox((b) => (b.content === h ? b : { ...b, content: h }))}>
-        <Pressable testID={active ? "chapter-story-tap" : undefined} onPress={(e) => onTap(e.nativeEvent.pageX)} onLongPress={() => { long.current = true; onHold(true); }} delayLongPress={260}
-          onPressOut={() => { if (long.current) { long.current = false; onHold(false); } }} style={styles.tapArea} accessibilityRole="none">
-          {card ? (
-            <WitCardView bare card={card} glyphs={pack.glyphs} subtopic={undefined} width={cardW} index={i + 1} total={ring.cards.length}
+        <Pressable testID={active ? `${P}-tap` : undefined} {...tapProps} style={styles.tapArea}>
+          {card && mode ? mode.render(card, { width: cardW, active, ring }) : card ? (
+            <WitCardView bare card={card} glyphs={pack!.glyphs} subtopic={undefined} width={cardW} index={i + 1} total={ring.cards.length}
               starred={fav_cards.includes(card.id)} onStar={() => toggleCard(card.id)} />
           ) : null}
         </Pressable>
-      </ScrollView>
-      {more ? (
+      </ScrollView>}
+      {more && !bleed ? (
         <View pointerEvents="none" style={styles.fadeWrap}>
           <LinearGradient colors={["transparent", story.bg]} style={styles.fade} />
-          <View testID={active ? "chapter-story-scroll-hint" : undefined} style={[styles.hint, { bottom: insets.bottom + 12, backgroundColor: story.chip, borderColor: story.chipRim }]}>
+          <View testID={active ? `${P}-scroll-hint` : undefined} style={[styles.hint, { bottom: insets.bottom + 12, backgroundColor: story.chip, borderColor: story.chipRim }]}>
             <T variant="caption" style={{ color: story.palette.textSecondary }}>Scroll</T>
             <View style={{ transform: [{ rotate: "90deg" }] }}><Icon name="chevronRight" size={12} color={story.palette.textSecondary} /></View>
           </View>
         </View>
       ) : null}
+      {mode ? <LinearGradient colors={[...story.chromeScrim]} style={[styles.chromeScrim, { height: insets.top + 150 }]} pointerEvents="none" /> : null}
       <Animated.View pointerEvents="none" onLayout={(e) => { const h = Math.round(e.nativeEvent.layout.height); if (Math.abs(h - chromeH) > 1) setChromeH(h); }} style={[styles.chrome, { paddingTop: insets.top + 8 }, chrome]}>
-        <View testID={active ? "chapter-story-segments" : undefined} style={styles.segs}>
-          {segs.map((s, j) => <View key={s.id} testID={active ? `chapter-story-seg-${j}` : undefined} style={[styles.seg, { backgroundColor: s.on ? story.seg.done : story.seg.next }]} />)}
+        <View testID={active ? `${P}-segments` : undefined} style={styles.segs}>
+          {segs.map((s, j) => <View key={s.id} testID={active ? `${P}-seg-${j}` : undefined} style={[styles.seg, { backgroundColor: s.on ? story.seg.done : story.seg.next }]} />)}
         </View>
         <View style={styles.names}>
-          <T testID={active ? "chapter-story-topic" : undefined} variant="label" style={{ color: story.palette.text }}>{`${ring.section ? `${ring.section} ` : ""}${ring.name}`}</T>
-          <T testID={active ? "chapter-story-chapter" : undefined} variant="caption" style={{ color: story.palette.textTertiary }}>{pack.chapter.name}</T>
-          <T testID={active ? "chapter-story-place" : undefined} variant="caption" style={{ color: story.palette.textTertiary }}>{`Card ${i + 1} / ${ring.cards.length} · Topic ${k + 1} / ${m}`}</T>
+          <T testID={active ? `${P}-topic` : undefined} variant="label" style={{ color: story.palette.text }}>{names[0]}</T>
+          <T testID={active ? `${P}-chapter` : undefined} variant="caption" style={{ color: mode ? story.palette.textSecondary : story.palette.textTertiary }}>{names[1]}</T>
+          <T testID={active ? `${P}-place` : undefined} variant="caption" style={{ color: mode ? story.palette.textSecondary : story.palette.textTertiary }}>{names[2]}</T>
         </View>
       </Animated.View>
     </View>
@@ -313,6 +347,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   glow: { position: "absolute", left: 0, right: 0, top: 0 },
   tapArea: { flexGrow: 1, alignItems: "center" },
+  chromeScrim: { position: "absolute", left: 0, right: 0, top: 0 }, // story mode: the names stay readable over photos
   chrome: { position: "absolute", left: 0, right: 0, top: 0, paddingHorizontal: 12, gap: 10 },
   segs: { flexDirection: "row", gap: 4 },
   seg: { flex: 1, height: 3, borderRadius: 2 },

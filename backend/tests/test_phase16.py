@@ -42,7 +42,7 @@ def test_names_and_limits():
         r = S.post(f"{BASE}/rf/gangs", headers=C3, json={"name": name, "emblem": "lion"})
         assert r.json()["detail"] == msg, (name, r.text)
     assert S.post(f"{BASE}/rf/gangs", headers=C3, json={"name": "Okay", "emblem": "unicorn"}).status_code == 400
-    assert S.post(f"{BASE}/rf/gangs", headers={"X-Guest-Id": "t16" + uuid.uuid4().hex[:10]}, json={"name": "Okay", "emblem": "lion"}).status_code == 401
+    assert S.post(f"{BASE}/rf/gangs", headers={"X-Guest-Id": "t16" + uuid.uuid4().hex[:10]}, json={"name": "Okay", "emblem": "lion"}).status_code == 200  # Phase 37a: guests make gangs
 
 
 BLOCKED = ["F*ck Gang", "Fvck Gang", "B*tch Gang", "Ch*tiya", "Ch_tiya", "Ch-tiya", "Phuck Squad", "Fuuuuck", "f.u.c.k", "B1tch", "Sh!t Crew", "$hit",

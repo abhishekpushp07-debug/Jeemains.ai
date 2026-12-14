@@ -7,7 +7,10 @@ from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 WINDOW = timedelta(minutes=15)
-LIMITS = {"pin": 5, "code": 5, "ip": 30}
+LIMITS = {"pin": 5, "code": 5, "ip": 30,
+          # Phase 37a: social actions (friend adds, room joins, gang joins / invites), the same for guests and accounts,
+          # per player; and per IP for guests, so bulk-made guests from one device or network are capped together
+          "social": 40, "social_ip": 150}
 
 
 def _now():

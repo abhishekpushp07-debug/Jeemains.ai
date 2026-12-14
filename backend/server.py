@@ -16,6 +16,7 @@ from features.witcards.router import router as witcards_router
 from features.rapid.router import ensure_indexes as ensure_rapid_indexes
 from features.rapid.router import router as rapid_router
 from features.duels import duels as duels_mod, gangs as gangs_mod, rooms as rooms_mod, social as social_mod
+from features.accounts import guest_social, invite as invite_mod  # noqa: F401  Phase 37a: registers the friends / gangs / store / cup mergers
 from features.cups import cups as cups_mod, night as night_mod, squads as squads_mod
 from features.daily import daily as daily_mod
 from features.store import store as store_mod
@@ -38,6 +39,7 @@ async def lifespan(_: FastAPI):
     for mod in (social_mod, gangs_mod, duels_mod, rooms_mod):
         await mod.ensure_indexes(get_db())
     await cups_mod.ensure_indexes(get_db())
+    await invite_mod.ensure_indexes(get_db())
     await daily_mod.ensure_indexes(get_db())
     await trophy_mod.ensure_indexes(get_db())
     cups_mod.start_loop()  # Knockout Cups move on and Cup Night is drawn with no app open
@@ -72,6 +74,7 @@ app.include_router(witcards_router, prefix="/api")
 app.include_router(rapid_router, prefix="/api")
 app.include_router(social_mod.router, prefix="/api")
 app.include_router(gangs_mod.router, prefix="/api")
+app.include_router(invite_mod.router, prefix="/api")  # Phase 37b: the invitation counters' mirror
 app.include_router(rooms_mod.router, prefix="/api")
 app.include_router(duels_mod.router, prefix="/api")
 app.include_router(trophy_mod.router, prefix="/api")  # before cups: "/rf/cups/champions" must not read as a cup id

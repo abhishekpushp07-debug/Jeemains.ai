@@ -6,8 +6,9 @@ import { useSyncExternalStore } from "react";
  *  that run in the background can tell without listening to the whole account. */
 export const GUEST_PREFIX = "guest-";
 export const isGuestId = (id?: string | null) => typeof id === "string" && id.startsWith(GUEST_PREFIX);
-/** A student's player id, or undefined for a guest: what friends, gangs and the challenge inbox are read with. */
-export const studentId = (id?: string | null) => (id && !isGuestId(id) ? id : undefined);
+/** The player id that friends, gangs and the challenge inbox are read with. Phase 37a (owner: no feature needs signing
+ *  in): a guest's too. */
+export const studentId = (id?: string | null) => id || undefined;
 
 let on = false;
 const listeners = new Set<() => void>();

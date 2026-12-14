@@ -69,9 +69,9 @@ def test_code_errors_invalid_and_guest(ppl):
     assert r.status_code == 404 and r.json()["detail"] == "This code is invalid, already used, or expired."
     g = guest()
     r = requests.post(f"{BASE}/rf/duels", headers=g, json={"exam": "JEE", "picks": [CH], "mode": "invite", "count": 30, "request_id": uuid.uuid4().hex})
-    assert r.status_code == 401
+    assert r.status_code == 200 and r.json().get("code")  # Phase 37a: guests make invite codes
     r = requests.get(f"{BASE}/rf/friends", headers=g)
-    assert r.status_code == 401
+    assert r.status_code == 200 and r.json()["items"] == []  # Phase 37a: guests have friends
 
 
 # ---- anti-cheat with a practice rival ----

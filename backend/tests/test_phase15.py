@@ -63,7 +63,7 @@ def test_friend_codes(ppl):
     befriend(a, b)
     assert any(f["name"] == "Test Esha" for f in requests.get(f"{BASE}/rf/friends", headers=a).json()["items"])
     assert any(f["name"] == "Test Dev" for f in requests.get(f"{BASE}/rf/friends", headers=b).json()["items"])
-    assert requests.get(f"{BASE}/rf/friends", headers=g()).status_code == 401
+    assert requests.get(f"{BASE}/rf/friends", headers=g()).status_code == 200  # Phase 37a: guests have friends
 
 
 def test_quick_match_pairs_and_masks(ppl):
@@ -138,7 +138,7 @@ def test_code_duel_rules(ppl):
     j = requests.post(f"{BASE}/rf/duels/join", headers=b, json={"code": code, "exam": "JEE"}).json()
     assert j["status"] == "ready" and j["id"] == d["id"]
     assert requests.post(f"{BASE}/rf/duels/join", headers=c, json={"code": code, "exam": "JEE"}).status_code in (403, 404)
-    assert requests.post(f"{BASE}/rf/duels", headers=g(), json={"exam": "JEE", "picks": [CH], "mode": "invite", "count": 30, "request_id": uuid.uuid4().hex}).status_code == 401
+    assert requests.post(f"{BASE}/rf/duels", headers=g(), json={"exam": "JEE", "picks": [CH], "mode": "invite", "count": 30, "request_id": uuid.uuid4().hex}).status_code == 200  # Phase 37a: guests make codes
 
 
 def test_rooms_and_rematch(ppl):

@@ -7,6 +7,7 @@ import { KeyboardProvider } from "react-native-keyboard-controller";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AccountProvider } from "@/src/account/AccountProvider";
+import { InviteHost } from "@/src/account/invite/Invite";
 import { Backdrop } from "@/src/background/Backdrop";
 import { MarksProvider } from "@/src/witcards/data";
 import { MotionProvider } from "@/src/motion/MotionProvider";
@@ -71,12 +72,14 @@ function ThemedRoot() {
           <Stack.Screen name="colleges/index" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="colleges/[id]" options={{ animation: "slide_from_right" }} />
           <Stack.Screen name="colleges/read/[id]" options={{ animation: "fade_from_bottom", presentation: "fullScreenModal" }} />
+          <Stack.Screen name="colleges/story/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="chapter-stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           {["chapter/[id]", "cards/[id]", "favourites/[subject]", "entry", "recovery-code", "forgot-pin", "change-pin", "new-code", "delete-account", "privacy"].map((name) => (
             <Stack.Screen key={name} name={name} options={{ animation: "slide_from_right", gestureEnabled: name !== "recovery-code" }} />
           ))}
         </Stack>
+        <InviteHost />
       </NoteProvider>
       </ThemeProvider>
     </View>

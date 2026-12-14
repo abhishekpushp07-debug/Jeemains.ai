@@ -10,9 +10,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GlassSurface, Lens, tapFeedback, useLensSlide } from "@/src/glass/Glass";
 import { Icon, IconName } from "@/src/icons/Icon";
 import { phoenixRaise, TAB_BAR_GAP, TAB_BAR_H, usePhoenixSize } from "@/src/nav/tabSpace";
-import { PhoenixKey } from "@/src/objects/Phoenix";
+import { DiamondKey } from "@/src/objects/DiamondKey";
 import { ArenaBar } from "@/src/rapid/ArenaBar";
-import { useTheme } from "@/src/theme";
+import { fonts, quizKey, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 
 // Five places in the old app's order (Revision 2): Home, Rank, the raised Phoenix "Quiz", Battles, Mission.
@@ -27,7 +27,7 @@ const PHOENIX_ROUTE = "quiz";
 const PAD = 5;
 
 export function GlassTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   const insets = useSafeAreaInsets();
   const phoenix = usePhoenixSize();
   const barInView = useIsFocused(); // false while a pushed page (Me, a subject, Colleges) covers the bar
@@ -62,9 +62,10 @@ export function GlassTabBar({ state, emitter, navigateToTab }: BottomTabBarProps
               return (
                 <Pressable key={route.key} testID={`tab-${route.name}`} accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} accessibilityLabel="Quiz, Rapid Fire" onPress={onPress} style={styles.item}>
                   <View style={styles.phoenix}>
-                    <PhoenixKey size={phoenix} active={on} running={barInView} />
+                    <DiamondKey size={phoenix} active={on} running={barInView} />
                   </View>
-                  {label}
+                  {/* Phase 36a follow-up: "QUIZ" in gold under the diamond, as in JEELIVE */}
+                  <T testID={`tab-${route.name}-label`} variant="caption" numberOfLines={1} style={[styles.label, styles.quiz, { color: quizKey.label[scheme === "dark" ? "dark" : "light"] }, scheme === "dark" && styles.quizGlow]}>QUIZ</T>
                 </Pressable>
               );
             }
@@ -90,4 +91,6 @@ const styles = StyleSheet.create({
   flat: { height: TAB_BAR_H, alignSelf: "flex-end" },
   phoenix: { marginBottom: 3 },
   label: { fontSize: 11, lineHeight: 14 },
+  quiz: { fontFamily: fonts.bold, letterSpacing: 0.6 },
+  quizGlow: { textShadowColor: quizKey.labelGlow, textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 6 },
 });

@@ -1,16 +1,15 @@
 // Phase 34f: the chapter page's story rail (Instagram-like). One ring per subtopic: a round thumb (its first card's
-// diagram or formula, else a water-glass monogram with the topic's number) and its short name. The ring is the exam's
-// water gradient while the topic has unseen cards, soft grey once all are seen. Only topics with cards are on the rail
+// diagram or formula, else a water-glass monogram with the topic's number) and its short name. The ring (Phase 36b) is
+// Home's ring: the subject's turning gradient while the topic has unseen cards, calm grey and still once all are seen. Only topics with cards are on the rail
 // (the rest stay "Soon" in the list below). The rail opens at the first ring with unseen cards.
-import { LinearGradient } from "expo-linear-gradient";
 import React, { memo, useEffect, useRef } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 import { PressScale } from "@/src/glass/Glass";
-import { useTheme, water, type Hue } from "@/src/theme";
-import { useWater } from "@/src/tint/water";
+import { useTheme, type Hue } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { Diagram, Formula, type Glyphs } from "@/src/witcards/WitCardView";
+import { StoryRing, type Slot } from "@/src/objects/StoryRing";
 import type { Ring } from "./model";
 
 export const RING = 66, THUMB = 58, CELL = 86, GAP = 8;
@@ -31,20 +30,17 @@ export function Thumb({ ring, glyphs, hue, size = THUMB }: { ring: Ring; glyphs:
   );
 }
 
-const RingCell = memo(function RingCell({ ring, seen, glyphs, hue, onOpen }: { ring: Ring; seen: string[]; glyphs: Glyphs; hue: Hue; onOpen: (r: Ring) => void }) {
+const RingCell = memo(function RingCell({ ring, seen, glyphs, hue, slot, onOpen }: { ring: Ring; seen: string[]; glyphs: Glyphs; hue: Hue; slot: Slot; onOpen: (r: Ring) => void }) {
   const { colors } = useTheme();
-  const { look, ex } = useWater();
   const fresh = ring.cards.some((c) => !seen.includes(c.id));
   const state = fresh ? "new" : "seen";
   return (
     <PressScale testID={`story-ring-${ring.key}`} accessibilityRole="button" accessibilityLabel={`${ring.name}${fresh ? ", new cards" : ", seen"}`}
       accessibilityState={{ selected: fresh }} onPress={() => onOpen(ring)} style={styles.cell}>
       <View testID={`story-ring-${ring.key}-${state}`} style={styles.ringBox}>
-        {fresh ? <LinearGradient colors={water.ring[ex]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.ring} />
-          : <View style={[styles.ring, { borderWidth: 2.5, borderColor: water.ringSeen[look] }]} />}
-        <View style={[styles.gapRing, { backgroundColor: colors.surface }]}>
+        <StoryRing size={RING} seen={!fresh} slot={slot} face={[colors.surface, colors.surface]}>
           <Thumb ring={ring} glyphs={glyphs} hue={hue} />
-        </View>
+        </StoryRing>
       </View>
       <T testID={`story-ring-${ring.key}-name`} variant="caption" numberOfLines={3} style={[styles.name, { color: colors.textSecondary }]}>{ring.name}</T>
     </PressScale>
@@ -65,7 +61,7 @@ export function StoryRail({ rings, seen, glyphs, hue, onOpen, lead, leadW = 0 }:
   return (
     <ScrollView ref={ref} testID="story-rail" horizontal showsHorizontalScrollIndicator={false} style={styles.rail} contentContainerStyle={styles.railRow}>
       {lead}
-      {rings.map((r) => <RingCell key={r.key} ring={r} seen={seen} glyphs={glyphs} hue={hue} onOpen={onOpen} />)}
+      {rings.map((r, k) => <RingCell key={r.key} ring={r} seen={seen} glyphs={glyphs} hue={hue} slot={{ i: k, n: rings.length }} onOpen={onOpen} />)}
     </ScrollView>
   );
 }
@@ -75,8 +71,6 @@ const styles = StyleSheet.create({
   railRow: { paddingHorizontal: 16, gap: GAP, paddingTop: 2, paddingBottom: 2 },
   cell: { width: CELL, alignItems: "center", gap: 6, flexShrink: 0 },
   ringBox: { width: RING, height: RING, alignItems: "center", justifyContent: "center" },
-  ring: { position: "absolute", left: 0, top: 0, width: RING, height: RING, borderRadius: RING / 2 },
-  gapRing: { width: RING - 5, height: RING - 5, borderRadius: (RING - 5) / 2, alignItems: "center", justifyContent: "center" },
   thumb: { overflow: "hidden", alignItems: "center", justifyContent: "center" },
   mono: { alignItems: "center", justifyContent: "center" },
   name: { textAlign: "center", fontSize: 11, lineHeight: 14 },

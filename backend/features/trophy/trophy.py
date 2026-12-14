@@ -72,7 +72,7 @@ async def named(profs: list) -> list:
 
 def row(p: dict, rank: int, uid: str, **extra) -> dict:
     c = card(p)
-    return {"rank": rank, "pid": c["pid"], "name": p.get("name") or f"Guest {c['pid'][1:5]}", "avatar": c["avatar"], "frame": c["frame"], "crown": c["crown"], "you": p["uid"] == uid, **extra}
+    return {"rank": rank, "pid": c["pid"], "name": p.get("name") or f"Guest · {c['pid'][1:5]}", "avatar": c["avatar"], "frame": c["frame"], "crown": c["crown"], "you": p["uid"] == uid, **extra}
 
 
 # ---------- All India XP board ----------

@@ -8,11 +8,11 @@ from collections import Counter
 from datetime import datetime, timezone
 from typing import List, Literal, Optional
 
-from fastapi import APIRouter, Header, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from core.db import get_db
-from features.duels.social import account_uid, blocked_between, by_pid, card, profile
+from features.duels.social import account_uid, social_cap, blocked_between, by_pid, card, profile
 
 router = APIRouter(prefix="/rf/gangs", tags=["gangs"])
 
@@ -254,8 +254,9 @@ async def detail(gid: str, code: Optional[str] = Query(default=None, max_length=
 
 
 @router.post("/{gid}/join")
-async def join(gid: str, body: Join, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
+async def join(gid: str, body: Join, request: Request, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     uid = await account_uid(authorization, x_guest_id)
+    await social_cap(uid, request)  # Phase 37a: gang joins share the social budget
     db = get_db()
     g = await db["rf_gangs"].find_one({"id": gid, "invite_code": body.code.upper(), **LIVE})
     if not g:
@@ -308,8 +309,9 @@ async def close(gid: str, authorization: Optional[str] = Header(None), x_guest_i
 
 
 @router.post("/{gid}/members")
-async def add_members(gid: str, body: Members, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
+async def add_members(gid: str, body: Members, request: Request, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     uid = await account_uid(authorization, x_guest_id)
+    await social_cap(uid, request)  # Phase 37a: gang invites share the social budget
     return await add(await member_gang(gid, uid), uid, body.pids)
 
 

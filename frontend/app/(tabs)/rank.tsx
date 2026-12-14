@@ -4,7 +4,7 @@
 // DREAM COLLEGE (Phase 29), ported from the reference. Other exams inside the tools say "Jald aa raha hai". NEET shows
 // its placeholder.
 // Home's Rank cards open /rank?tool=world|cutoff|target.
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { setStatusBarStyle } from "expo-status-bar";
@@ -43,7 +43,9 @@ export default function RankTab() {
   const insets = useSafeAreaInsets();
   const pad = useTabContentPad();
   const { exam } = usePrefs();
-  const { tool: link, exam: linkExam, at: linkAt } = useLocalSearchParams<{ tool?: string; exam?: string; at?: string }>();
+  const { tool: link, exam: linkExam, at: linkAt, college: linkCollege } = useLocalSearchParams<{ tool?: string; exam?: string; at?: string; college?: string }>();
+  // Phase 39b: a College cover's Cut off / Branch Dream hands its college over (exam + that exam's Rank id)
+  const focus = useMemo(() => (linkCollege ? { exam: linkExam ?? "jee", key: String(linkCollege), at: Number(linkAt) || Date.now() } : null), [linkCollege, linkExam, linkAt]);
   const [tool, setTool] = useState<Tool>(lastTool);
   const [seen, setSeen] = useState<Tool[]>([lastTool]);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -100,8 +102,8 @@ export default function RankTab() {
           </View>
           {pane("rank", <RankWorld onScore={(m, at) => void recordScore(m, at)} onColleges={h => { setSeed({ ...h, at: Date.now() }); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false }); }}
             onExam={(exam, marks) => { setCollegeAsk({ exam, marks, at: Date.now() }); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false }); }} />)}
-          {pane("cutoff", <Cutoff states={meta?.states ?? []} onWorld={() => tapTool("rank")} />)}
-          {pane("college", <CollegeWorld seed={seed} ask={collegeAsk} onWorld={() => tapTool("rank")} />)}
+          {pane("cutoff", <Cutoff states={meta?.states ?? []} onWorld={() => tapTool("rank")} focus={link === "cutoff" ? focus : null} />)}
+          {pane("college", <CollegeWorld seed={seed} ask={collegeAsk} onWorld={() => tapTool("rank")} focus={link === "college" ? focus : null} />)}
           {pane("target", <TargetMarks states={meta?.states ?? []} onWorld={() => tapTool("rank")} />)}
           {pane("compare", <Compare onGoCollege={() => openTool("college")} profile={jeeProfile} />)}
           {pane("dream", <DreamPanel onAdd={exam => {

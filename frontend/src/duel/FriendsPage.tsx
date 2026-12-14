@@ -1,6 +1,6 @@
 // The arena's Gang tab is the Friends page in Phase 15 (the old app's GangTab / FriendCodeBox): your Friend Code with
 // Copy and WhatsApp share, add a friend by code (preview first), duel by a 6-character code, challenge up to 4 friends
-// to a match room, and the friends list (online first) with swipe actions to remove or block. Guests sign in first.
+// to a match room, and the friends list (online first) with swipe actions to remove or block. Guests too (Phase 37a).
 import * as Clipboard from "expo-clipboard";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
@@ -8,9 +8,6 @@ import { Linking, StyleSheet, TextInput, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useAccount } from "@/src/account/AccountProvider";
-import { SaveProgressPrompt } from "@/src/account/SaveProgressPrompt";
-import { PrimaryButton } from "@/src/account/ui";
 import { NameWithCrown } from "@/src/cup/Crown";
 import { fmtCode, Friend, Room, shareText, useWho } from "@/src/duel/api";
 import { Avatar } from "@/src/duel/MatchParts";
@@ -32,26 +29,7 @@ export const FRIENDS_EMPTY = "No friends yet. Send your Friend Code on WhatsApp,
 type Preview = Friend & { is_me: boolean; friend: boolean };
 
 export function FriendsPage() {
-  const insets = useSafeAreaInsets();
-  const pad = useTabContentPad();
-  const { account } = useAccount();
-  const { colors } = useTheme();
-  const [ask, setAsk] = useState(false);
-  if (!account) {
-    return (
-      <View testID="friends-guest" style={[styles.page, { paddingTop: insets.top + 16, paddingBottom: pad }]}>
-        <T variant="display">Gang & Friends</T>
-        <GlassCard style={styles.card}>
-          <Icon name="gang" size={32} color={colors.emerald} strokeWidth={1.4} />
-          <T variant="headline">Play with your friends</T>
-          <T variant="callout" tone="secondary">Friend Codes, gangs, duels and match rooms need a free account, so your friends always find you.</T>
-          <PrimaryButton testID="friends-sign-in" label="Save your progress" onPress={() => setAsk(true)} />
-          <T variant="caption" tone="tertiary">Quick Match works as a guest: Arena → Quick Match.</T>
-        </GlassCard>
-        <SaveProgressPrompt open={ask} notNow={() => setAsk(false)} close={() => setAsk(false)} />
-      </View>
-    );
-  }
+  // Phase 37a: guests have friends, gangs, duels and rooms too (no sign-in page)
   return <Signed />;
 }
 

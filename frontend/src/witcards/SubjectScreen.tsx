@@ -17,6 +17,7 @@ import { T } from "@/src/type/Text";
 import { storage } from "@/src/utils/storage";
 import { Chapter, loadCounts, loadSyllabus, subjectChapters, useMarks } from "@/src/witcards/data";
 import { Loading, Page } from "@/src/witcards/Page";
+import { GlassError } from "@/src/kit/WaterKit";
 
 type Cls = "Class 11" | "Class 12";
 export default function SubjectPage() {
@@ -78,7 +79,7 @@ export default function SubjectPage() {
   return (
     <Page testID={`subject-${sid}`} title={name} head={sheet}>
       {syl === undefined ? <Loading testID="subject-loading" /> : syl === null ? (
-        <T testID="subject-offline" variant="callout" tone="secondary">Internet nahi mil raha. Net check karke dobara try karo.</T>
+        <GlassError textTestID="subject-offline" text="Internet nahi mil raha. Net check karke dobara try karo." />
       ) : blocks.map((b) => {
         const rows = b.chapters.slice(0, Math.max(0, left));
         const first = num;

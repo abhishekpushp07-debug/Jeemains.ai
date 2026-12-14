@@ -39,8 +39,8 @@ function summaryOf(b: FormBody) {
 /** `seed` = a Rank World result handed over (REQ-723); `at` makes each tap a new handover. */
 type Exam = "jee" | "bitsat" | "comedk" | XExam;
 /** `ask` = Rank World's COMEDK / JEE Advanced / WBJEE "Is score se colleges dekho": that exam in front (COMEDK runs its marks). */
-export function CollegeWorld({ seed, ask }: { seed: (Handover & { at: number }) | null; onWorld?: () => void;
-  ask?: { exam: "comedk" | "bitsat" | XExam; marks?: number; at: number } | null }) {
+export function CollegeWorld({ seed, ask, focus }: { seed: (Handover & { at: number }) | null; onWorld?: () => void;
+  ask?: { exam: "comedk" | "bitsat" | XExam; marks?: number; at: number } | null; focus?: { exam: string; key: string; at: number } | null }) {
   const [exam, setExamNow] = useState<Exam>("jee");
   const [seenExam, setSeenExam] = useState<Exam[]>(["jee"]);
   const setExam = (e: Exam) => { setExamNow(e); setSeenExam(s => (s.includes(e) ? s : [...s, e])); };
@@ -62,6 +62,26 @@ export function CollegeWorld({ seed, ask }: { seed: (Handover & { at: number }) 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [detail, setDetail] = useState<CollegeReq | null>(null);
+  // Phase 39b: a College cover's "Branch Dream Rank mein set karo": that exam in front and that college's sheet open
+  // (JoSAA: with the shown form, or right after the form is filled).
+  const pending = useRef<number | null>(null);
+  useEffect(() => {
+    if (!focus) return;
+    const e = (["jee", "comedk", "bitsat", "adv", "wb"] as const).find((x) => x === focus.exam);
+    if (!e) return;
+    setExam(e);
+    if (e !== "jee") return;
+    const inst = Number(focus.key);
+    if (query) { setDetail({ ...query, inst }); return; }
+    // A saved form that is already valid is shown straight away, so the college sheet opens at once.
+    void storage.getItem<string | null>(SAVED.college, null).then(raw => {
+      let f: FormState | null = null;
+      if (raw) try { f = { ...DEFAULT_FORM, ...JSON.parse(raw) }; } catch { /* no saved form */ }
+      const body = f ? toBody(f) : "";
+      if (f && typeof body !== "string") { setForm(f); setPage(1); setQuery(body); setOpen(false); setDetail({ ...body, inst }); }
+      else { pending.current = inst; setOpen(true); }
+    });
+  }, [focus?.at]); // eslint-disable-line react-hooks/exhaustive-deps
   const [branchPicker, setBranchPicker] = useState(false);
   const [shortOpen, setShortOpen] = useState(false);
   const saved = useShortlist();
@@ -112,6 +132,7 @@ export function CollegeWorld({ seed, ask }: { seed: (Handover & { at: number }) 
   const show = (body: FormBody) => {
     storage.setItem(SAVED.college, JSON.stringify(form));
     setPage(1); setQuery(body); setOpen(false);
+    if (pending.current !== null) { setDetail({ ...body, inst: pending.current }); pending.current = null; }
   };
   const setBranches = (branches: string[]) => {
     patch({ branches });
@@ -127,8 +148,8 @@ export function CollegeWorld({ seed, ask }: { seed: (Handover & { at: number }) 
     ? <View key={e} testID={`rank-exam-pane-${e}`} style={[styles.pane, exam !== e && styles.hidden]}>{node}</View> : null;
   return <>
     <Switch prefix="rank-exam" value={exam} onChange={setExam} items={[{ key: "jee", label: "JEE Main" }, { key: "bitsat", label: "BITSAT" }, { key: "comedk", label: "COMEDK" }, ...X_ITEMS]} />
-    {pane("adv", <XColleges exam="adv" />)}
-    {pane("wb", <XColleges exam="wb" />)}
+    {pane("adv", <XColleges exam="adv" focus={focus?.exam === "adv" ? focus : null} />)}
+    {pane("wb", <XColleges exam="wb" focus={focus?.exam === "wb" ? focus : null} />)}
     {pane("bitsat", <BitsatPanel onShortlist={() => setShortOpen(true)} />)}
     {pane("comedk", <>
       <ErrorBox error={metaError ?? undefined} retry={loadMeta} testID="comedk-meta-error" />

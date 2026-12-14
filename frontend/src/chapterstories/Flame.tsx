@@ -4,15 +4,16 @@
 // "Aaj 5 cards = streak safe" and tiny progress dots. The lit flame flickers very gently (UI thread on native, CSS on
 // the web), paused in the background, still under Reduce Motion / Smooth Mode. No guilt, no notifications.
 import React, { useEffect, useId, useState } from "react";
-import { Modal, Platform, Pressable, StyleSheet, View, type ViewStyle } from "react-native";
+import { Platform, StyleSheet, View, type ViewStyle } from "react-native";
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Defs, LinearGradient, Path, Stop } from "react-native-svg";
 
+import { RingFrame } from "@/src/objects/StoryRing";
 import { PressScale } from "@/src/glass/Glass";
 import { useMotion } from "@/src/motion/MotionProvider";
 import { flame, useTheme, water } from "@/src/theme";
-import { useSheetInk, WaterSheet } from "@/src/tint/water";
+import { useSheetInk } from "@/src/tint/water";
+import { GlassSheet } from "@/src/kit/WaterKit";
 import { T } from "@/src/type/Text";
 import { MILESTONES, type Streak } from "@/src/witcards/streak";
 
@@ -72,11 +73,14 @@ export function FlamePill({ streak }: { streak: Streak }) {
   return (
     <>
       <PressScale testID="streak-pill" accessibilityRole="button" accessibilityLabel={`Story streak ${streak.current} din${lit ? ", aaj safe" : ""}`} onPress={() => setOpen(true)} style={styles.cell}>
-        <View testID={`streak-pill-${state}`} style={[styles.pill, { backgroundColor: lit ? flame.pillLit[light ? "light" : "dark"] : colors.glassTop, borderColor: rich ? flame.gold : lit ? flame.rim : colors.hairline }]}>
-          <Flame size={24} lit={lit} rich={rich} />
-          <T testID="streak-pill-days" variant="label" style={{ color: colors.text }}>{`${streak.current} din`}</T>
-          {lit ? null : <Dots n={Math.min(streak.today_count, streak.goal)} goal={streak.goal} color={flame.ember} off={colors.hairline} />}
-        </View>
+        {/* Phase 36b: the pill's frame is the one story ring: the band turning while lit, calm grey and still otherwise */}
+        <RingFrame w={96} h={66} r={33} fill={colors.surface} seen={!lit}>
+          <View testID={`streak-pill-${state}`} style={[styles.pill, { backgroundColor: lit ? flame.pillLit[light ? "light" : "dark"] : colors.glassTop }]}>
+            <Flame size={24} lit={lit} rich={rich} />
+            <T testID="streak-pill-days" variant="label" style={{ color: colors.text }}>{`${streak.current} din`}</T>
+            {lit ? null : <Dots n={Math.min(streak.today_count, streak.goal)} goal={streak.goal} color={flame.ember} off={colors.hairline} />}
+          </View>
+        </RingFrame>
         <T testID="streak-pill-hint" variant="caption" style={[styles.hint, { color: colors.textSecondary }]}>{lit ? "Story streak" : "Aaj 5 cards = streak safe"}</T>
       </PressScale>
       {open ? <StreakSheet open streak={streak} onClose={() => setOpen(false)} /> : null}
@@ -87,17 +91,12 @@ export function FlamePill({ streak }: { streak: Streak }) {
 const CHEER = (s: Streak) => (s.today_done ? (MILESTONES.includes(s.current) ? `${s.current} din! Shandaar, aise hi chalte raho.` : "Aaj ka streak safe hai. Badhiya!")
   : s.current ? `Aaj ${s.goal - s.today_count} aur cards, aur streak aage badhega.` : "Roz 5 naye Wit Cards, aur streak shuru.");
 
+// Phase 36c: the shared glass sheet (frosted panel, soft rim, grabber; swipe down or tap outside to close).
 function StreakSheet({ open, streak, onClose }: { open: boolean; streak: Streak; onClose: () => void }) {
-  const insets = useSafeAreaInsets();
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable testID="streak-sheet-backdrop" style={[StyleSheet.absoluteFill, { backgroundColor: flame.scrim }]} onPress={onClose} accessibilityLabel="Band karo" />
-      <View pointerEvents="box-none" style={[styles.sheetWrap, { paddingBottom: insets.bottom + 12 }]}>
-        <WaterSheet testID="streak-sheet" style={styles.sheet}>
-          <SheetBody streak={streak} onClose={onClose} />
-        </WaterSheet>
-      </View>
-    </Modal>
+    <GlassSheet open={open} onClose={onClose} testID="streak-sheet" scrimTestID="streak-sheet-backdrop" scrimLabel="Band karo">
+      <SheetBody streak={streak} onClose={onClose} />
+    </GlassSheet>
   );
 }
 
@@ -148,13 +147,11 @@ export function StreakChip({ days, still }: { days: number; still: boolean }) {
 
 const styles = StyleSheet.create({
   cell: { width: 96, alignItems: "center", gap: 6, flexShrink: 0 },
-  pill: { height: 66, width: 96, borderRadius: 33, borderWidth: 1, alignItems: "center", justifyContent: "center", gap: 1 },
+  pill: { flex: 1, alignItems: "center", justifyContent: "center", gap: 1 },
   halo: { position: "absolute" },
   dots: { flexDirection: "row", gap: 3, marginTop: 2 },
   dot: { width: 5, height: 5, borderRadius: 2.5 },
   hint: { textAlign: "center", fontSize: 11, lineHeight: 14 },
-  sheetWrap: { flex: 1, justifyContent: "flex-end", paddingHorizontal: 12 },
-  sheet: { gap: 14 },
   sheetTop: { flexDirection: "row", alignItems: "center", gap: 12 },
   close: { minWidth: 56, height: 40, borderRadius: 20, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   week: { flexDirection: "row", justifyContent: "space-between" },

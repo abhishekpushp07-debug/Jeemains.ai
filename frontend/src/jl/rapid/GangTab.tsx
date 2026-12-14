@@ -14,12 +14,10 @@ import { Face, Note, PersonRow } from "./parts";
 import { ErrorBox } from "./ui";
 import { Glitter } from "./Glitter";
 import { gangNotices, go, refreshInbox, seenText, shareFriendCode, useFriendCode, useFriends, useGangs, useInbox } from "./social";
-import { useGuestMode } from "@/src/jl/guestMode";
-import { StudentsOnly } from "./GuestDoor";
 
-/** Gang tab. A Rapid Fire guest (src/guestMode.ts) sees what signing in brings; a student their gangs and friends. */
+/** Gang tab: gangs and friends, for guests too (Phase 37a). */
 export function GangTab() {
-  return useGuestMode() ? <ScrollView testID="arena-gang" showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}><StudentsOnly testID="rf-gang-guest" /></ScrollView> : <FriendsAndGangs />;
+  return <FriendsAndGangs />;
 }
 
 /** Your gangs and friends in one place. Add a friend with a Friend Code, see who added you, and challenge in one tap. */

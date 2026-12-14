@@ -11,11 +11,10 @@ import { GlassCard } from "@/src/glass/Glass";
 import { Icon } from "@/src/icons/Icon";
 import { Screen } from "@/src/layout/Screen";
 import { useTabContentPad } from "@/src/nav/tabSpace";
-import { GlassMedallion } from "@/src/objects/GlassObjects";
+import { EmptyArt, GlassError, GlassSkeleton } from "@/src/kit/WaterKit";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
 import { rf, Summary, uuid } from "@/src/rapid/api";
 import { ordinal } from "@/src/duel/MatchParts";
-import { Skeleton } from "@/src/kit/feedback";
 import { SwipeRow } from "@/src/kit/SwipeRow";
 import { useNote } from "@/src/note/Note";
 import { sendRounds } from "@/src/rapid/rounds";
@@ -48,6 +47,7 @@ export default function Battles() {
   const { token, guestId } = useAccount();
   const [items, setItems] = useState<Item[] | null>(null);
   const [busy, setBusy] = useState(false);
+  const [offline, setOffline] = useState(false); // Phase 37c: no line on the first load is not "no battles yet"
   const load = useCallback(async () => {
     if (!token && !guestId) return;
     const who = { token, guestId };
@@ -56,7 +56,8 @@ export default function Battles() {
       const [solo, live] = await Promise.all([rf<{ items: Item[] }>(`/history?exam=${exam ?? "JEE"}`, who), rf<{ items: DuelItem[] }>(`/duels?exam=${exam ?? "JEE"}`, who).catch(() => ({ items: [] }))]);
       const matches: Item[] = live.items.map((m) => ({ id: m.id, label: m.label, completed_at: m.finished_at, mode: "match", summary: { score: m.score, total: m.total, accuracy: null }, match: m }));
       setItems([...solo.items, ...matches].sort((a, b) => (a.completed_at < b.completed_at ? 1 : -1)));
-    } catch { setItems((x) => x ?? []); }
+      setOffline(false);
+    } catch { setOffline(true); }
   }, [token, guestId, exam]);
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   const note = useNote();
@@ -70,8 +71,9 @@ export default function Battles() {
     } catch { note("Internet nahi mil raha. Net check karke dobara try karo."); }
   };
 
-  if (items !== null && !items.length) {
-    return <SoonScreen id="battles" title="Battles" note={BATTLES_EMPTY_NOTE} art={(size) => <GlassMedallion size={size} icon="battles" />}
+  if (items !== null && !items.length && !offline) {
+    // Phase 36c: the empty state on the Water Glass finish with its vector art; same words and action.
+    return <SoonScreen id="battles" water title="Battles" note={BATTLES_EMPTY_NOTE} art={(size) => <EmptyArt kind="battles" size={size} testID="battles-empty-art" />}
       action={{ label: "Quiz kholo", testID: "battles-open-quiz", onPress: () => router.navigate("/quiz") }} />;
   }
   return (
@@ -81,7 +83,8 @@ export default function Battles() {
         contentContainerStyle={[styles.list, { paddingTop: insets.top + 16, paddingBottom: pad }]}
         refreshControl={<RefreshControl refreshing={busy} onRefresh={async () => { setBusy(true); await load(); setBusy(false); }} />}
         ListHeaderComponent={<WaterSheet testID="battles-sheet" style={styles.sheet}><SheetText testID="battles-title" variant="display" accessibilityRole="header">Battles</SheetText></WaterSheet>}
-        ListEmptyComponent={items === null ? <Skeleton rows={5} height={84} testID="battles-skeleton" /> : undefined}
+        ListEmptyComponent={offline && !items?.length ? <GlassError testID="battles-offline" textTestID="battles-offline-text" text="Internet nahi mil raha. Net check karke dobara try karo." retry={{ label: "Retry", testID: "battles-retry", onPress: () => void load() }} />
+          : items === null ? <GlassSkeleton shape="battles" testID="battles-skeleton" /> : undefined}
         renderItem={({ item, index }) => (
           <SwipeRow testID={`battle-swipe-${index}`} actions={item.match ? [
             { label: "Review", icon: "eye", testID: `battle-row-${index}-review`, onPress: () => router.push({ pathname: "/rapid/duel", params: { id: item.id } }) },

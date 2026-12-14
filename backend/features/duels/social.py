@@ -1,5 +1,5 @@
 """Phase 15 friends (the old app's social.py): Friend Codes, both-way friends, remove, block, the online list.
-A player is "a:<account id>" (signed in) or "g:<guest id>"; friends, code duels and rooms need an account (REQ-318)."""
+A player is "a:<account id>" (signed in) or "g:<guest id>"; since Phase 37a guests have friends, code duels and rooms too."""
 import hashlib
 import random
 import re
@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from typing import Literal, Optional
 
 from bson import ObjectId
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo.errors import DuplicateKeyError
 
@@ -24,7 +24,6 @@ CODE_RE = re.compile(r"^[A-HJ-NP-Z2-9]{8}$")
 PID_RE = re.compile(r"^P[0-9A-F]{8}$")
 MAX_FRIENDS = 500
 ONLINE_S = 60
-SIGN_IN = "Save your progress first: sign in to play with friends."
 _misses: dict = {}
 
 
@@ -38,7 +37,7 @@ async def name_of(uid: str) -> str:
         if acc and acc.get("name"):
             return acc["name"][:24]
     own = await get_db()["rf_profiles"].find_one({"uid": uid}, {"name_set": 1})  # a guest's name from Me (Phase 20)
-    return (own or {}).get("name_set") or "Guest " + make_pid(uid)[1:5]
+    return (own or {}).get("name_set") or "Guest · " + make_pid(uid)[1:5]  # REQ-871: a stable guest handle
 
 
 async def profile(uid: str) -> dict:
@@ -59,10 +58,24 @@ def card(p: dict, now: Optional[float] = None) -> dict:
 
 
 async def account_uid(authorization: Optional[str], guest: Optional[str]) -> str:
-    uid = await player(authorization, guest)
-    if not uid.startswith("a:"):
-        raise HTTPException(401, SIGN_IN)
-    return uid
+    """Phase 37a (owner: no feature needs signing in): friends, gangs, rooms, code duels and Friends Cups take any
+    player, a guest ("g:<id>") as well as an account ("a:<id>")."""
+    return await player(authorization, guest)
+
+
+async def social_cap(uid: str, request: Optional[Request]) -> None:
+    """Phase 37a (REQ-877): one budget of social actions per player per 15 min (friend adds, room joins, gang joins and
+    invites), the same for guests and accounts; guests also share one budget per IP (bulk-made guests). Direct local calls
+    (no proxy, 127.0.0.1: the test suite and internal jobs) skip the IP budget."""
+    from features.accounts.limits import reserve
+    db = get_db()
+    if await reserve(db, "social", uid):
+        raise HTTPException(429, "Too many requests. Try again in a few minutes.")
+    if uid.startswith("g:") and request is not None:
+        fwd = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+        ip = fwd or (request.client.host if request.client else "")
+        if ip and (fwd or ip not in ("127.0.0.1", "::1")) and await reserve(db, "social_ip", ip):
+            raise HTTPException(429, "Too many requests. Try again in a few minutes.")
 
 
 async def friend_code_of(uid: str) -> str:
@@ -220,9 +233,10 @@ async def preview(code: str, authorization: Optional[str] = Header(None), x_gues
 
 
 @router.post("/friends")
-async def add_friend(body: CodeIn, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
+async def add_friend(body: CodeIn, request: Request, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
     """A Friend Code makes both players friends at once: whoever shares their code agrees to it (REQ-311)."""
     uid = await account_uid(authorization, x_guest_id)
+    await social_cap(uid, request)
     p = await by_code(uid, body.code)
     them = p["uid"]
     if them == uid:

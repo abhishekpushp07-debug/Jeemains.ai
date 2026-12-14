@@ -14,21 +14,25 @@ import { ArrowChip, Confetti, PressGlow, useMoves } from "@/src/kit/motion2";
 import { PinBoxes } from "@/src/kit/PinBoxes";
 import { useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
-import { InnerWash } from "@/src/tint/tint";
+import { GlassError } from "@/src/kit/WaterKit";
+import { useWaterHue, WaterWash } from "@/src/tint/water";
 
 export function useCompact() {
   const { width, height } = useWindowDimensions();
   return width < 370 || height < 760;
 }
 
+/** Phase 36c: the account screens wear the Water Glass finish: the pearl-aqua page (Royal Navy in navy) and the form on
+ *  one water-glass panel with its luminous hairline rim. Words, fields and actions are unchanged. */
 export function AuthShell({ testID, title, subtitle, children }: { testID: string; title: string; subtitle?: string; children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
+  const hue = useWaterHue();
   const router = useRouter();
   const compact = useCompact();
   const back = () => (router.canGoBack() ? router.back() : router.replace("/me"));
   return (
     <Screen testID={testID} opaque>
-      <InnerWash />
+      <WaterWash />
       <KeyboardAwareScrollView bottomOffset={24} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 28, paddingHorizontal: compact ? 18 : 20, gap: compact ? 14 : 16 }}>
         <View style={styles.backRow}>
@@ -38,7 +42,7 @@ export function AuthShell({ testID, title, subtitle, children }: { testID: strin
           <T testID={`${testID}-title`} variant="title" accessibilityRole="header" style={compact ? { fontSize: 22, lineHeight: 28, fontFamily: "Geist-700" } : undefined}>{title}</T>
           {subtitle ? <T testID={`${testID}-subtitle`} variant="callout" tone="secondary">{subtitle}</T> : null}
         </View>
-        {children}
+        <GlassCard testID={`${testID}-panel`} tint={hue} radius={24} style={compact ? styles.panelCompact : styles.panel}>{children}</GlassCard>
       </KeyboardAwareScrollView>
     </Screen>
   );
@@ -48,11 +52,13 @@ type FieldProps = TextInputProps & { label: string; testID: string; prefix?: str
 
 export const Field = forwardRef<ComponentRef<typeof TextInput>, FieldProps>(function Field({ label, testID, prefix, style, ...rest }, ref) {
   const { colors } = useTheme();
+  const hue = useWaterHue();
   const [focus, setFocus] = useState(false);
   return (
     <View style={{ gap: 6 }}>
       <T variant="callout" tone="secondary" nativeID={`${testID}-label`}>{label}</T>
-      <View style={[styles.field, { backgroundColor: colors.glassTop, borderColor: focus ? colors.rimBright : colors.hairline }]}>
+      {/* Phase 36c: a glass field; focused, a luminous rim of the exam's water hue */}
+      <View style={[styles.field, { backgroundColor: colors.glassTop, borderColor: focus ? hue.stroke : colors.hairline, boxShadow: focus ? `0 0 12px ${hue.wash.replace(/[\d.]+\)$/, "0.45)")}` : undefined }]}>
         {prefix ? <T variant="body" tone="secondary" style={styles.prefix}>{prefix}</T> : null}
         <TextInput ref={ref} testID={testID} accessibilityLabel={label} placeholderTextColor={colors.textTertiary}
           selectionColor={colors.text} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
@@ -150,14 +156,8 @@ export function LinkButton({ testID, label, onPress, align = "center" }: { testI
 
 /** The error line (role alert). With `retryAfter`, the wait counts down, then the line clears itself. */
 export function ErrorLine({ testID, text }: { testID: string; text: string }) {
-  const { colors } = useTheme();
   if (!text) return null;
-  return (
-    <View testID={testID} accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.error, { borderColor: colors.hairline, backgroundColor: colors.glassBottom }]}>
-      <Icon name="info" size={16} color={colors.text} />
-      <T testID={`${testID}-text`} variant="callout" style={{ flex: 1 }}>{text}</T>
-    </View>
-  );
+  return <GlassError compact testID={testID} textTestID={`${testID}-text`} text={text} />; // Phase 36c: the shared glass error style
 }
 
 export function useCountdown(seconds: number) {
@@ -172,8 +172,10 @@ export function useCountdown(seconds: number) {
   return Math.max(0, Math.ceil((until - now) / 1000));
 }
 
+/** A block inside the account panel (Phase 36c: a frosted inset on the panel, not a second glass card). */
 export function Card({ children, testID }: { children: React.ReactNode; testID?: string }) {
-  return <GlassCard testID={testID} style={styles.card}>{children}</GlassCard>;
+  const { colors } = useTheme();
+  return <View testID={testID} style={[styles.card, { backgroundColor: colors.glassTop, borderColor: colors.hairline }]}>{children}</View>;
 }
 
 const styles = StyleSheet.create({
@@ -186,6 +188,7 @@ const styles = StyleSheet.create({
   ctaArrow: { position: "absolute", right: 10, top: 0, bottom: 0, justifyContent: "center" },
   doneFace: { borderRadius: 26 },
   link: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8 },
-  error: { flexDirection: "row", alignItems: "center", gap: 10, borderRadius: 14, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10 },
-  card: { padding: 18, gap: 14 },
+  card: { padding: 16, gap: 12, borderRadius: 16, borderWidth: 1 },
+  panel: { padding: 20, gap: 16 },
+  panelCompact: { padding: 16, gap: 12 },
 });

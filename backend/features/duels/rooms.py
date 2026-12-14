@@ -4,14 +4,14 @@ import time
 import uuid
 from typing import List, Literal, Optional
 
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo import ReturnDocument
 
 from core.db import get_db
 from features.duels.duels import MAX_PLAYERS, seat_duel
 from features.duels.gangs import battle_sides
-from features.duels.social import account_uid, are_friends, blocked_between, by_pid, card, profile
+from features.duels.social import account_uid, social_cap, are_friends, blocked_between, by_pid, card, profile
 from features.rapid.router import MAX_PICKS, Pick, label_of, normalise
 
 router = APIRouter(prefix="/rf", tags=["rooms"])
@@ -178,8 +178,10 @@ async def get(cid: str, authorization: Optional[str] = Header(None), x_guest_id:
 
 
 @router.post("/challenges/{cid}/accept")
-async def accept(cid: str, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
-    return await join(cid, await account_uid(authorization, x_guest_id))
+async def accept(cid: str, request: Request, authorization: Optional[str] = Header(None), x_guest_id: Optional[str] = Header(None)):
+    uid = await account_uid(authorization, x_guest_id)
+    await social_cap(uid, request)  # Phase 37a: room joins share the social budget
+    return await join(cid, uid)
 
 
 async def change(cid: str, uid: str, query: dict, update: dict) -> dict:

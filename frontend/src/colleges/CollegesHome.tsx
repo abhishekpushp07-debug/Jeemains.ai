@@ -1,10 +1,12 @@
 // Phase 32 (REQ-820/824): Colleges home. Search over the cached index, one clean filter row (Type ▾, State ▾, Exam ▾,
 // Clear), the Mera Dream card, a "Top by NIRF" rail and the full virtualised list of every college.
 // Pocket 2: magazine look — covers instead of grey boxes, photo cards, staggered motion2 entrances.
+// Phase 39b (REQ-952/953): it follows the app's exam: NEET lists the medical colleges (medical type filters, NIRF Medical
+// on the Top rail, no Exam filter); while that list is empty, the 36c empty art says they are on the way.
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import { memo, useCallback, useMemo, useState } from "react";
-import { ActivityIndicator, FlatList, Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GlassCard, PressScale, RoundButton, tapFeedback } from "@/src/glass/Glass";
@@ -13,10 +15,14 @@ import { useMoves } from "@/src/kit/motion2";
 import { Screen } from "@/src/layout/Screen";
 import { fonts, radius, space, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
-import { EXAM_LABEL, IndexRow, search, useDream, useIndex } from "./api";
+import { RingFrame } from "@/src/objects/StoryRing";
+import { EmptyState, GlassError, GlassSheet, GlassSkeleton } from "@/src/kit/WaterKit";
+import { usePrefs } from "@/src/prefs/PrefsProvider";
+import { EXAM_LABEL, IndexRow, search, setBrowseList, streamOf, useDream, useIndex } from "./api";
 import { Chip, Cover, Eyebrow, Rise, Tag } from "./parts";
 
 const TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS"];
+const MED_TYPES = ["AIIMS", "JIPMER", "Govt Medical", "Central University", "ESIC", "AFMC", "Deemed", "Private"];
 const EXAMS = ["jee", "adv", "wb", "comedk", "bitsat"];
 type Sheet = "type" | "state" | "exam" | null;
 const slug = (s: string) => s.replace(/\s/g, "-").toLowerCase();
@@ -25,19 +31,25 @@ export const place = (c: { city: string; state: string }) => [c.city, c.state].f
 export function CollegesHome() {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
-  const { rows, error, retry } = useIndex();
+  const med = streamOf(usePrefs().exam ?? "JEE") === "medical";
+  const { rows, error, retry } = useIndex(med ? "medical" : "engineering");
   const [q, setQ] = useState("");
   const [type, setType] = useState<string | null>(null);
   const [exam, setExam] = useState<string | null>(null);
   const [state, setState] = useState<string | null>(null);
   const [sheet, setSheet] = useState<Sheet>(null);
-  const shown = useMemo(() => (rows ? search(rows, q, type, state, exam) : []), [rows, q, type, state, exam]);
+  useEffect(() => { setType(null); setExam(null); }, [med]); // the other stream's type / exam filters do not apply
+  const shown = useMemo(() => (rows ? search(rows, q, type, state, med ? null : exam) : []), [rows, q, type, state, exam, med]);
+  setBrowseList(shown.map((c) => c.id)); // the end card's "next college" follows this list
   const states = useMemo(() => [...new Set((rows ?? []).map((r) => r.state).filter(Boolean))].sort(), [rows]);
-  const top = useMemo(() => (rows ?? []).filter((r) => typeof r.nirf === "number").sort((a, b) => Number(a.nirf) - Number(b.nirf)), [rows]);
+  // Phase 42c (REQ-1028): the Top rail (colleges with our NIRF rank, as before) follows the 200-list's order; colleges
+  // not in the list come after, by NIRF rank
+  const top = useMemo(() => (rows ?? []).filter((r) => typeof r.nirf === "number")
+    .sort((a, b) => (a.list_pos ?? 1000 + Number(a.nirf)) - (b.list_pos ?? 1000 + Number(b.nirf))), [rows]);
   const filtered = !!(q || type || exam || state);
   const renderRow = useCallback(({ item, index }: { item: IndexRow; index: number }) => <Row c={item} i={index} />, []);
   const anyFilter = !!(type || exam || state);
-  const options: { value: string | null; label: string }[] = sheet === "type" ? [{ value: null, label: "Sab types" }, ...TYPES.map((t) => ({ value: t, label: t }))]
+  const options: { value: string | null; label: string }[] = sheet === "type" ? [{ value: null, label: "Sab types" }, ...(med ? MED_TYPES : TYPES).map((t) => ({ value: t, label: t }))]
     : sheet === "exam" ? [{ value: null, label: "Sab exams" }, ...EXAMS.map((e) => ({ value: e, label: EXAM_LABEL[e] }))]
       : [{ value: null, label: "Sab states" }, ...states.map((s) => ({ value: s, label: s }))];
   const current = sheet === "type" ? type : sheet === "exam" ? exam : state;
@@ -46,7 +58,7 @@ export function CollegesHome() {
   const head = <View style={{ gap: space.xl, paddingBottom: space.md }}>
     {!filtered ? <Rise i={0}><DreamCard /></Rise> : null}
     {!filtered && top.length ? <Rise i={1} style={{ gap: space.md }}>
-      <Eyebrow text="TOP BY NIRF 2025" />
+      <Eyebrow text={med ? "TOP BY NIRF MEDICAL" : "TOP BY NIRF 2025"} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -space.lg }} contentContainerStyle={{ gap: space.md, paddingHorizontal: space.lg }}>
         {top.map((c) => <PressScale key={c.id} testID={`colleges-top-${c.id}`} onPress={() => router.push(`/colleges/${c.id}`)} style={styles.topCard} accessibilityRole="button" accessibilityLabel={`${c.short}, NIRF ${c.nirf}`}>
           <View style={styles.topPhoto}>
@@ -69,7 +81,7 @@ export function CollegesHome() {
       <View style={styles.titleRow}>
         <RoundButton icon="chevronLeft" testID="colleges-back" accessibilityLabel="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))} />
         <View style={{ flex: 1 }}>
-          <T variant="eyebrow" tone="secondary">JEE · ENGINEERING</T>
+          <T variant="eyebrow" tone="secondary" testID="colleges-stream">{med ? "NEET · MEDICAL" : "JEE · ENGINEERING"}</T>
           <T variant="display" testID="colleges-title" style={styles.title}>Colleges</T>
         </View>
       </View>
@@ -80,20 +92,20 @@ export function CollegesHome() {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={styles.chips} contentContainerStyle={styles.chipRow} testID="colleges-filters">
         <Chip testID="colleges-filter-type" label={type ?? "Type"} caret on={!!type} onPress={() => setSheet("type")} />
         <Chip testID="colleges-filter-state" label={state ?? "State"} caret on={!!state} onPress={() => setSheet("state")} />
-        <Chip testID="colleges-filter-exam" label={exam ? EXAM_LABEL[exam] : "Exam"} caret on={!!exam} onPress={() => setSheet("exam")} />
+        {med ? null : <Chip testID="colleges-filter-exam" label={exam ? EXAM_LABEL[exam] : "Exam"} caret on={!!exam} onPress={() => setSheet("exam")} />}
         {anyFilter ? <Chip testID="colleges-filter-clear" label="Clear" icon="close" on={false} onPress={() => { setType(null); setState(null); setExam(null); }} /> : null}
       </ScrollView>
     </View>
-    {error && !rows ? <View style={styles.center}><T tone="secondary" testID="colleges-error">{error}</T><Chip testID="colleges-retry" label="Retry" on onPress={retry} /></View> : null}
-    {!rows && !error ? <ActivityIndicator testID="colleges-loading" style={{ marginTop: space.xl }} color={colors.iconMuted} /> : null}
+    {/* Phase 36c: the glass error panel (same words, same Retry) and a glass skeleton of the list while it loads */}
+    {error && !rows ? <View style={styles.state}><GlassError textTestID="colleges-error" text={error} retry={{ label: "Retry", testID: "colleges-retry", onPress: retry }} /></View> : null}
+    {!rows && !error ? <View style={styles.state}><GlassSkeleton shape="colleges" testID="colleges-loading" /></View> : null}
     {rows ? <FlatList testID="colleges-list" data={shown} keyExtractor={(c) => c.id} renderItem={renderRow} ListHeaderComponent={head}
       initialNumToRender={4} maxToRenderPerBatch={4} updateCellsBatchingPeriod={30} windowSize={7} removeClippedSubviews keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
       contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md, paddingBottom: insets.bottom + space.xl, gap: space.sm }}
-      ListEmptyComponent={<T tone="secondary" testID="colleges-empty">Koi college nahi mila. Naam chhota likho ya filter hatao.</T>} /> : null}
-    <Modal visible={!!sheet} transparent animationType="fade" onRequestClose={() => setSheet(null)}>
-      <Pressable style={[styles.scrim, { backgroundColor: colors.shadow }]} onPress={() => setSheet(null)} testID="colleges-sheet-scrim" />
-      <View testID="colleges-sheet" style={[styles.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + space.lg }]}>
-        <View style={[styles.grab, { backgroundColor: colors.border }]} />
+      ListEmptyComponent={med && !rows.length ? <EmptyState kind="search" testID="colleges-medical-soon-art"><T tone="secondary" testID="colleges-medical-soon" style={{ textAlign: "center" }}>Medical colleges jald aa rahe hain</T></EmptyState>
+        : <EmptyState kind="search" testID="colleges-empty-art"><T tone="secondary" testID="colleges-empty" style={{ textAlign: "center" }}>Koi college nahi mila. Naam chhota likho ya filter hatao.</T></EmptyState>} /> : null}
+    {/* Phase 36c: the shared glass sheet */}
+    <GlassSheet open={!!sheet} onClose={() => setSheet(null)} testID="colleges-sheet" scrimTestID="colleges-sheet-scrim">
         <T variant="title">{sheet === "type" ? "Type" : sheet === "exam" ? "Exam" : "State"}</T>
         <ScrollView style={{ maxHeight: 420 }}>
           {options.map((o) => <Pressable key={o.value ?? "all"} testID={`colleges-${sheet}-${slug(o.value ?? "all")}`} style={[styles.option, { borderBottomColor: colors.hairline }]} onPress={() => choose(o.value)}
@@ -102,8 +114,7 @@ export function CollegesHome() {
             {o.value === current ? <Icon name="check" size={16} color={colors.brandPrimary} /> : null}
           </Pressable>)}
         </ScrollView>
-      </View>
-    </Modal>
+    </GlassSheet>
   </Screen>;
 }
 
@@ -121,6 +132,8 @@ function DreamCard() {
     </View>
   </GlassCard>;
   return <PressScale testID="colleges-dream" onPress={() => router.push(`/colleges/${c.id}`)} style={styles.dream} accessibilityRole="button" accessibilityLabel={`Mera Dream: ${c.short}`}>
+    {/* Phase 36b: the Dream card wears the one story ring as its frame */}
+    <RingFrame testID="colleges-dream-ring" r={radius.xl} fill={colors.surface} slot={{ i: 0, n: 4 }} style={StyleSheet.absoluteFill} inner={styles.dreamInner}>
     <Cover c={c} size="full" mono={56} style={StyleSheet.absoluteFill} />
     <LinearGradient colors={["rgba(6,10,28,0.05)", "rgba(6,10,28,0.15)", "rgba(6,10,28,0.78)"]} style={StyleSheet.absoluteFill} />
     <View style={styles.dreamText}>
@@ -129,6 +142,7 @@ function DreamCard() {
       <T variant="callout" style={styles.onPhotoSoft}>{place(c)}</T>
     </View>
     <View style={styles.open}><T variant="label" style={styles.onPhoto}>Open</T><Icon name="chevronRight" size={14} color="#FFFFFF" /></View>
+    </RingFrame>
   </PressScale>;
 }
 
@@ -142,7 +156,7 @@ const Row = memo(function Row({ c, i }: { c: IndexRow; i: number }) {
     <View style={{ flex: 1, gap: 4 }}>
       <T variant="headline" style={styles.rowName}>{c.short}</T>
       <T variant="caption" tone="secondary">{place(c)}</T>
-      <View style={styles.tags}><Tag label={c.type} />{c.exams.map((e) => <Tag key={e} label={EXAM_LABEL[e]} />)}</View>
+      <View style={styles.tags}><Tag label={c.type} />{c.exams.map((e) => <Tag key={e} label={EXAM_LABEL[e] ?? e.toUpperCase()} />)}</View>
       {!c.has_content ? <T variant="caption" tone="tertiary">Poori jaankari jald aa rahi hai · cut offs ready</T> : null}
     </View>
   </Pressable>;
@@ -152,16 +166,18 @@ const Row = memo(function Row({ c, i }: { c: IndexRow; i: number }) {
 const styles = StyleSheet.create({
   header: { paddingHorizontal: space.lg, gap: space.md },
   titleRow: { flexDirection: "row", alignItems: "center", gap: space.md },
-  title: { fontFamily: fonts.bold, fontSize: 34, lineHeight: 38, letterSpacing: -1.1 },
+  title: { fontFamily: fonts.bold, fontSize: 34, lineHeight: 41, letterSpacing: -1.1 }, // 36c: room for the face (no clipped glyphs)
   search: { height: 48, borderRadius: radius.lg, borderWidth: 1, flexDirection: "row", alignItems: "center", paddingHorizontal: space.md },
   input: { flex: 1, height: 46, fontFamily: fonts.medium, fontSize: 15 },
   chips: { flexGrow: 0, marginHorizontal: -space.lg },
   chipRow: { gap: space.sm, paddingHorizontal: space.lg, alignItems: "center", height: 56 },
   center: { alignItems: "center", gap: space.md, padding: space.xl },
+  state: { paddingHorizontal: space.lg, paddingTop: space.md },
   dreamEmpty: { padding: space.xl, gap: space.lg, overflow: "hidden" },
   medal: { width: 52, height: 52, borderRadius: 26, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   dream: { height: 220, borderRadius: radius.xl, overflow: "hidden", justifyContent: "flex-end" },
   dreamText: { padding: space.lg, gap: 4 },
+  dreamInner: { justifyContent: "flex-end" },
   dreamTag: { flexDirection: "row", alignItems: "center", gap: 6 },
   dreamName: { fontFamily: fonts.bold, fontSize: 30, lineHeight: 34, letterSpacing: -0.9 },
   onPhoto: { color: "#FFFFFF" }, // on the photo scrim, white in both themes
@@ -181,8 +197,5 @@ const styles = StyleSheet.create({
   tags: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   pressed: { transform: [{ scale: 0.98 }] },
   dim: { opacity: 0.75 },
-  scrim: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, opacity: 0.5 },
-  sheet: { position: "absolute", left: 0, right: 0, bottom: 0, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: space.lg, paddingTop: space.sm, gap: space.md },
-  grab: { alignSelf: "center", width: 40, height: 4, borderRadius: 2 },
   option: { minHeight: 48, flexDirection: "row", alignItems: "center", borderBottomWidth: StyleSheet.hairlineWidth },
 });
