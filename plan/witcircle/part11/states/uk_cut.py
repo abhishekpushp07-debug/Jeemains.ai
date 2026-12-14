@@ -42,8 +42,9 @@ ALIAS = [("DOON", "GDMC-DEHRADUN", "MBBS"), ("HALDWANI", "GMC-HALDWANI", "MBBS")
          ("RUDRAPUR", "GMC-RUDRAPUR", "MBBS"), ("HIMALAYAN", "HIMS-JOLLY-GRANT", "MBBS"), ("GURURAMRAI", "SGRRIMHS-DEHRADUN", "MBBS"),
          ("GAUTAMBUDDHA", "GBCM-DEHRADUN", "MBBS"), ("SEEMADENTAL", "SEEMA-DENTAL-RISHIKESH", "BDS"),
          ("UTTARANCHALDENTAL", "UTTARANCHAL-DENTAL-DEHRADUN", "BDS")]
-QUOTA = {"STATEQUOTASEATS": "UK-STATE", "ALLINDIAOPENQUOTASEATS": "UK-OPEN", "NRIQUOTASEATS": "NRI", "NRIQUOTA": "NRI"}
-CAT = re.compile(r"^(UR|OBC|SC|ST|EWS|NRI)(\([A-Z/ ]+\))?$")
+QUOTA = {"STATEQUOTASEATS": "UK-STATE", "ALLINDIAOPENQUOTASEATS": "UK-OPEN", "NRIQUOTASEATS": "NRI", "NRIQUOTA": "NRI",
+         "ALLINDIAQUOTASEATS": "UK-OPEN"}  # 2024's words for the same seats: the same five private colleges, from 2025 "OPEN"
+CAT = re.compile(r"^(UR|OBC|SC|ST|EWS|NRI)(\(NCL\))?(\([A-Z/ ]+\))?$")  # OBC(NCL)(OPEN): every year prints NCL
 MISSING = {(2024, "SSTRAY"): "NEET UG 2024 Special Stray Vacancy Round: manual seat allotment at SGRRIM&HS, Dehradun on "
                              "02-12-2024 (University schedule, UploadDocs/ScheduleSpecialRound.pdf); no allotment list on the "
                              "counselling page or in the Internet Archive"}
@@ -103,6 +104,7 @@ def write(d, now, build, problems, groups, colleges, used, lists):
                      "round": rnd, "round_kind": "seat holders after the round", "main": rnd in MAIN, "college": cid,
                      "course": course, "quota": q, "cat": cat, "rank_kind": "AIR", "open": rs[0]["air"], "close": rs[-1]["air"],
                      "held": len(rs), "retained": sum(1 for r in rs if r["remark"].startswith("Previous admitted seat retained")),
+                     "printed_quota": dict(collections.Counter(r["quota"] for r in rs)),
                      "src": {"doc": g["doc"], "page_of_close": rs[-1]["page"], "state_rank_of_close": rs[-1]["srank"],
                              "rank_of_close": rs[-1]["air"]}})
     for i in range(0, len(docs), 1000):

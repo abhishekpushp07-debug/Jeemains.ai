@@ -44,7 +44,7 @@ def key(name):
 
 
 def quota(dom):
-    return {"YES": "MP-DOMICILE", "NO": "NON-DOMICILE"}.get(dom.upper())
+    return {"YES": "MP-DOMICILE", "NO": "NON-DOMICILE", "Y": "MP-DOMICILE", "N": "NON-DOMICILE"}.get(dom.upper())  # 2024 / 2025 tables: Y / N
 
 
 def rows_of(_id):
@@ -84,7 +84,10 @@ def main():
         if rnd.endswith("-FIRST"):
             continue
         for r in rows:
-            q = quota(r["dom"])
+            if r.get("status") == "NOT ALLOTTED" or r["inst"].upper() == "NOT ALLOTTED":
+                continue  # a candidate listed with no seat (Round 1 lists every candidate; later rounds print the status)
+            q = "MP-DOMICILE" if "/SN/" in r["acat"] else quota(r["dom"])  # SN seats: DME's tables count every holder
+            # under domicile YES (a few holders print "NO": eligible without domicile); the candidate's own is kept
             c = code.get(key(r["inst"]))
             if not (q and c and r["air"] and r["acat"] and r["course"] in ("MBBS", "BDS")):
                 problems.append(f"{_id} sl {r['sno']}: domicile {r['dom']!r} / code for {r['inst']!r} / AIR / category / course missing")
@@ -95,29 +98,60 @@ def main():
             col["courses"].add(r["course"])
             col["years"].add(year)
             col["type"][r["itype"].upper()] += 1
-            g = groups.setdefault((year, rnd, cid, r["course"], q, r["acat"]), {"rows": [], "doc": _id})
+            g = groups.setdefault((year, rnd, cid, r["course"], q, r["acat"]), {"rows": [], "doc": _id, "dom": collections.Counter()})
             g["rows"].append(r)
-    third = {"same": 0, "differ": [], "only_table": [], "only_list": []}
+            g["dom"][r["dom"]] += 1
+    # DME's opening / closing tables count a round's holders one of two ways (read from the tables themselves): "split"
+    # (2025 MOP UP): every holder, a group printed twice where its holders differ in "need to report" (YES: fresh or
+    # upgraded seats; NO: seats kept from the round before); "new" (2024 R2, 2026 R2 / MOP UP: the 2026 tables print
+    # NEED_TO_REPORT_STATUS = YES): the round's new seats only, groups of kept seats alone not printed. Round 1 lists all
+    # holders (no status). Each table is held to the one way that fits it best; every group must fit that way.
+    def stats(rs):
+        airs = sorted(r["air"] for r in rs)
+        return (airs[0], airs[-1], len(airs))
+    third = {"same": 0, "ways": {}, "differ": [], "only_table": [], "only_list": []}
     for (year, rnd), (_id, rows) in tables.items():
         if rnd.endswith("-FIRST"):
             continue
-        seen = set()
+        printed = collections.defaultdict(list)
         for t in rows:
-            k = (year, rnd, f"MP:{t['code']}", t["course"], quota(t["dom"]), t["acat"])
-            seen.add(k)
-            g = groups.get(k)
-            if not g:
-                third["only_table"].append(list(k))
-                continue
-            airs = sorted(r["air"] for r in g["rows"])
-            if (airs[0], airs[-1], len(airs)) == (t["open"], t["close"], t["n"]):
-                third["same"] += 1
-            else:
-                third["differ"].append([list(k), [airs[0], airs[-1], len(airs)], [t["open"], t["close"], t["n"]]])
-        third["only_list"] += [list(k) for k in groups if k[:2] == (year, rnd) and k not in seen]
+            printed[(year, rnd, f"MP:{t['code']}", t["course"], quota(t["dom"]), t["acat"])].append((t["open"], t["close"], t["n"]))
+        mine = {k: g for k, g in groups.items() if k[:2] == (year, rnd)}
+        tried = {}
+        for way in ("split", "new"):
+            bad, only_t, only_l, same = [], [], [], 0
+            for k, g in mine.items():
+                parts = {x: [r for r in g["rows"] if r["report"] == x] for x in {r["report"] for r in g["rows"]}}
+                if way == "split" or "" in parts:
+                    want = sorted(stats(v) for v in parts.values())
+                else:
+                    want = [stats(parts["YES"])] if "YES" in parts else []
+                ts = sorted(printed.get(k, []))
+                if not want and not ts:
+                    continue  # kept seats only: not printed by a "new" table
+                if not ts:
+                    only_l.append(list(k))
+                elif ts == want:
+                    same += 1
+                else:
+                    bad.append([list(k), [stats(g["rows"])] + [stats(v) for v in parts.values()], ts])
+            only_t = [list(k) for k in printed if k not in mine]
+            tried[way] = (len(bad) + len(only_t) + len(only_l), same, bad, only_t, only_l)
+        way = min(tried, key=lambda w: tried[w][0])
+        n, same, bad, only_t, only_l = tried[way]
+        third["ways"][f"{year} {rnd}"] = way
+        third["same"] += same
+        third["differ"] += bad
+        third["only_table"] += only_t
+        third["only_list"] += only_l
     for k in ("differ", "only_table", "only_list"):
         if third[k]:
             problems.append(f"third look: {len(third[k])} groups {k.replace('_', ' ')}: {third[k][:2]}")
+    if "dry" in sys.argv:  # checks only, nothing written
+        print(problems[:6], {k: (v if isinstance(v, (int, dict)) else len(v)) for k, v in third.items()})
+        for k in ("differ", "only_table", "only_list"):
+            print(k, third[k][:6])
+        return
     write(d, now, build, problems, groups, colleges, used, lists, third)
 
 
@@ -129,6 +163,7 @@ def write(d, now, build, problems, groups, colleges, used, lists, third):
                      "round": rnd, "round_kind": "allotments", "main": rnd in MAIN, "college": cid, "course": course,
                      "quota": q, "cat": cat, "rank_kind": "AIR", "open": rs[0]["air"], "close": rs[-1]["air"], "held": len(rs),
                      "review": REVIEW, "status": dict(collections.Counter(r.get("status") or "(not printed)" for r in rs)),
+                     **({"candidate_domicile": dict(g["dom"])} if len(g["dom"]) > 1 or q != quota(next(iter(g["dom"]))) else {}),
                      "src": {"doc": g["doc"], "page_of_close": rs[-1]["page"], "sno_of_close": rs[-1]["sno"],
                              "rank_of_close": rs[-1]["air"]}})
     for i in range(0, len(docs), 1000):
@@ -151,7 +186,8 @@ def write(d, now, build, problems, groups, colleges, used, lists, third):
             "source": {"name": "DME MP UG counselling boards", "url": "https://dme.mponline.gov.in/Portal/Services/DMEMP/DMEUG/Profile/Instructions.aspx?tab=tab6"}}, stamp)
     checks = {"lists_used": used, "rounds": rounds, "cutoffs": len(docs), "colleges": len(colleges),
               "rows": sum(len(g["rows"]) for g in groups.values()),
-              "third_look": {"same": third["same"], "differ": len(third["differ"]), "only_table": len(third["only_table"]),
+              "third_look": {"same": third["same"], "ways": third["ways"], "differ": len(third["differ"]),
+                             "only_table": len(third["only_table"]),
                              "only_list": len(third["only_list"]), "examples": third["differ"][:5]},
               "rank_basis": "NEET AIR as printed", "college_years": {cid: sorted(c["years"]) for cid, c in colleges.items()}}
     d.wc_college_builds.insert_one({"_id": build, "authority": AUTH, "at": stamp, "years": years, "gaps": gaps,

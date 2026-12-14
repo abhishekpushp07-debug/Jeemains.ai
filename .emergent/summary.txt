@@ -1,134 +1,234 @@
-<analysis>**original_problem_statement**: 
-The user wants to enhance the JEELIVE.AI Expo/React Native app and FastAPI backend. The primary requests are:
-1. Revamp the Student Choice screens with specific colors (dark-red/maroon hero cards like the result page, glossy subject tabs).
-2. Generate a Website Handover Pack (Feature Book Version 3) containing a Misfire checklist, Rapid Fire browser notes, and cross-platform shared account requirements (users must be able to log in to the website if they signed up on the app, and vice versa).
-3. Do NOT make any changes to the actual Rapid Fire application code during this phase. 
-4. Provide a detailed handoff for the next agent and defer the deployment to the next session.
+<analysis>**original_problem_statement**: Continue Witcircle NEET counselling-data ingestion for 2024-2026 MBBS/BDS across MCC and 36 states/UTs. Do not disturb existing JEE data or users. Do not delete anything from the database. The 5 NEET Rank tools (Cut Off, Target Marks, College World, College Compare, Dream College) must remain locked until ALL 36 states and MCC are completely ingested (Saare 36 states ke baad, ek saath). 
+**CRITICAL NEW REQUIREMENT**: In the final message, the user explicitly requested to pivot the data extraction strategy: include that Claude sonnet 5.5 is to be used to read the data and bring the data from the internet.
 
-**User's preferred language**: Hindi/Hinglish
-*(INSTRUCT: Next agent MUST respond in the user's preferred language (Hindi/Hinglish) only.)*
+**User's preferred language**: English (INSTRUCT next agent to respond in English only)
 
-**what currently exists?** 
-A full-stack mobile application (Expo/React Native) with a FastAPI backend and MongoDB. It includes features for students like Student Choice, Matched (mock papers), Misfire (incorrect/skipped question tracking), and Rapid Fire. There is also a Python-based documentation generation system that creates a feature book (PDF/ZIP) for the website development team.
+**what currently exists?**: A massive, localized Python-based data ingestion pipeline in  that uses usage: pymupdf [-h]
+               {show,clean,join,extract,embed-info,embed-add,embed-del,embed-upd,embed-extract,embed-copy,gettext,internal}
+               ...
 
-**Last working item**: 
-- Last item agent was working: Finalizing the handoff documentation (), building Version 3 of the Feature Book (generating PDF/ZIP), and running a deployment readiness check. The user explicitly requested to pause, fork the session, and deploy in the next iteration.
-- Status: FINISHED (Deployment pending in next fork)
-- Agent Testing Done: Y
-- Which testing method agent to use?: Both (Frontend testing agent was used, plus manual Python screenshot scripts and Deployment Agent health check).
+------------------------- Basic PyMuPDF Functions -------------------------
+
+options:
+  -h, --help            show this help message and exit
+
+Subcommands:
+  {show,clean,join,extract,embed-info,embed-add,embed-del,embed-upd,embed-extract,embed-copy,gettext,internal}
+                        Enter 'command -h' for subcommand specific help and usage: pdfplumber [-h] [--structure | --structure-text]
+                  [--format {csv,json,text}] [--types TYPES [TYPES ...]]
+                  [--include-attrs INCLUDE_ATTRS [INCLUDE_ATTRS ...]]
+                  [--exclude-attrs EXCLUDE_ATTRS [EXCLUDE_ATTRS ...]]
+                  [--laparams LAPARAMS] [--precision PRECISION]
+                  [--pages PAGES [PAGES ...]] [--indent INDENT]
+                  [infile]
+
+positional arguments:
+  infile
+
+options:
+  -h, --help            show this help message and exit
+  --structure           Write the structure tree as JSON. All other arguments
+                        except --pages, --laparams, and --indent will be
+                        ignored
+  --structure-text      Write the structure tree as JSON including text
+                        contents. All other arguments except --pages,
+                        --laparams, and --indent will be ignored
+  --format {csv,json,text}
+  --types TYPES [TYPES ...]
+  --include-attrs INCLUDE_ATTRS [INCLUDE_ATTRS ...]
+                        Include *only* these object attributes in output.
+  --exclude-attrs EXCLUDE_ATTRS [EXCLUDE_ATTRS ...]
+                        Exclude these object attributes from output.
+  --laparams LAPARAMS
+  --precision PRECISION
+  --pages PAGES [PAGES ...]
+  --indent INDENT       Indent level for JSON pretty-printing. to read official state PDFs. West Bengal Type3 font decoding was custom-built. While local fixes were made for Punjab and AP parsing logic, the user has now mandated using  for reading the data. The frontend has the Rank tools but they are gated behind a SOON flag. The app has recently been deployed to production.
+
+**Last working item**:
+- Last item agent was working: Investigating Andhra Pradesh () R2 row count mismatch and preparing a handoff guide incorporating the user's new mandate to use Claude 3.5 Sonnet for data extraction.
+- Status: IN PROGRESS
+- Agent Testing Done: Y (Ran script tests to verify regex/bbox fixes for PB and AP)
+- Which testing method agent to use?:  or direct script execution for backend ingestion scripts.
 - User Testing Done: N
 
-**All Pending/In progress Issue list**: 
-Issue 1: Text truncation on 320px width screens in Student Choice title.
-- Attempted fixes: Agent updated the Student Choice UI and ran the testing agent. The testing agent reported 64/64 checks passed, but noted 1 minor cut-text defect at 320px width that existed previously.
-- Next debug checklist: Check  or related header components for text scaling, flex wrapping, or font sizes on small screens.
-- Why fix this issue and what will be achieved with the fix?: Ensures UI is perfectly readable on smaller devices (like iPhone SE).
-- Status: NOT STARTED
-- Is recurring issue?: N
-- Should Test frontend/backend/both after fix?: Frontend
-- Blocked on other issue: None
+**All Pending/In progress Issue list**:
+Issue 1: Pivot data extraction to use Claude 3.5 Sonnet (P0)
+Issue 2: Andhra Pradesh (AP) R2 row mismatch (P1)
+Issue 3: Punjab full rerun and validation (P1)
+Issue 4: Inaccessible state websites (P2)
 
-**In progress Task List**: 
-Task 1: Deploy the application
-- Where to resume: The user explicitly stated: I will deploy later on with a new agent. The app is ready; run the deployment process.
-- What will be achieved with this?: Pushes the Student Choice UI updates and new feature book assets to production.
-- Status: NOT STARTED
-- Should Test frontend/backend/both after fix?: Frontend/Backend (Smoke test after deployment)
-- Blocked on something: None
+Issues Detail:
+- Issue 1: Pivot data extraction to use Claude 3.5 Sonnet
+  - Attempted fixes: Agent previously relied solely on local PyMuPDF/PdfPlumber logic to save AI credits, but user explicitly commanded to use Claude.
+  - Next debug checklist: Load  skill. Review . Modify ingestion scripts (or create new ones) to pass PDF pages/images to  via the Emergent Universal Key to extract tabular data for failing or remaining states.
+  - Why fix this issue and what will be achieved with the fix?: Fulfills direct user request and will likely resolve complex table extraction issues (like AP's double counting or Odisha's varying headers) faster than writing manual regex/geometry logic.
+  - Status: NOT STARTED
+  - Is recurring issue?: N
+  - Should Test frontend/backend/both after fix?: backend
+  - Blocked on other issue: N/A
+
+- Issue 2: Andhra Pradesh (AP) R2 row mismatch
+  - Attempted fixes: Investigated  where Read A yielded 3659 rows and Read B yielded 3649 rows. Found discrepancies around page 107.
+  - Next debug checklist: . Use the newly requested Claude model to parse these problematic pages or fix the local dual-read logic.
+  - Why fix this issue and what will be achieved with the fix?: Required for clean AP build.
+  - Status: IN PROGRESS
+  - Is recurring issue?: Y (Data dirtyness)
+  - Should Test frontend/backend/both after fix?: backend
+  - Blocked on other issue: Issue 1
+
+- Issue 3: Punjab full rerun and validation
+  - Attempted fixes: Fixed the rotated last-page extraction logic (now successfully grabs the 163 rows).
+  - Next debug checklist: . Run the full  pipeline to ensure R2-FIRST matches entirely, then complete the Punjab build.
+  - Why fix this issue and what will be achieved with the fix?: Completes Punjab data ingestion.
+  - Status: TESTING PENDING
+  - Is recurring issue?: N
+  - Should Test frontend/backend/both after fix?: backend
+  - Blocked on other issue: N/A
+
+- Issue 4: Inaccessible state websites
+  - Attempted fixes: Tried accessing Gujarat, Karnataka, Assam, and J&K but official files/sites were failing or returning HTML masquerading as PDFs.
+  - Next debug checklist: Re-verify access or check Internet Archive.
+  - Status: BLOCKED
+  - Is recurring issue?: Y
+  - Should Test frontend/backend/both after fix?: backend
+
+**In progress Task List**:
+Task 1: Complete MCC and MP long-running pipelines (P1)
+
+Task Detail:
+- Task 1: Complete MCC and MP long-running pipelines
+  - Where to resume: Check background process logs (, MCC  output). 
+  - What will be achieved with this?: Progress towards the 36-state goal.
+  - Status: IN PROGRESS
+  - Should Test frontend/backend/both after fix?: backend
+  - Blocked on something: Waiting for process completion.
 
 **Upcoming and Future Tasks**:
-- **Task 1 (P0)**: Shared Account Authentication Validation. Verify and implement the cross-platform unified login/signup mechanism between the app and the canonical website (shared  and session handling) as specified in . *Note: Any auth code changes require calling  first.*
-- **Task 2 (P1)**: Rapid Fire Browser App Update. Add the Misfires tab to the web arena export (deferred from this phase). 
-- **Task 3 (P2)**: Student Choice Mixed-Question Papers. Implementation of the deferred mixed-question contract (max 75 questions, +4/-1 scoring).
+Upcoming Tasks:
+- Achieve combined release criterion (P0): Once ALL 36 states and MCC are successfully built and marked , unlock the 5 NEET Rank tools on the frontend.
+- Random Audits (P1): Perform 50 random numbers per round audit for ingested data as per PRD.
+
+Future Tasks:
+- neetlive.ai Phase 2 integration (P2)
+- AITS Mock-to-Rank implementation (P2)
+- Image coverage work (P2): Biology images, aim for 50% denominator.
 
 **Completed work in this session**:
-- Created planning guide () and handoff guide (). (DONE)
-- Student Choice UI revamp: added glossy tabs and maroon hero cards (, , ). (DONE)
-- Feature Book Version 3 generation: created , ,  and compiled PDF/ZIP using . (DONE)
-- Pre-deployment readiness check (No blockers found). (DONE)
+- Fixed  to correctly extract the final table row on a 90-degree rotated page.
+- Fixed  seat tag parser to correctly handle all / variants, yielding a clean R3-FIRST read.
+- Created  per user request.
 
 **Earlier issues found/mentioned but not fixed**:
-Issue 1: 
-- Debug checklist:  320px title clipping (mentioned above).
-- Why to solve this issue and what will be achieved with this?: UI Polish.
-- Should Test frontend/backend/both after fix: Frontend
-- Is recurring issue?: N
+- Issue 1: Missing historical rounds
+  - Debug checklist: Locate PDFs for CG 2026 SSTRAY5, Bihar 2026 SSTRAY-2, Haryana 2024 SSTRAY2-BDS, Jharkhand 2024 R2.
+  - Why to solve this issue and what will be achieved with this?: Complete data coverage.
+  - Should Test frontend/backend/both after fix: backend
+  - Is recurring issue?: N
 
 **Known issue recurrence from previous fork**:
-- Issue recurrence in previous fork: None
+- Issue recurrence in previous fork: None explicitly defined as an agent loop, but PDF tabular extraction has been a persistent manual struggle, prompting the user's instruction to switch to LLM.
 - Recurrence count: 0
-- Status: RESOLVED
+- Status: NOT STARTED
 
 **Code Architecture**:
-- : Expo Router file-based frontend routes.
-- : Reusable React Native components, UI theme (), and API utilities.
-- : FastAPI application (), proxy routing, session handling.
-- : Markdown files, JSON examples, and Python scripts () to generate PDF/ZIP handover docs.
-- : Planning documents, agent handoffs, and test credentials.
+- Frontend: Expo / React Native ()
+- Backend: FastAPI ()
+- Database: MongoDB ( collections)
+- Scripts: 
 
 **Key Technical Concepts**:
-- Frontend: Expo, React Native, Expo Router.
-- Backend: FastAPI, PyMongo (AsyncMongoClient).
-- Database: MongoDB.
-- System Rules: Frontend uses existing upload abstraction and safe areas. Backend runs on 0.0.0.0:8001 with  prefix.
+Expo mobile, FastAPI, MongoDB, usage: pymupdf [-h]
+               {show,clean,join,extract,embed-info,embed-add,embed-del,embed-upd,embed-extract,embed-copy,gettext,internal}
+               ...
+
+------------------------- Basic PyMuPDF Functions -------------------------
+
+options:
+  -h, --help            show this help message and exit
+
+Subcommands:
+  {show,clean,join,extract,embed-info,embed-add,embed-del,embed-upd,embed-extract,embed-copy,gettext,internal}
+                        Enter 'command -h' for subcommand specific help (PyMuPDF), usage: pdfplumber [-h] [--structure | --structure-text]
+                  [--format {csv,json,text}] [--types TYPES [TYPES ...]]
+                  [--include-attrs INCLUDE_ATTRS [INCLUDE_ATTRS ...]]
+                  [--exclude-attrs EXCLUDE_ATTRS [EXCLUDE_ATTRS ...]]
+                  [--laparams LAPARAMS] [--precision PRECISION]
+                  [--pages PAGES [PAGES ...]] [--indent INDENT]
+                  [infile]
+
+positional arguments:
+  infile
+
+options:
+  -h, --help            show this help message and exit
+  --structure           Write the structure tree as JSON. All other arguments
+                        except --pages, --laparams, and --indent will be
+                        ignored
+  --structure-text      Write the structure tree as JSON including text
+                        contents. All other arguments except --pages,
+                        --laparams, and --indent will be ignored
+  --format {csv,json,text}
+  --types TYPES [TYPES ...]
+  --include-attrs INCLUDE_ATTRS [INCLUDE_ATTRS ...]
+                        Include *only* these object attributes in output.
+  --exclude-attrs EXCLUDE_ATTRS [EXCLUDE_ATTRS ...]
+                        Exclude these object attributes from output.
+  --laparams LAPARAMS
+  --precision PRECISION
+  --pages PAGES [PAGES ...]
+  --indent INDENT       Indent level for JSON pretty-printing., Anthropic  via Emergent  skill.
 
 **key DB schema**:
-- : {id, subject, chapter, prompt, options, answer, explanation}
-- : {id, type, status, players, card_ids, current_index, start_at}
-- : {uid, xp, coins, streak, badges, inventory, equipped}
-- : {sid, uid, cookies} (Session coordination)
+- wc_college_builds: {authority, ok, gaps, at}
+- wc_college_docs: {doc_id, fingerprint, history}
 
 **changes in tech stack**:
-- None
+- **CRITICAL**: User has mandated the use of  to read and extract data from the PDFs/internet instead of solely relying on the existing Python geometry/regex scripts. Load the  skill to implement this.
 
 **All files of reference**:
-- , , ,  (Updated Student Choice UI)
--  (New visual layer for Student Choice)
--  (Theme token usage for maroon/gloss)
--  (Content for Website Handover Book)
--  (Generates the Handover Book)
--  (Detailed agent-to-agent notes written in Hindi/Hinglish)
+1.  (Updated)
+2.  (Updated)
+3.  (Created)
+4.  (Updated)
+5.  (Updated)
+6.  (Referenced for  proxy)
 
 **Areas that need refactoring**:
-- None identified in this session.
+- The state ingestion scripts () will need significant refactoring to incorporate  for data extraction as requested.
 
 **key api endpoints**:
--  (Mock papers)
-- ,  (Canonical auth paths)
--  (App proxy to canonical API)
+- 
+- 
 
 **Critical Info for New Agent**:
-- **Do NOT modify Rapid Fire application code** (as per explicit user instruction for this phase).
-- **Authentication**: If you need to make changes to cross-platform login/signup logic, you MUST call  BEFORE writing auth code.
-- **Language**: User communicates in Hindi/Hinglish. Read  to get the context in the user's native tone.
-- **Deployment**: The user specifically paused to fork and asked to deploy in the *new* agent's session. Start by addressing deployment or checking if the user wants to deploy immediately.
+1. **NO DATA DELETION**: Never delete data from the database. No expiry.
+2. **GATE CONDITION**: Do NOT unlock the 5 NEET Rank tools on the frontend until MCC and *all 36 states* are fully ingested and validated.
+3. **CLAUDE INTEGRATION**: You MUST load the  skill and figure out how to utilize  for reading the counselling data, as this was the user's explicit final instruction.
+4. **DEPLOYMENT AWARENESS**: The user has deployed the app to production (). If the user reports UI/App issues, ALWAYS clarify if they are seeing it on the *preview* or in *production*. Use  if it's a production issue.
 
 **documents and test reports created in this job**:
 - 
-- 
-- 
-- 
-- 
 
 **Last 10 User Messages and any pending HUMAN messages**:
-1. *User*: Asked to run Deployment Agent and check readiness. -> *Done*
-2. *User*: Indicated they want to deploy later with a new agent. Requested a detailed handoff for the fork, emphasizing not to miss what was being worked on. -> *Done (Generated HANDOFF_NEXT_AGENT.md and finished)*
+1. User provided system notification about App Deployment to production. User requested a handoff guide and explicitly stated: include that Claude sonnet 5.5 is to be used to read the data and bring the data from the internet. (COMPLETED creation of handoff doc, PENDING actual code transition to Claude).
+2. User asked if AI credits were being used to fetch data or if free data was being used. (COMPLETED - Agent clarified it was using free PDF parsing without AI).
+3. User said Hi (COMPLETED).
 
 **Project Health Check**:
-- Broken: None (Deployment Agent gave a WARN for some minor config, but flagged No BLOCKERS).
-- Mocked: None
+Broken (Ingestion pipeline scripts still failing on edge cases, waiting for transition to LLM extraction).
 
 **3rd Party Integrations**:
-- N/A (None modified. Any Auth changes require Integration Expert).
+- Emergent Object Storage — uses Emergent LLM Key
+- AI Data Extraction () — uses Emergent LLM Key (To be implemented)
 
 **Testing status**:
-- Testing agent used after significant changes: YES
+- Testing agent used after significant changes: NO
 - Troubleshoot agent used after agent stuck in loop: NO
-- Test files created: , 
-- Known regressions: None (Only pre-existing minor 320px text cutoff).
+- Test files created: None
+- Known regressions: None
 
 **Credentials to test flow**:
-Check  (Do not expose values in chat).
+Check  (DO NOT EXPOSE).
 
 **What agent forgot to execute**:
-Nothing was forgotten; the agent explicitly paused the deployment per the user's request to handle it in the next fork.</analysis>
+The agent created the handoff documentation mentioning Claude but did not actually start writing or modifying any scripts to implement  extraction before finishing the task. The next agent must prioritize this transition.</analysis>

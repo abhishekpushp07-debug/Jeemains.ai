@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
 from docs import db  # noqa: E402
 from states_register import keep  # noqa: E402
+from readhelp import mu_find, plumb  # noqa: E402
 
 OUT = Path(__file__).parent / "data" / "pb"
 CACHE = OUT / "pdf"
@@ -62,7 +63,7 @@ CUTOFF = ("pb_2024_2025_CUTOFF", 2025, "Cut off of session 2024 and 2025 of MBBS
 ROLE = [(r"^(state)?meritno$|^mno$", "mno"), (r"^neetrank$", "air"),
         (r"^joinedcolleg", "jinst"), (r"^joinedcourse", "jcourse"), (r"^joinedquota", "jquota"), (r"^joinedcateg", "jcat"),
         (r"^allot+edcolleg|^collegename$", "inst"), (r"^allot+edcourse|^course$", "course"), (r"^allot+edquota", "quota"),
-        (r"^allot+edcateg", "acat"), (r"^status$", "status"), (r"rollno$", "roll"),
+        (r"^allot+edcateg", "acat"), (r"^status$", "status"), (r"rollno$|^neetrollnocandidat", "roll"),
         (r"regdno|regnno|name$|^gender$", None)]
 FIELDS = ["mno", "air", "inst", "course", "quota", "acat", "jinst", "jcourse", "jquota", "jcat", "status", "roll"]
 
@@ -109,6 +110,11 @@ def read(tables_of, n_pages):
                         r[f] = c
                 for f in ("course", "jcourse"):
                     r[f] = r[f].replace(" ", "").rstrip(".") + ("." if r[f] else "")
+                # Round 1 page 7: PyMuPDF's finder joins "NEET Roll No" and "Candidate's Name" into one column; the
+                # roll no. is that cell's 10-digit number, before the name or after it when the name wraps ("AJAYDEEP
+                # SINGH\n3805102403") (only matched in memory, never stored)
+                m = re.search(r"(?<!\d)\d{10}(?!\d)", r["roll"])
+                r["roll"] = m.group(0) if m else ""
                 for f in ("mno", "air"):
                     if re.fullmatch(r"\d+", r[f]):
                         r[f] = int(r[f])
@@ -126,7 +132,8 @@ def tables_a(page):
     """Read A's tables: PyMuPDF's finder, plus any ruled grid it left out (the last page of the 12.09 Round 2 list
     draws one candidate as a one-row table of its own, below a court note; the finder skips it). Such a grid's cells
     are read straight off the page: its lines give the cells, PyMuPDF the text in each."""
-    found = sorted(page.find_tables().tables, key=lambda t: t.bbox[1])
+    found = sorted(mu_find(page), key=lambda t: t.bbox[1])  # ruled lines first: the layout model rebuilt 3rd-round
+    # rows from words, one row per text line (a wrapped college name split over three rows)
     out = [t.extract() for t in found]
     boxes = [pymupdf.Rect(t.bbox) + (-2, -2, 2, 2) for t in found]
     rs = [d["rect"] * page.rotation_matrix for d in page.get_drawings()]
@@ -134,6 +141,8 @@ def tables_a(page):
     vs = [r for r in rs if r.width < 2 and r.height > 5]
     ys = sorted({round((r.y0 + r.y1) / 2) for r in rs if r.height < 2 and r.width > 5})
     for y0, y1 in zip(ys, ys[1:]):
+        if any(b.y0 <= (y0 + y1) / 2 <= b.y1 for b in boxes):  # a row of a grid the finder did find (15.09 Round 2, last page)
+            continue
         xs = sorted({round((r.x0 + r.x1) / 2, 1) for r in vs if r.y0 <= y0 + 2 and r.y1 >= y1 - 2})
         if len(xs) > 3:
             out.append([[page.get_textbox(pymupdf.Rect(a, y0, b, y1) * page.derotation_matrix)
@@ -214,7 +223,7 @@ def main():
         a, odd_a = read(lambda i: tables_a(doc[i]), len(doc))
         with pdfplumber.open(CACHE / re.sub(r"[^A-Za-z0-9.]+", "_", name)) as pl:
             # overprinted ("bold") letters are drawn twice on some lists: pdfplumber would read "BB..DD..SS."
-            b, odd_b = read(lambda i: pl.pages[i].dedupe_chars().extract_tables(), len(pl.pages))
+            b, odd_b = read(lambda i: plumb(pl, i, lambda p: p.dedupe_chars().extract_tables()), len(pl.pages))
         same = a == b and len(a) > 0 and not odd_a and not odd_b
         diff = json.loads(json.dumps([(x, y) for x, y in zip(a, b) if x != y][:5]))  # as read, before any rank is filled in
         own = checks(a)
@@ -226,8 +235,11 @@ def main():
             elif merit and r["air"] is None and r["acat"] == "NRI":
                 r["air"] = nri_of.get(r["roll"])
                 r["air_from"] = "NRI merit list 15.08.2026"
-        if merit and any(r["air"] is None for r in a):
-            own.append(f"{sum(1 for r in a if r['air'] is None)} merit nos. / NRI roll nos. not on the merit lists")
+        if merit and any(r["air"] is None and r["mno"] for r in a):
+            own.append(f"{sum(1 for r in a if r['air'] is None and r['mno'])} merit nos. not on the merit list")
+        # an NRI roll no. on none of the published NRI merit lists (13.08, revised 15.08, 2nd round's): no rank to use;
+        # the row is kept, pb_cut.py leaves it out of the cut-offs and counts it
+        unranked = sum(1 for r in a if r["air"] is None and not r["mno"]) if merit else 0
         for r in a + b:
             r.pop("roll", None)  # matched in memory only
         with gzip.open(OUT / f"{_id}.jsonl.gz", "wt") as f:
@@ -236,8 +248,8 @@ def main():
         s = {"doc": _id, "year": year, "round": rnd, "title": title, "url": B + name, "pages": len(doc), "rows": len(a),
              "rows_b": len(b), "reads_agree": same, "checks": own, "odd_a": odd_a[:10], "odd_b": odd_b[:10],
              "n_odd": [len(odd_a), len(odd_b)], "diff": diff,
-             **({"merit_list_rows": len(air_of)} if merit else {})}
-        summary = [x for x in summary if x["doc"] != _id] + [s]
+             **({"merit_list_rows": len(air_of), "nri_without_rank": unranked} if merit else {})}
+        summary = [x for x in (json.loads(sf.read_text()) if sf.exists() else []) if x["doc"] != _id] + [s]  # re-read: parallel runs
         sf.write_text(json.dumps(summary, indent=1))
         print(_id, len(doc), "pages", len(a), "rows", "agree" if same else f"DIFFER (b {len(b)}, odd {len(odd_a)}/{len(odd_b)})",
               own or "", flush=True)

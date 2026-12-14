@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
 from docs import db  # noqa: E402
 from states_register import keep  # noqa: E402
+from readhelp import plumb  # noqa: E402
 
 OUT = Path(__file__).parent / "data" / "mp"
 CACHE = OUT / "pdf"
@@ -66,14 +67,16 @@ LISTS = [
     ("mp_2026_MOPUP_OC", 2026, "MOPUP", "oc", "2026/Display Mopup Round Allotment Opening Closing_55.pdf"),
 ]
 ROLE = {
-    "list": [(r"^s\.?no$", "sno"), (r"roll(no|number)$", None), (r"^candidatename$", None), (r"airank$", "air"), (r"aiscore$", "score"),
+    "list": [(r"^s\.?no$", "sno"), (r"roll(no|number)$", None), (r"^neet.*rol", None), (r"^candidatename$", None),
+             (r"airank$", "air"), (r"aiscore$", "score"),  # "^neet.*rol": 2026 Mop-up's two-line roll no. heading,
+             # its lines' letters interleaved by read A ("NEET NU UG M-20 B2 E6 ROL")
              (r"^commonrank$", "crank"), (r"^mpstaterank$", "srank"), (r"^mpdomicile$", "dom"), (r"^eligiblecategory$", "ccat"),
              (r"^allot+edinstitutetype$", "itype"), (r"^allot+edcourse$", "course"), (r"^allot+edcollege$", "inst"),
              (r"^allot+edcategory(class)?$", "acat"), (r"^status$", "status"), (r"^needtoreport", "report")],
     "oc": [(r"^instcode$", "code"), (r"^insttype$", "itype"), (r"^instname$", "inst"), (r"^course$", "course"),
            (r"^openingairank$", "open"), (r"^closingairank$", "close"), (r"^openingneetaiscore$", "open_score"),
            (r"^closingneetaiscore$", "close_score"), (r"^allot+edcategory(class)?$", "acat"), (r"^totalallot+ed$", "n"),
-           (r"^mpdomicilestatus$", "dom")],
+           (r"^mpdomicilestatus$", "dom"), (r"^needtoreport", "report")],  # 2026 R2 / MOP UP: "Need to report status"
 }
 NEED = {"list": ("air", "inst"), "oc": ("close", "inst")}
 INTS = {"list": ("sno", "air", "score", "crank", "srank"), "oc": ("code", "open", "close", "open_score", "close_score", "n")}
@@ -95,8 +98,11 @@ def header(row, kind):
 
 
 def read(tables_of, n_pages, kind):
+    """-> rows, odd, spilled. spilled: cells after the candidate's name that also carry the end of a long name, printed
+    past its column and clipped from view (2025 R1: 'JAYVARDHAN SINGH RATHOR' | 'E 5494'): only capital letters and
+    spaces besides the digits; the letters are dropped, the digits kept in order, and counted."""
     fields = [f for _, f in ROLE[kind] if f]
-    rows, odd, fs = [], [], None
+    rows, odd, fs, spilled = [], [], None, 0
     for pno in range(n_pages):
         for t in tables_of(pno):
             for raw in t:
@@ -117,6 +123,10 @@ def read(tables_of, n_pages, kind):
                 for f, c in zip(fs, cs):
                     if f in r:
                         r[f] = c
+                for f in ("air", "score"):
+                    if f in r and re.search(r"\d", r[f]) and re.fullmatch(r"[A-Z\d ]+", r[f]) and not r[f].isdigit():
+                        r[f] = re.sub(r"[A-Z ]", "", r[f])
+                        spilled += 1
                 for f in INTS[kind]:
                     if f not in r:
                         continue
@@ -127,7 +137,7 @@ def read(tables_of, n_pages, kind):
                         r[f] = None
                 r["page"] = pno + 1
                 rows.append(r)
-    return rows, odd
+    return rows, odd, spilled
 
 
 def cache_name(name):
@@ -154,7 +164,7 @@ def checks(rows, kind):
         airs = [r["air"] for r in rows]
         if len(set(airs)) != len(airs):
             out.append("a NEET rank listed twice")
-        if any(not (r["air"] and r["inst"] and r["course"] and r["acat"]) for r in rows):
+        if any(not (r["air"] and r["inst"] and r["course"] and r["acat"]) for r in rows if r["status"] != "NOT ALLOTTED"):
             out.append("a row without AIR / college / course / category")
     else:
         if any(r["open"] is None or r["close"] is None or r["open"] > r["close"] for r in rows):
@@ -185,9 +195,10 @@ def main():
         keep(d, _id, {"name": title, "url": B + name}, "result" if kind == "list" else "closing-ranks", year,
              "Madhya Pradesh", data)
         doc = pymupdf.open(stream=data)
-        a, odd_a = read(lambda i: [x.extract() for x in doc[i].find_tables().tables], len(doc), kind)
+        a, odd_a, spill_a = read(lambda i: [x.extract() for x in doc[i].find_tables().tables], len(doc), kind)
         with pdfplumber.open(CACHE / cache_name(name)) as pl:
-            b, odd_b = read(lambda i: pl.pages[i].dedupe_chars().extract_tables(), len(pl.pages), kind)
+            # (dedupe at 0.5 pt: at 1 pt it takes the second "l" of "College" for an overprint, 2026 Mop-up)
+            b, odd_b, spill_b = read(lambda i: plumb(pl, i, lambda p: p.dedupe_chars(tolerance=0.5).extract_tables()), len(pl.pages), kind)
         same = a == b and len(a) > 0 and not odd_a and not odd_b
         own = checks(a, kind)
         with gzip.open(OUT / f"{_id}.jsonl.gz", "wt") as f:
@@ -195,8 +206,9 @@ def main():
                 f.write(json.dumps(dict(row, round=rnd)) + "\n")
         s = {"doc": _id, "year": year, "round": rnd, "kind": kind, "title": title, "url": B + name, "pages": len(doc),
              "rows": len(a), "rows_b": len(b), "reads_agree": same, "checks": own, "odd_a": odd_a[:10], "odd_b": odd_b[:10],
-             "n_odd": [len(odd_a), len(odd_b)], "diff": [(x, y) for x, y in zip(a, b) if x != y][:5]}
-        summary = [x for x in summary if x["doc"] != _id] + [s]
+             "n_odd": [len(odd_a), len(odd_b)], "name_spilled_into_numbers": [spill_a, spill_b],
+             "diff": [(x, y) for x, y in zip(a, b) if x != y][:5]}
+        summary = [x for x in (json.loads(sf.read_text()) if sf.exists() else []) if x["doc"] != _id] + [s]  # re-read: parallel runs
         sf.write_text(json.dumps(summary, indent=1))
         print(_id, len(doc), "pages", len(a), "rows", "agree" if same else f"DIFFER (b {len(b)}, odd {len(odd_a)}/{len(odd_b)})",
               own or "", flush=True)

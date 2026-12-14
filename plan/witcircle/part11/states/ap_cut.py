@@ -8,7 +8,8 @@ Reads data/ap/ (ap.py: two reads of every college-wise allotment list).
   "CQ-AU" / "CQ-SVU" (local areas); "CQ-MINORITY" (2024: Fathima, minority seats); Management Quota Category B "MQ"
   (B1, B2 kept as the category) and Category C "NRI". Category = the seat's category (OC, BCA..BCE, SC (SC1-SC3 where
   printed), ST, EWS) + special-category tags (PH / PWBD, CAP, NCC, BSG Scouts & Guides, PMC Police Martyrs' Children,
-  SG Sports & Games) + G (general) / F (women); "MRC" (a meritorious reserved candidate on that seat) counted, not keyed.
+  SG Sports & Games) + G (general) / F (women) [+ CON: a special seat converted to a general one, kept apart]; "MRC" (a
+  meritorious reserved candidate on that seat) counted, not keyed.
 - CQ special-category rounds (CAP, PwBD, NCC, Sports) are their own rounds, never main rounds.
 Checks (a build is "ok" only when all pass): both reads agree on every list; serials restart at 1 per college and run
 on; every seat code understood, of the list's own course and quota; no AIR twice in a list; every row under a college
@@ -51,13 +52,17 @@ PENDING = {(2026, "MQ", "MBBS", "STRAY3"): "MBBS/BDS MQ 2026-27 Second Stray Rou
 
 
 def quota_cat(s):
-    if s["cat"] in ("B1", "B2"):
-        return "MQ", s["cat"]
+    if s["cat"] in ("B1", "B2", "CA-SF") or s["cat"].endswith("-L"):  # CA-SF: a government college's self-financing
+        return "MQ", s["cat"]  # seat; "-L": an NRI seat (C / CA-NRI) given on the management merit, kept apart, for review
+    if s["cat"] == "CA-NRI":
+        return "NRI", "CA-NRI"
     if s["cat"] == "C":
         return "NRI", "C"
     if s["cat"] == "MINORITY":
         return "CQ-MINORITY", "MINORITY"
-    return f"CQ-{s['area']}", "-".join([s["cat"]] + s["tags"] + [s["gender"]])
+    # "CON": a special seat (PH, CAP, PMC ...) not taken by its own candidates and converted to a general seat of its category
+    # (2024's last-rank sheet counts it as one): kept apart from the special seats it was printed as
+    return f"CQ-{s['area']}", "-".join([s["cat"]] + s["tags"] + ([s["gender"]] if s["gender"] else []) + (["CON"] if s.get("con") else []))
 
 
 def last_ranks():
@@ -67,10 +72,11 @@ def last_ranks():
     out = {}
     for p in pymupdf.open(f):
         words = p.get_text("words")
+        sy = min(w[1] for w in words if w[4] == "Score")  # the Score | RANK line; the category line just above it
         heads = [w for w in words if w[4] in ("BCA", "BCB", "BCC", "BCD", "BCE", "EWS", "MINORITY", "OC", "SC", "ST")
-                 and w[1] < 80]
-        ranks = sorted(((w[0] + w[2]) / 2 for w in words if w[4] == "RANK"))
-        scores = sorted(((w[0] + w[2]) / 2 for w in words if w[4] == "Score"))
+                 and sy - 20 < w[1] < sy]
+        ranks = sorted(((w[0] + w[2]) / 2 for w in words if w[4] == "RANK" and abs(w[1] - sy) < 3))
+        scores = sorted(((w[0] + w[2]) / 2 for w in words if w[4] == "Score" and abs(w[1] - sy) < 3))
         cat_of = {}
         for x in ranks:
             h = min(heads, key=lambda w: abs((w[0] + w[2]) / 2 - x + 20))
@@ -124,7 +130,8 @@ def main():
     for (year, quota, course, rnd), rows in lists.items():
         for r in rows:
             s = ap.seat(r["seat"])
-            if not s or s["course"] != course or (quota == "MQ") != (s["cat"] in ("B1", "B2", "C")):
+            mq = s and (s["cat"] in ("B1", "B2", "C", "CA-SF", "CA-NRI") or s["cat"].endswith("-L"))  # the MQ lists' seats
+            if not s or s["course"] != course or (quota == "MQ") != mq:
                 problems.append(f"{r['doc']} sl {r['sno']} p{r['page']}: seat {r['seat']!r} not of this list's course / quota")
                 continue
             q, cat = quota_cat(s)
@@ -144,14 +151,18 @@ def third_look(groups):
     sheet = last_ranks()
     high = collections.defaultdict(int)
     for (year, rnd, cid, course, q, cat), g in groups.items():
-        if year == 2024 and course == "MBBS" and rnd in MAIN and q in ("CQ-AU", "CQ-SVU", "CQ-UR"):
-            base = cat.split("-")[0]
-            for k in {(q[3:], cid[3:], base)} | ({("AU", cid[3:], base), ("SVU", cid[3:], base)} if q == "CQ-UR" else set()):
+        if year == 2024 and course == "MBBS" and rnd in MAIN and q in ("CQ-AU", "CQ-SVU", "CQ-UR", "CQ-MINORITY"):
+            base, *rest = cat.split("-")
+            if rest[:-1] and rest[-1:] != ["CON"]:  # PH / CAP / NCC / sports / PMC seats: not on the sheet (its cells are the
+                continue  # general seats', converted special seats included)
+            both = q in ("CQ-UR", "CQ-MINORITY")  # open to both areas (a minority seat code names no area)
+            for k in ({(q[3:], cid[3:], base)} if not both else set()) | ({("AU", cid[3:], base), ("SVU", cid[3:], base)} if both else set()):
                 high[k] = max(high[k], max(r["air"] for r in g["rows"]))
     same = [k for k, v in sheet.items() if high.get(k) == v]
     return {"sheet_cells": len(sheet), "equal_to_highest_air": len(same),
             "differ_examples": [[list(k), v, high.get(k)] for k, v in sheet.items() if high.get(k) != v][:8],
-            "how": "highest AIR of Phase I-III (area's own seats and the UR seats) per college and category, any gender"}
+            "how": "highest AIR of Phase I-III general seats (area's own, the UR and minority seats, and special seats converted "
+                   "to general ('CON'); no PH/CAP/NCC/sports/PMC) per college and category, any gender"}
 
 
 def write(d, now, build, problems, groups, colleges, used, lists, third):

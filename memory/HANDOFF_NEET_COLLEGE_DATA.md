@@ -3,6 +3,23 @@
 Read this first, then `plan/witcircle/part11/states/PROGRESS.md`, `plan/witcircle/part11/mcc/PROGRESS.md`,
 `plan/plan.md` (plan v9) and the newest sections at the end of `memory/PRD.md`.
 
+## Status 14 Dec 2026 ~17:00 UTC (newer than everything below; the tables further down are 13 Dec history)
+- Per-authority view: `python3 plan/witcircle/part11/states/whole_view.py` (latest ok build, cutoffs, years, notes, gaps).
+  `coverage_now.py` says 30 with data + 6 notes, 0 gaps: the gate counts noted gaps as whole, so it is NOT proof of
+  completeness. The five tools stay SOON (CollegeSoon.tsx; no app change made).
+- Newest builds (all ok): AP `ap-20261214-164721` (third look 271/271), Gujarat `gj-20261214-165036` (2026 R1-R5 +
+  2024 R1-R3 official files from mirrors, 2025 aggregator only), Odisha `od-20261214-163842` (2024 R1-R3 + final,
+  2025 R2/R3-PROV, 2026 all; only gap 2025 R1), MP `mp-20261214-152900`, Punjab `pb-20261214-150013`, Uttarakhand
+  `uk-20261214-145903`, others as in whole_view.py. Audits (audit_all.py <State>) all verified on these builds.
+- Still thin / missing (official files not reachable): Arunachal 2024-25, Assam 2024 + 2025 rounds, Chandigarh
+  2025-26, DNH-DD 2025-26 (CAPTCHA), Manipur 2024-25, Meghalaya 2024-25, Tripura 2024, Punjab 2024-25 rounds
+  (final sheet only), Gujarat 2025 (aggregator) / 2024 R4-R6 / 2026 R6, UP 2024-25 (aggregator, labelled
+  unofficial); Goa, Mizoram, Nagaland, Sikkim, Ladakh, Lakshadweep by notes.
+- Trick that worked for Odisha: S3WaaS stores (cdnbbsr.s3waas.gov.in/<bucket>/uploads/YYYY/MM/) used short dated names
+  YYYYMMDDnn in 2024-25: try nn = 00-99 per day with HEAD requests (/tmp/od24/probe.py, CDN env var = bucket URL).
+  Odisha 2025 probe was running (log /tmp/od24/probe25.log) to look for the missing 2025 Round 1.
+
+
 ## Owner's rules (they do not change)
 - "Saare 36 states ke baad, ek saath": the 5 NEET college tools (Cut Off, Target Marks, College World, College
   Compare, Dream College) stay **SOON** until MCC and all 36 states/UTs are covered. Then they all open together.
@@ -114,3 +131,11 @@ Goa has only merit lists so far. Chandigarh's admitted lists stop at 2023.
 - Backend: `backend/wc_college.py` (owner review, hold/release, coverage, gate). Collections: `wc_college_*`.
 - Keep `/tmp` out of anything permanent: the environment wipes it.
 - Test logins are in `memory/test_credentials.md`. Never use or change the QA or store-review accounts.
+
+## Status 14 Dec 2026 ~20:00
+- Newest builds: jk-20261214-191337 (625, 2024-26), tr-20261214-195427 (292, 2024-26), od-20261214-194422 (2242, no gaps),
+  ar-20261214-184829 (96, 2024-26). `python3 states/whole_view.py` shows every authority's years / gaps.
+- tabstate.py first reader is now readhelp.mu_find (ruled lines first); all J&K / Tripura text lists re-read unchanged.
+- Open: Assam 2024 + 2025 R2-R4, Gujarat 2024 R4-R6 + 2026 R6 (ncode.in), Punjab round-wise 2024/25, Meghalaya 2024/25
+  (marks only), Manipur 2024 (none published), J&K 2025 R1/R2/mop-up/stray, Chandigarh / DNH 2025-26, Meghalaya SQ R1
+  p5 #41 (held). Five tools stay SOON.

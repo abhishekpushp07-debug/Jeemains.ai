@@ -20,6 +20,7 @@ Read A: PyMuPDF's table finder. Read B: pdfplumber's. They must agree row for ro
 Run: python3 uk.py [again] [doc=<id>]   (rows in data/uk/, summary in data/uk/summary.json)
 """
 import gzip
+import itertools
 import json
 import re
 import sys
@@ -32,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
 from docs import db  # noqa: E402
 from states_register import keep  # noqa: E402
+from readhelp import plumb  # noqa: E402
 
 OUT = Path(__file__).parent / "data" / "uk"
 CACHE = OUT / "pdf"
@@ -120,6 +122,8 @@ def read(tables_of, n_pages):
                 cs = [cell(c) for c in raw]
                 if fs is None or not cs or not cs[0][:1].isdigit():
                     continue  # a further preference's line, the heading's second line
+                if len(cs) == 1 and len(fs) > 1:
+                    continue  # 2026 Stray pages 60-98: a column of roll nos. only (no rank, no seat)
                 if len(cs) != len(fs):
                     odd.append(f"page {pno + 1}: row of {len(cs)} cells, heading {len(fs)}: {cs[:1]}")
                     continue
@@ -138,6 +142,20 @@ def read(tables_of, n_pages):
     return rows, odd
 
 
+def by_baseline(p):
+    """pdfplumber's page with each letter placed by its own baseline (its text matrix): these lists embed Cambria with a
+    descent that puts pdfplumber's letter boxes ~10 pt below the line they sit on, so a page's last row falls out of its
+    table and two rows can run together. Only pdfplumber's own numbers are used (read B stays independent of A)."""
+    for c in p.chars:
+        h = c["bottom"] - c["top"]
+        shift = (p.height - c["matrix"][5] + 0.25 * h) - c["bottom"]
+        for k in ("top", "bottom", "doctop"):
+            c[k] += shift
+        for k in ("y0", "y1"):
+            c[k] -= shift
+    return p.extract_tables()
+
+
 def fetch(name, ts):
     f = CACHE / (f"wb{ts}_{name}" if ts else f"live_{name}")
     if f.exists():
@@ -149,6 +167,31 @@ def fetch(name, ts):
         CACHE.mkdir(parents=True, exist_ok=True)
         f.write_bytes(data)
     return data
+
+
+def a_tables(page):
+    """Read A: PyMuPDF's tables. Its finder first asks its layout model whether the page holds a table and returns
+    nothing when the model says no, even on a ruled grid (2024 round-2 page 86): then the ruled lines alone decide.
+    Where two lines of a cell sit closer than their letters' height
+    (2025 R1 page 167: an institute over two 4.2 pt lines 5.3 pt apart) the table reader interleaves their letters
+    ("H Sim ciea nla ..."); a cell holding a word the page's own words do not have is read again from the words whose
+    middle lies in it, line by line."""
+    ws = page.get_text("words")
+    known = {w[4] for w in ws}
+    ts = page.find_tables().tables or page.find_tables(use_layout=False).tables
+    out = []
+    for t in ts:
+        rows = t.extract()
+        for i, r in enumerate(t.rows):
+            for j, bb in enumerate(r.cells):
+                c = rows[i][j] if j < len(rows[i]) else None
+                if not c or not bb or all(w in known for w in c.split()):
+                    continue
+                inside = sorted((w for w in ws if bb[0] <= (w[0] + w[2]) / 2 <= bb[2] and bb[1] <= (w[1] + w[3]) / 2 <= bb[3]),
+                                key=lambda w: (w[5], w[6], w[7]))
+                rows[i][j] = "\n".join(" ".join(w[4] for w in g) for _, g in itertools.groupby(inside, key=lambda w: (w[5], w[6])))
+        out.append(rows)
+    return out
 
 
 def checks(rows):
@@ -189,10 +232,10 @@ def main():
         url = B + name
         ref = {"name": title, "url": url, **({"via": WB.format(ts=ts) + url} if ts else {})}
         keep(d, _id, ref, "result", year, "Uttarakhand", data)
-        a, odd_a = read(lambda i: [x.extract() for x in doc[i].find_tables().tables], len(doc))
+        a, odd_a = read(lambda i: a_tables(doc[i]), len(doc))
         with pdfplumber.open(CACHE / (f"wb{ts}_{name}" if ts else f"live_{name}")) as pl:
             # (no dedupe_chars: these lists print no overprinted letters, and it would drop the second "l" of "College")
-            b, odd_b = read(lambda i: pl.pages[i].extract_tables(), len(pl.pages))
+            b, odd_b = read(lambda i: plumb(pl, i, by_baseline), len(pl.pages))
         same = a == b and len(a) > 0 and not odd_a and not odd_b
         own = checks(a)
         if not printed.startswith(title):
@@ -204,7 +247,7 @@ def main():
              "rows": len(a), "rows_b": len(b), "allotted": sum(1 for r in a if r["inst"]), "reads_agree": same, "checks": own,
              "odd_a": odd_a[:10], "odd_b": odd_b[:10], "n_odd": [len(odd_a), len(odd_b)],
              "diff": [(x, y) for x, y in zip(a, b) if x != y][:5]}
-        summary = [x for x in summary if x["doc"] != _id] + [s]
+        summary = [x for x in (json.loads(sf.read_text()) if sf.exists() else []) if x["doc"] != _id] + [s]  # re-read: parallel runs
         sf.write_text(json.dumps(summary, indent=1))
         print(_id, len(doc), "pages", len(a), "rows", s["allotted"], "allotted",
               "agree" if same else f"DIFFER (b {len(b)}, odd {len(odd_a)}/{len(odd_b)})", own or "", flush=True)

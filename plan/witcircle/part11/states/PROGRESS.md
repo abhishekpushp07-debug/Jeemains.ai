@@ -58,3 +58,258 @@ FF freedom fighters' dependents, NC NCC (brochure pp. 8-10, OCR; GL marked for r
   merit-wise category-wise" stops at MBBS 2023. Goa: dte.goa.gov.in gives the NEET merit lists 2025 / 2026 (provisional, final,
   revised, CSP), no allotment lists found yet. Gujarat's file host medadmgujarat.ncode.in resolves (103.20.104.152) but does not
   connect from this server; Assam, J&K, Karnataka (KEA), TRIHMS, ANIIMS still do not answer; rajugneet2026.com answers 403.
+
+14 Dec 2026 (owner: "Claude reads only pages where the free reader fails or disagrees"; unofficial copies only for a state whose
+official files are found nowhere; priority UP, MP, Gujarat, Maharashtra, Delhi):
+| 1.2.24 | Uttar Pradesh 2024 / 2025 (unofficial) | up_ngg.py (2025: NEET UG Guidance / Career World HTML tables, college x category x round) + up_ngg24.py (2024: its PDF, two reads, 702 of 702 rows agree, no stray header tokens) + up_unof.py (colleges matched to DGME codes, every one matched; each rank checked against its printed score on MCC's rank-to-marks curve, misfits held out: 2025 1, 2024 3) | covered: build `up-20261214-075240` (2,717 rows: official 2026 + 1,338 unofficial 2024 / 2025, `source: "unofficial"` on each row, the build's note says so). DGME's own 2024 / 2025 files not found anywhere |
+| 1.2.25 | Delhi (GGSIPU, MBBS code 103) | dl.py (ipu.admissions.nic.in news pages crawled + ipu.ac.in Pubinfo archives; allotment lists two table-finder reads, institute spacing normalised; scanned 2024 R2 read twice by Claude (claude.py, both reads equal, 255 rows); 2026 R3 / Stray / Special Stray "lists" were notices: checked by Claude, replaced by the "reported up to Round 3" list) + dl_cut.py | covered: build `dl-20261214-082910` (300 cutoffs, ACMS, Dr BSA, NDMC; 2024 R1, R2, R4 (reported up to R3 + R4), Special Stray; 2025 R1, R2, Extended R2, R3, Stray, Special Stray; 2026 R1-R3). Third look vs GGSIPU's own Cutoff Reports: 154 of 167 equal (3 defence groups printed in priority order); 13 differ by design (report = every seat allotted in the round, list = who holds it after), the report's numbers ride on those rows (`report`). Gaps noted: 2024 R3 (no separate list), 2026 Stray, Special Stray (no list posted). The MCC note "STATE:Delhi" now also names GGSIPU's own counselling (history kept) |
+| 1.2.26 | Gujarat 2026 (official files, mirror copy) | gj.py (ACPUGMEC merit-wise allotment lists R1-R4 from the exampath.in mirror (Crystal Reports originals, ACPUGMEC header); two word-position reads, lines clustered by height; merit / category-merit numbers overlap long names in the PDF itself, so the compared fields are every field the build uses) + gj_cut.py | covered: build `gj-20261214-083749` (1,137 cutoffs, AIR from the "AIQ Rank" column, GQ / MQ / NQ / LQ (NHL, SMIMER local quota)). Checks: R1 holders within the R1 seat matrix (317 groups), AIR vs NEET score never out of order (all 24,586 rows), third look vs ACPUGMEC's Last Merit R1-R2: 189 of 189 (2 equal the earlier round's merit: candidate moved / left, traced). Gaps noted: 2026 R5, R6 (only on ncode.in). 2024, 2025: year-missing notes (ncode.in only, not archived) |
+Sources found 14 Dec: exampath.in/downloads/neet-ug/<state> mirrors official 2026 files for Karnataka, Rajasthan, Assam, J&K,
+Manipur, Meghalaya, Sikkim, Arunachal, Tripura, Odisha, Uttarakhand, Punjab (+ "cutoffs-2024-2025"), AP and others
+(data/exampath.json). neetugguidance.in carries aggregator tables (2025 HTML, 2024 PDFs) for most states (ngg.py).
+claude.py: claude-sonnet-5-5 through the Emergent key, temperature 1 only; every call logged in data/ai_calls.jsonl.
+
+| 1.2.27 | Karnataka 2026 (KEA, exampath mirror) | ka.py (MBBS / BDS R1, R2, R3, Stray: two word-position reads, every list agrees) + ka_cut.py | covered: build `ka-20261214-094333` (7,314 cutoffs). Kept-seat rows ("Round-1 Reported", "Not Upgraded") found in an earlier list at the same course code (227 had their category moved up by KEA, e.g. 3BG -> GM: counted apart). Seat matrix: every college within it except M020 (150) and M091 (200), which hold 50 more in Round 1; the matrix was read by the table finder and again by Claude (both 150 / 200): the two official files differ, recorded in the build |
+| 1.2.28 | J&K, Tripura, Arunachal, Meghalaya 2026 (exampath mirror) | tabstate.py (one reader for "one table per page" lists: header words map to fields, two table-finder reads; scanned lists read from page pictures by Claude twice, a third read settles a page where they differ; serials may restart per college / quota section) | covered: `jk-20261214-093340` (305 cutoffs, UT rank as printed; R2 + Special Mop-up scanned), `tr-20261214-094146` (R1 scanned), `ar-20261214-094150` (R2 prints no category: taken from the candidate's earlier row; Stray-2 not used: the scan prints shortened college names, noted), `ml` build (PA Sangma Int. Medical College, every list scanned). Audit (audit.py: 50 random cutoffs per round, closing rank looked up on its source page): every text page found, scanned pages skipped (Claude reads) |
+| 1.2.29 | Sikkim | three looks at SMIMS's lists (general, management, North-East; R1-R3): application number, name, result only, no rank | note `STATE:Sikkim` (no-data, with the reason) |
+Coverage (coverage_now.py, the gate's own rule), 14 Dec 2026 ~09:50: 22 of 36 (19 data + Sikkim, Ladakh, Lakshadweep notes).
+Still open: AP, Assam, Goa, MP, Manipur (scans being read), Mizoram, Nagaland, Odisha, Punjab, Rajasthan, Uttarakhand, A&N,
+Chandigarh, DNH&DD. Orphan cutoff rows from three crashed builds (ml-20261214-092748, and the first tr / ar tries) have no build
+record, so nothing reads them; kept (no deletion).
+
+
+| 1.2.30 | Manipur 2026 (exampath mirror) | tabstate.py "mn": every list is a phone scan (Adobe Scan OCR text, not trusted), read from its pictures by Claude twice; short names mapped from the Round 1 seat matrix (RIMS, JNIMS, SAHS, CMC, "RDC, Guwahati") | covered: `mn-20261214-095645` (92 cutoffs; AIR printed; category = the candidate's own, the lists print no seat category: said on each row) |
+- Readers fixed 14 Dec: Assam (each page's first selection sits in the heading cell; pdfplumber's rules stop short of a tall
+  last row: vertical edges drawn full height), Odisha (rows whose application no. is on no merit list are counted on their
+  group, `held_no_rank`, not ranked; gaps get round-missing notes), Rajasthan (compared fields = the build's; serials may
+  be printed out of order), Karnataka (category moved up at the same course code counted apart).
+- Uttarakhand: open. Its broadsheets' wrapped cells begin above the row rule; pdfplumber drops that line (institute names),
+  a raised-cell variant both loses and gains lines: no second free reader agrees yet. Not built.
+- Nagaland (dte.nagaland.gov.in answers): 2024 provisional selected (scan, marks + college, no AIR), 2025 provisional /
+  revised selection (text, state rank + marks + course), 2026 nominated list (scan) in data/nl/pdf; seats are 1-2 per college
+  across India (central pool nominations) + NIMSR 85. Not built yet (rank kind would be the state merit rank).
+- Mizoram: dhte.mizoram.gov.in answers 403; archive has 2024 merit lists and a CSAB (engineering) list only; no MBBS
+| 1.2.31 | A&N, Chandigarh, DNH&DD (unofficial) | an_unof.py (A&N: aggregator's 2026 UT-quota table by A&N category and round + its 2024 / 2025 PDF, two reads equal; 2025 scores on NTA's rank-to-marks band, 2024 scores on the line through their neighbours: Category 3A 2024 "AIR 501270, 242 marks" held out, its neighbours put it near 342) + ut_unof.py (Chandigarh, DNH&DD: aggregator's 2024 UT-quota table; 2025 / 2026 year-missing notes saying where they were looked for) | covered: `an-20261214-103224` (29 rows), `ch-20261214-103706`, `dn-20261214-103710` (2 rows each: thin). ANIIMS's NMC "students admitted 2025-26" list (data/an/pdf) mixes All India and UT seats unmarked: not used. (data/an/pdf/20250823903698405.pdf is a West Bengal list found by search: not A&N, unused) |
+| 1.2.32 | Goa, Mizoram, Nagaland | DTE Goa: merit lists only (no UG allotment list, none archived); DHTE Mizoram: 403, archive holds merit lists / notices only; DTE Nagaland: lists print NEET marks (and a state merit rank without college), never a rank beside the college | notes `STATE:Goa`, `STATE:Mizoram`, `STATE:Nagaland` (no-data, each with the reason and where it was looked for) |
+Coverage 14 Dec ~10:40: 28 of 36 (23 data, 5 notes + Goa / Mizoram / Nagaland / Sikkim / Ladakh / Lakshadweep... see coverage_now.py).
+Still open: AP, Assam, MP, Odisha, Punjab, Rajasthan (readers running), Uttarakhand (second reader).
+
+  allotment list found for 2024-2026.
+| 1.2.33 | Gujarat, Karnataka, Rajasthan, J&K, Tripura 2024 / 2025 (unofficial) | ngg_unof.py (aggregator's state "Cutoff" page, data/ngg/<n>.json, two reads equal; college-wise tables only; every college matched by words + a hand-checked FIXED list, the full map in data/<st>/ngg_map.json; 2025 scores checked on NTA's rank-to-marks band, 2024 on NTA's 2024 points + neighbours) + ngg24.py (the aggregator's 2024 PDF, PyMuPDF vs pdfplumber, values compared after pairing; page frame rectangle dropped for pdfplumber) | `gj-20261214-115104` (2025: 130 values, private colleges only; 2024 note: the aggregator's "2024" PDF holds 2023 / 2018 college tables only), `ka-20261214-114938` (2025: 302, 2024: 211), `rj-20261214-115037` (2025: 402, 2024: 40), `jk-20261214-115413` (2025: 118 male / female, 2024: 18 category closers; NEET AIR, unlike JKBOPEE's UT rank of 2026), `tr-20261214-115414` (2025: 19). Held out as aggregator slips: KA 2025 Rampure GMP R3 1055818/460, KA 2024 Sapthagiri GMP R2 487252/348, RJ 2025 ESIC Alwar OBC 5759/556 and American Intl. SC 122805/127, JK 2025 Handwara OBC-F 237352/479; RJ 2024 JNU "1389253 OBG" left out. Word matches that were wrong and are now pinned: Mysore MC (not JSS), ESIC Gulbarga (not Rampure), RNT MC (not Geetanjali), Jaipur National University (not NIMS) |
+- 14 Dec ~12:00 fixes: Punjab R1 page 7 (PyMuPDF joins roll no. + name headings: roll = the cell's leading digits); Punjab NRI row whose
+  roll no. is on no published NRI merit list (13.08, 15.08, 2nd round): kept, no rank, left out of cut-offs and counted
+  (`nri_rows_without_rank`); summaries re-read before each write in ap.py / pb.py / uk.py (parallel runs had overwritten
+  each other's entries). Uttarakhand: pdfplumber's letters placed by their own baseline (the embedded Cambria's descent
+  drops them ~10 pt): first 40 pages of 2024 R1 agree cell for cell; all 13 lists queued. AP: 2024 CQ MBBS R2's ten
+  doubled rows were an older reader's (re-read: 3649 rows agree); college name printed between two tables (MQ BDS R1
+  p22), heading "NEET" for the score (CQ BDS R3), seat code "B1--(1)". MCC 2024 marks: NTA gives 2024 no marks bands, so
+  marks exist only for ranks <= 124 (715+): not a fault.
+- 14 Dec ~13:30 national audit (audit_all.py: every authority's newest ok build, 50 random cutoffs per year + round, closing
+  rank looked up in its source; results in wc_college_audits): HP's ranks come from AMRU merit lists by application no., so
+  the audit follows that chain (application no. at the closing serial on the allotment page -> its merit-list row prints the
+  rank): 411 + 49 printed + 1 one-seat scan list (fixed). Odisha 2025 the same chain without serials (an application no.
+  whose merit-list row prints the rank is in the list); Odisha's four 2025 merit lists now kept as merit-list documents.
+  UP 2026: the college pages are not kept (names), so the audit asks upneet.gov.in again: 203 of 203 rows print the rank
+  (pages have moved on since, rows unchanged). WB 2026 R3 / Stray (Type3 fonts, no text layer) read through the checked
+  glyph table: found. TN ranks with letters ("138A") compared as printed. Manipur / Meghalaya / part of J&K and Tripura are
+  scans read by Claude: skipped by this audit (still to be checked another way). Builds that keep no page are checked in the
+  whole document (weaker): MH, KL, KA, TN, TG, WB, UP (aggregator part), OD.
+- Readers fixed: PyMuPDF's table finder asks a layout model first and drops a ruled table the model misses (UK 2024 R2
+  page 86) or rebuilds it from words joining columns (AP 2025 MQ Special Stray): readhelp.mu_find / uk.a_tables fall back
+  to the ruled lines. UK 2025 R1: two 4.2 pt lines 5.3 pt apart interleaved by PyMuPDF ("H Sim ciea nla ..."): such a cell
+  is read again from the page's words. AP 2025: heading cells pdfplumber leaves out where rules are short (filled from the
+  words in that column), headings printed over two rows ("NEET" / "RANK", "Local" / "Area") joined, heading printed twice,
+  "SC1 / SC2 - CON" converted seats without gender. MP 2025 R1-first: a long name's clipped last letters in the AIR / score
+  cells ("RATHOR" | "E 5494"): letters dropped, digits kept, counted (name_spilled_into_numbers).
+- 14 Dec ~14:00: tesseract (free OCR, 300 dpi grey, sparse text, one thread; sideways scans turned) now checks the scanned
+  rows Claude read: J&K 79 / 79, Meghalaya 18 / 18, Tripura 27 / 27 found on their pages; Manipur being re-checked
+  (sideways Stray scan). Odisha 2025: 100 / 100 through the merit-list chain. AP reader A now takes PyMuPDF's ruled lines
+  first (readhelp.mu_find), the layout model's tables only where a page has no ruled table: every AP list is read again
+  with it (jobs_ap_again2.txt). AP 2026 MQ headings "RVSC - RVS,CHITTOOR - 2 - Private" (code first, no college word),
+  NCC lists' "NCC Merit / Priority Order" column. Punjab R1 roll no. after a wrapped name. Punjab R3 re-read (an older
+  reader had doubled every row).
+- 14 Dec ~15:00 builds: Punjab `pb-20261214-145644` ok (1248 cutoffs, 44 colleges; 2026 R1-R5 lists + BFUHS 2024 / 2025
+  final sheet, 556 cells). The sheet is a spreadsheet pivot (Max of NEET Rank / Min of NEET Marks) grouped on the typed
+  label: 2024 Adesh Bathinda MBBS prints SC twice ("GOVT QUOTA SC", the only spaced label in the sheet, 1218168 / 153, and
+  "GOVT_QUOTA_SC" 1164469 / 162): one category split by its typing, so its closing is the larger rank and the lower marks,
+  both printed rows kept on the cut-off (printed_rows); the same label printed twice would still be held out.
+  "Government" (R1's word) = GOVT. Uttarakhand `uk-20261214-145903` ok (1068 cutoffs; 2024's "ALL INDIA QUOTA SEATS" =
+  2025's "ALL INDIA OPEN QUOTA SEATS", the same five private colleges -> UK-OPEN, printed quota kept; OBC(NCL)(OPEN) as
+  printed). Andhra Pradesh `ap-20261214-145911` ok (14467 cutoffs, 55 colleges, 66592 rows; MQ lists' seats = B1, B2, C,
+  CA-SF, CA-NRI and the "-L" seats). AP third look, 2024 CQ MBBS last-rank sheet: 247 of 271 cells equal the highest AIR of
+  Phase I-III general seats; the other 24 all print a higher rank than R3 holds (e.g. ASRA BCE 155776 vs 147238): the
+  Special Stray round, whose list is not posted (gap note), is the likely later seat. Earlier attempts (pb-..145125 /
+  145322, ap-..145755 / 145831, uk-..145719 / 145757) kept, not ok.
+- 14 Dec ~15:20 audits (audit_all.py, 50 random per year + round): Punjab 280 / 280 (R1's ranks via the merit list: merit
+  no. on its page -> that merit-list row prints the rank; NRI: roll no.), AP 930 / 930 and Uttarakhand 541 / 541 found on
+  their pages; HP 461 / 461 (412 by the application no. chain, the one-seat 2025 Stray-4 notice included); Delhi 2024 R2
+  (scanned list) 25 / 25 by tesseract on its page (pages without text now go to OCR). Every authority's newest ok build
+  now has no audit failure or skip. Punjab 2026 R6 (pending) is now a round-missing note like other states' pending rounds.
+- 14 Dec ~15:30 Madhya Pradesh `mp-20261214-152900` ok (3535 cutoffs, 48 colleges, 2024-2026 R1 / R2 / MOP UP + 2025 court
+  round; 35749 seat rows). Third look: all 3288 groups equal DME's own opening / closing tables, each table held to the one
+  way it counts (read from the tables): "split" (every holder; 2025 MOP UP prints a group twice by need-to-report YES / NO)
+  or "new" (2024 R2 / MOP UP, 2025 R2, 2026 R2 / MOP UP: the round's new seats only; 2026 prints NEED_TO_REPORT_STATUS
+  = YES, now kept on the table rows). SN seats: DME's tables count every holder under domicile YES (a few holders print
+  "NO"): quota MP-DOMICILE, candidate domicile kept on the cut-off. 2024 / 2025 tables print domicile Y / N. NOT
+  ALLOTTED rows (Round 1 lists every candidate) left out. Audit 454 / 454 found on their pages.
+- Coverage (coverage_now.py, the release gate's rule): MCC + 30 states / UTs with data, 6 by sourced notes, 0 gaps, 0 none.
+  The app's five college tools stay SOON: CollegeSoon.tsx shows SOON for all five whatever the gate says (no change made
+  to the app); the backend gate (tools_open) now reads complete. Open before any release: the inherited list below.
+- 14 Dec ~15:45 Gujarat 2024 now official files: ACPUGMEC's own 2024 Crystal Reports files (host medadmgujarat.ncode.in
+  unreachable, no Internet Archive copy) found unchanged in frenzet.com's uploads (wp-content/uploads/2024/08|09|10/):
+  R1 + R2 merit-wise, R3 institute-wise, R1 institute-wise. gj.py: LISTS24 + read_inst (institute-wise: college heading
+  line, PwD seats printed "PH" = GQ as the merit-wise lists and the count tables hold them; pdfplumber at x_tolerance
+  1.5, its default joins "EWPH" + "PH"); both reads agree on every row of all four (6958 / 7792 / 7892 / 6958); R3 and
+  R1-INST: serials and every college's own count table equal. gj_cut.py: 2024 R1 merit-wise = institute-wise (6958 of
+  6958), score order holds; SILMED (2024 only, not in the 2026 matrix) named as printed. `gj-20261214-154236` (official,
+  2024 + 2026) -> combined `gj-20261214-154253` ok (2291 cutoffs: 2024 R1-R3 1024, 2026 R1-R4 1137, 2025 aggregator 130);
+  notes: 2024 "year-source" (which host, how checked), round-missing 2024 R4 / R5 / R6. Audit 400 / 400. 2025 files not
+  found on frenzet (2025 / 2026 paths probed) or in the news pages that link them: 2025 stays the aggregator copy.
+- 14 Dec ~15:55 Odisha 2024 (od24.py): found by search on OJEE's own file store (ojee.nic.in's S3WaaS CDN, not linked from
+  its MBBS/BDS page): OJEE/0620 (03-11-2024) consolidated admitted list after the spot / stray round (NEET AIR, category,
+  WEB / SPOT/STRAY; 1863 rows, both reads agree, serials per college, no AIR twice), whose 129 SPOT/STRAY rows equal OJEE/0619's
+  own spot list row for row; its 06-11-2024 re-issue (3 seats out, 2 in) is kept but not used: its two reads differ (garbled
+  DRIEMS cell, a missed row) - the groups it touches carry `reissue_differs`. Round 1 / 2 provisional lists kept as documents
+  (state common rank only, no AIR). od_cut.py: 2024 "FINAL" (final admitted, all rounds) groups, categories as the 2024 list
+  prints them (UR, UR_GC, SC_PC ...: `cat_scheme` for review against 2025-26's OPNO coding); 2024 R1-R3 notes say what was
+  found. `od-20261214-155452` ok (1139 cutoffs).
+
+- 14 Dec ~16:40 Odisha 2024 rounds 1-3 (od.py): the store's file names are dated (uploads/YYYY/MM/YYYYMMDDnn.pdf);
+  trying every name over 26 Aug - 10 Nov 2024 (HEAD requests, one try each) found: R1 provisional 25-08 (2024082595),
+  R2 provisional 24-09 (2024092459), R3 provisional OJEE/0566 16-10 (2024101663; 2024101645 the same with a title typo),
+  R3 final OJEE/0587 23-10 "Final Allotted/Reported candidates after 3rd Round" (2024102359), and the state merit lists
+  20-08 (2024082156, re-issue 2024082539), revised 11-09 OJEE/0481 (2024091180) and 10-10 (2024101043; its twin 2024101095
+  prints names: not kept). The round lists print the state common rank only: the NEET AIR is the merit lists' for the same
+  application no. (in memory), and the printed state rank must equal the same merit row's ("5160.1" ranks: candidates
+  added on a revised list). Both reads agree on all four (1813 / 1809 / 1849 / 1838 rows), every application no. found,
+  every state rank equal, no number with two AIRs. Cross-check: OJEE/0620 prints AIR itself: 1857 of its 1863 application
+  nos. have the same AIR on the merit lists, 0 differ, 6 (spot round) on none.
+  od_cut.py now keeps OJEE's three seat kinds apart: "State Quota", "State Quota (SGS)" (Govt.-school seats: quota "SGS",
+  or "SG" in 2024 R2's own column) and "NRI Quota" (2025 / 2026 groups had mixed them under one category: fixed for all
+  years). `od-20261214-163842` ok: 2072 cutoffs, 2024 R1-PROV / R2-PROV / R3 (final; R3-PROV kept, replaced) + FINAL,
+  2025 R2 / R3-PROV, 2026 R1-R3 / SPOT / STRAY; only gap 2025 R1. The 2024 R1-R3 notes now say "list found" (kind
+  "round-source", old text in history). Audit 468 / 468 (50 page, 250 merit-list chain, 168 document).
+- 14 Dec ~16:47 AP third look 271 / 271 (was 247): the 24 differing sheet cells were all special seats converted to
+  general ("... - PH - G - CON", 2024 R3) and the two minority seats (NIMR, FIMS). ap_cut.py now keys a converted seat
+  apart ("BCE-PH-G-CON", not with the PH seats it was printed as) and the third look counts converted and minority
+  seats as the sheet does. `ap-20261214-164721` ok (14,485 cutoffs); audit 930 / 930 found on their pages.
+- 14 Dec ~16:50 Gujarat 2026 Round 5 (special stray): ACPUGMEC's Crystal Reports original found on omeducare.in
+  (UG/images/1794211789.pdf); the same host's Round 3 copy is byte for byte exampath's Round 3. 91 rows, both reads agree,
+  score order holds. `gj-20261214-165034` (official) -> combined `gj-20261214-165036` ok (2329 cutoffs); 2026 R5 note now
+  "round-source". Still not found anywhere but the unreachable official host (no Internet Archive copy): 2026 R6 (BDS),
+  2024 R4-R6, every 2025 list (cusmc.org has one college's 2025 Round 3 institute-wise page only, re-saved: not used).
+  Audit 438 / 438.
+- 14 Dec ~16:58 reviews: Punjab 2024 Adesh Bathinda SC: the cut-off sheet is a pivot on the typed label, so "GOVT QUOTA SC"
+  (1218168 / 153) and "GOVT_QUOTA_SC" (1164469 / 162) are one category split in two; the cut-off keeps the larger rank /
+  lower marks and both printed rows (`printed_rows`, `combined`): consistent (higher rank, lower marks). Meghalaya: the
+  E11000 worry is closed: one build, every one of its 220 rows (R1 123, R2 48, R3 24, Stray 25) sits in one of its 18
+  groups (held counts add up); only PA Sangma International Medical College's lists exist; "Sc/Ost" (R1) and "Sc/Ost
+  Category" (R2) are the lists' own two labels for one group (for review). Delhi third look: 13 differences, all the
+  report counting every seat allotted in the round vs the list showing holders after it (2026 R3 list is 09-11, report
+  08-10); the report's numbers ride on those rows (`report`). exampath.in has 2026 files only (2024 / 2025: 404 for
+  every state slug tried). Tripura's S3WaaS store has no dated 2024 names on the days tried.
+- 14 Dec ~16:57 Assam 2025 Round 5 (BDS vacant seats, Internet Archive copy of DME Assam's file): assam.py now reads
+  the 11-column layout (PWD and char area apart, remark "Newly Alloted" / "Retained" after the college name, kept on the
+  row). 102 rows, both reads agree, checks clean; 2025 / 2026 Stray re-read unchanged. `as-20261214-165712` ok (426
+  cutoffs); 2025 R5 note now "round-source"; audit 190 / 190. Other Archive files in data/as/wb checked: NEET PG,
+  paramedical and pharmacy notices (not MBBS/BDS); 2025 R1-R4 still not archived.
+
+
+
+- 14 Dec ~17:20 Manipur 2025 (and 2026's Round-5 special stray): DHS Manipur's own two sites hold the 2025-26 lists
+  (manipurmc.mn.gov.in/media, manipurhealthdirectorate.mn.gov.in/uploads/news; kept in data/mn/pdf25, data/mn/dhs).
+  tabstate.py now takes official entries per state (CFG["mn"]["official"]: year, file, pages, columns, order of the first
+  column, quota fixed per list; claude.read_page takes a turn for a table scanned on its side). R1 State Govt quota is a
+  text PDF: both code readers agree on 374 rows (the candidate's own category column is not kept: pdfplumber reads 2 of
+  its cells with a stray letter; the seat category is used), state rank and AIR rise down the list. Scans (R1 SAHS
+  Management / NRI, R2, R3 Govt / Management, Stray Govt / Management, Special Stray Govt / Management, 2nd Special
+  Stray, 2026 Round-5): Claude read each of 15 pages twice, every pair equal (30 calls), merit / serial order and AIR
+  order hold; tesseract (300 dpi) shows all 329 of those AIRs on their pages (mn_ocr_check.py -> ocr_check_2025.json).
+  2025 groups keep the seat category, a special-category holder apart ("UR (PWD)", "OBC-M (DEFENCE)"). RDC Guwahati's
+  college record now says Assam. `mn-20261214-171927` ok: 173 cutoffs (2025: 78, 2026: 95 = the 92 before + 3 Round-5
+  BDS); 2025 note now "year-source"; gap noted: 2025 R2 SAHS Management (no list on either site). 2024 stays missing with
+  the reason: counselling held in person, no allotment list published, no stray round (DHS notice 29-10-2024).
+  Audit 173 / 173 (33 page, 140 OCR).
+- 14 Dec ~17:30 Assam 2025 Round 1: DME Assam's selection list sits inside an Internet Archive copy misnamed
+  "admission_notice_neet_ug_2025_1st_online_counsessling.pdf.pdf" (163 pages: a scanned notice, then the list "page 1 of
+  162"); kept in data/as/wb. Both code readers agree on 3122 rows, checks clean. `as-20261214-173008` ok (537 cutoffs);
+  audit 240 / 240 on their pages. Still missing: 2025 R2-R4 (not archived), 2024. One other Archive file was NEET PG: not used.
+- 14 Dec ~17:33 Meghalaya 2026 state quota (DHSMER's own site, meghealth.gov.in/news.html): Round 1 nominations (5607, 8 pages)
+  and the recounselling list (6101, 11 pages), 205 rows each (R1 156 seats / 49 waiting list; recounselling 150 / 55).
+  Scans: Claude read each page twice (equal; third read where they differ). Waiting-list rows hold no seat (no cut-off);
+  a rank twice counts only among seat holders of one course / college / category; the one AIR printed out of order
+  (548305 at 312 above 545001 at 313) is the authority's own and kept. Seats lie in colleges all over India (state kept from
+  the list; names cut at a page foot joined: RIMS Imphal, Dr V.M. Solapur, Darbhanga). `ml-20261214-173302` ok (169).
+- 14 Dec ~17:55 second reader on every scan read by Claude (mn_ocr_check.py <st>, all scan entries incl. mirror copies;
+  a page printed sideways is read in each turn): J&K 327 / 327, Tripura 435 / 435, Manipur 999 / 999 ranks seen by
+  tesseract. Meghalaya 629 / 630: SQ Round 1's narrow rank cells wrap ("18927" over "9"); 139 seen whole, 14 as a wrapped
+  cell, 52 seen to their first line only (tesseract cannot read the lone last digit: a printed 2 read as 9, so that pass
+  is not used): 51 of those are whole, with the same score, in the recounselling list (205 / 205 seen whole). One stays
+  unsettled (p5 #41, AIR 454485, 338, RIMS Imphal Garo): tabstate.py build now keeps out of the cut-offs every scan row
+  whose rank no second reader confirms, and will not build a scan not checked at all. New builds (nothing removed):
+  `jk-20261214-175520` 311, `tr-20261214-175521` 97, `ml-20261214-175522` 169 (1 row held), `mn-20261214-175523` 173.
+  audit_all.py counts a wrapped / other-list confirmation apart. Audit: J&K 180, Manipur 173, Tripura 97, Meghalaya 118:
+  all confirmed.
+- 14 Dec ~18:48 Arunachal Pradesh 2024 and 2025 (and 2026's later rounds): DHTE Itanagar's own site (apdhte.nic.in,
+  JEE_dhe_24/25/26.htm) holds every PCB-group list; kept in data/ar/dhte/24|25|26. The mirror's 2026 R1 / R2 files are
+  byte for byte DHTE's R-1 / R-2; its "stray-2" file is DHTE's Stray Round-2 list of 12-10-2026. New ar_dhte.py:
+  text lists read by both code readers (they agree); every row tied to the year's state merit list (Cat-I = APST,
+  Cat-II = Non-APST, brochure 2025; both readers): its AIR must sit at its printed merit no. with its marks; 2025 Round 2
+  prints no AIR: the merit list's at its state rank, marks agreeing; 2026's later lists number on the consolidated merit
+  list; "(A)" numbers are the 2024 additional registrants (their own lists); decimals ("16.1") added later (category from
+  the section). PWD: the list's own column (the seat: 2025 R1 leaves it blank for 2 PWD candidates on general seats in
+  merit order), else the Round 1 seat, else the merit list. Scans (2024 spot / special / 25-10 allotment, 2026 spot and
+  12-10 Stray-2): Claude reads only the pages tesseract shows with an MBBS / BDS seat (7 of their 12 pages; readings kept in
+  data/ar/scan_reads), tesseract confirms every rank (mn_ocr_check.py ar). Short / town names ("RIMS", "Raigarh",
+  "Lucknow") map to one college each (tabstate.ar_college) and must be colleges of the year's R1 / R2 lists or of DHTE's
+  circular of 08-09-2025 adding seats (scan: tesseract shows each name). Held, not used: 2024 25-10 list #172 prints AIR
+  302237, the merit list (and R1 / R2) 297284 for that merit no. 2026 category now APST / NON-APST (+ PWD) for every
+  year (was GENERAL / PWD, mixing both), one code per college (R2 had split TRIHMS / RIMS / Agartala in two).
+  Rounds: 2024 R1, R2, spot, special, 25-10; 2025 R1, R2, spot, stray, 30-11 (no MBBS/BDS); 2026 R1, R2, spot, Stray-1
+  (none), Stray-2 (28-09 none, 12-10: 4 seats). `ar-20261214-184829` ok: 96 cutoffs, years 2024-2026, no gaps (old 2026
+  STRAY_2 note now "round-source"). Audit 96 / 96 (69 page, 21 OCR, 6 merit list by state rank).
+
+- 14 Dec ~19:13 J&K 2024 and 2025: JKBOPEE's notification index (Internet Archive copy, and jkinfo.in's copy of it for
+  2025-26) gives each list's nid. 2024 (Internet Archive copies of JKBOPEE's own files, data/jk/wb): R1 (UG-NN-93, 1108
+  rows), R2 (109-BOPEE, 201; its corrigendum of 16-09-2024, nid 16358, applied: #87, UT rank 1502, GMC-Doda not
+  GMC-Handwara), 3rd/mop-up (144-BOPEE, 72), special stray (151-BOPEE, 12: no serial column, upgraded block only),
+  BDS special stray (175-BOPEE, 6). nid 16297 (provisional merit list) is cut at 1 MiB in the Archive: not used. 2025: the
+  site does not answer and the Archive kept nothing; copies of JKBOPEE's files on other sites (this state only): R3
+  (157-BOPEE, edufever.com copy, letterhead / signature checked, 585 rows) used, its corrigendum (nid 17242) not found
+  (said on each row); R1's found copy is the withdrawn list (100-BOPEE, collegedekho) and R2's the list replaced next day
+  (135-BOPEE, edufever): both kept in data/jk/copies, unused; R1, R2, mop-up, stray noted as round-missing with reasons.
+  One spelling per category (jk_category: "Om" = "OM", 2024 "ST-II/PWD" = "ST2-PWD", 2025 "OM-PWD-L" = "OM-PWD (L)",
+  "P & B" = "P&B") and one code per college (2024 / 2025 short codes -> 2026 names: GDC-JMU, ASCOMS-JMU, GDC-SGR were
+  split in two; SMVDIME Katra added, 2025 only). Ranks are JKBOPEE's UT rank throughout. `jk-20261214-191337` ok: 625
+  cutoffs, 14 colleges, years 2024-2026. Audit 366 / 366 (287 page, 79 OCR).
+  Note: tabstate.py lost its `_AR_COLLEGES = [` line in an edit; restored from the compiled copy (the list began with TRIHMS).
+- 14 Dec ~19:23 Tripura 2025 (TRMCC's own files, data/tr/pdf; text tables after a scanned notice page): R1 (389), R2 (412),
+  R3 (429, every holder), Special Round-3 (509, every candidate R1 to SR3), stray (29; its waiting list holds no seat: a
+  heading without an institute column now ends the table). Stray #19: a long name spills into the category cell ("ASH UR"
+  / "A UR"): that one-code column is cut to its last word (UR), said in the summary. Categories one spelling ("Ur Pwd" =
+  "UR-PWD"; 2026's scan rows had split them); "OP WESM" is printed so (one candidate, three lists). `tr-20261214-192313` ok:
+  222 cutoffs (2025: 125, 2026: 97), audit 222 / 222 (195 page, 27 OCR). 2024 still missing (not on TRMCC's site).
+
+- 14 Dec ~19:44 Odisha 2025 Round 1 found on OJEE's own file store (ojee.nic.in's S3WaaS CDN, 2025/08/202508281363731418.pdf;
+  edufever.com keeps the same bytes): No. OJEE/0465 of 26-08-2025, candidates who took provisional admission / reported
+  after round 1 (application no., state rank, institute, course, quota, allotted category; no AIR). od.py: both reads agree
+  on 1343 rows, checks clean; every application no. on the 2025 state merit lists (AIR from there, state rank agreeing).
+  `od-20261214-194422` ok: 2242 cutoffs, no gaps (2025 R1 note now "round-source"). Audit 518 / 518 (50 page, 300 by
+  application no. -> merit list, 168 in document).
+- 14 Dec ~19:50 Assam 2025 R2 / R3: DME Assam's files are named (admission_notice_after_2nd_round_online_counselling_
+  session_2025.pdf, admission_notice_result-_after_3rd_round_online_counselling_session2025.pdf) but the site does not
+  answer, the Internet Archive has neither, and no copy was found (edufever / shiksha pages carry pictures only): gaps stay.
+  Gujarat 2024 R4-R6 / 2026 R6: ACPUGMEC's archive page (medadmgujarat.org/ug/Archive_MD_2024.aspx) answers and names the
+  files, but they sit on medadmgujarat.ncode.in (no answer, nothing archived): gaps stay. Delhi's 13 report differences
+- 14 Dec ~19:54 Tripura 2024: DME Tripura's own files (dme.tripura.gov.in, no answer from here), Internet Archive copies
+  found by listing the Archive's captures of its 2024-08..12 upload folders: Round 1 (29-08-2024, 383 rows), Round 2
+  (26-09-2024, 143: the round's new seats and upgrades), stray (02-11-2024, 104). PyMuPDF's layout model found tables on a
+  few pages only; tabstate.py now reads with readhelp.mu_find (ruled lines first), and every J&K / Tripura text list was
+  re-read: all unchanged, both readers agree. 2024 cells wrap inside words ("Governm ent"): one code per college for every
+  year (tr_college), the college's own state kept (RIMS Manipur, RDC Assam, KGDC Uttar Pradesh). The 2024 lists name two seat
+  kinds in the institute cell: Santiniketan's seats at the Government Medical College fee and seats for other states'
+  domicile: kept as category suffixes GOVT-FEE / NON-DOMICILE (2025-26 lists do not split them); "Persons With
+  Disabilities" = PWD; "Ex-serviceman" kept as printed. `tr-20261214-195427` ok: 292 cutoffs, 7 colleges, years 2024-2026,
+  no gaps. Audit 292 / 292 (265 page, 27 OCR).
+
+  stay as reviewed (report = every seat allotted in the round; list = holders after it; both kept on the row).

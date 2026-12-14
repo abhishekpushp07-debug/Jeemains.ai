@@ -52,7 +52,8 @@ def key(name):
 
 def quota_of(q):
     k = re.sub(r"[^A-Z]", "", q.upper())
-    for p, v in (("GOVT", "GOVT"), ("MANAGEMENT", "MGT"), ("MGT", "MGT"), ("OPEN", "OPEN"), ("NRI", "NRI"), ("MINORITY", "MINORITY")):
+    for p, v in (("GOVT", "GOVT"), ("GOVERNMENT", "GOVT"), ("MANAGEMENT", "MGT"), ("MGT", "MGT"), ("OPEN", "OPEN"), ("NRI", "NRI"),
+                 ("MINORITY", "MINORITY")):  # "GOVERNMENT": Round 1 prints the word out
         if k.startswith(p):
             return v
     if k == "CHRISTIANMINORITY":  # 2025: Christian Medical / Dental College, Ludhiana (2024 sheet: MINORITY_QUOTA_..)
@@ -85,12 +86,12 @@ def sheet(tables_of, n):
                     if not (m and cs[3].isdigit() and cs[4].isdigit()):
                         odd.append(f"page {pno + 1}: {cs}")
                         continue
-                    out.append((2024, inst, course, m.group(1).replace(" ", "_"), m.group(2), int(cs[4]), int(cs[3])))
+                    out.append((2024, inst, course, m.group(1).replace(" ", "_"), m.group(2), int(cs[4]), int(cs[3]), cs[2]))
                 elif year == 2025 and len(cs) == 7:
                     if not (cs[5].isdigit() and cs[6].isdigit()):
                         odd.append(f"page {pno + 1}: {cs}")
                         continue
-                    out.append((2025, cs[0], cs[1], cs[3], cs[4], int(cs[5]), int(cs[6])))
+                    out.append((2025, cs[0], cs[1], cs[3], cs[4], int(cs[5]), int(cs[6]), f"{cs[3]} | {cs[4]}"))
                 elif any(cs):
                     odd.append(f"page {pno + 1}: {len(cs)} cells {cs[:3]}")
     return out, odd
@@ -129,7 +130,7 @@ def main():
     if a != b or odd_a or odd_b or not a:
         problems.append(f"cut-off sheet: reads differ or odd rows ({len(a)} / {len(b)}, odd {odd_a[:2]} {odd_b[:2]})")
     final = {}
-    for year, inst, course, q, cat, close, marks in a:
+    for year, inst, course, q, cat, close, marks, raw in a:
         qq = quota_of(q)
         if not qq:
             problems.append(f"cut-off sheet {year}: quota {q!r} not known")
@@ -142,15 +143,24 @@ def main():
         col["years"].add(year)
         k = (year, "FINAL", cid, c, qq, cat)
         if k in final:
-            problems.append(f"cut-off sheet {year}: {inst} {c} {q} {cat} printed twice")
-        final[k] = (close, marks, q)
+            # The sheet is a spreadsheet pivot ("Max of NEET Rank", "Min of NEET Marks") grouped on the typed label, so a
+            # label typed two ways splits one category into two rows (2024 Adesh Bathinda MBBS: "GOVT QUOTA SC" once in the
+            # whole sheet, "GOVT_QUOTA_SC" everywhere): the category's closing is the larger rank and the lower marks of both.
+            # The same label printed twice is no such split: held out.
+            c0, m0, p0 = final[k]
+            if raw in p0:
+                problems.append(f"cut-off sheet {year}: {inst} {c} {q} {cat} printed twice")
+                continue
+            final[k] = (max(c0, close), min(m0, marks), {**p0, raw: (close, marks)})
+            continue
+        final[k] = (close, marks, {raw: (close, marks)})
     used.append({"doc": pb.CUTOFF[0], "rows": len(a), "years": sorted({x[0] for x in a})})
     write(d, now, build, problems, groups, colleges, used, lists, final)
 
 
 def collect():
     summary = {s["doc"]: s for s in json.loads((DATA / "summary.json").read_text())}
-    problems, groups, colleges, used, lists = [], {}, {}, [], {}
+    problems, groups, colleges, used, lists, unranked = [], {}, {}, [], {}, []
     rule = collections.Counter()
     for _id, year, rnd, name in pb.LISTS:
         s = summary.get(_id)
@@ -161,7 +171,12 @@ def collect():
             problems.append(f"{_id}: the two reads differ")
             continue
         if s["checks"]:
-            problems.append(f"{_id}: {s['checks']}")
+            own = [c for c in s["checks"] if not c.endswith("merit nos. / NRI roll nos. not on the merit lists")]
+            rows_ = [json.loads(x) for x in gzip.open(DATA / f"{_id}.jsonl.gz", "rt")]
+            if len(own) < len(s["checks"]) and any(r["air"] is None and r["mno"] for r in rows_):
+                own.append("a merit no. not on the merit list")  # (older summaries: one message for both kinds)
+            if own:
+                problems.append(f"{_id}: {own}")
         rows = [json.loads(x) for x in gzip.open(DATA / f"{_id}.jsonl.gz", "rt")]
         for r in rows:
             if r["inst"] and r["course"]:
@@ -190,6 +205,9 @@ def collect():
             problems.append(f"{year} {rnd}: a NEET rank holding two seats")
         for r in L["rows"]:
             q = quota_of(r["quota"])
+            if r["air"] is None and not r["mno"] and r["acat"] == "NRI":
+                unranked.append({"doc": r["doc"], "page": r["page"], "college": r["inst"]})
+                continue  # its roll no. is on no published NRI merit list: no rank, so no cut-off from it
             if not (q and r["acat"] and r["air"]):
                 problems.append(f"{r['doc']} merit {r['mno']}: quota {r['quota']!r} / category / AIR missing")
                 continue
@@ -202,6 +220,7 @@ def collect():
             g = groups.setdefault((year, rnd, cid, course, q, r["acat"]), {"rows": [], "quotas": collections.Counter()})
             g["rows"].append(r)
             g["quotas"][r["quota"]] += 1
+    used.append({"nri_rows_without_rank": unranked})
     return problems, groups, colleges, used, lists
 
 
@@ -222,7 +241,11 @@ def write(d, now, build, problems, groups, colleges, used, lists, final):
         docs.append({"_id": f"{build}|{year}|{rnd}|{cid}|{course}|{q}|{cat}", "build": build, "authority": AUTH, "year": year,
                      "round": rnd, "round_kind": "final, all rounds", "main": False, "college": cid, "course": course,
                      "quota": q, "cat": cat, "rank_kind": "AIR", "open": None, "close": close, "held": None,
-                     "marks": {"min": marks}, "printed_quota": {printed: 1}, "src": {"doc": pb.CUTOFF[0], "url": SHEET_URL}})
+                     "marks": {"min": marks}, "printed_quota": {p: 1 for p in printed},
+                     **({"printed_rows": [{"label": p, "close": v[0], "marks": v[1]} for p, v in printed.items()],
+                         "combined": "one category printed under two typed labels; closing = larger rank, lower marks"}
+                        if len(printed) > 1 else {}),
+                     "src": {"doc": pb.CUTOFF[0], "url": SHEET_URL}})
     for i in range(0, len(docs), 1000):
         d.wc_college_cutoffs.insert_many(docs[i:i + 1000])
     for cid, c in colleges.items():
@@ -242,6 +265,10 @@ def write(d, now, build, problems, groups, colleges, used, lists, final):
                         f"cut-off sheet gives each college's final closing NEET rank and lowest marks per quota and category for "
                         f"{y}; Witcircle shows those as the final closing (all rounds), not as a round's closing.",
                 "source": {"name": "BFUHS: Cut off of session 2024 and 2025 of MBBS/BDS", "url": SHEET_URL}}, stamp)
+    for (y, r), t in PENDING.items():
+        put(d.wc_college_notes, f"STATE:{AUTH}:{y}:{r}", {
+            "state": AUTH, "year": y, "round": r, "kind": "round-missing", "title": f"Punjab {y}: {r} allotment not out yet",
+            "text": t, "source": {"name": "BFUHS MBBS/BDS counselling notifications", "url": pb.B}}, stamp)
     checks = {"lists_used": used, "rounds": rounds, "cutoffs": len(docs), "colleges": len(colleges),
               "rows": sum(len(L["rows"]) for L in lists.values()), "final_rows": len(final), "third_look": "none (2026)",
               "pending": {f"{y} {r}": t for (y, r), t in PENDING.items()}, "rank_basis": "NEET AIR as printed (2026 R1: merit list)",

@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
 from docs import db  # noqa: E402
 from states_register import keep  # noqa: E402
+from readhelp import mu_find, plumb  # noqa: E402
 
 OUT = Path(__file__).parent / "data" / "ap"
 CACHE = OUT / "pdf"
@@ -118,13 +119,18 @@ LISTS = [
 ]
 LAST_RANKS = ("ap_2024_CQ_MBBS_LAST_RANKS", 2024, "20250430121703187.pdf")  # "... LAST RANKS (UPTO PHASE-3 REVISED)"
 ROLE = [(r"^s(l)?no$", "sno"), (r"^neetrank$", "air"), (r"rollno", None), (r"^(neet)?score$", "score"),
+        (r"^neet$", "score"),  # 2024 CQ BDS R3: the score's heading printed "NEET" (its "Score" line cut off)
         (r"^scorenameofthecandidate$", "score"),  # one heading over two columns (score | name); the name's has none
-        (r"^nameof", None), (r"^gender$", None), (r"priority$", None), (r"^category$", "ccat"), (r"^localarea$", "carea"),
+        (r"^neetnameofthecandidatescore$", "score"),  # 2025 CQ MBBS R3: "NEET / Score" with the name's heading run in
+        (r"^neetscorenameofthecandidate$", "score"),  # 2025 MQ MBBS R3: the same, read in the other order
+        (r"^nameof", None), (r"^gender$", None), (r"priority$", None), (r"^ncc(merit|priority)", None), (r"^category$", "ccat"),
+        (r"^(local)?area$|^local$", "carea"),  # 2025: "Local / Area" over two lines, one of them alone in a reader's cell
         (r"^allotmentdetails?$", "seat"), (r"^phase$", "phase"), (r"^remarks?$", "remark")]
 FIELDS = ["sno", "air", "score", "ccat", "carea", "seat", "phase", "remark"]
 # A college's name, printed over its rows (read A may split it over two cells: "Katuri Medical College and Hospital," |
 # "Guntur"). A lone word in the name column is a candidate's name run onto a second line ("KEERTHI"): never a college.
 COLLEGE = re.compile(r"college|institute|inst\.|sciences|hospital|medical|dental|academy|university|foundation", re.I)
+CODE_HEAD = re.compile(r"^[A-Z]{3,5} - \S")  # 2026 MQ: "RVSC - RVS,CHITTOOR - 2 - Private" (no college word)
 NOT_A_COLLEGE = re.compile(r"^(note|classes|dr\.? ?n\.?t\.?r|college wise|college-wise|mbbs|bds|the last date|s\.? ?no)", re.I)
 
 
@@ -137,7 +143,46 @@ def header(row):
     for c in row:
         k = re.sub(r"[^a-z0-9]", "", cell(c).lower())
         fs.append(next((f for pat, f in ROLE if re.search(pat, k)), "?" + k) if k else "?")
+    for i, c in enumerate(row[:-1]):  # 2026 NCC lists: "NCC Merit / Priority Order" | "NEET RANK" over two lines; read A
+        # sets both in the first cell and leaves the second empty: the first is the NCC order, the second the AIR
+        if re.fullmatch(r"ncc(merit|priority)neetrank(order|no)", re.sub(r"[^a-z0-9]", "", cell(c).lower())):
+            fs[i] = None
+            if fs[i + 1] == "?":
+                fs[i + 1] = "air"
     return fs if "air" in fs and "seat" in fs else None
+
+
+def plumb_tables(p):
+    """Read B: pdfplumber's tables, with the heading cells it leaves empty filled in. Where a heading row's rules are
+    drawn short (2025 CQ MBBS R2 page 7: no rule over "NEET RANK", "Score", "Local Area") pdfplumber makes no cell
+    there; the words inside that column (bounds from a row with every cell) on that row are its text."""
+    p = p.dedupe_chars()
+    out = []
+    for t in p.find_tables():
+        rows = t.extract()
+        full = next((r.cells for r in t.rows if all(r.cells)), None)
+        for i, r in enumerate(t.rows):
+            if not full or len(r.cells) != len(full) or None not in r.cells:
+                continue
+            band = p.crop((full[0][0], r.bbox[1], full[-1][2], r.bbox[3]))
+            if not re.search(r"Allotment", band.extract_text() or ""):
+                continue  # a college's name over its rows (one cell across) is no heading
+            for j, c in enumerate(r.cells):
+                if c is None:
+                    rows[i][j] = p.within_bbox((full[j][0], r.bbox[1], full[j][2], r.bbox[3])).extract_text()
+        out.append(rows)
+    return out
+
+
+def heading_line(raw, nxt):
+    """A heading's second line set as its own table row (2025: "NEET" | "RANK", "Local" | "Area"): no serial, no
+    digit, only heading words. -> the two lines joined cell by cell, or None."""
+    if not nxt or len(nxt) != len(raw) or cell(nxt[0]):
+        return None
+    words = [cell(c) for c in nxt if cell(c)]
+    if not words or not all(re.fullmatch(r"(?i)rank|score|area|local area|no\.?", w) for w in words):
+        return None
+    return [f"{cell(a)} {cell(b)}".strip() for a, b in zip(raw, nxt)]
 
 
 def read(tables_of, n_pages):
@@ -145,23 +190,44 @@ def read(tables_of, n_pages):
     rows, odd, fs, college = [], [], None, ""
     for pno in range(n_pages):
         for t in tables_of(pno):
-            for raw in t:
-                h = header(raw)
+            head_odd = False
+            t = list(t)
+            skip = False
+            above = None  # the text line just above, when not a candidate's row
+            for i, raw in enumerate(t):
+                if skip:
+                    skip = False
+                    continue
+                two = heading_line(raw, t[i + 1] if i + 1 < len(t) else None)
+                h = header(two) if two else None
+                skip = bool(h)
+                h = h or header(raw)
                 if h:
+                    if head_odd:
+                        odd.pop()  # a heading printed twice, the second over the first: the second's names count
+                    if above and "," in above and not NOT_A_COLLEGE.match(above) and not re.search(r"-\s*(MBBS|BDS)\s*-", above):
+                        college = above  # the line right above a heading names the college (2026 CQ Stray:
+                        # "RVS,CHITTOOR", no college word, no code; a candidate's name run on has no comma)
+                    above = None
                     fs = h
                     unknown = [f for f in fs if f and f.startswith("?") and f != "?"]
+                    head_odd = bool(unknown)
                     if unknown:
                         odd.append(f"page {pno + 1}: unknown heading {unknown}")
                     continue
+                head_odd = False
                 cs = [cell(c) for c in raw]
                 filled = [c for c in cs if c]
                 if not filled:
                     continue
                 if not cs[0][:1].isdigit():
                     name = " ".join(filled)
-                    if COLLEGE.search(name) and not NOT_A_COLLEGE.match(name):
+                    above = name
+                    if (COLLEGE.search(name) or CODE_HEAD.match(name) and not re.search(r"-\s*(MBBS|BDS)\s*-", name)) \
+                            and not NOT_A_COLLEGE.match(name):
                         college = name
                     continue
+                above = None
                 if fs is None:
                     continue  # the notice's own numbered lines ("2. Date of Commencement of classes ...")
                 if len(cs) != len(fs):
@@ -172,6 +238,9 @@ def read(tables_of, n_pages):
                     if f in FIELDS:
                         r[f] = c
                 for f in ("sno", "air", "score"):
+                    if sorted(re.sub(r"\d", "", r[f])) == sorted("NEET") and re.search(r"\d", r[f]):
+                        r[f] = re.sub(r"\D", "", r[f])  # pdfplumber runs the cut-off heading "NEET" into the first row's
+                        # score ("N5E6E2T" = 562, 2024 CQ BDS R3 page 3): exactly those four letters, taken out
                     if re.fullmatch(r"\d+", r[f]):
                         r[f] = int(r[f])
                     else:
@@ -197,7 +266,8 @@ def seat(s):
         return None
     code, course, rest = m.groups()
     out = {"code": code, "course": course, "area": None, "cat": None, "tags": [], "gender": None, "mrc": False, "n": None}
-    q = re.fullmatch(r"(B1|B2|C|CA-SF|CA-NRI)--?(\d+)", rest)  # 2024 MQ minority colleges: 'GMCE-MBBS-CA-SF--1', as printed
+    q = re.fullmatch(r"((?:B1|B2|C|CA-SF|CA-NRI)(?:-L)?)--?\(?(\d+)\)?", rest)  # 2024 MQ: 'GMCE-MBBS-CA-SF--1', 'ANDV-BDS-B1--(1)';
+    # 2026 MQ BDS 'ANDV - BDS - C - L--1': an NRI (C) seat filled from the general merit (its holders are not NRIs)
     if q:
         return dict(out, cat=q.group(1), n=int(q.group(2)))
     if "(MRC)" in rest or rest.endswith("-MRC") or "-MRC-" in rest:
@@ -237,19 +307,29 @@ def seat(s):
     if len(toks) != 1:
         return None
     out["cat"] = toks[0]
-    if out["cat"] not in ("MINORITY", "ANGLO") and (out["gender"] is None or out["area"] is None):  # 'SMCV-MBBS-1-APUR_ANGLO'
-        return None
+    if out["cat"] not in ("MINORITY", "ANGLO") and (out["gender"] is None and not out.get("con") or out["area"] is None):
+        return None  # 'SMCV-MBBS-1-APUR_ANGLO'; 2025 'ACSR - MBBS - APUR - SC2 - CON --- 7': a converted seat, no gender
     return out
 
 
 def outer_tables(page):
     """PyMuPDF's tables on a page, less any found again inside another (it can find a college's block as a second table
-    within the page's table: its rows would be read twice)."""
-    ts = page.find_tables().tables
+    within the page's table: its rows would be read twice). A college's name printed between two tables, outside both
+    (2024 MQ BDS R1 page 22: "Vishnu Dental College, Bhimavaram"), is given as a one-cell row before the table under it."""
+    ts = mu_find(page)
     area = [abs(pymupdf.Rect(t.bbox)) for t in ts]
     inside = [t for i, t in enumerate(ts) if any(j != i and area[j] > area[i] and pymupdf.Rect(o.bbox).contains(pymupdf.Rect(t.bbox))
                                                  for j, o in enumerate(ts))]
-    return [t.extract() for t in ts if t not in inside]
+    out, prev = [], None
+    for t in sorted((t for t in ts if t not in inside), key=lambda t: t.bbox[1]):
+        if prev is not None:  # words whose middle lies in the gap (these fonts' boxes run into the rows around it)
+            ws = sorted((w for w in page.get_text("words") if prev < (w[1] + w[3]) / 2 < t.bbox[1]), key=lambda w: (round(w[3]), w[0]))
+            gap = " ".join(w[4] for w in ws)
+            if gap and len(gap) < 120 and (COLLEGE.search(gap) or CODE_HEAD.match(gap)) and not NOT_A_COLLEGE.match(gap):
+                out.append([[gap]])
+        out.append(t.extract())
+        prev = t.bbox[3]
+    return out
 
 
 def fetch(name):
@@ -314,7 +394,7 @@ def main():
         doc = pymupdf.open(stream=data)
         a, odd_a = read(lambda i: outer_tables(doc[i]), len(doc))
         with pdfplumber.open(CACHE / name) as pl:
-            b, odd_b = read(lambda i: pl.pages[i].dedupe_chars().extract_tables(), len(pl.pages))
+            b, odd_b = read(lambda i: plumb(pl, i, plumb_tables), len(pl.pages))
         for r in a + b:  # the "ti" ligature: PyMuPDF "\u019f", pdfplumber "(cid:415)"
             r["college"] = r["college"].replace("\u019f", "ti").replace("(cid:415)", "ti")
         na = [dict(r, college=re.sub(r"\s", "", r["college"])) for r in a]
@@ -331,7 +411,7 @@ def main():
              "n_odd": [len(odd_a), len(odd_b)],
              "diff": [({k: v for k, v in x.items() if x.get(k) != y.get(k)}, {k: v for k, v in y.items() if x.get(k) != y.get(k)},
                        x.get("page")) for x, y in zip(na, nb) if x != y][:8]}
-        summary = [x for x in summary if x["doc"] != _id] + [s]
+        summary = [x for x in (json.loads(sf.read_text()) if sf.exists() else []) if x["doc"] != _id] + [s]  # re-read: parallel runs
         sf.write_text(json.dumps(summary, indent=1))
         print(_id, len(doc), "pages", len(a), "rows", "agree" if same else f"DIFFER (b {len(b)}, odd {len(odd_a)}/{len(odd_b)})",
               own or "", flush=True)
