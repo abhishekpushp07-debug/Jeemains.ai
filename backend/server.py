@@ -60,6 +60,7 @@ import witcircle
 import wc_neet
 import wc_rank
 import wc_rank_estimate
+import wc_college
 import wc_control
 import wc_cards
 import wc_factory
@@ -172,6 +173,7 @@ api.include_router(witcircle.make_router(db, rf_user))  # Witcircle part 1: the 
 api.include_router(wc_neet.make_router(db))  # Witcircle part 4: the owner approves NEET's chapters one by one (/api/owner/witcircle/neet/chapters)
 api.include_router(wc_rank.make_router(db))  # Witcircle part 5: NEET Rank's official tables (/api/rank/neet) and their checks
 api.include_router(wc_rank_estimate.make_router())  # NEET Rank World: marks -> rank, rank -> marks, percentile -> rank from NTA's numbers (/api/rank/neet/estimate)
+api.include_router(wc_college.make_router(db))  # NEET college data: the owner's review and holds of MCC's closing ranks (/api/owner/witcircle/college)
 api.include_router(wc_control.make_router())
 api.include_router(wc_cards.make_router(db, rf_user))  # Witcircle v6 part 2: card reports, holds, fixes, review  # Witcircle part 8: the owner's control room (/api/owner/witcircle)
 api.include_router(wc_factory.make_router(db))  # Witcircle V8 card factory: card pictures (/api/rf/pictures) + the owner's batch and source switches

@@ -1,0 +1,1168 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><meta charset="utf-8" /><meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" /><meta name="viewport" content="width=divise-width, initial-scale=1.0" /><title>
+	Candidate Login 
+</title><link rel="icon" type="image/png" href="/portal/Services/DMEMP/Images/DME.png" />
+
+    <script src="/portal/Services/DMEMP/js/jquery.min.js"></script>
+    
+    <link href="/portal/Services/DMEMP/Css/DMENewStyle.css" rel="stylesheet" /><link href="/portal/Services/DMEMP/Css/font-awesome/css/font-awesome.css" rel="stylesheet" /><link href="/portal/Services/DMEMP/Css/font-awesome/css/font-awesome.min.css" rel="stylesheet" /><link href="/portal/Services/DMEMP/Css/jquery.mCustomScrollbarNew.css" rel="stylesheet" />
+    <script src="/portal/Services/DMEMP/Js/jquery.mCustomScrollbarNew.concat.min.js"></script>
+
+    <!--- Js --->
+
+    <script src="/portal/Services/DMEMP/Js/LoginValidation.js"></script>
+    <script src="/portal/headers/MPOnlineHeader/shaencryption.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/Portal/headers/MPOnlineHeader/MPOnlineCrypto.js"></script>
+    <script type="text/javascript" src="/Portal/headers/MPOnlineHeader/SHA512.js"></script>
+
+    
+    <link rel="alternate" hreflang="en" href="@enUrl" /><link rel="alternate" hreflang="hi" href="@hiUrl" /><link rel="alternate" hreflang="x-default" href="@enUrl" />
+
+    <script type="text/javascript">
+
+
+        function CheckValidation() {
+
+            if (performcheckbutton()) {
+
+
+                if (!LoginValidationCaptcha()) {
+                    return false;
+
+                }
+                validateUserDMEUG();
+
+
+                return true;
+            }
+
+
+            else { return false; }
+
+        }
+
+        //////////////////// New Captcha Validation /////////////////////////
+        function LoginValidationCaptcha() {
+
+            var txtcaptcha = document.getElementById('NewCaptcha_txtimgcode');
+            if (txtcaptcha.value == "") {
+                alert("Please Enter Captcha.");
+                return false;
+            }
+
+            return true;
+        }
+
+        //////////////////// ******************* /////////////////////////
+
+    </script>
+
+    <!-- Google Tag Manager Code Added on 24/12/2025 -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-NBN7BZ7V');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1881373119928267');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display: none"
+            src="https://www.facebook.com/tr?id=1881373119928267&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Meta Pixel Code -->
+
+
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) Code Added on 24/12/2025 -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NBN7BZ7V"
+            height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="shortcut icon" href="/Portal/headers/favicon.ico" />
+
+
+<script language="javascript" src="/Portal/headers/MPOnlineHeader/WriteConstants.js" type="text/javascript"></script>
+<script language="javascript" src="/Portal/headers/MPOnlineHeader/ErrorHandler.js" type="text/javascript"></script>
+<script type="text/javascript">
+langid='hi-IN';
+userName='Guest';
+ToggleURL="/Portal/Services/DMEMP/DMEUG/Profile/ProfileLoginHome.aspx"; 
+Header="subheaderblank()"; 
+</script>
+   
+  
+<script type="text/javascript">var MsgDiv = document.createElement("div");MsgDiv.id="divclMsg";document.body.appendChild(MsgDiv);</script>
+
+<script type="text/javascript">
+
+if (self === top) 
+{
+    var antiClickjack = document.getElementById("antiClickjack");
+    antiClickjack.parentNode.removeChild(antiClickjack);
+} else 
+{
+       if(ToggleURL.match('/ShowReciept.aspx'))
+{
+    var antiClickjack = document.getElementById("antiClickjack");
+    antiClickjack.parentNode.removeChild(antiClickjack);
+}
+else{  top.location = self.location;}
+}
+
+$(document).ready(function() 
+{
+    try{
+        var AnchSlide = document.getElementById('AnchSlide');
+        AnchSlide.click();
+    }
+    catch(err){}
+    if (!navigator.onLine)
+    {  
+        document.body.innerHTML = 'Loading...';
+        window.location = '/Portal/Errors.htm';
+    }
+}); 
+var e = setInterval("TimeTick()", 10)
+var counse_disclaimer_msg = "The information contained in this document and/or receipt contains confidential information. Please do not share this information with anybody."
+</script> 
+
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-TNWGK7" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+
+<script type="text/javascript">
+$(document).ready(function () 
+{
+    $('a.login-window').click(function () {
+        // Getting the variable's value from a link
+        var loginBox = $(this).attr('href');
+
+        //Fade in the Popup and add close button
+        $(loginBox).fadeIn(300);
+
+        //Set the center alignment padding + border
+        var popMargTop = ($(loginBox).height() + 24) / 2;
+        var popMargLeft = ($(loginBox).width() + 24) / 2;
+
+        $(loginBox).css({
+            'margin-top': -popMargTop,
+            'margin-left': -popMargLeft
+        });
+
+        // Add the mask to body
+        $('body').append('<div id="mask"></div>');
+        $('#mask').fadeIn(300);
+
+        return false;
+    });
+
+    // When clicking on the button close or the mask layer the popup closed
+    $('a.close, #mask').live('click', function () {
+        $('#mask , .login-popup').fadeOut(300, function () {
+            $('#mask').remove();
+        });
+        return false;
+    });
+});
+
+
+$(document).ready(function() 
+{
+    try{
+        var AnchSlide = document.getElementById('AnchSlide');
+        AnchSlide.click();
+
+        var ids = document.getElementById('divScriptsUsed');
+
+        ids.innerHTML("");
+
+    }
+    catch(err){}
+});
+
+</script>
+
+
+    
+
+
+
+
+<div class="preheader">
+    <div class="container">
+        <div class="dme_logindtlslnks">
+            <div id="DMEMasters_divLoginHead" style="display: inline;">
+
+                <div class="left_link float_left">
+                    <a href="/portal/services/dmemp/dmehome.aspx"><i class="fa fa-home" aria-hidden="true"></i>Home </a>
+                    <a href="http://www.medicaleducation.mp.gov.in" id="DMEMasters_deptmedical1" target="_blank" class="department">Departmental Website </a>
+                    
+                     
+                    <a href="https://www.mponline.gov.in" target="_blank">MPOnline Portal</a>
+                    <a href="https://helpdesk.mponline.gov.in/" target="_blank">Help Desk </a>
+                </div>
+
+                <div class="float_right">
+                    <div id="DivHeaderBut">
+                        <div class="helpCenter"><i class="fa fa-sign-in" aria-hidden="true"></i>Help Line No:0755 6720204 |</div>
+                        <div id="DivLoginDtls" style="visibility: visible;">
+                            G2g Login:  <a href="/Portal/frmLogin.aspx?loginType=G&depid=N" id="DMEMasters_ancAttendace" class="login-window">Attendance </a>
+                            <a href="/Portal/frmLogin.aspx?loginType=G&depid=V" id="DMEMasters_ancVerification" class="login-window">Verification </a>
+                            <a href="/Portal/frmLogin.aspx?loginType=G&depid=I" class="login-window">Admission </a>
+                            <a href="/Portal/frmLogin.aspx?loginType=G&depid=A" class="login-window">Admin </a>
+                            <a href="/Portal/frmLogin.aspx?loginType=K&depid=K" class="login-window">Kiosk </a>
+                        </div>
+                        <div id="DivLoginDtlsMob">
+                            <div class="dropdown">
+                                <span>Login</span><div class="dropdown-content">
+                                    <p id="DMEMasters_ancAttendace1">
+                                        <a href="/Portal/frmLogin.aspx?loginType=G&depid=N" class="login-window">Attendance </a>
+                                    </p>
+                                    <p id="DMEMasters_ancVerification1">
+                                        <a href="/Portal/frmLogin.aspx?loginType=G&depid=V" class="login-window">Verification </a>
+                                    </p>
+                                    <p>
+                                        <a href="/Portal/frmLogin.aspx?loginType=G&depid=I" class="login-window">Admission </a>
+                                    </p>
+                                    <p>
+                                        <a href="/Portal/frmLogin.aspx?loginType=G&depid=A" class="login-window">Admin </a>
+                                    </p>
+                                    <p>
+                                        <a href="/Portal/frmLogin.aspx?loginType=K&depid=K" class="login-window">Kiosk </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+</div>
+<div class="header">
+    <div class="container">
+        <div class="col-33 float_left">
+            <div class="mid-lvl-padding txt_left">
+                <img src="/portal/services/dmemp/Images/dme_logo.png" id="DMEMasters_dmeLogo" />
+                 
+                
+            </div>
+        </div>
+        <div class="col-33 float_left">
+            <div class="mid-lvl-padding txt_centre srvc_logo">
+                <img src="/portal/services/dmemp/Images/srvc_logo.png" alt="" />
+            </div>
+        </div>
+        <div class="col-33 float_left">
+            <div class="mid-lvl-padding txt_right mpo_logo">
+                <a href="https://www.mponline.gov.in">
+                    
+                    
+                    <img src="https://www.mponline.gov.in/QuicK Links/PortalImages/MPOHeaderFooterLogo/MPOnline_Logo.png" alt="MPOnline Ltd">
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <form method="post" action="./ProfileLoginHome.aspx" onsubmit="javascript:return WebForm_OnSubmit();" id="form1" autocomplete="off">
+<div class="aspNetHidden">
+<input type="hidden" name="__AntiXsrfToken" id="__AntiXsrfToken" value="69eb106021b94b69b793fb394007a0a3" />
+<input type="hidden" name="_AntiXsrfUnqTkn" id="_AntiXsrfUnqTkn" value="e20d35cb524146e1a3716c311e157c6c" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+
+<script src="/Portal/WebResource.axd?d=Vez09OwhWlQ6IlWB4I2eVDH8rOu3g4fgcnUTP_Z402OJ0zk-8LV1wXCGTOVIguUgDdrHIcXp242x2nlru4HIvecSmDs1&amp;t=638611936865085946" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9BFA2EDA" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="zd3IwZXk7NBiG7d5wC+5Yys5r7FCjo6vla3pap/EnNDuejOdV8lOYwrkUFXt6UF9yR4XAyp48KT6lYguDn/wIgHZ2wXCvgVXd4DiaFp2WnxpHQ06DqbyHsxvk5+6idZONLmjdnAmtxn+XKGgBLmjUWaTmnHo7wfJRRdjhNQFhPCnCKZD2c4ZWGmu4K+zXsU2zGq5y22HCIdYXPt7OfQl1EqthHNx1WaImnuEuo30m8a3MwtA7RMDVuwnCx4S8tVDHdaTCqHBsza2fSLM5E+FO/pbdGqlw7H3vsZEpQUl+t5l1EVddoKk18kOMH+V8Zs7eS8MgwHgY7bPGmJ+aMfnYUv3p+k=" />
+</div>
+        <input type="hidden" name="hdnslt" id="hdnslt" value="eEmdnBC2RhL3nqsc8kn7bh3jaX0ygFh3" />
+
+        <div class="banner txt_centre">
+            <div class="banner_overlay p_r">
+                <h1 class="b">MP STATE Combined U.G.
+                    <span>Counselling-2026</span></h1>
+
+                <div class="custom-marquee">
+                    <div class="marquee-track">
+                        <div class="marquee-content">
+                            <span class="item">
+                                <span id="lblmarque"><font color='yellow'> In case of any query or appeal regarding the counselling process email at mpugpgcounselling[at]gmail[dot]com</font></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+        <div class="index_wrapper">
+            <div class="container p_r">
+                <div class="col-75 top_neg">
+                    <div class="col-33 float_left txt_centre ">
+                        <div class="link_box1 shadow tooltip">
+                            <div class="tooltiptext top" data-toggle="tooltip">
+                                <h4 class="txt_left">Latest Instructions</h4>
+                                <div class="Div1">
+                                    <ul>
+                                        
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Advisory and Instruction PG_compressed_70.pdf' target=_blank>Student Advisory and Instruction for Special Stray Vacancy Round MP State Combined Counselling NEET UG 2026 (Dated 13.11.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display Eligible_Candidate_List_Special_StrayVacancy_Round_c_69.pdf' target=_blank>List of Eligible Candidates for Special Stray Vacancy Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026  (Date- 11.11.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display Special stray vacany seat 2026_68.pdf' target=_blank>Remaining vacancies in Private Medical/Dental Colleges for Special Stray Vacancy Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026 (Date- 11.11.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Special Stray Vacancy Round NEET UG 2026_65.pdf' target=_blank>Time schedule for Special Stray Vacancy Round MP State Combined counselling NEET UG 2026 ( Dated- 05.11.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Stray vacancy instructions_64.pdf' target=_blank>Stray Vacancy Round Instructions (for College and Students) MP State Combined counselling NEET UG 2026-27 (Dated-22.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Student Advisory for Stray Vacancy Round MP State Combined Counselling NEET UG 2026_63.pdf' target=_blank>Student Advisory for Stray Vacancy Round MP State Combined Counselling NEET UG 2026 (Dated 22.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display List of Eligible Candidates for Stray Vacancy Round_1_60.pdf' target=_blank>List of Eligible Candidates for Stray Vacancy Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026  (Date- 21.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display Remaining vacancies in Government and Private stray round_59.pdf' target=_blank>Remaining vacancies in Government and Private Medical/Dental Colleges for Stray Vacancy Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026 (Date- 21.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Time schedule 2026_58.pdf' target=_blank>Time schedule for Stray Vacancy Round MP State Combined Counselling NEET UG 2026- (Dated-19.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Extension 26_57.pdf' target=_blank>Notice For Extension Of Last Date Of Admission M.P. State combined counselling- NEET UG 2026 (MOP UP Round) (MBBS/BDS Course) (Dated-14.10.2026</a>
+                                                </li>
+                                            
+                                    </ul>
+                                </div>
+                                <div class="box_btn"><a href="Instructions.aspx?tab=tab1">View More..</a></div>
+                            </div>
+                            <i class="fa fa-sticky-note" aria-hidden="true"></i>
+                            <br />
+                            Latest<br />
+                            Instruction
+                        </div>
+                    </div>
+                    <div class="col-33 float_left txt_centre ">
+                        <div class="link_box2 shadow tooltip">
+                            <div class="tooltiptext top">
+                                <h4 class="txt_left">Counselling
+              Schedule</h4>
+                                <div class="Div1">
+                                    <ul>
+                                        
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Special Stray Vacancy Round NEET UG 2026_65.pdf' target=_blank>Time schedule for Special Stray Vacancy Round MP State Combined counselling NEET UG 2026 ( Dated- 05.11.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/MOP UP Round time schedule UG 2026_46.pdf' target=_blank>Time schedule for MOP UP Round MP STATE COMBINED COUNSELLING NEET UG 2026-27 (Dated-21.09.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Time Schedule - Second Round_35.pdf' target=_blank>Tentative Time Schedule for Second round of Counselling MP STATE COMBINED COUNSELLING NEET UG 2026-27  (Dated-03.09.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Revised time schedule First round 2026_29.pdf' target=_blank>Revised Time Schedule for First Round of Counselling MP State Combined Counselling NEET UG 2026-27 (Dated 20.08.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Time schedule 2026_3.pdf' target=_blank>Time Schedule for First Round of Counselling MP State Combined Counselling NEET UG 2026-27 (Dated 03.08.2026)</a>
+                                                </li>
+                                            
+                                    </ul>
+                                </div>
+                                <div class="box_btn"><a href="Instructions.aspx?tab=tab2">View More..</a></div>
+                            </div>
+                            <i class="fa fa-calendar" aria-hidden="true"></i>
+                            <br />
+                            Counselling
+          Schedule
+                        </div>
+                    </div>
+                    <div class="col-33 float_left txt_centre ">
+                        <div class="link_box3 shadow tooltip">
+                            <div class="tooltiptext top">
+                                <h4 class="txt_left">Seat Charts</h4>
+                                <div class="Div1">
+                                    <ul>
+                                        
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display Special stray vacany seat 2026_68.pdf' target=_blank>Remaining vacancies in Private Medical/Dental Colleges for Special Stray Vacancy Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026 (Date- 11.11.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display Remaining vacancies in Government and Private stray round_59.pdf' target=_blank>Remaining vacancies in Government and Private Medical/Dental Colleges for Stray Vacancy Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026 (Date- 21.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display opt for upgarde in mopup round_52.pdf' target=_blank>List of Candidates Who Have Opted for Upgrade (Virtual Vacancy) In Second Round of MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026 (Date- 03.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Final seat chart 13_08_2026_22.pdf' target=_blank>Distribution of MBBS/BDS Seats in Government and Private Medical and Dental Colleges of Madhya Pradesh NEET UG 2026 1st Round (Date 13.08.2026) (Final)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/seat chart 2026_20.pdf' target=_blank>Distribution of MBBS/BDS Seats in Government and Private Medical and Dental Colleges of Madhya Pradesh NEET UG 2026 1st Round (Date 11.08.2026)</a>
+                                                </li>
+                                            
+                                    </ul>
+                                </div>
+                                <div class="box_btn"><a href="Instructions.aspx?tab=tab3">View More..</a></div>
+                            </div>
+                            <i class="fa fa-area-chart" aria-hidden="true"></i>
+                            <br />
+                            Seat Chart
+                        </div>
+                    </div>
+                    <div class="col-33 float_left txt_centre ">
+                        <div class="link_box4 shadow tooltip">
+                            <div class="tooltiptext">
+                                <h4 class="txt_left">State Merit</h4>
+                                <div class="Div1">
+                                    <ul>
+                                        
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display Eligible_Candidate_List_Special_StrayVacancy_Round_c_69.pdf' target=_blank>List of Eligible Candidates for Special Stray Vacancy Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026  (Date- 11.11.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display List of Eligible Candidates for Stray Vacancy Round_1_60.pdf' target=_blank>List of Eligible Candidates for Stray Vacancy Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026  (Date- 21.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display List of Eligible Candidates for MOP UP Round_50.pdf' target=_blank>List of Eligible Candidates for MOP UP Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026 (Date- 03.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display Revised Merit list of MP State Registered Candidates for mopup round_49.pdf' target=_blank>Revised Merit list of MP State Registered Candidates After Fresh Registration Before MOP UP Round for MP State NEET UG Counselling (MBBS/BDS Course) - 2026 (Date- 03-10-2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display DMEUG_2026_Eligible_Candidate_List_SR_Round_40.pdf' target=_blank>List of Eligible Candidates for Second Round - MP State Combined NEET UG Counselling (MBBS/BDS Course) - 2026 (Date- 07.09.2026)</a>
+                                                </li>
+                                            
+                                    </ul>
+                                </div>
+                                <div class="box_btn"><a href="Instructions.aspx?tab=tab4">View More..</a></div>
+                            </div>
+                            <i class="fa fa-star-o" aria-hidden="true"></i>
+                            <br />
+                            State Merit
+                        </div>
+                    </div>
+                    <div class="col-33 float_left txt_centre ">
+                        <div class="link_box5 shadow tooltip">
+                            <div class="tooltiptext">
+                                <h4 class="txt_left">Rule Book/Steps/User Manual</h4>
+                                <div class="Div1">
+                                    <ul>
+                                        
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Time schedule 2026_58.pdf' target=_blank>Time schedule for Stray Vacancy Round MP State Combined Counselling NEET UG 2026- (Dated-19.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/DME NEET UG 2026 First Round Choice Filling Locking User Manual_24.pdf' target=_blank>USER MANUAL OF FIRST ROUND CHOICE FILLING AND CHOICE LOCKING PROCESS - MP STATE NEET UG COUNSELLING 2026-27 (MBBS/BDS Course)(Date- 15.08.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/DME NEET UG 2026 Registration  New User Manual large2 (1)_9.pdf' target=_blank>USER MANUAL FOR PROFILE CREATION AND REGISTRATION PROCESS OF MP STATE COMBINED NEET UG COUNSELLING 2026-27 (MBBS/BDS Course) (DATE- 05.08.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Admission_Rule_and_all_Amendment (2)_2.pdf' target=_blank>मध्‍य प्रदेश चिकित्‍सा शिक्षा प्रवेश नियम 2018 एवं संशोधन जून 2019, 05 अक्‍टूबर 2021, 26 जुलाई 2022, 10 मई 2023, 02 जुलाई 2024 तथा 3 सितम्‍बर 2025 ( Dated 03.08.2026)</a>
+                                                </li>
+                                            
+                                    </ul>
+                                </div>
+                                <div class="box_btn"><a href="Instructions.aspx?tab=tab5">View More..</a></div>
+                            </div>
+                            <i class="fa fa-book" aria-hidden="true"></i>
+                            <br />
+                            Rule Book/Steps/<br />
+                            User Manual
+                        </div>
+                    </div>
+                    <div class="col-33 float_left txt_centre ">
+                        <div class="link_box6 shadow tooltip">
+                            <div class="tooltiptext">
+                                <h4 class="txt_left">Allotment List</h4>
+                                <div class="Div1">
+                                    <ul>
+                                        
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display Mopup Round Allotment List_56.pdf' target=_blank>Mopup Round Allotment List (Provisional) - MP State Combined NEET UG Counselling 2026 (MBBS/BDS Course) (Date:- 10.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display Mopup Round Allotment Opening Closing_55.pdf' target=_blank>Mopup Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2026 (MBBS/BDS Course) (Date:- 10.10.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/DISPLAY_ALLOTMENT_RESULT_2026_DME_UG_SR_REPORT 1_43.pdf' target=_blank>Second Round Allotment List (Provisional) - MP State Combined NEET UG Counselling 2026 (MBBS/BDS Course) (Date:- 11.09.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Revised Second Round Allotment Opening Closing 2026_DME_UG_SR_REPORT_42.pdf' target=_blank>Revised Second Round Allotment Opening Closing - MP State Combined NEET UG Counselling 2026 (MBBS/BDS Course) (Date:- 11.09.2026)</a>
+                                                </li>
+                                            
+                                                <li class="txt_left">
+                                                    <a href='/ql_dme/DMECounselling_Public/DMEUG/2026/Display 2026_DME_UG_ALLOTMENT_REPORT_FR_31.pdf' target=_blank>First Round Allotment List (Provisional) - MP State Combined NEET UG Counselling 2026 (MBBS/BDS Course) (Date:- 24.08.2026)</a>
+                                                </li>
+                                            
+                                    </ul>
+                                </div>
+                                <div class="box_btn"><a href="Instructions.aspx?tab=tab6">View More..</a></div>
+                            </div>
+                            <i class="fa fa-list" aria-hidden="true"></i>
+                            <br />
+                            Allotment List
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="col-25 top_neg_lgn">
+                    <div class="create_profile">
+                        <div class="new_registration txt_centre">
+                            Don`t Have a Password..?
+                        <a href="ProfileRegistration.aspx">Create Profile</a>
+                        </div>
+                    </div>
+
+                    <div id="divCandidate" class="logn_bg">
+                        <h1 class="txt_centre">Candidate Corner</h1>
+                        <div class="candidate_area">
+                            
+                            <div class="text_wrapper">
+                                <input name="txtRollno" type="text" maxlength="30" id="txtRollno" class="input" onpaste="return true;" placeholder="Enter NEET (UG)-2026 Roll No." onCopy="return true;" />
+                                <span id="RqfRollno" style="color:Red;display:none;"> Please Enter NEET (UG)-2026 ROLLNO </span>
+                                <span id="RegularExpressionValidator1" style="color:Red;display:none;">Please Enter Valid NEET (UG)-2026 ROLLNO.</span>
+                            </div>
+
+                            
+                            <div class="pass_wrapper">
+                                <input name="txtPassword" type="password" id="txtPassword" class="input" placeholder="Enter Password" autocomplete="new-password" />
+                                <span id="RqfPassword" style="color:Red;display:none;">Please Enter password</span>
+                            </div>
+
+                            
+
+
+<link href="/portal/Services/DMEMP/Css/DMENewStyle.css" rel="stylesheet" />
+<link href="/portal/Services/DMEMP/Css/jquery.mCustomScrollbarNew.css" rel="stylesheet" />
+<link href="/portal/Services/DMEMP/Css/font-awesome/css/font-awesome.css" rel="stylesheet" />
+<link href="/portal/Services/DMEMP/Css/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+
+
+<link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons" type="" />
+
+
+<script src="/Portal/Captcha/Js/responsivevoice.js"></script>
+
+<script type="text/javascript">
+    function Captchavoice() {
+
+        var CaptchaString = document.getElementById('NewCaptcha_hdnString').value;
+
+        // responsiveVoice.speak(CaptchaString, "Hindi Female", { rate: 0.90 });
+
+
+        responsiveVoice.speak(CaptchaString, "UK English Female", { rate: 0.90 });
+
+        // responsiveVoice.speak(CaptchaString);
+
+        return false;
+    }
+
+</script>
+
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+<meta name="viewport" content="width=divise-width, initial-scale=1.0" />
+
+
+
+
+
+
+<div class="captcha_area">
+    <input type="hidden" name="NewCaptcha$hdnString" id="NewCaptcha_hdnString" value="cFkbn" />
+
+    <div class="col-26 txt_centre">
+        <img id="NewCaptcha_imgCaptcha" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAeAFADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooPAzXMaX4uuNYtLa8s/C2tNZ3IDRztJaAbT/ER5+7H4Z9qA6XOnoqjpWqwavDcS26SKsFzLbN5gAJaNyjEYJ4yOKNK1WDV4biW3SRVguZbZvMABLRuUYjBPGRxQDVvyL1FFFABRRRQAUyXf5L+XjftO3Pr2p9FJq6sCPMfCv/AAj4k0AqZP8AhLtrDUxb7ftO7YfN+17vm8vcBjPfy9vGK0/h5pN7/wAIhoN3/wAJFqfk/Z0f7H5dt5WP7ufJ34/4Fn3ru6Kq+tw6WPI9JjMHiP7Zr3lXGgtrd7DZoy/u7W689tkkmeGLHcqseEOMcsTVc/8ACPLp+vm2MB8Ytq12NPz/AMfQl89tnlfxeX/e2/L9/d/FXslFKOlvJW/L/L8uw5O9/N3/AD/z/q55K2k2UfhzUta+zR/2rF4lbyrsjMsQN8qlUbqqkFsqODub1NetUUULRJf1sl+gN3bYUUUUCP/Z" />
+    </div>
+    
+    
+    
+
+    <div class="col-26 txt_centre border_none">
+       <input name="NewCaptcha$txtimgcode" type="text" maxlength="6" id="NewCaptcha_txtimgcode" class="fa-user-circle-o" autocomplete="off" placeholder="Captcha" />
+    </div>
+    <div class="col-16 txt_centre border_right">
+        <input type="image" src="/ql_dme/DMECounselling_Public/Captcha/sound_new.png" onclick="return Captchavoice();" />
+    </div>
+    <div class="col-16 txt_centre border_right">
+        <input src="/ql_dme/DMECounselling_Public/Captcha/refresh_new.png" name="NewCaptcha$ctl00" type="image" style="color: black;" />
+    </div>
+    <div class="col-16 txt_centr">
+        <div class="help_popup"><input type="image" id="myBtn" src="/ql_dme/DMECounselling_Public/Captcha/ques-img.png" alt="Help" /><div class="help_popuptext help_popuptext_top">
+            <h2>Help Instruction</h2>                    
+            <ul id="NewCaptcha_OLAlphanumeric" class="captcha_new">
+                        <li>Please enter the text you see in the image, in the provided textbox. Doing so helps prevent automated programs from abusing this service.</li>
+                        <li>If you are not sure what the words are, either enter your best guess or click on the refresh button
+                            <img src="/ql_dme/DMECounselling_Public/Captcha/refresh.png" />
+                            to 'Get New Image' placed beside the image.</li>
+                    </ul>
+
+                    </div></div>
+
+
+
+        
+    </div>
+
+</div>
+
+
+                            <input type="submit" name="btnCheck" value="Submit" onclick="return CheckValidation();" id="btnCheck" class="lgn_btn" />
+
+                            
+
+                            
+                            <div class="candidate_forgot_pass txt_centre"><a href="RecoverStudentPassword.aspx">Forgot Password..?</a></div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="pre_link txt_centre">
+                        <a href="/Portal/Services/DMEMP/DMEUG/NotificationPage.aspx" target="_blank">Previous Year Notification</a>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="contact">
+                <div class="container">
+                    <div class="col-50">
+                        <i class="fa fa-map-marker" aria-hidden="true"></i><b>Address:</b><br />
+                        <p>Department of Public Health and Medical Education</p>
+                        <p>6th floor, Satpura Bhawan,</p>
+                        <p>Arera Hills Bhopal,</p>
+                        <p>Madhya Pradesh 462004</p>
+                    </div>
+                    <div class="col-50 mt">
+                        <b><i class="fa fa-phone" aria-hidden="true"></i>Contact Detail:</b><br />
+                        <div class="contact_detail">
+                            <p><i class="fa fa-phone-square" aria-hidden="true"></i>0755-2555260</p>
+                            <p><i class="fa fa-fax" aria-hidden="true"></i>0755-2578844</p>
+                            <p><i class="fa fa-envelope-open" aria-hidden="true"></i>mpugpgcounselling[at]gmail[dot]com, dme12001[at]yahoo[dot]com</p>
+                            <p><i class="fa fa-globe" aria-hidden="true"></i>Website: http://www.medicaleducation.mp.gov.in</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        
+
+<style>
+    .poptable {
+        font-family: "Roboto", sans-serif !important;
+        border-radius: 10px;
+        border-collapse: collapse;
+        width: 100%;
+        box-shadow: 8px 10px 40px 10px rgba(0, 0, 0, .6);
+    }
+
+        .poptable td {
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+            border-radius: 10px;
+        }
+
+    .msglabel {
+        font-family: "Roboto", sans-serif !important;
+    }
+
+        .msglabel .modal-dialog {
+            border-radius: 10px;
+            min-width: 320px;
+            margin: 0 auto;
+        }
+
+        .msglabel .modal-header {
+            background: rgb(179,139,253);
+            background: linear-gradient(101deg, rgb(139, 205, 253) 0%, rgb(137, 177, 255) 0%, rgb(87, 133, 174) 100%);
+            border-radius: 5px 5px 0 0;
+            color: #fff;
+            padding: 5px 15px;
+            text-align: left;
+        }
+
+        .msglabel .modal-body p {
+            font-size: 18px;
+        }
+
+        .msglabel .modal-header .close {
+            margin-top: 0px;
+            color: #fff;
+            opacity: 1;
+            top: 13px;
+            position: absolute;
+            right: 15px;
+        }
+
+            .msglabel .modal-header .close:hover {
+                opacity: .5;
+            }
+
+    button.close {
+        padding: 0;
+        cursor: pointer;
+        background: 0 0;
+        border: 0;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+    }
+
+    .close {
+        float: right;
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1;
+        color: #000;
+        text-shadow: 0 1px 0 #fff;
+        filter: alpha(opacity = 20);
+        opacity: .2;
+    }
+
+    .modal-title {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.42857143;
+        font-weight: 500;
+    }
+
+    .modal-body {
+        position: relative;
+        padding: 15px;
+    }
+
+    .msglabel .modal-body p {
+        font-size: 18px;
+    }
+
+    .modal-footer {
+        padding: 15px;
+        text-align: right;
+        border-top: 1px solid #e5e5e5;
+    }
+
+    .popup-msg {
+        width: 990px;
+    }
+
+    .modal-title img {
+        vertical-align: middle;
+    }
+
+    #btnOK {
+        width: 70px;
+        margin: 10px 0;
+        background-color: #146bb9;
+        border: none;
+        padding: 10px 20px;
+        color: #fff;
+        font-size: 15px;
+    }
+    /* ================= PAGE LOADER ================= */
+
+   /* #MPOnlinePageLoader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.94);
+        z-index: 9999999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        transition: opacity 0.25s ease;
+    }
+
+        #MPOnlinePageLoader.loader-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+    .mponline-loader-box {
+        text-align: center;
+        font-family: "Roboto", Arial, sans-serif;
+    }
+
+    .mponline-loader-spinner {
+        width: 55px;
+        height: 55px;
+        border: 5px solid #e0eaf2;
+        border-top: 5px solid #146bb9;
+        border-right: 5px solid #5785ae;
+        border-radius: 50%;
+        animation: MPOnlineLoaderSpin 0.8s linear infinite;
+        margin: 0 auto 18px;
+    }
+
+    .mponline-loader-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #146bb9;
+        margin-bottom: 8px;
+    }
+
+    .mponline-loader-message {
+        font-size: 14px;
+        color: #555;
+    }
+
+    .mponline-loader-dots::after {
+        content: "";
+        animation: MPOnlineLoaderDots 1.5s infinite;
+    }
+
+    @keyframes MPOnlineLoaderSpin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes MPOnlineLoaderDots {
+        0% {
+            content: "";
+        }
+
+        25% {
+            content: ".";
+        }
+
+        50% {
+            content: "..";
+        }
+
+        75% {
+            content: "...";
+        }
+    }*/
+</style>
+
+<div class="container p_r">
+    <div class="server_name">
+        <span id="DMEFooters_lblServer">BRAHMAGUPTA</span>
+    </div>
+</div>
+
+
+<div class="footer txt_centre">
+    Powered by:<a href="https://www.mponline.gov.in"><img src="https://www.mponline.gov.in/QuicK Links/PortalImages/MPOHeaderFooterLogo/MPO_footer.png" alt="MPOnline Ltd"></a>
+
+    <a href="https://www.mponline.gov.in/quick%20links/product%20catalogue/ERP%20Solution%20(University).pdf" target="_blank">
+        <img src="https://www.mponline.gov.in/quick%20links/product%20catalogue/ERP_finallogo.png" style="width: 50px;" alt="ERP LOGO" /></a>
+</div>
+
+
+
+
+<!-- MPOnline Common Page Loader -->
+
+
+<script>
+
+
+
+    var Footer = "";
+    //alert(Footer);
+    document.write(Footer);
+    //var h= screen.height;
+    var w = screen.Width;
+
+
+
+    try {
+        var MyForm = document.forms[0];
+
+        if (MyForm) {
+
+            if (MyForm.className != "Ignore") {
+                MyForm.style.width = 964;
+                MyForm.style.margin = (w - 964 - 22) / 2;
+                MyForm.style.marginTop = 10;
+                MyForm.style.marginBottom = 10;
+                MyForm.className = "Container";
+
+            }
+
+        }
+
+
+    }
+    catch (err) {
+
+    }
+
+    try {
+
+
+        var Elem = GEI("Msg") ? GEI("Msg") : (GEI("lblMsg") ? GEI("lblMsg") : GEI("lblException"));
+
+
+        if (Elem != null) {
+
+            WriteMessage(Elem.innerHTML);
+            Elem.style.display = "none";
+        }
+
+
+
+
+    }
+    catch (err) {
+        alert(err.message);
+
+    }
+
+
+    function WriteMessage(a) { var b = screen.height / 2 - 235; "" != a && document.write("<div id='TransScreen'  style='z-index:500;background-color:#333;position:fixed;top:0px;width:100%;opacity: 0.3;filter:alpha(opacity=30);'></div><div id='divMsg' style='top:" + b + "px;position:fixed;width:100%;z-index:10001; padding:20px 20px 0px; font-size:15px; z-index:999999 !important; text-align:center;color:#fff; '><table style='background-position: center; width: 500px; height: 265px;' align='center'><tr><td valign='top'><table align='center' width='85%' border='0' class='poptable'><tr><td class='popup-msg' style='color: black; text-align: center;font-size: 12px;'>" + "" + '</div> <div class="modal fade msglabel" id="myModal" style="min-height:110px;" role="dialog"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h4 class="modal-title"><img src="../../Images/msg.svg">Message</h4></div><div class="modal-body"><p>' + a + '</p></div></div></div></div><input id=\'btnOK\' cssclass="btnok" type=\'button\' value=\'ok\'  style=\'width:70px\'onclick=\'javascript:try{GEI("TransScreen").style.display="none";GEI("divMsg").style.display="none";var   Elem= GEI("Msg")?GEI("Msg"):(GEI("lblMsg")?GEI("lblMsg"):GEI("lblException"));Elem.style.display="none";}catch(err){};\'></td></tr></table></td></tr></table></div>') }
+
+
+
+    function GEI(X) { return document.getElementById(X); }
+</script>
+
+<script type="text/javascript">
+
+    function preventBack() { window.history.forward(); }
+
+    setTimeout("preventBack()", 0);
+
+    window.onunload = function () { null };
+
+
+    document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+    }, false);
+    document.addEventListener("keydown", function (e) {
+        //document.onkeydown = function(e) {
+        // "I" key
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 73) {
+            disabledEvent(e);
+        }
+        // "J" key
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 74) {
+            disabledEvent(e);
+        }
+        // "S" key + macOS
+        if (e.keyCode == 83 && (navigator.platform.match("Mac") ? e.metaKey : e.ctrlKey)) {
+            disabledEvent(e);
+        }
+        // "U" key
+        if (e.ctrlKey && e.keyCode == 85) {
+            disabledEvent(e);
+        }
+        // "P" key
+        if (e.ctrlKey && e.keyCode == 80) {
+            disabledEvent(e);
+        }
+        // "F12" key
+        if (event.keyCode == 123) {
+            disabledEvent(e);
+        }
+    }, false);
+    function disabledEvent(e) {
+        if (e.stopPropagation) {
+            e.stopPropagation();
+        } else if (window.event) {
+            window.event.cancelBubble = true;
+        }
+        e.preventDefault();
+        return false;
+    }
+
+
+    ///////***** Auto Complete Code added on 22/11/2019 ******/////////////////
+    $(document).ready(function () {
+        $(document).on('focus', ':input', function () {
+            $(this).attr('autocomplete', 'off');
+
+        });
+    });
+    ///////***** End ******/////////////////
+
+
+
+</script>
+
+<script type="text/javascript">
+    function burstCache() {
+        if (!navigator.onLine) {
+            document.body.innerHTML = 'Loading...';
+            window.location = 'Errors.aspx';
+        }
+    } </script>
+
+
+
+
+
+
+
+    
+<script type="text/javascript">
+//<![CDATA[
+var Page_Validators =  new Array(document.getElementById("RqfRollno"), document.getElementById("RegularExpressionValidator1"), document.getElementById("RqfPassword"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var RqfRollno = document.all ? document.all["RqfRollno"] : document.getElementById("RqfRollno");
+RqfRollno.controltovalidate = "txtRollno";
+RqfRollno.errormessage = " Please Enter NEET (UG)-2026 ROLLNO ";
+RqfRollno.display = "Dynamic";
+RqfRollno.validationGroup = "A0";
+RqfRollno.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+RqfRollno.initialvalue = "";
+var RegularExpressionValidator1 = document.all ? document.all["RegularExpressionValidator1"] : document.getElementById("RegularExpressionValidator1");
+RegularExpressionValidator1.controltovalidate = "txtRollno";
+RegularExpressionValidator1.errormessage = "Please Enter Valid NEET (UG)-2026 ROLLNO.";
+RegularExpressionValidator1.display = "Dynamic";
+RegularExpressionValidator1.validationGroup = "A1";
+RegularExpressionValidator1.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+RegularExpressionValidator1.validationexpression = "^[a-zA-Z0-9]{1,10}$";
+var RqfPassword = document.all ? document.all["RqfPassword"] : document.getElementById("RqfPassword");
+RqfPassword.controltovalidate = "txtPassword";
+RqfPassword.errormessage = "Please Enter password";
+RqfPassword.display = "Dynamic";
+RqfPassword.validationGroup = "A2";
+RqfPassword.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+RqfPassword.initialvalue = "";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+var Page_ValidationActive = false;
+if (typeof(ValidatorOnLoad) == "function") {
+    ValidatorOnLoad();
+}
+
+function ValidatorOnSubmit() {
+    if (Page_ValidationActive) {
+        return ValidatorCommonOnSubmit();
+    }
+    else {
+        return true;
+    }
+}
+        //]]>
+</script>
+</form>
+    <script type="text/javascript">
+        $(".Div1").mCustomScrollbar({
+            autoHideScrollbar: false,
+            theme: "dark",
+            advanced: {
+                updateOnContentResize: true
+            }
+        });
+    </script>
+</body>
+</html>

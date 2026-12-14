@@ -2179,3 +2179,10 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Backend: POST /api/rank/neet/estimate (backend/wc_rank_estimate.py; NTA numbers only; same gate as /api/rank/neet). Tests: tests/test_wc_rank_estimate.py, tests/test_wc_rank.py, tests/test_t1_neet_rank_estimate_api.py (26 pass).
 - Cut off, Target marks, College world, Compare, Dream college: SOON panes until MCC (AIQ 15%, AIIMS, JIPMER, deemed, central, ESIC) + all 36 states/UTs 2024–2026 round-wise closing data is collected; they open together.
 - NEXT: collect MCC rounds 2024–2026 (official allotment PDFs) -> closing ranks per college/course/quota/category; then the 36 states/UTs; then build the 5 college tools on it.
+
+## 13 Dec 2026 — Plan v9 Phase 1.1: MCC college data (preview only, NOT published; college tools stay closed)
+- Official MCC PDFs only (results 2024–2026, 19 rounds; 17 Round-1 seat matrices; 2026 joined list), kept in object storage with fingerprints (`wc_college_docs`).
+- Two independent reads of every list (read_b.py done; read.py check running in background), a third look (spot.py: 50 random closing ranks per round, all found on their page), seat totals match MCC's matrices at every college.
+- 639 colleges under MCC's own stable codes (`wc_colleges`); 32,034 opening/closing ranks with document+page (`wc_college_cutoffs`, build `mcc-20261213-104909`, `wc_college_builds`); quotas (`wc_college_quotas`); notes (AFMC, fees rule); fees/bonds from MCC's portal (`wc_college_money`: fees "not published" for all 631 in 2026, bond PDFs kept).
+- Backend `wc_college.py`: owner review (coverage, rounds, numbers with page link, hold/release with history, tools switch) in the control room; phone pack `GET /api/college/neet/pack` closed (423 SOON) until MCC + all 36 states/UTs are covered. Tests: tests/test_wc_college.py (5).
+- Details and run order: plan/witcircle/part11/mcc/PROGRESS.md. Next: Phase 1.2 (36 state/UT registers).

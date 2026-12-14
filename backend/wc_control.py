@@ -33,7 +33,7 @@ button{font:inherit;border-radius:999px;border:1px solid #3A3E4C;background:#232
 button.on{background:#1E7A46;border-color:#2FBF71}button.danger.on{background:#8A1220;border-color:#FF6B7A}button:disabled{opacity:.5;cursor:default}
 .tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#232633;color:#B9BDC9}.err{color:#FFB4B4}a{color:#7FDBFF}
 table{border-collapse:collapse;width:100%;font-size:13px}td{padding:4px 6px;border-top:1px solid #2C2F3B}
-label{display:block;margin:12px 0 4px;font-size:13px;color:#B9BDC9}input{box-sizing:border-box;width:100%;min-height:48px;font:inherit;color:#fff;background:#0E0F14;border:1px solid #3A3E4C;border-radius:12px;padding:10px 12px}
+label{display:block;margin:12px 0 4px;font-size:13px;color:#B9BDC9}select{width:100%;min-height:48px;font:inherit;color:#fff;background:#0E0F14;border:1px solid #3A3E4C;border-radius:12px;padding:10px 12px}input{box-sizing:border-box;width:100%;min-height:48px;font:inherit;color:#fff;background:#0E0F14;border:1px solid #3A3E4C;border-radius:12px;padding:10px 12px}
 button.wide{width:100%;min-height:48px;margin-top:16px;background:#2F6BFF;border-color:#2F6BFF;font-weight:600}
 li.key{color:#7CF0A8;font-weight:600}.scroll{overflow-x:auto}
 .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin:4px 6px 4px 0;border-radius:999px;border:1px solid #3A3E4C;background:#232633;color:#fff;text-decoration:none}
@@ -50,6 +50,8 @@ li.key{color:#7CF0A8;font-weight:600}.scroll{overflow-x:auto}
 <section class="card" data-testid="wc-control-students"><h2>Students by exam and class</h2><div id="students"></div></section>
 <section class="card" data-testid="wc-control-chapters"><h2>NEET chapters</h2><p class="muted" id="chapters-sum"></p><div id="chapters"></div></section>
 <section class="card" data-testid="wc-control-rank"><h2>NEET Rank tables</h2><p class="muted">Each table opens by itself once every number in it is found in its source document (the page is shown beside each number). You can turn any table off.</p><button id="rank-match" type="button" data-testid="wc-rank-match">Match with the sources again</button><div id="rank"></div></section>
+<section class="card" data-testid="wc-control-college"><h2>NEET college data</h2><p class="muted">Every opening and closing rank is read from MCC's own allotment lists, each with its document page. The five college tools open together by themselves once MCC and all 36 states and union territories are covered; you can turn them off. A held number leaves every phone at once. Nothing is deleted.</p><div id="college"></div>
+<label for="cl-round">Round</label><select id="cl-round" data-testid="wc-college-round"></select><label for="cl-college">College code or a word of its name (optional)</label><input id="cl-college" maxlength="80" data-testid="wc-college-search"><button id="cl-go" class="wide" type="button" data-testid="wc-college-show">Show numbers</button><div id="college-rows" class="scroll"></div></section>
 <section class="card" data-testid="wc-control-cards"><h2>NEET cards</h2><p class="muted">A held card is in no deck, daily or offline bank until you release it. A fix keeps the old card; nothing is deleted.</p><div><button data-testid="wc-cards-held" data-what="held">Held</button> <button data-testid="wc-cards-reported" data-what="reported">Reported</button> <button data-testid="wc-cards-check" data-what="check">To check</button> <button data-testid="wc-cards-health" data-what="health">Chapter health</button></div><div id="cards"></div></section>
 <section class="card" data-testid="wc-control-factory"><h2>Card factory (V8)</h2><p class="muted">Cards made from real sources: NCERT Exemplar, NCERT's own figures, past NEET papers. A batch is held until you approve it after reading its pilot report; any source can be switched off at once. Nothing is deleted.</p><div id="factory"></div><div id="factory-cards"></div></section>
 <section class="card" data-testid="wc-control-company"><h2>Company name</h2><p class="muted">Shown on the privacy page while the Witcircle name is on.</p>
@@ -79,6 +81,22 @@ function drawRank(d){const box=$("rank");box.replaceChildren();for(const t of d.
  el("button",{cls:t.shown?"on":"","data-testid":"wc-rank-switch-"+t.id,...(t.can_turn_on||t.shown?{}:{disabled:""}),on:guard(async()=>{if(!confirm((t.shown?"Hide ":"Show ")+t.title+"?"))return;await call("witcircle/rank/switch",{method:"POST",body:JSON.stringify({id:t.id,on:!t.shown})});await loadRank();await loadHistory()})},t.shown?"Shown":"Off")))}}
 async function loadChapters(){drawChapters(await call("witcircle/neet/chapters"))}
 async function loadRank(){drawRank(await call("witcircle/rank"))}
+async function loadCollege(){const d=await call("witcircle/college"),c=d.coverage,box=$("college");box.replaceChildren();
+ box.append(el("p",{"data-testid":"wc-college-coverage"},"MCC: "+(c.mcc?"checked (build "+d.active+")":"not yet")+" · States and UTs covered: "+c.covered+" of "+c.of+" · "+d.colleges+" colleges · "+d.held+" numbers held"));
+ if(c.gaps&&c.gaps.length)box.append(el("p",{cls:"muted","data-testid":"wc-college-gaps"},"Checked but not yet whole (a year or round still to find or note): "+c.gaps.join(", ")));
+ const t=el("table"),sel=$("cl-round"),was=sel.value;t.append(el("tr",{},...["Year","Round","Rows","Seats"].map(h=>el("td",{},el("b",{},h)))));sel.replaceChildren();
+ for(const r of d.rounds){t.append(el("tr",{},el("td",{},String(r.year)),el("td",{},r.name+(r.stray?" (stray)":"")+(r.version&&r.version!=="final"?" · "+r.version:"")),el("td",{},String(r.rows)),el("td",{},String(r.seats))));sel.append(el("option",{value:r.year+"|"+r.round},r.year+" · "+r.name))}
+ if(was)sel.value=was;box.append(el("div",{cls:"scroll"},t));
+ box.append(el("div",{cls:"row"},el("div",{cls:"grow"},el("b",{},"College tools"),el("div",{cls:"muted"},d.tools_open?"Open for students.":(c.complete?"Turned off by you.":"Waiting: they open by themselves when coverage is complete."))),
+  el("button",{cls:d.tools_open?"on":"","data-testid":"wc-college-tools",...(c.complete?{}:{disabled:""}),on:guard(async()=>{if(!confirm((d.tools_open?"Turn off":"Turn on")+" the college tools?"))return;await call("witcircle/college/tools",{method:"POST",body:JSON.stringify({on:!d.tools_open})});await loadCollege()})},d.tools_open?"On":"Off")))}
+async function showCollegeRows(){const[y,r]=$("cl-round").value.split("|");if(!y)return;const q=$("cl-college").value.trim();
+ const d=await call("witcircle/college/cutoffs?year="+y+"&round="+encodeURIComponent(r)+(q?"&college="+encodeURIComponent(q):""));
+ const box=$("college-rows");box.replaceChildren(el("p",{cls:"muted","data-testid":"wc-college-count"},d.rows.length+" numbers"+(d.rows.length>=400?" (the first 400: type a college to narrow)":"")));
+ const t=el("table");t.append(el("tr",{},...["College","Course","Quota","Seat","Opening","Closing","Seats","Page",""].map(h=>el("td",{},el("b",{},h)))));
+ for(const x of d.rows)t.append(el("tr",{},el("td",{},x.name||x.college),el("td",{},x.course),el("td",{},x.quota),el("td",{},x.cat),el("td",{},String(x.open)),el("td",{},String(x.close)),el("td",{},String(x.seats)),
+  el("td",{},el("a",{href:x.source.url,target:"_blank",rel:"noopener noreferrer"},"p. "+x.source.page)),
+  el("td",{},el("button",{cls:x.held?"danger on":"","data-testid":"wc-college-hold-"+x.key,on:guard(async()=>{const why=x.held?"":(prompt("Why hold this number?")||"").trim();if(!x.held&&!why)return;await call("witcircle/college/hold",{method:"POST",body:JSON.stringify({key:x.key,held:!x.held,why})});await showCollegeRows();await loadCollege()})},x.held?"Held":"Hold"))));
+ box.append(t)}
 const CLS=c=>c==="dropper"?"Dropper":"Class "+c;
 function drawSeeAs(){const box=$("seeas");box.replaceChildren();for(const e of["jee","neet"])for(const c of["11","12","dropper"])
  box.append(el("a",{cls:"chip",href:"/choose?edit=1&as="+e+"."+c,target:"_blank",rel:"noopener","data-testid":"wc-see-"+e+"-"+c},e.toUpperCase()+" · "+CLS(c)))}
@@ -137,7 +155,8 @@ async function loadHistory(){const d=await call("witcircle/history");const box=$
 async function loadCompany(){const r=await fetch("/api/app/company",{cache:"no-store"});if(r.ok)$("company").value=(await r.json()).name}
 $("company-save").addEventListener("click",guard(async()=>{const j=await call("witcircle/company",{method:"POST",body:JSON.stringify({name:$("company").value})});$("company").value=j.name;$("company-note").textContent="Saved. Phones show it within 5 minutes.";await loadHistory()}));
 $("rank-match").addEventListener("click",guard(async()=>{drawRank(await call("witcircle/rank/match",{method:"POST",body:"{}"}));await loadHistory()}));
-async function start(){try{drawSwitches((await call("witcircle/switches")).switches);$("signin").hidden=true;$("panel").hidden=false;drawSeeAs();await loadStudents();await loadChapters();await loadRank();await loadCompany();await loadHistory();await loadCards("held");await loadFactory()}catch(e){if(!$("signin").hidden){$("email").focus();return}$("err").textContent=e.message}}
+$("cl-go").addEventListener("click",guard(showCollegeRows));
+async function start(){try{drawSwitches((await call("witcircle/switches")).switches);$("signin").hidden=true;$("panel").hidden=false;drawSeeAs();await loadStudents();await loadChapters();await loadRank();await loadCollege();await loadCompany();await loadHistory();await loadCards("held");await loadFactory()}catch(e){if(!$("signin").hidden){$("email").focus();return}$("err").textContent=e.message}}
 $("signin-form").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("signin-go");b.disabled=true;b.textContent="Signing in…";$("err").textContent="";
  try{const r=await fetch("/api/owner/session",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("email").value.trim(),password:$("password").value})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==="string"?j.detail:"Please enter your email and password.");$("password").value="";await start()}
