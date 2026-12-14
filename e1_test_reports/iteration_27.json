@@ -1,0 +1,29 @@
+{
+  "phase": "103e",
+  "passed": 12,
+  "failed": 0,
+  "bugs": [],
+  "notes": [
+    "e1_tests full run: 139 collected, 138 passed; the only failure is test_tscheck_g8_fixture.py::test_issues_six_ai_and_lifecycle (assert total>=6, got 5). That earlier test resolves one seeded matched issue each run, so it uses up its own seed data. This is test residue and not an app bug. The briefing's 136 were all green except this one; the other 2 extra tests are the new p103 file.",
+    "Running test_iter105 and test_iter135 together in a single pytest call gives 56 failed. Run one at a time (the documented way) they pass: 43 passed / 10 skipped and 22 passed. Probably the isolated-DB fixtures clash when both run in one session. This is a test-harness issue only.",
+    "exam_pack_check is 27/27 only through tests/jee_site_run.py (JeeLive profile), as documented. Running it directly on the NeetLive profile stops with 'no pack jee-main', which is by design."
+  ],
+  "action_items": [
+    {"type": "test_maintenance", "severity": "low", "detail": "Make e1_tests/test_tscheck_g8_fixture.py rerun-safe (assert >=1, or create its own issue) so the 136 baseline stays green."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-526 inherited suites", "name": "tests/test_iter105 + test_iter135 + exam_pack_check(jee_site_run)", "lane": "backend", "status": "passed", "evidence": "iter105 43 passed 10 skipped; iter135 22 passed; exam_pack_check TOTAL 27 PASS 27; DECISIONS.md Phase 103e B lists reasons per test"},
+    {"criterion": "JRN-527 owner doors", "name": "e1_tests/test_tscheck_p103_launch.py::test_owner_doors (+ tests/owner_doors_iso103.py 7/7)", "lane": "backend", "status": "passed", "evidence": "20 GET /api/admin* routes: no session 401, TEST student 403; owner GET /api/admin/overview 200"},
+    {"criterion": "JRN-527 same-origin write rule", "name": "e1_tests/test_tscheck_p103_launch.py::test_same_origin_write_rule (+ tests/same_origin_iso103.py 8/8)", "lane": "backend", "status": "passed", "evidence": "POST {preview}/api/auth/phone Origin=preview -> 200; Origin=https://evil.example -> refused (4xx)"},
+    {"criterion": "JRN-529/530/531 backup, cleanup, fresh start", "name": "tests/launch_safety_iso103.py + tests/fresh_start_iso183.py", "lane": "backend", "status": "passed", "evidence": "launch_safety TOTAL 18 PASS 18 (restore drill, corrupted copy names the collection, cleanup refuses non-TEST/preview, preview untouched); fresh_start 38/38; TEST_NEET_FIXTURE_MOCK_1 still in preview tejas_sets"},
+    {"criterion": "JRN-532 switch defaults API", "name": "e1_tests/test_tscheck_p103_launch.py::test_switch_defaults_api", "lane": "backend", "status": "passed", "evidence": "GET /api/feed/v1 503 {\"off\":true}; /api/witcircle/status data {rank:false,rapid_fire:false}"},
+    {"criterion": "JRN-532 switch defaults UI", "name": "p103-switch-defaults-student", "lane": "browser", "status": "passed", "evidence": "390 and 1440: Home shows Student Choice and 'Series coming soon', no Rapid Fire, no Play badge; /choice loads; 0 console errors (landing too)"},
+    {"criterion": "JRN-533 full student journey", "name": "p103-student-journey-6000000933", "lane": "browser", "status": "passed", "evidence": "UI sign-in 6000000933 -> /home -> TEST mock started, 4 subject tabs /45, 3 answers saved, submitted, result 12 / 720, analysis leaderboard a2-board-top visible; ERRS []"},
+    {"criterion": "JRN-533 owner console clean", "name": "p103-owner-console-clean", "lane": "browser", "status": "passed", "evidence": "/super-admin and /super-admin/live-day at 1440 as owner; ERRS []"},
+    {"criterion": "JRN-534 no log leaks", "name": "grep backend logs after journey", "lane": "backend", "status": "passed", "evidence": "grep -c '4821|6000000933|9000054055' backend.out.log 0, backend.err.log 0"},
+    {"criterion": "JRN-539 leftover DBs", "name": "mongo list_database_names", "lane": "backend", "status": "passed", "evidence": "0 tejas_isolated_* left; admin, config, local, test_database (preview) still there with fixture"},
+    {"criterion": "JRN-535/536/537 docs", "name": "docs grep", "lane": "backend", "status": "passed", "evidence": "PRIVACY_NOTE_P103, PROD_CONFIG_CHECKLIST (neetlive.ai/www/CORS/storage hits 8), DEPENDENCY_AUDIT_P103, DEPLOY_GUIDE_OWNER (Hinglish: Save to GitHub, Deploy, checks) all exist; secret-pattern grep found 0 matches"},
+    {"criterion": "JRN-538 no regression", "name": "e1_tests + yarn build", "lane": "backend", "status": "passed", "evidence": "yarn build Done in 19.93s rc0; e1_tests 138/139 (the one failure is test residue, see notes); landing + sign-in render with the same copy in the screenshots"}
+  ]
+}

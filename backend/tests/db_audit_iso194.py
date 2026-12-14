@@ -90,26 +90,45 @@ async def gate_tests():
         print('race outcome', 'kept-slot' if got else 'cancelled')
         check('C1 gate: handed-over-then-cancelled waiter returns its slot', lane['in_flight'] == lane['limit'] - 1 and not g.waiting['auth'], lane['in_flight'])
 
-        # read/asset lanes reject immediately (no wait): the base mechanics, i.e. JeeLive / `read_wait` Off
+        # Phase 101 contract (NeetLive `read_wait` On, DECISIONS › Phase 101 C1): the read lane keeps its cap of 16 in flight;
+        # the overflow waits ≤ 1 s in line instead of an instant 503; past that budget it is still the calm 503 + Retry-After
         from tejas.exam_site import SITE
         was = SITE.get('read_wait')
-        SITE['read_wait'] = False
-        g = gate_with(0.5)
-        rs = await asyncio.gather(*(hit(g, '/api/catalog', 'GET') for _ in range(20)))
-        rb = [r for r in rs if r['status'] == 503]
-        check('C1 gate: read lane 16 ok + 4 immediate 503', len(rb) == 4 and all(r['t'] < 0.1 for r in rb), [(r['status'], round(r['t'], 2)) for r in rs])
-        rs = await asyncio.gather(*(hit(g, '/api/sets/x/asset/y', 'GET') for _ in range(10)))
-        rb = [r for r in rs if r['status'] == 503]
-        check('C1 gate: asset lane 8 ok + 2 immediate 503', len(rb) == 2 and all(r['t'] < 0.1 for r in rb), [(r['status'], round(r['t'], 2)) for r in rs])
-        check('C1 gate: read/asset waited 0, in_flight 0', g.lanes['read']['waited'] == 0 and g.lanes['asset']['waited'] == 0 and g.lanes['read']['in_flight'] == 0 and g.lanes['asset']['in_flight'] == 0, (g.lanes['read'], g.lanes['asset']))
-        # Phase 101 (NeetLive `read_wait` On): the same burst of 20 reads waits ≤ 1 s in line instead of 4 instant 503s
         SITE['read_wait'] = True
-        g = gate_with(0.5)
-        rs = await asyncio.gather(*(hit(g, '/api/catalog', 'GET') for _ in range(20)))
-        check('C1 gate (read_wait on): 20 reads all 200, 4 waited in line, none rejected, in_flight 0',
-              all(r['status'] == 200 for r in rs) and g.lanes['read']['waited'] == 4 and g.lanes['read']['rejected'] == 0 and g.lanes['read']['in_flight'] == 0,
-              ([r['status'] for r in rs], g.lanes['read']))
-        SITE['read_wait'] = was
+        try:
+            g = gate_with(0.5); lane = g.lanes['read']
+            rs = await asyncio.gather(*(hit(g, '/api/catalog', 'GET') for _ in range(20)))
+            slow = [r for r in rs if r['t'] >= 0.9]
+            check('C1 gate (read_wait): read lane cap 16 in flight holds (peak 16)', lane['limit'] == 16 and lane['peak'] == 16, lane)
+            check('C1 gate (read_wait): 20 reads all 200; the 4 over the cap waited in line (≈ 1 s), none rejected',
+                  all(r['status'] == 200 for r in rs) and lane['waited'] == 4 and lane['rejected'] == 0 and len(slow) == 4,
+                  [(r['status'], round(r['t'], 2)) for r in rs])
+            check('C1 gate (read_wait): read in_flight back to 0, queue empty', lane['in_flight'] == 0 and not g.waiting['read'], (lane['in_flight'], len(g.waiting['read'])))
+            g = gate_with(1.6); lane = g.lanes['read']
+            rs = await asyncio.gather(*(hit(g, '/api/catalog', 'GET') for _ in range(20)))
+            busy = [r for r in rs if r['status'] == 503]
+            check('C1 gate (read_wait): a burst past the 1 s budget -> 16 ok + 4 calm 503 after ≈ 1 s',
+                  len(busy) == 4 and all(0.9 <= b['t'] < 1.5 for b in busy) and lane['peak'] == 16 and lane['rejected'] == 4,
+                  [(r['status'], round(r['t'], 2)) for r in rs])
+            check('C1 gate (read_wait): that 503 carries Retry-After 2', all(b['headers'].get('retry-after') == '2' for b in busy), busy[:1])
+            check('C1 gate (read_wait): after the timeouts read in_flight 0, queue empty', lane['in_flight'] == 0 and not g.waiting['read'], (lane['in_flight'], len(g.waiting['read'])))
+            # the other lanes are unchanged by read_wait: asset still 8 ok + 2 immediate 503, no wait
+            g = gate_with(0.5)
+            rs = await asyncio.gather(*(hit(g, '/api/sets/x/asset/y', 'GET') for _ in range(10)))
+            rb = [r for r in rs if r['status'] == 503]
+            check('C1 gate (read_wait): asset lane unchanged, 8 ok + 2 immediate 503, waited 0, in_flight 0',
+                  len(rb) == 2 and all(r['t'] < 0.1 for r in rb) and g.lanes['asset']['waited'] == 0 and g.lanes['asset']['in_flight'] == 0,
+                  ([(r['status'], round(r['t'], 2)) for r in rs], g.lanes['asset']))
+            # base mechanics with `read_wait` Off (JeeLive and the flag-off default): the old instant 503 stays
+            SITE['read_wait'] = False
+            g = gate_with(0.5)
+            rs = await asyncio.gather(*(hit(g, '/api/catalog', 'GET') for _ in range(20)))
+            rb = [r for r in rs if r['status'] == 503]
+            check('C1 gate (read_wait off, JeeLive): read lane 16 ok + 4 immediate 503, waited 0',
+                  len(rb) == 4 and all(r['t'] < 0.1 for r in rb) and g.lanes['read']['waited'] == 0 and g.lanes['read']['in_flight'] == 0,
+                  [(r['status'], round(r['t'], 2)) for r in rs])
+        finally:
+            SITE['read_wait'] = was
 
         # queue cap = limit*64 -> excess rejected immediately
         W['auth'] = 0.4

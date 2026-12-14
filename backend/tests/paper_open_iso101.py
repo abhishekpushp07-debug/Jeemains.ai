@@ -101,9 +101,12 @@ async def main():
             p.terminate()
         for p in procs:
             p.wait(10)
+    # (a) Q-65 Plan on the open itself; (b) the total incl. the sign-in / session layer vs the Must 3.01 and the Phase 101 before 2.06
     for n, r in OUT.items():
-        check(f'Q-65 ({n} students): the paper open itself takes ≤ 1.1 DB reads (quiet DB; the session check\'s cache refresh counted apart)', r['B']['ok'] == n and r['B']['open_only'] <= 1.1, r['B'])
-        check(f'Q-65 Must ({n} students): all reads during the opens, session refresh included, ≤ 3.01 a open', r['A']['reads_per_open'] <= 3.01 and r['B']['reads_per_open'] <= 3.01, (r['A']['reads_per_open'], r['B']['reads_per_open']))
+        check(f'Q-65 (a) ({n} students): paper-open reads excluding the sign-in / session layer ≤ 1.1 (quiet DB)', r['B']['ok'] == n and r['B']['open_only'] <= 1.1, r['B'])
+        check(f'Q-65 (b) ({n} students): total reads per open incl. sessions ≤ 3.01 (Must) and ≤ 2.06 (before); as-measured-in-P93 ≤ 3.01',
+              r['B']['reads_per_open'] <= min(3.01, 2.06) and r['A']['reads_per_open'] <= 3.01, (r['A']['reads_per_open'], r['B']['reads_per_open']))
+        print(f"MEASURED {n}: open_only {r['B']['open_only']} · total quiet {r['B']['reads_per_open']} (session {r['B']['session_refresh']}) · total as-P93 {r['A']['reads_per_open']}", flush=True)
     Path('/root/p2/p101_paper_open.json').write_text(json.dumps(OUT, indent=1))
 
 

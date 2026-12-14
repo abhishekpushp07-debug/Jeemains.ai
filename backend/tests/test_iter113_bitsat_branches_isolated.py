@@ -237,7 +237,8 @@ def test_ownership_embargo_incomplete():
     assert req('GET', f'/api/attempts/{a["id"]}/historical-rank', None).status_code == 401
     e = insert(bitsat_attempt('A', competition_end=H.CLOCK[0] + 3600))
     r = req('GET', f'/api/attempts/{e["id"]}/historical-rank', 'A')
-    assert r.status_code == 403 and '310' not in r.text and '319' not in r.text
+    body = __import__('re').sub(r'"request_id":\s*"[^"]*"', '', r.text)   # Phase 103e: the random request_id can contain 310 / 319 (flake)
+    assert r.status_code == 403 and '310' not in str(body) and '319' not in str(body)
     i = insert(bitsat_attempt('A', status='active'))
     assert req('GET', f'/api/attempts/{i["id"]}/historical-rank', 'A').status_code == 409
 

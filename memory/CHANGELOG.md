@@ -1,6 +1,23 @@
 # NeetLive.ai change log (this project). Taken from JeeLive up to 2026-12-09 (commit 7788ed84).
 Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (content, brand, config, pod). Entries below the NeetLive blocks are JeeLive history.
 
+
+
+## 2026-12-14 NeetLive Phase 103e: launch safety before the first deploy (Phase 102 deferred)
+- **CLOSED** on the independent check iteration_27 (12/12, 0 bugs). Follow-up (TEST only): `e1_tests/test_tscheck_g8_fixture.py` asserts ≥ 1 open AI issue and resets its TEST issue to `needs_review`, so re-runs stay green (e1_tests 139 passed twice in a row).
+- **APP (MACHINE, flag-gated):** `same_origin_writes` (site.json On for NeetLive, `tejas/exam_site.py` default Off). A browser write whose Origin is the request's own Host is accepted (deploy address before the domain). `tejas/origins.same_host`, `server.py` Protections. Every other origin rule unchanged.
+- **TESTS (MACHINE):**
+  - new: `owner_doors_iso103` (376 doors), `launch_safety_iso103` (fresh start 0 TEST, backup drill, TEST cleanup, disposable-DB cleanup), `same_origin_iso103`; all added to REGRESSION_SET.
+  - inherited suites fixed / retired with reasons: test_iter105 (43 + 10 retired), test_iter135 (22 / 22), exam_pack_check (27 / 27); `tests/jee_pytest_run.py`.
+- **TOOLS (TEST only):** `scripts/neetlive/backup_drill103.py`, `test_cleanup103.py`, `drop_isolated_dbs.py`, `log_scan103.py`, `console_sweep103.py`, `switch_proof103.py`; `p92_weight.py` keeps the worker log when `P92_WORKER_LOG` is set.
+- **Pod:** 499 leftover `tejas_isolated_*` DBs dropped (503 → 4 databases; preview DB untouched).
+- **Records (LOCAL):** SECURITY_REVIEW_P103, PRIVACY_NOTE_P103, SWITCH_LIST_P103 (+ SWITCH_LEDGER regenerated), PROD_CONFIG_CHECKLIST, DEPENDENCY_AUDIT_P103, DEPLOY_GUIDE_OWNER, OWNER_DOORS_P103.json, CONSOLE_P103.json, SWITCH_PROOF_P103.json, LOG_SCAN_P103.json, ISOLATED_DBS_P103.json, DECISIONS, PENDING_OWNER, G12_GATE, PHASE103E_RESUME; G11 / Phase 101 CLOSED (iteration_10).
+## 2026-12-14 NeetLive Phase 101 close-out (G11): tests and records only, no app code
+- **TEST (MACHINE):**
+  - `backend/tests/db_audit_iso194.py` C1: the read-lane checks follow the Phase 101 `read_wait` contract (cap 16 holds; overflow waits ≤ 1 s; past the budget the calm 503 + `Retry-After: 2`; asset lane unchanged; `read_wait` Off keeps the old instant 503). 76 / 76.
+  - `backend/tests/paper_open_iso101.py`: Q-65 split into (a) open reads without the session layer ≤ 1.1 and (b) total incl. sessions ≤ 3.01 and ≤ 2.06, with a `MEASURED` line. 5 / 5.
+- **Records (LOCAL):** G11_GATE › Phase 101 pocket W; CAPACITY_10M F3 (both paper-open figures, a wording correction on 2.06 / 1.34); DECISIONS › Phase 101 close-out; PHASE101_RESUME; PENDING_OWNER; test_credentials (OpenAPI access, confirmed logins, small load-run command); `memory/neetlive/openapi_snapshot.json`.
+- **Pod:** `redis-server` re-installed after the pod restart; `yarn build` re-run (green).
 ## 2026-12-12 NeetLive Phase 92 (G11 I, part 2): page weight and first load (with the CTO's decisions)
 - **FRONTEND:**
   - `p92_css_dead.py --apply` cut 975 never-matching rules from 18 of our CSS files (CSS −13 % on every route).

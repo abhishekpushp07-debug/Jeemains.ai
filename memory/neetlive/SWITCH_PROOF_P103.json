@@ -1,0 +1,119 @@
+{
+ "base": "preview",
+ "rows": [
+  {
+   "switch": "Rapid Fire hidden + Rank relay Off (/api/witcircle/status)",
+   "ok": true,
+   "seen": {
+    "rank": false,
+    "rapid_fire": false
+   }
+  },
+  {
+   "switch": "Witcircle feed Off (GET /api/feed/v1 \u2192 503 off)",
+   "ok": true,
+   "seen": [
+    503,
+    "{\"off\":true}"
+   ]
+  },
+  {
+   "switch": "Witcircle feed switch Off on the owner card",
+   "ok": true,
+   "seen": {
+    "on": false,
+    "key_set": false
+   }
+  },
+  {
+   "switch": "NEET series \"coming soon\" (placeholder dates, no live day)",
+   "ok": true,
+   "seen": {
+    "placeholder_dates": true,
+    "first_date": "2027-02-01",
+    "today_slot": null,
+    "shown": false
+   }
+  },
+  {
+   "switch": "Redis / CDN / queue not set \u2192 today's fallback path (Infra card)",
+   "ok": true,
+   "seen": "{\"pieces\": [{\"piece\": \"shared_cache\", \"env\": [\"REDIS_URL\", \"UPSTASH_REDIS_REST_URL\", \"UPSTASH_REDIS_REST_TOKEN\"], \"status\": \"not set\", \"kind\": null}, {\"piece\": \"cdn\", \"env\": [\"MEDIA_CDN_URL\"], \"note\": \"packs and picture parts are handed out as CDN links; phones fall back to the API host\", \"status\": "
+  },
+  {
+   "switch": "Student Choice tile visible on Home (exam-home-exam-card-student-choice)",
+   "ok": true,
+   "seen": {
+    "exam-home-exam-card-student-choice": 1,
+    "play-badge": 0,
+    "rapid-fire words": 0
+   }
+  },
+  {
+   "switch": "Play Store badge hidden (no play-badge; no Play Store address configured)",
+   "ok": true,
+   "seen": {
+    "exam-home-exam-card-student-choice": 1,
+    "play-badge": 0,
+    "rapid-fire words": 0
+   }
+  },
+  {
+   "switch": "Rapid Fire tile hidden on Home",
+   "ok": true,
+   "seen": {
+    "exam-home-exam-card-student-choice": 1,
+    "play-badge": 0,
+    "rapid-fire words": 0
+   }
+  },
+  {
+   "switch": "Live day control room: every pause switch Off (starts, pdf, share, analysis, board, email)",
+   "ok": true,
+   "seen": {
+    "starts": false,
+    "pdf": false,
+    "share": false,
+    "analysis": false,
+    "board": false,
+    "email": false
+   }
+  },
+  {
+   "switch": "Off by default: /api/admin/seo google_pages/pyq",
+   "ok": true,
+   "seen": {
+    "google_pages": false,
+    "pyq": false
+   }
+  },
+  {
+   "switch": "Off by default: /api/admin/one-solution on",
+   "ok": true,
+   "seen": {
+    "on": false
+   }
+  },
+  {
+   "switch": "Off by default: /api/admin/matched/card-ai-students on",
+   "ok": true,
+   "seen": {
+    "on": false
+   }
+  },
+  {
+   "switch": "Off by default: /api/admin/matched/yaad on",
+   "ok": true,
+   "seen": {
+    "on": false
+   }
+  },
+  {
+   "switch": "Off by default: /api/app-first on",
+   "ok": true,
+   "seen": {
+    "on": false
+   }
+  }
+ ]
+}

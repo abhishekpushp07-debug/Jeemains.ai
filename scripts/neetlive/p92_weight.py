@@ -116,8 +116,9 @@ async def own_backend():
     await mkstaff('owner', 'own92')
     MOCK = await mkset('P92 TEST mock', exam='NEET UG', catalog_section_id='neet-ug:neet-2027', test_kind='mock', full_length=True, questions=paper(),
                        rules=dict(RULES), live_enabled=True, catalog_order=1)
+    wlog = open(os.environ['P92_WORKER_LOG'], 'ab') if os.environ.get('P92_WORKER_LOG') else subprocess.DEVNULL   # Phase 103e J: keep the worker log for the log scan
     proc = subprocess.Popen([sys.executable, '-u', 'tests/capacity_iso91.py', '--worker', str(APORT)], env=dict(os.environ), cwd='/app/backend',
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                            stdout=wlog, stderr=subprocess.STDOUT if wlog is not subprocess.DEVNULL else subprocess.DEVNULL)
     for _ in range(200):
         try:
             if urllib.request.urlopen(f'{API}/api/health', timeout=2).status == 200:

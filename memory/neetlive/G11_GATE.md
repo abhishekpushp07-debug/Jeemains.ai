@@ -307,7 +307,7 @@ NeetLive flags `auth_soft_address`, `signup_ip_limit` 600, `staff_login_audit` (
 | guards / E1 / speed | ✅ | p62 guards: all pass except the inherited test_iter135 and test_iter105 (both also failed in the p95 / p96 guards). g5_accounts_iso43 › one_account259 K was updated to the profile: NeetLive soft address / 600 cap, and the flag-off JeeLive rules are still proven (119 / 119). E1 81 passed (fresh students). m75j as Phase 96 (exam_pack_check 26 / 27 inherited). OpenAPI 529 paths (owner-only, unchanged). A/B 40 interleaved rounds wtA39 → Phase 97, p50: health 0 %, catalogue −19.9 %, start +3.6 %, save +2.9 % (paired +2.9 %), submit +0.8 %, result −1.1 %: M_SAME (≤ +5 %) |
 | carry-over · durable fixture | ✅ | seed_preview_g5.py gives 6000000933's in-progress paper a 30-day window (TEST account only) and pushes it out on each run: now 30.0 days left |
 
-## Phase 101: measured load rehearsal + bottleneck fixes. BUILT 13 Dec 2026; G11 closes here, pending the independent check
+## Phase 101: measured load rehearsal + bottleneck fixes. BUILT 13 Dec 2026, closed out 14 Dec 2026: **CLOSED** (independent check iteration_10 13/13, 0 bugs: `/app/e1_test_reports/iteration_10.json`). **G11 closed.**
 One tool, one command: `cd /app/backend && bash /root/p2/solo.sh python -u ../scripts/neetlive/load101.py --students 1000 [--shape full|storm|board|session|poll] [--chaos worker_kill,cache_down,slow_db] [--window S] [--name N]`. Reports go to `memory/neetlive/LOAD_P101/<name>.json` + `.md`. Each run uses a disposable `tejas_isolated_*` DB, dropped at the end, with its own 4 workers; preview data is never read or written. Owner summary: CAPACITY_STATEMENT.md. Final model: CAPACITY_10M.md › Phase 101 final (F1–F7). **10M not demonstrated.**
 
 Phase 100 doc notes (records pocket):
@@ -329,7 +329,7 @@ Phase 100 doc notes (records pocket):
 | K · p50 / p95 / p99 per path | ✅ | every report's path table (start, preflight, pack, paper_open, save, status, live_status, submit, result, board, signup / signin, session) |
 | L · CPU, memory, DB ops per student | ✅ | worker CPU 363 → 320 ms / student; DB ops 236 → 192 / student (mongod `top`, by collection); mongod 152 core-ms / student; RSS 192–220 MB; pod CPU from `cpu.stat` |
 | M · bottleneck at the ceiling, named | ✅ | CAPACITY_10M F5: the pod (8 GB memory with the in-pod mongod; 4-CPU quota shared with the generators). Nothing app-side failed first |
-| N · fixes, small pockets, re-run | ✅ | Board: 11.5 → 8.6 ops, p95 28.6 → 22.6 ms. Session cache 10 → 20 s: −19 % DB ops. Read-lane 1 s wait (`read_wait`): 97 → 0 × 503. Correctness re-proven after the fixes: board_live_iso96 26/26, board_basis_iso54 17/17, answer_batch_iso94 30/30, grade_sweep_iso95 18/18, chaos_iso94 4/4, auth_iso97 20/20, live_day_iso98 33/33, infra_iso100 9/9, capacity_busy_iso101 2/2, paper_open_iso101 (see W); the full / chaos / storm re-runs above |
+| N · fixes, small pockets, re-run | ✅ | Board: 11.5 → 8.6 ops, p95 28.6 → 22.6 ms. Session cache 10 → 20 s: −19 % DB ops. Read-lane 1 s wait (`read_wait`): 97 → 0 × 503. Correctness re-proven after the fixes: board_live_iso96 26/26, board_basis_iso54 17/17, answer_batch_iso94 30/30, grade_sweep_iso95 18/18, chaos_iso94 4/4, auth_iso97 20/20, live_day_iso98 33/33, infra_iso100 9/9, capacity_busy_iso101 2/2, paper_open_iso101 (see W); the full / chaos / storm re-runs above. Close-out re-run (14 Dec): see W |
 | O · extrapolation to 10M (estimate) | ✅ | CAPACITY_10M F6: peak ≈ 4,000–5,000 worker cores, ≈ 2–2.5M DB ops/s; polls ≈ 2,300 cores all paper long [estimate] |
 | P · gap list | ✅ | CAPACITY_10M F7 (generator machines, dedicated cores + sticky LB, managed / sharded Mongo, CDN rule 6, managed Redis, the 50k → 500k → 2M ladder) |
 | Q · Live day vs the tool | ✅ | starts / saves / submits per minute (`live_counters.read`): 0.0 / 0.0 / 0.0 % off (r1), ≤ 0.2 % (chaos); r7 submits 16.5 % (stopped mid-minute by the guard) |
@@ -337,15 +337,74 @@ Phase 100 doc notes (records pocket):
 | S · public pages under load | ✅ | crawler (no cookie) at 20 req/s on schedule, live status, guides, sitemap, PYQ index: 100 % 200, p95 ≈ 10–12 ms |
 | T · repeatable by script | ✅ | the one command above; `/root/p2/p101_before.sh`, `p101_after.sh` (fixes via `/root/p2/fix101.py`), `aa101.sh`, `p101_final.sh` |
 | U · honest capacity statement | ✅ | CAPACITY_STATEMENT.md (Hinglish + English; measured vs estimate; 10M not demonstrated) |
-| V · full student journey after the rehearsal | see W | `p92_journey.py` |
-| W · guards + all suites | (filled below) | |
+| V · full student journey after the rehearsal | ✅ | `p92_journey.py` (p101_final): `JOURNEY P92 modes 3 × before/after · problems 0 · PASS` (390 light, 340 dark, 1440 dark; signed in, answers saved, graded 24 / 720, PDF, share PNG, 0 console / HTTP errors, 0 PostHog on question screens) |
+| W · guards + all suites | ✅ | see "Pocket W (close-out, 14 Dec)" below [measured] |
 | X · CAPACITY_10M final | ✅ | CAPACITY_10M.md › Phase 101 final F1–F7; §2 "16 vCPU" corrected; Q-67 label check |
 | Y · records; G11 closed | ✅ | this section; DECISIONS › Phase 101; PRD; APP_CONTRACT_NOTES › Phase 101; REGRESSION_SET +2 (paper_open_iso101, capacity_busy_iso101); PHASE101_RESUME.md. **G11 closed, pending the independent check** |
 
 Six named items:
 1. **Board:** fixed (N).
-2. **Paper open:** root cause found (the session-cache refresh); the open itself is 1.0 read; fixed (TTL 20 s).
+2. **Paper open:** root cause found (the per-worker session-cache refresh). The open itself is 1.00 read at 1,000 (Plan ≤ 1.1 met). The total including sessions is 1.34 (p101_final) / 1.16 (close-out) on a quiet DB: under the Must 3.01 and the before 2.06, **over the Plan 1.1** [measured]. Kept as measured; sticky routing in production (CAPACITY_10M F7.2) removes it [estimate]. TTL stays 20 s.
 3. **Status poll:** cost measured: 1.75 worker-ms and 1.03 DB ops per request. The edge `no-store` is platform-side, recorded.
 4. **capacity_busy:** root cause found (the read lane had no waiting line); fixed.
 5. **Start drift:** written evidence. The A/A spread is −5.4 … +1.8 % (IQR) with an order bias of about −1.6 %, and the baseline is wtA39 (cumulative).
 6. **10M:** extrapolated, labelled, not demonstrated.
+
+### Pocket W (close-out, 14 Dec 2026) [measured]
+**Close-out pockets (no app code changed; tests and records only):**
+1. `tests/db_audit_iso194.py` C1: the old "read lane 16 ok + 4 immediate 503" check failed by design after `read_wait`. Rewritten to the Phase 101 contract: cap 16 holds (peak 16); overflow waits (4 waited, 0 rejected, ≈ 1 s); past the 1 s budget → 16 ok + 4 calm 503 `capacity_busy` + `Retry-After: 2`; asset lane unchanged (8 ok + 2 immediate 503); `read_wait` Off (JeeLive) still 16 ok + 4 immediate 503. **76 / 76** (was 69 / 71). DECISIONS › Phase 101 close-out.
+2. `tests/paper_open_iso101.py`: Q-65 split into (a) open reads without the sign-in / session layer ≤ 1.1 and (b) total incl. sessions ≤ 3.01 and ≤ 2.06. **5 / 5.**
+
+   | Reads per paper open | 200 (p101_final / close-out) | 1,000 (p101_final / close-out) | Target |
+   |---|---|---|---|
+   | (a) open only, quiet DB | 1.00 / 1.00 | 1.00 / 1.00 | Plan ≤ 1.1 ✅ |
+   | (b) total incl. sessions, quiet DB | 1.00 / 1.00 | **1.34** / 1.16 | Must ≤ 3.01 ✅, ≤ 2.06 ✅, Plan 1.1 ✗ at 1,000 |
+   | total as measured in Phase 93 (profiler on as the starts return) | 2.08 / 2.01 | 2.06 / 2.52 | Must ≤ 3.01 ✅ |
+
+   The 1,000 (b) excess is cold per-worker session-cache reads (`tejas_sessions` + `tejas_phone_profiles`); sticky routing removes it (gap list). The as-in-Phase-93 total moves 2.06–2.52 run to run, so it is held to the Must only.
+3. `integrity176`: `tests/test_integrity176_isolated.py` is a `main` script; `p101_after.sh` had called it through pytest ("no tests ran"). Run as `python -u tests/test_integrity176_isolated.py`: **32 / 32** (also 32 / 32 inside the guards).
+4. Pod note: the pause restarted the pod again, which removed apt `redis-server` (re-installed, 7.0.15). infra_iso100's first close-out run crashed on it (4 / 5, FileNotFoundError); re-run **9 / 9**.
+
+**Correctness suites, close-out re-run (14 Dec, `/root/p2/p101_close.sh`, logs `/root/p2/l101c/`):**
+
+| Suite | Result |
+|---|---|
+| board_live_iso96 | 26 / 26 |
+| board_basis_iso54 | 17 / 17 |
+| answer_batch_iso94 | 30 / 30 |
+| grade_sweep_iso95 | 18 / 18 |
+| chaos_iso94 | 4 / 4 |
+| auth_iso97 | 20 / 20 |
+| live_day_iso98 | 33 / 33 |
+| infra_iso100 | 9 / 9 (re-run after redis-server re-install) |
+| capacity_busy_iso101 | 2 / 2 |
+| paper_open_iso101 | 5 / 5 |
+| db_audit_iso194 | 76 / 76 |
+| integrity176 | 32 / 32 |
+
+**Guards `p62_guards.sh` (close-out, 121 suites):** 118 green; inherited `test_iter135_hardening_isolated` (4 failed, 18 passed) and `test_iter105_live_series_isolated` (11 failed, 42 passed), both for Phase 103; `g5_accounts_iso43` 112 / 113 because `/app/frontend/build/index.html` was missing after the pod restart: `yarn build` green, re-run **119 / 119**. (p101_final guards: same two inherited + db_audit 69 / 71, now fixed.)
+
+**E1:** `e1_tests` **132 passed** (p101_final). **Journey:** P92 PASS, 0 problems, 3 modes before / after (p101_final). **Build:** `yarn build` green (14 Dec).
+
+**A/B (p101_final, 8 groups × 5 = 40 interleaved rounds, p50 ms, paired):**
+
+| Path | A (before) | B (Phase 101) | Paired |
+|---|---|---|---|
+| health | 1.25 | 1.25 | +0.0 % |
+| catalogue | 9.10 | 7.35 | −21.6 % |
+| start | 11.60 | 11.95 | +0.4 % |
+| save | 7.60 | 7.60 | +0.0 % |
+| submit | 9.40 | 9.60 | +0.5 % |
+| result | 11.20 | 11.00 | −2.3 % |
+
+`AB PASS worst paired +0.5 % (limit +5 %)`.
+
+**Load:** no load run in the close-out (none needed; no 3,000 / 5,000 run). Tester small run: `cd /app/backend && bash /root/p2/solo.sh python -u ../scripts/neetlive/load101.py --students 200 --name t200_check` → `memory/neetlive/LOAD_P101/t200_check.{json,md}`.
+
+**Phase 101: CLOSED, G11 closed** (14 Dec 2026), on the independent check iteration_10: 13 / 13 passed, 0 bugs (`/app/e1_test_reports/iteration_10.json`). 10M is a design target and not demonstrated.
+
+Low notes from iteration_10 (recorded, none student-visible):
+- About 480 leftover `tejas_isolated_*` DBs from earlier runs → Phase 103e pocket L.
+- r8_storm_2000_after: the crawler got 4 × 503 and the Witcircle puller 1 × capacity_busy under the 2,000 storm; r6 crawler 48 connection errors under chaos. Students saw 0 errors and the puller had 0 mismatches. These are the calm 503 + Retry-After on non-student traffic at the pod's CPU ceiling [measured].
+- Preview DB counts moved during the tester's t200 run because the tester's own browser check submitted a paper at the same time; load101's own DB was dropped.
+- Secure cookies do not work over http://localhost:8001; the infra-403 check goes through the public https URL.

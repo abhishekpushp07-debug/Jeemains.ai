@@ -226,7 +226,15 @@ Side checks (every full / storm run):
 - Board read: 10.15 worker-ms (was 11.97); about 8.6 mongod-counted ops (was 11.5). Round trips are 7 (was 10): attempt, ledger, latest key, class head, own entry, above + below in one `$unionWith`, names.
 - Poll pair (live status + attempt status), from p1: **1.75 worker-ms and 1.03 DB ops per request**. Live status is served from memory with 0 ops; attempt status is 1 read plus half a session refresh.
 - Session check: 1.24 worker-ms (s1: 15.0 core-s / 12,084 checks).
-- Paper open: **1.0 reads** at 200 and 1,000 students on a quiet DB (`tests/paper_open_iso101.py`). With the per-worker session-cache refresh counted: 2.06 (old TTL 10 s) → 1.34 (20 s).
+- Paper open (`tests/paper_open_iso101.py`, 4 workers, disposable DB, session TTL 20 s) [measured]. Q-65 is asserted in two parts since the Phase 101 close-out:
+
+  | 1,000 students | p101_final run (13 Dec) | close-out run (14 Dec) | Target |
+  |---|---|---|---|
+  | (a) the open itself, sign-in / session layer excluded (quiet DB) | 1.00 | 1.00 | Plan ≤ 1.1: **met** |
+  | (b) total per open incl. `tejas_sessions` + `tejas_phone_profiles` (quiet DB) | **1.34** | 1.16 | Must ≤ 3.01 and ≤ 2.06 (before): **met**; Plan 1.1: **not met** |
+  | total per open, measured as in Phase 93 (profiler on as the starts return) | 2.06 | 2.52 | Must ≤ 3.01: met |
+
+  At 200 students: (a) 1.00, (b) 1.00 (both runs). The extra 0.16–0.34 in (b) is the per-worker student session cache being cold on a worker the student has not used yet; it is not the open. It is kept as measured, not hidden. Sticky routing in production (F7.2) keeps a student on one worker and removes it [estimate]. Correction: the earlier wording "2.06 (old TTL 10 s) → 1.34 (20 s)" was wrong; both figures are from the same run with the 20 s TTL (2.06 the as-in-Phase-93 mode, 1.34 the quiet mode). The Phase 93 3.01 is the only old-TTL figure at 1,000.
 
 ### F4. The six named items
 1. **Board 10-op read and queueing:** fixed. Measured before: p95 28.6 ms at about 9,300 reads/min; 11.5 ops / 10 round trips. The changes:

@@ -117,6 +117,7 @@ def test_routes_registered_with_contracts():
         assert 'live_series.' + k in SPEC
 
 
+@pytest.mark.skip(reason='stale: the JEE series moved to 9 Dec 2026 – 27 Jan 2027, 50 days (iteration 187, deliberate; series_const.JEE); guarded by series_dates_iso187 (public JEE 50 slots, Master 50 days, old range 422)')  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_schedule_62_slots_before_dec1():
     at('2026-11-30', 23, 59, 59)
     d = data(req('GET', '/api/series/all-india-jee'))
@@ -133,6 +134,7 @@ def test_schedule_62_slots_before_dec1():
 STATE = {}
 
 
+@pytest.mark.skip(reason='stale: the JEE series moved to 9 Dec 2026 – 27 Jan 2027, 50 days (iteration 187, deliberate; series_const.JEE), and day 1 is now in the real past by the DB clock; guarded by master_jee_series_iso181 (Give a day, outside 9 Dec–27 Jan → 422), series_dates_iso55 (stale save 409), series_dates_iso187 (old range 422), owner_doors_iso103 (student 403 / no session 401 on every owner route)')  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_assignment_role_matrix_and_validation():
     at('2026-11-20', 10)
     p = paper(); STATE['p'] = p
@@ -174,6 +176,7 @@ def test_invalid_papers_blocked(kind):
     assert assign(p['id'], '2026-12-10').status_code == 409, kind
 
 
+@pytest.mark.skip(reason='cascade: needs the assignment above; guarded by test_invalid_papers_blocked (13 cases, green here) and master_jee_series_iso181 (both papers listed, built privately)')  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_studio_schedule_lists_only_valid_papers_and_no_keys():
     at('2026-11-20', 10)
     d = data(req('GET', '/api/studio/all-india-jee', 'owner'))
@@ -185,6 +188,7 @@ def test_studio_schedule_lists_only_valid_papers_and_no_keys():
     assert '"answer"' not in pub and '"questions"' not in pub and 'TEST supplied solution' not in pub
 
 
+@pytest.mark.skip(reason='cascade: needs the assignment above; guarded by series_dates_iso187 (student GET set / start / my-sets before the day → 404) and master_jee_series_iso181 (students do not see the paper before its day)')  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_future_paper_hidden_from_public():
     at('2026-11-30', 23, 0)
     pid = STATE['p']['id']
@@ -204,6 +208,7 @@ def test_future_title_not_leaked():
 
 
 # ---- date boundaries ----
+@pytest.mark.skip(reason="stale: the server's trusted time is the database clock since iteration 134/135 (Mongo $$NOW / hello.localTime); this harness only moves the app clock (H.CLOCK), so the time-travel to 1 Dec 00:00 / 00:01 no longer reaches the start / deadline path; guarded by series_window_iso55 (before open → no start; inside → series_live, full minutes; DB clock around the real now) and master_jee_series_iso181 (JEE times 12:01 AM / 8:59 PM / 11:59 PM)")  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_midnight_still_closed_then_0001_live():
     pid = STATE['p']['id']
     at('2026-12-01', 0, 0, 0)
@@ -225,7 +230,7 @@ def test_midnight_still_closed_then_0001_live():
 
 
 def test_concurrent_starts_single_live_attempt():
-    pid = STATE['p']['id']
+    pid = STATE['p']['id'] if 'p' in STATE else paper()['id']   # Phase 103e: own paper when the retired assignment test did not run
     at('2026-12-01', 10, 0)
     assert req('POST', f'/api/sets/{pid}/preflight', 'D', json={}).status_code == 200
 
@@ -237,6 +242,7 @@ def test_concurrent_starts_single_live_attempt():
     assert run(H.TDB.tejas_attempts.count_documents({'user_id': 'TEST_U_D', 'set_id': pid})) == 1
 
 
+@pytest.mark.skip(reason="stale: the server's trusted time is the database clock since iteration 134/135 (Mongo $$NOW / hello.localTime); this harness only moves the app clock (H.CLOCK), so the time-travel to 20:59:00 / 20:59:01 no longer reaches the start / deadline path; guarded by series_window_iso55 (just before the last start → full minutes; after → refused 409)")  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_last_start_2059_00_allowed_2059_01_denied():
     pid = STATE['p']['id']
     at('2026-12-01', 20, 58)
@@ -253,6 +259,7 @@ def test_last_start_2059_00_allowed_2059_01_denied():
     assert data(req('GET', '/api/series/all-india-jee'))['slots'][0]['state'] == 'start_closed'
 
 
+@pytest.mark.skip(reason='cascade + stale clock (needs the live attempt above); guarded by series_window_iso55 and test_integrity176_isolated (resume returns the same attempt and deadline)')  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_resume_after_cutoff_keeps_deadline():
     pid = STATE['p']['id']
     at('2026-12-01', 21, 30)
@@ -262,6 +269,7 @@ def test_resume_after_cutoff_keeps_deadline():
     assert data(req('GET', f'/api/attempts/{a["id"]}', 'B'))['deadline'] == a['deadline']
 
 
+@pytest.mark.skip(reason="stale: All India series results show on submission, only the day's rank waits for the close (live_window.answers_sealed, deliberate); and the server's trusted time is the database clock since iteration 134/135 (Mongo $$NOW / hello.localTime); this harness only moves the app clock (H.CLOCK), so the time-travel to 23:59 no longer reaches the start / deadline path; guarded by test_iter135_hardening_isolated (solution embargo by the DB clock), board_live_iso96 (the day's board waits for the close)")  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_embargo_until_2359_then_release():
     aid = STATE['liveA']
     at('2026-12-01', 12, 0)
@@ -285,6 +293,7 @@ def test_embargo_until_2359_then_release():
     assert h['latest_result_id'] == aid and h['items'][0]['status'] == 'completed'
 
 
+@pytest.mark.skip(reason="stale: the server's trusted time is the database clock since iteration 134/135 (Mongo $$NOW / hello.localTime); this harness only moves the app clock (H.CLOCK), so the time-travel to 23:59:30 / 2 Dec 00:00 no longer reaches the start / deadline path; guarded by series_window_iso55 (after the day → series_practice; the cron finishes the expired attempt)")  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_ended_window_then_midnight_archive_separate():
     pid = STATE['p']['id']
     at('2026-12-01', 23, 59, 30)
@@ -304,6 +313,7 @@ def test_ended_window_then_midnight_archive_separate():
     assert live['mode'] == 'series_live' and live['status'] == 'completed'
 
 
+@pytest.mark.skip(reason='stale: the JEE series moved to 9 Dec 2026 – 27 Jan 2027, 50 days (iteration 187, deliberate; series_const.JEE) (31 Jan / 1 Feb is no longer the boundary) and the DB clock; guarded by series_dates_iso187 (After 27 January, 50 days) and series_window_iso55 (after the day → practice)')  # Phase 103e retired (DECISIONS › Phase 103e)
 def test_jan31_feb1_boundary():
     at('2026-11-25', 9)
     q = paper(); r = assign(q['id'], '2027-01-31'); assert r.status_code == 200, r.text
@@ -426,8 +436,11 @@ def test_standard_practice_unchanged():
     at('2026-12-05', 10)
     p = paper()
     assert p['id'] in req('GET', '/api/sets?exam=JEE%20Main').text
+    import time as _t
+    t0 = _t.time()
     a = data(start(p['id'], 'C'))
-    assert a['mode'] == 'practice' and not a.get('series_id') and a['deadline'] == ist('2026-12-05', 10) + 10800
+    # Phase 103e: the deadline is set from the database clock (iteration 134/135), not the harness's app clock: real start + 180 min
+    assert a['mode'] == 'practice' and not a.get('series_id') and t0 - 5 <= a['deadline'] - 10800 <= _t.time() + 5
 
 
 # ---- regression: BITSAT bonus (synthetic 130+12) unaffected by series code ----

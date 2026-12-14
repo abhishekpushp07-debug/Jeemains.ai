@@ -10,3 +10,5 @@ Starting a paper resumes an attempt already in progress, so every E1 run (3 pape
 
 | 2026-12-13 10:42 | TEST G5 Student 9000054054 | 6 done, in progress ['22d4518b TEST NEET UG Full Mock (fixtur'] | 6 done, in progress ['22d4518b TEST NEET UG Full Mock (fixtur'] |
 | 2026-12-13 10:42 | TEST student 6000000933 | 123 done, in progress none | 123 done, in progress ['02ee1fab TEST NEET UG Full Mock (fixtur'] |
+| 2026-12-14 09:57 | TEST G5 Student 9000054054 | 7 done, in progress none | 7 done, in progress ['48ade682 TEST NEET UG Full Mock (fixtur'] |
+| 2026-12-14 09:57 | TEST student 6000000933 | 125 done, in progress none | 125 done, in progress ['1500e7bb TEST NEET UG Full Mock (fixtur'] |

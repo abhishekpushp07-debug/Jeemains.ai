@@ -104,7 +104,7 @@
     ]
   },
   "assets": {
-    "own_q": 500,
+    "own_q": 200,
     "foreign_user": 404,
     "foreign_qid": 404,
     "solution_active": 403,
@@ -112,9 +112,9 @@
     "pdf_hash_mismatch": 503,
     "crop_calls_on_mismatch": 0,
     "png_hash_mismatch": 503,
-    "legacy_nohash": 500,
+    "legacy_nohash": 200,
     "solution_embargo_skew": 403,
-    "solution_released": 500,
+    "solution_released": 200,
     "foreign_score_version": 404
   },
   "ledger": {
@@ -216,13 +216,13 @@
       },
       "meta": {
         "api_version": "1",
-        "request_id": "324e41c4-0dbf-4c7c-a755-43d4d8e8d4cd"
+        "request_id": "f6174e5b-8f17-444e-8d9d-0c487f3ae17d"
       }
     },
     "headers": {
       "retry-after": "2",
       "x-content-type-options": "nosniff",
-      "x-request-id": "324e41c4-0dbf-4c7c-a755-43d4d8e8d4cd",
+      "x-request-id": "f6174e5b-8f17-444e-8d9d-0c487f3ae17d",
       "access-control-allow-origin": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com",
       "access-control-allow-credentials": "true"
     },
@@ -257,7 +257,7 @@
     ]
   },
   "drain": {
-    "claimed": 18,
+    "claimed": 16,
     "quantum": 16,
     "ai_paused": true
   },
@@ -361,15 +361,18 @@
     "runtime": true
   },
   "exam_nav_skew": {
-    "http": 404,
-    "active_reported": null,
+    "http": 200,
+    "active_reported": "active",
     "db_status": "active",
-    "embargoed_summary_leaked": null
+    "embargoed_summary_leaked": {
+      "score": 4,
+      "TEST": "embargoed"
+    }
   },
   "perf_status_vs_full_100q": {
     "status": {
-      "ms_32_concurrent": 44.4,
-      "bytes": 323,
+      "ms_32_concurrent": 42.4,
+      "bytes": 324,
       "codes": [
         200
       ],
@@ -377,8 +380,8 @@
       "retry_after": []
     },
     "full": {
-      "ms_32_concurrent": 107.2,
-      "bytes": 106281,
+      "ms_32_concurrent": 105.7,
+      "bytes": 106284,
       "codes": [
         200,
         503

@@ -77,6 +77,7 @@ Pending items live in `/app/memory/neetlive/PENDING_OWNER.md`. None of them may 
 | F-34 | Capacity for 10,000,000 concurrent students in a live mock, and the lightest, fastest pages: measured speed baseline guarded in every phase, immutable cacheable paper packs, CDN-ready signed pictures (WebP, ETag/304), small route-split bundles, stateless servers, coalesced idempotent answer saves, queued grading, public-only cache with MongoDB fallback; measured rehearsal, no unmeasured claim | Student | 4, 39, 91–97 |
 | F-35 | Launch: owner reads Final check and writes `deploy`; read-only production check; JeeLive checked unchanged | Owner | 99–100 |
 | F-36 | Parity proof: Super Admin 35-line table and student 25-line checklist ticked with NeetLive pictures beside JeeLive's; not one screen, control or state less | Owner | 4, 20, 54, 74, 82, 98 |
+| F-37b | **Wit Card as a second partner app** on the same Witcircle feed v1 pipeline:<br>• its own key (plus a rotation key);<br>• its own owner switch, Off by default;<br>• its own log, health card and sandbox;<br>• the same student pseudonym as Witcircle;<br>• the same feeds (papers, results, rank data, Score 650, High Chance, …).<br>Rank / Dream / Mission / Rapid Fire come to Wit Card from Witcircle's server directly; NeetLive's inbound relays stay Witcircle-only (owner decision, 14 Dec 2026). | Owner, App team | 105 (after the first deploy) |
 
 ## Working method (applies to the orchestrator, the builder and the tester)
 - **Lean context** (owner's skill, always on): `/app/memory/skills/lean-context/SKILL.md` as mapped in `/app/memory/skills/HERE.md`, plus `/app/memory/skills/skills/build-method/SKILL.md`. Every byte that enters a chat must be one the answer needs: read only the phase docs and the named files (`rg -n`, line ranges, never whole large files); loops and bulk checks in one script; cap output (`| head -c 3000`, never cut the end of an error); mask phone numbers and emails; save working scripts and re-run them; label every claim measured / inferred / guessed (guessed is not done); after 3 failed tries on one check, stop and explain.
@@ -161,6 +162,13 @@ Measured facts behind the decision:
   - **102:** content readiness and the owner's handbook.
   - **103:** final sweep (quality, safety, trust).
   - **104:** launch and handover; G12 closed.
+- **Owner decision (14 Dec 2026): "101 close + zaroori safety, phir deploy".** New order:
+  1. Phase 101 close-out.
+  2. **Phase 103 essentials** (launch safety + deploy readiness, which also takes 104 B/C/D). Docs: [phase103/requirement.md](phase103/requirement.md), [phase103/journeys.md](phase103/journeys.md).
+  3. Owner deploys.
+  4. Phase 104 remainder (domain, first real paper, handover).
+  5. Phase 102 (handbook + content checker) and the deferred Phase 103 pockets (G, H, I, K, Q, R, S) come after the deploy.
+  6. **Phase 105 · Wit Card feed client (F-37b):** multi-app feed clients on the same pipeline. Each app gets its own key, switch, log and sandbox, and both apps share the same pseudonym. With Wit Card unset, today's behaviour stays exactly as it is. It is built right after the first deploy; its docs are written right before kickoff.
 - **Owner change (Dec 2026):** the Student Choice tile is always visible on student Home. When Choice is closed it shows "jaldi khulega" and opens the closed card. This supersedes the G7 hidden-tile decision.
 
 Result: 23 active phases instead of 62, with the same quality bar.
@@ -314,6 +322,7 @@ Each phase has exactly **26 pockets (A–Z)**, listed in `/app/memory/product/pl
 | Public cache | MongoDB fallback now; owner's own Upstash Redis later (Phase 96) | Public data only, own key prefix |
 | Picture CDN | Empty now (API serves pictures); owner's CDN later (Phase 96) | `MEDIA_CDN_URL` |
 | App server (Rank, Dream, Mission) | NeetLive's own, from the app team (Phase 86) | Never JeeLive's; "try again" until then |
+| Partner apps pulling NEET data | Witcircle (feed v1 + inbound relays) and Wit Card (feed v1 only, Phase 105) | Each app has its own key; Wit Card gets Rank / Dream / Mission / Rapid Fire from Witcircle's server |
 | Event collector, CEO dashboard | Empty keys (off) until the owner gives NeetLive's | |
 
 ## Edge Cases

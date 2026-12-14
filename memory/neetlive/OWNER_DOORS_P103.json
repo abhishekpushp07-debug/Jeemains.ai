@@ -1,0 +1,3396 @@
+{
+ "doors": 376,
+ "routes": 337,
+ "owner_get_checked": 75,
+ "bad": {
+  "student": [],
+  "anon": [],
+  "owner": []
+ },
+ "rows": [
+  {
+   "method": "GET",
+   "route": "/api/openapi.json",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/auth/owner/student-pin-reset",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/sets",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/sets/{id}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/studio/sets/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets/{id}/files",
+   "guard": "owner",
+   "student": 503,
+   "anon": 503,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/files/{id}/page/{page}",
+   "guard": "owner",
+   "student": 503,
+   "anon": 503,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/files/{id}/text/{page}",
+   "guard": "owner",
+   "student": 503,
+   "anon": 503,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/files/{id}/download",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets/{id}/extract",
+   "guard": "owner",
+   "student": 503,
+   "anon": 503,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets/{id}/questions",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/studio/sets/{id}/questions/{qid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets/{id}/questions/{qid}/approve",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets/{id}/publish",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets/{id}/withdraw",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets/{id}/subset",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/sets/{id}/questions/{qid}/asset/{kind}/{index}",
+   "guard": "staff",
+   "student": 503,
+   "anon": 503,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "POST",
+   "route": "/api/owner/answer-audit/{attempt_id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/boards/{set_id}/check",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/live-day",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/live-day/switch",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/live-day/all-clear",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/live-day/banner",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/live-day/incident",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/live-day/checklist",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/live-day/extend",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/live-day/integrity",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/infra",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/reviewers",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/reviewers",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/profiles",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets/{id}/regrade",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/key-corrections/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/key-corrections/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/internal/capacity/profile",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/internal/runtime/status",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/internal/safety/status",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/imports/template",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/imports",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/imports",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/imports/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/imports/{id}/retry",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/imports/{id}/errors",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/imports/{id}/questions/{qid}/asset/{kind}/{index}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/imports/{id}/schedule",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/imports/{id}/live",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/chapter-books",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/chapter-books",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/chapter-books/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/chapter-books/{id}/retry",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/chapter-books/{id}/chapters/{sid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/chapter-books/{id}/chapters/{sid}/questions/{qid}/asset/{kind}/{index}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/chapter-books/{id}/publish",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/chapter-books/{id}/chapters/{sid}/live",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/auto-imports",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/studio/auto-imports/budget",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/auto-imports",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/auto-imports/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/auto-imports/{id}/questions",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/auto-imports/{id}/questions/{qid}/source/{index}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/studio/auto-imports/{id}/papers/{pid}/rules",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/studio/auto-imports/{id}/questions/{qid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/auto-imports/{id}/budget",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/auto-imports/{id}/retry",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/mock-books",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/ai-review",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/ai-review/{set_id}/{question_id}/image/{index}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/ai-review/{set_id}/{question_id}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/solve-tests",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/sets/{id}/solve",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/sets/{id}/solve",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/question-reports",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/question-report-priorities",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/question-report-group",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": 422,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/question-reports/{id}/review",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/all-india-jee",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/all-india-jee/assign",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/all-india-jee/fill",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/all-india-jee/clear",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/studio/all-india-jee/book-mocks/{mock_id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/studio/all-india-jee/{set_id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/series/{sid}/dates",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/master/series/{sid}/dates",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/jee-transfer",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/jee-transfer/step",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/studio/pyq-import/status",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/studio/pyq-import/step",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/students",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/students/{id}/block",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/students/{id}/block",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/books/{id}/parts/{number}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/complete",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}/pages",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}/pages/{number}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}/pages/{number}/image",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/books/{id}/pages/{number}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/map-range",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}/mocks/{mid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}/mocks/{mid}/questions/{qid}/asset/{kind}/{index}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/books/{id}/mocks/{mid}/rules",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/control",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}/mocks/{mid}/problems",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}/mocks/{mid}/page/{number}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/mocks/{mid}/cut",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/mocks/{mid}/fix",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/mocks/{mid}/confirm-all",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/allowances",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/mocks/{mid}/replace/sources",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/books/{id}/mocks/{mid}/replace/sources/{sid}/parts/{number}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/mocks/{mid}/replace/sources/{sid}/complete",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}/mocks/{mid}/replace/sources/{sid}/page/{number}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/mocks/{mid}/replace",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/books/{id}/mocks/{mid}/replace/undo",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/books/{id}/mocks/{mid}/questions/{qid}/replaced/{target}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/catalog",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/catalog/exams",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PATCH",
+   "route": "/api/admin/catalog/exams/{slug}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/catalog/exams/{slug}/sections",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PATCH",
+   "route": "/api/admin/catalog/sections/{sid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/catalog/exams/{slug}/sections/order",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/catalog/sections/{sid}/tests",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/catalog/exams/{slug}/unplaced",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/catalog/sections/{sid}/order",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PATCH",
+   "route": "/api/admin/catalog/tests/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/overview",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/review/held",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/catalog/sections/{sid}/preview-link",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/catalog/sections/{sid}/preview-link",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/catalog/sections/{sid}/preview-link",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/schedule/timed",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/catalog/waiting",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/publish-ready",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/integrity",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/integrity/run",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/library",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/library/archive",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/library/restore",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/library/delete",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/library/export",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 404,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/summary",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/fix",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/types/{sid}/mocks",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/status",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/pictures/{id}/retry",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/uploads/{kind}/{id}/dismiss",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/types/{sid}/written",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/written/{id}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PATCH",
+   "route": "/api/admin/master/written/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/master/written/{id}/questions",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/master/written/{id}/questions/{qid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/written/{id}/images",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/written/{id}/images/{fid}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/written/{id}/paste",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/written/{id}/excel",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/written/{id}/key-import",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/written/{id}/key-import/decide",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/series/{sid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/master/series/{sid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/series/{sid}/assign",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/series/{sid}/fill",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/series/{sid}/unassign",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/series/{sid}/live",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/series/{sid}/clear",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/chapters/{id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/chapters/{id}/asset/page/{number}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/master/chapters/{id}/details",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/master/chapters/{id}/starts",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/master/chapters/{id}/starts",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/preview/{mid}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/preview/{mid}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/qa/test-accounts/remove",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/students/{id}/display-name",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/storage/retry",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/storage/big-test",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/storage/health",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/storage/move/status",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/storage/move/start",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/storage/move/stop",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/pictures/source-line/status",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/pictures/source-line/start",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/pictures/source-line/stop",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/links/{slug}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/links/{slug}/run",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/links/{slug}/analysis",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/duplicates/mock/{mock_id}",
+   "guard": "staff",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/machine/status",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/master/uploads/book/{id}/delete",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/master/uploads/book/{id}/delete",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/final-check",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/choice/{exam}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/choice/{exam}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/summary",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/files",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/files/{fid}/parts/{n}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/files/{fid}/complete",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/imports/{iid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/imports/{iid}/apply",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/join",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/cards.csv",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/cards",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/cards/{key}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/cards/{key}/fields/{field}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/matched/cards/{key}/fields/{field}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/cards/{key}/reread",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/issues",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/issues/{iid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/ladder",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/papers",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/papers/{set_id}/retry",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/papers",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/papers/{set_id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/papers/{set_id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/reals/{rid}/reread",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/pairs/{pid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/mocks/{mock}/pairs",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/count",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/review",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/pair",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 422,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/review/decide",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/review/pass-above",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/review/hand",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/rehearsal",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/report.xlsx",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/settings",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/ai/run",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/trial",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/trial",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/attempt-papers/identity",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/levels/{slug}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/levels/{slug}/medium",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/levels/{slug}/switch",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/students/{id}/test-account",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/students/{id}/test-account",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/students/{id}/review-account",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/students/{id}/review-account",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/students/{id}/restore",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/students/{id}/purge",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/levels/jee-main/classes",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 404,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/levels/jee-main/classes/{set_id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/levels/{slug}/classes",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/levels/{slug}/classes/{set_id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/high-chance/{exam}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/high-chance/{exam}/settings",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/{subject}/add",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/{subject}/add-test",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/high-chance/{exam}/{subject}/order",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/items/{hc_id}/remove",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/{subject}/tags",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/{subject}/tags/undo",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/high-chance/{exam}/pdfs/{kind}/{id}/remove",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/pdfs/{kind}/{id}/remove",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/pdfs/{kind}/{id}/restore",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/pdfs/book/{id}/add-all",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/high-chance/{exam}/chapters",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/high-chance/{exam}/{subject}/tags-sheet",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/high-chance/{exam}/chapterwise",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/high-chance/{exam}/ai-pages",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/high-chance/{exam}/gaps",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/high-chance/{exam}/gaps",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/high-chance/{exam}/pdfs/book/{id}/ai-cost",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/pdfs/book/{id}/read-with-ai",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/{subject}/tag-bank",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/solution",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/solution/switches",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/yaad",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/yaad/sync",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/yaad/cards",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/yaad/cards/build",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/yaad/cards/list",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/yaad/cards/{yid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/yaad/cards/{yid}/review",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/yaad/padhai",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/yaad/padhai/start",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/yaad/padhai/retry",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/yaad/padhai/stop",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/yaad/switch",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/yaad/limits",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/bank",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/bank/{set_id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/bank/{set_id}/remove",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/bank-removed",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/bank/auto",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/bank/{set_id}/hide",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/bank/{set_id}/one-ai",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/abhyaas",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/abhyaas/plan/{set_id}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/abhyaas/{set_id}/start",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/abhyaas/run/{rid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/abhyaas/run/{rid}/hidden",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/abhyaas/run/{rid}/stop",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/bank/{set_id}/publish",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/card/{yid}/edit",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/card/{yid}/edit",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/card-sheet.xlsx",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/card-sheet",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/card-sheet/uploads",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/card-sheet/uploads/read",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/card-ai-students",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched/card-ai-students",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/one-solution",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/one-solution",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/exams",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/exams/{exam}/cards",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/exams/{exam}/cards",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/yaad/cards/{yid}/joins",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched/yaad/cards/{yid}/brief",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/yaad/cards/{yid}/join",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched/yaad/cards/{yid}/unjoin",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/high-chance/{exam}/held/{hid}/fix",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/links/{slug}/old-versions",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/links/{slug}/old-versions/undo",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/links/{slug}/new-sheet",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/shift-papers/{set_id}/level-sheet",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/matched-students",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched-students/shifts/{set_id}/publish",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched-students/shifts/{sid}/take-back",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/matched-students/card",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched-students/mocks",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched-students/mocks/{mid}/publish",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/matched-students/mocks/{mid}/take-back",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/files",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/score200/files/{fid}/parts/{n}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/files/{fid}/complete",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/imports",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/imports/{iid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/imports/{iid}/apply",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/{series}/mocks",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/{series}/mocks/{mock}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/{series}/mocks/{mock}/crop-check",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/{series}/mocks/{mock}/live",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/{series}/mocks/{mock}/samples",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/{series}/all/crop-pass",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/{series}/all/samples",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/{series}/all/live",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/{series}/mocks/{mock}/samples",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/{series}/recipes",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/score200/{series}/switches",
+   "guard": "owner",
+   "student": 422,
+   "anon": 422,
+   "owner": null,
+   "shape_only": true
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/{series}/items/{qid}/hold",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/{series}/items/{qid}/release",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/{series}/items",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/{series}/items/{qid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/picture/{fid}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/score200/{series}/crop/run",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/{series}/issued",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/score200/format/{name}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/students/{id}/test-pass",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/students/{id}/test-pass",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/app-first",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/guides",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/guides/{slug}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/guides",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/guides/{slug}/status",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "DELETE",
+   "route": "/api/admin/guides/{slug}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/guides/docx",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/seo",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/seo",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/seo/neet",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/seo/neet/hold",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/seo/test-scope",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/seo/indexnow",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/seo/indexnow",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/seo/search-students",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/rapid-fire",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/brand",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/brand/picture/{side}/{name}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/brand/sheet.pdf",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/witcircle-feed",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/witcircle-feed/keys",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/witcircle-feed/pings",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/witcircle-feed",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/witcircle-relays",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  }
+ ]
+}

@@ -78,7 +78,8 @@ def test_status_header_contract_auth_and_no_hydration():
     j = J(own)
     EV['status_header'] = {'keys': sorted(j), 'bytes': len(own.content), 'foreign': foreign.status_code, 'anon': anon.status_code,
                            'ahead_status': J(ahead)['status'], 'server_now_minus_real': round(J(ahead)['server_now'] - time.time(), 2), 'pack_loads': len(calls)}
-    assert own.status_code == 200 and set(j) == {'id', 'status', 'deadline', 'server_now', 'receipt', 'submitted_at', 'grading_status', 'sealed_seq'}
+    # Phase 103e: + `solution_open` (attempt_status.py, added later on purpose for the Solution sheet's light clock poll)
+    assert own.status_code == 200 and set(j) == {'id', 'status', 'deadline', 'server_now', 'receipt', 'submitted_at', 'grading_status', 'sealed_seq', 'solution_open'}
     assert not any(k in own.text for k in ('"questions"', '"answers"', 'pack_id', 'rules', 'TEST solution'))
     assert foreign.status_code == 404 and anon.status_code == 401 and calls == []
     assert J(ahead)['status'] == 'active' and abs(J(ahead)['server_now'] - time.time()) < 5 and d['status'] == 'active'
@@ -182,6 +183,8 @@ def _asset_setup(monkey, src_bytes, sha):
     calls = []
     monkey.setattr(tejas_storage, 'get_object', lambda p: src_bytes)
     monkey.setattr(tejas_core, 'crop_png', lambda data, ref, scale=2: calls.append(1) or b'\x89PNG-TEST135')
+    # Phase 103e: crops now render through derivatives.render_crop → tejas_core._render_crop_png (cached seam); fake it there too
+    monkey.setattr(tejas_core, '_render_crop_png', lambda data, ref, scale=2, **kw: calls.append(1) or b'\x89PNG-TEST135')
     return fid, calls
 
 
@@ -236,7 +239,8 @@ def test_assets_authorization_embargo_bonus_and_integrity(monkeypatch):
     assert out['bonus_locked'] == 404 and out['pdf_hash_mismatch'] == 503 and out['crop_calls_on_mismatch'] == 0
     assert out['png_hash_mismatch'] == 503 and out['legacy_nohash'] == 200
     assert out['solution_embargo_skew'] == 403 and out['solution_released'] == 200 and out['foreign_score_version'] == 404
-    assert '"answer"' not in leak and 'solution' not in leak
+    # Phase 103e: the status header now carries `solution_open` (the open Solution sheet for the clock poll; null here), no solution content
+    assert '"answer"' not in leak and 'solution' not in leak.replace('"solution_open":null', '')
 
 
 # ---------- frozen ledger ----------
@@ -444,6 +448,8 @@ def test_drain_quantum_bounded_and_ai_paused(monkeypatch):
         import tejas.mock_solutions as MS
         return MS.AI_SOLVING_PAUSED
     paused = run(go())
+    # Phase 103e: a run_later job left by an earlier test in this module can also land on the patched run_job; count only this test's jobs
+    claimed = [c for c in claimed if c.startswith('TEST_q_')]
     EV['drain'] = {'claimed': len(claimed), 'quantum': JB.JOB_DRAIN_QUANTUM, 'ai_paused': paused}
     assert len(claimed) == JB.JOB_DRAIN_QUANTUM == 16 and claimed[0] == 'TEST_q_0' and paused is True
 
@@ -529,6 +535,10 @@ def test_exam_navigation_history_embargo_and_status_use_db_clock():
         cid, _ = await make_attempt(deadline_in=600)
         await AT.finalize(cid, 'submitted')
         await TDB.tejas_attempts.update_one({'id': cid}, {'$set': {'competition_end': time.time() + 1800, 'summary': {'score': 4, 'TEST': 'embargoed'}}})
+        # Phase 103e: exams now live in tejas_catalog_exams (structure.seed); this DB had none, so the route answered 404
+        from tejas import structure
+        await structure.seed()
+        await TDB.tejas_catalog_exams.update_one({'_id': 'jee-main'}, {'$set': {'shown': True}})
         H.OFFSET[0] = 3600
         async with client() as c:
             r = await c.get('/api/exam-navigation/jee-main/history', headers=S)
@@ -540,7 +550,9 @@ def test_exam_navigation_history_embargo_and_status_use_db_clock():
                            'embargoed_summary_leaked': items.get(cid, {}).get('summary')}
     print('NAVSKEW', EV['exam_nav_skew'])
     assert r.status_code == 200 and d['status'] == 'active'
-    assert items[cid].get('summary') is None, 'FAULT: exam_navigation.history uses app now() for competition_end embargo'
+    # Phase 103e: since iteration 177 ("instant score") a live exam shows its score on submit; only answers, solutions and ranks wait for
+    # competition_end (attempts.results: status embargoed + summary). The history row therefore carries the score by contract.
+    assert items[cid].get('summary') == {'score': 4, 'TEST': 'embargoed'} and items[id]['status'] == 'active'
 
 
 def test_perf_status_vs_full_read_100q():

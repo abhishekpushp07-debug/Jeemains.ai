@@ -128,3 +128,32 @@ bash /root/p2/solo.sh python -u ../scripts/neetlive/p100_infra_walk.py
 python /app/scripts/neetlive/secret_scan100.py
 bash /root/p2/p100_final.sh   # p62 guards, E1, p92_journey, A/B 8 × 5 rounds + ab_summary.py
 ```
+
+
+## Phase 103e: launch safety before the first deploy. BUILT 14 Dec 2026 (Phase 102 deferred until after deploy; owner: "101 close + zaroori safety, phir deploy")
+Phase 101 is CLOSED and G11 is closed (independent check `/app/e1_test_reports/iteration_10.json`: 13 / 13, 0 bugs). **Phase 103e: CLOSED** (14 Dec 2026), on the independent check iteration_27: 12 / 12, 0 bugs (`/app/e1_test_reports/iteration_27.json`). Follow-up: `e1_tests/test_tscheck_g8_fixture.py` made safe to re-run (asserts ≥ 1 open issue and puts its TEST issue back to `needs_review`); e1_tests 139 passed twice in a row.
+
+| Pocket | Status | Evidence |
+|---|---|---|
+| A · before numbers | ✅ | iter105 11 failing / iter135 4 failing / exam_pack_check 26 of 27; 499 leftover `tejas_isolated_*` DBs; no owner-door walker; no restore drill (DECISIONS › Phase 103e) |
+| B · inherited suites | ✅ | iter105 43 passed 10 skipped, iter135 22 passed, exam_pack_check 27 / 27, NeetLive and JeeLive. All stale tests, reasons in DECISIONS. iter113 request_id flake fixed the same way. |
+| C · owner doors / security | ✅ | `tests/owner_doors_iso103.py` 7 / 7; SECURITY_REVIEW_P103.md (uploads, storage, Witcircle feed, relays) |
+| D · privacy note | ✅ | PRIVACY_NOTE_P103.md (each personal field, collection, retention) |
+| E · backup / restore drill | ✅ | `scripts/neetlive/backup_drill103.py`: counts + content hash equal; a damaged copy fails and names the collection (launch_safety 18 / 18) |
+| F · switch defaults | ✅ | SWITCH_LIST_P103.md; `switch_proof103.py` 14 / 14 on preview (API + browser) |
+| G · TEST cleanup tool | ✅ | `scripts/neetlive/test_cleanup103.py`: refuses preview / non-TEST rows, prints ids (launch_safety 18 / 18) |
+| H · production config | ✅ | PROD_CONFIG_CHECKLIST.md (env names, storage root, CORS, neetlive.ai + www) |
+| I · dependency audit | ✅ | DEPENDENCY_AUDIT_P103.md; nothing upgraded (no critical item is proven safe to change) |
+| J · log scan | ✅ | `log_scan103.py`: 5 files, 2,125 lines after the journey, 0 matches |
+| K · console errors 390 / 1440 | ✅ | `console_sweep103.py`: 16 views, 0 console errors |
+| L · leftover DBs | ✅ | 499 → 0 (plus 13 more from this run → 0); other DBs unchanged; never while a suite holds the lock |
+| M · owner deploy guide | ✅ | DEPLOY_GUIDE_OWNER.md (Hinglish) |
+| N · deploy readiness | ✅ | 1 real blocker fixed: writes from the page's own host (e.g. the `*.emergent.host` address before DNS) were refused. NeetLive only (`same_origin_writes`), JeeLive unchanged; `tests/same_origin_iso103.py` 8 / 8. The other flags were by design; reasons in DECISIONS. |
+| X · full regression | ✅ | below |
+| Y · records | ✅ | DECISIONS, CHANGELOG, PENDING_OWNER, PHASE103E_RESUME, REGRESSION_SET +3 |
+
+Regression (`/root/p2/p103_final.sh`, `/root/p2/p103_ab.sh` → `/root/p2/l103/`):
+- `yarn build` rc 0. Phase 93–101 suites all pass. Chaos stepdown missed one election once (0 answers lost), then passed 1 / 1 when rerun alone.
+- p62 guards: 124 suites; 1 failure (the iter113 flake, fixed, then 36 / 36 three times).
+- E1 136 passed. Journey P92: 3 modes before / after, 0 problems, PASS.
+- A/B 8 × 5: catalogue −23.5 %, others −1.0 to +3.0 %, worst +3.0 % (limit +5 %) PASS. The before tree's TEST harness origin was updated to the current preview URL because the pod URL changed.

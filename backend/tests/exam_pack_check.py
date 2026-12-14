@@ -186,7 +186,9 @@ words = {P.name, P.id, *P.subjects, *P.sections.values(), *P.shifts, T.name, T.i
 found = [(f.name, w) for f in ENGINE for w in words if re.search(r'(?<![A-Za-z])' + re.escape(w) + r'(?![A-Za-z])', f.read_text(), re.I)]
 check('8. the engine files name no exam, subject, section or shift (all packs + a fixed list)', not found, found)
 ALLOWED = {'yaad_fill.py', 'yaad_padhai.py', 'yaad_edit.py', 'yaad_sheet.py', 'card_student.py', 'exam_cards.py'}   # pocket 2: owner-only "Card banao"; pocket 4: owner-only database reading; Phase 2: the owner's card edit and card Excel; card_student: the student gate (Off at first, no student route of its own); Phase 3: owner-only exam packs and their databases
-users = {p.name for p in (HERE.parent / 'tejas').glob('*.py') if p.name not in ('exam_pack.py', 'card_fields.py') and 'exam_pack' in p.read_text()}
+# Phase 103e: match the engine module by word (`exam_pack`), not the substring: syllabus.py / hc_syllabus.py only name the data folder
+# `exam_packs/` (syllabus.py reads its chapter families since NeetLive Phase 27, deliberately; JeeLive's pack has none → empty; syllabus_iso27)
+users = {p.name for p in (HERE.parent / 'tejas').glob('*.py') if p.name not in ('exam_pack.py', 'card_fields.py') and re.search(r'\bexam_pack\b', p.read_text())}
 check('8. only the owner-only pockets read the pack (no student path)', users <= ALLOWED, users)
 
 f = [x for x, ok in RESULTS if not ok]

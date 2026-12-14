@@ -430,3 +430,61 @@ The home series' days live in the DB (`tejas_series_schedule`), seeded once from
 - `auth.STUDENT_SESSION_SECONDS` 10 → 20. REQ-537 (rejected within 30 s on every worker) still holds.
 - `read_wait` (NeetLive): GET reads wait ≤ 1 s for a read slot instead of an instant 503. JeeLive is unchanged (flag default False).
 - Not done: caching per-student board reads (ledger, attempt, names), a 30 s attempt-status poll, and Redis-backed status. Recorded in the gap list.
+
+### Phase 101 close-out (14 Dec 2026)
+- **C1 read-lane contract changed on purpose (db_audit_iso194).** With NeetLive `read_wait` On, a GET read over the read lane's cap of 16 in flight now waits ≤ 1 s for a slot instead of an instant 503 (Phase 101 fix: capacity_busy 97 → 0 in the 900-read burst). The C1 gate now proves the new contract and still proves the limit: peak stays 16; 20 reads → 16 + 4 waited, 0 rejected; a burst whose holders outlast the 1 s budget → 16 ok + 4 calm 503 `capacity_busy` with `Retry-After: 2` after ≈ 1 s; the asset lane is unchanged (8 ok + 2 immediate 503, no wait). With `read_wait` Off (JeeLive and the flag default) the old 16 ok + 4 immediate 503 is still asserted, so JeeLive behaviour is proven unchanged. No app code changed.
+- **Q-65 measured in two parts (paper_open_iso101).** (a) the paper open's own reads, with the sign-in / session layer (`tejas_sessions` + `tejas_phone_profiles`) excluded, against the Plan ≤ 1.1; (b) the total per open including that layer against the Must ≤ 3.01 and the before figure ≤ 2.06. The 1,000-student total (1.34 in the p101_final run) stays recorded as measured; it is the per-worker session cache being cold on a worker the student has not used yet. Sticky routing in production (CAPACITY_10M F7.2, INFRA_PLAN gap list) removes it. Auth / session behaviour and `STUDENT_SESSION_SECONDS` (20 s) are not changed.
+- **integrity176 runner.** `tests/test_integrity176_isolated.py` is a `main` script (REGRESSION_SET says `main`), not a pytest file: `python -m pytest` collects 0 tests ("no tests ran"). The right command is `cd /app/backend && bash /root/p2/solo.sh python -u tests/test_integrity176_isolated.py`.
+- **OpenAPI stays owner-only** (server.py `/api/openapi.json`, `Depends(auth.owner)`; security, unchanged). Testers read it with the owner session or the dumped copy `memory/neetlive/openapi_snapshot.json` (regenerated from the running app).
+
+## Phase 103e (14 Dec 2026): launch safety before the first deploy (owner: "101 close + zaroori safety, phir deploy"; Phase 102 deferred)
+**B · inherited suites (REQ-590 / 591).** No app bug was found in them. Every failure is a test that pre-dates a deliberate later change.
+- `test_iter135_hardening_isolated`: 4 failing → **22 / 22** (NeetLive and JeeLive profile), test-only updates:
+  1. *status header*: `solution_open` was added on purpose (attempt_status.py, the Solution sheet's light clock poll). The key set now includes it, and the leak check allows only `"solution_open":null`.
+  2. *assets*: crops now render through `derivatives.render_crop` → `tejas_core._render_crop_png` (cached seam). The test faked only the old `crop_png`, so real rendering got fake bytes → 500. The fake now sits on the current seam too; every authorization / embargo / hash assertion is unchanged and passes.
+  3. *drain quantum*: order-dependent. A `run_later` job left by an earlier test in the module landed on the patched `run_job` (17 vs 16). Only this test's `TEST_q_*` jobs are counted now. Alone it was always 16.
+  4. *exam-navigation history*: (a) exams moved to `tejas_catalog_exams` (structure.seed), so the test DB had no `jee-main` → 404; the test seeds it now. (b) Since iteration 177 ("instant score") a live exam shows its **score** on submit; only answers, solutions and ranks wait for `competition_end` (attempts.results → status embargoed + summary). The old "summary is None" check is replaced by that contract. The DB-clock part (an app clock +1 h does not close the active attempt) still passes.
+- `test_iter105_live_series_isolated`: 11 failing → **43 passed, 10 retired** (skip with the reason in the code), both profiles.
+  - Two deliberate later changes broke them:
+    - the JEE series moved to 9 Dec 2026 – 27 Jan 2027, 50 days (iteration 187, `series_const.JEE`);
+    - the server's trusted time is the database clock (iteration 134/135: `$$NOW` / `hello.localTime`). The harness can move only the app clock, so time-travel to fixed dates no longer reaches start / deadline.
+  - Retired, each with its guarding green suite:
+    - `schedule_62_slots_before_dec1` → series_dates_iso187 (50 slots, 9 Dec–27 Jan, old range 422);
+    - `assignment_role_matrix_and_validation` → master_jee_series_iso181 (outside the range 422, Give a day), series_dates_iso55 (stale save 409), series_dates_iso187, owner_doors_iso103 (403 / 401 on every owner door);
+    - `studio_schedule_lists_only_valid_papers_and_no_keys` (cascade) → test_invalid_papers_blocked (13 cases, green) + master_jee_series_iso181;
+    - `future_paper_hidden_from_public` (cascade) → series_dates_iso187 (student GET / start / my-sets before the day 404) + master_jee_series_iso181;
+    - `midnight_still_closed_then_0001_live`, `last_start_2059_00_allowed_2059_01_denied`, `ended_window_then_midnight_archive_separate` → series_window_iso55 (DB clock around the real now: before open, inside, just before / after the last start, after the day → practice, the cron finish) + master_jee_series_iso181 (JEE times 12:01 AM / 8:59 PM / 11:59 PM);
+    - `resume_after_cutoff_keeps_deadline` → series_window_iso55 + test_integrity176_isolated (resume returns the same attempt);
+    - `embargo_until_2359_then_release` (also stale: All India series show results on submission, only the day's rank waits, `live_window.answers_sealed`) → test_iter135_hardening_isolated (solution embargo by the DB clock) + board_live_iso96;
+    - `jan31_feb1_boundary` → series_dates_iso187 ("After 27 January", 50 days) + series_window_iso55.
+  - Updated, not retired:
+    - `standard_practice_unchanged`: the deadline is checked as real start + 180 min (the DB clock);
+    - `concurrent_starts_single_live_attempt` makes its own paper when the retired assignment test did not run.
+- `exam_pack_check` (JeeLive profile): 26 / 27 → **27 / 27**. Check 8 matched the substring `exam_pack`, so `syllabus.py` / `hc_syllabus.py` (which only name the data folder `exam_packs/`) were counted as engine users. It now matches the module by word.
+  - Noted honestly: `syllabus.py` reads the pack's chapter families since NeetLive Phase 27, on purpose; JeeLive's pack has none, so it gets an empty syllabus (syllabus_iso27 green).
+- Runner added: `tests/jee_pytest_run.py` runs a pytest suite under the JeeLive profile (as jee_site_run.py does for main scripts).
+
+**C · owner doors.**
+- The route scan (`tests/owner_doors_iso103.py`) found no leak: 355 / 355 reachable doors gave 403 / 401.
+- 21 doors answer a generic shape reply (422 / held 503) before sign-in, the same for everyone, with no data. Recorded as S1, not changed (error-body byte identity). SECURITY_REVIEW_P103.md.
+
+**N · deploy check.**
+- Fixed one real blocker: writes from the deployed address (`https://<app>.emergent.host`) would have been 403 until the domain / FRONTEND_URL was set.
+  - New NeetLive flag `same_origin_writes`: Origin == the request's own Host counts as same-origin.
+  - Foreign and look-alike origins are still 403; flag Off (JeeLive) is unchanged.
+  - Proof: same_origin_iso103 8/8.
+- Kept by design, with reasons (SECURITY_REVIEW_P103 §6):
+  - the run-once staff cohort-row removal;
+  - the retention TTLs;
+  - the inherited `.gitignore` of `.env` files;
+  - the owner-path scans.
+
+**E / G / L tools.**
+- `scripts/neetlive/backup_drill103.py`: BSON export, restore, count + sha256 + index compare; target must be `tejas_isolated_*`.
+- `scripts/neetlive/test_cleanup103.py`: dry run by default, refuses the preview DB name, stops on any non-TEST cascade row.
+- `scripts/neetlive/drop_isolated_dbs.py`: only `tejas_isolated_*`; takes the suite lock; keeps DBs named in a running process or in a current operation.
+- Proven together by `tests/launch_safety_iso103.py`.
+- The TEST cleanup was NOT run on the preview DB (the tester depends on its fixtures).
+
+**I · dependencies.** No upgrade: none is critical-and-proven-safe (DEPENDENCY_AUDIT_P103.md).
+- **iter113 `test_ownership_embargo_incomplete` flake (seen once in the Phase 103e guard run).** Stale test, not a bug: it checked that `310`/`319` (hidden ranks) are absent from the whole 403 text, and the text includes a random `request_id` that sometimes contains those digits (~1.5 % per run). The test now removes `request_id` before checking. Embargo behaviour is the same; the suite passes 36/36 three times (pytest + jee_pytest_run).

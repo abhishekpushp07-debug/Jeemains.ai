@@ -52,6 +52,14 @@ def configured_origins(frontend_url, additional=None):
         raise RuntimeError('FRONTEND_URL and CORS_ORIGINS must contain explicit HTTP(S) origins without paths, credentials or wildcard hosts.') from exc
 
 
+def same_host(value, host):
+    """Phase 103e (NeetLive `same_origin_writes`): the page and the API are on one host (the deployed address before / besides the domain)."""
+    try:
+        return bool(host) and normalise_origin(value).split('://', 1)[1] == host.strip().lower()
+    except (ValueError, TypeError, IndexError):
+        return False
+
+
 def origin_allowed(value, allowed):
     try:
         return normalise_origin(value) in allowed

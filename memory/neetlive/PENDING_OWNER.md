@@ -174,3 +174,15 @@ Full list (37 suites, content kind → NeetLive phase): memory/neetlive/NEEDS_CO
   3. Turn on **"Sawaal khud chunna"**, **"Random mock"** and / or **"Random sawaal"**.
   4. Press **Save**.
 - Full steps are in G7_OWNER_SUMMARY.md.
+
+## Phase 101 (G11) close-out, 14 Dec 2026
+- **Nothing new is asked of the owner to close Phase 101.** It is BUILT and waits for the independent check.
+- **To go beyond this pod's measured ceiling (≈ 2,000 full-flow students):** the gap list in CAPACITY_10M.md › F7 and INFRA_PLAN.md §3. These are a separate load-generator machine, app workers behind a **sticky** load balancer (this also removes the extra session reads per paper open: 1.34 → about 1.0 at 1,000 students [estimate]), managed / sharded MongoDB, the CDN rules and managed Redis. 10M is a design target, not demonstrated.
+
+## Phase 103e (launch safety), 14 Dec 2026: for the owner, in plain words
+- **Deploy:** follow `memory/neetlive/DEPLOY_GUIDE_OWNER.md` (Hinglish): save to GitHub `neetlive`, press Deploy, then 3 read-only checks (health, sign-in page, Super Admin sign-in).
+- **Production owner password:** set your own value in the deploy settings (ADMIN_EMAIL / ADMIN_PASSWORD); the preview password is preview-only.
+- **Domain (non-blocking):** link neetlive.ai + www in Emergent Deploy → Domain (G10_OWNER_SUMMARY), then set `FRONTEND_URL=https://neetlive.ai` and redeploy. Until then the app works on its emergent.host address (writes from its own address are allowed since Phase 103e).
+- **Witcircle keys (non-blocking):** WITCIRCLE_FEED_KEY / WITCIRCLE_SERVER_URL stay unset until the Witcircle connect day; the feed and relays stay Off.
+- **Dependencies (decide later):** Pillow 12 → 13 (owner-upload picture decoding) needs its own tested pocket; the frontend advisories are build-time tooling only (DEPENDENCY_AUDIT_P103.md).
+- **Kept by design (deploy check):** run-once staff stat cleanup, retention timers (PRIVACY_NOTE_P103.md), `.env` not in GitHub. Reasons in SECURITY_REVIEW_P103.md §6.

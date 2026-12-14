@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, HTTPException
 from starlette.datastructures import MutableHeaders
 from fastapi.exceptions import RequestValidationError
-from tejas.origins import ExplicitOriginCORS, configured_origins, origin_allowed
+from tejas.origins import ExplicitOriginCORS, configured_origins, origin_allowed, same_host
 from tejas import (
     auth,
     content,
@@ -262,7 +262,8 @@ class Protections:
 
         try:
             origin = next((v.decode("latin-1") for k, v in scope["headers"] if k == b"origin"), None)
-            if scope["method"] in ("POST", "PUT", "PATCH", "DELETE") and origin is not None and not origin_allowed(origin, origins):
+            if scope["method"] in ("POST", "PUT", "PATCH", "DELETE") and origin is not None and not origin_allowed(origin, origins) and not (
+                    _SITE_FILE.get('same_origin_writes') and same_host(origin, next((v.decode("latin-1") for k, v in scope["headers"] if k == b"host"), ''))):
                 return await error_response("Cross-origin write rejected.", 403, "origin_denied")(scope, receive, stamped)
             await self.app(scope, receive, stamped)
         except Exception:
