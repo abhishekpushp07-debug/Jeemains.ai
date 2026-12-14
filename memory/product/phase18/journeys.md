@@ -1,0 +1,44 @@
+# Phase 18 journeys
+
+- **JRN-185**
+  - steps: Open the arena, tap "Knockout Cup".
+  - expected: "Knockout Cup" / "Win every round. Lift the cup.", segment "Open · anyone" / "Friends · invite", size cards 4 / 8 / 16 "PLAYERS" with "Semis → Final", "Quarters → Semis → Final", "Round of 16 → Final", "FIND A CUP" / "CREATE CUP", "Watch with a code"; free, no fee.
+- **JRN-186**
+  - steps: Alone, tap FIND A CUP with size 4 and wait.
+  - expected: Lobby "Starts when all seats fill or the timer ends. Practice rivals take the empty seats."; after 40 s practice rivals fill seats, the bracket shows Semi-finals and Final, "PLAY YOUR MATCH" "15 cards · winner goes through"; first card within 15 s of lobby end.
+- **JRN-187**
+  - steps: Two students tap FIND A CUP, size 4, same scope, a few seconds apart.
+  - expected: Both land in the same cup; the second student's create joins the first's.
+- **JRN-188**
+  - steps: Play through a 4-player cup: win the semi, win the final.
+  - expected: After the semi "You're through. Next round soon…"; the final starts about 10 s after the last semi is decided; "YOU WON THE CUP!" with "+{prize} coins for you"; first-time "FIRST CROWN" / "You are a Cup Champion!" with the silver line when every other player was a practice rival; cheer squad dances after; one red diamond (one human); badge "Cup Champion"; paid once.
+- **JRN-189**
+  - steps: Lose a cup match.
+  - expected: "You're out. Keep watching!", later "Knocked out this time. Next cup is yours!"; leaving mid-cup shows "The cup has started. Leaving a match now counts as a loss." and counts as a loss.
+- **JRN-190**
+  - steps: Through the API, run cups of 8 and 16 with 3+ humans, draws decided by time, a forfeit, a bye.
+  - expected: Advancers follow winner → non-forfeiter → human over bot → faster time; byes advance; champion coins 30 + 40×(humans−1), runner-up 15×(humans−1); diamonds per size table; paid exactly once even if the payout is retried.
+- **JRN-191**
+  - steps: Create a Friends cup with 2 friends, they join, host taps START; another with a non-friend; another with nobody picked; a non-host taps START; a friends cup nobody joins.
+  - expected: Bracket with byes ("{n} players · empty seats become byes"); "Add this player with their Friend Code first." / "Pick friends or a gang for your cup." / "Only the player who opened the cup can start it." / after 300 s "Not enough players" / "Nobody joined in time. Try an Open Cup: rivals are always ready.".
+- **JRN-192**
+  - steps: While in a cup, try to find another; a friend enters the cup's watch code; enter a wrong code.
+  - expected: "Finish the cup you are in first."; friend sees the cup bracket and live matches with no cards; wrong code "No cup has this code…".
+- **JRN-193**
+  - steps: With a controlled clock: at 6:50 pm IST tap JOIN CUP NIGHT; at 7:10 pm join; at 7:55 pm look; at 8:00 pm with the app closed; at 8:05 pm a new student tries to join.
+  - expected: 6:50: "Doors open at 7:00 pm. Come back then to take your seat."; 7:10: "You're in! Stay close." and the arena banner "YOU'RE IN ✓"; 7:55: reminder "CUP NIGHT · 8:00 pm" / "Your seat is ready!"; 8:00: cups drawn (≤ 16 each, rivals fill), first matches start; 8:05: "Tonight's Cup Night has started. The next one is tomorrow at 8:00 pm.". JEE uses "PCM Mixed", NEET "PCB Mixed" (interpreted).
+- **JRN-194**
+  - steps: Hold a Cup Night seat and at 7:50 pm try an Open Cup; at the draw be in another cup.
+  - expected: "Cup Night starts at 8:00 pm and your seat is waiting. Leave Cup Night first to play another cup now."; at the draw "You were still in another cup".
+- **JRN-195**
+  - steps: Win a Cup Night cup against real players.
+  - expected: Normal cup prize plus +1 gold +1 emerald (runner-up +1 blue); crown is gold with "You beat real players. Your gold crown now shines next to your name everywhere."; crown icon appears next to your name in matches, results, watch views and friends lists; a second win shows "CROWN #2" / "Champion again!".
+- **JRN-196**
+  - steps: Open the Trophy tab → Trophy Cabinet with no cups; then after wins.
+  - expected: Empty: "No crown yet" / "Win a Knockout Cup and the crown sits next to your name everywhere."; after wins: "CUPS WON", "VS REAL PLAYERS", "CUPS PLAYED", "WIN %", "LATEST TITLES", "CHEER SQUAD · LEVEL n".
+- **JRN-197**
+  - steps: Open Cheer Squads; preview each; buy Golden Glam with enough diamonds; try Royal Sapphire without enough; buy the same twice in parallel; equip.
+  - expected: 4 squads with 1 / 3 / 8 / 15 cup wins; buying deducts red 8 + blue 2 once and unlocks it; short: "Not enough diamonds. You need {short}. Win them in cups and Phoenix streaks."; parallel buys charge once; the equipped squad dances in every celebration with "LEVEL 2 · GOLDEN GLAM".
+- **JRN-198**
+  - steps: Look at all 4 squad levels, the crown celebration, cup hub, lobby, a 16-player bracket, Cup Night page and cabinet at 390×844 and 340×720 in both themes.
+  - expected: Cheerleaders are our own stylised illustrations, modest and fully clothed with skirts and pom-poms, each level richer; crown elegant; nothing cut or overlapping. Light regression: Solo Sprint, Quick Match, friend duel, rooms, gangs, watching, rewards, Battles, Home still work.

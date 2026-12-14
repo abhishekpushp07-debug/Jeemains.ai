@@ -1,0 +1,3072 @@
+{
+ "format": "witcard.v1",
+ "cards": [
+  {
+   "id": "wc-phy11-lom-01",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s03",
+   "title": "Constant velocity means zero net force",
+   "core": "A body stays at rest or keeps moving with constant velocity unless a net external force acts on it. Inertia is this resistance to change in motion.",
+   "formula": "\\sum \\vec F = 0 \\;\\Rightarrow\\; \\vec v = \\text{constant}",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "rect",
+      "x": 90,
+      "y": 50,
+      "w": 60,
+      "h": 36,
+      "rx": 6
+     },
+     {
+      "t": "line",
+      "x1": 20,
+      "y1": 86,
+      "x2": 220,
+      "y2": 86,
+      "tone": "muted"
+     },
+     {
+      "t": "vector",
+      "x1": 150,
+      "y1": 40,
+      "x2": 205,
+      "y2": 40,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 178,
+      "y": 30,
+      "text": "v = const"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 110,
+      "text": "ΣF = 0"
+     }
+    ]
+   },
+   "shortcut": "If velocity is constant, even non-zero, net force is zero. A raindrop at terminal speed has weight balanced by air drag.",
+   "insight": "Passengers lurch forward when a bus brakes: their bodies tend to keep moving (inertia of motion).",
+   "trap": "Thinking a moving body needs a net force to keep moving.",
+   "ncert": "NCERT Physics XI, 4.3–4.4"
+  },
+  {
+   "id": "wc-phy11-lom-02",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s04",
+   "title": "Force is the rate of change of momentum",
+   "core": "Newton's second law: the net external force equals the rate of change of linear momentum. For constant mass it becomes F = ma, with acceleration along the net force.",
+   "formula": "\\vec F_{net}=\\frac{d\\vec p}{dt}=m\\vec a",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "rect",
+      "x": 95,
+      "y": 45,
+      "w": 50,
+      "h": 40,
+      "rx": 6
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 70,
+      "text": "m"
+     },
+     {
+      "t": "vector",
+      "x1": 30,
+      "y1": 65,
+      "x2": 92,
+      "y2": 65,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 55,
+      "y": 55,
+      "text": "F"
+     },
+     {
+      "t": "vector",
+      "x1": 150,
+      "y1": 65,
+      "x2": 200,
+      "y2": 65
+     },
+     {
+      "t": "label",
+      "x": 178,
+      "y": 55,
+      "text": "a"
+     },
+     {
+      "t": "line",
+      "x1": 20,
+      "y1": 85,
+      "x2": 220,
+      "y2": 85,
+      "tone": "muted"
+     }
+    ]
+   },
+   "shortcut": "Draw the free-body diagram first, then write ΣF = ma separately along each axis. Components along different axes never mix.",
+   "insight": "When mass changes (sand falling on a moving belt) use F = v dm/dt, not ma.",
+   "trap": "Using F = ma for a variable-mass system.",
+   "ncert": "NCERT Physics XI, 4.5"
+  },
+  {
+   "id": "wc-phy11-lom-03",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s04",
+   "title": "Impulse is the area under the F–t graph",
+   "core": "Impulse is force multiplied by the time it acts, and it equals the change in momentum. For a varying force it is the area under the force–time graph.",
+   "formula": "J = F\\,\\Delta t = \\Delta p",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "axes",
+      "x": 30,
+      "y": 110,
+      "w": 190,
+      "h": 90,
+      "xl": "t",
+      "yl": "F"
+     },
+     {
+      "t": "path",
+      "d": "M 50 110 L 110 35 L 170 110 Z",
+      "fill": true,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 110,
+      "y": 90,
+      "text": "J = Δp"
+     }
+    ]
+   },
+   "shortcut": "Read impulse straight off an F–t graph as its area; divide by mass to get the change in velocity.",
+   "insight": "A cricketer pulls the hands back while catching: a longer Δt gives a smaller force for the same Δp.",
+   "ncert": "NCERT Physics XI, 4.5"
+  },
+  {
+   "id": "wc-phy11-lom-04",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s05",
+   "title": "Action and reaction act on different bodies",
+   "core": "Forces always occur in pairs: if A pushes B, B pushes A with an equal and opposite force, at the same instant. The two forces act on different bodies.",
+   "formula": "\\vec F_{AB} = -\\,\\vec F_{BA}",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "rect",
+      "x": 50,
+      "y": 40,
+      "w": 60,
+      "h": 40,
+      "rx": 6
+     },
+     {
+      "t": "rect",
+      "x": 130,
+      "y": 40,
+      "w": 60,
+      "h": 40,
+      "rx": 6
+     },
+     {
+      "t": "label",
+      "x": 80,
+      "y": 64,
+      "text": "A"
+     },
+     {
+      "t": "label",
+      "x": 160,
+      "y": 64,
+      "text": "B"
+     },
+     {
+      "t": "vector",
+      "x1": 130,
+      "y1": 30,
+      "x2": 180,
+      "y2": 30,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 155,
+      "y": 20,
+      "text": "F on B"
+     },
+     {
+      "t": "vector",
+      "x1": 110,
+      "y1": 95,
+      "x2": 60,
+      "y2": 95,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 85,
+      "y": 108,
+      "text": "F on A"
+     }
+    ]
+   },
+   "shortcut": "An action–reaction pair never cancels in one free-body diagram, because the two forces act on different bodies.",
+   "insight": "A book on a table: its weight and the normal force are not a third-law pair. Both act on the book.",
+   "ncert": "NCERT Physics XI, 4.6"
+  },
+  {
+   "id": "wc-phy11-lom-05",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s06",
+   "title": "Isolated system: momentum is conserved",
+   "core": "With no net external force, the total linear momentum of a system stays constant, whatever internal forces act during collisions or explosions.",
+   "formula": "m_1u_1+m_2u_2=m_1v_1+m_2v_2",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "rect",
+      "x": 60,
+      "y": 45,
+      "w": 70,
+      "h": 26,
+      "rx": 5
+     },
+     {
+      "t": "label",
+      "x": 95,
+      "y": 62,
+      "text": "gun M"
+     },
+     {
+      "t": "circle",
+      "cx": 150,
+      "cy": 58,
+      "r": 6,
+      "fill": true
+     },
+     {
+      "t": "vector",
+      "x1": 160,
+      "y1": 58,
+      "x2": 215,
+      "y2": 58,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 188,
+      "y": 48,
+      "text": "v"
+     },
+     {
+      "t": "vector",
+      "x1": 55,
+      "y1": 90,
+      "x2": 20,
+      "y2": 90
+     },
+     {
+      "t": "label",
+      "x": 38,
+      "y": 104,
+      "text": "V"
+     }
+    ]
+   },
+   "shortcut": "Gun–bullet recoil from rest: MV = mv, so V = mv/M (opposite to the bullet).",
+   "insight": "In a recoil from rest the momenta are equal, so the lighter body moves faster and carries more kinetic energy.",
+   "ncert": "NCERT Physics XI, 4.7"
+  },
+  {
+   "id": "wc-phy11-lom-06",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s07",
+   "title": "Three forces in equilibrium close a triangle",
+   "core": "A particle is in equilibrium when the net force on it is zero. Three concurrent forces in equilibrium, drawn head to tail, form a closed triangle.",
+   "formula": "\\frac{F_1}{\\sin\\alpha}=\\frac{F_2}{\\sin\\beta}=\\frac{F_3}{\\sin\\gamma}",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "vector",
+      "x1": 120,
+      "y1": 70,
+      "x2": 120,
+      "y2": 122
+     },
+     {
+      "t": "vector",
+      "x1": 120,
+      "y1": 70,
+      "x2": 55,
+      "y2": 25,
+      "tone": "accent"
+     },
+     {
+      "t": "vector",
+      "x1": 120,
+      "y1": 70,
+      "x2": 190,
+      "y2": 30,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 130,
+      "y": 118,
+      "text": "F₃",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 50,
+      "y": 20,
+      "text": "F₁"
+     },
+     {
+      "t": "label",
+      "x": 198,
+      "y": 26,
+      "text": "F₂"
+     },
+     {
+      "t": "label",
+      "x": 122,
+      "y": 45,
+      "text": "γ"
+     }
+    ]
+   },
+   "shortcut": "Lami's theorem: each force is proportional to the sine of the angle between the other two.",
+   "insight": "For a mass hanging from two strings, resolve along horizontal and vertical: ΣFx = 0 and ΣFy = 0 give both tensions.",
+   "trap": "Using the angle next to a force instead of the angle opposite it in Lami's theorem.",
+   "ncert": "NCERT Physics XI, 4.8"
+  },
+  {
+   "id": "wc-phy11-lom-07",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s08",
+   "title": "Static friction adjusts up to μsN",
+   "core": "Static friction opposes impending motion and adjusts itself, up to a limit μsN. Once sliding starts, kinetic friction μkN acts, and μk < μs.",
+   "formula": "f_s \\le \\mu_s N,\\qquad \\tan\\theta_{\\text{repose}}=\\mu_s",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "path",
+      "d": "M 20 115 L 220 115 L 220 35 Z",
+      "tone": "muted"
+     },
+     {
+      "t": "rect",
+      "x": 120,
+      "y": 55,
+      "w": 34,
+      "h": 24,
+      "rx": 4
+     },
+     {
+      "t": "vector",
+      "x1": 137,
+      "y1": 67,
+      "x2": 137,
+      "y2": 112
+     },
+     {
+      "t": "label",
+      "x": 146,
+      "y": 104,
+      "text": "mg",
+      "anchor": "start"
+     },
+     {
+      "t": "vector",
+      "x1": 137,
+      "y1": 67,
+      "x2": 122,
+      "y2": 30,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 112,
+      "y": 28,
+      "text": "N"
+     },
+     {
+      "t": "vector",
+      "x1": 150,
+      "y1": 62,
+      "x2": 190,
+      "y2": 46,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 196,
+      "y": 42,
+      "text": "f",
+      "anchor": "start"
+     },
+     {
+      "t": "angle",
+      "cx": 20,
+      "cy": 115,
+      "r": 30,
+      "a1": 0,
+      "a2": 22
+     },
+     {
+      "t": "label",
+      "x": 60,
+      "y": 110,
+      "text": "θ"
+     }
+    ]
+   },
+   "shortcut": "A block just about to slide on an incline: tan θ = μs. That θ is the angle of repose.",
+   "insight": "If the applied force is less than μsN, friction equals the applied force, not μsN.",
+   "trap": "Writing f = μN for a block that is not sliding.",
+   "ncert": "NCERT Physics XI, 4.9"
+  },
+  {
+   "id": "wc-phy11-lom-08",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s08",
+   "title": "Apparent weight in a lift",
+   "core": "In a lift accelerating upward, the floor pushes harder: N = m(g + a). Accelerating downward, N = m(g − a). In free fall N = 0 (weightlessness).",
+   "formula": "N = m\\,(g + a)",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "rect",
+      "x": 80,
+      "y": 15,
+      "w": 80,
+      "h": 105,
+      "rx": 6,
+      "tone": "muted"
+     },
+     {
+      "t": "rect",
+      "x": 105,
+      "y": 60,
+      "w": 30,
+      "h": 40,
+      "rx": 4
+     },
+     {
+      "t": "vector",
+      "x1": 120,
+      "y1": 60,
+      "x2": 120,
+      "y2": 25,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 128,
+      "y": 35,
+      "text": "N",
+      "anchor": "start"
+     },
+     {
+      "t": "vector",
+      "x1": 120,
+      "y1": 100,
+      "x2": 120,
+      "y2": 118
+     },
+     {
+      "t": "label",
+      "x": 128,
+      "y": 116,
+      "text": "mg",
+      "anchor": "start"
+     },
+     {
+      "t": "vector",
+      "x1": 190,
+      "y1": 90,
+      "x2": 190,
+      "y2": 40
+     },
+     {
+      "t": "label",
+      "x": 198,
+      "y": 66,
+      "text": "a",
+      "anchor": "start"
+     }
+    ]
+   },
+   "shortcut": "Inside a lift, replace g by g + a (a taken positive upward) in every formula.",
+   "insight": "If the cable snaps the lift falls freely: a = g downward, so N = 0 and a weighing scale reads zero.",
+   "ncert": "NCERT Physics XI, 4.9"
+  },
+  {
+   "id": "wc-phy11-lom-09",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s09",
+   "title": "Banked road: speed with no friction",
+   "core": "A car turning needs a centripetal force mv²/r towards the centre. On a banked road the horizontal part of the normal force can supply it.",
+   "formula": "\\tan\\theta=\\frac{v^2}{r g}",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "path",
+      "d": "M 30 110 L 210 110 L 210 60 Z",
+      "tone": "muted"
+     },
+     {
+      "t": "rect",
+      "x": 120,
+      "y": 72,
+      "w": 30,
+      "h": 18,
+      "rx": 4
+     },
+     {
+      "t": "vector",
+      "x1": 135,
+      "y1": 81,
+      "x2": 120,
+      "y2": 28,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 110,
+      "y": 26,
+      "text": "N"
+     },
+     {
+      "t": "vector",
+      "x1": 135,
+      "y1": 81,
+      "x2": 135,
+      "y2": 124
+     },
+     {
+      "t": "label",
+      "x": 143,
+      "y": 124,
+      "text": "mg",
+      "anchor": "start"
+     },
+     {
+      "t": "vector",
+      "x1": 110,
+      "y1": 50,
+      "x2": 60,
+      "y2": 50
+     },
+     {
+      "t": "label",
+      "x": 60,
+      "y": 42,
+      "text": "to centre"
+     },
+     {
+      "t": "angle",
+      "cx": 30,
+      "cy": 110,
+      "r": 34,
+      "a1": 0,
+      "a2": 15
+     },
+     {
+      "t": "label",
+      "x": 72,
+      "y": 106,
+      "text": "θ"
+     }
+    ]
+   },
+   "shortcut": "On a flat road friction alone supplies the centripetal force: v_max = √(μs r g).",
+   "insight": "With friction on a banked road: v_max = √[rg (μs + tan θ)/(1 − μs tan θ)].",
+   "ncert": "NCERT Physics XI, 4.10"
+  },
+  {
+   "id": "wc-phy11-lom-10",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-laws-of-motion",
+   "subtopic_id": "jee-phy-11-laws-of-motion-s10",
+   "title": "Atwood machine: one line for a",
+   "core": "Two masses on a light string over a frictionless pulley move with the same acceleration, and the tension is the same on both sides.",
+   "formula": "a=\\frac{(m_1-m_2)\\,g}{m_1+m_2},\\qquad T=\\frac{2m_1m_2\\,g}{m_1+m_2}",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "circle",
+      "cx": 120,
+      "cy": 25,
+      "r": 16
+     },
+     {
+      "t": "line",
+      "x1": 104,
+      "y1": 25,
+      "x2": 104,
+      "y2": 75
+     },
+     {
+      "t": "line",
+      "x1": 136,
+      "y1": 25,
+      "x2": 136,
+      "y2": 55
+     },
+     {
+      "t": "rect",
+      "x": 90,
+      "y": 75,
+      "w": 28,
+      "h": 30,
+      "rx": 4
+     },
+     {
+      "t": "rect",
+      "x": 122,
+      "y": 55,
+      "w": 28,
+      "h": 24,
+      "rx": 4
+     },
+     {
+      "t": "label",
+      "x": 104,
+      "y": 94,
+      "text": "m₁"
+     },
+     {
+      "t": "label",
+      "x": 136,
+      "y": 71,
+      "text": "m₂"
+     },
+     {
+      "t": "vector",
+      "x1": 70,
+      "y1": 80,
+      "x2": 70,
+      "y2": 115,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 62,
+      "y": 100,
+      "text": "a",
+      "anchor": "end"
+     }
+    ]
+   },
+   "shortcut": "System method: a = (net driving force) / (total mass). Then find T from one block.",
+   "insight": "The tension is always less than the heavier weight and more than the lighter one.",
+   "ncert": "NCERT Physics XI, 4.11"
+  },
+  {
+   "id": "wc-chem11-sbc-01",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s08",
+   "title": "The mole links mass to particles",
+   "core": "One mole contains 6.022 × 10²³ entities (Avogadro's number). Molar mass is the mass of one mole in grams, numerically equal to the mass in u.",
+   "formula": "n=\\frac{m}{M}=\\frac{N}{N_A}",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "rect",
+      "x": 10,
+      "y": 40,
+      "w": 60,
+      "h": 34,
+      "rx": 8
+     },
+     {
+      "t": "rect",
+      "x": 90,
+      "y": 40,
+      "w": 60,
+      "h": 34,
+      "rx": 8,
+      "tone": "accent"
+     },
+     {
+      "t": "rect",
+      "x": 170,
+      "y": 40,
+      "w": 60,
+      "h": 34,
+      "rx": 8
+     },
+     {
+      "t": "label",
+      "x": 40,
+      "y": 62,
+      "text": "mass m"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 62,
+      "text": "moles n"
+     },
+     {
+      "t": "label",
+      "x": 200,
+      "y": 62,
+      "text": "particles N"
+     },
+     {
+      "t": "vector",
+      "x1": 72,
+      "y1": 57,
+      "x2": 88,
+      "y2": 57
+     },
+     {
+      "t": "vector",
+      "x1": 152,
+      "y1": 57,
+      "x2": 168,
+      "y2": 57
+     },
+     {
+      "t": "label",
+      "x": 80,
+      "y": 32,
+      "text": "÷ M"
+     },
+     {
+      "t": "label",
+      "x": 160,
+      "y": 32,
+      "text": "× Nₐ"
+     }
+    ]
+   },
+   "shortcut": "Every mole problem goes through n: mass → ÷M → moles → ×Nₐ → particles.",
+   "insight": "1 mol of O₂ has Nₐ molecules but 2Nₐ atoms. Read whether atoms or molecules are asked.",
+   "trap": "Counting molecules when the question asks for atoms.",
+   "ncert": "NCERT Chemistry XI, 1.8"
+  },
+  {
+   "id": "wc-chem11-sbc-02",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s07",
+   "title": "Molecular mass is a simple sum",
+   "core": "Molecular mass is the sum of the atomic masses of all atoms in a molecule. One atomic mass unit (u) is 1/12 of the mass of one carbon-12 atom.",
+   "formula": "M(\\mathrm{H_2O}) = 2(1.008) + 16.00 = 18.02\\ \\mathrm{u}",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "circle",
+      "cx": 120,
+      "cy": 50,
+      "r": 22,
+      "tone": "accent"
+     },
+     {
+      "t": "circle",
+      "cx": 70,
+      "cy": 80,
+      "r": 13
+     },
+     {
+      "t": "circle",
+      "cx": 170,
+      "cy": 80,
+      "r": 13
+     },
+     {
+      "t": "line",
+      "x1": 101,
+      "y1": 62,
+      "x2": 81,
+      "y2": 74
+     },
+     {
+      "t": "line",
+      "x1": 139,
+      "y1": 62,
+      "x2": 159,
+      "y2": 74
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 55,
+      "text": "O 16.00"
+     },
+     {
+      "t": "label",
+      "x": 70,
+      "y": 104,
+      "text": "H 1.008"
+     },
+     {
+      "t": "label",
+      "x": 170,
+      "y": 104,
+      "text": "H 1.008"
+     }
+    ]
+   },
+   "shortcut": "For ionic solids use formula mass (no molecules): NaCl = 23.0 + 35.5 = 58.5 u.",
+   "insight": "Atomic masses are averages over isotopes, which is why chlorine is 35.5 u and not a whole number.",
+   "ncert": "NCERT Chemistry XI, 1.7"
+  },
+  {
+   "id": "wc-chem11-sbc-03",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s09",
+   "title": "Mass per cent of each element",
+   "core": "Mass per cent of an element is its mass in one mole of the compound divided by the molar mass, times 100. In ethanol (C₂H₅OH, 46.07 g mol⁻¹), carbon is 52.14 %.",
+   "formula": "\\text{mass }\\% = \\frac{\\text{mass of element in 1 mol}}{\\text{molar mass}}\\times 100",
+   "diagram": {
+    "w": 240,
+    "h": 100,
+    "items": [
+     {
+      "t": "rect",
+      "x": 20,
+      "y": 40,
+      "w": 104,
+      "h": 26,
+      "rx": 4,
+      "tone": "accent"
+     },
+     {
+      "t": "rect",
+      "x": 124,
+      "y": 40,
+      "w": 26,
+      "h": 26,
+      "rx": 4
+     },
+     {
+      "t": "rect",
+      "x": 150,
+      "y": 40,
+      "w": 70,
+      "h": 26,
+      "rx": 4,
+      "tone": "muted"
+     },
+     {
+      "t": "label",
+      "x": 72,
+      "y": 30,
+      "text": "C 52.14 %"
+     },
+     {
+      "t": "label",
+      "x": 137,
+      "y": 84,
+      "text": "H 13.13 %"
+     },
+     {
+      "t": "label",
+      "x": 185,
+      "y": 30,
+      "text": "O 34.73 %"
+     }
+    ]
+   },
+   "shortcut": "Empirical formula from %: divide each % by its atomic mass, then divide by the smallest result.",
+   "insight": "Molecular formula = n × empirical formula, where n = molar mass ÷ empirical formula mass.",
+   "ncert": "NCERT Chemistry XI, 1.9"
+  },
+  {
+   "id": "wc-chem11-sbc-04",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s10",
+   "title": "The limiting reagent decides the product",
+   "core": "The reactant that is used up first is the limiting reagent. It stops the reaction and fixes how much product forms. The others are in excess.",
+   "formula": "\\mathrm{N_2 + 3H_2 \\rightarrow 2NH_3}",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "label",
+      "x": 55,
+      "y": 20,
+      "text": "moles ÷ coefficient"
+     },
+     {
+      "t": "rect",
+      "x": 30,
+      "y": 40,
+      "w": 50,
+      "h": 20,
+      "rx": 4
+     },
+     {
+      "t": "rect",
+      "x": 30,
+      "y": 70,
+      "w": 30,
+      "h": 20,
+      "rx": 4,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 100,
+      "y": 54,
+      "text": "N₂: 2 ÷ 1 = 2",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 100,
+      "y": 84,
+      "text": "H₂: 3 ÷ 3 = 1 → limiting",
+      "anchor": "start"
+     }
+    ]
+   },
+   "shortcut": "Divide the moles of each reactant by its coefficient. The smallest value is the limiting reagent.",
+   "insight": "Always compute the product from the limiting reagent, never from the reactant in excess.",
+   "trap": "Picking the reactant with fewer moles without dividing by the coefficient.",
+   "ncert": "NCERT Chemistry XI, 1.10"
+  },
+  {
+   "id": "wc-chem11-sbc-05",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s10",
+   "title": "Molarity vs molality",
+   "core": "Molarity is moles of solute per litre of solution. Molality is moles of solute per kilogram of solvent. Mole fractions of all components add up to 1.",
+   "formula": "M=\\frac{n_{\\text{solute}}}{V_{\\text{solution}}(\\mathrm{L})},\\qquad m=\\frac{n_{\\text{solute}}}{W_{\\text{solvent}}(\\mathrm{kg})}",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "path",
+      "d": "M 80 20 L 80 105 Q 80 112 88 112 L 152 112 Q 160 112 160 105 L 160 20",
+      "tone": "muted"
+     },
+     {
+      "t": "line",
+      "x1": 80,
+      "y1": 45,
+      "x2": 160,
+      "y2": 45,
+      "tone": "accent"
+     },
+     {
+      "t": "circle",
+      "cx": 100,
+      "cy": 70,
+      "r": 4,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 125,
+      "cy": 85,
+      "r": 4,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 140,
+      "cy": 62,
+      "r": 4,
+      "fill": true
+     },
+     {
+      "t": "label",
+      "x": 170,
+      "y": 49,
+      "text": "V (L)",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 70,
+      "y": 80,
+      "text": "solute",
+      "anchor": "end"
+     }
+    ]
+   },
+   "shortcut": "Molality does not change with temperature (it is mass-based); molarity does, because volume changes.",
+   "insight": "For a dilute aqueous solution the molarity and molality are nearly equal.",
+   "ncert": "NCERT Chemistry XI, 1.10"
+  },
+  {
+   "id": "wc-chem11-sbc-06",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s05",
+   "title": "Law of multiple proportions",
+   "core": "When two elements form more than one compound, the masses of one that combine with a fixed mass of the other are in a simple whole-number ratio.",
+   "formula": "\\mathrm{H_2O : H_2O_2}\\;\\Rightarrow\\; 16\\,\\mathrm{g} : 32\\,\\mathrm{g\\ O} = 1:2",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "label",
+      "x": 40,
+      "y": 40,
+      "text": "H₂O",
+      "anchor": "start"
+     },
+     {
+      "t": "rect",
+      "x": 100,
+      "y": 28,
+      "w": 50,
+      "h": 18,
+      "rx": 4,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 160,
+      "y": 42,
+      "text": "16 g O",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 40,
+      "y": 80,
+      "text": "H₂O₂",
+      "anchor": "start"
+     },
+     {
+      "t": "rect",
+      "x": 100,
+      "y": 68,
+      "w": 100,
+      "h": 18,
+      "rx": 4,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 104,
+      "text": "per 2 g of hydrogen"
+     }
+    ]
+   },
+   "shortcut": "Fix the mass of one element, compare the other: the ratio must be small and whole (CO : CO₂ gives 16 : 32 = 1 : 2).",
+   "insight": "Contrast with the law of definite proportions: one compound always has the same mass ratio (water H : O = 1 : 8).",
+   "ncert": "NCERT Chemistry XI, 1.5"
+  },
+  {
+   "id": "wc-chem11-sbc-07",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s05",
+   "title": "Gases react in simple volume ratios",
+   "core": "Gay-Lussac: gases combine or form in simple whole-number ratios by volume, at the same temperature and pressure. 100 mL H₂ and 50 mL O₂ give 100 mL water vapour.",
+   "formula": "\\mathrm{2H_2(g) + O_2(g) \\rightarrow 2H_2O(g)}",
+   "diagram": {
+    "w": 240,
+    "h": 100,
+    "items": [
+     {
+      "t": "rect",
+      "x": 10,
+      "y": 35,
+      "w": 30,
+      "h": 30,
+      "rx": 4
+     },
+     {
+      "t": "rect",
+      "x": 44,
+      "y": 35,
+      "w": 30,
+      "h": 30,
+      "rx": 4
+     },
+     {
+      "t": "label",
+      "x": 88,
+      "y": 55,
+      "text": "+"
+     },
+     {
+      "t": "rect",
+      "x": 100,
+      "y": 35,
+      "w": 30,
+      "h": 30,
+      "rx": 4,
+      "tone": "accent"
+     },
+     {
+      "t": "vector",
+      "x1": 140,
+      "y1": 50,
+      "x2": 160,
+      "y2": 50
+     },
+     {
+      "t": "rect",
+      "x": 166,
+      "y": 35,
+      "w": 30,
+      "h": 30,
+      "rx": 4
+     },
+     {
+      "t": "rect",
+      "x": 200,
+      "y": 35,
+      "w": 30,
+      "h": 30,
+      "rx": 4
+     },
+     {
+      "t": "label",
+      "x": 42,
+      "y": 85,
+      "text": "2 vol H₂"
+     },
+     {
+      "t": "label",
+      "x": 115,
+      "y": 85,
+      "text": "1 vol O₂"
+     },
+     {
+      "t": "label",
+      "x": 198,
+      "y": 85,
+      "text": "2 vol H₂O(g)"
+     }
+    ]
+   },
+   "shortcut": "For gases at the same T and P, the volume ratio equals the mole ratio of the balanced equation.",
+   "insight": "Avogadro explained it: equal volumes of gases at the same T and P contain equal numbers of molecules.",
+   "ncert": "NCERT Chemistry XI, 1.5"
+  },
+  {
+   "id": "wc-chem11-sbc-08",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s04",
+   "title": "Counting significant figures",
+   "core": "Non-zero digits and zeros between them are significant. Leading zeros are not. Trailing zeros are significant only after a decimal point. 0.0052 has 2, and 2.500 has 4.",
+   "formula": "0.002500 = 2.500\\times10^{-3}\\;(4\\ \\text{s.f.})",
+   "diagram": {
+    "w": 240,
+    "h": 90,
+    "items": [
+     {
+      "t": "label",
+      "x": 120,
+      "y": 45,
+      "text": "0 . 0 0 2 5 0 0",
+      "size": 20
+     },
+     {
+      "t": "line",
+      "x1": 118,
+      "y1": 58,
+      "x2": 196,
+      "y2": 58,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 157,
+      "y": 76,
+      "text": "significant"
+     },
+     {
+      "t": "label",
+      "x": 70,
+      "y": 76,
+      "text": "not"
+     }
+    ]
+   },
+   "shortcut": "× and ÷: keep the fewest significant figures. + and −: keep the fewest decimal places.",
+   "insight": "Exact numbers (2 in 2πr, counted objects) have infinite significant figures and never limit the answer.",
+   "ncert": "NCERT Chemistry XI, 1.4"
+  },
+  {
+   "id": "wc-chem11-sbc-09",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s04",
+   "title": "Precise is not the same as accurate",
+   "core": "Precision is how close repeated measurements are to each other. Accuracy is how close they are to the true value. Results can be precise without being accurate.",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "circle",
+      "cx": 120,
+      "cy": 60,
+      "r": 50,
+      "tone": "muted"
+     },
+     {
+      "t": "circle",
+      "cx": 120,
+      "cy": 60,
+      "r": 30,
+      "tone": "muted"
+     },
+     {
+      "t": "circle",
+      "cx": 120,
+      "cy": 60,
+      "r": 8,
+      "tone": "accent",
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 150,
+      "cy": 34,
+      "r": 3,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 156,
+      "cy": 38,
+      "r": 3,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 151,
+      "cy": 42,
+      "r": 3,
+      "fill": true
+     },
+     {
+      "t": "label",
+      "x": 195,
+      "y": 28,
+      "text": "precise,",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 195,
+      "y": 42,
+      "text": "not accurate",
+      "anchor": "start"
+     }
+    ]
+   },
+   "shortcut": "Tight cluster far from the true value = precise, not accurate. A spread cluster centred on it = accurate on average, not precise.",
+   "insight": "NCERT's example: three students weighing a 2.00 g sample show precise but inaccurate, accurate and precise, and neither.",
+   "ncert": "NCERT Chemistry XI, 1.4"
+  },
+  {
+   "id": "wc-chem11-sbc-10",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-chem-11-some-basic-concepts-of-chemistry",
+   "subtopic_id": "jee-chem-11-some-basic-concepts-of-chemistry-s03",
+   "title": "Three temperature scales",
+   "core": "The SI unit of temperature is the kelvin. K = °C + 273.15, and °F = (9/5)°C + 32. Temperatures below 0 °C are negative in Celsius but never negative in kelvin.",
+   "formula": "T(\\mathrm{K}) = t(^{\\circ}\\mathrm{C}) + 273.15",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "line",
+      "x1": 40,
+      "y1": 30,
+      "x2": 40,
+      "y2": 100
+     },
+     {
+      "t": "line",
+      "x1": 120,
+      "y1": 30,
+      "x2": 120,
+      "y2": 100,
+      "tone": "accent"
+     },
+     {
+      "t": "line",
+      "x1": 200,
+      "y1": 30,
+      "x2": 200,
+      "y2": 100
+     },
+     {
+      "t": "line",
+      "x1": 30,
+      "y1": 40,
+      "x2": 210,
+      "y2": 40,
+      "tone": "muted"
+     },
+     {
+      "t": "line",
+      "x1": 30,
+      "y1": 90,
+      "x2": 210,
+      "y2": 90,
+      "tone": "muted"
+     },
+     {
+      "t": "label",
+      "x": 40,
+      "y": 20,
+      "text": "°C"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 20,
+      "text": "K"
+     },
+     {
+      "t": "label",
+      "x": 200,
+      "y": 20,
+      "text": "°F"
+     },
+     {
+      "t": "label",
+      "x": 40,
+      "y": 112,
+      "text": "0 / 100"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 112,
+      "text": "273.15 / 373.15"
+     },
+     {
+      "t": "label",
+      "x": 200,
+      "y": 112,
+      "text": "32 / 212"
+     }
+    ]
+   },
+   "shortcut": "A change of 1 °C equals a change of 1 K, but 1.8 °F.",
+   "insight": "−40 is the same reading on the Celsius and Fahrenheit scales.",
+   "ncert": "NCERT Chemistry XI, 1.3"
+  },
+  {
+   "id": "wc-math12-int-01",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s01",
+   "title": "Integration undoes differentiation",
+   "core": "An antiderivative F of f satisfies F′ = f. The integral is a family of curves F(x) + C that differ by a vertical shift.",
+   "formula": "\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C\\;(n\\ne-1),\\qquad \\int \\frac{dx}{x}=\\ln|x|+C",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "axes",
+      "x": 30,
+      "y": 115,
+      "w": 190,
+      "h": 105
+     },
+     {
+      "t": "plot",
+      "pts": [
+       [
+        50,
+        40.0
+       ],
+       [
+        60,
+        55.9
+       ],
+       [
+        70,
+        69.4
+       ],
+       [
+        80,
+        80.4
+       ],
+       [
+        90,
+        89.0
+       ],
+       [
+        100,
+        95.1
+       ],
+       [
+        110,
+        98.8
+       ],
+       [
+        120,
+        100.0
+       ],
+       [
+        130,
+        98.8
+       ],
+       [
+        140,
+        95.1
+       ],
+       [
+        150,
+        89.0
+       ],
+       [
+        160,
+        80.4
+       ],
+       [
+        170,
+        69.4
+       ],
+       [
+        180,
+        55.9
+       ],
+       [
+        190,
+        40.0
+       ]
+      ],
+      "tone": "accent"
+     },
+     {
+      "t": "plot",
+      "pts": [
+       [
+        50,
+        60.0
+       ],
+       [
+        60,
+        75.9
+       ],
+       [
+        70,
+        89.4
+       ],
+       [
+        80,
+        100.4
+       ],
+       [
+        90,
+        109.0
+       ],
+       [
+        100,
+        115.1
+       ],
+       [
+        110,
+        118.8
+       ],
+       [
+        120,
+        120.0
+       ],
+       [
+        130,
+        118.8
+       ],
+       [
+        140,
+        115.1
+       ],
+       [
+        150,
+        109.0
+       ],
+       [
+        160,
+        100.4
+       ],
+       [
+        170,
+        89.4
+       ],
+       [
+        180,
+        75.9
+       ],
+       [
+        190,
+        60.0
+       ]
+      ]
+     },
+     {
+      "t": "label",
+      "x": 205,
+      "y": 38,
+      "text": "+C",
+      "anchor": "start"
+     }
+    ]
+   },
+   "shortcut": "Check any answer by differentiating it: you must get back the integrand.",
+   "insight": "The slopes of all curves in the family match at the same x. Only C differs, fixed by one given point.",
+   "ncert": "NCERT Mathematics XII, 7.2"
+  },
+  {
+   "id": "wc-math12-int-02",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s02",
+   "title": "Spot f′/f and write a log",
+   "core": "Substitution t = g(x) turns ∫f(g(x)) g′(x) dx into ∫f(t) dt. The most common case is a numerator that is the derivative of the denominator.",
+   "formula": "\\int \\frac{f'(x)}{f(x)}\\,dx=\\ln|f(x)|+C",
+   "diagram": {
+    "w": 240,
+    "h": 100,
+    "items": [
+     {
+      "t": "rect",
+      "x": 20,
+      "y": 30,
+      "w": 80,
+      "h": 40,
+      "rx": 8
+     },
+     {
+      "t": "rect",
+      "x": 140,
+      "y": 30,
+      "w": 80,
+      "h": 40,
+      "rx": 8,
+      "tone": "accent"
+     },
+     {
+      "t": "vector",
+      "x1": 102,
+      "y1": 50,
+      "x2": 138,
+      "y2": 50
+     },
+     {
+      "t": "label",
+      "x": 60,
+      "y": 55,
+      "text": "x"
+     },
+     {
+      "t": "label",
+      "x": 180,
+      "y": 55,
+      "text": "t = g(x)"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 88,
+      "text": "dt = g′(x) dx"
+     }
+    ]
+   },
+   "shortcut": "∫tan x dx = −ln|cos x| + C = ln|sec x| + C, because −sin x is the derivative of cos x.",
+   "insight": "If the numerator is a constant multiple of the denominator's derivative, adjust the constant and use the log.",
+   "ncert": "NCERT Mathematics XII, 7.3"
+  },
+  {
+   "id": "wc-math12-int-03",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s03",
+   "title": "Standard forms after completing the square",
+   "core": "Quadratics in the denominator reduce to standard forms. Complete the square first, then match the form.",
+   "formula": "\\int\\frac{dx}{x^2+a^2}=\\frac{1}{a}\\tan^{-1}\\frac{x}{a}+C,\\qquad\\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\sin^{-1}\\frac{x}{a}+C",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "axes",
+      "x": 20,
+      "y": 105,
+      "w": 200,
+      "h": 90,
+      "yl": "y"
+     },
+     {
+      "t": "plot",
+      "pts": [
+       [
+        20,
+        100
+       ],
+       [
+        60,
+        96
+       ],
+       [
+        90,
+        84
+       ],
+       [
+        105,
+        66
+       ],
+       [
+        120,
+        35
+       ],
+       [
+        135,
+        66
+       ],
+       [
+        150,
+        84
+       ],
+       [
+        180,
+        96
+       ],
+       [
+        220,
+        100
+       ]
+      ],
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 168,
+      "y": 60,
+      "text": "1/(1 + x²)",
+      "anchor": "start"
+     }
+    ]
+   },
+   "shortcut": "x² + 2x + 5 = (x + 1)² + 4, so ∫dx/(x² + 2x + 5) = ½ tan⁻¹((x + 1)/2) + C.",
+   "insight": "The sign under the root decides the form: a² − x² gives sin⁻¹, while x² ± a² gives a log.",
+   "ncert": "NCERT Mathematics XII, 7.4"
+  },
+  {
+   "id": "wc-math12-int-04",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s04",
+   "title": "Partial fractions by cover-up",
+   "core": "A proper rational function with distinct linear factors splits into simple fractions, each integrating to a logarithm.",
+   "formula": "\\frac{px+q}{(x-a)(x-b)}=\\frac{A}{x-a}+\\frac{B}{x-b}",
+   "diagram": {
+    "w": 240,
+    "h": 100,
+    "items": [
+     {
+      "t": "rect",
+      "x": 15,
+      "y": 30,
+      "w": 90,
+      "h": 40,
+      "rx": 8,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 60,
+      "y": 55,
+      "text": "1/((x−1)(x−2))"
+     },
+     {
+      "t": "vector",
+      "x1": 108,
+      "y1": 50,
+      "x2": 128,
+      "y2": 50
+     },
+     {
+      "t": "rect",
+      "x": 132,
+      "y": 30,
+      "w": 44,
+      "h": 40,
+      "rx": 8
+     },
+     {
+      "t": "rect",
+      "x": 182,
+      "y": 30,
+      "w": 44,
+      "h": 40,
+      "rx": 8
+     },
+     {
+      "t": "label",
+      "x": 154,
+      "y": 55,
+      "text": "−1/(x−1)"
+     },
+     {
+      "t": "label",
+      "x": 204,
+      "y": 55,
+      "text": "1/(x−2)"
+     }
+    ]
+   },
+   "shortcut": "Cover-up: A = (pa + q)/(a − b). Cover (x − a) and put x = a in what is left.",
+   "insight": "∫dx/((x − 1)(x − 2)) = ln|(x − 2)/(x − 1)| + C. Divide first if the fraction is improper.",
+   "trap": "Splitting an improper fraction without dividing first.",
+   "ncert": "NCERT Mathematics XII, 7.5"
+  },
+  {
+   "id": "wc-math12-int-05",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s05",
+   "title": "Integration by parts with ILATE",
+   "core": "For a product of two functions, take the first u by the ILATE order and integrate the second: ∫u v dx = u∫v dx − ∫(u′∫v dx) dx.",
+   "formula": "\\int e^x\\,[f(x)+f'(x)]\\,dx=e^x f(x)+C",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "label",
+      "x": 20,
+      "y": 20,
+      "text": "choose u in this order ↓",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 30,
+      "y": 42,
+      "text": "I  inverse trig",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 30,
+      "y": 58,
+      "text": "L  logarithmic",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 30,
+      "y": 74,
+      "text": "A  algebraic",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 30,
+      "y": 90,
+      "text": "T  trigonometric",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 30,
+      "y": 106,
+      "text": "E  exponential",
+      "anchor": "start"
+     },
+     {
+      "t": "line",
+      "x1": 22,
+      "y1": 36,
+      "x2": 22,
+      "y2": 104,
+      "tone": "accent"
+     }
+    ]
+   },
+   "shortcut": "Spot eˣ times (f + f′) and write eˣ f(x) at once, e.g. ∫eˣ(sin x + cos x) dx = eˣ sin x + C.",
+   "insight": "∫ln x dx: take u = ln x and v = 1 to get x ln x − x + C.",
+   "ncert": "NCERT Mathematics XII, 7.6"
+  },
+  {
+   "id": "wc-math12-int-06",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s06",
+   "title": "A definite integral is signed area",
+   "core": "The definite integral from a to b is the net area between the curve and the x-axis. Area below the axis counts as negative.",
+   "formula": "\\int_a^b f(x)\\,dx=F(b)-F(a)",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "axes",
+      "x": 20,
+      "y": 110,
+      "w": 200,
+      "h": 95
+     },
+     {
+      "t": "path",
+      "d": "M 60 110 L 60 70 Q 110 30 170 60 L 170 110 Z",
+      "fill": true,
+      "tone": "accent"
+     },
+     {
+      "t": "plot",
+      "pts": [
+       [
+        30,
+        90
+       ],
+       [
+        60,
+        70
+       ],
+       [
+        110,
+        47
+       ],
+       [
+        170,
+        60
+       ],
+       [
+        210,
+        80
+       ]
+      ]
+     },
+     {
+      "t": "label",
+      "x": 60,
+      "y": 124,
+      "text": "a"
+     },
+     {
+      "t": "label",
+      "x": 170,
+      "y": 124,
+      "text": "b"
+     }
+    ]
+   },
+   "shortcut": "For the total area, split the interval at the zeros of f and add the absolute values.",
+   "insight": "∫₀^{2π} sin x dx = 0, yet the area enclosed is 4.",
+   "ncert": "NCERT Mathematics XII, 7.7"
+  },
+  {
+   "id": "wc-math12-int-07",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s07",
+   "title": "The area function's slope is f",
+   "core": "First fundamental theorem: if A(x) is the integral of f from a to x, then A′(x) = f(x). Moving the right edge by dx adds a strip f(x) dx.",
+   "formula": "\\frac{d}{dx}\\int_{g(x)}^{h(x)} f(t)\\,dt=f(h(x))\\,h'(x)-f(g(x))\\,g'(x)",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "axes",
+      "x": 20,
+      "y": 110,
+      "w": 200,
+      "h": 95
+     },
+     {
+      "t": "plot",
+      "pts": [
+       [
+        30,
+        90
+       ],
+       [
+        70,
+        72
+       ],
+       [
+        110,
+        60
+       ],
+       [
+        150,
+        52
+       ],
+       [
+        200,
+        48
+       ]
+      ]
+     },
+     {
+      "t": "path",
+      "d": "M 50 110 L 50 80 L 70 72 L 110 60 L 140 54 L 140 110 Z",
+      "fill": true,
+      "tone": "accent"
+     },
+     {
+      "t": "rect",
+      "x": 140,
+      "y": 54,
+      "w": 10,
+      "h": 56,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 50,
+      "y": 124,
+      "text": "a"
+     },
+     {
+      "t": "label",
+      "x": 145,
+      "y": 124,
+      "text": "x"
+     }
+    ]
+   },
+   "shortcut": "For limits like lim (1/x) ∫₀ˣ f(t) dt as x → 0, use L'Hôpital: the derivative of the integral is f(x).",
+   "insight": "With constant limits, d/dx of the integral is 0; only x in the limits makes it change.",
+   "ncert": "NCERT Mathematics XII, 7.8"
+  },
+  {
+   "id": "wc-math12-int-08",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s08",
+   "title": "Change the limits with the variable",
+   "core": "With t = g(x) in a definite integral, change the limits to g(a) and g(b). Then there is no need to substitute back.",
+   "formula": "\\int_0^1 2x\\,e^{x^2}dx=\\int_0^1 e^t\\,dt=e-1",
+   "diagram": {
+    "w": 240,
+    "h": 100,
+    "items": [
+     {
+      "t": "line",
+      "x1": 20,
+      "y1": 35,
+      "x2": 110,
+      "y2": 35
+     },
+     {
+      "t": "line",
+      "x1": 130,
+      "y1": 35,
+      "x2": 220,
+      "y2": 35,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 20,
+      "y": 25,
+      "text": "x = 0",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 110,
+      "y": 25,
+      "text": "1",
+      "anchor": "end"
+     },
+     {
+      "t": "label",
+      "x": 130,
+      "y": 25,
+      "text": "t = 0",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 220,
+      "y": 25,
+      "text": "1",
+      "anchor": "end"
+     },
+     {
+      "t": "vector",
+      "x1": 65,
+      "y1": 50,
+      "x2": 175,
+      "y2": 75
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 92,
+      "text": "t = x²"
+     }
+    ]
+   },
+   "shortcut": "New limits come from the substitution itself: x = a gives t = g(a), and x = b gives t = g(b).",
+   "insight": "If the substitution is not one-to-one on [a, b], split the interval first.",
+   "trap": "Keeping the old x-limits after substituting.",
+   "ncert": "NCERT Mathematics XII, 7.9"
+  },
+  {
+   "id": "wc-math12-int-09",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s09",
+   "title": "King's property: replace x by a + b − x",
+   "core": "Reflecting the interval about its midpoint does not change a definite integral. Adding the integral to its reflected form often turns the integrand into a constant.",
+   "formula": "\\int_a^b f(x)\\,dx=\\int_a^b f(a+b-x)\\,dx",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "axes",
+      "x": 20,
+      "y": 105,
+      "w": 200,
+      "h": 90
+     },
+     {
+      "t": "plot",
+      "pts": [
+       [
+        40,
+        90
+       ],
+       [
+        80,
+        70
+       ],
+       [
+        120,
+        60
+       ],
+       [
+        160,
+        40
+       ],
+       [
+        200,
+        30
+       ]
+      ],
+      "tone": "accent"
+     },
+     {
+      "t": "plot",
+      "pts": [
+       [
+        40,
+        30
+       ],
+       [
+        80,
+        40
+       ],
+       [
+        120,
+        60
+       ],
+       [
+        160,
+        70
+       ],
+       [
+        200,
+        90
+       ]
+      ]
+     },
+     {
+      "t": "line",
+      "x1": 120,
+      "y1": 20,
+      "x2": 120,
+      "y2": 105,
+      "tone": "muted"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 118,
+      "text": "(a + b)/2"
+     }
+    ]
+   },
+   "shortcut": "∫₀^{π/2} sinⁿx / (sinⁿx + cosⁿx) dx = π/4 for any n: add I to its king form to get 2I = π/2.",
+   "insight": "Use it when f(a + b − x) swaps sin and cos, or x and (a + b − x).",
+   "ncert": "NCERT Mathematics XII, 7.10"
+  },
+  {
+   "id": "wc-math12-int-10",
+   "exams": [
+    "JEE"
+   ],
+   "chapter_id": "jee-math-12-integrals",
+   "subtopic_id": "jee-math-12-integrals-s09",
+   "title": "Odd functions vanish on symmetric limits",
+   "core": "On [−a, a], an even function gives twice the integral from 0 to a, and an odd function gives zero.",
+   "formula": "\\int_{-a}^{a}f(x)\\,dx=\\begin{cases}2\\int_0^a f(x)\\,dx & f\\text{ even}\\\\ 0 & f\\text{ odd}\\end{cases}",
+   "diagram": {
+    "w": 240,
+    "h": 130,
+    "items": [
+     {
+      "t": "axes",
+      "x": 20,
+      "y": 65,
+      "w": 200,
+      "h": 55
+     },
+     {
+      "t": "line",
+      "x1": 120,
+      "y1": 10,
+      "x2": 120,
+      "y2": 120,
+      "tone": "muted"
+     },
+     {
+      "t": "path",
+      "d": "M 120 65 Q 160 62 190 20 L 190 65 Z",
+      "fill": true,
+      "tone": "accent"
+     },
+     {
+      "t": "path",
+      "d": "M 120 65 Q 80 68 50 110 L 50 65 Z",
+      "fill": true,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 200,
+      "y": 30,
+      "text": "+",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 40,
+      "y": 105,
+      "text": "−",
+      "anchor": "end"
+     }
+    ]
+   },
+   "shortcut": "Check f(−x) before integrating: ∫₋₁¹ x³ cos x dx = 0 at once (odd × even = odd).",
+   "insight": "Split any function into even and odd parts: only the even part survives on symmetric limits.",
+   "ncert": "NCERT Mathematics XII, 7.10"
+  },
+  {
+   "id": "wc-bio11-cell-01",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s02",
+   "title": "Cell theory in three names",
+   "core": "Schleiden (1838, plants) and Schwann (1839, animals) proposed that living things are made of cells. Virchow (1855) added that new cells come only from pre-existing cells.",
+   "diagram": {
+    "w": 240,
+    "h": 100,
+    "items": [
+     {
+      "t": "circle",
+      "cx": 50,
+      "cy": 50,
+      "r": 26,
+      "tone": "accent"
+     },
+     {
+      "t": "circle",
+      "cx": 50,
+      "cy": 50,
+      "r": 7,
+      "fill": true
+     },
+     {
+      "t": "vector",
+      "x1": 84,
+      "y1": 50,
+      "x2": 122,
+      "y2": 50
+     },
+     {
+      "t": "circle",
+      "cx": 155,
+      "cy": 50,
+      "r": 20
+     },
+     {
+      "t": "circle",
+      "cx": 205,
+      "cy": 50,
+      "r": 20
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 92,
+      "text": "Omnis cellula-e cellula"
+     }
+    ]
+   },
+   "shortcut": "Schleiden – Schwann – Virchow, in that order: plants, animals, then 'cells from cells'.",
+   "insight": "Schwann's theory did not explain how new cells form. Virchow's addition completed the modern cell theory.",
+   "ncert": "NCERT Biology XI, 8.2"
+  },
+  {
+   "id": "wc-bio11-cell-02",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s04",
+   "title": "A prokaryote has no nuclear membrane",
+   "core": "Prokaryotic cells (bacteria, blue-green algae, mycoplasma, PPLO) have genetic material in a nucleoid with no nuclear membrane, often plasmids, and 70S ribosomes. They have no membrane-bound organelles.",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "rect",
+      "x": 40,
+      "y": 30,
+      "w": 150,
+      "h": 60,
+      "rx": 30,
+      "tone": "accent"
+     },
+     {
+      "t": "path",
+      "d": "M 90 55 Q 110 40 125 58 Q 140 75 115 72 Q 95 70 90 55 Z"
+     },
+     {
+      "t": "circle",
+      "cx": 160,
+      "cy": 48,
+      "r": 6
+     },
+     {
+      "t": "circle",
+      "cx": 70,
+      "cy": 72,
+      "r": 2.5,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 150,
+      "cy": 76,
+      "r": 2.5,
+      "fill": true
+     },
+     {
+      "t": "path",
+      "d": "M 190 60 Q 205 45 215 62 Q 225 78 235 60"
+     },
+     {
+      "t": "label",
+      "x": 110,
+      "y": 108,
+      "text": "nucleoid"
+     },
+     {
+      "t": "label",
+      "x": 170,
+      "y": 24,
+      "text": "plasmid"
+     },
+     {
+      "t": "label",
+      "x": 40,
+      "y": 108,
+      "text": "70S ribosomes",
+      "anchor": "start"
+     }
+    ]
+   },
+   "shortcut": "Prokaryote = no membrane-bound organelles. Its ribosomes are 70S (50S + 30S).",
+   "insight": "The mesosome, an infolding of the plasma membrane, helps in cell-wall formation, DNA replication and distribution, respiration and secretion.",
+   "ncert": "NCERT Biology XI, 8.4"
+  },
+  {
+   "id": "wc-bio11-cell-03",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s04",
+   "title": "The three-layered cell envelope",
+   "core": "Most bacteria have a cell envelope of three layers: the outer glycocalyx, then the cell wall, then the plasma membrane. They act together as one protective unit.",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "circle",
+      "cx": 120,
+      "cy": 60,
+      "r": 52,
+      "tone": "muted"
+     },
+     {
+      "t": "circle",
+      "cx": 120,
+      "cy": 60,
+      "r": 42,
+      "tone": "accent"
+     },
+     {
+      "t": "circle",
+      "cx": 120,
+      "cy": 60,
+      "r": 34
+     },
+     {
+      "t": "label",
+      "x": 185,
+      "y": 20,
+      "text": "glycocalyx",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 172,
+      "y": 60,
+      "text": "cell wall",
+      "anchor": "start"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 64,
+      "text": "membrane"
+     }
+    ]
+   },
+   "shortcut": "Gram-positive bacteria keep the Gram stain; Gram-negative bacteria lose it.",
+   "insight": "A loose glycocalyx is a slime layer; a thick, tough one is a capsule.",
+   "ncert": "NCERT Biology XI, 8.4"
+  },
+  {
+   "id": "wc-bio11-cell-04",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s05",
+   "title": "The fluid mosaic membrane",
+   "core": "Singer and Nicolson (1972): the plasma membrane is a quasi-fluid lipid bilayer with proteins that can move sideways in it. The human erythrocyte membrane has about 52 % protein and 40 % lipid.",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "line",
+      "x1": 20,
+      "y1": 45,
+      "x2": 220,
+      "y2": 45,
+      "tone": "muted"
+     },
+     {
+      "t": "line",
+      "x1": 20,
+      "y1": 75,
+      "x2": 220,
+      "y2": 75,
+      "tone": "muted"
+     },
+     {
+      "t": "circle",
+      "cx": 35,
+      "cy": 40,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 55,
+      "cy": 40,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 75,
+      "cy": 40,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 35,
+      "cy": 80,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 55,
+      "cy": 80,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 75,
+      "cy": 80,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "rect",
+      "x": 110,
+      "y": 30,
+      "w": 40,
+      "h": 60,
+      "rx": 16,
+      "tone": "accent"
+     },
+     {
+      "t": "circle",
+      "cx": 180,
+      "cy": 40,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 200,
+      "cy": 40,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 180,
+      "cy": 80,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "circle",
+      "cx": 200,
+      "cy": 80,
+      "r": 5,
+      "fill": true
+     },
+     {
+      "t": "label",
+      "x": 130,
+      "y": 108,
+      "text": "integral protein"
+     },
+     {
+      "t": "label",
+      "x": 55,
+      "y": 108,
+      "text": "lipid bilayer"
+     }
+    ]
+   },
+   "shortcut": "'Fluid' means lateral movement in the bilayer. That fluidity is needed for cell growth, junctions, secretion, endocytosis and cell division.",
+   "insight": "Active transport (the Na⁺/K⁺ pump) uses ATP; diffusion and osmosis are passive.",
+   "ncert": "NCERT Biology XI, 8.5"
+  },
+  {
+   "id": "wc-bio11-cell-05",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s05",
+   "title": "Plant cell wall and its glue",
+   "core": "The plant cell wall has cellulose, hemicellulose, pectins and proteins. The middle lamella of calcium pectate holds neighbouring cells together, and plasmodesmata connect their cytoplasm.",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "rect",
+      "x": 20,
+      "y": 20,
+      "w": 95,
+      "h": 70,
+      "rx": 6
+     },
+     {
+      "t": "rect",
+      "x": 125,
+      "y": 20,
+      "w": 95,
+      "h": 70,
+      "rx": 6
+     },
+     {
+      "t": "line",
+      "x1": 120,
+      "y1": 15,
+      "x2": 120,
+      "y2": 95,
+      "tone": "accent"
+     },
+     {
+      "t": "line",
+      "x1": 112,
+      "y1": 55,
+      "x2": 128,
+      "y2": 55
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 106,
+      "text": "middle lamella (calcium pectate)"
+     },
+     {
+      "t": "label",
+      "x": 160,
+      "y": 50,
+      "text": "plasmodesma",
+      "anchor": "start"
+     }
+    ]
+   },
+   "shortcut": "Middle lamella = calcium pectate, the glue between plant cells.",
+   "insight": "An algal cell wall is made of cellulose, galactans, mannans and minerals like calcium carbonate.",
+   "ncert": "NCERT Biology XI, 8.5"
+  },
+  {
+   "id": "wc-bio11-cell-06",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s05",
+   "title": "Mitochondria: the folded inner membrane",
+   "core": "Mitochondria have two membranes. The inner one folds into cristae that increase its surface area. The matrix holds a circular DNA, a few RNA molecules and 70S ribosomes. They are the sites of aerobic respiration.",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "rect",
+      "x": 25,
+      "y": 20,
+      "w": 190,
+      "h": 70,
+      "rx": 35
+     },
+     {
+      "t": "path",
+      "d": "M 40 55 L 60 30 L 70 80 L 90 30 L 100 80 L 120 30 L 130 80 L 150 30 L 160 80 L 180 30 L 200 55",
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 106,
+      "text": "cristae · matrix · circular DNA"
+     }
+    ]
+   },
+   "shortcut": "Mitochondria and chloroplasts are semi-autonomous: their own DNA, 70S ribosomes, division by fission.",
+   "insight": "Mitochondria make ATP, so they are called the power houses of the cell.",
+   "ncert": "NCERT Biology XI, 8.5"
+  },
+  {
+   "id": "wc-bio11-cell-07",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s05",
+   "title": "Chloroplast: grana in the stroma",
+   "core": "A chloroplast has two membranes. Inside, flat thylakoids are stacked into grana, joined by stroma lamellae. The stroma holds enzymes for making carbohydrates and proteins, plus DNA and 70S ribosomes.",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "rect",
+      "x": 20,
+      "y": 15,
+      "w": 200,
+      "h": 80,
+      "rx": 40
+     },
+     {
+      "t": "rect",
+      "x": 60,
+      "y": 35,
+      "w": 30,
+      "h": 8,
+      "rx": 3,
+      "tone": "accent"
+     },
+     {
+      "t": "rect",
+      "x": 60,
+      "y": 46,
+      "w": 30,
+      "h": 8,
+      "rx": 3,
+      "tone": "accent"
+     },
+     {
+      "t": "rect",
+      "x": 60,
+      "y": 57,
+      "w": 30,
+      "h": 8,
+      "rx": 3,
+      "tone": "accent"
+     },
+     {
+      "t": "rect",
+      "x": 150,
+      "y": 40,
+      "w": 30,
+      "h": 8,
+      "rx": 3,
+      "tone": "accent"
+     },
+     {
+      "t": "rect",
+      "x": 150,
+      "y": 51,
+      "w": 30,
+      "h": 8,
+      "rx": 3,
+      "tone": "accent"
+     },
+     {
+      "t": "line",
+      "x1": 90,
+      "y1": 50,
+      "x2": 150,
+      "y2": 50,
+      "tone": "muted"
+     },
+     {
+      "t": "label",
+      "x": 75,
+      "y": 82,
+      "text": "granum"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 42,
+      "text": "stroma lamella"
+     }
+    ]
+   },
+   "shortcut": "Pigments sit in the thylakoid membranes; the carbohydrate-making enzymes sit in the stroma.",
+   "insight": "Chloroplast ribosomes are 70S, like those of bacteria and mitochondria, unlike the 80S ribosomes of the cytoplasm.",
+   "ncert": "NCERT Biology XI, 8.5"
+  },
+  {
+   "id": "wc-bio11-cell-08",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s05",
+   "title": "Ribosomes: S values do not add",
+   "core": "Ribosomes have no membrane. Eukaryotic ribosomes are 80S (60S + 40S); prokaryotic ones are 70S (50S + 30S). 'S' is the Svedberg unit, a sedimentation coefficient.",
+   "diagram": {
+    "w": 240,
+    "h": 110,
+    "items": [
+     {
+      "t": "circle",
+      "cx": 70,
+      "cy": 45,
+      "r": 24,
+      "tone": "accent"
+     },
+     {
+      "t": "circle",
+      "cx": 70,
+      "cy": 78,
+      "r": 16
+     },
+     {
+      "t": "label",
+      "x": 70,
+      "y": 49,
+      "text": "60S"
+     },
+     {
+      "t": "label",
+      "x": 70,
+      "y": 82,
+      "text": "40S"
+     },
+     {
+      "t": "circle",
+      "cx": 170,
+      "cy": 45,
+      "r": 21,
+      "tone": "accent"
+     },
+     {
+      "t": "circle",
+      "cx": 170,
+      "cy": 76,
+      "r": 14
+     },
+     {
+      "t": "label",
+      "x": 170,
+      "y": 49,
+      "text": "50S"
+     },
+     {
+      "t": "label",
+      "x": 170,
+      "y": 80,
+      "text": "30S"
+     },
+     {
+      "t": "label",
+      "x": 70,
+      "y": 106,
+      "text": "80S"
+     },
+     {
+      "t": "label",
+      "x": 170,
+      "y": 106,
+      "text": "70S"
+     }
+    ]
+   },
+   "shortcut": "60S + 40S = 80S, not 100S. Svedberg units measure sedimentation, not mass, so they do not add.",
+   "insight": "George Palade first saw ribosomes under the electron microscope, as dense particles (1953).",
+   "trap": "Adding the subunit S values to get the whole ribosome.",
+   "ncert": "NCERT Biology XI, 8.5"
+  },
+  {
+   "id": "wc-bio11-cell-09",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s05",
+   "title": "The endomembrane system",
+   "core": "ER, Golgi complex, lysosomes and vacuoles work together and form the endomembrane system. Mitochondria, chloroplasts and peroxisomes are not part of it.",
+   "diagram": {
+    "w": 240,
+    "h": 100,
+    "items": [
+     {
+      "t": "rect",
+      "x": 10,
+      "y": 35,
+      "w": 50,
+      "h": 30,
+      "rx": 8
+     },
+     {
+      "t": "rect",
+      "x": 95,
+      "y": 35,
+      "w": 50,
+      "h": 30,
+      "rx": 8,
+      "tone": "accent"
+     },
+     {
+      "t": "circle",
+      "cx": 200,
+      "cy": 50,
+      "r": 16
+     },
+     {
+      "t": "vector",
+      "x1": 62,
+      "y1": 50,
+      "x2": 93,
+      "y2": 50
+     },
+     {
+      "t": "vector",
+      "x1": 147,
+      "y1": 50,
+      "x2": 182,
+      "y2": 50
+     },
+     {
+      "t": "label",
+      "x": 35,
+      "y": 55,
+      "text": "ER"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 55,
+      "text": "Golgi"
+     },
+     {
+      "t": "label",
+      "x": 200,
+      "y": 54,
+      "text": "lys"
+     },
+     {
+      "t": "label",
+      "x": 120,
+      "y": 88,
+      "text": "cis face receives, trans face ships"
+     }
+    ]
+   },
+   "shortcut": "ER – Golgi – Lysosome – Vacuole are in; the organelles with their own DNA (and peroxisomes) are out.",
+   "insight": "RER, with ribosomes, makes and secretes proteins. SER makes lipids, and steroidal hormones in animal cells.",
+   "ncert": "NCERT Biology XI, 8.5"
+  },
+  {
+   "id": "wc-bio11-cell-10",
+   "exams": [
+    "NEET"
+   ],
+   "chapter_id": "neet-bio-11-cell-the-unit-of-life",
+   "subtopic_id": "neet-bio-11-cell-the-unit-of-life-s05",
+   "title": "Chromosomes named by centromere position",
+   "core": "The position of the centromere names a chromosome: in the middle, metacentric; slightly off-centre, sub-metacentric; close to one end, acrocentric; at the end, telocentric.",
+   "diagram": {
+    "w": 240,
+    "h": 120,
+    "items": [
+     {
+      "t": "line",
+      "x1": 35,
+      "y1": 20,
+      "x2": 35,
+      "y2": 100
+     },
+     {
+      "t": "circle",
+      "cx": 35,
+      "cy": 60,
+      "r": 5,
+      "fill": true,
+      "tone": "accent"
+     },
+     {
+      "t": "line",
+      "x1": 95,
+      "y1": 20,
+      "x2": 95,
+      "y2": 100
+     },
+     {
+      "t": "circle",
+      "cx": 95,
+      "cy": 45,
+      "r": 5,
+      "fill": true,
+      "tone": "accent"
+     },
+     {
+      "t": "line",
+      "x1": 155,
+      "y1": 20,
+      "x2": 155,
+      "y2": 100
+     },
+     {
+      "t": "circle",
+      "cx": 155,
+      "cy": 28,
+      "r": 5,
+      "fill": true,
+      "tone": "accent"
+     },
+     {
+      "t": "line",
+      "x1": 210,
+      "y1": 20,
+      "x2": 210,
+      "y2": 100
+     },
+     {
+      "t": "circle",
+      "cx": 210,
+      "cy": 20,
+      "r": 5,
+      "fill": true,
+      "tone": "accent"
+     },
+     {
+      "t": "label",
+      "x": 35,
+      "y": 115,
+      "text": "meta"
+     },
+     {
+      "t": "label",
+      "x": 95,
+      "y": 115,
+      "text": "sub-meta"
+     },
+     {
+      "t": "label",
+      "x": 155,
+      "y": 115,
+      "text": "acro"
+     },
+     {
+      "t": "label",
+      "x": 210,
+      "y": 115,
+      "text": "telo"
+     }
+    ]
+   },
+   "shortcut": "Centromere moves middle → off-centre → near end → at end: meta → sub-meta → acro → telo.",
+   "insight": "Nucleoli are sites of active rRNA synthesis. Cells active in protein synthesis have larger and more numerous nucleoli.",
+   "ncert": "NCERT Biology XI, 8.5"
+  }
+ ]
+}

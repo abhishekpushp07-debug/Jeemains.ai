@@ -1,0 +1,35 @@
+# Phase 16 journeys
+
+- **JRN-170**
+  - steps: Two friends of yours play a live match; open the arena.
+  - expected: "Live now (1)" shows a card with "LIVE", the score "a–b", "A vs B" and "{label} · Watch". When nobody in your circle plays, the strip is gone. Your own matches never appear there.
+- **JRN-171**
+  - steps: Tap the live card and watch until the end.
+  - expected: Spectator mode "Live match" shows "Starts in {n}s" then "LIVE NOW", both scores, "{answered}/{total} cards", streak, last 8 right/wrong dots and the watcher count, updating within about 1.5 s; "You are watching. Questions stay hidden so nobody can help from outside."; at the end "{name} wins!" or "It's a tie!"; "Stop watching" closes it.
+- **JRN-172**
+  - steps: Through the API, a stranger, a blocked player and a 101st watcher try to watch; any watcher inspects the response.
+  - expected: Stranger/blocked: "This match is not open to watch.". 101st: "100 people are already watching this match. Try again in a moment.". No response ever contains a card, option, answer or explanation.
+- **JRN-173**
+  - steps: Create a gang: name "Toppers", emblem dragon, kind "Gang · friends", add 2 friends.
+  - expected: The gang opens with you as leader and both friends as members; it appears under My gangs for all three.
+- **JRN-174**
+  - steps: Try names "A", a 21-character name, and a rude word written with symbols or digits; try an 11th gang.
+  - expected: "Gang names are 2 to 20 characters." / "Please pick a different gang name." / "You're already in 10 gangs. Leave one to start another.".
+- **JRN-175**
+  - steps: Share the gang invite link; a friend-of-member opens it; a stranger opens it; open an old link; join a full gang.
+  - expected: Share text names Wit Cards. Friend-of-member joins. Stranger: "Become friends with a member first: enter their Friend Code in Gang & Friends.". Old link: "This invite link no longer works. Ask for a new one.". Full: "This gang is full.". A "Batch · class" link lets anyone join, up to 200.
+- **JRN-176**
+  - steps: As a member, try to rename the gang or remove someone; as leader, leave.
+  - expected: Member: "Only the gang leader can do this.". Leader leaving: "If you leave, the longest-standing member becomes the leader." and the longest-standing member is now leader; the last member leaving closes the gang.
+- **JRN-177**
+  - steps: Open your gang page.
+  - expected: Members (you first, then online), record W/L/T, top-10 board, "Gang code G… · rivals use it to find you", "Last gang matches" (empty: "No gang match yet. Challenge the gang and start the rivalry!"), "Leave / Report".
+- **JRN-178**
+  - steps: Search a rival gang by its code, tap "CHALLENGE GANG"; rival members accept; play a 3-vs-5 war.
+  - expected: A team room up to 5 a side starts; the result and Spectator "Gang War" show team totals with "best 3 of 5 count"; "{team} win the war!" or "The gangs are level"; both gangs' W/L/T change once; every player paid once; a friend watching sees the team layout.
+- **JRN-179**
+  - steps: Search a gang that doesn't exist; challenge a gang with no members.
+  - expected: "No gang found. Ask the rival leader for their gang code." / "That gang has nobody to battle yet.".
+- **JRN-180**
+  - steps: Open the live strip, spectator (duo, 3–5 list, gang team), gang create, gang page and gang search at 390×844 and 340×720 in both themes.
+  - expected: Nothing cut or overlapping; refined glass look. Light regression: Quick Match, friend duel, match rooms, Friends page, Solo Sprint, rewards, Battles, Home still work.

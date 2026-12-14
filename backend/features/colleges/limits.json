@@ -1,0 +1,68 @@
+{
+  "_doc": "Phase 42a (REQ-1007): the ONE set of college tab limits. The fit guard (src/colleges/viewer/tabs.ts) and the college.v3 checker (backend features/colleges/v3.py) both read it; the backend copy features/colleges/limits.json must be byte-identical (tests/test_phase42a_v3.py fails if they differ). per_tab: the most items a templated tab holds; v3: the most items and characters a stored college.v3 tab may hold. A v3 tab must also pass the shared height estimate (tabHeight <= fit_px, band <= band_px), so an accepted file always fits 340x720.",
+  "fit_px": 480,
+  "band_px": 340,
+  "max_tabs": 6,
+  "per_tab": {
+    "points": 4,
+    "band": 3,
+    "list": 5,
+    "links": 5,
+    "ranks": 4,
+    "tiles": 6,
+    "route": 6,
+    "big": 3,
+    "chips": 30,
+    "quota_rows": 4,
+    "news": 3
+  },
+  "v3": {
+    "kinds": [
+      "photo",
+      "band",
+      "text",
+      "points",
+      "tiles",
+      "ranks",
+      "list",
+      "table",
+      "quota",
+      "route",
+      "big",
+      "chips",
+      "seats",
+      "links"
+    ],
+    "items": {
+      "band": 3,
+      "points": 4,
+      "tiles": 6,
+      "ranks": 4,
+      "list": 5,
+      "table": 5,
+      "quota": 4,
+      "quotas": 4,
+      "route": 6,
+      "big": 3,
+      "chips": 30,
+      "links": 5
+    },
+    "chars": {
+      "title": 60,
+      "note": 90,
+      "caption": 60,
+      "photo_text": 90,
+      "point": 90,
+      "text": 280,
+      "label": 60,
+      "sub": 60,
+      "value": 24,
+      "step": 90,
+      "chip": 30,
+      "link_label": 140,
+      "link_sub": 60,
+      "tile_label": 20,
+      "big_label": 28
+    }
+  }
+}

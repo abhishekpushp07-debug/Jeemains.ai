@@ -1,0 +1,123 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# IDE and editors
+.idea/
+.vscode/
+
+# Dependencies
+node_modules/
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Production builds
+/build
+dist/
+dist
+
+# Environment files (comprehensive coverage)
+
+*token.json*
+*credentials.json*
+
+# Logs and debug files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dump.rdb
+
+# System files
+.DS_Store
+*.pem
+
+# Python
+__pycache__/
+*pyc*
+venv/
+.venv/
+
+# Development tools
+chainlit.md
+.chainlit
+.ipynb_checkpoints/
+.ac
+
+# Deployment
+.vercel
+
+# Data and databases
+agenthub/agents/youtube/db
+
+# Archive files and large assets
+**/*.zip
+**/*.tar.gz
+**/*.tar
+**/*.tgz
+*.pack
+*.deb
+*.dylib
+
+# Build caches
+.cache/
+
+memory/test_credentials.md
+
+# Mobile development
+android-sdk/
+credentials.json
+*.key
+.credentials
+.env
+.env.*
+*.env
+
+# Partner app data package: built on the server from live data (partner_package.py)
+backend/partner_out/
+# The partner book ZIP goes out with Publish (the owner hands it over by a 7-day link from production)
+!handoff/JEELIVE_Rank_RapidFire_Stories_Build_Guide.zip
+
+# Read-only reference material: never committed, deployed or bundled (tests read it locally only)
+/jeelive_reference/
+
+# Preview-only TEST accounts (phones, PINs, recovery codes): never committed (features/accounts/test_accounts.py)
+backend/.test_accounts.json
+.test_accounts.json
+
+# Test and measurement output (the test code itself stays tracked)
+test_reports/
+e1_test_reports/
+.cmp_tmp/
+.pytest_cache/
+**/.pytest_cache/
+.screenshots/
+**/test-results/
+**/playwright-report/
+*.junit.xml
+backend/tests/out*/
+tests/out*/
+/perf/
+**/perf_out/
+frontend/dist/
+
+# Phase 42b research cache (re-fetchable; never deployed)
+backend/data/colleges/research_cache/
+backend/data/colleges/drafts/
+.emergent/cross_platform_fork_in_progress
+.emergent/mono_fork_setup_complete
+.emergent/.fork_pod_run_id

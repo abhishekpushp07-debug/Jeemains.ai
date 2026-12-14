@@ -1,0 +1,207 @@
+// Phase 34b: the Stories data on the phone. Which rings have content (tiny list), each ring's slides (kept on the phone
+// per version, so a ring opens at once and works offline) and the slides this student has read: on the account (a
+// guest's own until sign-up merges it once on the server), kept on the phone first and sent when the internet is there.
+import { Image } from "expo-image";
+import { useEffect, useSyncExternalStore } from "react";
+
+import { useWho } from "@/src/duel/api";
+import { BUILT_IN_STORIES, type StoryItem, type StorySubject } from "@/src/home/homeConfig";
+import type { IconName } from "@/src/icons/Icon";
+import { rk } from "@/src/rank/api";
+import type { Who } from "@/src/rank/api";
+import { storage } from "@/src/utils/storage";
+
+const BASE = process.env.EXPO_PUBLIC_BACKEND_URL;
+export type Look = "light" | "navy";
+export type Formula = { url: string; width: number; height: number };
+export type Slide = { id: string; kind: "formula" | "fact" | "concept"; title: string; text: string; note?: string; chapter: string; chapter_id?: string; latex?: string; svg?: Record<Look, Formula> };
+export type Ring = { id: string; exam: string; subject: string; class: number; version: number; slides: Slide[] };
+type Row = { id: string; count: number; version: number };
+
+const ROWS_KEY = "witcards.stories.rings.v1";
+const DOC_KEY = "witcards.stories.ring.v1.";
+const READ_KEY = "witcards.stories.read.v1.";
+
+let rows: Record<string, Row> = {};
+const docs = new Map<string, Ring>();
+let read: Record<string, string[]> = {};
+let pending: Record<string, string[]> = {};
+let bucket = "";
+let who: Who = { token: null, guestId: null };
+const lastRow: Record<string, StoryItem[]> = {};
+
+let tick = 0;
+const listeners = new Set<() => void>();
+const emit = () => { tick += 1; listeners.forEach((f) => f()); };
+const subscribe = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
+/** Re-renders on any Stories data change (rings, slides, read state). */
+export const useStoriesTick = () => useSyncExternalStore(subscribe, () => tick, () => tick);
+
+export const hasContent = (id: string) => (rows[id]?.count ?? 0) > 0;
+export const ringDoc = (id: string) => docs.get(id) ?? null;
+const readSet = (id: string) => new Set(read[id] ?? []);
+/** Every slide of the ring's current version has been read (unknown until its slides are on the phone). */
+export function isDone(id: string) {
+  const d = docs.get(id);
+  if (!d || !d.slides.length) return false;
+  const s = readSet(id);
+  return d.slides.every((x) => s.has(x.id));
+}
+/** Where a ring opens: its first unread slide (the first one again once all are read). */
+export function firstUnread(d: Ring) {
+  const s = readSet(d.id);
+  const i = d.slides.findIndex((x) => !s.has(x.id));
+  return i < 0 ? 0 : i;
+}
+
+export const SUBJECT_ICON: Record<StorySubject, IconName> = { Physics: "atom", Chemistry: "flask", Maths: "pi", Botany: "leaf", Zoology: "paw" };
+
+/** The chapter of slide i: its slides [start, end) and the first slide of the next chapter (null in the last one). */
+export function chapterOf(slides: Slide[], i: number) {
+  const key = (s?: Slide) => s?.chapter_id ?? s?.chapter;
+  const c = key(slides[i]);
+  if (!c) return { start: 0, end: slides.length, next: null };
+  let a = i, b = i + 1;
+  while (a > 0 && key(slides[a - 1]) === c) a -= 1;
+  while (b < slides.length && key(slides[b]) === c) b += 1;
+  return { start: a, end: b, next: b < slides.length ? b : null };
+}
+
+// ---------- rings with content ----------
+let rowsLoading: Promise<void> | null = null;
+function loadRows() {
+  rowsLoading ??= (async () => {
+    try { const raw = await storage.getItem(ROWS_KEY, ""); if (raw && !Object.keys(rows).length) { rows = JSON.parse(String(raw)); emit(); } } catch { /* fresh */ }
+    try {
+      const res = await fetch(`${BASE}/api/stories/rings`);
+      if (!res.ok) return;
+      const list = ((await res.json()).rings ?? []) as Row[];
+      rows = Object.fromEntries(list.map((r) => [r.id, { id: r.id, count: r.count, version: r.version }]));
+      void storage.setItem(ROWS_KEY, JSON.stringify(rows));
+      emit();
+    } catch { /* offline: the phone's copy */ }
+  })().finally(() => { rowsLoading = null; });
+  return rowsLoading;
+}
+
+// ---------- one ring's slides ----------
+const docLoading = new Map<string, Promise<Ring | null>>();
+export function loadDoc(id: string): Promise<Ring | null> {
+  const want = rows[id]?.version;
+  const have = docs.get(id);
+  if (have && (!want || have.version === want)) return Promise.resolve(have);
+  const running = docLoading.get(id);
+  if (running) return running;
+  const p = (async () => {
+    let saved: Ring | null = null;
+    try { const raw = await storage.getItem(DOC_KEY + id, ""); if (raw) saved = JSON.parse(String(raw)); } catch { /* fresh */ }
+    if (saved && (!want || saved.version === want)) { docs.set(id, saved); emit(); return saved; }
+    try {
+      const res = await fetch(`${BASE}/api/stories/ring/${id}`);
+      if (!res.ok) throw new Error(String(res.status));
+      const d = (await res.json()) as Ring;
+      docs.set(id, d);
+      void storage.setItem(DOC_KEY + id, JSON.stringify(d));
+      emit();
+      return d;
+    } catch {
+      if (saved) { docs.set(id, saved); emit(); } // offline: an older copy beats nothing
+      return saved;
+    }
+  })().finally(() => docLoading.delete(id));
+  docLoading.set(id, p);
+  return p;
+}
+
+/** The formulas of a ring, fetched ahead into the image cache (the look in use only). */
+export function prefetchFormulas(d: Ring | null, look: Look) {
+  if (!d) return;
+  const urls = d.slides.map((s) => s.svg?.[look]?.url).filter(Boolean).map((u) => `${BASE}${u}`);
+  if (urls.length) void Image.prefetch(urls).catch(() => false);
+}
+
+// ---------- read slides ----------
+const saveRead = () => { if (bucket) void storage.setItem(READ_KEY + bucket, JSON.stringify({ read, pending })); };
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
+function flushSoon(ms = 1200) {
+  if (flushTimer) clearTimeout(flushTimer);
+  flushTimer = setTimeout(() => { flushTimer = null; void flush(); }, ms);
+}
+async function flush() {
+  if (!who.token && !who.guestId) return;
+  for (const [ring, ids] of Object.entries(pending)) {
+    if (!ids.length) continue;
+    try {
+      const out = await rk<{ read: Record<string, string[]> }>("/stories/seen/me", who, { method: "POST", body: { ring, ids } });
+      const sent = new Set(ids);
+      pending = { ...pending, [ring]: (pending[ring] ?? []).filter((x) => !sent.has(x)) };
+      merge(out.read);
+    } catch { flushSoon(30_000); return; /* kept on the phone; Phase 37c: tried again every 30 s, so a reconnect sends it */ }
+  }
+  saveRead();
+}
+function merge(server: Record<string, string[]>) {
+  let changed = false;
+  for (const [ring, ids] of Object.entries(server ?? {})) {
+    const s = new Set(read[ring] ?? []);
+    const add = ids.filter((x) => !s.has(x));
+    if (add.length) { read = { ...read, [ring]: [...(read[ring] ?? []), ...add] }; changed = true; }
+  }
+  if (changed) { saveRead(); emit(); }
+}
+
+/** A slide was on screen: it counts as read, at once on the phone; the server hears of it a moment later. */
+export function markRead(ring: string, id: string) {
+  if ((read[ring] ?? []).includes(id)) return;
+  read = { ...read, [ring]: [...(read[ring] ?? []), id] };
+  pending = { ...pending, [ring]: [...(pending[ring] ?? []), id] };
+  saveRead();
+  emit();
+  flushSoon();
+}
+
+async function syncWho(next: Who) {
+  who = next;
+  const b = next.token ? "account" : "guest";
+  if (bucket !== b) {
+    bucket = b;
+    read = {};
+    pending = {};
+    try {
+      const raw = await storage.getItem(READ_KEY + b, "");
+      if (raw) { const v = JSON.parse(String(raw)); read = v.read ?? {}; pending = v.pending ?? {}; }
+    } catch { /* fresh */ }
+    emit();
+  }
+  try { merge((await rk<{ read: Record<string, string[]> }>("/stories/seen/me", next)).read); } catch { /* offline */ }
+  void flush();
+}
+
+/** Home's Stories row: remembers the row's order (the viewer turns through it), loads which rings have content, the
+ * slides of this exam's rings (so a ring opens at once) and their formulas, and keeps the read state in step. */
+export function useStoriesHome(items: StoryItem[], look: Look) {
+  const w = useWho();
+  const exam = items[0]?.id.split("-")[0] ?? "";
+  if (exam) lastRow[exam] = items;
+  useEffect(() => { if (w.token || w.guestId) void syncWho(w); }, [w.token, w.guestId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const ids = items.map((s) => s.id).join(",");
+  useEffect(() => {
+    let live = true;
+    const t = setTimeout(() => {
+      void loadRows().then(async () => {
+        for (const id of ids.split(",")) {
+          if (!live) return;
+          if (hasContent(id)) prefetchFormulas(await loadDoc(id), look);
+        }
+      });
+    }, 600);
+    return () => { live = false; clearTimeout(t); };
+  }, [ids, look]);
+}
+
+/** The viewer's stories: the Home row of this ring's exam, rings with content only, in Home's order. */
+export function viewerRow(id: string): StoryItem[] {
+  const exam = id.split("-")[0];
+  const row = lastRow[exam] ?? BUILT_IN_STORIES[exam.toUpperCase() as "JEE" | "NEET"] ?? [];
+  return row.filter((s) => hasContent(s.id) || s.id === id);
+}

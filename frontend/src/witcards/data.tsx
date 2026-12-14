@@ -1,0 +1,144 @@
+// Wit Cards data (pockets d–g, k, l): syllabus + counts + chapter cards with a device cache (offline), and the
+// student's marks (favourite cards / chapters, seen cards) kept on the phone and synced to the account.
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+
+import { call } from "@/src/account/api";
+import { useAccount } from "@/src/account/AccountProvider";
+import { GOAL, istDay, MILESTONES, readDays, summarize, writeDays, type Days, type Streak } from "@/src/witcards/streak";
+import { storage } from "@/src/utils/storage";
+import { inviteMoment } from "@/src/account/invite/Invite";
+
+export type Subtopic = { id: string; name: string; section: string | null };
+export type Chapter = { id: string; name: string; subject: string; group?: string; class: string; order: number; subtopics: Subtopic[] };
+export type DiagramItem = Record<string, unknown> & { t: string; tone?: "ink" | "accent" | "muted" };
+export type WitCard = {
+  id: string; title: string; core: string; shortcut: string; insight: string; trap?: string; ncert: string; chapter_id: string;
+  subtopic_id: string; subtopic_key: string; formula_svg?: string | null; diagram?: { w: number; h: number; items: DiagramItem[] } | null;
+};
+type Exam = "JEE" | "NEET";
+type Syllabus = { subjects: { name: string; classes?: { name: string; chapters: Chapter[] }[]; groups?: { name: string; classes: { name: string; chapters: Chapter[] }[] }[] }[] };
+
+// The storage util keeps primitives, so cached payloads are kept as their JSON text.
+async function cached<T>(key: string, path: string): Promise<T | null> {
+  const r = await call<T>("GET", path);
+  if (r.ok) { void storage.setItem(key, JSON.stringify(r.data)); return r.data; }
+  const raw = await storage.getItem(key, "");
+  try { return typeof raw === "string" && raw ? (JSON.parse(raw) as T) : null; } catch { return null; }
+}
+
+export const loadSyllabus = (exam: Exam) => cached<Syllabus>(`witcards.syllabus.${exam}`, `/content/syllabus?exam=${exam}`);
+export const loadCounts = (exam: Exam) => cached<Record<string, number>>(`witcards.counts.${exam}`, `/witcards/counts?exam=${exam}`);
+export type ChapterCards = { chapter_id: string; cards: WitCard[]; glyphs?: Record<string, string> };
+export const loadChapterCards = (id: string) => cached<ChapterCards>(`witcards.chapter.${id}`, `/witcards/chapter/${id}`);
+
+/** Chapters of one subject in backbone order, grouped (Biology: Botany / Zoology) per class. */
+export function subjectChapters(s: Syllabus | null, subject: string, cls: "Class 11" | "Class 12") {
+  const subj = s?.subjects.find((x) => x.name === subject);
+  if (!subj) return [];
+  if (subj.groups) return subj.groups.map((g) => ({ group: g.name, chapters: g.classes.find((c) => c.name === cls)?.chapters ?? [] }));
+  return [{ group: null as string | null, chapters: subj.classes?.find((c) => c.name === cls)?.chapters ?? [] }];
+}
+
+// ---------- marks ----------
+export const MARKS_KEY = "witcards.marks";
+type Marks = { fav_cards: string[]; fav_chapters: string[]; seen: string[] };
+const EMPTY: Marks = { fav_cards: [], fav_chapters: [], seen: [] };
+/** `markSeen(id, true)`: seen inside Chapter Stories (Phase 34h: feeds the Story streak). */
+type MarksCtx = Marks & { toggleCard: (id: string) => void; toggleChapter: (id: string) => void; markSeen: (id: string, story?: boolean) => void; streak: Streak };
+const Ctx = createContext<MarksCtx | null>(null);
+export const useMarks = () => {
+  const c = useContext(Ctx);
+  if (!c) throw new Error("useMarks outside MarksProvider");
+  return c;
+};
+
+export async function readGuestMarks(): Promise<Marks> {
+  const raw = await storage.getItem(MARKS_KEY, "");
+  try { return typeof raw === "string" && raw ? { ...EMPTY, ...JSON.parse(raw) } : EMPTY; } catch { return EMPTY; }
+}
+
+export function MarksProvider({ children }: { children: React.ReactNode }) {
+  const { account, token } = useAccount();
+  const [marks, setMarks] = useState<Marks>(EMPTY);
+  // The phone's saved marks join whatever was marked before they finished loading.
+  useEffect(() => {
+    void readGuestMarks().then((saved) => setMarks((m) => ({
+      fav_cards: [...new Set([...saved.fav_cards, ...m.fav_cards])], fav_chapters: [...new Set([...saved.fav_chapters, ...m.fav_chapters])], seen: [...new Set([...saved.seen, ...m.seen])],
+    })));
+  }, []);
+  // Signed in: the phone's marks and the account's are joined (nothing starred on either side is lost, even when
+  // this phone's guest id was already merged once); anything only on the phone is sent up.
+  // Signing out leaves this phone a clean guest, so one account's stars never pass to the next account here.
+  // Story streak (Phase 34h): a guest's day counts live on the phone; an account's numbers come from the server.
+  const [days, setDays] = useState<Days>({});
+  const [server, setServer] = useState<Streak | null>(null);
+  const daysRef = useRef(days);
+  useEffect(() => { void readDays().then((d) => { daysRef.current = { ...d, ...daysRef.current }; setDays(daysRef.current); }); }, []);
+  useEffect(() => {
+    if (!account || !token) { setServer(null); return; }
+    void call<Streak>("GET", "/witcards/streak/me", undefined, token).then((r) => { if (r.ok) setServer(r.data); });
+  }, [account, token]);
+  const wasIn = useRef(false);
+  useEffect(() => {
+    if (account) wasIn.current = true;
+    else if (wasIn.current) {
+      wasIn.current = false; setMarks(EMPTY); void storage.setItem(MARKS_KEY, JSON.stringify(EMPTY));
+      daysRef.current = {}; setDays({}); void writeDays({});
+    }
+  }, [account]);
+  useEffect(() => {
+    if (!account || !token) return;
+    void (async () => {
+      const [r, local] = await Promise.all([call<Marks>("GET", "/me/witcards", undefined, token), readGuestMarks()]);
+      if (!r.ok) return;
+      const join = (a: string[], b: string[]) => [...new Set([...a, ...b])];
+      const next = { fav_cards: join(r.data.fav_cards, local.fav_cards), fav_chapters: join(r.data.fav_chapters, local.fav_chapters), seen: join(r.data.seen, local.seen) };
+      setMarks(next);
+      void storage.setItem(MARKS_KEY, JSON.stringify(next));
+      if (next.fav_cards.length > r.data.fav_cards.length || next.fav_chapters.length > r.data.fav_chapters.length)
+        void call("PUT", "/me/favourites", { cards: next.fav_cards, chapters: next.fav_chapters }, token);
+      const newSeen = local.seen.filter((x) => !r.data.seen.includes(x));
+      if (newSeen.length) void call("POST", "/me/seen", { ids: newSeen.slice(0, 500) }, token);
+    })();
+  }, [account, token]);
+
+  // Every change starts from the latest marks (a ref), so quick taps and timers never undo each other.
+  const latest = useRef(marks);
+  latest.current = marks;
+  const save = useCallback((change: (m: Marks) => Marks, favChanged: boolean) => {
+    const next = change(latest.current);
+    latest.current = next;
+    setMarks(next);
+    void storage.setItem(MARKS_KEY, JSON.stringify(next));
+    if (token && favChanged) void call("PUT", "/me/favourites", { cards: next.fav_cards, chapters: next.fav_chapters }, token);
+  }, [token]);
+
+  const flip = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
+  const toggleCard = useCallback((id: string) => {
+    const first = !latest.current.fav_cards.length && !latest.current.fav_chapters.length;
+    save((m) => ({ ...m, fav_cards: flip(m.fav_cards, id) }), true);
+    if (first && !token) inviteMoment("favourite"); // Phase 37b: the first favourite is a value moment
+  }, [save, token]);
+  const toggleChapter = useCallback((id: string) => {
+    const first = !latest.current.fav_cards.length && !latest.current.fav_chapters.length;
+    save((m) => ({ ...m, fav_chapters: flip(m.fav_chapters, id) }), true);
+    if (first && !token) inviteMoment("favourite"); // Phase 37c (REQ-899): a first starred chapter is the same moment
+  }, [save, token]);
+  const markSeen = useCallback((id: string, story?: boolean) => {
+    if (latest.current.seen.includes(id)) return;
+    save((m) => ({ ...m, seen: [...m.seen, id] }), false);
+    if (token) {
+      void call<{ ok: boolean; streak?: Streak }>("POST", "/me/seen", story ? { ids: [id], story: true } : { ids: [id] }, token).then((r) => { if (r.ok && r.data.streak) setServer(r.data.streak); });
+    } else if (story) {
+      const today = istDay();
+      daysRef.current = { ...daysRef.current, [today]: (daysRef.current[today] ?? 0) + 1 };
+      setDays(daysRef.current); void writeDays(daysRef.current);
+      const run = summarize(daysRef.current);
+      if (daysRef.current[today] === GOAL && MILESTONES.includes(run.current)) inviteMoment("streak"); // Phase 37b: waits for the story to close
+    }
+  }, [save, token]);
+  const streak = useMemo(() => (account ? server ?? summarize({}) : summarize(days)), [account, server, days]);
+
+  const value = useMemo(() => ({ ...marks, toggleCard, toggleChapter, markSeen, streak }), [marks, toggleCard, toggleChapter, markSeen, streak]);
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}

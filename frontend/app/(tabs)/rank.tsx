@@ -1,0 +1,131 @@
+// The Rank tab in the reference app's own look (Phase 27, REQ-670–676): one fixed black page in light and in every dark depth —
+// the rule title, the serif title, Meri details, the six jewel tiles, the open tool below them, the notes.
+// Every tool works for JEE Main: RANK WORLD, CUT OFF and COLLEGE WORLD (Phase 28), TARGET MARKS, COLLEGE COMPARE and
+// DREAM COLLEGE (Phase 29), ported from the reference. Other exams inside the tools say "Jald aa raha hai". NEET shows
+// its placeholder.
+// Home's Rank cards open /rank?tool=world|cutoff|target.
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { useFocusEffect, useLocalSearchParams } from "expo-router";
+import { setStatusBarStyle } from "expo-status-bar";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { T } from "@/src/jl/components/ui";
+import { MotionWhile, ScreenMotion } from "@/src/jl/motion";
+import { PaletteContext, rankColors as colors, space } from "@/src/jl/theme";
+import { ACCENTS, AccentContext } from "@/src/jl/rank/accent";
+import { getMeta, Meta } from "@/src/jl/rank/api";
+import { CollegeWorld } from "@/src/jl/rank/CollegeWorld";
+import { Cutoff } from "@/src/jl/rank/Cutoff";
+import { useShortlist } from "@/src/jl/rank/shortlist";
+import { useCompareColleges } from "@/src/jl/rank/colleges";
+import { Compare } from "@/src/jl/rank/Compare";
+import { TargetMarks } from "@/src/jl/rank/TargetMarks";
+import { DreamPanel } from "@/src/jl/dream/DreamPanel";
+import { recordScore, setDreamAccount, useDreams } from "@/src/jl/dream/store";
+import { DreamCheerHost } from "@/src/jl/dream/DreamCheer";
+import { useWho } from "@/src/duel/api";
+import { useRankDetails } from "@/src/rank/details";
+import { RuleTitle, Strip } from "@/src/jl/rank/controls";
+import { SoonBody } from "@/src/jl/rank/Soon";
+import { ProfileBar } from "@/src/jl/rank/ProfileBar";
+import { Handover, RankWorld } from "@/src/jl/rank/RankWorld";
+import type { XExam } from "@/src/jl/rank/xApi";
+import { Tool, ToolGrid } from "@/src/jl/rank/ToolGrid";
+import { SERIF } from "@/src/jl/rank/tones";
+import { Screen } from "@/src/layout/Screen";
+import { useTabContentPad } from "@/src/nav/tabSpace";
+import { usePrefs } from "@/src/prefs/PrefsProvider";
+
+const LINK: Record<string, Tool> = { world: "rank", cutoff: "cutoff", target: "target", college: "college" }; // college: Phase 32 "Branch Dream Rank mein set karo"
+let lastTool: Tool = "rank"; // the open tool survives tab switches
+
+export default function RankTab() {
+  const insets = useSafeAreaInsets();
+  const pad = useTabContentPad();
+  const { exam } = usePrefs();
+  const { tool: link, exam: linkExam, at: linkAt, college: linkCollege } = useLocalSearchParams<{ tool?: string; exam?: string; at?: string; college?: string }>();
+  // Phase 39b: a College cover's Cut off / Branch Dream hands its college over (exam + that exam's Rank id)
+  const focus = useMemo(() => (linkCollege ? { exam: linkExam ?? "jee", key: String(linkCollege), at: Number(linkAt) || Date.now() } : null), [linkCollege, linkExam, linkAt]);
+  const [tool, setTool] = useState<Tool>(lastTool);
+  const [seen, setSeen] = useState<Tool[]>([lastTool]);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const formTop = useRef(0);
+  const scrollY = useRef(0);
+  const winH = useWindowDimensions().height;
+  const saved = useShortlist(), colleges = useCompareColleges(), dreams = useDreams();
+  const who = useWho();
+  useEffect(() => { setDreamAccount(who); }, [who.token, who.guestId]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { details } = useRankDetails();
+  const jee = details.jee; // COMPARE works out marks for Meri details' category, gender, PwD and state
+  // Dream score (Phase 29 follow-up): each Meri details save with marks is the student's latest score (an estimate).
+  useEffect(() => { const m = Number(jee?.marks); if (details.at && jee?.marks && Number.isFinite(m)) void recordScore(m, details.at); }, [details.at]); // eslint-disable-line react-hooks/exhaustive-deps
+  const jeeProfile = { category: jee?.category ?? "GEN", female: !!jee?.female, pwd: !!jee?.pwd, state: jee?.state ?? null } as const;
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [seed, setSeed] = useState<(Handover & { at: number }) | null>(null);
+  const [collegeAsk, setCollegeAsk] = useState<{ exam: "comedk" | "bitsat" | XExam; marks?: number; at: number } | null>(null); // Phase 30
+  useEffect(() => { getMeta().then(setMeta).catch(() => { /* CUT OFF works without the state list; COLLEGE WORLD shows its own retry */ }); }, []);
+  const openTool = (t: Tool) => { lastTool = t; setTool(t); setSeen(s => (s.includes(t) ? s : [...s, t])); };
+  const tapTool = (t: Tool) => {
+    openTool(t);
+    if (formTop.current - scrollY.current > winH * 0.62) scroll.current?.scrollTo({ y: Math.max(0, formTop.current - winH * 0.3), animated: true });
+  };
+  useFocusEffect(useCallback(() => { setStatusBarStyle("light"); return () => setStatusBarStyle("auto"); }, []));
+  useEffect(() => {
+    if (link && LINK[link]) { openTool(LINK[link]); scroll.current?.scrollTo({ y: 0, animated: false }); }
+    if (link === "college" && (linkExam === "comedk" || linkExam === "bitsat" || linkExam === "adv" || linkExam === "wb")) setCollegeAsk({ exam: linkExam, at: Date.now() }); // that exam's pane in front
+  }, [link, linkExam, linkAt]);
+  const neet = exam === "NEET";
+  const pane = (t: Tool, node: React.ReactNode) => seen.includes(t) ? <View key={t} style={[styles.tool, tool !== t && styles.hidden]}>
+    <MotionWhile on={tool === t}><AccentContext.Provider value={ACCENTS[t]}>{node}</AccentContext.Provider></MotionWhile>
+  </View> : null;
+
+  return (
+    <PaletteContext.Provider value={colors}>
+    <ScreenMotion>
+    <Screen testID="rank-screen" tab style={{ backgroundColor: colors.custom_rankBg }}>
+      <ScrollView ref={scroll} testID="rank-scroll" keyboardShouldPersistTaps="handled" indicatorStyle="white"
+        onScroll={e => { scrollY.current = e.nativeEvent.contentOffset.y; }} scrollEventThrottle={64}
+        contentContainerStyle={[styles.body, { paddingTop: insets.top + space.lg, paddingBottom: pad }]}>
+        <View style={{ gap: 6 }}>
+          <RuleTitle>Wit Cards · Rank</RuleTitle>
+          <T testID="rank-title" style={styles.title}>Rank & college world</T>
+          {neet ? null : <T size={12.5} color={colors.muted}>JEE Main 2026 ka data · NTA ke 15,38,468 candidates</T>}
+        </View>
+        {neet ? <AccentContext.Provider value={ACCENTS.rank}>
+          <Strip form title="NEET" testID="rank-neet-soon">
+            <SoonBody text="NEET Rank World jald aa raha hai — MCC aur har state ke saath" />
+          </Strip>
+        </AccentContext.Provider> : <>
+          <ProfileBar />
+          <View testID="rank-grid" onLayout={e => { formTop.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height + space.lg; }}>
+            <ToolGrid value={tool} onChange={tapTool} saved={saved.length} colleges={colleges.length} dreams={dreams.dreams.length} />
+          </View>
+          {pane("rank", <RankWorld onScore={(m, at) => void recordScore(m, at)} onColleges={h => { setSeed({ ...h, at: Date.now() }); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false }); }}
+            onExam={(exam, marks) => { setCollegeAsk({ exam, marks, at: Date.now() }); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false }); }} />)}
+          {pane("cutoff", <Cutoff states={meta?.states ?? []} onWorld={() => tapTool("rank")} focus={link === "cutoff" ? focus : null} />)}
+          {pane("college", <CollegeWorld seed={seed} ask={collegeAsk} onWorld={() => tapTool("rank")} focus={link === "college" ? focus : null} />)}
+          {pane("target", <TargetMarks states={meta?.states ?? []} onWorld={() => tapTool("rank")} />)}
+          {pane("compare", <Compare onGoCollege={() => openTool("college")} profile={jeeProfile} />)}
+          {pane("dream", <DreamPanel onAdd={exam => {
+            if (exam === "jee") { tapTool("college"); return; } // JEE Main: as before
+            setCollegeAsk({ exam, at: Date.now() }); openTool("college"); scroll.current?.scrollTo({ y: 0, animated: false });
+          }} />)}
+        </>}
+        <View testID="rank-footer" style={{ gap: 4 }}>
+          <T size={12} color={colors.muted}>2026 ke data par estimate. Asli cutoff har saal badalta hai.</T>
+          {neet ? null : <T size={11.5} color={colors.custom_dim}>Data: NTA JEE Main 2026 result (20 Apr 2026).</T>}
+        </View>
+      </ScrollView>
+      {neet ? null : <><DreamCheerHost exam="jee" /><DreamCheerHost exam="comedk" /><DreamCheerHost exam="bitsat" /></>}
+    </Screen>
+    </ScreenMotion>
+    </PaletteContext.Provider>
+  );
+}
+
+const styles = StyleSheet.create({
+  body: { paddingHorizontal: space.lg, gap: space.lg },
+  title: { fontFamily: SERIF, fontSize: 31, lineHeight: 38, color: colors.onSurface, textShadowColor: colors.custom_rankChrome, textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 12 },
+  tool: { gap: space.lg },
+  hidden: { display: "none" },
+});

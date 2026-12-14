@@ -1,0 +1,41 @@
+# Phase 22 journeys
+
+- **JRN-245**
+  - steps: With Home in light theme, a JEE student taps the Rank tab; then switch Home to dark and open Rank again.
+  - expected: Rank is dark when Home is light and light when Home is dark, with no flash. It shows "Wit Cards · Rank", "Rank & college world", the "Meri details" bar and 6 tiles with their Hinglish sub-lines; the footer shows the estimate note and data sources.
+- **JRN-246**
+  - steps: Tap CUT OFF, TARGET MARKS, COLLEGE WORLD, COLLEGE COMPARE and DREAM COLLEGE.
+  - expected: Each opens in place with a short "Jald aa raha hai" state; RANK WORLD keeps its answer when you come back.
+- **JRN-247**
+  - steps: On Home, tap the "Rank World · marks se rank" card.
+  - expected: The Rank tab opens straight on Rank World.
+- **JRN-248**
+  - steps: Tap "Click" on "Add details"; fill Marks 180, Paper Normal, OBC-NCL, Female, Home state Rajasthan; save.
+  - expected: Form shows the intro, fields with placeholders, Paper only after marks, chips and toggles; after "Save karo": "Save ho gaya. Har tool mein bhar diya; kisi bhi tool mein alag se badal sakte ho."; the bar reads "Meri details" with "JEE Main: 180 marks · OBC-NCL · Female · Rajasthan" style summary and "Edit"; Rank World is prefilled.
+- **JRN-249**
+  - steps: Enter marks 400, percentile 101, rank 0; fill both marks and rank.
+  - expected: "JEE Main marks −75 se 300 ke beech poore ank mein daalo." / "Percentile 0 se 100 ke beech daalo." / "JEE Main rank 1 se 20,00,000 ke beech poore ank mein daalo."; with two filled: "Ek se zyada bhare hain: sabse pakka number chalega. Pehle Rank, phir Percentile, phir Marks."
+- **JRN-250**
+  - steps: Signed in, save details; sign out and sign in on another browser. As a guest save details, then create an account. Tap "Meri details hatao".
+  - expected: Details come back on the other browser; the guest's details move to the account once; removing clears them everywhere.
+- **JRN-251**
+  - steps: In Rank World enter 187, Normal, General, tap "Predict rank".
+  - expected: Card "JEE MAIN 2026", "EXPECTED PERCENTILE", "RANK (CRL)" range around 11,480, "YOUR SCORE · 187 / 300 marks · Normal paper · General · JEE Main 2026", "№ … of 15,38,468", "Is score se colleges dekho", share; numbers equal JEELIVE's for the same inputs; shown within 250 ms.
+- **JRN-252**
+  - steps: Change to OBC-NCL + PwD; tap the Tough row in "Paper type ke hisaab se".
+  - expected: "OBC-NCL rank" and "OBC-NCL-PwD rank" lines appear as estimates; the Tough row becomes "aapka paper" and the card recomputes; the spread line "Tough paper hota to rank lagbhag X, Easy paper hota to lagbhag Y." and the three notes show.
+- **JRN-253**
+  - steps: Tap Predict with empty marks; with 350.
+  - expected: "Marks daalo." / "Marks −75 se 300 ke beech poore ank mein daalo.".
+- **JRN-254**
+  - steps: Open "Percentile chart", pick EWS, tap the 97 row.
+  - expected: 50 lines from 99.9 to 80 with "PERCENTILE", "~ RANK", "~ MARKS*" and the footnote; EWS changes the rank column to the EWS estimate; tapping 97 opens Rank World for 97 percentile.
+- **JRN-255**
+  - steps: Tap share on a Rank World result.
+  - expected: A 4:5 Wit Cards rank card; caption starts "🎯 Mera Wit Cards Rank World · JEE Main 2026", includes the percentile and paper lines, "2026 ke data par estimate, guarantee nahi." and the invite; never JEELIVE.
+- **JRN-256**
+  - steps: A NEET student opens the Rank tab.
+  - expected: "NEET Rank World jald aa raha hai — MCC aur har state ke saath"; no JEE tools; Home's Rank cards for NEET lead here too.
+- **JRN-257**
+  - steps: View the Rank shell, details form, Rank World, paper rows, chart and share at 390×844 and 340×720 in both themes.
+  - expected: Nothing cut or overlapping; elegant inverted glass. Light regression: Home (cards link correctly), Rapid Fire arena, Trophy Room, Store, Battles still work.

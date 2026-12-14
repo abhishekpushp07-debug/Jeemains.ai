@@ -1,0 +1,56 @@
+# Phase 14 journeys
+
+- **JRN-130**
+  - steps: Signed in, finish a 30-card Solo Sprint with 12 correct, 3 wrong, rest skipped.
+  - expected: Reward panel shows "What a run!" (12/15 answered = 80%), XP 145 (120 + 25 accuracy bonus), COINS CREDITED 24, DAY STREAK 1, "Level N" bar with "X XP to Level N+1", "Current balance {coins} Coins". Numbers count up.
+- **JRN-131**
+  - steps: Finish a round with ≥ 10 answered and ≥ 80% accuracy; then a perfect 30/30 round (via API if needed).
+  - expected: Title "What a run!"; +25 accuracy bonus; the perfect round adds +50 XP and +30 coins; the cheer squad plays with "CONGRATULATIONS!".
+- **JRN-132**
+  - steps: Through the API, complete the same round 5 times in parallel, then an all-skip round.
+  - expected: Balance changes once only. The all-skip round pays nothing and shows "Answer at least one card to earn XP, coins and keep your streak alive."; streak unchanged.
+- **JRN-133**
+  - steps: Get 3, then 5 correct in a row in a fresh sprint, then a wrong one, then 3 in a row again.
+  - expected: Streak chip counts "n/next"; red diamond at 3, blue at 5 (Phoenix flies with sparks each time, next card not blocked); a wrong card resets; a second red at the next 3. Result "DIAMONDS WON" shows red ×2, blue ×1 and "Longest Phoenix streak: 5". Combo meter shows "x3 streak!" … while the run lasts.
+- **JRN-134**
+  - steps: Finish a weak or repeat round with 6 in a row; finish a fresh round with no 3 in a row.
+  - expected: Weak/repeat: no diamonds. Fresh: "No diamonds this time. 3 correct in a row lights the Red diamond."
+- **JRN-135**
+  - steps: With frozen clock: play on day D, D+1, skip D+2, play D+3 with 0 freezes; another account with 1 freeze and a 1-day gap; boundary at 23:59 and 00:01 IST.
+  - expected: Streak 1 → 2 → resets to 1; with freeze it goes +1 and freezes drop to 0; IST calendar day decides. Display shows 0 when last play is older than yesterday; best streak kept. Badges "On Fire" at 3 days.
+- **JRN-136**
+  - steps: Earn enough XP to cross 100 XP.
+  - expected: "LEVEL UP!" / "You reached Level 2" / "Tap to continue" appears, closes by itself after about 2.6 s; cheer squad plays.
+- **JRN-137**
+  - steps: Finish your first ever sprint.
+  - expected: "New badge · First Sprint" appears in the reward panel.
+- **JRN-138**
+  - steps: Miss cards in 3+ subtopics at least twice each, then tap "Weak Topic Sprint" and start.
+  - expected: Card reads "ONLY YOUR MISSES", "Weak Topic Sprint", "{N} subtopics · {n} cards · 20 s" with 2 names "+K more"; cards come only from those subtopics, no repeats. With no misses: "No weak subtopics yet" and the explaining line; the button shows "SOON" disabled.
+- **JRN-139**
+  - steps: Open "Revision cards", pick a chapter, play it.
+  - expected: "{N} cards to recover · {M} chapters"; the round has at most 30 of that chapter's missed cards; label "Weak chapter revision". Empty account shows "Nothing to recover right now".
+- **JRN-140**
+  - steps: Tap "PLAY PRACTICE RIVAL", play properly (≥ 5 correct) to the end.
+  - expected: A rival with name and avatar under "Your rival" · "Practice rival"; its score rises over time; it never passes you once you have ≥ 5 and it would catch up (ends 1–3 behind). Result "VICTORY", +60 XP and +50 coins win bonus; Battles lists the match.
+- **JRN-141**
+  - steps: Start a practice rival match and leave mid-way; another where you answer < 5 correct.
+  - expected: Leaving records a loss with no diamonds. With < 5 correct the result is "GOOD FIGHT" or "IT'S A TIE", no win bonus.
+- **JRN-142**
+  - steps: Finish a sprint offline, open the result, go online, reopen it, resend the round 3 times.
+  - expected: Offline: "Rewards are not confirmed yet. Reopen this result to check."; after sync the reward shows and the balance changed exactly once.
+- **JRN-143**
+  - steps: As a guest, earn XP, coins and a diamond, then create an account.
+  - expected: The account shows the same XP, coins, diamonds and streak; doing the merge again adds nothing.
+- **JRN-144**
+  - steps: Turn on Reduce Motion (or Smooth Mode) and mute sound, then trigger a diamond, a level-up and a "What a run!".
+  - expected: Still versions only (no Phoenix flight, no dancing, no confetti), no sounds; with motion and sound on, the cheer squad dances to an 8-count, a soft crowd cheer plays, and a tap closes it.
+- **JRN-145**
+  - steps: Look at the cheer squad, Phoenix flight, combo meter, reward panel and level-up in both themes at 390×844 and 340×720.
+  - expected: Cheerleaders are our own stylised illustrations in modest, fully clothed cheer uniforms with skirts and pom-poms, never real people, never sexualised; the whole effect is elegant and fits the glass look; no cut or overlapping text.
+- **JRN-146**
+  - steps: Open the Laws of Motion card "Normal force on block on incline".
+  - expected: The formula line "N = mg cosθ" is hidden until you answer, then shown. Cards whose formula does not reveal the answer still show it before answering.
+- **JRN-147**
+  - steps: Light regression: Home, Stories rings, a subject deck, PIN sign-in, a Phase 13 Solo Sprint, Battles.
+  - expected: All still work as in Phases 1–4 and 13.

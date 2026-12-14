@@ -1,0 +1,48 @@
+# Phase 13 journeys
+
+- **JRN-115**
+  - steps: Tap the Phoenix "Quiz".
+  - expected: The arena opens in Home's theme with its own bar: "Home", "Trophy", the raised "Arena", "Gang", "Store". "Trophy", "Gang" and "Store" show "Jald aa raha hai". "Home" goes back to the app's Home.
+  - superseded: [JRN-26]
+- **JRN-116**
+  - steps: On JEE, tap "Quick Play".
+  - expected: The picker has the tabs "ALL PCM", "English" and "Logical Reasoning". Chapters are listed Class 11 first, then Class 12, under headings, and whole subjects can be picked.
+- **JRN-117**
+  - steps: On NEET, tap "Quick Play".
+  - expected: An "ALL PCB" tab with Physics, Chemistry and Biology (Botany and Zoology headings), Class 11 then Class 12.
+- **JRN-118**
+  - steps: Pick Physics "Laws of Motion" and start a 30-card Solo Sprint.
+  - expected: The tile reads "30 cards · 20 s". The first card appears quickly with its prompt, 4 options, formula where present, and a 20 s ring.
+- **JRN-119**
+  - steps: Answer one right and one wrong, let one time out, skip one.
+  - expected: Right → it's marked correct and moves on after about 1 s. Wrong → the right option is shown and it moves on after about 2.4 s. Timeout → recorded "timed out" and the right option shown. Skip → next card. Sounds and haptics match.
+- **JRN-120**
+  - steps: Tap "Finish & see summary" after 12 cards.
+  - expected: The result shows the right title, "JEE · Solo Sprint", "SESSION SCORE" and the accuracy line, Correct, Incorrect, Skipped and Timed out (the unanswered cards count as skipped), "Worth revising (from this session)", and the 4 buttons.
+- **JRN-121**
+  - steps: Tap "Review N missed cards", then "Repeat missed as a fresh session".
+  - expected: Each missed card shows your choice, the right answer and the explanation. The repeat sprint has exactly the missed cards.
+- **JRN-122**
+  - steps: Through the API, complete a sprint with tampered results (wrong "correct" claims, unknown ids, duplicates, ms 999999), then complete it again.
+  - expected: The server scores from its own key, drops the bad ids, caps ms at 21000. The second completion changes nothing.
+- **JRN-123**
+  - steps: Play 3 sprints on the same chapter.
+  - expected: No prompt repeats within a sprint. Cards from recent sprints come only after unseen ones.
+- **JRN-124**
+  - steps: Load the bank once, go offline, start a sprint, finish it, come back online. Send the same round 3 times.
+  - expected: It plays offline, and the result shows "Internet chala gaya, par aapke answers phone par rakhe hain…". Back online, it syncs once and appears in Battles once.
+- **JRN-125**
+  - steps: Open Battles after 2 sprints and tap the newest row.
+  - expected: Newest first. Rows show score / total, "Solo Sprint · Laws of Motion" (or "Mixed") and the day. The tap opens that sprint's review.
+- **JRN-126**
+  - steps: On the Physics → Laws of Motion chapter page, tap "Rapid Fire this chapter".
+  - expected: A Solo Sprint on that chapter starts.
+- **JRN-127**
+  - steps: As a guest, finish a sprint. Tap "Not now", play 3 more sprints, then a 4th. Then create an account.
+  - expected: "Save your progress" appears after the first sprint. It's skipped for the next 3 and appears again after the 4th. After sign-up, the guest's sprints are in the account's Battles once.
+- **JRN-128**
+  - steps: Pick a scope with no cards (if any exists, or use the API).
+  - expected: "Is chapter mein abhi cards nahi hain", and the picker stays open.
+- **JRN-129**
+  - steps: Open the arena, picker, card, result, review and Battles at 390×844 and 340×720 in both themes.
+  - expected: Nothing is cut or overlapping. The look is elegant, with tasteful jewel accents, as refined as Home, never loud. A light regression of Phases 1–4 still passes.

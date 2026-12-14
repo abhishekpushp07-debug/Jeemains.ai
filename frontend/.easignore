@@ -1,0 +1,35 @@
+node_modules/
+# Also mirrored at the repository root for EAS Git/monorepo archives.
+.git/
+.expo/
+.metro-cache/
+.cache/
+dist/
+web-build/
+android/.gradle/
+android/build/
+android/app/build/
+# .env stays in the upload: the build service writes the live server address into it (public EXPO_PUBLIC_* values).
+**/*.pem
+**/*.key
+**/*.jks
+**/*.keystore
+**/*.p8
+**/*.p12
+**/*.mobileprovision
+**/*token.json*
+**/*credentials.json*
+.credentials
+credentials.json
+**/credentials.json
+memory/
+reference/
+backend/
+plan/
+tests/
+test_reports/
+**/*.test.ts
+**/*.test.tsx
+*.log
+public/**/*.zip
+**/jeelive_handoff.zip

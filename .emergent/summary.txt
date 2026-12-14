@@ -1,0 +1,206 @@
+<analysis>### original_problem_statement
+The user wants to build **Wit Cards**, an independent, premium JEE/NEET mobile study app based on JEELIVE mechanics but with its own FastAPI/Mongo backend, data, and branding. 
+**PRODUCT REQUIREMENTS:**
+- Preserve JEELIVE reference code strictly as reference. 
+- Fast, premium Water Glass and Liquid Glass design systems (elegant, lucent, soft glassy aesthetic). 
+- Completely guest-first access (users can access all features offline and online without an account; progress merges exactly once upon sign up).
+- **Colleges Feature:** 400 total colleges (200 JEE, 200 NEET) shown in an Instagram-like horizontal stories format. 
+- **CRITICAL NEW RULE:** Generating college content must cost **NO MORE THAN /bin/bash.50 per college**. **NO AI TEXT WRITING**. Use strictly free, parsed, official facts (NIRF, MCC, JoSAA, Wikidata) laid out via code templates.
+
+**User's preferred language**: English mixed with Hindi (Hinglish). INSTRUCT the next agent to respond in English primarily, but fully understand and gracefully accommodate Hinglish terminology used by the user.
+
+### what currently exists? 
+A highly functional, independent mobile app ( Expo React Native) and backend ( FastAPI). Fully operational features include Rapid Fire, Rank Tools, Chapter Stories, Guest-first flows with exactly-once merging, offline sync, and a Water Glass polished UI across plain screens. A brand-new  viewer engine exists (Phase 40/41) supporting 12 horizontal tabs, Reanimated 60s timers, offline sync, and deep lazy-loading. Backend research CLI tools (Phase 42) successfully scrape NIRF, Wikidata, MCC, and Commons for 100% free fact gathering.
+
+### Last working item
+- **Last item agent was working**: Phase 42c (Data system & top-200 lists). Finalizing the top 200 engineering and medical lists, building the pocket runner (), implementing fast search, and creating a shared exam updates feed. Creating the  file.
+- **Status**: COMPLETED
+- **Agent Testing Done**: Y
+- **Which testing method agent to use**: backend testing agent / e2e_tester (already done for this phase).
+- **User Testing Done**: N
+
+### All Pending/In progress Issue list
+- **Issue 1: Match 44 Uncertain Engineering Colleges**
+  - **Next debug checklist**: Check  and the generated lists. 44 colleges matched our existing base loosely and are flagged needs match. 
+  - **Why fix this issue**: To avoid creating duplicate colleges (e.g., NIT Tiruchirappalli vs. NIT Trichy) when running the pocket runner.
+  - **Status**: PENDING / NOT STARTED (Priority P1)
+  - **Is recurring issue?**: N
+  - **Should Test**: backend
+
+- **Issue 2: Photo Picker Variety**
+  - **Next debug checklist**: . Currently, the automated Commons picker might fetch 3 photos of the exact same building (e.g., IITM Research Park instead of diverse campus shots).
+  - **Why fix this issue**: To ensure the college covers and campus life stories look diverse and appealing.
+  - **Status**: PENDING (Priority P2)
+  - **Is recurring issue?**: N
+
+### In progress Task List
+*(No tasks actively in progress. The previous builder paused at a clean boundary after finishing Phase 42c and creating  for the fork).*
+
+### Upcoming and Future Tasks
+*(Refer to  and )*
+- **Phase 43 (P0):** Free-facts engine execution + 5-college pilot (Must include IIT Bombay & AIIMS New Delhi). Speed test on a real phone and live-app data path validation.
+- **Phase 38a/b/c (P1):** Liquid Glass everywhere. Reconciling the user's uploaded visual references into a liquid lens toggle (sun/moon) and spreading the shiny liquid aesthetic to cards, buttons, and pop-ups.
+- **Phases 44–47 (P1):** Engineering colleges 1–100 (one college per pocket, automated background runs).
+- **Phases 48–51 (P1):** Medical colleges 1–100.
+- **Phases 52–55 (P1):** Engineering colleges 101–200.
+- **Phases 56–59 (P1):** Medical colleges 101–200.
+- **Launch Essentials (P2):** Privacy policy, terms, store listing, Android APK build, removing unused microphone permissions, final security check.
+- **Mission Tab & Owner Control Room (P2):** Build out the private admin page.
+- **College Story Share Card (P3):** Add functionality to share IIT Bombay in 60 seconds externally.**Phase 42 is complete, and an independent test passed all 14 checks. Now is a good time to fork.**
+
+
+
+What Phase 42 delivered:
+
+- **The exact top-200 lists**, engineering and medical, with a source for every entry. 44 engineering entries that look like colleges we already have are marked needs a check, so they're never duplicated.
+
+- **The one-college workflow, with no AI:** every fact comes from NIRF, open data, our Rank data, MCC or free photos. In a trial on 10 colleges, all 141 facts had a source, and the slowest college took 15 seconds. **AI cost: /bin/bash.**
+
+- **Automatic layout check:** confirms every tab fits the screen, and stores no pictures.
+
+- **Official exam links:** JoSAA, CSAB, JEE Advanced, JEE Main, WBJEE, NEET and MCC.
+
+- **Search and scrolling:** fast search with short names, and smooth scrolling through 400+ colleges.
+
+- **NIRF 2026:** one command will update the rankings when it comes out.
+
+- **Backup:** all college data with every version.
+
+- **Your live app** is untouched and works exactly as before.
+
+
+
+Two decisions I made:
+
+- **NEET closing ranks for disabled (PwD) candidates** will show as their own rows, the way MCC publishes them. Otherwise one PwD admission made AIIMS Delhi's OBC closing rank look like 31,622 instead of about 206.
+
+- **Photos:** the picker will choose a variety of campus places. For IIT Madras it first picked 3 photos of the nearby Research Park.
+
+
+
+**To fork now:**
+
+1. In this chat, click **+** → **Fork this chat** → **Take summary to new chat** → **Start forking**.
+
+2. Send this as your first message in the new chat:
+
+
+
+> Read /app/memory/product/HANDOFF.md first and continue from there with Phase 43 (free-facts engine + 5-college pilot). Do not stop. Follow the golden rules.
+
+
+
+The handover file has everything: your rules, all decisions, what's done and the exact next steps.1.use the world leanest context and spec already added in github 2. Quality and beinginexpensive goes hand in hand. Do not let go for another.3. Give your best follow.the golden rules.trust you. You are my CTO. You have to take all the decisions. Do not ask me these things. Do not stop the work in disguise of asking me. Take all the decisions yourself. I know you will take the right decision. You are brilliant. You have a great mind. I have given you full authority over the platform. Build me the perfect platform. Always follow the golden rules. Just do not stop. Keep working in pockets and phases. Give your best. Always work in small and perfect pockets. Work in a way such that editing or working in a packet will not effect or disturb another packsts. Do not rush. Give your best. Be very, very sensitive to what we have already built. We have done great work. We are at the last phase of our application platform, so be very, very sensitive. Remember, we are building the world's lightest, most efficient, more importantly, most powerful, ultra-capable platform for my needs, and that must be perfect. Always follow the diamond rules.
+
+### Completed work in this session
+- Phase 36a, 36a2, 36b: Home Story rings (IG gradient), Target Marks (glossy orange), Diamond (12s flat spin). (DONE)
+- Phase 36c: Water glass UI on all plain screens (Auth, Chooser, Bottom sheets, Empty states, Loaders). (DONE)
+- Phase 37a, 37b, 37c: Guest-first access, exact-once merging, offline syncing, rate-limited gentle sign-in invitations. (DONE)
+- Phase 39a, 39b: College v2 format, backend pipeline, cover integrations. (DONE)
+- Phase 40: New College Story system (horizontal tabs, 60s Reanimated timer, no ScrollViews). (DONE)
+- Phase 41: Tab designs for 12 sections (Campus, Fees, Rank, Placements, etc.) guaranteeing single-screen fit. (DONE)
+- Phase 42a: College v3 format, checker limits, lazy loading sections (), rollback capability. (DONE)
+- Phase 42b: Python Research CLI tools (NIRF, Wikidata, Commons, Rank, MCC, Links) configured to 1 req/sec. (DONE)
+- Phase 42c: Top 200 lists generation, virtualized Home scrolling, fast search, QA script, background pocket runner. (DONE)
+
+### Earlier issues found/mentioned but not fixed
+- **Issue 1: Automated Link Checker Blocked by Official Sites**
+  - **Debug checklist**: , , and  block the automated crawler with a 403. 
+  - **Why to solve this issue**: Prevents automatic validation of highly critical exam links.
+  - **Should Test**: backend
+  - **Is recurring issue?**: Y (Requires manual confirmation or a proxy/header bypass strategy).
+- **Issue 2: Header z-order on native Expo Go**
+  - **Debug checklist**: Header z-order was raised to  to fix a web bug where tabs covered it. This hasn't been visually verified on a native mobile build.
+  - **Why to solve this issue**: To ensure Android/iOS users don't see overlapping UI glitches in the college viewer.
+  - **Should Test**: frontend (manual check on device).
+
+### Known issue recurrence from previous fork
+- **Issue recurrence in previous fork**: Mixing dev dependencies with runtime , missing EAS web build script / , and breaking symlinks for . 
+- **Recurrence count**: 1
+- **Status**: RESOLVED (but keep in mind during any future deployments/build scripts).
+
+### Code Architecture
+- : React Native Expo codebase (Web and Mobile).
+  - : Highly optimized, Reanimated-driven horizontal story viewer.
+  - : Core Glassmorphism UI components.
+- : FastAPI application.
+  - : College pipelines, v3 checkers, lazy-load endpoints, CLI importer tools.
+  - : Web scraping scripts (NIRF, MCC, Wikidata).
+- : Core PM docs, phase requirements, reports, and strictly tracked plans.
+
+### Key Technical Concepts
+- **FARM Stack**: FastAPI, React Native (Expo), MongoDB.
+- **Water Glass / Liquid Glass**: Design system relying on  and CSS tricks (translucent borders, pearl sheens, gloss sweeps) instead of heavy WebGL.
+- **Zero-AI Content Pipeline**: Highly regulated background job system that scrapes facts, applies strict length checkers (), and serves them via templates, explicitly avoiding LLM text generation to save costs.
+- **Exactly-Once Merging**: Guest progress (offline/online) perfectly syncs to authenticated user profiles without duplicating items.
+
+### key DB schema
+- :  
+- : 
+
+### changes in tech stack
+- None in this session.
+
+### All files of reference
+-  (CRITICAL: Primary directive for next agent).
+- 
+-  (Contains new /bin/bash.50 budget & No AI rules).
+-  (Data mapping layer).
+-  (UI Templates).
+-  (V3 validation).
+-  (Top 200 list generation).
+
+### Areas that need refactoring
+- **Photo Picker Tool**:  needs better heuristics to ensure varied campus shots instead of identical architectural angles. 
+
+### key api endpoints
+-  (Fetches lightweight cover).
+-  (Fetches specific story tabs dynamically).
+-  (Fetches shared exam feed).
+
+### Critical Info for New Agent
+- **READ  FIRST.**
+- **STRICT FINANCIAL/AI DIRECTIVE**: The user absolutely forbade the use of AI LLMs for generating/writing text for colleges. You MUST use the free-facts engine (parsing NIRF, Wikidata, MCC) exclusively. The absolute maximum spend per college is /bin/bash.50. 
+- **Content formatting**: PwD (Disabled) closing ranks for NEET must be listed as separate rows, based on the actual allotted seats from MCC, not merged.
+- **Workflow**: Do NOT stop to ask permission for every step. Execute the work in isolated background pockets (25 colleges at a time). 
+- **Testing**: Test E2E every 25 colleges, not after every single college, to save credits.
+- **No Preview URL references**: Use standard variables to launch/test preview instances dynamically.
+
+### documents and test reports created in this job
+- 
+- 
+-  through 
+
+### Last 10 User Messages and any pending HUMAN messages
+1. *User*: Asked for the % of work done and work left. (Assistant explained 71% of college engine done, 0/400 real colleges built).
+2. *User*: Out of colleges content how many done .? (Assistant replied 0/400).
+3. *User*: Cost of doing 1 college ? (Assistant explained credit token logic via support).
+4. *User*: First make a deep plan to make these contetn generation inexpensive. Dont rush (Assistant provided prompt via  for rules).
+5. *User*: Answered  questionnaire. Decided: ONLY free relatable content. Link to website instead of scraping 30 pages. NO AI writing at all. No checking loop. Background 25-college batches. Cap of /bin/bash.50 per college. Wants to fork because context is high.
+6. *Assistant*: Provided instructions on how to fork, drafted , and asked the user to wait until the current background task completed.
+7. *Agent (mobile_dev)*: Completed Phase 42c and reported results.
+8. *Assistant*: Informed user Phase 42c is complete, independent test passed 14/14 checks, and explicitly gave the green light to fork now with the instruction to read .
+
+*Pending Human Messages*: None. User will start the new fork with the instruction to read  and start Phase 43.
+
+### Project Health Check
+- **Broken**: None. E2E tests are perfectly green (Iteration 53).
+- **Mocked**: , , ,  are mocked college data currently inserted into the DB for UI fit-testing. They need to be removed safely using the  commands before pushing to prod.
+
+### 3rd Party Integrations
+- OpenAI GPT/Claude (Emergent LLM Key) — Explicitly barred from college content generation going forward.
+- MongoDB (Database)
+- Cloudflare (Injected on preview web endpoints, safe to ignore).
+
+### Testing status
+- **Testing agent used after significant changes**: YES (Extensively utilized across all phases 36-42).
+- **Troubleshoot agent used after agent stuck in loop**: NO
+- **Test files created**:  to , plus numerous backend test files (, etc.).
+- **Known regressions**: None active.
+
+### Credentials to test flow
+See  (Contains instructions for Guest IDs, auth tokens, and CLI test-data import/export commands).
+
+### What agent forgot to execute
+- The builder did not address the  engineering colleges before wrapping up Phase 42c. This must be resolved before executing the automated pocket runner. 
+- Builder noted that the First tap latency test script () still forcefully asserts , which it occasionally breaches on web emulators. This absolute gate was deferred to Phase 43 (real device testing).</analysis>

@@ -1,0 +1,35 @@
+# Phase 21 journeys
+
+- **JRN-230**
+  - steps: Open the arena's Trophy tab.
+  - expected: "Trophy Room" with "Ranks / Rewards / My matches" (no "Jald aa raha hai"); Ranks has "All India / Friends / Gang War"; a guest sees All India only.
+- **JRN-231**
+  - steps: On Ranks → All India.
+  - expected: "Your rank #N" with "{xp} XP · Level {n}", up to 100 rows with medals, names, crowns, "Level · wins" and XP, only your exam's players; footer "Ranked by Rapid Fire practice XP. Not exam ranks.". Tapping a row opens that profile.
+- **JRN-232**
+  - steps: On Ranks → Friends with 3 friends who played this week.
+  - expected: "FRIENDS LEAGUE · {week}", "Race your friends", "Resets in {d}h · top 3 win 150 / 100 / 50 coins", table by weekly XP then wins, "This week" / "All time"; a student with no friends sees "Your league is just you for now…" and "Add friends".
+- **JRN-233**
+  - steps: With the QA clock, move to next Monday 00:00 IST; the 1st-place student opens Friends and collects; collects again; a 4th-place student and a student in a 2-player circle try to collect.
+  - expected: "LAST WEEK'S PODIUM", "COLLECT 150 COINS", "You finished 1st!", then "Prize collected ✓" / "+150 coins added!" with confetti, paid once; again: "You already collected this prize."; others: "No prize this time. Finish in the top 3 of a league with at least 3 active players."; weekly XP restarts at 0.
+- **JRN-234**
+  - steps: On Ranks → Gang War after playing a Gang War.
+  - expected: "GANG WAR · TOP 100" / "Gang War legends", "You: #{rank} · {score} points in {n} wars", rows "{score} pts" / "{matches} wars · {wins} won", bots excluded; a student with no wars sees "Fight a Gang War to get on this board".
+- **JRN-235**
+  - steps: Open Rewards.
+  - expected: In order: streak card, Diamond Rush, Daily quests with Claim, Diamond Vault, Trophy Cabinet, Trophies (10 badges, 3 per row, earned gold, locked dimmed). Diamond Rush and quests no longer sit on the arena home and still pay once.
+- **JRN-236**
+  - steps: Open My matches → Matches, then Solo sprints; tap a row.
+  - expected: Rows with "WON / TIE / LOST" or a place; empty copies "No matches yet. Hit PLAY in the Arena!" / "No sprints yet. Try a Solo Sprint."; a row opens its review.
+- **JRN-237**
+  - steps: After a Cup Night where real players won (QA clock), open the arena home before the next doors open; then during the doors-open window.
+  - expected: "CHAMPIONS WALL · CUP NIGHT", "Last night's champions" with count, a spotlight on the champion with most crowns, up to 12 cards, footer with next Cup Night time; "Cheer" plays the champion's cheer squad; during doors-open the wall is hidden; a blocked player never appears.
+- **JRN-238**
+  - steps: On a crown celebration and in the Trophy Cabinet, tap "Share on WhatsApp".
+  - expected: 4:5 card "WIT CARDS · RAPID FIRE", "CUP CHAMPION", "FIRST CROWN · SILVER" (or GOLD / CROWN #n / n CUPS WON), cup line, "Think you're faster? Beat me!", Friend Code; caption names Wit Cards, never JEELIVE; if sharing fails: "Sharing could not open. Try again, or send the message only.".
+- **JRN-239**
+  - steps: Open your profile; equip an arena theme in the Store and switch to the Arena tab.
+  - expected: Profile line reads "{title} · Level N"; the arena tint changes at once.
+- **JRN-240**
+  - steps: View every Trophy Room segment, the Champions Wall, podium and crown share at 390×844 and 340×720 in both themes.
+  - expected: Nothing cut or overlapping; refined glass look. Light regression: Store, Solo Sprint, Quick Match, cups, All India Rapid, gangs, Battles, Home still work.

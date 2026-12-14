@@ -1,0 +1,21 @@
+{
+  "_doc": "Phase 42c (REQ-1030): the shared exam Updates feed, per stream. Official links only (gov.in, nic.in, ac.in, edu.in, nta.ac.in), each item with the official page it was found on (source) and the day it was checked. A date is given only when the official page itself states it. Shown under a college's own notices in its Updates section (GET /api/colleges/{id}/section/updates, field 'shared') and served alone by GET /api/colleges/updates?stream=. Re-check: python -m features.colleges.updates_feed check. Hosts that turn automated checks away (jeemain.nta.nic.in, neet.nta.nic.in, mcc.nic.in: HTTP 403) are official sites checked by hand.",
+  "engineering": {
+    "title": "Exam updates",
+    "items": [
+      {"icon": "bell", "label": "JoSAA Schedule 2026", "chip": "JoSAA", "url": "https://josaa.nic.in/document/josaa-schedule-2026/", "source": "https://josaa.nic.in/", "checked_on": "2026-12-14"},
+      {"icon": "bell", "label": "Round 5 Seat Allocation Result for JoSAA 2026 has been announced", "chip": "JoSAA", "url": "https://josaa.nic.in/round-5-seat-allocation-result-for-josaa-2026-has-been-announced/", "source": "https://josaa.nic.in/", "checked_on": "2026-12-14"},
+      {"icon": "bell", "label": "CSAB Public Notice", "chip": "CSAB", "date": "2026-09-08", "url": "https://cdnbbsr.s3waas.gov.in/s305a70454516ecd9194c293b0e415777f/uploads/2026/09/202609082124723834.pdf", "source": "https://csab.nic.in/", "checked_on": "2026-12-14"},
+      {"icon": "globe", "label": "JEE (Advanced) 2027: official website", "chip": "JEE Advanced", "url": "https://jeeadv.ac.in/", "source": "https://jeeadv.ac.in/", "checked_on": "2026-12-14"},
+      {"icon": "globe", "label": "JEE Main: NTA official website", "chip": "JEE Main", "url": "https://jeemain.nta.nic.in/", "source": "https://jeemain.nta.nic.in/", "checked_on": "2026-12-14"},
+      {"icon": "globe", "label": "WBJEE Board: official website", "chip": "WBJEE", "url": "https://wbjeeb.nic.in/", "source": "https://wbjeeb.nic.in/", "checked_on": "2026-12-14"}
+    ]
+  },
+  "medical": {
+    "title": "Exam updates",
+    "items": [
+      {"icon": "globe", "label": "NEET (UG): NTA official website", "chip": "NEET UG", "url": "https://neet.nta.nic.in/", "source": "https://neet.nta.nic.in/", "checked_on": "2026-12-14"},
+      {"icon": "globe", "label": "MCC UG Medical Counselling: official website", "chip": "MCC", "url": "https://mcc.nic.in/ug-medical-counselling/", "source": "https://mcc.nic.in/ug-medical-counselling/", "checked_on": "2026-12-14"}
+    ]
+  }
+}

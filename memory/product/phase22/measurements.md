@@ -1,0 +1,14 @@
+# Phase 22 measurements (Dec 11 2026)
+- **Q-140 Rank accuracy: 0 differences.** `backend/tests/test_phase22_accuracy.py` covers:
+  - 1,000 random inputs: marks −75..300 with 3 papers, 5 categories and PwD; percentiles; ranks with or without percentile and marks.
+  - Each result is compared field by field (percentile, CRL lo/hi, category and PwD rank, summary, spread, notes) against the reference rank_predictor.py and rank_tools.py, imported in the test only.
+  - The 50-line chart, the category conversions, `_k` and the notes also match.
+  - The reference's own checks hold: 99.9→1,537; 99→15,282; 90→1,47,301; 80→2,96,056; 187 marks on a Normal paper → 11,480 (range 10,980–11,980).
+  - Our data file has the same checksum as the reference copy.
+- **Q-141 Speed:** from "Predict rank" to the card shown, median of 20 in the browser: **142 ms** (plan 250, must 800).
+- **Q-142 Details sync: 0 lost.** `tests/test_phase22_details.py` runs 10 scripted cases: guest save, guest→account merge on sign-up, sign-out and sign-in, a second phone's newer save, an older offline copy ignored, a removal that an older copy can't undo, a merge into an account that already has newer details, a merge into an empty account, 10 racing saves, and validation.
+- **Q-143 Theme inversion: 0.**
+  - A light Home gives a dark Rank and a dark Home gives a light Rank, in the same render, with no flash.
+  - Screenshots `rank_*_home-light_*` and `rank_*_home-dark_*` show both cases.
+  - Testing iteration 37 found and fixed a web-only bug where the Rank screen showed behind other tabs.
+- **Q-144 Layout: 0 after fixes.** At 340 px the paper rows now stack the label over the numbers, and tile titles may wrap to 2 lines. Screenshots in shots/ cover 390×844 and 340×720 in both themes.

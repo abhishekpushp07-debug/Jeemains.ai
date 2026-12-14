@@ -1,0 +1,26 @@
+# Phase 28 journeys
+
+- **JRN-330**
+  - steps: With Meri details saved (rank 15,000 CRL, OBC-NCL, Female, Rajasthan), tap CUT OFF.
+  - expected: JEELIVE's Cut off tool opens prefilled and lists reachable colleges / branches with JEELIVE's grouping, quotas and gender pools; numbers equal JEELIVE's for the same inputs; matches `rank_cutoff_340.jpg` style.
+- **JRN-331**
+  - steps: Change category, gender, quota and round inside Cut off.
+  - expected: Results update as in JEELIVE; the saved details stay unchanged.
+- **JRN-332**
+  - steps: Tap COLLEGE WORLD; search "NIT Trichy"; open it.
+  - expected: JEELIVE's search and college sheet: branches, closing ranks by round, seats, notes; matches `rank_college_340.jpg` style.
+- **JRN-333**
+  - steps: Open Rounds and the Seat list for a college / branch.
+  - expected: JEELIVE's rounds view and seat list with the same numbers as JEELIVE's backend.
+- **JRN-334**
+  - steps: From a Rank World result tap "Is score se colleges dekho".
+  - expected: Opens the college / cut-off view prefilled with that result.
+- **JRN-335**
+  - steps: Use shortlist and PDF / share where JEELIVE offers them.
+  - expected: They work with Wit Cards branding and estimate wording; no JEELIVE text.
+- **JRN-336**
+  - steps: Tap TARGET MARKS, COLLEGE COMPARE, DREAM COLLEGE.
+  - expected: Still "Jald aa raha hai" with "Rank World kholo".
+- **JRN-337**
+  - steps: View all new screens at 390×844 and 340×720; run the backend suite alone; open Home, Rapid Fire, Me.
+  - expected: Nothing cut; Rank World / chart / details unchanged; everything outside Rank unchanged; tests pass, including the 500-input accuracy test.

@@ -1,0 +1,128 @@
+# Wit Cards: PRD (living)
+
+Source of truth: `/app/memory/product/` (overview.md, phase1/requirement.md, phase1/journeys.md). The old app's history is in `/app/jeelive_reference/memory/` and is not this app's spec.
+
+## Problem
+Wit Cards is an ultra-light, elegant phone app for JEE and NEET with three features: Rank, Rapid Fire (the "Quiz" tab) and Stories. It runs on its own server and database, makes no runtime calls to the old app, has a frosted and glossy glass look (dark smoked and light pearl), and is near-monochrome. The plan has 30 phases (see overview.md).
+
+## Architecture
+- **Frontend:** Expo SDK 58 with expo-router, in `/app/frontend`. Tabs (Home, Rank, Phoenix Quiz, Battles, Mission), plus the chooser, Me, /subject/[id] and /colleges. One module per pocket under `src/`.
+- **Backend:** FastAPI in `/app/backend`. `core/` plus `features/<name>/` (router, models, service), with every route under `/api`. MongoDB `home_config`.
+- **Old app:** a read-only copy in `/app/jeelive_reference/`. It is never bundled or served.
+
+## Personas
+- Guest student (JEE or NEET)
+- Signed-in student (Phase 3)
+- Owner
+
+## Done
+- **2026-12-10, Phase 1 Revision 3:** traced Phoenix in a 68 pt glossy bubble; traced warrior icon for Battles; luminous drifting backdrop and lucid glass; pink (light) / crimson (dark) whisper on the 2×2 tiles; Rank cards (Cut off, Rank World, Target marks) below the grid opening /rank?tool=…; Home scrolls. Shots are in `phase1/shots/r3/`.
+- **2026-12-10, Phase 1 Revision 2:** the old app's placement: 5-place bar with the Phoenix "Quiz", Home = header + greeting + Stories + Explore 2×2 grid, subject and Colleges pages, Battles, Mission, and Me as a screen. Shots are in `phase1/shots/r2/`.
+- **2026-12-10, Phase 1 (foundation + Home look):**
+  - moved the old app into the reference folder, with nothing deleted
+  - lean app and server
+  - two glass themes and design tokens
+  - glass kit, line icons, backgrounds, Geist type, motion with Reduce Motion and the Smooth Mode base
+  - SVG logo and wordmark
+  - exam chooser and exam switch
+  - Home: greeting, soon Stories row, Rapid Fire and Rank cards
+  - glass tab bar, soon tabs, Me (Look and Exam)
+  - offline fallback, 340-wide fit, no-old-app guard
+  - owner screenshots
+  - full details in `phase1/report.md`
+
+## Revision 4 (Dec 2026)
+- Phoenix key inverted per theme; wings flap and rim arc turns. Pauses under reduced motion, Smooth Mode, background, or a covered bar.
+- Instagram-style gradient story boundaries that turn slowly.
+- Royal red text in dark (large #F2445C ≥3:1, small #FF889D ≥4.5:1), royal blue text in light (#2341B0); no pure black or white text. WCAG large/small split: min 3.07 large / 4.83 small in dark, 6.55 / 4.91 in light.
+- Tester iterations 6–7 passed. Screenshots are in `shots/r4/`.
+
+## Gate
+**The owner must pass Home (JRN-47) before any other screen's UI goes ahead.** Screenshots are in `/app/memory/product/phase1/shots/`.
+
+## Backlog
+- **P0:** owner pass on Home. Then Phase 2: copy content (JEE and NEET cards, chapter lists, Rank files) from the reference into our own database, with checksums.
+- **P1:** Phase 3 (phone + PIN accounts, guest merge, sign-in pop-up). Phase 4 (Rapid Fire arena and Solo Sprint).
+- **P2:** Phases 5–30, per overview.md.
+
+## Phase 2 (10 Dec 2026): content copy + syllabus backbone + Stories row
+- 23,761 Rapid Fire cards copied unchanged into Mongo (`content_cards`), idempotent (`python -m content_build.copy_content`). 100% linked to backbone chapters; 0 brand mentions.
+- REQ-117b: JEE Physics/Chemistry cards are shared to NEET (NEET serves 13,126 = 3,342 own + 9,784 shared). The 4,261 duplicate NEET questions are stored but not served.
+- Rank files (identical sha256), Rapid Fire tables and art are copied.
+- Syllabus backbone (NTA JEE Main 2027, NMC NEET UG 2026, NCERT rationalised): JEE 75 chapters, NEET 82 (Botany/Zoology), with stable ids and 1,005 subtopics.
+- `/api/content/syllabus`, `/chapters/{id}` and `/report`: ETag/304, gzip, p95 ≤ 193 ms, syllabus ≤ 19 KB gzipped.
+- Stories row: JEE 6 / NEET 8 subject-and-class rings, scrolling sideways. Tester iteration 8 passed.
+- Next: Phase 3 (accounts, guest mode, sign-in pop-up). AI content waits until the end; no Universal Key.
+
+## Phase 3 (10 Dec 2026): accounts, guest mode, sign-in pop-up
+- Phone + 4-digit PIN accounts (bcrypt), recovery-code reset (XXXX-XXXX, shown once), Change PIN, New recovery code, Sign out, Delete account.
+- Atomic limits: 5 wrong tries per number per 15 min, 30 per IP. Sessions are sha256-hashed bearer tokens, and a dead session quietly turns back into a guest.
+- The guest → account merge happens once per guest id (a registry); the account's exam is saved.
+- The Save-your-progress pop-up component and hook are ready; they get wired in Phase 13.
+- TEST accounts are in test_credentials.md (seed: `python3 -m features.accounts.seed_test`). Tester iterations 9–10 passed.
+
+
+## Phase 4 (10 Dec 2026): Subject feature + Wit Cards (+ Phase 3 Revision 2, pocket 4a)
+- 4a: client IP = ingress hop only (X-Real-IP or right-most X-Forwarded-For).
+- Revision 2: recovery codes off (code dormant); simple Forgot PIN (number + new PIN twice); no recovery screens in flows; Me without "New recovery code".
+- witcard.v1 import + checker (CLI), LaTeX→SVG at import, vector diagram spec; chapter cards API (ETag/gzip), counts, favourites, seen, merge plug-in.
+- Screens: Subject (Class tabs, Botany/Zoology), Chapter, Deck (swipe, first unseen, chips, star), Favourites; offline cache of opened chapters.
+- 40 hand-written sample cards; /app/content_kit with 157 per-chapter prompts.
+- Tests: pytest 53 passed; testing agent iterations 11–12 all fixed. Report: memory/product/phase4/report.md.
+- Next: owner fills chapters via the content kit; Q-31 Plan (payload) is the one quality goal not reached.
+
+## Phase 13 (10 Dec 2026): Rapid Fire core + glass interaction kit
+- /api/rf: catalog, deal 30/50/100, complete (server key, idempotent), offline rounds, history, review, repeat, phone bank parts, merge plug-in.
+- Arena (own bar: Home, Trophy, Arena Phoenix, Gang, Store), picker, sprint (20 s ring, auto-advance 1000/2400 ms), result, Battles history + swipe, chapter "Rapid Fire this chapter", guest sign-in pop-up, softened sfx.
+- src/kit: shared glass interaction kit (CTA/Done morph, skeleton, star bounce, badge, step track, breath, toggle, slider, stepper, search, chips, plan picker, PIN boxes, swipe row). Retrofit: PIN boxes, stars, skeletons, toast.
+- Tests: test_phase13.py 9 passed; testing agent iterations 13–15. Report: memory/product/phase13/report.md.
+- Next: Phase 14 (XP, coins, gems, reward panel).
+
+## Phase 14 (10 Dec 2026): rewards + modes + celebrations
+- XP/levels/coins/5 diamonds/IST streak + freeze/badges, pay once; reward panel + level-up; guest merge.
+- Weak Topic Sprint, Revision cards, Practice Rival (bot + rubber band, forfeit); in Battles.
+- Phoenix flight, combo meter, cheer squad (own modest art), still under Reduce Motion, silent with Sound off.
+- Content fix: answer-revealing formulas hidden until answered (2781 cards). Report: memory/product/phase14/report.md.
+
+
+## Phase 15 (Dec 2026): live multiplayer
+Quick Match with a practice rival fill-in; WebSocket with polling fallback; server-timed matches; anti-cheat; tie-break by time; forfeit; payouts once per player per match; Friend Codes and the Friends page (Gang tab); code duels; 5-seat match rooms with a banner and Badla. Report: memory/product/phase15/report.md. Next: Phase 16 (watching matches and the live strip).
+
+
+## Phase 16 (Dec 2026): watching + Gangs & Gang Wars
+Live strip; spectator duo/list/team layouts; circle-only watching (max 100); gangs with emblems, invite links and leader rules; Gang Wars with best-N scoring and W/L/T. Report: memory/product/phase16/report.md.
+
+## Phase 18 (Dec 2026): Knockout Cups, Cup Night, crown, Cheer Squad levels
+- Open/Friends cups 4/8/16, Cup Night daily 8 pm IST (server tick, QA clock), crown everywhere, Trophy Cabinet card, 4 Cheer Squad levels (diamond buy once). See memory/product/phase18/report.md.
+- Next: push reminders for Cup Night (later phase), all-time cup board, leagues.
+
+## Phase 19 (Dec 2026): All India Rapid (daily run) + Misfires
+- Daily 45-card deck per exam (JEE PCM / NEET PCB), one server-timed try, pay once, live board (top 100 + own place, separate test board), arena card with 5 looks + daily popup, result / board / Misfires / Wit Cards share card, QA day clock. See memory/product/phase19/report.md.
+
+## Phase 20 — Store, Diamond Vault, Diamond Rush, daily quests, looks, player profiles (Dec 2026)
+- Backend `features/store/` (store.py, look.py): catalog/prices from the reference shop.py; 18 original avatars (Owl Scholar and Professor Nova replace the IP-based ones), served lazily from backend/static/avatars; buy/equip/unequip; once-only claims in rf_claims; Vault; Rush (5 chests) and 3 quests per IST day (daily QA clock); player profiles (404 for blocked users, no phone numbers or codes); name change (24-character cap, Phase 16 filter).
+- Equipped looks appear in duel seats, the entry show, friends, rooms, gangs, cup seats, the daily board and watch.
+- Frontend: Store tab (src/store/StoreTab.tsx), code-drawn frames and entry effects (src/store/Look.tsx), Rush/quests on the arena home (src/store/DailyRewards.tsx), /rapid/vault, /rapid/player/[pid], and "Change name" in Me.
+- Tests: tests/test_phase20.py, tests/test_phase20_t1_public.py, measure_phase20.py; testing iterations 33 and 34.
+- Next: Phase 21 moves Rush and quests to the Trophy Room.
+
+## Phase 21 — Trophy Room, Friends League, Gang War legends, Champions Wall, crown share (Dec 2026)
+- Backend `features/trophy/trophy.py` covers the All India XP board per exam (separate test board), the weekly Friends League with a once-only podium prize, Gang War legends (bots excluded) and the Champions Wall (test champions are kept to test phones). `rewards.award` now counts exam XP and weekly totals. The daily QA clock gained `monday`.
+- Frontend: the Trophy tab is now the Trophy Room with Ranks, Rewards and My matches (`src/trophy/*`). Diamond Rush and the quests moved into Rewards. The Champions Wall is on the arena home. The crown share card (`src/cup/CrownShare.tsx`) opens from the crown celebration and the Trophy Cabinet.
+- Fixes: the profile line reads "{title} · Level N"; Store state is shared across screens, so the arena tint changes at once.
+
+## Phase 22 — Rank shell (inverted theme), Meri details, JEE Main Rank World, Percentile chart (Dec 2026)
+- Backend `features/rank/` holds `jee_main.py` (the reference maths ported line for line, reading our own `data/rank/jee_main_2026.json.gz`) and `router.py` (`/api/rank/*`, `/api/profile/rank-details` with newest-save-wins and the guest→account merge).
+- Frontend: Rank tab (`app/(tabs)/rank.tsx`), shown inverted against Home via PrefsProvider. `src/rank/*` holds DetailsBar and the form, RankWorld with MetalCard, paper rows, notes and PercentileChart, and RankShare.
+- Deploy: content bundle and first-start fill (`features/content/bootstrap.py`, `/api/health/content`). App id is now com.witcards.app.
+
+## Phase 23 — Rapid Fire = the reference look exactly, pocket A (Dec 2026)
+- Reference arena UI ported as is into `frontend/src/jl/` (tokens, Figtree/RobotoMono, Art, Glitter, TopStrip, illustrated ArenaBar, LobbyTab with every section in order, ScopeSheet, WeakSheet, SoundSettings, DailyPopup), thin adapters onto /api/rf, NEET (PCB tile/tabs).
+- New read-only GET /api/rf/badla; big arena scenes lazy from /api/rf/art/arena; 16 original avatars restored (owl/nova replace copied characters); NEET PHY CHEM BIO tile; microphone permission removed.
+- Measures in `product/phase23/report.md` (Q-152 541 ms, Q-153 ≤2 slow frames, Q-154 989 KB). Parity list `product/phase23/parity.md`.
+- Next: pocket B (Phase 24, play screens), pocket C (Phase 25, Trophy/Gang/Store/cups/profiles/squads, squad art mapping).
+
+## Phase 24 — Rapid Fire play screens in the reference look, pocket B (Dec 2026)
+- Ported: Solo/weak/revision/repeat/rival card screen + summary, live duel (ArenaWait, VS EntryShow, MatchResult), new Play Friends challenge screen, room, watch, All India, challenge banner, cheer squad, level-up. Logic and rules unchanged.
+- REQ-600 Badla scope sheet fixed; REQ-610 no bare "Session not found" (saved result or kept round).
+- Measures in product/phase24/report.md (start 1273 ms, tap 93 ms, art 989 KB; smoothness not met in dev preview).
