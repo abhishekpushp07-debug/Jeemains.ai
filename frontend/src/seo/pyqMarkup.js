@@ -9,6 +9,8 @@ const ORIGIN = 'https://jeelive.ai';
 const PYQ = /^\/jee-main\/pyq\/(?:(20\d\d|20\d\d-(jan|apr)-\d{2}-shift-[12])(\/q\d{1,2})?|(physics|chemistry|mathematics)(?:\/([a-z0-9-]{1,80}))?)$/;
 const SUBJECTS = ['Physics', 'Chemistry', 'Mathematics'];
 const LETTERS = 'ABCD';
+// the PYQ import's stand-in for "see the solution picture" (backend seo_pyq.STAND_IN): a build answered by an older server still never shows it
+const STAND_IN = /^\s*The original supplied explanation or key is shown in the source regions\.\s*$/;
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const a = (to, text, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${esc(to)}">${text}</a>`;
 
@@ -71,7 +73,7 @@ function questionPage(p, q, prev, next) {
   const verdict = '<p class="pyq-verdict" role="status" aria-live="polite" data-testid="pyq-verdict"></p>';
   // pocket 6b: real JEELIVE students' first attempts, only from 30 students up (the API leaves it out below that)
   const stats = q.students ? `<p class="pyq-stats" data-testid="pyq-stats">On JEELIVE, <b>${Math.round(Number(q.students.right))}%</b> of ${Math.round(Number(q.students.answered))} students got this right in their first attempt at this paper.</p>` : '';
-  const s = q.solution, own = !s.steps.length;   // own: the owner's "Sirf mera hal dikhao" left only the paper's own solution
+  const s = {...q.solution, own: STAND_IN.test(q.solution.own || '') ? '' : q.solution.own}, own = !s.steps.length;   // own: the owner's "Sirf mera hal dikhao" left only the paper's own solution
   const steps = `<ol class="pyq-steps">${s.steps.map(x => `<li>${x.title ? `<strong>${esc(x.title)}.</strong> ` : ''}${math(x.work)}</li>`).join('')}</ol>`;
   const sol = `<div class="pyq-solution"><p class="pyq-key"><b>Answer: ${esc(keyText(q))}</b> (the paper's answer key)</p>`
     + (own ? '<h3>Solution</h3>' + (s.own ? `<div class="pyq-own" data-testid="pyq-own-solution">${math(s.own)}</div>` : '')
@@ -92,7 +94,7 @@ function questionPage(p, q, prev, next) {
     + nav + more(q.subject, p, q);
   const text = plain(q.stem), explain = cut(plain([s.concept, ...s.steps.map(x => x.work), s.own].filter(Boolean).join(' ')), 1500);
   const correct = q.answer.map(k => (q.type === 'mcq' ? {'@type': 'Answer', position: LETTERS.indexOf(k) + 1, text: plain(q.options[LETTERS.indexOf(k)]) || k} : {'@type': 'Answer', text: k}))
-    .map(x => ({...x, answerExplanation: {'@type': 'Comment', text: explain}}));
+    .map(x => (explain ? {...x, answerExplanation: {'@type': 'Comment', text: explain}} : x));
   const question = {'@type': 'Question', eduQuestionType: q.type === 'mcq' ? 'Multiple choice' : 'Flashcard', learningResourceType: 'Practice problem', text,
     acceptedAnswer: correct.length === 1 ? correct[0] : correct,
     ...(q.type === 'mcq' ? {suggestedAnswer: q.options.map((o, i) => ({'@type': 'Answer', position: i + 1, text: plain(o)})).filter((_, i) => !q.answer.includes(LETTERS[i]))} : {})};

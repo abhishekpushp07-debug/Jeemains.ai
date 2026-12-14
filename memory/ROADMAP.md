@@ -1,3 +1,18 @@
+## 2026-12-14: cleanup audit (read-only, nothing cut). Waiting for the owner's yes, then one pocket at a time, build + suites after each:
+1. Frontend: 33 files nobody imports (2,189 lines: 24 unused ui/*.jsx, radix toast + use-toast, SeriesStreak.js (Home has its own copy),
+   ResultAnalysis + lib/deepInsights, MockSectionScores, HighChanceStrip, constants/testIds) + 25 unused packages (14 @radix-ui, axios,
+   cmdk, cra-template, embla-carousel-react, input-otp, react-hook-form, @hookform/resolvers, zod, react-resizable-panels, vaul).
+2. Backend: services/ (568 lines, never imported), old loose scripts in /app/backend root (backend_test*.py, test_*.py, import_supplied,
+   withdraw_qa_fixtures: 6,270 lines), /app root test_*.py etc. (936) + 18 screenshots, analysis.py's old build_analysis (v1, 92 lines;
+   the app uses analysis_build.build_analysis).
+3. Merge the two identical 4 MB-part uploaders (admin/matched/upload.js = admin/score200/upload.js).
+4. Last, with a fresh-install test: backend packages never imported (pandas, boto3, reportlab, passlib, python-jose, requests-oauthlib,
+   aiofiles, jq, s5cmd).
+Not cutting: raw <button> vs <Button> (496 vs 686), Auth.js vs SignInPop.js, data/jee_pyq (derivatives.py reads source_audit), tests,
+test_reports, memory, docs. No git branch (platform checkpoints + Rollback). Other 8 SEO items: reviewer to send the list.
+
+
+
 ## 2026-12-11 (India): Run Your Institute hidden from students except 7004186276 (record: CHANGELOG end). Open:
 - Owner deploys it. To open it for all later: Super Admin › Institutes › "Everyone" › Save. Institute work itself is paused by the owner.
 

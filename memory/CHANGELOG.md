@@ -1230,3 +1230,16 @@ Earlier project history is preserved, unchanged, in PRD.md; new detailed entries
 - switches_once.chosen_once() at server start, once (tejas_migrations 'institutes-chosen-2026-12'): mode chosen, phones
   [7004186276]; the owner's later "Everyone" stays. Tests: institute_chosen_iso1211 18/18, institute_p1_iso 88/88 (expects `phones`),
   switches_once_iso1210 11/11, ui_institute_chosen1211 17/17 (340 px Super Admin, laptop chosen student, 340 + Android other student).
+
+
+## 2026-12-14: PYQ Google pages no longer show the import's stand-in sentence; Lighthouse 66 explained; cleanup audit (read-only)
+- Reviewer: all 46 live PYQ question pages showed "The original supplied explanation or key is shown in the source regions." as the
+  solution and in the structured data. Cause: "Sirf mera hal dikhao" is On in production, so the page shows the question's own written
+  solution, and the PYQ import (tools/build_jee_pyq_bundle.py) had stored that stand-in as the written solution. Fix: seo_pyq.STAND_IN is
+  never given as `own`; pyqMarkup.js also drops it (a build answered by an older server) and leaves answerExplanation out when there is no
+  text. The page keeps the answer key and the paper's own solution picture. Stored data unchanged, nothing deleted.
+  Tests: pyq_standin_iso1214 20/20; one_solution_iso1209 31/31; seo_pyq_api 32/32; test_t1_seo_pyq_gate 12/12.
+- Reviewer's "home scores 66, Head.js noindex" checked with Lighthouse 12: prod home with Lighthouse's own UA (a plain Android phone, no
+  "Lighthouse" word any more) = 66 because App-first sends a signed-out Android visit from / to /home, which is noindex. Same page with
+  Googlebot's UA = 100 and stays on /. Local production build of preview = 100. Head.js not changed (page list and pages ship in one build).
+- Owner pasted a "find what to cut" prompt: read-only audit done, nothing cut; waiting for his yes (plan in ROADMAP top).

@@ -29,6 +29,8 @@ SUBJECT = Path(pattern=r'^(physics|chemistry|mathematics)$')
 CHAPTER = Path(pattern=r'^[a-z0-9-]{1,80}$')
 SUBJECTS = {'physics': 'Physics', 'chemistry': 'Chemistry', 'mathematics': 'Mathematics'}
 MIN_CHAPTER = 3   # pocket 7: a chapter gets its page from 3 public questions up
+# the PYQ import's stand-in for "see the solution picture" (tools/build_jee_pyq_bundle.py): never shown as a written solution
+STAND_IN = 'The original supplied explanation or key is shown in the source regions.'
 REASONS = {'unread': 'AI ne abhi padha nahi (Matched › Real papers)', 'bonus': 'Bonus sawaal (sabko marks mile)',
            'stem': 'Sawaal ka text nahi', 'options': 'Chaaron options nahi', 'solution': 'Solution ke steps nahi',
            'key': 'Official key ya AI ka jawab theek nahi (AI ka jawab key se mel nahi khaata, ya key khaali hai)', 'problems': 'AI ne padhte waqt kami batayi'}
@@ -180,7 +182,7 @@ async def _all():
             if pub:
                 if hide and own(q):
                     pub['solution'] = {'concept': '', 'steps': [], 'insight': '', 'shortcut': '',
-                                       'own': _t(q.get('solution') if q.get('solution_kind') != 'answer_key_only' else '', 6000)}
+                                       'own': _t(q.get('solution') if q.get('solution_kind') != 'answer_key_only' and (q.get('solution') or '').strip() != STAND_IN else '', 6000)}
                 st = share(counts.get((s['id'], q['id'])), q.get('type'), pub['answer'])
                 qs.append({**pub, **({'students': st} if st else {}), '_qid': q['id']})
             else:

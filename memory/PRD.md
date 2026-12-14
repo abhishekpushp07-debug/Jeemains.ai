@@ -893,3 +893,8 @@ Owner, 11 Dec 2026: "remove the jeelive.the coaching institute option from the f
 able to access it, and that is 7004186276 ... build an option where I can just put it live for all ... It will be there in super admin
 as it is." Built: Super Admin mode "Chosen numbers" (CHANGELOG end).
 
+Owner, 14 Dec 2026, pasted prompt: "read my whole project and don't change anything yet ... show me what you'd cut, how many lines it
+saves and what could break. tell me what you're sure about and what you're guessing. wait for my yes, then make a new branch, write tests
+for how the app works today and cut one piece at a time ... do this before you add one more feature". Plus a reviewer's jeelive.ai notes
+(PYQ stand-in text: fixed 14 Dec; home 66: Lighthouse artifact of App-first) and "Follow.golden rules".
+
