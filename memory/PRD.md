@@ -2186,3 +2186,9 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - 639 colleges under MCC's own stable codes (`wc_colleges`); 32,034 opening/closing ranks with document+page (`wc_college_cutoffs`, build `mcc-20261213-104909`, `wc_college_builds`); quotas (`wc_college_quotas`); notes (AFMC, fees rule); fees/bonds from MCC's portal (`wc_college_money`: fees "not published" for all 631 in 2026, bond PDFs kept).
 - Backend `wc_college.py`: owner review (coverage, rounds, numbers with page link, hold/release with history, tools switch) in the control room; phone pack `GET /api/college/neet/pack` closed (423 SOON) until MCC + all 36 states/UTs are covered. Tests: tests/test_wc_college.py (5).
 - Details and run order: plan/witcircle/part11/mcc/PROGRESS.md. Next: Phase 1.2 (36 state/UT registers).
+
+
+## 13 Dec 2026 (night) — NEET college data handoff for fork
+- Full handoff: `memory/HANDOFF_NEET_COLLEGE_DATA.md` (done per authority, ordered to-do, restart commands).
+- Builds: MCC + 12 states (WB, MH, TN, KL, TG, UP, BR, CG, HR, JH, HP, PY) + 3 noted UTs. AP, Punjab, Odisha, MP, UK partly read. The 5 college tools stay SOON until all 36 are covered.
+- Owner instruction: use Claude Sonnet 5.5 (`claude-sonnet-5-5`, Emergent LLM key, backend only) to find the official data on the internet and read it; it is one of the two reads, which must still agree; official PDFs only.
