@@ -69,7 +69,7 @@ def main():
         docs.append({"_id": f"{build}|{year}|{rnd}|{cid}|{course}|{q}|{cat}", "build": build, "authority": AUTH, "year": year,
                      "round": rnd, "round_kind": g["kind"], "main": rnd in MAIN, "college": cid, "course": course, "quota": q,
                      "cat": cat, "rank_kind": "KNRUHS merit rank", "open": int(rs[0]["rank"]), "close": int(rs[-1]["rank"]),
-                     "held": len(rs), "src": {"doc": g["doc"], "rank_of_close": rs[-1]["rank"]}})
+                     "held": len(rs), "src": {"doc": g["doc"], "rank_of_close": rs[-1]["rank"], "page_of_close": rs[-1].get("page")}})
     for i in range(0, len(docs), 1000):
         d.wc_college_cutoffs.insert_many(docs[i:i + 1000])
     for cid, c in colleges.items():

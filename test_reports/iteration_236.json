@@ -1,0 +1,32 @@
+{
+  "summary": "Backend-only check of the NEET college tools gate. tests/test_wc_college.py ran twice: 6/6 passed both times, using only its own <DB_NAME>_t_wc_college database. test_the_pack_for_a_phone now checks that the pack answers 423 while the switch is unset, that POST tools on=true returns {on:true, open:true} and the pack then answers 200, and that the switch history is [True, False, True]. Read-only check of the real preview DB: coverage complete=True (36/36, mcc=True, no gaps), tools_open=False, and there is no wc_settings college_tools document. GET /api/college/neet/pack with no headers answers 410 ('This exam is archived in this app'). With Witcircle headers (X-WC-Build:1, X-WC-Type:neet.12) it answers 423 SOON. It never answered 200. Code review found the diff correct, and the control-room button is enabled whenever coverage is complete. Data sanity: the newest ok build of each of the 31 authorities (MCC + 30 states) has more than 0 cutoff rows. In the 6 builds named in the request, open <= close holds on every row and every value is numeric. src.doc + src.page is on every row ONLY for jk, tr and as. od, cg and jh have no src.page. cg and jh have src.page_of_close on every row. In od, 2053 of 2242 rows have no page of any kind (only rank_of_close); the other 189 have page_of_close.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "data: wc_college_cutoffs od-20261214-194422", "issue": "2053/2242 rows have src = {doc, rank_of_close} with no page at all; the other 189 have page_of_close. So a number cannot be shown with its page, which the owner's 'document and page' rule asks for. The request expected src.page on every row; that is not true."},
+      {"endpoint": "data: wc_college_cutoffs cg-20261215-211808 / jh-20261215-212305", "issue": "Every row uses src.page_of_close (+ sno_of_close, rank_of_close) instead of src.page. This is the same shape as ap/hr/hp/mp/py/br, but different from what the request expected (src.page). owner_cutoffs and pack read r['src']['page'], so they would raise KeyError if a state build is ever served through them. Today they only read MCC, so nothing breaks yet."},
+      {"endpoint": "data: wc_college_cutoffs tn-20261213-160358 (not in the requested 6)", "issue": "open/close are stored as STRINGS ('6', '191') in all 9566 rows. Comparing or sorting them gives wrong results ('6' > '191'). They need to be stored as numbers before any tool reads them."},
+      {"endpoint": "POST /api/owner/witcircle/college/tools", "issue": "The backend accepts on=true even when coverage is not complete (only the UI disables the button). A switch turned on early would make the tools open automatically the moment coverage becomes complete. This is a small risk to the 'never by themselves' rule. Consider rejecting on=true with 409 while coverage is incomplete."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": [], "react_native_issues": []},
+  "test_report_links": ["/app/backend/tests/test_wc_college.py", "/app/backend/tests/readonly_wc_college_check.py", "/app/backend/tests/readonly_wc_college_src_shapes.py", "/app/test_reports/pytest/wc_college_tools_gate.xml"],
+  "action_items": [
+    "Odisha build od-20261214-194422: add the page (page_of_close or page) for the 2053 rows that only have rank_of_close, or record why the source has no pages.",
+    "Choose one src shape for state cutoffs (page vs page_of_close, sno vs sno_of_close/sl_of_close/sr_of_close). Otherwise owner_cutoffs and pack must use src.get('page') or src.get('page_of_close') before they serve state builds (they use r['src']['page'] directly today).",
+    "TN build tn-20261213-160358: store open/close as integers, not strings.",
+    "Optional: in owner_tools, refuse on=true while coverage(db)['complete'] is False. Also return the raw switch state in GET /owner/witcircle/college so the control room can show 'switch on, waiting for coverage' and let the owner turn a pre-set switch off (today the button is disabled when coverage is incomplete, even if the switch is on)."
+  ],
+  "critical_code_review_comments": [
+    "wc_college.tools_open: `complete and sw.get('on') is True` is correct. An unset switch, on=None or a non-bool value all keep the tools closed.",
+    "wc_control.py:90-91: the text is right for all three states (open / complete+off / waiting). The button is enabled when c.complete and posts on:!d.tools_open, so the owner can turn the tools on once coverage is complete. Edge case: if the switch is on but coverage drops, the button shows 'Off', is disabled, and the 'Waiting...' text is misleading because the tools will reopen by themselves when coverage returns.",
+    "No frontend code calls /api/college/neet/pack. The five tools still show only the SOON pane, matching the request."
+  ],
+  "updated_files": ["/app/backend/tests/readonly_wc_college_check.py (new, read-only)", "/app/backend/tests/readonly_wc_college_src_shapes.py (new, read-only)"],
+  "success_rate": {"backend": "100% of gate tests (6/6 pytest, HTTP 410 / 423 as expected); data sanity: 3 of the 6 named builds fully meet the src.page expectation", "frontend": "not tested (backend only)"},
+  "seed_data_creation": "None on the real DB. pytest wrote only to <DB_NAME>_t_wc_college and dropped only that database. The real wc_settings college_tools document is still absent after the runs.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Real preview: coverage complete, tools_open False, college_tools switch unset. Pack: 410 without headers, 423 with X-WC-Build:1/X-WC-Type:neet.12. Never POST /api/owner/witcircle/college/tools on the real backend. src key shapes vary by state (see readonly_wc_college_src_shapes.py output).",
+  "rca_of_issue": "Before this change, tools_open used `sw.get('on') is not False`, so the gate said open whenever the switch was unset and coverage was complete. Now it requires `is True`. Verified fixed."
+}

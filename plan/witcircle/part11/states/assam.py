@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
 from docs import db  # noqa: E402
 from states_register import keep  # noqa: E402
-from readhelp import plumb  # noqa: E402
+from readhelp import mu_find, plumb  # noqa: E402
 from rules import put  # noqa: E402
 
 STATE = "Assam"
@@ -44,10 +44,21 @@ LISTS = [("as_2026_R1", "R1", "allotment-2026-r1.pdf", "Provisional selection li
          ("as_2025_R5", "R5", "wb20260203023256_admission_notice_after_5th_round_online_counselling_session_2025_0.pdf",
           "Admission notice with the provisional selection list of candidates after Round 5 (BDS vacant seats)"),
          ("as_2025_R1", "R1", "wb20251225132432_admission_notice_neet_ug_2025_1st_online_counsessling.pdf.pdf",
-          "Provisional selection list of candidates, Round 1 (admission notice)")]
+          "Provisional selection list of candidates, Round 1 (admission notice)"),
+         # 2024: DME Assam's own files, kept by the Internet Archive (found 15 Dec 2026 by listing its captures of the folder;
+         # Round 2's selection list was not kept: only its counselling notices)
+         ("as_2024_R1", "R1", "wb20241108195504_admission_notice-1st_counseling_neet-ug2024.pdf",
+          "Admission notice with the provisional selection list of candidates, 1st round of counselling, NEET-UG 2024"),
+         ("as_2024_R3", "R3", "wb20250412131219_admission_notice-3rd_round_of_counselingneet_ug_24.pdf",
+          "Admission notice with the selection list after the 3rd round of online counselling (21-10-2024)"),
+         ("as_2024_STRAY", "STRAY", "wb20241226134742_stray_round_admission_notice_2.pdf",
+          "Admission notice with the selection list after the Stray Round online counselling (29-10-2024)"),
+         ("as_2024_STRAY2", "STRAY2", "wb20241226134726_extra_stray_round_admission_notice-neet-ug24.pdf",
+          "Admission notice with the selection list after the extra Stray Round, NEET-UG 2024")]
 WB = "https://web.archive.org/web/{ts}/"
 OFFICIAL = "https://dme.assam.gov.in/sites/default/files/swf_utility_folder/departments/dme_lipl_in_oid_8/latest/"
-ROUND_NAME = {"R1": "Round 1", "R2": "Round 2", "R3": "Round 3", "STRAY": "Stray Vacancy Round", "R5": "Round 5 (BDS)"}
+ROUND_NAME = {"R1": "Round 1", "R2": "Round 2", "R3": "Round 3", "STRAY": "Stray Vacancy Round", "R5": "Round 5 (BDS)",
+              "STRAY2": "Extra Stray Round"}
 SEL = re.compile(r"(\d{3})\s+(\S+)\s+(.+)")
 
 
@@ -74,16 +85,25 @@ def read(tables_of, n_pages):
                 remark = ""
                 if w == 11 and cs[9] not in ("", "NA"):
                     m = re.fullmatch(r"(.+?)\s+(Newly Allot+ed|Retained|Upgraded)", cs[9])
-                    if not m:
+                    if m:
+                        cs[9], remark = m.group(1), m.group(2)
+                    elif not SEL.fullmatch(cs[9]):  # 2024's 11-column lists print no remark
                         odd.append(f"page {pno + 1}: {cs[0]} remark not known {cs[9]!r}")
                         continue
-                    cs[9], remark = m.group(1), m.group(2)
                 neet = cs[2].split()
                 sel = SEL.fullmatch(cs[9]) if cs[9] not in ("", "NA") else None
-                if not neet and cs[5] == "Withheld" and not cs[4]:  # DME withheld this candidate's details: the seat counts, no rank
+                if sel:  # "EWS --> UR (112) UR -->EWS <college>": a reserved-category candidate on merit holds this seat as UR,
+                    # and a UR seat of college 112 goes to that category (DME Assam's admission rules): the seat counts as UR
+                    sel = {"code": sel.group(1), "quota": sel.group(2), "college": sel.group(3), "on_merit_from": ""}
+                    m2 = re.match(r"-->\s*(\S+)\s+(.*)", sel["college"])
+                    if m2:
+                        sel.update(on_merit_from=sel["quota"], quota=m2.group(1), college=m2.group(2))
+                    sel["college"] = re.sub(r"\s*\(\d{3}\)\s*\S+\s*-->\s*\S+", "", sel["college"]).strip()
+                withheld = (not neet and cs[5] == "Withheld") or cs[2] == "Withheld"  # where the Board prints "Withheld" moves
+                if withheld and not cs[4]:  # DME withheld this candidate's details: the seat counts, no rank
                     rows.append({"sr": int(cs[0]), "air": None, "score": None, "srank": None, "srank_printed": "", "cat": cs[6],
-                                 "sub": cs[7], "special": cs[8], "code": sel.group(1) if sel else "", "quota": sel.group(2) if sel else "",
-                                 "college": sel.group(3) if sel else "", "page": pno + 1, "withheld": True})
+                                 "sub": cs[7], "special": cs[8], "code": sel["code"] if sel else "", "quota": sel["quota"] if sel else "",
+                                 "college": sel["college"] if sel else "", "page": pno + 1, "withheld": True})
                     continue
                 srank = re.fullmatch(r"(\d+)(-A)?", cs[4])  # "797-A": the Board's added rank after a revision, kept as printed
                 if len(neet) != 3 or not neet[1].isdigit() or not srank or (cs[9] not in ("", "NA") and not sel):
@@ -91,8 +111,9 @@ def read(tables_of, n_pages):
                     continue
                 rows.append({"sr": int(cs[0]), "air": int(neet[1]), "score": neet[2], "srank": int(srank.group(1)), "srank_printed": cs[4],
                              "cat": cs[6], "sub": cs[7],
-                             "special": cs[8], "code": sel.group(1) if sel else "", "quota": sel.group(2) if sel else "",
-                             "college": sel.group(3) if sel else "", "page": pno + 1, **({"remark": remark} if remark else {})})
+                             "special": cs[8], "code": sel["code"] if sel else "", "quota": sel["quota"] if sel else "",
+                             "college": sel["college"] if sel else "", "page": pno + 1, **({"remark": remark} if remark else {}),
+                             **({"on_merit_from": sel["on_merit_from"]} if sel and sel["on_merit_from"] else {})})
     return rows, odd
 
 
@@ -106,6 +127,17 @@ def checks(rows):
     if len({r["air"] for r in ranked}) != len(ranked):
         out.append("a NEET rank listed twice")
     return out
+
+
+def a_tables(page):
+    """PyMuPDF's table, its columns cut at the table's own column edges full height: a page's last row is drawn with vertical
+    rulings that stop short (2024's lists), which the plain finder merges into one cell."""
+    ts = mu_find(page)
+    xs = sorted({round(x, 1) for t in ts for c in t.cells if c for x in (c[0], c[2])})
+    if len(xs) < 2:
+        return [t.extract() for t in ts]
+    return [t.extract() for t in page.find_tables(vertical_strategy="explicit", vertical_lines=xs,
+                                                  horizontal_strategy="lines").tables]
 
 
 def do_read(only):
@@ -127,7 +159,7 @@ def do_read(only):
         data = f.read_bytes()
         keep(d, _id, ref, "result", year, STATE, data)
         doc = pymupdf.open(stream=data)
-        a, odd_a = read(lambda i: [t.extract() for t in doc[i].find_tables().tables], len(doc))
+        a, odd_a = read(lambda i: a_tables(doc[i]), len(doc))
         with pdfplumber.open(f) as pl:
             # pdfplumber's own vertical rulings stop short of a tall last row: the page's vertical edges are drawn full height
             def b_tables(p):
@@ -138,7 +170,7 @@ def do_read(only):
                                          "intersection_tolerance": 8, "explicit_vertical_lines": xs})
             b, odd_b = read(lambda i: plumb(pl, i, b_tables), len(pl.pages))
         # compared: every field the build uses (a wrapped sub-category cell spills into its neighbour in pdfplumber's cut)
-        used = lambda rows: [{k: r[k] for k in ("sr", "air", "score", "srank", "code", "quota", "page")} for r in rows]
+        used = lambda rows: [{k: r.get(k) for k in ("sr", "air", "score", "srank", "code", "quota", "on_merit_from", "page")} for r in rows]
         same = used(a) == used(b) and len(a) > 0 and not odd_a and not odd_b
         with gzip.open(OUT / f"{_id}.jsonl.gz", "wt") as g:
             for row in a:
@@ -156,7 +188,7 @@ def build(dry):
     bid = "as-" + dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%S")
     summary = {s["doc"]: s for s in json.loads((OUT / "summary.json").read_text())}
     checks, problems = Counter(), Counter()
-    cut, names, nr = {}, {}, Counter()
+    cut, names, nr, years_of = {}, {}, Counter(), defaultdict(set)
     for _id, rnd, name, title in LISTS:
         s = summary.get(_id)
         if not s or not s["reads_agree"] or s["checks"]:
@@ -168,6 +200,9 @@ def build(dry):
             checks[f"{year} {rnd} rows"] += 1
             if r["code"]:
                 names.setdefault(r["code"], r["college"])
+                years_of[r["code"]].add(year)
+                if r.get("on_merit_from"):
+                    checks[f"{year} {rnd} seats counted UR on merit (printed '<category> --> UR')"] += 1
                 if r["air"] is None:  # withheld: the seat counts on its group, its rank cannot
                     checks[f"{year} {rnd} seats held, rank withheld"] += 1
                     nr[(year, rnd, r["code"], r["quota"])] += 1
@@ -185,25 +220,33 @@ def build(dry):
     course = {c: "BDS" if re.search(r"dental", n, re.I) else "MBBS" for c, n in names.items()}
     rows = [{"_id": f"{bid}:{year}:{rnd}:AS:{code}:{course[code]}:{q}", "build": bid, "authority": STATE, "year": year, "round": rnd,
              "round_name": ROUND_NAME[rnd], "version": "as published by DME Assam (" + (
-                 "seat held after the round)" if rnd != "STRAY" else "seats given in the stray round)"),
-             "stray": rnd == "STRAY",
+                 "seat held after the round" if rnd not in ("STRAY", "STRAY2") else "seats given in the stray round") +
+                 "; a seat printed '<category> --> UR' is a reserved-category candidate's on merit and counts as UR, as DME "
+                 "Assam's admission rules say)",
+             "stray": rnd in ("STRAY", "STRAY2"),
              "college": f"AS:{code}", "course": course[code], "quota": q, "cat": q, "open": v["open"], "close": v["close"],
              "held": v["n"] + nr[(year, rnd, code, q)], "held_no_rank": nr[(year, rnd, code, q)],
              "new": None, "rank_kind": "AIR", "source": "official", "src": v["src"]} for (year, rnd, code, q), v in cut.items()]
     d.wc_college_cutoffs.insert_many(rows, ordered=False)
     src = {"name": "DME Assam 2026 MBBS/BDS selection lists (official files, exampath.in mirror)", "url": "https://exampath.in/downloads/neet-ug/assam"}
     for code, n in names.items():
-        put(d.wc_colleges, f"AS:{code}", {"name": n, "state": STATE, "authority": STATE, "build": bid, "years": [2026],
+        put(d.wc_colleges, f"AS:{code}", {"name": n, "state": STATE, "authority": STATE, "build": bid, "years": sorted(years_of[code]),
                                           "type": "government", "courses": [course[code]]}, now)
     for q in sorted({r["quota"] for r in rows}):
         put(d.wc_college_categories, f"{STATE}:{q}", {"authority": STATE, "code": q, "plain": None, "source": src,
              "review": "DME Assam's seat quota code as printed in the selection column: prospectus to confirm"}, now)
-    put(d.wc_college_notes, f"STATE:{STATE}:2024", {"state": STATE, "year": 2024, "kind": "year-missing", "title": "Assam 2024: lists not reachable",
-         "text": "DME Assam's site (dme.assam.gov.in) does not answer from this server; the Internet Archive keeps its 2024 UG "
-                 "counselling notices but no MBBS/BDS selection list with text (one scanned admission notice, Aug 2024), and the "
-                 "mirror that keeps its 2026 files holds none for 2024.",
-         "source": {"name": "DME Assam", "url": "https://dme.assam.gov.in/"}}, now)
-    gaps = [g for g in ("2025 R1", "2025 R2", "2025 R3", "2025 R4", "2025 R5") if not any(k[:2] == (2025, g[5:]) for k in cut)]
+    put(d.wc_college_notes, f"STATE:{STATE}:2024", {"state": STATE, "year": 2024, "kind": "year-source", "title": "Assam 2024: lists read",
+         "text": "DME Assam's 2024 Round 1, 3rd round, Stray and extra Stray selection lists (its own files, Internet Archive "
+                 "copies found by listing the Archive's captures of its upload folder) are read: both readers agree on every "
+                 "row. Round 2's list was not kept (only its counselling notices).",
+         "source": {"name": "DME Assam (Internet Archive)", "url": "https://web.archive.org/web/2024/https://dme.assam.gov.in/"}}, now)
+    gaps = [g for g in ("2024 R2",) if not any(k[:2] == (2024, "R2") for k in cut)]
+    for g_ in gaps:
+        put(d.wc_college_notes, f"STATE:{STATE}:2024:R2", {"state": STATE, "year": 2024, "round": "R2", "kind": "round-missing",
+             "title": "Assam 2024 R2: list not found", "text": "DME Assam's 2024 Round 2 selection list was not kept by the Internet "
+             "Archive (its 2nd counselling notices of October 2024 were), and the site does not answer from this server.",
+             "source": {"name": "DME Assam (Internet Archive)", "url": "https://web.archive.org/web/2024/https://dme.assam.gov.in/"}}, now)
+    gaps += [g for g in ("2025 R1", "2025 R2", "2025 R3", "2025 R4", "2025 R5") if not any(k[:2] == (2025, g[5:]) for k in cut)]
     for g_ in ("2025 R1", "2025 R5"):  # found since first noted missing: the old note text stays in its history
         if g_ not in gaps:
             what = "Round 5 list (BDS vacant seats" if g_ == "2025 R5" else "Round 1 provisional selection list (162 pages"
@@ -211,7 +254,7 @@ def build(dry):
                  "title": f"Assam {g_}: list read", "text": f"DME Assam's 2025 {what}; Internet Archive copy of "
                  "the official file) is read: both readers agree on every row; seats held after the round.",
                  "source": {"name": "DME Assam (Internet Archive)", "url": "https://web.archive.org/web/2026/https://dme.assam.gov.in/"}}, now)
-    for g_ in gaps:
+    for g_ in [g for g in gaps if g.startswith("2025")]:
         why = ("DME Assam's 2025 Round 5 list (BDS only, Internet Archive copy in data/as/wb) prints more columns (PWD, char area, "
                "remark) than the reader knows: kept, not yet read." if g_ == "2025 R5" else
                f"DME Assam's 2025 round {g_[-1]} selection list was not kept by the Internet Archive (its counselling notices were), "
@@ -220,7 +263,7 @@ def build(dry):
              "title": f"Assam {g_}: list not found" if g_ != "2025 R5" else "Assam 2025 R5: list kept, not read", "text": why,
              "source": {"name": "DME Assam (Internet Archive)", "url": "https://web.archive.org/web/2026/https://dme.assam.gov.in/"}}, now)
     ok = not problems and len(rows) > 0
-    d.wc_college_builds.insert_one({"_id": bid, "authority": STATE, "at": now, "ok": bool(ok), "years": [2025, 2026], "gaps": gaps,
+    d.wc_college_builds.insert_one({"_id": bid, "authority": STATE, "at": now, "ok": bool(ok), "years": sorted({k[0] for k in cut}), "gaps": gaps,
                                     "checks": dict(checks), "problems": dict(problems), "colleges": len(names),
                                     "sources": "official (2026: mirror copy; 2025: Internet Archive copy)"})
     print(bid, "ok" if ok else "NOT ok", len(rows), "rows")

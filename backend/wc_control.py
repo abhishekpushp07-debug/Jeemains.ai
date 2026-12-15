@@ -87,7 +87,7 @@ async function loadCollege(){const d=await call("witcircle/college"),c=d.coverag
  const t=el("table"),sel=$("cl-round"),was=sel.value;t.append(el("tr",{},...["Year","Round","Rows","Seats"].map(h=>el("td",{},el("b",{},h)))));sel.replaceChildren();
  for(const r of d.rounds){t.append(el("tr",{},el("td",{},String(r.year)),el("td",{},r.name+(r.stray?" (stray)":"")+(r.version&&r.version!=="final"?" · "+r.version:"")),el("td",{},String(r.rows)),el("td",{},String(r.seats))));sel.append(el("option",{value:r.year+"|"+r.round},r.year+" · "+r.name))}
  if(was)sel.value=was;box.append(el("div",{cls:"scroll"},t));
- box.append(el("div",{cls:"row"},el("div",{cls:"grow"},el("b",{},"College tools"),el("div",{cls:"muted"},d.tools_open?"Open for students.":(c.complete?"Turned off by you.":"Waiting: they open by themselves when coverage is complete."))),
+ box.append(el("div",{cls:"row"},el("div",{cls:"grow"},el("b",{},"College tools"),el("div",{cls:"muted"},d.tools_open?"Open for students.":(c.complete?"Off: every state is covered; they open only when you turn them on.":"Waiting: coverage is not complete yet; then they open when you turn them on."))),
   el("button",{cls:d.tools_open?"on":"","data-testid":"wc-college-tools",...(c.complete?{}:{disabled:""}),on:guard(async()=>{if(!confirm((d.tools_open?"Turn off":"Turn on")+" the college tools?"))return;await call("witcircle/college/tools",{method:"POST",body:JSON.stringify({on:!d.tools_open})});await loadCollege()})},d.tools_open?"On":"Off")))}
 async function showCollegeRows(){const[y,r]=$("cl-round").value.split("|");if(!y)return;const q=$("cl-college").value.trim();
  const d=await call("witcircle/college/cutoffs?year="+y+"&round="+encodeURIComponent(r)+(q?"&college="+encodeURIComponent(q):""));

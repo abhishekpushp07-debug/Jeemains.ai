@@ -2198,3 +2198,9 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - Tripura `tr-20261214-195427`: 292 cutoffs 2024-2026 (2024 from Archive copies of DME Tripura; 2025 TRMCC own files). Audit 292/292.
 - Odisha `od-20261214-194422`: 2242 cutoffs, no gaps (2025 R1 found on OJEE's own file store). Audit 518/518.
 - Category spellings unified (J&K, Tripura); one code per college. Still blocked (sources unreachable): Assam 2024 + 2025 R2-R4, Gujarat 2024 R4-R6 + 2026 R6, Punjab round-wise 2024/25, Meghalaya 2024/25 (marks only), Manipur 2024 (no list published). Details: plan/witcircle/part11/states/PROGRESS.md.
+
+## 15 Dec 2026 — NEET college data: gate hardened, Assam 2024, every number to its page (preview data only; tools stay SOON)
+- Gate: college tools open only when coverage is complete AND the owner turns them on; turning on while coverage is incomplete is refused (409). Rows without a page no longer crash the owner lookup / pack. Testing agent iteration 236: gate OK.
+- New data: Chhattisgarh 2026 SSTRAY5, Jharkhand 2024 R2 (`jh-20261215-212305`, 622), Assam 2024 R1/R3/stray/extra stray (`as-20261215-215725`, 846; "EWS --> UR" seats counted as UR on merit, per DME Assam's rules, also fixed in 2025/2026), UP 2026 Second Stray Round (published today; `up-20261215-223810`, 2731).
+- Closing row's page now kept for Maharashtra, Kerala, Telangana, West Bengal, Tamil Nadu (TN ranks stored as numbers), Odisha, Punjab and the unofficial 2024 PDFs (UP, Karnataka, Rajasthan): lists re-read from the stored copies, rows unchanged, both reads agree; audits all found.
+- Uttarakhand 2026 SSTRAY2 / BDS-R6: allotted in person, no list posted (noted). Still blocked: Assam 2024 R2 + 2025 R2-R4, Gujarat 2024 R4-R6 + 2026 R6, J&K 2025 rounds, Punjab round-wise 2024/25, Manipur 2024, Meghalaya 2024/25, six note-only UTs/states.

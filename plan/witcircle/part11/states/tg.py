@@ -29,6 +29,7 @@ urllib3.disable_warnings()
 sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
 from docs import db  # noqa: E402
+from readhelp import again_stored  # noqa: E402
 from states_register import keep  # noqa: E402
 
 OUT = Path(__file__).parent / "data" / "tg"
@@ -107,7 +108,7 @@ def read(doc, cells_of):
                     crs = s[1]
                 continue
             y2 = next((e[0] for e in events[i + 1:]), 1e9)
-            r = {"rank": None, "college": coll[0], "college_name": coll[1], "course": crs, "adm": ""}
+            r = {"rank": None, "college": coll[0], "college_name": coll[1], "course": crs, "adm": "", "page": p.number + 1}
             r.update({k: "" for k in CODES if any(n == k for _, n in h["cols"])})
             for cy, cx, t in cells:
                 if y - 2 <= cy < min(y2 - 2, y + 4):  # a row is one printed line; a note after the last row is not it
@@ -169,6 +170,9 @@ def main():
     found = lists()
     summary = json.loads((OUT / "summary.json").read_text()) if (OUT / "summary.json").exists() else []
     done = {s["url"] for s in summary}
+    if "stored" in sys.argv[1:]:  # each row's page, from the kept copies (rows must stay the same)
+        return again_stored(d, OUT, summary, lambda doc: (read(doc, cells_a), read(doc, cells_b)),
+                            lambda s: (OUT / "summary.json").write_text(json.dumps(s, indent=1)))
     for o in sorted(found, key=lambda o: o["date"][6:] + o["date"][3:5] + o["date"][:2]):
         if o["url"] in done and not again:
             continue

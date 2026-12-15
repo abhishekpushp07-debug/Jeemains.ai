@@ -26,7 +26,7 @@ import urllib3
 
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
-from docs import db  # noqa: E402
+from docs import db, local  # noqa: E402
 from states_register import keep  # noqa: E402
 from rules import put  # noqa: E402
 
@@ -36,7 +36,8 @@ DATA = Path(__file__).parent / "data" / "up" / str(YEAR)
 VERT = {"UR": "Unreserved", "BC": "OBC", "SC": "SC", "ST": "ST", "EW": "EWS"}
 HORI = {"OP": "open", "GL": "girls (20%)", "PH": "PwD (5%)", "EX": "ex-army dependents (2%)", "FF": "freedom fighters' dependents (2%)", "NC": "NCC (1%)"}
 ROUNDS = {"Round1": ("R1", "Round 1", False), "Round2": ("R2", "Round 2", False), "Round3": ("R3", "Round 3", False),
-          "Stray Vacancy Round": ("STRAY", "Stray Vacancy Round", True), "Round5": ("R5", "Round 5 (BDS)", True), "Round-5": ("R5", "Round 5 (BDS)", True)}
+          "Stray Vacancy Round": ("STRAY", "Stray Vacancy Round", True), "Second Stray Round": ("STRAY2", "Second Stray Round", True),
+          "Round5": ("R5", "Round 5 (BDS)", True), "Round-5": ("R5", "Round 5 (BDS)", True)}
 BROCHURE = {"name": "DGME UP: UP NEET UG 2026 Brochure (category and conversion pages 8-10)", "url": "https://upneet.gov.in/pdffile/UGBrochure.pdf"}
 SITE = "https://upneet.gov.in/vaccant_result/onallotmainCStatus.aspx"
 COLS = ["seat"] + [f"{v}{h}" for v in VERT for h in ("", "OP", "GL", "PH", "EX", "FF", "NC")]
@@ -95,8 +96,10 @@ def main():
     if path.exists():
         keep(d, f"up_{YEAR}_SM_R1", {"name": "DGME UP: Tentative seat matrix, UP NEET UG counselling MBBS/BDS Round 1, 2026", "url": "https://upneet.gov.in/"},
              "seats", YEAR, STATE, data=path.read_bytes())
-    if not path.exists() and sm:
-        raise SystemExit("seat matrix: take it again from upneet.gov.in (home page link) into /tmp/up_sm_r1.pdf")
+    elif sm:
+        path = local(sm)  # the copy kept in object storage (same fingerprint)
+    else:
+        raise SystemExit("seat matrix: take it from upneet.gov.in (home page link) into /tmp/up_sm_r1.pdf")
     mx = matrix(str(path))
     over = {f"{c} {course} {cat}": (n, mx.get(c, {}).get("courses", {}).get(course, {}).get(cat, 0))
             for (c, course, cat), n in given_r1.items() if n > mx.get(c, {}).get("courses", {}).get(course, {}).get(cat, 0)}

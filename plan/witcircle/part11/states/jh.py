@@ -46,6 +46,9 @@ T = "Provisional Seat Allotment List for {} of Online Counselling on the basis o
 # (id, year, round, title as linked, file)
 LISTS = [
     ("jh_2024_R1", 2024, "R1", T.format("1st Round", 2024) + " For Admission in M.B.B.S., B.D.S. & B.H.M.S.", "1541.pdf"),
+    # Round 2: not on the portal or the Board's file storage, but on its own site's downloads (found 15 Dec 2026)
+    ("jh_2024_R2", 2024, "R2", T.format("2nd Round", 2024) + " For Admission in M.B.B.S., B.D.S. & B.H.M.S.",
+     "https://jceceb.jharkhand.gov.in/download/1574.pdf"),
     ("jh_2024_R3", 2024, "R3", T.format("3rd Round", 2024) + " For Admission in M.B.B.S., B.D.S. & B.H.M.S.", "1618.pdf"),
     ("jh_2024_STRAY", 2024, "STRAY", T.format("Stray Vacancy Round", 2024), "1627.pdf"),
     ("jh_2024_SSTRAY", 2024, "SSTRAY", T.format("Special Stray Vacancy Round", 2024), "1668.pdf"),
@@ -156,11 +159,20 @@ def read(tables_of, doc_pages):
     return rows, odd
 
 
+def src(name):
+    """A file on the Board's storage by its number, or a full address on another of its sites."""
+    return name if name.startswith("http") else B + name
+
+
+def local(name):
+    return CACHE / (("site_" + name.rsplit("/", 1)[-1]) if name.startswith("http") else name)
+
+
 def fetch(name):
-    f = CACHE / name
+    f = local(name)
     if f.exists():
         return f.read_bytes()
-    data = S.get(B + name, timeout=200).content
+    data = S.get(src(name), timeout=200, verify=not name.startswith("http")).content
     if data[:4] == b"%PDF":
         CACHE.mkdir(parents=True, exist_ok=True)
         f.write_bytes(data)
@@ -202,10 +214,10 @@ def main():
         if data[:4] != b"%PDF":
             print(_id, "NOT A PDF", flush=True)
             continue
-        keep(d, _id, {"name": title, "url": B + name}, "result", year, "Jharkhand", data)
+        keep(d, _id, {"name": title, "url": src(name)}, "result", year, "Jharkhand", data)
         doc = pymupdf.open(stream=data)
         a, odd_a = read(lambda i: [t.extract() for t in doc[i].find_tables().tables], len(doc))
-        with pdfplumber.open(CACHE / name) as pl:
+        with pdfplumber.open(local(name)) as pl:
             b, odd_b = read(lambda i: pl.pages[i].extract_tables(), len(pl.pages))
         same = a == b and len(a) > 0 and not odd_a and not odd_b
         own = checks(a)
@@ -213,7 +225,7 @@ def main():
         with gzip.open(OUT / f"{_id}.jsonl.gz", "wt") as f:
             for row in ug:
                 f.write(json.dumps(row) + "\n")
-        s = {"doc": _id, "year": year, "round": rnd, "title": title, "url": B + name, "pages": len(doc), "rows": len(a),
+        s = {"doc": _id, "year": year, "round": rnd, "title": title, "url": src(name), "pages": len(doc), "rows": len(a),
              "rows_b": len(b), "mbbs_bds": len(ug), "reads_agree": same, "checks": own,
              "odd_a": odd_a[:10], "odd_b": odd_b[:10], "n_odd": [len(odd_a), len(odd_b)],
              "diff": [(x, y) for x, y in zip(a, b) if x != y][:5]}

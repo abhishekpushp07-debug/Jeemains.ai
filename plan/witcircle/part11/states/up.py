@@ -90,7 +90,7 @@ def read_b(h):
     p.feed(h)
     out = []
     for r in p.rows:
-        if len(r) == len(HEAD) + 1 and re.match(r"(Round-?\d|Stray)", r[2]) and re.fullmatch(r"[A-Z]{4}", r[3]):  # "Round-5" too
+        if len(r) == len(HEAD) + 1 and re.match(r"(Round-?\d|(\w+ )?Stray)", r[2]) and re.fullmatch(r"[A-Z]{4}", r[3]):  # "Round-5", "Second Stray Round" too
             r = r[:2] + [f"{r[2]} {r[3]}"] + r[4:]
         if len(r) == len(HEAD) and r[1].isdigit():
             out.append(dict(zip(HEAD, r)))

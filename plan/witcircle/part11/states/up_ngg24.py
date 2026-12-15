@@ -110,7 +110,7 @@ def values(rows):
                     if not m:
                         odd.append(f"{name[:30]} {key}: {t!r}")
                         continue
-                    out.append({"sno": r["sno"], "mode": "gov", "name": name, "cat": cat, "round": LATER.get(m.group(3), rnd),
+                    out.append({"sno": r["sno"], "page": r["page"], "mode": "gov", "name": name, "cat": cat, "round": LATER.get(m.group(3), rnd),
                                 "close": int(m.group(1)), "score": int(m.group(4)) if m.group(4) else None, "girls": bool(m.group(2))})
         else:
             by_round = {}
@@ -125,7 +125,7 @@ def values(rows):
                 if len(air) != 1 or len(score) > 1 or not air[0].isdigit() or (score and not score[0].isdigit()):
                     odd.append(f"{name[:30]} {rnd}: {air} / {score}")
                     continue
-                out.append({"sno": r["sno"], "mode": r["mode"], "name": name, "cat": cat, "round": rnd.strip(),
+                out.append({"sno": r["sno"], "page": r["page"], "mode": r["mode"], "name": name, "cat": cat, "round": rnd.strip(),
                             "close": int(air[0]), "score": int(score[0]) if score else None, "girls": False})
     return out, odd
 

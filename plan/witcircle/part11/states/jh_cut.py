@@ -41,8 +41,7 @@ COURSES = {"M.B.B.S.": "MBBS", "B.D.S.": "BDS"}
 # the Board's 2025-26 table numbers its rounds
 BOARD_ROUND = {"Round 1": "R1", "Round 2": "R2", "Round 3": "R3", "Round 4": "STRAY", "Round 5": "SSTRAY", "Round 6": "ADDL"}
 # rounds held whose allotment list was never published: listed, never filled in
-MISSING = {(2024, "R2"): "2nd Round allotment list not published on the Board's portal (portal copy of 03 Dec 2024 links "
-                         "the 2nd Round merit and not-eligible lists and the vacancies after it; no such file in its storage)"}
+MISSING = {}  # 2024 Round 2: found 15 Dec 2026 on jceceb.jharkhand.gov.in/download/1574.pdf (read; its old note kept)
 PORTAL_2024 = "https://web.archive.org/web/20241203175041/https://neetug.jceceb.org.in/Public/Home"
 # rounds a year did not hold for MBBS/BDS (the list exists for other courses only, or the round was not held)
 NOT_HELD = {(2024, "ADDL"), (2025, "SSTRAY2"), (2026, "ADDL")}
@@ -296,6 +295,14 @@ def write(d, now, build, problems, groups, colleges, used, lists, third):
               "college_years": {cid: sorted(c["years"]) for cid, c in colleges.items()}}
     d.wc_college_builds.insert_one({"_id": build, "authority": AUTH, "at": now.isoformat(timespec="seconds"), "years": years,
                                     "gaps": gaps, "ok": not problems, "problems": problems, "checks": checks})
+    for (y, r) in lists:  # a round noted missing earlier and read now: the note says so (its old text kept in its history)
+        nid = f"STATE:{AUTH}:{y}:{r}"
+        if (d.wc_college_notes.find_one({"_id": nid}) or {}).get("kind") == "round-missing":
+            put(d.wc_college_notes, nid, {"state": AUTH, "year": y, "round": r, "kind": "round-source",
+                                          "title": f"Jharkhand {y} {r}: allotment list read",
+                                          "text": "JCECEB's own list (its site's downloads), read by both readers.",
+                                          "source": {"name": "JCECEB", "url": "https://jceceb.jharkhand.gov.in/download/1574.pdf"}},
+                now.isoformat(timespec="seconds"))
     for (y, r), why in MISSING.items():
         put(d.wc_college_notes, f"STATE:{AUTH}:{y}:{r}", {
             "state": AUTH, "year": y, "round": r, "kind": "round-missing", "title": f"Jharkhand {y} Round 2: allotment list not published",

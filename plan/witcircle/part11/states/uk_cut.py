@@ -47,9 +47,14 @@ QUOTA = {"STATEQUOTASEATS": "UK-STATE", "ALLINDIAOPENQUOTASEATS": "UK-OPEN", "NR
 CAT = re.compile(r"^(UR|OBC|SC|ST|EWS|NRI)(\(NCL\))?(\([A-Z/ ]+\))?$")  # OBC(NCL)(OPEN): every year prints NCL
 MISSING = {(2024, "SSTRAY"): "NEET UG 2024 Special Stray Vacancy Round: manual seat allotment at SGRRIM&HS, Dehradun on "
                              "02-12-2024 (University schedule, UploadDocs/ScheduleSpecialRound.pdf); no allotment list on the "
-                             "counselling page or in the Internet Archive"}
-PENDING = {(2026, "SSTRAY2"): "NEET UG 2026 Special Stray Round-2 (MBBS): merit list published, allotment not out when read",
-           (2026, "BDS-R6"): "NEET UG 2026 BDS Round-6 (Special Stray Round-3): merit list published, allotment not out when read"}
+                             "counselling page or in the Internet Archive",
+           (2026, "SSTRAY2"): "NEET UG 2026 Special Stray Vacancy Round-2 (MBBS): seats allotted in person at HNBUMU, Dehradun "
+                              "on 16-11-2026 (notice of 13-11-2026, UploadDocs/splstrayround2.pdf); no allotment list on the "
+                              "counselling page (read 15-12-2026)",
+           (2026, "BDS-R6"): "NEET UG 2026 BDS Round-6 (Special Stray Vacancy Round-2 for BDS): seats allotted in person at "
+                             "HNBUMU, Dehradun on 26-11-2026 (notice UploadDocs/BDSround86.pdf); no allotment list on the "
+                             "counselling page (read 15-12-2026)"}
+PENDING = {}
 
 
 def college(name):

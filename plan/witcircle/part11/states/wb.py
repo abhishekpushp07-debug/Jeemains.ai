@@ -37,6 +37,7 @@ urllib3.disable_warnings()
 sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
 from docs import db  # noqa: E402
+from readhelp import again_stored  # noqa: E402
 from states_register import keep  # noqa: E402
 import wb_glyphs  # noqa: E402
 
@@ -228,7 +229,7 @@ def read_a(doc, runs=None):
         else:
             cells = [(s["bbox"][1], (s["bbox"][0] + s["bbox"][2]) / 2, s["text"]) for b in p.get_text("dict")["blocks"]
                      for ln in b.get("lines", []) for s in ln["spans"] if s["text"].strip()]
-        rows += build(cells, c)
+        rows += [{**r, "page": p.number + 1} for r in build(cells, c)]
     return rows
 
 
@@ -244,7 +245,7 @@ def read_b(doc, runs=None):
                 joined[-1][2], joined[-1][3] = w[2], joined[-1][3] + " " + w[4]
             else:
                 joined.append([w[1], w[0], w[2], w[4]])
-        rows += build([(y, (x0 + x1) / 2, t) for y, x0, x1, t in joined], c)
+        rows += [{**r, "page": p.number + 1} for r in build([(y, (x0 + x1) / 2, t) for y, x0, x1, t in joined], c)]
     return rows
 
 
@@ -286,6 +287,11 @@ def main():
               if "ALL INDIA RANK" in x["head"] and re.search(r"\b(MBBS|BDS)\b", x["head"]) and not re.search(NOT_UG, x["head"])]
     summary = json.loads((OUT / "summary.json").read_text()) if (OUT / "summary.json").exists() else []
     done = {s["file"] for s in summary}
+    if "stored" in sys.argv[1:]:  # each row's page, from the kept copies (rows must stay the same)
+        def both(doc):
+            runs = glyph_runs(doc)
+            return read_a(doc, runs), read_b(doc, runs)
+        return again_stored(d, OUT, summary, both, lambda s: (OUT / "summary.json").write_text(json.dumps(s, indent=1)))
     for url in sorted(picked):
         f = url.split("/")[-1]
         if f in done and not again:

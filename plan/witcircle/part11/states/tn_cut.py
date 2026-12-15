@@ -142,10 +142,14 @@ def main():
         docs.append({"_id": f"{build}|{year}|{rnd}|{cid}|{course}|{q}|{cat}", "build": build, "authority": AUTH, "year": year,
                      "round": rnd, "round_kind": g["kind"], "main": rnd in MAIN, "college": cid, "course": course, "quota": q,
                      "cat": cat, "rank_kind": g["rank_kind"] if ranked else "NEET marks",
-                     "open": first["rank"] if first else None, "close": last["rank"] if last else None,
+                     # numbers, so they compare as ranks; a rank printed with a letter ("138A") keeps its printing beside
+                     "open": rank_key(first["rank"])[0] if first else None, "close": rank_key(last["rank"])[0] if last else None,
+                     **({"open_printed": first["rank"], "close_printed": last["rank"]}
+                        if ranked and (rank_key(first["rank"])[1] or rank_key(last["rank"])[1]) else {}),
                      "open_marks": first["marks"] if first else (marks[-1] if marks else None),
                      "close_marks": last["marks"] if last else (marks[0] if marks else None),
-                     "held": len(g["rows"]), "src": {"doc": g["doc"], "sno_of_close": (last or g["rows"][0])["sno"]}})
+                     "held": len(g["rows"]), "src": {"doc": g["doc"], "sno_of_close": (last or g["rows"][0])["sno"],
+                                                     "page_of_close": (last or g["rows"][0]).get("page")}})
     for i in range(0, len(docs), 1000):
         d.wc_college_cutoffs.insert_many(docs[i:i + 1000])
     for cid, c in colleges.items():

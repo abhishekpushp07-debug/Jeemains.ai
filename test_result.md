@@ -1882,3 +1882,10 @@ witcircle_v6_11dec:
     working: "NA"
     file: "backend/wc_rank_estimate.py, backend/server.py, backend/tests/test_wc_rank_estimate.py, frontend/src/witcircle/rank/*, frontend/app/(tabs)/rank.tsx, frontend/src/rank/ToolGrid.tsx, frontend/src/rank/MetalCard.tsx, frontend/src/rank/Diamond.tsx, frontend/src/rank/JewelFace.tsx, frontend/src/theme.ts (neetRank, neetRankEdges, NEET night overlay of rankColors)"
     needs_retesting: true
+
+  - task: "NEET college tools gate (15 Dec 2026): wc_college.tools_open now = coverage complete AND the owner has switched the tools ON (db.wc_settings college_tools.on is True); before, an unset switch counted as on, so with every state covered or noted the gate said open. Control-room text updated (wc_control.py). tests/test_wc_college.py updated (pack 423 until the owner turns tools on; history [True, False, True]). Plus data-only work: new checked builds for J&K, Tripura, Odisha, Chhattisgarh, Jharkhand, Assam (plan/witcircle/part11/states/*); no app screens changed (the 5 tools still show the SOON pane)."
+    implemented: true
+    working: true
+    file: "backend/wc_college.py (tools_open), backend/wc_control.py (college tools text), backend/tests/test_wc_college.py"
+    verified: "main agent: tests/test_wc_college.py 6 passed (own test database); live preview DB: coverage complete True, tools_open False; GET /api/college/neet/pack = 410 (NEET archived / not a Witcircle build). testing agent iteration 236: gate OK. Follow-ups done: src_page() reads page or page_of_close (no crash on rows without a page); POST tools on=true -> 409 while coverage incomplete (test added, 6 passed); Odisha rebuilt with every closing row's page; Tamil Nadu ranks stored as numbers (printed letter kept)."
+    needs_retesting: false

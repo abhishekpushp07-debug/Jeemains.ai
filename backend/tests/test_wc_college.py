@@ -102,6 +102,8 @@ def test_tools_stay_closed_until_mcc_and_all_36_are_covered(tc):
     cov = tc.get("/api/owner/witcircle/college", headers=OWNER).json()["coverage"]
     assert cov["covered"] == 35 and not cov["complete"]
     assert tc.get("/api/college/neet/pack", headers=PHONE).status_code == 423
+    # never armed early: turning the tools on while coverage is incomplete is refused (and not written)
+    assert tc.post("/api/owner/witcircle/college/tools", json={"on": True}, headers=WRITE).status_code == 409
     sync.wc_college_notes.update_one({"_id": "LD"}, {"$set": {"source": {"url": "https://example.gov/notice.pdf"}}})
     assert tc.get("/api/owner/witcircle/college", headers=OWNER).json()["coverage"]["complete"] is True
 
@@ -120,6 +122,8 @@ def test_a_build_with_a_missing_year_or_round_is_not_whole(tc):
 
 
 def test_the_pack_for_a_phone(tc):
+    assert tc.get("/api/college/neet/pack", headers=PHONE).status_code == 423  # covered, but never open by itself
+    assert tc.post("/api/owner/witcircle/college/tools", json={"on": True}, headers=WRITE).json() == {"on": True, "open": True}
     p = tc.get("/api/college/neet/pack?cats=obc,nonsense", headers=PHONE)
     assert p.status_code == 200, p.text
     body = p.json()
@@ -133,5 +137,5 @@ def test_the_pack_for_a_phone(tc):
     assert tc.post("/api/owner/witcircle/college/tools", json={"on": False}, headers=WRITE).json() == {"on": False, "open": False}
     assert tc.get("/api/college/neet/pack", headers=PHONE).status_code == 423
     assert tc.post("/api/owner/witcircle/college/tools", json={"on": True}, headers=WRITE).json()["open"] is True
-    assert [x["on"] for x in sync.wc_settings.find_one({"_id": "college_tools"})["history"]] == [False, True]
+    assert [x["on"] for x in sync.wc_settings.find_one({"_id": "college_tools"})["history"]] == [True, False, True]
     neet(False)

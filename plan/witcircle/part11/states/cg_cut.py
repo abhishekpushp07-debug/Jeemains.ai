@@ -36,8 +36,8 @@ DATA = cg.OUT
 AUTH = "Chhattisgarh"
 MAIN = ("R1", "R2", "R3")
 ORDER = ("R1", "R2", "R3", "STRAY", "STRAY2", "SSTRAY", "SSTRAY2", "SSTRAY3", "SSTRAY4", "SSTRAY5")
-PENDING = {(2026, "SSTRAY5"): "Round 9 (Special Stray Round-5): merit list notice 2398 of 12 Dec 2026, allotment not out"}
-# 2026 numbers its rounds 1-9: Round 4 Stray, Rounds 5-9 Special Stray 1-5 (notices 2260, 2312, 2335, 2371, 2387, 2398): no
+PENDING = {}  # 2026 Round 9 (Special Stray Round-5): allotment list notice 2400 of 14 Dec 2026, read
+# 2026 numbers its rounds 1-9: Round 4 Stray, Rounds 5-9 Special Stray 1-5 (notices 2260, 2312, 2335, 2371, 2387, 2400): no
 # second Stray round
 NOT_HELD = {(2024, "R3"), (2024, "SSTRAY4"), (2024, "SSTRAY5"), (2025, "SSTRAY3"), (2025, "SSTRAY4"), (2025, "SSTRAY5"),
             (2026, "STRAY2")}
@@ -144,6 +144,13 @@ def write(d, now, build, problems, groups, colleges, used, lists):
         put(d.wc_college_notes, f"STATE:{AUTH}:{y}:{r}", {
             "state": AUTH, "year": y, "round": r, "kind": "round-missing", "title": f"Chhattisgarh {y}: {r} allotment not out yet",
             "text": t, "source": {"name": "CGDME notices", "url": "https://cgdme.in/"}}, now.isoformat(timespec="seconds"))
+    for (y, r), L in lists.items():  # a round noted "not out yet" earlier and read now: the note says so (its old text kept)
+        nid = f"STATE:{AUTH}:{y}:{r}"
+        if (d.wc_college_notes.find_one({"_id": nid}) or {}).get("kind") == "round-missing":
+            put(d.wc_college_notes, nid, {"state": AUTH, "year": y, "round": r, "kind": "round-source",
+                                          "title": f"Chhattisgarh {y}: {r} allotment list read",
+                                          "text": f"Read from CGDME's list ({', '.join(L.get('docs', [])) or 'cgdme.in notice'}).",
+                                          "source": {"name": "CGDME notices", "url": "https://cgdme.in/"}}, now.isoformat(timespec="seconds"))
     checks = {"lists_used": used, "rounds": rounds, "cutoffs": len(docs), "colleges": len(colleges),
               "rows": sum(len(L["rows"]) for L in lists.values()),
               "retained_unprinted": {f"{y} {r}": L["retained"] for (y, r), L in lists.items() if L["retained"]},

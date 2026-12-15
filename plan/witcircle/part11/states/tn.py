@@ -35,6 +35,7 @@ urllib3.disable_warnings()
 sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
 from docs import db  # noqa: E402
+from readhelp import again_stored  # noqa: E402
 from states_register import keep  # noqa: E402
 
 OUT = Path(__file__).parent / "data" / "tn"
@@ -423,11 +424,14 @@ def read(doc, kind, which):
         if not h:
             continue
         if kind == 1 and "GRANK" in h:
-            rows += (rows1_a if which == "a" else rows1_b)(p, h)
+            got = (rows1_a if which == "a" else rows1_b)(p, h)
         elif kind == 2 and "RANK" in h:
-            rows += (rows2_a if which == "a" else rows2_b)(p, h)
+            got = (rows2_a if which == "a" else rows2_b)(p, h)
         elif kind == 3 and "COMMUNITY" in h:
-            rows += (rows3_a if which == "a" else rows3_b)(p, h)
+            got = (rows3_a if which == "a" else rows3_b)(p, h)
+        else:
+            continue
+        rows += [{**r, "page": p.number + 1} for r in got]
     return rows
 
 
@@ -459,6 +463,11 @@ def main():
         found = [classify(o) for o in links()]
         lj.write_text(json.dumps(found, indent=1))
     summary = []
+    if "stored" in sys.argv[1:]:  # each row's page, from the kept copies (rows must stay the same)
+        use = lambda r: {k: v for k, v in r.items() if k != "from_college"}  # noqa: E731
+        return again_stored(d, OUT, json.loads((OUT / "summary.json").read_text()),
+                            lambda doc: (read(doc, layout(doc), "a"), read(doc, layout(doc), "b")), save,
+                            agree=lambda a, b: [use(x) for x in a] == [use(y) for y in b])
     redo = set()
     if "differ" in sys.argv[1:] and (OUT / "summary.json").exists():  # read again only the lists whose reads differed
         redo = {s["doc"] for s in json.loads((OUT / "summary.json").read_text()) if not s["reads_agree"]}

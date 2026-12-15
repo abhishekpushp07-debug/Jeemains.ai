@@ -49,6 +49,7 @@ LISTS = [
     ("cg_2026_R1", 2026, "R1", 2171), ("cg_2026_R2", 2026, "R2", 2199), ("cg_2026_R3", 2026, "R3", 2242),
     ("cg_2026_STRAY", 2026, "STRAY", 2260), ("cg_2026_SSTRAY", 2026, "SSTRAY", 2312), ("cg_2026_SSTRAY2", 2026, "SSTRAY2", 2335),
     ("cg_2026_SSTRAY3", 2026, "SSTRAY3", 2371), ("cg_2026_SSTRAY4", 2026, "SSTRAY4", 2387),
+    ("cg_2026_SSTRAY5", 2026, "SSTRAY5", 2400),  # Round 9 (Special Stray Round-5), 14 Dec 2026: one MBBS seat (RIMS Raipur)
 ]
 COURSES = ("MBBS", "BDS")
 ROLE = [(r"^s\.?no$|^sn$", "sno"), (r"^allottedinstitut|^instituename|^institutename|^institue", "inst"),

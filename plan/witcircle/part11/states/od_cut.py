@@ -118,6 +118,7 @@ def main():
             g = groups.setdefault((year, name, cid, b["course"], quota_of(r, b), b["acat"]),
                                   {"airs": [], "doc": s["doc"], "kind": kind, "printed": collections.Counter()})
             g["airs"].append(r["air"])
+            g.setdefault("pages", {}).setdefault(r["air"], r["page"])  # the closing row's page, shown with its number
             g["printed"][b["quota"] or "-"] += 1
     # 2024: OJEE's consolidated admitted list after the spot / stray round (od24.py), the final seat holders of all rounds
     s24 = json.loads((DATA / "summary24.json").read_text())

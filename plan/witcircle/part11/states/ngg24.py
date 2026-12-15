@@ -24,9 +24,9 @@ def cell(c):
 
 
 def _parse(tables, sections, stop):
-    """tables: [(title, rows)] in page order -> values [(section no., name, column, air, score)], odd."""
+    """tables: [(title, rows, page)] in page order -> values [(section no., name, column, air, score, page)], odd."""
     out, odd, sec, cols = [], [], None, None
-    for title, rows in tables:
+    for title, rows, page in tables:
         if HEADING.search(title):
             if stop in title:
                 sec = None
@@ -67,7 +67,7 @@ def _parse(tables, sections, stop):
                 if not (re.fullmatch(r"\d+", a) and re.fullmatch(r"\d+", s)):
                     odd.append(f"{sections[sec][0]}: {cs[1][:30]} {cols[j // 2]}: {a!r} / {s!r}")
                     continue
-                out.append((sec, cs[1], cols[j // 2], int(a), int(s)))
+                out.append((sec, cs[1], cols[j // 2], int(a), int(s), page))
     return out, odd
 
 
@@ -77,7 +77,7 @@ def read_a(path, sections, stop):
         prev = 0
         for t in p.find_tables().tables:
             title = " ".join(p.get_textbox(pymupdf.Rect(0, prev, p.rect.width, t.bbox[1])).split())
-            tabs.append((title, t.extract()))
+            tabs.append((title, t.extract(), p.number + 1))
             prev = t.bbox[3]
     return _parse(tabs, sections, stop)
 
@@ -91,7 +91,7 @@ def read_b(path, sections, stop):
             q = p.filter(lambda o: not (o.get("object_type") == "rect" and (o["x1"] - o["x0"]) * (o["bottom"] - o["top"]) > big))
             for t in q.find_tables():
                 title = " ".join((q.crop((0, prev, q.width, max(prev + 0.1, t.bbox[1]))).extract_text() or "").split())
-                tabs.append((title, t.extract()))
+                tabs.append((title, t.extract(), p.page_number))
                 prev = t.bbox[3]
             p.close()
     vals, odd = _parse(tabs, sections, stop)

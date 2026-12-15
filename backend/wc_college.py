@@ -38,6 +38,12 @@ async def active_build(db, authority: str = "MCC"):
     return await db.wc_college_builds.find_one({"authority": authority, "ok": True}, sort=[("at", -1)])
 
 
+def src_page(src: dict):
+    """The page of a number's closing row: MCC and some states write it as "page", others as "page_of_close"; a build
+    that kept only the closing row's serial has none (its document is still linked)."""
+    return src.get("page", src.get("page_of_close"))
+
+
 async def held_keys(db) -> set:
     return {h["_id"] async for h in db.wc_college_holds.find({"held": True}, {"_id": 1})}
 
@@ -66,9 +72,10 @@ async def coverage(db) -> dict:
 
 
 async def tools_open(db) -> bool:
-    """Complete coverage, and the owner has not turned the college tools off."""
+    """Complete coverage, and the owner has turned the college tools on: coverage with sourced notes for missing rounds is not
+    checking, so the five tools open on the owner's own release ("saare 36 states ke baad, ek saath"), never by themselves."""
     sw = await db.wc_settings.find_one({"_id": "college_tools"}) or {}
-    return (await coverage(db))["complete"] and sw.get("on") is not False
+    return (await coverage(db))["complete"] and sw.get("on") is True
 
 
 class HoldIn(BaseModel):
@@ -97,7 +104,7 @@ def make_router(db):
         want = {c for c in cats.upper().split(",") if c in SEAT_CATS} | {"OPEN"}
         held = await held_keys(db)
         cut = [[r["year"], r["round"], r["college"], r["course"], r["quota"], r["cat"], r["open"], r["close"], r["held"], (r.get("marks") or {}).get("mid"),
-                r["src"]["doc"], r["src"]["page"]]
+                r["src"]["doc"], src_page(r["src"])]
                async for r in db.wc_college_cutoffs.find({"build": b["_id"], "cat": {"$in": sorted(want)}}) if key_of(r) not in held]
         colleges = [[c["_id"], c["name"], c.get("state"), c.get("type")]
                     async for c in db.wc_colleges.find({"authority": "MCC", "build": b["_id"]}, {"name": 1, "state": 1, "type": 1})]  # this build's colleges
@@ -150,14 +157,18 @@ def make_router(db):
         held = await held_keys(db)
         out = [{"key": key_of(r), "college": r["college"], "name": names.get(r["college"], ""), "course": r["course"], "quota": r["quota"],
                 "cat": r["cat"], "open": r["open"], "close": r["close"], "seats": r["held"], "marks": r.get("marks"), "held": key_of(r) in held,
-                "source": {"doc": r["src"]["doc"], "page": r["src"]["page"], "url": f"{docs.get(r['src']['doc'], '')}#page={r['src']['page']}"}} for r in rows]
+                "source": {"doc": r["src"]["doc"], "page": src_page(r["src"]),
+                           "url": docs.get(r["src"]["doc"], "") + (f"#page={src_page(r['src'])}" if src_page(r["src"]) else "")}} for r in rows]
         return JSONResponse({"build": b["_id"], "rows": out}, headers=NO_STORE)
 
     @router.post("/owner/witcircle/college/tools")
     async def owner_tools(body: ToolsIn, request: Request):
-        """The owner may turn the college tools off (and on again) once they are open; every switch is kept and logged."""
+        """The owner turns the college tools on (they open only then, and only once coverage is complete) and off again;
+        every switch is kept and logged."""
         from owner_panel import owner_session
         who = (await owner_session(db, request, write=True)).get("who", "")
+        if body.on and not (await coverage(db))["complete"]:  # never armed early: they would open by themselves later
+            raise HTTPException(409, "Coverage is not complete yet: the college tools can be turned on once it is.")
         now = datetime.now(timezone.utc)
         await db.wc_settings.update_one({"_id": "college_tools"}, {"$set": {"on": body.on, "at": now, "by": who},
                                                                     "$push": {"history": {"on": body.on, "by": who, "at": now}}}, upsert=True)

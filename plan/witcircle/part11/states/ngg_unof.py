@@ -289,7 +289,7 @@ def rows_2024(c24):
         structural = any(w in o for w in ("values for", "blank between", "without a serial", "before the heading"))
         problems.append(("2024 PDF: " if structural else "left out: 2024 ") + o)
     out = []
-    for n, (sec, name, col, air, score) in enumerate(a):
+    for n, (sec, name, col, air, score, page) in enumerate(a):
         title, kind, arg = c24["sections"][sec]
         if kind == "cats":
             if col not in arg:
@@ -302,7 +302,7 @@ def rows_2024(c24):
             problems.append(f"2024 PDF: round {rnd!r} not known in {title}")
             continue
         out.append({"year": 2024, "name": name, "quota": q, "cat": cat, "round": rnd, "close": air, "score": score,
-                    "table": title, "row": n + 1, "pdf": True})
+                    "table": title, "row": n + 1, "pdf": True, "page": page})
     return out, problems
 
 
@@ -386,7 +386,7 @@ def main():
     via = f"neetugguidance.in (Career World, Kota): {state} Cutoff page"
     for r in use:
         y = r["year"]
-        src = ({"doc": f"ngg_{conf['st']}_2024_pdf", "table": r["table"][:120], "serial": r["row"]} if r.get("pdf") else
+        src = ({"doc": f"ngg_{conf['st']}_2024_pdf", "table": r["table"][:120], "serial": r["row"], "page": r["page"]} if r.get("pdf") else
                {"doc": f"ngg_cut_{conf['n']}", "table": r["table"][:120], "row": r["row"]})
         out.append({"_id": f"{build}:{y}:{r['round']}:{r['college']}:MBBS:{r['quota']}:{r['cat']}", "build": build,
                     "authority": state, "year": y, "round": r["round"], "round_name": ROUND_NAME[r["round"]],

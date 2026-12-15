@@ -26,7 +26,7 @@ import urllib3
 urllib3.disable_warnings()
 sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
-from docs import db  # noqa: E402
+from docs import db, local  # noqa: E402
 from states_register import keep  # noqa: E402
 
 OUT = Path(__file__).parent / "data" / "kl"
@@ -198,7 +198,7 @@ def read_a(doc):
                     t = " ".join(sp["text"].split())
                     if t:
                         cells.append((sp["bbox"][1], sp["bbox"][0], t))
-        rows += build(cells, h, foot(words, h))
+        rows += [{**r, "page": p.number + 1} for r in build(cells, h, foot(words, h))]
     return rows
 
 
@@ -219,7 +219,7 @@ def read_b(doc):
                 runs[-1][3] = w[2]
             else:
                 runs.append([w[1], w[0], w[4], w[2]])
-        rows += build([(y, x, t) for y, x, t, _ in runs], h, foot(words, h))
+        rows += [{**r, "page": p.number + 1} for r in build([(y, x, t) for y, x, t, _ in runs], h, foot(words, h))]
     return rows
 
 
@@ -232,20 +232,34 @@ def main():
     lj.write_text(json.dumps(found, indent=1))
     summary = json.loads((OUT / "summary.json").read_text()) if (OUT / "summary.json").exists() else []
     done = {s["doc"] for s in summary}
+    # stored: read again, from the copy kept in object storage, every allotment list already read; the rows must come
+    # out exactly as before (the page of each row is added), else the list is left as it was
+    stored = "stored" in sys.argv[1:]
     for o in found:
         _id = f"kl_{o['year']}_{o['kind']}_{o['round']}"
-        if _id in done and not again:
+        before = None
+        if stored:
+            if o["kind"] != "result" or not (OUT / f"{_id}.jsonl.gz").exists():
+                continue
+            before = [json.loads(x) for x in gzip.open(OUT / f"{_id}.jsonl.gz", "rt")]
+            kept = d.wc_college_docs.find_one({"_id": _id})
+            data, src = local(kept).read_bytes(), kept["url"]
+        elif _id in done and not again:
             continue
-        try:
-            data, src = fetch(o["url"])
-        except (requests.RequestException, RuntimeError) as e:
-            print(_id, "NOT FETCHED", str(e)[:80], flush=True)
-            continue
-        keep(d, _id, {"name": o["title"], "url": src}, "result" if o["kind"] == "result" else "lastrank", o["year"], "Kerala", data)
+        else:
+            try:
+                data, src = fetch(o["url"])
+            except (requests.RequestException, RuntimeError) as e:
+                print(_id, "NOT FETCHED", str(e)[:80], flush=True)
+                continue
+            keep(d, _id, {"name": o["title"], "url": src}, "result" if o["kind"] == "result" else "lastrank", o["year"], "Kerala", data)
         s = {"doc": _id, **{k: o[k] for k in ("year", "kind", "round", "title")}, "src": src}
         if o["kind"] == "result":
             doc = pymupdf.open(stream=data)
             a, b = read_a(doc), read_b(doc)
+            if before is not None and [{k: v for k, v in r.items() if k != "page"} for r in a] != before:
+                print(_id, "NOT THE SAME ROWS AS BEFORE: left as it was", flush=True)
+                continue
             with gzip.open(OUT / f"{_id}.jsonl.gz", "wt") as f:
                 for r in a:
                     f.write(json.dumps(r) + "\n")

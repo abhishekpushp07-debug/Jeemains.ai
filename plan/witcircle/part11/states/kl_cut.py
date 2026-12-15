@@ -23,7 +23,7 @@ from pathlib import Path
 import pymupdf
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
-from docs import db  # noqa: E402
+from docs import db, local  # noqa: E402
 
 DATA = Path(__file__).parent / "data" / "kl"
 AUTH = "Kerala"
@@ -41,7 +41,7 @@ def lastranks(d, year, phase):
     x = d.wc_college_docs.find_one({"_id": f"kl_{year}_lastrank_{phase}"})
     if not x:
         return {}
-    doc = pymupdf.open(f"/tmp/wc_mcc/docs/{x['sha']}.pdf")
+    doc = pymupdf.open(local(x))  # the kept copy: this machine's cache, else object storage
     out, course = {}, None
     for p in doc:
         words = p.get_text("words")
@@ -113,7 +113,7 @@ def main():
                      "course": course, "quota": "STATE", "cat": cat, "rank_kind": "KEAM rank",
                      "open": int(rs[0]["rank"]), "close": int(rs[-1]["rank"]), "held": len(rs),
                      "provisional_screening": sum(r["flag"] for r in rs),
-                     "src": {"doc": f"kl_{year}_result_{rnd}", "sl_of_close": rs[-1]["sl"]}})
+                     "src": {"doc": f"kl_{year}_result_{rnd}", "sl_of_close": rs[-1]["sl"], "page_of_close": rs[-1].get("page")}})
     # third look: CEE's last-rank tables
     third = {}
     for year in (2024, 2025, 2026):

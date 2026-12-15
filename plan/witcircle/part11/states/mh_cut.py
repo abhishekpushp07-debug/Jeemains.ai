@@ -147,9 +147,10 @@ def main():
                 key, plain = lab
                 words[key] = plain
                 rows_used += 1
-                g = groups.setdefault((year, rnd, r["code"], key), {"airs": [], "src": []})
+                g = groups.setdefault((year, rnd, r["code"], key), {"airs": [], "src": [], "pages": []})
                 g["airs"].append(r["air"])
                 g["src"].append(r["sr"])
+                g["pages"].append(r.get("page"))
             if rnd == "R1":
                 per = collections.Counter(r["code"] for r in held if label(r["quota"]))
                 over = {c: (n, sm[year].get(c, {}).get("seats")) for c, n in per.items() if c in sm[year] and n > sm[year][c]["seats"]}
@@ -179,7 +180,8 @@ def main():
                      "round_kind": kinds[f"mh_{year}_{rnd}"], "main": rnd in MAIN, "college": f"MH:{code}",
                      "course": "MBBS" if code[0] == "1" else "BDS", "quota": "STATE", "cat": key, "rank_kind": "AIR",
                      "open": a[0], "close": a[-1], "held": len(a),
-                     "src": {"doc": f"mh_{year}_{rnd}", "sr_of_close": g["src"][g["airs"].index(a[-1])]}})
+                     "src": {"doc": f"mh_{year}_{rnd}", "sr_of_close": g["src"][g["airs"].index(a[-1])],
+                             "page_of_close": g["pages"][g["airs"].index(a[-1])]}})
     for i in range(0, len(docs), 1000):
         d.wc_college_cutoffs.insert_many(docs[i:i + 1000])
     for key, plain in words.items():

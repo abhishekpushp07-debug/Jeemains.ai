@@ -86,12 +86,12 @@ def sheet(tables_of, n):
                     if not (m and cs[3].isdigit() and cs[4].isdigit()):
                         odd.append(f"page {pno + 1}: {cs}")
                         continue
-                    out.append((2024, inst, course, m.group(1).replace(" ", "_"), m.group(2), int(cs[4]), int(cs[3]), cs[2]))
+                    out.append((2024, inst, course, m.group(1).replace(" ", "_"), m.group(2), int(cs[4]), int(cs[3]), cs[2], pno + 1))
                 elif year == 2025 and len(cs) == 7:
                     if not (cs[5].isdigit() and cs[6].isdigit()):
                         odd.append(f"page {pno + 1}: {cs}")
                         continue
-                    out.append((2025, cs[0], cs[1], cs[3], cs[4], int(cs[5]), int(cs[6]), f"{cs[3]} | {cs[4]}"))
+                    out.append((2025, cs[0], cs[1], cs[3], cs[4], int(cs[5]), int(cs[6]), f"{cs[3]} | {cs[4]}", pno + 1))
                 elif any(cs):
                     odd.append(f"page {pno + 1}: {len(cs)} cells {cs[:3]}")
     return out, odd
@@ -130,7 +130,7 @@ def main():
     if a != b or odd_a or odd_b or not a:
         problems.append(f"cut-off sheet: reads differ or odd rows ({len(a)} / {len(b)}, odd {odd_a[:2]} {odd_b[:2]})")
     final = {}
-    for year, inst, course, q, cat, close, marks, raw in a:
+    for year, inst, course, q, cat, close, marks, raw, page in a:
         qq = quota_of(q)
         if not qq:
             problems.append(f"cut-off sheet {year}: quota {q!r} not known")
@@ -151,9 +151,9 @@ def main():
             if raw in p0:
                 problems.append(f"cut-off sheet {year}: {inst} {c} {q} {cat} printed twice")
                 continue
-            final[k] = (max(c0, close), min(m0, marks), {**p0, raw: (close, marks)})
+            final[k] = (max(c0, close), min(m0, marks), {**p0, raw: (close, marks, page)})
             continue
-        final[k] = (close, marks, {raw: (close, marks)})
+        final[k] = (close, marks, {raw: (close, marks, page)})
     used.append({"doc": pb.CUTOFF[0], "rows": len(a), "years": sorted({x[0] for x in a})})
     write(d, now, build, problems, groups, colleges, used, lists, final)
 
@@ -245,7 +245,8 @@ def write(d, now, build, problems, groups, colleges, used, lists, final):
                      **({"printed_rows": [{"label": p, "close": v[0], "marks": v[1]} for p, v in printed.items()],
                          "combined": "one category printed under two typed labels; closing = larger rank, lower marks"}
                         if len(printed) > 1 else {}),
-                     "src": {"doc": pb.CUTOFF[0], "url": SHEET_URL}})
+                     "src": {"doc": pb.CUTOFF[0], "url": SHEET_URL,
+                             "page_of_close": next(v[2] for v in printed.values() if v[0] == close)}})
     for i in range(0, len(docs), 1000):
         d.wc_college_cutoffs.insert_many(docs[i:i + 1000])
     for cid, c in colleges.items():

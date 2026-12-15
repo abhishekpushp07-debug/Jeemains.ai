@@ -61,7 +61,8 @@ def rows_2024(match):
         elif r["girls"]:
             cat += "-G"
         out.append({"name": r["name"], "college": mapping[r["name"]][0], "kind": kind, "cat": cat, "round": r["round"],
-                    "close": r["close"], "score": r["score"], "src": {"page_row": r["sno"], "mode": r["mode"]}})
+                    "close": r["close"], "score": r["score"], "src": {"page_row": r["sno"], "mode": r["mode"],
+                                                                      **({"page": r["page"]} if r.get("page") else {})}})
     return out, mapping
 
 
@@ -124,7 +125,8 @@ def main():
         keep_page(d, "ngg_up_2024_pdf", PDF24, (DATA / "up" / "unofficial" / "up_cutoff_2024_neetugguidance.pdf").read_bytes(), STATE,
                   kind="unofficial_pdf", mime="application/pdf", ext="pdf")
     out = []
-    for r in d.wc_college_cutoffs.find({"build": old["_id"]}):  # 2026, UP's own lists, unchanged
+    # 2026, UP's own lists, unchanged (only the official rows: the latest ok build may itself be one of these builds)
+    for r in d.wc_college_cutoffs.find({"build": old["_id"], "source": {"$ne": "unofficial"}}):
         r["_id"] = build + r["_id"][len(old["_id"]):]
         r["build"] = build
         r["source"] = "official"

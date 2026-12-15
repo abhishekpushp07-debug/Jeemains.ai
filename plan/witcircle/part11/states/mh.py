@@ -25,7 +25,7 @@ import urllib3
 urllib3.disable_warnings()
 sys.path.insert(0, str(Path(__file__).parent.parent / "mcc"))
 sys.path.insert(0, str(Path(__file__).parent))
-from docs import db  # noqa: E402
+from docs import db, local  # noqa: E402
 from states_register import keep  # noqa: E402
 
 OUT = Path(__file__).parent / "data" / "mh"  # on /app: /tmp is cleared by the environment
@@ -126,7 +126,7 @@ def read_a(doc):
             quota = " | ".join(" ".join(x.split()) for x in parts)
             rest = l[c2:].strip()
             rows.append({"sr": int(m.group(1)), "air": int(m.group(2)), "g": l[g:g + 1],
-                         "cat": " ".join(l[g + 1:q2].split()), "quota": quota, "code": seat(quota, rest)})
+                         "cat": " ".join(l[g + 1:q2].split()), "quota": quota, "code": seat(quota, rest), "page": p.number + 1})
     return rows
 
 
@@ -179,32 +179,46 @@ def read_b(doc):
                     prev = w[2]
             quota = " | ".join(" ".join(x) for x in parts)
             rest = " ".join(w[1] for w in ws if w[0] >= stop)
-            rows.append({"sr": int(t[0]), "air": int(t[1]), "g": g, "cat": " ".join(cat), "quota": quota, "code": seat(quota, rest)})
+            rows.append({"sr": int(t[0]), "air": int(t[1]), "g": g, "cat": " ".join(cat), "quota": quota, "code": seat(quota, rest),
+                         "page": p.number + 1})
     return rows
 
 
 def main():
     d = db()
     again = "again" in sys.argv[1:]
+    # stored: read again, from the copy kept in object storage, every list already read (same fingerprint); the rows
+    # must come out exactly as before, the page of each row is added
+    stored = "stored" in sys.argv[1:]
     OUT.mkdir(parents=True, exist_ok=True)
     summary = []
-    for o in lists():
+    todo = ([{"year": int(p.name.split("_")[1]), "round": p.name.split("_")[2][:-9], "doc": d.wc_college_docs.find_one({"_id": p.name[:-9]})}
+             for p in sorted(OUT.glob("mh_*.jsonl.gz"))] if stored else lists())
+    for o in todo:
         _id = f"mh_{o['year']}_{o['round']}"
         path = OUT / f"{_id}.jsonl.gz"
-        if path.exists() and not again:
+        before = None
+        if stored:
+            before = [json.loads(x) for x in gzip.open(path, "rt")]
+            data, src, o["name"] = local(o["doc"]).read_bytes(), o["doc"]["url"], o["doc"]["name"]
+        elif path.exists() and not again:
             continue
-        data, src = fetch(o["url"])
-        keep(d, _id, {"name": o["name"], "url": src}, "result", o["year"], "Maharashtra", data)
+        else:
+            data, src = fetch(o["url"])
+            keep(d, _id, {"name": o["name"], "url": src}, "result", o["year"], "Maharashtra", data)
         doc = pymupdf.open(stream=data)
         a, b = read_a(doc), read_b(doc)
-        ka = [(r["sr"], r["air"], r["g"], r["cat"], r["quota"], r["code"]) for r in a]
-        kb = [(r["sr"], r["air"], r["g"], r["cat"], r["quota"], r["code"]) for r in b]
+        ka = [(r["sr"], r["air"], r["g"], r["cat"], r["quota"], r["code"], r["page"]) for r in a]
+        kb = [(r["sr"], r["air"], r["g"], r["cat"], r["quota"], r["code"], r["page"]) for r in b]
         diff = [(x, y) for x, y in zip(ka, kb) if x != y][:20]
         same = ka == kb
+        if before is not None and [{k: r[k] for k in ("sr", "air", "cat", "quota", "code")} for r in a] != before:
+            print(_id, "NOT THE SAME ROWS AS BEFORE: left as it was", flush=True)
+            continue
         held = sum(1 for r in a if r["code"])
         with gzip.open(path, "wt") as f:  # gender read for the comparison only; names, roll and form numbers never kept
             for r in a:
-                f.write(json.dumps({k: r[k] for k in ("sr", "air", "cat", "quota", "code")}) + "\n")
+                f.write(json.dumps({k: r[k] for k in ("sr", "air", "cat", "quota", "code", "page")}) + "\n")
         s = {"doc": _id, "year": o["year"], "round": o["round"], "title": o["name"], "src": src, "pages": len(doc),
              "rows": len(a), "rows_b": len(b), "held": held, "reads_agree": same, "diff": diff,
              "codes_unknown": sum(1 for r in a if r["code"] == "?")}

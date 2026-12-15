@@ -313,3 +313,72 @@ Still open: AP, Assam, MP, Odisha, Punjab, Rajasthan (readers running), Uttarakh
   no gaps. Audit 292 / 292 (265 page, 27 OCR).
 
   stay as reviewed (report = every seat allotted in the round; list = holders after it; both kept on the row).
+- 14 Dec ~20:15 Gate: `wc_college.tools_open` said True (coverage counts sourced year/round-missing notes as whole, and the owner
+  switch defaulted to on). The app still showed SOON (CollegeSoon is fixed in the tabs), but the pack API would have served
+  with NEET on. Now the five tools open only when coverage is complete AND the owner has turned them on (default closed);
+  control room text says so. tests/test_wc_college.py: 6 passed (own test database). Live: complete True, tools_open False.
+- 15 Dec ~21:18 Chhattisgarh 2026 Round 9 (Special Stray Round-5): CGDME notice 2400 (14 Dec 2026, Drive file) is the
+  allotment list: one MBBS seat, RIMS Raipur, Mgmt, UR-NC, NEET rank 137105 (notices 2399 / 2401: that seat's schedule and
+  last date). cg.py both reads agree (1 row). `cg-20261215-211808` ok: 1596 cutoffs, no gaps; the "not out yet" note is
+  now kind round-source (its old text kept in `before`; cg_cut.py now does this for any pending round once read).
+  Audit 545 / 545. Re-checked 15 Dec: Uttarakhand 2026 SSTRAY2 / BDS-R6 (merit lists only), AP 2026 MQ second stray
+  (notifications only), Bihar SSTRAY-2 (advertisements only) still not out; BFUHS answers 403 now.
+- 15 Dec ~21:25 Integrity look at every authority's newest ok build: stored cut-offs = the build's own count everywhere it
+  reports one; no open > close. Bihar's 583 "same key" pairs are its FEMALE / GENERAL seat types (field seat_type), not
+  doubles. Tamil Nadu stores ranks as printed text ("138A": 56 of 9566 carry letters): compared as numbers, open <= close
+  everywhere; the college tools must compare TN ranks as numbers (the letter is a tie mark), never as text.
+- 15 Dec ~21:23 Jharkhand 2024 Round 2 found on JCECEB's own site (jceceb.jharkhand.gov.in/download/1574.pdf; not on the
+  portal or the blob storage): 9 pages, 183 rows (145 MBBS/BDS), both reads agree, checks clean. jh.py takes a full address
+  for such a file (src / local). `jh-20261215-212305` ok: 622 cutoffs, no gaps; the 2024 R2 note is now round-source (old
+  text kept). Third look (Board's 2025-26 table) 151 / 151 same. Audit 480 / 480.
+- 15 Dec ~21:25 Assam 2024 found in the Internet Archive (listing its captures of DME Assam's folder): Round 1
+  (admission_notice-1st_counseling_neet-ug2024, 162 pages), 3rd round (21-10-2024, 129), Stray (29-10-2024, 37), extra
+  Stray (29); Round 2's selection list not kept (notices only). Same layout as 2025-26 (2024's 11-column lists print no
+  remark: the reader takes them without one). Reading.
+- 15 Dec ~21:57 Assam: 2024 lists read (both readers agree): R1 3098 rows, 3rd round 2784, Stray 691, extra Stray 600
+  (round STRAY2). Two reader fixes, all 11 Assam lists re-read (all agree): (1) the last row of a page has vertical rulings
+  that stop short: read A now cuts PyMuPDF's table at its own column edges full height (a_tables), as read B already did;
+  (2) a candidate's "Withheld" may sit in the NEET cell. MEANING FIX: a selection printed "EWS --> UR (112) UR -->EWS
+  <college>" is, by DME Assam's admission rules, a reserved-category candidate holding this seat on merit as UR (and a UR
+  seat of college 112 goes to that category): counted as UR now (field on_merit_from keeps the printed category). Before,
+  the first category was taken: 2025 R1 (165 seats) and 2026 R1 (210) sat under EWS / OBC / SC / ST; 2024 R1 77, R3 18.
+  `as-20261215-215725` ok: 846 cutoffs, 19 colleges, years 2024-2026; gaps 2024 R2 (not archived), 2025 R2-R4 (not
+  archived). Audit 388 / 388.
+- 15 Dec ~22:05 After testing agent iteration 236 (gate OK: 6/6 tests, live tools_open False, pack 410/423, never 200):
+  backend reads a number's page as src.page or src.page_of_close (wc_college.src_page; no page -> the document link without
+  #page, never a crash); POST owner college/tools on=true while coverage is incomplete -> 409 (never armed early; test added,
+  6 passed). Odisha: od_cut.py keeps each closing row's page: `od-20261215-220238` ok, 2242 cutoffs, all with page_of_close;
+  audit 518 / 518 (218 page, 300 by application no.). Tamil Nadu: tn_cut.py stores open / close as numbers (a rank printed
+  with a letter keeps open_printed / close_printed). STILL TO DO before the tools open: the closing row's page in Kerala
+  (sl_of_close), Maharashtra (sr_of_close), Tamil Nadu (sno_of_close), Telangana / West Bengal (rank_of_close), UP (row /
+  page_row), Karnataka / Rajasthan / Gujarat table rows, Punjab's 556 cut-off-sheet rows (url), A&N / Chandigarh aggregator rows.
+- 15 Dec ~22:10 Uttarakhand: the counselling page's two new files (UploadDocs/splstrayround2.pdf, BDSround86.pdf; kept in
+  data/uk/pdf) are procedure notices: MBBS Special Stray Round-2 and BDS Round-6 seats were allotted in person at HNBUMU
+  (16-11 / 26-11-2026); no allotment list posted. Notes now say so (old text in history): `uk-20261215-221034` ok, 1068.
+  Bihar 2026 SSTRAY-2: still only the application notices (Adv. 2026/20, /21). AP drntr and Punjab BFUHS answer 403.
+  Gujarat ncode / Assam 2025 R2-R4: no archived copies. J&K 2025: lists only on jkbopee.gov.in (no answer).
+- 15 Dec ~22:25 Closing row's page for the states that kept only a serial or rank (owner: every number traceable to its
+  document and page). Each list read again from its copy kept in object storage (docs.local; same fingerprint), both
+  reads; a list is rewritten only when its rows come out exactly as before (readhelp.again_stored; mh.py / kl.py inline;
+  "python3 <state>.py stored"); copies of the old rows kept in data/<state>_before_pages_20261215/. Every list: rows
+  unchanged, both reads agree, page added. Builds (all ok, every cut-off with src.page_of_close), audit all "on its page":
+  Maharashtra `mh-20261215-221545` 28850 (941 / 941), Kerala `kl-20261215-221927` 7594 (670; kl_cut.py now opens CEE's
+  last-rank tables through docs.local, not /tmp), Telangana `tg-20261215-222248` 11977 (733), West Bengal
+  `wb-20261215-222249` 3627 (790), Tamil Nadu `tn-20261215-222250` 9566 (825; ranks numbers, printed letter kept).
+- 15 Dec ~22:38 Punjab: pb_cut.py keeps the cut-off sheet's page: `pb-20261215-222454` ok, 1248 / 1248 with page, audit
+  280 (230 on page + 50 by merit no.). UP: up_ngg24.py keeps each 2024 row's page (702 rows, both reads agree, rows as
+  before); up_unof.py copied the WHOLE previous build as "2026 official" (that build was itself an up_unof build): its
+  unofficial rows collided (E11000) twice -> runs `up-20261215-222614` / `-222720` stopped before their build record;
+  their rows are kept, marked "unusable" (never served: no build record). Fixed: copies only rows whose source is not
+  unofficial. DGME UP added a Second Stray Round today (rows dated 15/12/2026, inserted by rank, so later serials moved:
+  the audit's 14 "row differs" on the old build). up.py read B now joins "Second Stray Round" + its category cell (private
+  colleges leave the cell open); up_cut.py knows it (STRAY2) and takes UP's Round 1 seat matrix from object storage
+  (docs.local) when /tmp has none. Re-read all 120 college pages: 15274 rows, both reads agree (old pages kept in
+  data/up/2026_before_20261215/). `up-20261215-223803` (2026 official) ok; `up-20261215-223810` ok 2731 cut-offs
+  (2026 official 1393, 2024 unofficial 699 with page, 2025 unofficial 639 by table / row); audit 665: 201 on page, 247 in
+  document, 217 on the official page asked again, 0 not found.
+- 15 Dec ~22:41 Unofficial 2024 PDFs (ngg24.py both reads now carry each value's page; ngg_unof.py keeps it in src):
+  Karnataka `ka-20261215-224007` ok 7827 (audit 374 on page + 197 in document), Rajasthan `rj-20261215-224020` ok 3884
+  (241 + 59); counts as before (513 / 443 unofficial values). Left without a page, by nature: web pages (UP's own college
+  pages: college code + row; the aggregator's HTML tables: table + row; Gujarat's 130, KA / RJ / UP 2025) and A&N /
+  Chandigarh / DNH-DD aggregator rows (doc + year + category).
