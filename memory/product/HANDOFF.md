@@ -4,9 +4,19 @@
 **Wit Cards** is an independent, premium JEE / NEET study app based on the mechanics of the owner's earlier JEELIVE app. It has its own FastAPI + MongoDB backend, accounts and data.
 - **Stack:** Expo / React Native in **/app/frontend** (yes, the Expo app lives there); backend in /app/backend.
 - **Builder agent:** `mobile_dev` (Expo). The tester is `e2e_tester`.
-- **Preview:** https://witcards-jee--7dwx0gi8.preview.emergentagent.com (env_slug `rapid-rank--8vhe42xh`). Production (deployed before Phase 36): https://rapid-rank.emergent.host.
+- **Preview:** https://witcards-jee--7dwx0gi8.preview.emergentagent.com (env_slug `witcards-jee--7dwx0gi8`, confirmed 15 Dec 2026). Production (deployed before Phase 36): https://rapid-rank.emergent.host.
 - **Master scope:** /app/memory/product/overview.md. Each phase has its own phaseNN/requirement.md, journeys.md and report.md.
-- **Next free ids:** REQ-1034, JRN-571, Q-410. The next independent test report is /app/e1_test_reports/iteration_54.json (never overwrite older ones).
+- **Next free ids (after the 43c docs):** REQ-1093, JRN-605, Q-434. Next independent test report: /app/e1_test_reports/iteration_57.json (never overwrite older ones).
+- **Phase 43 status:** 43a CLOSED (iteration_54/55), 43b CLOSED (iteration_56), 43c CLOSED (iteration_57). Phase 44 CLOSED (eng 1–25, iteration_58/59). Phase 45 (eng 26–50) tested in iteration_60; Phase 46 (eng 51–75) tested in iteration_61; Phase 47 (eng 76–100) tested in iteration_62 (UoH photo → the vision check, Phase 48). Next independent report: iteration_63.json. Next free ids: REQ-1138, JRN-635, Q-470.
+- **Status update (15 Dec 2026, night, root):**
+  - Engineering 1–100 FROZEN by the owner (96 live).
+  - Phase 48: medical 1–25 data.
+  - Phase 49: speed, CLOSED iteration_63.
+  - Phase 50: medical presentation + NEET Rank, CLOSED iteration_64.
+  - Phase 51: medical richness, CLOSED iteration_71 (14/15; its 2 bugs fixed first in Phase 52). Q-495 15 % and Q-497 40 % accepted as source-limited.
+  - Phases 52–54: medical 26–100, docs written; after Phase 54, STOP for the owner's review.
+  - Next independent report: iteration_72.json. Next free ids: REQ-1211, JRN-684, Q-529.
+- **Phase 43 split:** 43a free-facts engine (dry runs) → 43b 5-college pilot → 43c speed gate + production data path. Docs: phase43a/.
 
 ## 2. Standing owner rules (the "golden / diamond rules")
 - **Authority and pace:** the CTO has full authority. Don't stop, and don't ask the owner except for money, credentials or a real conflict with an earlier owner rule.
@@ -20,6 +30,56 @@
 - **Talking to the owner:** he is non-technical and writes Hinglish. Keep replies short and plain.
 
 ## 3. Done and independently tested (most recent first)
+- **48 (built 16 Dec 2026; waits for its independent test):** the VISION CHECK (the one AI use: Gemini 2.5 Flash, yes/no
+  label, cached, ledgered, $0.05 cap, outage-safe; `research/vision.py`) over every live photo of eng 1–100 + AIIMS + MMC,
+  rejects withdrawn, re-pick; total vision $0.0727. Medical 1–25 LIVE IN PREVIEW: 18 imported; held CMC, SGPGI, Sree
+  Chitra, IPGMER (type / site), PGIMER, KMC, KIIT (too thin). Release r-97f8bbb7a90923b9. Q-462 0 · Q-463 0 · Q-464 min 6
+  (VMMC 5, no item) · Q-465 18 · Q-466 $0.0013 · Q-468 60 → 62 · Q-469 0.
+- **47 (built 16 Dec 2026; waits for its independent test):** photo fix first — POSITIVE rule (`commons.weak()`: a named
+  campus subject in the title / own category; plants, people, events, boards, too-dark < 85 rejected); 1–75 + AIIMS + MMC
+  re-picked outage-safe: 150 → 104 photos. Engineering 76–100 LIVE IN PREVIEW: 21 imported (Christ, Jain, Chitkara settled
+  from UGC lines). Held RGIPT (INI: no type), Vel Tech (76-letter name), AU CoE (site timed out), SKCET (5 facts, withdrawn),
+  PSG (retry: SSL refuses). Then CTO decisions (report §5): INI type (RGIPT imported), Vel Tech short name from its home page (imported),
+  SKCET owner hold, 8 v1 pilot photos withdrawn (31b: 24), Wikidata P18/P373 photos (1–100: 114 → 123).
+  Release r-ac9b8cc042af5d50. Q-455 0 · Q-456 0 · Q-457 min 6 · Q-458 23 · Q-459 $0 · Q-460 0 · Q-461 0.
+  Held: #88 AU CoE, #68 PSG (retry after Phase 59), #100 SKCET (too thin), #47 SSN.
+- **46 (built 15 Dec 2026; waits for its independent test):** Mandi fix first (landscape / other-place photo filter,
+  1–50 + pilots re-picked: 105 → 107 photos, 50 rejected by the new reason); SSN held "no longer admits" (held_official.json).
+  Engineering 51–75 LIVE IN PREVIEW: 24 imported (5 settled from official sources), held PSG (site SSL refuses; no list line).
+  Release r-d01ac92ba3a5c05c. Q-448 0 · Q-449 0 · Q-450 min 6 · Q-451 24 · Q-452 $0 · Q-453 0 · Q-454 0. Full suite 565 + 1 fixed.
+- **45 (independent test iteration_60: 11/12, Mandi bug fixed in 46):** engineering 26–50 LIVE IN PREVIEW: 24 imported (Amity via the
+  Wikidata P131 city ↔ district match), held SSN (home page: no longer admits; no type line). Fixed: truthful "failed" status, > 60-letter
+  short names, GENERIC_PLACE photo stop words, UGC-row own sites. Release r-9b78867b38f579ce; portrait ≥ 1080 px allowed (1–50 photos 101 → 101). Q-441 0 · Q-442 0 · Q-443 min 6 ·
+  Q-444 24 · Q-445 $0 · Q-446 0 · Q-447 0. Report: phase45/report.md. batch_workflow.md has the standing rules.
+- **44 (CLOSED: iteration_59, 16/16; built 14 Dec 2026; testing agent iteration_61 6/6; waits for its independent test):** engineering 1–25 LIVE IN
+  PREVIEW: 25 imported (Jamia after the new "Central University" type), $0, no AI; SOA live with 5 sections = accepted exception. 11 bulk official
+  types (UGC consolidated + deemed lists, `phase44/proof/types_bulk_44.py`). No new fee entries (SOA page undated).
+  Compare reads Established from v3 (NIT Trichy 1964). Official-website chip solid on photos (contrast). Aliases srm / soa.
+  Release r-df3e924430d503cd (scratch double-load 0 changes; NIT Trichy v1 Orion panorama withdrawn, record kept). iteration_58 bugs fixed (iteration_63): official site from
+  sites_official.json (Wikidata P856 / UGC row) for 6 colleges, tightened photo picker, 27 colleges re-picked (76 photos). Q-434 0, Q-435 0, Q-436 min 5 (SOA, accepted) / median 8,
+  Q-437 25, Q-438 $0, Q-439 0, Q-440 0. Report: phase44/report.md.
+- **43c (CLOSED: iteration_57, 10/10):** speed gate +
+  production data path. Release bundle `backend/data/colleges/release/` (manifest + sha256; `python -m
+  features.colleges.release export|check|load`), loaded once in the background at server start (insert / live only up /
+  never delete / sha mismatch = nothing). Production mode = managed MONGO_URL (or COLLEGES_MODE): test-* colleges 404 +
+  out of the index; fixtures kept in preview. College error log `backend/logs/college_errors.log`. Colleges lazy-loaded
+  (one chunk). Q-426 81 ms, Q-427 713 ms, Q-428 2 / 0, Q-429 2.5 MB, Q-430 −1.96 %, Q-431 0, Q-432 0. Batch workflow:
+  colleges_program/batch_workflow.md. Report: phase43c/report.md.
+- **43b (independently tested: iteration_56, 10/10, CLOSED):** the 5-college pilot LIVE IN PREVIEW: IIT
+  Bombay, NIT Trichy, VIT Vellore, AIIMS New Delhi, Madras Medical College imported as new versions (all kept). Official
+  types (`data/colleges/types_official.json`: VIT Deemed via UGC list, MMC Government via TN DME) and one official fee
+  document per college (`data/colleges/fee_sources.json`), both re-verified by `research/official.py` (quotes in the
+  document text). Q-418 0 unsourced, Q-419 0 failing tabs, Q-421 $0, Q-422 1193 ms (production export; dev server
+  ~1.6 s), Q-423 1.84 KB, Q-425 0 non-pilot changes. Rollback + re-import proven on IIT Bombay. Report: phase43b/report.md.
+- **43a (independently tested: iteration_54 + iteration_55, 6/6, CLOSED):** the free-facts engine,
+  DRY RUNS ONLY. Lists: 24 of the 44 "needs match" settled on evidence (same city + Rank-data institute name), 6 new,
+  14 kept with reasons. Wikidata extras (founder, motto, area, students, description, 6 alumni by sitelinks, fests/clubs),
+  NIRF 2023–2025 in every category + % placed / research / consultancy, MCC PwD rows apart (AIIMS ND OBC 206, OBC-PwD
+  31,622), photo variety picker, types from Wikidata P31 (else held "type unknown"), templates in `features/colleges/engine.py`,
+  never-downgrade import (`keep_richer`) + `rollback --to 0`, batch mode `pocket <list> a-b [--dry]` (background,
+  resumable, numbers-only report), "Official website" chip on every tab (tabs.ts + TabView Sources). No AI: $0.
+  Group fees: none citable (education.gov.in refuses us; MCC has no fee list) → Fees = Not available + official site.
+  Report: phase43a/report.md (numbers first, OPEN list at the end).
 - **42c:** the two 200-lists, a numbers-only QA tool (qa.py), the pocket runner (`pocket <list> <n> [--dry]`, no AI, cost ledger), the shared official exam feed, search aliases, Colleges home at 400+, NIRF refresh hook and backup. Independent test: **iteration_53 (42b + 42c), 14/14, PHASE 42 COMPLETE.** The one-line `tabs.ts` change for the feed is accepted.
 - **42b:** the research toolkit in backend/features/colleges/research/ (NIRF, Wikidata, Commons, rankdata, links, MCC, FEES.md / MCC.md), tested in iteration_53.
 - **42a:** college.v3 format + checker, a single limits.json shared with the viewer, light cover `?cover=1` + lazy `/section/{key}`, rollback, test-v3 fixture. Independent test: iteration_52, 20/20.
@@ -27,12 +87,25 @@
 - **Earlier:** 39a/b (v2 format, cover, NEET mode), 37a–c (guest-first + gentle invites), 36a–c (diamond disc, Instagram rings, polish), and every earlier phase.
 
 ## 4. In progress right now
-Nothing is running. **Phase 42 is complete; this is a clean fork point.** The builder (`mobile_dev`) has finished. Start Phase 43 with a fresh, self-contained brief that points at this file and phase42/report_42c.md ("OPEN" section).
+Nothing is running. **Phase 49 CLOSED (iteration_63, 15/15); 49b (slim shared shell for Lighthouse) DEFERRED by the CTO.**
+**Phase 50 (medical presentable + in-place reading + NEET Cut off / College world in Rank) is built; it waits for root**
+(report: phase50/report.md; release r-fa20e8ffff829376). Key files: NEET dataset `backend/data/colleges/neet/mcc_2025.json`
+(build: `python -m features.colleges.research.neet_build` after `mcc_tables.table_rows` raw extraction; verify:
+`phase50/proof/neet_verify_50.py`), the ONE template file `backend/data/colleges/templates/medical_copy.json` (every
+medical sentence; `features/colleges/medical_present.py` fills it), Rank NEET `features/rank/neet.py` +
+`frontend/src/jl/rank/Neet.tsx` / `neetApi.ts`, in-place reading `frontend/src/colleges/medical/InPlace.tsx`.
+Saved checks made stale by design: rank-neet-soon, p28-placeholders-layout-340, p39b-neet-medical-dream.
+Fast mode (Phase 49): `exps://witcards-jee--7dwx0gi8.preview.emergentagent.com/api/fast` (Expo Go, preview only).
+Engineering is FROZEN (owner). Medical holds (CMC, SGPGI, Sree Chitra, IPGMER, PGIMER, KMC, KIIT) revisit in Phase 51.
+Next free ids: after Phase 50 docs (REQ-1177, JRN-660, Q-495). Next independent report: iteration_64.json.
 
-**CTO decisions waiting to be passed to the builder in Phase 43:**
+The Phase 42 hand-over text below is kept for history.
+Phase 42 was complete at that point; the builder (`mobile_dev`) had finished.
+
+**CTO decisions that were passed to the builder in Phase 43a (done there):**
 - **MCC PwD rows:** show category closing ranks for non-PwD candidates only, and show PwD as separate rows (e.g. "OBC-PwD"), the way MCC publishes horizontal PwD reservation. This avoids misleading figures like AIIMS New Delhi's OBC closing rank of 31,622, which was set by a PwD candidate. Document it in research/MCC.md.
 - **Commons photo pick:** prefer variety (different places and buildings, no near-duplicates, max 1 photo per sub-place such as a Research Park).
-- **Next free test report:** /app/e1_test_reports/iteration_54.json.
+- **Next free test report:** /app/e1_test_reports/iteration_54.json (still free after 43a).
 
 (The old section-4 text follows, kept for history.)
 ## 4-old. In progress (superseded)
@@ -58,3 +131,31 @@ Nothing is running. **Phase 42 is complete; this is a clean fork point.** The bu
 - **Colleges:** we build the top 200 engineering and top 200 medical colleges ourselves (the owner said the format is "too tough" for other AI). Lists follow NIRF 2025; NIRF 2026 is delayed.
 - **Cost plan:** free facts only, no AI writing, no crawl, background batches, a $0.50/college cap if AI is ever needed, and no owner screenshot sheets.
 - **Spark idea, not approved yet:** an "IIT Bombay in 60 seconds" share card.
+
+## Phase 51 (15 Dec 2026): PARTLY DONE, see phase51/report.md
+Done: a (hero overlap, apostrophes, live-NEET saved checks), f (medical Updates: NTA + MCC + state counselling, only for MCC-tied
+colleges with their own section), h (CMC Vellore + IPGMER imported via the NMC seat matrix type; SGPGI, Sree Chitra, PGIMER, KMC,
+KIIT still held), i (speed table, one environment: cold 1,106 ✗), j (checks), k. Release r-a725029604a39f94.
+NOT done: b photo slots, c Openverse, d representative images, e official fees (mcc.nic.in returns 403 to the server), g hostel /
+campus life. Rule: no memory-heavy jobs; PDFs page by page, nice, ≤ 3 browsers.
+
+## Phase 51 continued (15 Dec 2026): pockets b, c, d, e, g done as far as sources allow, see phase51/report.md
+Slots (vision enum, Commons only; Openverse blocked by robots.txt), the one-time representative set (12 images, $1.608,
+Hostel / Campus life only, badged), official fees for 3 more colleges (verifier `medical_fees check`), Hostel life + Campus
+life for every live medical college, instant hero from the index row, medical city = state dedupe.
+Misses: Q-495 15 % (Must 50), Q-497 25 % (Must 60), Q-499 median 9 (Must 10). Open owner call: Openverse API vs robots.txt.
+
+## Phase 52 (done, awaiting root)
+- Report: phase52/report.md. Release r-ff6471056c4418d5. 42 live medical colleges (22 new from 26–50; held 41 Kolkata, 44 GCRI, 49 Chettinad).
+- New photo rule + `medical_photos recheck` (withdraw-only, outage-safe); non-MCC Updates via `own_admissions` + state links in templates/medical_copy.json.
+
+## Phase 53 (done, awaiting root)
+- Report: phase53/report.md. Release r-245eadda84379403. 63 live medical (21 new from 51–75; held 62 dup, 65 Kolkata, 66 ABVIMS short name, 67 dup).
+- Gazetteer photo city rule (research/gazetteer.py, data/colleges/gazetteer_in.json) + shared-name/category rule; medical search city_alt + initials; NMC seats (data/colleges/neet/nmc_seats.json, batch only).
+
+## Phase 54 (done, the last medical batch; STOP for the owner)
+- Report: phase54/report.md; summary of all 100: colleges_program/medical_100_summary.md. Release r-fb8a2a200968ecba. 90/100 medical live; held 2, 5, 17, 24, 44, 62, 65, 66, 67, 83.
+- Held-sweep lifts recorded as kind 'lifted' in held_official.json (pocket skips lifted holds). Engineering PSG/Anna: dry run only.
+
+## Final (medical polish done; STOPPED for the owner)
+- Final release r-11f99b0612e41119. Seats: one count/label (main quota incl. PwD, 'AIQ seats (MCC R1)'); medical loading skeleton; rail 'NIRF '25 #n'; NEET header counts live non-test colleges. Next work needs an owner decision.

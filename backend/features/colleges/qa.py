@@ -2,7 +2,7 @@
 or the owner). Every tab of one college at 340×720 and 390×844, light and navy, through the Phase 41 fit check with
 real-pixel contrast; the result is counts (CLI only, a dev tool).
 
-    /root/.qa/bin/python -m features.colleges.qa <college-id> [--exam jee|neet] [--web DIR | --base URL] [--out DIR]
+    /root/.qa/bin/python -m features.colleges.qa <college-id> [--exam jee|neet] [--web DIR | --base URL] [--out DIR] [--mode story|inplace]
 
 - The walk is fit41 itself (/app/memory/product/phase41/fit41.py, unchanged rules): ArrowRight through every tab; a tab
   fails on any scrolling box, a panel / end button off screen or under the header, cut or too-wide text, or text under
@@ -28,6 +28,7 @@ import time
 from pathlib import Path
 
 FIT41 = Path("/app/memory/product/phase41/fit41.py")
+FIT50 = Path("/app/memory/product/phase50/fit50_inplace.py")  # Phase 50: --mode inplace (a medical page's sections read in place)
 CHROME = "/usr/bin/chromium"
 OUT = Path("/app/memory/product/phase42/proof/qa")
 SIZES = [(340, 720), (390, 844)]
@@ -54,11 +55,12 @@ def serve(root: str) -> str:
     return f"http://127.0.0.1:{port}"
 
 
-async def walk(cid: str, exam: str, base: str, out: Path) -> dict:
+async def walk(cid: str, exam: str, base: str, out: Path, mode: str = "story") -> dict:
     from playwright.async_api import async_playwright
     fit = {"base": base, "out": str(out), "name": "fit", "colleges": [(cid, exam)], "looks": LOOKS, "sizes": SIZES,
            "contrast": True, "shots": False, "rows": True}
-    code = compile(FIT41.read_text(), str(FIT41), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+    src = FIT50 if mode == "inplace" else FIT41
+    code = compile(src.read_text(), str(src), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
         page = await browser.new_page()
@@ -101,10 +103,14 @@ def main(argv: list) -> int:
     out = Path(opt("--out") or OUT) / cid
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    fit = asyncio.run(walk(cid, exam, base, out))
-    summary = {"college": cid, "exam": exam, "base": base, "seconds": round(time.time() - t0), "variants": numbers(fit)}
+    mode = opt("--mode") or "story"
+    fit = asyncio.run(walk(cid, exam, base, out, mode))
+    summary = {"college": cid, "exam": exam, "mode": mode, "base": base, "seconds": round(time.time() - t0), "variants": numbers(fit)}
+    if mode == "inplace":
+        for k, v in fit.items():
+            summary["variants"][k]["opens_ms"] = v.get("opens_ms", [])
     summary["ok"] = all(v["failing"] == 0 and v["ended"] and v["tabs"] > 1 for v in summary["variants"].values())
-    path = out / f"qa_{cid}.json"
+    path = out / (f"qa_{cid}.json" if mode == "story" else f"qa_{cid}_{mode}.json")
     path.write_text(json.dumps(summary, indent=1, ensure_ascii=False))
     for k, v in summary["variants"].items():
         print(f"{k}: {v['tabs']} tabs, failing {v['failing']} {v['fails_by_rule'] or ''}" + ("" if v["ended"] else ", NO END TAB"))

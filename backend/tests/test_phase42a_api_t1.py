@@ -24,12 +24,14 @@ def test_cover_light(s, cid):
     assert r.status_code == 200
     d = r.json()
     assert "sections" not in d
-    assert d["stories"] and all(st.get("lazy") is True for st in d["stories"])
+    # Phase 49 (REQ-1155): the first published section comes whole with the cover; every other story is a lazy stub
+    whole = [st for st in d["stories"] if not st.get("lazy")]
+    assert d["stories"] and len(whole) <= 1 and (not whole or whole[0]["status"] == "published")
     size = len(gzip.compress(r.content))
     print(cid, "raw", len(r.content), "gzip", size)
-    assert size <= 8192
+    assert size <= 16384  # Phase 49: 8 KB + the first section
     for st in d["stories"]:
-        assert len(st.get("pictures", [])) <= 1
+        assert len(st.get("pictures", [])) <= (99 if st in whole else 1)  # the whole first section carries its own photos
 
 
 def test_v3_tab_counts(s):

@@ -29,35 +29,37 @@ const mix = (hex: string, to: number, t: number) => "#" + [1, 3, 5].map((k) => M
 const toneOf = (type: string, preview?: string | null) => (preview && /^#[0-9a-f]{6}$/i.test(preview) ? mix(preview, 0, 0.35) : TYPE_TONE[type] ?? "#2A3550");
 /** "IIT (BHU) Varanasi" → "BV", "NIT Trichy" → "Tr", "R V College of Engineering" → "RV". */
 export function monogram(short: string, type: string) {
-  const w = short.replace(/[()\-,.&]/g, " ").split(/\s+/).filter((x) => x && !/^(of|and|the|for|in|at)$/i.test(x));
+  const w = short.replace(/[()\-,.&'‘’`"]/g, " ").split(/\s+/).filter((x) => x && !/^(of|and|the|for|in|at)$/i.test(x));
   const rest = w.length > 1 && /^(IIT|NIT|IIIT|BITS)$/i.test(w[0]) && type !== "Private" ? w.slice(1) : w;
   return rest.length > 1 ? (rest[0][0] + rest[1][0]).toUpperCase() : (rest[0] ?? "?").slice(0, 2).replace(/^./, (x) => x.toUpperCase());
 }
 type CoverOf = { short: string; type: string; hero?: Picture | null; hero_thumb?: string; preview?: string };
 /** The college's picture: its hero photo when it has one, otherwise an elegant generated cover — a soft gradient in its
  * colour, its monogram in fine type and a hairline glass rim. Never a plain grey box. */
-export function Cover({ c, size = "thumb", mono = 22, style, testID }: { c: CoverOf; size?: "thumb" | "mid" | "full"; mono?: number; style?: StyleProp<ViewStyle>; testID?: string }) {
+/** `monoTop` (Phase 51, medical hero only): the monogram sits high, clear of a long name + chips at the bottom. */
+export function Cover({ c, size = "thumb", mono = 22, style, testID, monoTop }: { c: CoverOf; size?: "thumb" | "mid" | "full"; mono?: number; style?: StyleProp<ViewStyle>; testID?: string; monoTop?: number }) {
   const pic = c.hero ?? (c.hero_thumb ? { kind: "real" as const, thumb: c.hero_thumb, full: c.hero_thumb, preview: "", colour: c.preview ?? "", width: 0, height: 0, caption: c.short, credit: null } : null);
   if (pic) return <Photo pic={pic} size={size} style={style} testID={testID} />;
   const tone = toneOf(c.type, c.preview);
   return <View testID={testID} style={[{ overflow: "hidden" }, style]} accessibilityLabel={`${c.short} cover`}>
     <LinearGradient colors={[mix(tone, 255, 0.22), tone, mix(tone, 0, 0.3)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
     <View style={[StyleSheet.absoluteFill, styles.rim, { borderRadius: StyleSheet.flatten(style)?.borderRadius ?? 0 }]} />
-    <View style={styles.monoBox}>
+    <View style={monoTop ? [styles.monoBox, { justifyContent: "flex-start", paddingTop: monoTop }] : styles.monoBox}>
       <T style={[styles.mono, { fontSize: mono, lineHeight: Math.round(mono * 1.15), letterSpacing: mono * 0.06 }]} numberOfLines={1}>{monogram(c.short, c.type)}</T>
-      {mono >= 30 ? <T variant="eyebrow" style={styles.monoType}>{c.type.toUpperCase()}</T> : null}
+      {mono >= 30 ? <T variant="eyebrow" style={monoTop ? [styles.monoType, styles.monoTypeTop] : styles.monoType} numberOfLines={monoTop ? 2 : undefined}>{c.type.toUpperCase()}</T> : null}
     </View>
   </View>;
 }
 
-/** A picture: its tiny preview first (or its colour), then the WebP from our server, kept in the disk cache. */
+/** A picture: its tiny preview first (or its colour), then the WebP from our server, kept in the disk cache.
+  *  Phase 50: an inline LQIP (in the cover) wins; else Phase 49 (REQ-1152): a big variant shows the (already cached, 8 KB) thumb as its placeholder, so a photo is on screen at once. */
 export function Photo({ pic, size = "thumb", style, testID }: { pic?: Picture | null; size?: "thumb" | "mid" | "full"; style?: StyleProp<ViewStyle>; testID?: string }) {
   const moves = useMoves();
   const { colors } = useTheme();
   const uri = (size === "mid" ? pic?.mid ?? pic?.full : pic?.[size]) ?? ""; // "mid": 720 px (Phase 39b), the 1080 px until a picture has one
   return <View testID={testID} style={[{ backgroundColor: pic?.colour ?? colors.surfaceSecondary, overflow: "hidden" }, style]}>
-    {pic ? <Image source={{ uri: img(uri) }} placeholder={pic.preview ? { uri: pic.preview } : undefined} placeholderContentFit="cover" contentFit="cover" cachePolicy="disk"
-      transition={moves ? 220 : 0} style={StyleSheet.absoluteFill} accessibilityLabel={pic.caption} recyclingKey={uri} /> : null}
+    {pic ? <Image source={{ uri: img(uri) }} placeholder={pic.preview ? { uri: pic.preview } : size !== "thumb" && pic.thumb ? { uri: img(pic.thumb) } : undefined} placeholderContentFit="cover" contentFit="cover" cachePolicy="memory-disk"
+      priority={size === "thumb" ? "normal" : "high"} transition={moves ? 160 : 0} style={StyleSheet.absoluteFill} accessibilityLabel={pic.caption} recyclingKey={uri} /> : null}
   </View>;
 }
 
@@ -67,6 +69,10 @@ export function CreditLine({ pic, testID, onPhoto = false }: { pic?: Picture | n
   if (!pic || pic.kind === "drawing") return null;
   const c = pic.credit;
   const tone = onPhoto ? { color: "#FFFFFF" } : undefined; // white on a dark photo scrim in both themes
+  // Phase 51 (REQ-1181): a medical college's representative image (the one-time set): it says so, and claims no credit
+  if (pic.generated) return <View testID={testID} style={styles.credit}>
+    <T variant="caption" style={[styles.rep, tone]} testID={`${testID}-representative`}>Representative image, not this college</T>
+  </View>;
   return <View testID={testID} style={styles.credit}>
     {pic.kind === "representative" ? <T variant="caption" style={[styles.rep, tone]} testID={`${testID}-representative`}>Representative photo, not this campus</T> : null}
     <Pressable onPress={() => { tapFeedback(); setOpen(!open); }} hitSlop={10} accessibilityRole="button" accessibilityLabel="Photo credit" testID={`${testID}-toggle`} style={styles.creditRow}>
@@ -115,6 +121,7 @@ const styles = StyleSheet.create({
   monoBox: { flex: 1, alignItems: "center", justifyContent: "center", gap: 2 },
   mono: { fontFamily: fonts.regular, color: "#FFFFFF" }, // white on the fixed dark cover gradient, both themes
   monoType: { color: "rgba(255,255,255,0.78)" },
+  monoTypeTop: { textAlign: "center", paddingHorizontal: 24 },
   eyebrow: { flexDirection: "row", alignItems: "center", gap: space.md },
   line: { flex: 1, height: StyleSheet.hairlineWidth },
   tag: { paddingHorizontal: 8, height: 22, borderRadius: radius.pill, borderWidth: 1, justifyContent: "center" },

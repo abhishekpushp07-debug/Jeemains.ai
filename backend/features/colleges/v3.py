@@ -146,7 +146,7 @@ def display(t: dict) -> dict:
     if k == "ranks":
         out["rows"] = [{"label": r["type"], "value": None if r["rank"] in (NOT_RANKED, SHOWN) else f"#{r['rank']}", "chip": str(r["year"]) if r.get("year") else None} for r in t["rows"]]
     if k in ("list", "quota"):
-        out["rows"] = [{"label": r["label"], **({"sub": r["sub"]} if r.get("sub") else {}), "value": shown(r.get("value", SHOWN))} for r in t["rows"]]
+        out["rows"] = [{"label": r["label"], **({"sub": r["sub"]} if r.get("sub") else {}), **({"value": shown(r["value"])} if "value" in r else {})} for r in t["rows"]]
     if k == "quota":
         out["chips"], out["chipOn"] = t["quotas"], t["on"]
     if k == "route":
@@ -414,6 +414,8 @@ def check_v3(c: dict) -> dict:
         if d > dt.date.today():
             raise Bad(f"updated: {u} aage ki tareekh hai.")
         head["updated"] = u
+        if re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(c.get("id") or "")) and len(c["id"]) <= 60:
+            head["id"] = c["id"]  # Phase 43a: a new college keeps its list id (the importer creates it under this id)
     except Bad as e:
         errors.append(str(e))
         head = None
@@ -460,6 +462,10 @@ def quick(key: str, data: dict) -> dict:
         out["median_lpa"] = facts["Median"]["lpa"]
     if key == "clinical" and isinstance(facts.get("Beds"), (int, float)):
         out["beds"] = facts["Beds"]
+    if key == "contact":  # Phase 43a (REQ-1048): the official website, for the "Official website" link on every section
+        site = next((l["url"] for t in tabs for l in t.get("links", []) if l.get("icon") == "globe" and str(l.get("url") or "").startswith("http")), None)
+        if site:
+            out["website"] = site
     if key == "fees":
         head = next((t["head"] for t in tabs if t.get("head")), None)
         if head:
@@ -469,3 +475,31 @@ def quick(key: str, data: dict) -> dict:
 
 def title_of(key: str) -> str:
     return TITLES[key]
+
+
+# ---------- Phase 43a (REQ-1055): how many sourced facts a section carries (the never-downgrade rule) ----------
+V2_SCALARS = ("summary", "tuition_per_year_inr", "hostel_mess_per_year_inr", "hostel_per_year_inr", "mess_per_year_inr", "one_time_inr", "stipend_per_month_inr",
+              "median_lpa", "highest_lpa", "percent_placed", "beds", "daily_opd", "hospital_name", "website", "phone", "email", "address", "map")
+
+
+def sourced_facts(data: dict | None) -> int:
+    """Values that sit under a source link: a v3 section counts each tab's facts / rows / links / points / steps / chips /
+    text (photo tabs: their licensed file); a v1 / v2 section counts its values only when it has sources at all."""
+    d = data or {}
+    if d.get("format") == FORMAT:
+        n = 0
+        for t in d.get("tabs", []):
+            if t.get("kind") == "photo" or t.get("picture"):
+                n += 1
+            if not t.get("sources"):
+                continue
+            n += sum(len(t.get(k) or []) for k in ("facts", "rows", "points", "steps", "chips")) + (1 if t.get("text") else 0) + (1 if t.get("seats") else 0)
+            n += sum(1 for l in t.get("links") or [] if SHOWN not in str(l.get("label", "")))  # a "Fees: Not available" link is no fact
+        return n
+    if not d.get("sources"):
+        return 0
+    n = sum(len(c.get("facts") or {}) + len(c.get("points") or []) for c in d.get("cards", []) if isinstance(c, dict))
+    n += sum(len(d.get(k) or []) for k in ("items", "programs", "rows", "news", "top_recruiters", "specialities", "exams"))
+    n += sum(1 for k in V2_SCALARS if d.get(k) not in (None, "", SHOWN, "Not found", [], {}))
+    n += len(d.get("by_quota") or {})
+    return n

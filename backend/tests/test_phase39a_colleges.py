@@ -251,6 +251,15 @@ def test_not_found_is_stored_as_not_available_and_all_not_found_is_coming_soon()
     assert v2.check_v2(c)["stories"]["opportunities"]["ok"] is False
 
 
+# Phase 44: colleges imported live in the preview (43b pilots + the engineering 1-25 batch) are new versions by design
+IMPORTED = {"iit-bombay", "nit-trichy", "jamia-millia-islamia-new-delhi", "thapar-institute-of-engineering-and-technology", "amity-university-gautam-budh-nagar", "graphic-era-university-dehradun", "manipal-institute-of-technology-manipal",
+            "sathyabama-institute-of-science-and-technology-chennai", "international-institute-of-information-technology-bangalore", "banasthali-vidyapith-banasthali",
+            # Phase 47: settled singly (SKCET imported, then withdrawn for coverage)
+            "christ-university-bengaluru", "jain-university-bangalore", "chitkara-university-rajpura", "sri-krishna-college-of-engineering-and-technology-coimbatore",
+            "rajiv-gandhi-institute-of-petroleum-technology-amethi", "vel-tech-rangarajan-dr-sagunthala-r-and-d-institute-of-scien"} | {
+    r["college"] for b in ("1-25", "26-50", "51-75", "76-100") for r in __import__("json").load(open(Path(__file__).resolve().parents[1] / f"data/colleges/drafts/batch_engineering_top200_{b}.json"))["rows"]
+    if r["status"] == "done"}  # Phase 45: + the 26-50 batch
+
 # ---------- REQ-937 / Q-383: v1 keeps working and is read as v2 ----------
 def test_v1_files_still_import_and_read_as_stories():
     async def go(db):
@@ -283,8 +292,8 @@ def test_live_api_lost_nothing():
     assert {c["id"] for c in before["colleges"]} <= {c["id"] for c in now["colleges"]} and now["count"] >= 379
     keep = {c["id"]: c for c in now["colleges"]}
     for c in before["colleges"]:
-        assert {k: keep[c["id"]].get(k) for k in c} == c or c["id"] in ()  # every field still there, same value
-    for cid in SAMPLES:
+        assert {k: keep[c["id"]].get(k) for k in c} == c or c["id"] in IMPORTED  # every field still there, same value (43b pilots + 44 batch: new versions)
+    for cid in [x for x in SAMPLES if x not in IMPORTED]:  # Phase 43b: the pilot colleges are new versions by design (REQ-1065)
         b = json.loads((snap / f"{cid}.json").read_text())
         a = requests.get(f"{API}/colleges/{cid}", timeout=30).json()
         assert {k: v for k, v in no_mid(a).items() if k in b} == b, cid  # 39b only adds the 720 px "mid" picture size

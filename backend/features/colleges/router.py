@@ -32,7 +32,8 @@ from features.colleges.base import TYPES
 from features.colleges.check import SECTIONS
 from features.colleges.cutoffs import comedk_fees, cutoffs
 from features.colleges.importer import COLLEGES, SECTIONS_COLL, STORIES_COLL
-from features.colleges import v2, v3
+from features.colleges import medical_present  # noqa: E402  Phase 50
+from features.colleges import mode, v2, v3
 from features.colleges.story_pictures import STORY_IMAGES, THEME
 from features.accounts.merge import register
 from features.colleges import storage
@@ -56,13 +57,43 @@ ALIASES = {  # well-known forms: each belongs to that college only (initials alo
     "nit-calicut": ["nitc"], "nit-rourkela": ["nitr"], "nit-surathkal": ["nitk"], "iiit-allahabad": ["iiita"], "iiit-delhi": ["iiitd"],
     "mnnit-allahabad": ["mnnit"], "mnit-jaipur": ["mnit"], "vnit-nagpur": ["vnit"], "bits-pilani": ["bits"],
 }
+# Phase 43b (REQ-1072): well-known forms that may ALSO be another college's own initials (Vemana Institute of Technology
+# keeps its "vit"; Q-425: no non-pilot row changes). Not in _KNOWN; search puts the 200-list college first on a tie.
+SHARED = {"vellore-institute-of-technology-vellore": ["vit", "vitvellore"],
+          # Phase 44 (REQ-1098): the batch's well-known short forms
+          "s-r-m-institute-of-science-and-technology-chennai": ["srm", "srmist", "srmchennai"], "siksha-o-anusandhan-bhubaneswar": ["soa", "soauniversity"],
+          # Phase 45 (engineering 26-50)
+          "koneru-lakshmaiah-education-foundation-university-k-l-colleg": ["kl", "klu", "kluniversity", "klef", "kluniversityvijayawada"],
+          "international-institute-of-information-technology-hyderabad": ["iiithyderabad", "iiith"], "institute-of-chemical-technology-mumbai": ["ict", "ictmumbai", "udct"],
+          "thapar-institute-of-engineering-and-technology": ["thapar", "tiet", "thaparuniversity"],
+          # Phase 46 (engineering 51-75)
+          "manipal-institute-of-technology-manipal": ["mitmanipal", "manipalinstituteoftechnology"], "indian-institute-of-space-science-and-technology-thiruvanant": ["iist"],
+          "international-institute-of-information-technology-bangalore": ["iiitb", "iiitbangalore", "iiitbengaluru"], "nsut-delhi": ["nsit"],
+          "university-of-hyderabad": ["uoh", "hcu", "hyderabadcentraluniversity"],
+          # Phase 47 (engineering 76-100)
+          "christ-university-bengaluru": ["christ", "christuniversity"], "sliet-longowal": ["sliet"], "vignan-s-foundation-for-science-technology-and-research": ["vignan", "vfstr"],
+          "manit-bhopal": ["manit", "nitbhopal"], "jain-university-bangalore": ["jain", "jainuniversity"], "nit-kurukshetra": ["nitkkr"], "nit-raipur": ["nitrr"],
+          "coep-technological-university-pune": ["coep"], "defence-institute-of-advanced-technology-pune": ["diat"], "panjab-university-chandigarh": ["panjabuniversity"],
+          "jawaharlal-nehru-technological-university-hyderabad": ["jntuh", "jntu"], "c-v-raman-global-university-odisha": ["cgu", "cvraman"],
+          "iiitm-gwalior": ["abviiitm", "iiitmgwalior"], "pandit-deendayal-energy-university-gandhinagar": ["pdeu", "pdpu"],
+          "sri-krishna-college-of-engineering-and-technology-coimbatore": ["skcet"],
+          "presidency-university": ["pu"],  # Phase 47: Panjab University (new) shares the initials; Presidency keeps its alias (non-batch unchanged)
+          "chanakya-university": ["cu"],  # Phase 45: Chandigarh University (new) shares the initials; Chanakya keeps its alias (non-batch unchanged)
+          "anna-university-chennai": ["annauniversity", "annauniv"], "amrita-vishwa-vidyapeetham-coimbatore": ["amrita", "amritacoimbatore"]}
 # Phase 42c (REQ-1030): well-known medical forms, matched by name + city (medical ids are made when their pages come)
 NAMED = [(r"^All India Institute of Medical Sciences,? (New )?Delhi|^AIIMS,? (New )?Delhi", ["aiimsdelhi", "aiimsnewdelhi", "aiims"]),
          (r"^Christian Medical College.*Vellore", ["cmcvellore", "cmc"]), (r"^King George'?s Medical University", ["kgmu"]),
          (r"^Maulana Azad Medical College", ["mamc"]), (r"^Jawaharlal Institute of Post ?graduate Medical Education.*Puducherry", ["jipmer"]),
          (r"^Post Graduate Institute of Medical Education and Research", ["pgimer", "pgi"]), (r"^Armed Forces Medical College", ["afmc"]),
          (r"^Lady Hardinge Medical College", ["lhmc"]), (r"^Seth G\.?S\.? Medical College", ["gsmc", "kem"]),
-         (r"^Kasturba Medical College.*Manipal", ["kmcmanipal", "kmc"]), (r"^Sanjay Gandhi Post ?graduate Institute", ["sgpgi"])]
+         (r"^Kasturba Medical College.*Manipal", ["kmcmanipal", "kmc"]), (r"^Sanjay Gandhi Post ?graduate Institute", ["sgpgi"]),
+         (r"^Madras Medical College", ["mmc", "mmcchennai"]),  # Phase 43b (REQ-1072)
+         # Phase 48 (medical 1-25, NEET names)
+         (r"^King George.s Medical University", ["kgmu"]), (r"^Banaras Hindu University", ["imsbhu", "bhumedical"]),
+         (r"^National Institute of Mental Health", ["nimhans"]), (r"^Sree Chitra Tirunal", ["sctimst", "sreechitra"]),
+         (r"^Vardhman Mahavir Medical College", ["vmmc", "safdarjung"]), (r"^Institute of Post Graduate Medical Education.*Kolkata", ["ipgmer", "sskm"]),
+         (r"^Datta Meghe Institute", ["dmiher", "dattameghe"]), (r"^Sri Ramachandra Institute", ["sriher", "sriramachandra"]),
+         (r"^Dr\.? D\.? ?Y\.? Patil Vidyapeeth", ["dypatil", "dpu"])]
 _KNOWN = {a for v in ALIASES.values() for a in v} | {a for _, v in NAMED for a in v}
 _GENERIC = {"iit", "nit", "iiit", "gfti", "bits"}  # a bare type would put one college on top of all its kind
 
@@ -89,19 +120,20 @@ def derived(c: dict) -> list:
 
 
 def list_order(stream: str) -> dict:
-    """id -> position in data/colleges/lists/<stream>_top200.json, for certainly matched entries only."""
+    """id -> position in data/colleges/lists/<stream>_top200.json, for certainly matched entries, and (Phase 43b,
+    REQ-1073) "new" entries whose college now exists under the list's own id (a pilot import)."""
     f = Path(__file__).resolve().parents[2] / "data" / "colleges" / "lists" / f"{stream}_top200.json"
     if not f.exists():
         return {}
-    return {c["id"]: c["pos"] for c in json.loads(f.read_text())["colleges"] if c.get("match") == "matched" and c.get("id")}
+    return {c.get("public_id") or c["id"]: c["pos"] for c in json.loads(f.read_text())["colleges"] if c.get("match") in ("matched", "new") and c.get("id")}  # Phase 45: public_id = the imported college's id when it differs (a > 60-letter name's short)
 
 
 def aliases(rows: list) -> dict:
     """id → its search aliases: its own initials when no other college shares them (RVCE, BMSCE, DTU), plus ALIASES."""
-    mine = {c["id"]: derived(c) for c in rows}
+    mine = {c["id"]: [a for a in derived(c) if a not in SHARED.get(c["id"], [])] for c in rows}  # a SHARED form is not counted twice
     n = Counter(a for v in mine.values() for a in v)
     named = {c["id"]: [a for pat, al in NAMED if re.search(pat, f"{c['name']} {c.get('city', '')}", re.I) for a in al] for c in rows}
-    return {i: [a for a in v if n[a] == 1] + ALIASES.get(i, []) + named[i] for i, v in mine.items()}
+    return {i: [a for a in v if n[a] == 1] + ALIASES.get(i, []) + named[i] + SHARED.get(i, []) for i, v in mine.items()}
 
 
 @lru_cache(maxsize=2048)
@@ -123,6 +155,9 @@ def picture(r: dict) -> dict:
 
 async def build_index(db, stream: str = "engineering") -> list:
     heroes = {r["college_id"]: r async for r in db[IMAGES].find({"slot": "hero", "live": True}, {"_id": 0, "college_id": 1, "key_thumb": 1, "preview": 1})}
+    if stream == "medical":  # Phase 51 (iteration_67): a medical hero is its first Campus photo; the row carries it, so the page paints it at once
+        async for r in db[STORY_IMAGES].find({"story": "campus", "live": True}, {"_id": 0, "college_id": 1, "key_thumb": 1, "preview": 1, "n": 1}).sort("n", 1):
+            heroes.setdefault(r["college_id"], r)
     live, told = {}, {}
     async for s in db[SECTIONS_COLL].find({"live": True}, {"_id": 0, "college_id": 1, "section": 1, "data.NIRF": 1}):
         live.setdefault(s["college_id"], {})[s["section"]] = s.get("data", {})
@@ -133,11 +168,16 @@ async def build_index(db, stream: str = "engineering") -> list:
         secs, st = live.get(c["id"], {}), told.get(c["id"], {})
         nirf = secs.get("rankings", {}).get("NIRF", {}).get("rank")
         v3rows = [r for t in st.get("rankings", {}).get("tabs", []) if t.get("kind") == "ranks" for r in t.get("rows", [])]  # Phase 42c: college.v3
+        best = None
         for r in st.get("rankings", {}).get("items", []) + v3rows:  # a v2 / v3 rankings story wins
-            if r.get("type") == v2.NIRF[stream]:
-                nirf = r.get("rank")
+            if r.get("type") == v2.NIRF[stream] and (best is None or (r.get("year") or 0) >= (best.get("year") or 0)):
+                best = r  # Phase 43b: the newest year's rank (a v3 story has NIRF 2025, 2024, 2023)
+        if best:
+            nirf = best.get("rank")
         h = heroes.get(c["id"])
-        out.append({**c, "nirf": nirf if isinstance(nirf, (int, str)) and nirf not in ("Not available", "Not ranked") else None, "has_content": bool(secs) or bool(st),
+        ok = isinstance(nirf, (int, str)) and nirf not in ("Not available", "Not ranked")
+        yr = {"nirf_year": best["year"]} if stream == "medical" and ok and best and best.get("year") else {}  # Phase 54 polish: the NEET rail says which year
+        out.append({**c, "nirf": nirf if ok else None, **yr, "has_content": bool(secs) or bool(st),
                     **({"hero_thumb": IMG + h["key_thumb"].removeprefix(storage.PREFIX), "preview": _colour(h["preview"])} if h else {})})
     pos = list_order(stream)
     for c in out:
@@ -146,6 +186,10 @@ async def build_index(db, stream: str = "engineering") -> list:
     al = aliases(out)
     for c in out:
         c["aliases"] = al[c["id"]]
+    if stream == "medical":  # Phase 53: a city's spelling variants for search ('BJ Ahmedabad' finds 'Ahmadabad'); medical rows only
+        from features.colleges.research import gazetteer
+        for c in out:
+            c["city_alt"] = list(gazetteer.variants(c.get("city") or ""))
     order = TYPES if stream != "medical" else v2.TYPES["medical"]
     out.sort(key=lambda c: (order.index(c["type"]) if c["type"] in order else 99, c["short"].lower()))
     return out
@@ -154,6 +198,10 @@ async def build_index(db, stream: str = "engineering") -> list:
 @router.get("/index")
 async def index(request: Request, stream: str = Query("engineering", pattern="^(engineering|medical)$")):
     rows = await build_index(get_db(), stream)
+    if stream == "medical":  # Phase 51: "King George`s" -> "King George’s" (medical only; engineering frozen)
+        rows = [medical_present.fix_names(r) for r in rows]
+    if mode.production():  # Phase 43c (REQ-1084): no test-marked row reaches students
+        rows = [r for r in rows if not mode.is_test(r["id"])]
     body = json.dumps({"v": 1, "count": len(rows), "colleges": rows}, ensure_ascii=False, separators=(",", ":")).encode()
     tag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'
     head = {"ETag": tag, "Cache-Control": "public, max-age=300"}
@@ -192,7 +240,7 @@ async def put_dream(body: DreamIn, authorization: Optional[str] = Header(None), 
     uid, db = await player(authorization, x_guest_id), get_db()
     if body.at > (time.time() + 86400) * 1000:
         raise HTTPException(422, "Phone ki ghadi theek karo.")
-    if body.college_id and not await db[COLLEGES].find_one({"id": body.college_id}, {"_id": 1}):
+    if body.college_id and (mode.hidden(body.college_id) or not await db[COLLEGES].find_one({"id": body.college_id}, {"_id": 1})):
         raise HTTPException(404, "Ye college hamari list mein nahi mila.")
     doc = {"college_id": body.college_id, "at": body.at, "ts": time.time()}
     res = await db[DREAM].update_one({"_id": uid, "at": {"$lt": body.at}}, {"$set": doc})
@@ -227,15 +275,58 @@ async def image(path: str):
     """A stored picture (WebP), only if it belongs to a college or drawing record. Immutable: the name holds its checksum."""
     key = storage.PREFIX + path
     either = {"$or": [{"key_full": key}, {"key_thumb": key}, {"key_mid": key}]}
-    if not path.endswith(".webp") or not (await get_db()[IMAGES].find_one(either, {"_id": 1}) or await get_db()["college_drawings"].find_one(either, {"_id": 1})
-                                          or await get_db()[STORY_IMAGES].find_one(either, {"_id": 1})):
+    rec = path.endswith(".webp") and (await get_db()[IMAGES].find_one(either, {"_id": 0, "college_id": 1}) or await get_db()["college_drawings"].find_one(either, {"_id": 1})
+                                      or await get_db()[STORY_IMAGES].find_one(either, {"_id": 0, "college_id": 1}))
+    if not rec or mode.hidden(rec.get("college_id")):  # Phase 43c: a test college's picture is not served in production
         raise HTTPException(404, "Ye picture nahi mili.")
-    data = await run_in_threadpool(storage.get, key)
-    return Response(data, media_type="image/webp", headers={"Cache-Control": f"public, max-age={YEAR}, immutable", "ETag": '"' + hashlib.sha1(key.encode()).hexdigest()[:20] + '"'})
+    data = await run_in_threadpool(lean, key)
+    return Response(data, media_type="image/webp", headers={"Cache-Control": f"public, max-age={YEAR}, immutable", "ETag": '"' + hashlib.sha1((key + LEAN_V).encode()).hexdigest()[:20] + '"'})
+
+
+# Phase 49 (REQ-1153): every variant is served re-encoded within its byte budget (thumb 8 KB / mid 40 KB / full 90 KB),
+# the same photo at the same size; cached on disk by key, so each is encoded once. The stored original is untouched.
+LEAN_V = "lean1"
+LEAN_BUDGET = {"thumb": 8_000, "mid": 40_000, "full": 90_000}
+LEAN_DIR = Path(__file__).resolve().parents[2] / "data" / "colleges" / "img_lean"
+
+
+def lean_bytes(data: bytes, budget: int) -> bytes:
+    import io
+    from PIL import Image
+    if len(data) <= budget:
+        return data
+    im = Image.open(io.BytesIO(data))
+    im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+    best = data
+    for scale in (1.0, 0.85, 0.72, 0.6):
+        frame = im if scale == 1.0 else im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.LANCZOS)
+        for q in (78, 68, 58, 48, 40):
+            out = io.BytesIO()
+            frame.save(out, "WEBP", quality=q, method=6)
+            b = out.getvalue()
+            if len(b) < len(best):
+                best = b
+            if len(b) <= budget:
+                return b
+    return best
+
+
+def lean(key: str) -> bytes:
+    kind = next((k for k in LEAN_BUDGET if key.endswith(f"-{k}.webp")), None)
+    f = LEAN_DIR / (hashlib.sha1((key + LEAN_V).encode()).hexdigest() + ".webp")
+    if kind and f.exists():
+        return f.read_bytes()
+    data = storage.get(key)
+    if not kind:
+        return data
+    b = lean_bytes(data, LEAN_BUDGET[kind])
+    LEAN_DIR.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(b)
+    return b
 
 
 async def college_doc(db, cid: str) -> dict:
-    c = await db[COLLEGES].find_one({"id": cid}, {"_id": 0})
+    c = None if mode.hidden(cid) else await db[COLLEGES].find_one({"id": cid}, {"_id": 0})  # Phase 43c: no test college in production
     if not c:
         raise HTTPException(404, "Ye college hamari list mein nahi mila.")
     live = {s["section"]: s async for s in db[SECTIONS_COLL].find({"college_id": cid, "live": True}, {"_id": 0})}
@@ -337,7 +428,8 @@ QUICK = {"rankings": lambda d: {"items": [r for r in d.get("items", []) if r.get
          "placements": lambda d: {k: d[k] for k in ("median_lpa",) if k in d},
          "clinical": lambda d: {k: d[k] for k in ("beds",) if k in d},
          "fees": lambda d: {**({"tuition_per_year_inr": d["tuition_per_year_inr"]} if "tuition_per_year_inr" in d else {}),
-                            **({"by_quota": {"govt": d["by_quota"].get("govt")}} if isinstance(d.get("by_quota"), dict) else {})}}
+                            **({"by_quota": {"govt": d["by_quota"].get("govt")}} if isinstance(d.get("by_quota"), dict) else {})},
+         "contact": lambda d: {k: d[k] for k in ("website",) if isinstance(d.get(k), str) and d[k].startswith("http")}}  # Phase 43a: the Official website link
 STUB = ("key", "title", "status", "from", "version", "updated", "needs_pictures", "cutoffs_from", "tabs")
 
 
@@ -349,7 +441,48 @@ def stub(s: dict) -> dict:
 
 
 def cover(doc: dict) -> dict:
-    return {**{k: v for k, v in doc.items() if k not in ("sections", "stories")}, "stories": [stub(s) for s in doc["stories"]]}
+    """Phase 49 (REQ-1155): the first published section comes whole with the cover (one request to a readable page)."""
+    first = next((i for i, s in enumerate(doc["stories"]) if s.get("status") == "published" and not s.get("cutoffs_from") and s.get("key") != "updates"), None)
+    stories = [with_lqip(s) if i == first else stub(s) for i, s in enumerate(doc["stories"])]
+    head = {k: v for k, v in doc.items() if k not in ("sections", "stories")}
+    if isinstance(head.get("hero"), dict):
+        head["hero"] = lqip_pic(head["hero"])
+    return {**head, "stories": stories}
+
+
+# Phase 50 (REQ / Q-481): a tiny inline preview (LQIP, <= 1 KB data URI) of the hero and the first section's first
+# photo rides in the cover, so a photo is on screen with the first answer. Made from the stored thumb, cached by key.
+_LQIP: dict = {}
+
+
+def _lqip(thumb_path: str | None) -> str | None:
+    if not thumb_path or not thumb_path.startswith("/api/colleges/img/"):
+        return None
+    if thumb_path in _LQIP:
+        return _LQIP[thumb_path]
+    import base64
+    import io
+    from PIL import Image
+    try:
+        im = Image.open(io.BytesIO(lean(storage.PREFIX + thumb_path.removeprefix("/api/colleges/img/")))).convert("RGB")
+    except Exception:
+        _LQIP[thumb_path] = None
+        return None
+    im.thumbnail((24, 24))
+    out = io.BytesIO()
+    im.save(out, "WEBP", quality=35)
+    uri = "data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()
+    _LQIP[thumb_path] = uri if len(uri) <= 1024 else None
+    return _LQIP[thumb_path]
+
+
+def lqip_pic(p: dict) -> dict:
+    return p if p.get("preview") or not (u := _lqip(p.get("thumb"))) else {**p, "preview": u}
+
+
+def with_lqip(s: dict) -> dict:
+    pics = s.get("pictures") or []
+    return {**s, "pictures": [lqip_pic(pics[0])] + pics[1:]} if pics else s
 
 
 @router.get("/updates", summary="The shared exam Updates feed of a stream (Phase 42c): official links only")
@@ -357,9 +490,30 @@ async def shared_updates(stream: str = Query("engineering", pattern="^(engineeri
     return updates_feed(stream)
 
 
+_REP: dict | None = None
+
+
+async def rep_pictures(db) -> dict:
+    """Phase 51 (pocket d): the one-time representative set as API pictures, {(subject, flavour): picture}, loaded once."""
+    global _REP
+    if _REP is None:
+        from features.colleges.research import representative
+        _REP = {k: {"kind": "representative", "generated": True, "thumb": IMG + r["key_thumb"].removeprefix(storage.PREFIX), "full": IMG + r["key_full"].removeprefix(storage.PREFIX),
+                    "mid": IMG + r["key_mid"].removeprefix(storage.PREFIX), "colour": r["colour"], "width": r["width"], "height": r["height"],
+                    "caption": r["caption"], "credit": None} for k, r in (await representative.load(db)).items()}
+    return _REP
+
+
+async def medical_doc(db, cid: str) -> dict:
+    doc = await college_doc(db, cid)
+    if doc.get("stream") == "medical":  # Phase 51: Hostel / Campus life need the representative set (medical only)
+        doc["_rep"] = await rep_pictures(db)
+    return doc
+
+
 @router.get("/{cid}/section/{key}", summary="One whole section of a college (Phase 42a lazy sections)")
 async def college_section(cid: str, key: str):
-    doc = await college_doc(get_db(), cid)
+    doc = await medical_doc(get_db(), cid)
     s = next((x for x in doc["stories"] if x["key"] == key), None)
     if not s:
         raise HTTPException(404, "Ye section nahi mila.")
@@ -367,10 +521,10 @@ async def college_section(cid: str, key: str):
         s = {**s, "rank_rows": ((doc["sections"].get("cutoffs") or {}).get("data") or {}).get("rows", [])}
     if key == "updates" and s["status"] == "published":  # Phase 42c (REQ-1030): the stream's exam feed, under the college's own notices
         s = {**s, "shared": updates_feed(doc["stream"])}
-    return s
+    return medical_present.present_section(doc, s)  # Phase 50: medical only (engineering unchanged)
 
 
 @router.get("/{cid}", summary="One college: the whole page (as before), or with ?cover=1 the light cover whose stories are lazy stubs")
 async def college(cid: str, cover_only: int = Query(0, ge=0, le=1, alias="cover", description="1 = the light cover (stories as lazy stubs; fetch each from /section/{key})")):
-    doc = await college_doc(get_db(), cid)
+    doc = medical_present.present(await medical_doc(get_db(), cid))  # Phase 50: medical only (engineering unchanged)
     return cover(doc) if cover_only else doc

@@ -84,7 +84,7 @@ def _full_key(s: str) -> str:
 def _categories(c: dict) -> list:
     """The college's own Commons category (its whole name must match), plus its sub-categories one level down."""
     want = {_full_key(c["name"]), _full_key(c["short"]), _full_key(re.split(r"-(?=[A-Z][a-z])", c["name"])[0])}
-    cats = []
+    cats = [f"Category:{c['commons_category']}"] if c.get("commons_category") else []  # Phase 47: Wikidata P373 = the college's own category
     for q in dict.fromkeys([c["name"], c["short"], re.sub(r"\b([A-Z])\.? (?=[A-Z]\b)", r"\1", c["name"])]):
         for h in _api(action="query", list="search", srnamespace=14, srsearch=q, srlimit=8)["query"]["search"]:
             if _full_key(h["title"].removeprefix("Category:")) in want and h["title"] not in cats:
@@ -102,13 +102,18 @@ def _candidates(c: dict, reject: set, min_width: int = 800) -> list:
     params = dict(action="query", prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=1600,
                   iiextmetadatafilter="LicenseShortName|License|LicenseUrl|Artist|Credit|ImageDescription|ObjectName|Categories|NonFree")
     pages = []
+    if c.get("p18"):  # Phase 47 (CTO): the Wikidata item's own main image, a trusted (curated) candidate, ranked first
+        pages += [(p, 10, "", True) for p in _api(titles=f"File:{c['p18']}", **params).get("query", {}).get("pages", [])]
+    own = f"Category:{c['commons_category']}" if c.get("commons_category") else None
     for cat in _categories(c):
-        pages += [(p, 6) for p in _api(generator="categorymembers", gcmtitle=cat, gcmtype="file", gcmlimit=60, **params).get("query", {}).get("pages", [])]
+        pages += [(p, 8 if cat == own else 6, cat) for p in _api(generator="categorymembers", gcmtitle=cat, gcmtype="file", gcmlimit=60, **params).get("query", {}).get("pages", [])]
     for q in (f'"{c["short"]}" campus', f'"{c["name"]}"'):
         pages += [(p, 0) for p in _api(generator="search", gsrnamespace=6, gsrsearch=q, gsrlimit=30, **params).get("query", {}).get("pages", [])]
     keys = [w for w in re.findall(r"[a-z]{3,}", f"{c['short']} {c['name']} {c['city']}".lower()) if w not in {"and", "the", "of", "institute", "college", "technology", "engineering"}]
     out, seen = [], set()
-    for p, bonus in pages:
+    for p, bonus, *in_cat in pages:
+        trusted = len(in_cat) > 1 and in_cat[1] is True
+        in_cat = in_cat[:1]  # Phase 43a: the category a file was found in (the photo picker's sub-place)
         ii = (p.get("imageinfo") or [None])[0]
         if not ii or p["title"] in seen or p["title"] in reject:
             continue
@@ -125,8 +130,8 @@ def _candidates(c: dict, reject: set, min_width: int = 800) -> list:
             continue
         score = bonus + hits + min(ii["width"], 4000) / 2000 + (1 if re.search(r"campus|building|gate|hall|hostel|library|lake|main|view|aerial", text, re.I) else 0)
         out.append({"title": p["title"], "score": score, "url": ii.get("thumburl") or ii["url"], "page": ii.get("descriptionurl"), "license": lic[0],
-                    "license_url": lic[1], "author": author[:200], "width": ii["width"], "height": ii.get("height"), "found_in": "category" if bonus else "search",
-                    "categories": _plain(m.get("Categories", {}).get("value", ""))[:300],
+                    "license_url": lic[1], "author": author[:200], "width": ii["width"], "height": ii.get("height"), "found_in": "category" if bonus else "search", "in_category": in_cat[0] if in_cat else None,
+                    "categories": _plain(m.get("Categories", {}).get("value", ""))[:300], **({"trusted": "wikidata P18"} if trusted else {}),
                     "caption": re.sub(r"\.(jpe?g|png)$", "", p["title"].removeprefix("File:"), flags=re.I).replace("_", " ")[:140]})
     return sorted(out, key=lambda x: -x["score"])
 

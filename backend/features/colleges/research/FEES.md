@@ -36,6 +36,19 @@ money only for a stipend. This page says **where** a fee may come from.
 - **Cache the PDF or page** with the research tools (`features/colleges/research/net.py`, cached under
   `backend/data/colleges/research_cache/` with the fetch date), so a later check can show what the page said.
 
+## Group-level fees (Phase 43a, `research/fees.py`, `data/colleges/group_fees.json`)
+- One official document's fee for a whole group (all IITs, all NITs, MCC's list for central / deemed medical colleges),
+  shown on each member's Fees tab as one list with the group named in the note ("Same for all IITs") and the year.
+- It is used only when the document is on an allowed official domain, can be read as **text** through net.py (cached,
+  polite, a refused host never worked around), and the stored `quote` is found in that text. Otherwise the Fees
+  section says "Not available" with the college's Official website link.
+- **State on 15 Dec 2026: none usable.** IIT: education.gov.in and pib.gov.in refuse us (HTTP 403); the MHRD letter
+  of 8 Apr 2016 is only a scan (iitk.ac.in) or a garbled OCR layer (fees.iitm.ac.in); the IIT Council minutes name the
+  item but not the amount. NIT: education.gov.in refuses us; the NIT Council minutes do not state the amount as text.
+  MCC: publishes no fee list (its notices say each college gives its own fee structure). The way in for 43b: a person
+  downloads the official page / PDF by hand and adds it with `python -m features.colleges.research.net --add URL FILE`,
+  then sets `status: usable` with the exact quote; `python -m features.colleges.research.fees check` re-verifies it.
+
 ## Who checks
 - The pocket runner (Phase 42c) and the link checker
   (`python -m features.colleges.research.links --drafts <file>`) flag fee sources that are dead.

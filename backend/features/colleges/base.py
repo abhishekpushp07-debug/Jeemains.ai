@@ -13,7 +13,7 @@ from features.rank import x_seats as xs
 
 BACKEND = Path(__file__).resolve().parents[2]
 OUT = BACKEND / "data" / "colleges" / "base_v1.json"
-TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS"]
+TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS", "Central University", "Institute of National Importance"]
 EXAMS = ["jee", "adv", "wb", "comedk", "bitsat"]
 EXAM_LABEL = {"jee": "JEE Main", "adv": "JEE Advanced", "wb": "WBJEE", "comedk": "COMEDK", "bitsat": "BITSAT"}
 BITS_PLACE = {"Pilani": ("Pilani", "Rajasthan"), "Goa": ("Goa", "Goa"), "Hyderabad": ("Hyderabad", "Telangana")}

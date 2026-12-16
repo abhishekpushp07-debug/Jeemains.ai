@@ -49,6 +49,7 @@ def test_nirf_data_sheets_read_only_what_the_pdf_says():
 def test_wikidata_match_by_name_and_city_and_never_pick_from_two(monkeypatch):
     rec = json.loads((FX / "wikidata_iitb.json").read_text())
     monkeypatch.setattr(wikidata, "_api", lambda **p: copy.deepcopy(rec[json.dumps(p, sort_keys=True)]))
+    monkeypatch.setattr(wikidata, "same_place", lambda a, b, depth=2: False)  # Phase 47 city-alias fallback: not in this recorded fixture
     r = wikidata.find("Indian Institute of Technology Bombay", "Mumbai")
     src = "https://www.wikidata.org/wiki/Q1661242"
     assert r["status"] == "ok" and r["wikidata"] == src
@@ -79,8 +80,9 @@ def test_commons_research_rules_on_top_of_the_pipeline(monkeypatch):
     monkeypatch.setattr(commons.pp, "_candidates", fake)
     r = commons.candidates({"name": "X College", "short": "X", "city": "Y"}, limit=5)
     assert seen["min_width"] == 1200
-    assert [c["title"] for c in r["candidates"]] == ["File:Main building.jpg", "File:Library.jpg"]
-    assert r["dropped_by_research_rules"] == {"unsafe": 1, "scan": 1, "portrait_shape": 1}
+    # Phase 45 (CTO): a sharp tall campus photo (2600 px tall) is kept; only < 1080 px tall portraits are dropped
+    assert [c["title"] for c in r["candidates"]] == ["File:Main building.jpg", "File:Tall tower.jpg", "File:Library.jpg"]
+    assert r["dropped_by_research_rules"] == {"unsafe": 1, "scan": 1, "portrait_shape": 0, "panorama_or_low": 0, "event_people_animal": 0}  # Phase 44: two more reasons
     assert all(c["license"] and c["author"] and c["file_page"].startswith("https://commons.wikimedia.org/wiki/File:") for c in r["candidates"])
 
 
@@ -124,9 +126,10 @@ def test_mcc_reader_2025_round1_format_and_verification():
     r = mcc.parse(text, "https://cdnbbsr.s3waas.gov.in/x.pdf", course="MBBS")
     assert r["title"] == "NEET-UG Counselling Seats Allotment -2025 Round 1"
     aiims = {x["category"]: x for x in r["closing_ranks"] if x["institute"].startswith("AIIMS, New Delhi")}
-    assert aiims["Open"]["quota"] == "Open Seat Quota" and aiims["Open"]["closing_rank"] == 4801  # by the seat: an OBC-PwD candidate on an Open seat counts for Open
-    assert aiims["Open"]["next_highest"] == 3
-    assert aiims["Open"]["seats_allotted"] >= 3 and aiims["Open"]["source"] == "https://cdnbbsr.s3waas.gov.in/x.pdf"
+    # Phase 43a (CTO): PwD candidates get their own row; the category's closing rank counts non-PwD candidates only
+    assert aiims["Open-PwD"]["quota"] == "Open Seat Quota" and aiims["Open-PwD"]["closing_rank"] == 4801 and aiims["Open-PwD"]["pwd"]
+    assert aiims["Open"]["closing_rank"] < 4801 and not aiims["Open"]["pwd"]
+    assert aiims["Open"]["source"] == "https://cdnbbsr.s3waas.gov.in/x.pdf"
     assert "110029" in aiims["Open"]["institute"]  # the wrapped address lines join the name
     jip = [x for x in r["closing_ranks"] if x["institute"].startswith("JIPMER")]
     assert jip and jip[0]["closing_rank"] == 172  # "Open Seat Quota JIPMER ..." (one space) split at the PDF's own quota name

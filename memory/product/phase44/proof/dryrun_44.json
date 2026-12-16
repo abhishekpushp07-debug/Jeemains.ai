@@ -1,0 +1,87 @@
+{
+ "q432": {
+  "db": "scratch_43c_dryrun_20261214200823",
+  "first_status": "applied",
+  "counts": {
+   "colleges": 387,
+   "college_sections": 24,
+   "college_stories": 299,
+   "college_images": 66,
+   "college_story_images": 212,
+   "college_drawings": 11
+  },
+  "manifest": {
+   "colleges": 387,
+   "college_sections": 24,
+   "college_stories": 299,
+   "college_images": 66,
+   "college_story_images": 212,
+   "college_drawings": 11
+  },
+  "counts_equal": true,
+  "live_equal": true,
+  "live": {
+   "college_sections_live": 21,
+   "college_stories_live": 230
+  },
+  "missing_keys_first_load": 0,
+  "pictures_checked": 315,
+  "first_seconds": 10.1,
+  "second_status": "already applied",
+  "second_changed": 0,
+  "second_identical": true,
+  "tests_in_db": 0
+ },
+ "never_downgrade": {
+  "status": "applied",
+  "kept_newer_in_db": 1,
+  "live_about_version": 99
+ },
+ "tampered": {
+  "status": "refused",
+  "why": "sha256 mismatch: college_stories.jsonl.gz",
+  "colleges_written": 0,
+  "stories_written": 0
+ },
+ "missing_key": {
+  "status": "applied",
+  "reported": true,
+  "record": {
+   "live": false,
+   "missing": true
+  },
+  "reported_count": 1
+ },
+ "production_server": {
+  "mode": "production",
+  "applied": false,
+  "test_college_status": {
+   "/colleges/test-engineering": 404,
+   "/colleges/test-max": 404,
+   "/colleges/test-medical": 404,
+   "/colleges/test-v3": 404,
+   "/colleges/test-max/section/campus": 404,
+   "/colleges/test-engineering?cover=1": 404
+  },
+  "index_rows": {
+   "engineering": 385,
+   "medical": 2
+  },
+  "index_test_rows": 0,
+  "pilots": {
+   "iit-bombay": 200,
+   "nit-trichy": 200,
+   "vellore-institute-of-technology-vellore": 200,
+   "aiims-delhi-new-delhi": 200,
+   "madras-medical-college-and-government-general-hospital-chenn": 200
+  },
+  "iitb_campus_pictures": [
+   "mbay/story-campus-974c38731bd4-full.webp",
+   "mbay/story-campus-df208a9668c1-full.webp",
+   "mbay/story-campus-ced97582df91-full.webp"
+  ],
+  "missing_key_served": false
+ },
+ "q431_bundle_test_colleges": 0,
+ "q431_production_served": 0
+}

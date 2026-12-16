@@ -7,7 +7,7 @@ import json
 import re
 
 SECTIONS = ["about", "rankings", "admission", "fees", "cutoffs", "courses", "placements", "campus_life", "scholarships", "special"]
-TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS"]
+TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS", "Central University", "Institute of National Importance"]
 RANKINGS = ["NIRF", "India Today", "QS World"]
 NOT_FOUND = re.compile(r"^\s*(not found|not available|n/?a|unknown|not disclosed|-+)\s*\.?\s*$", re.I)
 SHOWN = "Not available"  # how a "Not found" value is stored and shown

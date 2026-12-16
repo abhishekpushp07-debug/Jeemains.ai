@@ -1,0 +1,286 @@
+{
+ "format": "medical-copy.v1",
+ "reviewed": "Phase 50, 15 Dec 2026. The ONLY place medical sentences are written. Each {name} is filled by code from sourced data; a sentence with any missing {name} is dropped (REQ-1167). Never per college.",
+ "type_chip": {
+  "AIIMS": "AIIMS",
+  "JIPMER": "INI",
+  "Institute of National Importance": "INI",
+  "Govt Medical": "Govt",
+  "Central University": "Govt",
+  "State University": "Govt",
+  "Deemed": "Deemed",
+  "Private": "Private"
+ },
+ "quota_short": {
+  "All India": "AIQ",
+  "Open Seat Quota": "AIQ",
+  "Deemed/Paid Seats Quota": "Deemed / paid",
+  "Non-Resident Indian": "NRI",
+  "Foreign Country Quota": "Foreign national",
+  "IP University Quota": "IP University",
+  "Delhi University Quota": "Delhi University",
+  "Internal -Puducherry UT Domicile": "Puducherry UT",
+  "Employees State Insurance Scheme(ESI)": "ESI",
+  "Aligarh Muslim University (AMU) Quota": "AMU",
+  "Jain Minority Quota": "Jain minority",
+  "Muslim Minority Quota": "Muslim minority",
+  "B.Sc Nursing All India": "B.Sc Nursing AIQ",
+  "Delhi NCR Children/Widows of Personnel of the Armed Forces (CW) DU Quota": "CW (DU)",
+  "Delhi NCR Children/Widows of Personnel of the Armed Forces (CW) IP Quota": "CW (IP)",
+  "Non-Resident Indian(AMU)Quota": "NRI (AMU)",
+  "(AMU) Self finance All India": "AMU self-finance AIQ",
+  "(AMU)Self finance internal": "AMU self-finance internal",
+  "Jamia Internal Quota": "Jamia internal",
+  "Non-Resident Indian(Jamia)Quota": "NRI (Jamia)",
+  "Muslim OBC Quota": "Muslim OBC",
+  "Muslim ST Quota": "Muslim ST",
+  "Muslim Women Quota": "Muslim women",
+  "Muslim Quota": "Muslim"
+ },
+ "category_label": {
+  "Open": "General",
+  "EWS": "EWS",
+  "OBC": "OBC",
+  "SC": "SC",
+  "ST": "ST"
+ },
+ "pwd_label": "{category} PwD",
+ "labels": {
+  "patterns": [
+   [
+    "^UG \\[(\\d+) Years? Program\\(s\\)\\]$",
+    "UG · {1}-year course"
+   ],
+   [
+    "^PG \\[(\\d+) Years? Program\\(s\\)\\]$",
+    "PG · {1}-year course"
+   ],
+   [
+    "^PG-Int \\[(\\d+) Years? Program\\(s\\)\\]$",
+    "Integrated PG · {1}-year"
+   ],
+   [
+    "^UG \\[(\\d+) Years? Program\\(s\\)\\]\\s*-\\s*(.+)$",
+    "UG · {1}-year · {2}"
+   ]
+  ],
+  "raw_label": "\\[|\\]|Program\\(s\\)",
+  "own_admissions": "{short} admissions: official website",
+  "state_counselling": "State counselling: {state}"
+ },
+ "sentences": {
+  "admission.lead": "{category} {quota} seat closed at AIR {rank} (MCC {year}, {round}).",
+  "admission.hard": "Among the top {k} hardest to get of our {n} medical colleges.",
+  "admission.rounds": "Rounds read: {rounds}.",
+  "admission.quota": "{quota}: {seats} seats allotted in {round}.",
+  "admission.quota_close": "General closed at AIR {rank} in {round}.",
+  "rankings.lead": "NIRF Medical #{rank} in {year}.",
+  "rankings.streak": "#{rank} for {years} years in a row.",
+  "rankings.up": "Up {by} places since {from}.",
+  "rankings.down": "Down {by} places since {from}.",
+  "rankings.other": "NIRF Overall #{rank} in {year}.",
+  "about.age": "Established in {year}, {age} years ago.",
+  "about.line": "{line}.",
+  "about.phd": "{phd} full-time Ph.D. scholars ({sheet}).",
+  "about.alumni": "{n} well-known alumni on Wikidata studied here.",
+  "about.alumni_first": "Among them: {names}.",
+  "about.founder": "Founded by {founder}.",
+  "about.motto": "Motto: {motto}.",
+  "courses.lead": "{ug} UG seats a year ({sheet}).",
+  "courses.pg": "Plus {pg} PG seats.",
+  "courses.mcc": "MCC allotted {seats} {quota} MBBS seats here in {round} {year}.",
+  "fees.lead": "MBBS fees listed: {total} ({period}).",
+  "fees.biggest": "The biggest part: {label}, {value}.",
+  "opportunities.lead": "{projects} sponsored research projects in {fy}.",
+  "opportunities.money": "Research worth ₹{crore} crore.",
+  "contact.lead": "Official website: {host}.",
+  "contact.map": "{city}, {state}.",
+  "photo.lead": "{caption}",
+  "admission.pwd": "General PwD {quota} seat closed at AIR {rank} ({round}).",
+  "admission.pwd_seats": "{seats} PwD seats allotted in {round}; PwD ranks are counted on their own.",
+  "about.type": "Type: {type}.",
+  "updates.lead": "NEET and MCC news comes from their official sites, linked here.",
+  "updates.state": "State quota seats: {state}'s counselling site.",
+  "fees.official": "MBBS tuition at {short}: {tuition} a year ({year}).",
+  "fees.per_year": "Listed every year: {total} in all.",
+  "fees.one_time": "One-time fees at admission: {total}.",
+  "rep.caption": "{what}, a representative image",
+  "fees.campus": "These fees are for the {campus} campus.",
+  "fees.official_asis": "MBBS tuition at {short}: {tuition} a year (as published on the official site · checked {date}).",
+  "updates.lead_own": "NEET and the college's own admissions page: the official sites for admission news.",
+  "updates.lead_state": "NEET and your state counselling: the official sites for admission news.",
+  "fees.program": "MBBS at {short}: {total} for the whole course ({year}).",
+  "fees.at_admission": "Fees paid at admission to {short}: {total} ({year}).",
+  "courses.nmc_seats": "{short} has {seats} MBBS seats for {year}, as approved by the National Medical Commission.",
+  "courses.nmc_seats_line": "NMC college code {code}.",
+  "admission.pwd_seat": "1 PwD seat allotted in {round}; PwD ranks are counted on their own."
+ },
+ "titles": {
+  "admission": "Cut-off",
+  "rankings": "NIRF",
+  "about": "About",
+  "courses": "Seats",
+  "fees": "Fees",
+  "opportunities": "Research",
+  "contact": "Contact",
+  "campus": "Campus",
+  "admission_pwd": "PwD seats",
+  "updates": "Updates",
+  "state_quota": "State quota",
+  "hostel_life": "Hostel life",
+  "campus_life": "Campus life"
+ },
+ "big_labels": {
+  "general_close": "General {quota} · {round}",
+  "obc_close": "OBC {quota} · {round}",
+  "seats": "{quota} seats · {round}",
+  "nirf_medical": "NIRF Medical {year}",
+  "nirf_overall": "NIRF Overall {year}",
+  "nirf_best": "Best NIRF Medical",
+  "established": "Established",
+  "phd": "Ph.D. scholars",
+  "alumni": "Alumni on Wikidata",
+  "ug": "UG seats / year",
+  "pg": "PG seats / year",
+  "fees_total": "Fees listed",
+  "projects": "Projects",
+  "crore": "₹ crore research",
+  "agencies": "Agencies",
+  "website": "Website",
+  "seats_quota": "{quota} seats · {round}",
+  "pwd_close": "General PwD · {round}",
+  "pwd_seats": "PwD seats · {round}",
+  "rounds_read": "MCC {year} rounds read",
+  "links": "Official links",
+  "state_site": "State counselling",
+  "fees_tuition": "Tuition a year",
+  "fees_one_time": "One-time fees",
+  "fees_year": "All yearly fees",
+  "fees_program": "Whole course",
+  "nmc_seats": "MBBS seats {year}"
+ },
+ "hero": {
+  "chips": [
+   "nirf_medical",
+   "seats",
+   "general_close"
+  ],
+  "nirf_medical": "NIRF Medical {year} #{rank}",
+  "seats_nirf": "{n} UG seats",
+  "seats_mcc": "{n} {quota} seats (MCC {round})",
+  "general_close": "General AIQ AIR {rank}"
+ },
+ "chance": {
+  "safe": 0.8,
+  "close": 1.0,
+  "reach": 1.25,
+  "labels": {
+   "safe": "Safe",
+   "close": "Close",
+   "reach": "Reach",
+   "tough": "Tough"
+  },
+  "title": "Your chance",
+  "line": "Aapka NEET AIR {rank} ({category})",
+  "row": "{quota} · {category}: closed at AIR {close} ({round}, {year})",
+  "footnote": "Based on MCC 2025 closing ranks; seats change every year.",
+  "cta": "Apna NEET rank daalo",
+  "cta_sub": "Rank mein NEET AIR daalo, yahan har quota ka chance dikhega.",
+  "none": "{college}: aapki category ki MCC 2025 AIQ seat yahan nahi thi."
+ },
+ "micro": {
+  "stories": "▶ Stories",
+  "see_all": "Saare cut-offs dekho",
+  "sections": "Is college ke baare mein",
+  "tap_hint": "Section tap karo, yahin khulega",
+  "close": "Band karo",
+  "swipe": "Swipe karke agla tab"
+ },
+ "state_quota": {
+  "text": "State quota: see your state counselling",
+  "types_with_state_quota": [
+   "Govt Medical",
+   "State University"
+  ],
+  "links": {
+   "Tamil Nadu": "https://tnmedicalselection.net",
+   "Kerala": "https://cee.kerala.gov.in",
+   "Madhya Pradesh": "https://dme.mponline.gov.in",
+   "West Bengal": "https://wbmcc.nic.in",
+   "Telangana": "https://www.knruhs.telangana.gov.in",
+   "Bihar": "https://bceceboard.bihar.gov.in",
+   "Puducherry": "https://www.centacpuducherry.in",
+   "Haryana": "https://uhsr.ac.in",
+   "Punjab": "https://bfuhs.ac.in",
+   "Gujarat": "https://www.medadmgujarat.org",
+   "Uttarakhand": "https://hnbumu.ac.in"
+  },
+  "links_checked": "15 Dec 2026: each link answered 200 from our server; upneet.gov.in did not answer, so Uttar Pradesh shows the line without a link",
+  "links_checked_on": "2026-12-15"
+ },
+ "rank": {
+  "notes": [
+   "MCC 2025 allotment results (Round 1, 2, 3, Stray, Special stray), mcc.nic.in. Closing rank = the last NEET AIR allotted in that round.",
+   "PwD rows are separate. A round a college did not allot in shows —.",
+   "State quota (85 %) seats are not MCC data: see your state counselling."
+  ]
+ },
+ "cards": {
+  "hostel_questions": {
+   "title": "Hostel: questions to ask",
+   "points": [
+    "Is a hostel seat sure for first-year MBBS students?",
+    "How many students share a room, and can you pick AC or non-AC?",
+    "Is the mess compulsory, and what does it cost each month?",
+    "What are the in-time and visitor rules?",
+    "How far is the hostel from the college and the hospital at night?"
+   ]
+  },
+  "what_to_pack": {
+   "title": "What to pack",
+   "points": [
+    "NEET admit card, scorecard, allotment letter, certificates, copies and photos",
+    "Bedsheets, a pillow cover, a bucket, a mug and a padlock",
+    "A torch or rechargeable lamp, an extension board, a water bottle",
+    "Your regular medicines, and warm clothes for a cold city",
+    "An apron and a stethoscope, or buy them there after asking seniors"
+   ]
+  }
+ },
+ "rep_subjects": {
+  "hostel_room": "Hostel room",
+  "hostel_corridor": "Hostel corridor",
+  "mess": "Mess",
+  "late_study": "Late-night study",
+  "hospital_corridor": "Hospital corridor",
+  "white_coat": "White-coat ceremony"
+ },
+ "own_admissions": {
+  "christian-medical-college-vellore": {
+   "url": "https://admissions.cmcvellore.ac.in/",
+   "checked": "2026-12-15"
+  },
+  "amrita-vishwa-vidyapeetham-coimbatore-medical": {
+   "url": "https://www.amrita.edu/program/m-b-b-s/",
+   "checked": "2026-12-15",
+   "no_state": true
+  },
+  "national-institute-of-mental-health-and-neuro-sciences-banga": {
+   "url": "https://www.nimhans.ac.in/academics/admissions",
+   "checked": "2026-12-15"
+  },
+  "st-john-s-medical-college-bengaluru": {
+   "url": "https://www.stjohns.in/courses-admission?division=SJMC",
+   "checked": "2026-12-15"
+  },
+  "m-s-ramaiah-medical-college-bengaluru": {
+   "url": "https://www.msrmc.ac.in/admissions",
+   "checked": "2026-12-15"
+  },
+  "armed-forces-medical-college-pune": {
+   "url": "https://afmc.nic.in/MBBSAdmission",
+   "checked": "2026-12-16",
+   "no_state": true
+  }
+ }
+}

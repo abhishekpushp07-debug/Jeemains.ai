@@ -17,6 +17,7 @@ import { T } from "@/src/type/Text";
 import { College, img, loadSection, nextInList, pageSize, Picture, rankLink, useDream, useStoryCompare } from "../api";
 import { GlassError } from "@/src/kit/WaterKit";
 import { CreditLine } from "../parts";
+import { LeadBody, LeadSkeleton } from "../medical/lazy";
 import { NA } from "./format";
 import { tabFront } from "./seen";
 import type { Link, Tab } from "./tabs";
@@ -29,6 +30,8 @@ export const TabView = memo(function TabView({ tab, c, box, fade, onClose }: { t
   if (tab.kind === "photo" || tab.kind === "band") return <PhotoTab tab={tab} box={box} fade={fade} />;
   if (tab.kind === "end") return <EndTab c={c} box={box} onClose={onClose} />;
   if (tab.retry) return <RetryTab tab={tab} c={c} box={box} />;
+  // Phase 54 polish: a medical section still loading shows the card's skeleton, not an empty card with "Loading…"
+  if (c.stream === "medical" && tab.id.endsWith("-loading")) return <InfoTab tab={{ ...tab, kind: "skeleton" }} box={box} />;
   return <InfoTab tab={tab} box={box} />;
 });
 
@@ -43,6 +46,9 @@ function PhotoTab({ tab, box, fade }: { tab: Tab; box: Box; fade: boolean }) {
     <Image source={{ uri: photoUri(pic, box.width) }} placeholder={pic.preview ? { uri: pic.preview } : undefined} placeholderContentFit="cover" contentFit="cover"
       cachePolicy="memory-disk" priority={a ? "high" : "normal"} transition={fade ? 200 : 0} recyclingKey={tab.id} style={StyleSheet.absoluteFill} accessibilityLabel={cap} />
     <LinearGradient colors={[...S.scrim]} style={[styles.scrim, { height: box.bottom + scrimFor(tab, cap) }]} pointerEvents="none" />
+    {pic.generated ? <View testID={a ? "college-rep-badge" : undefined} style={[styles.repBadge, { top: box.top + 12, backgroundColor: S.panel, borderColor: S.chipRim }]}>
+      <T variant="label" style={{ color: S.palette.text }}>Representative image</T>
+    </View> : null}
     <View testID={a ? "college-story-photo-text" : undefined} style={[styles.caption, { paddingBottom: box.bottom + 20 }]}>
       {band ? <View testID={a ? "college-tab-band" : undefined} style={[styles.band, { backgroundColor: S.panel, borderColor: S.chipRim }]}>
         <T variant="headline" style={{ color: S.palette.text }}>{tab.title}</T>
@@ -51,6 +57,7 @@ function PhotoTab({ tab, box, fade }: { tab: Tab; box: Box; fade: boolean }) {
       </View> : <>
         <T testID={a ? "college-story-caption" : undefined} variant={cap.length <= 60 ? "headline" : "callout"} style={{ color: S.palette.text }}>{cap}</T>
         {tab.text ? <T testID={a ? "college-tab-note" : undefined} variant="callout" style={{ color: S.palette.textSecondary }}>{tab.text}</T> : null}
+        {tab.sources?.some((x) => x.official) ? <Sources tab={tab} active={a} onPhoto /> : null /* Phase 43a: the Official website link */}
       </>}
       {pic.fill ? <T variant="caption" style={{ color: S.palette.textTertiary }}>Is college ki aur photos jald</T> : null}
       <View style={styles.credit}><CreditLine pic={pic} testID={a ? "college-story-credit" : `college-story-credit-${tab.id}`} onPhoto /></View>
@@ -76,12 +83,13 @@ const Quiet = ({ v, variant = "label", style }: { v: string | null | undefined; 
 // the chip in front (the quota whose table this is) is filled, so it reads at a glance even on a photo
 const Chip = ({ label, on = false }: { label: string; on?: boolean }) =>
   <View style={[styles.chip, { borderColor: on ? S.palette.text : S.chipRim, backgroundColor: on ? S.palette.text : S.chip }]}><T variant="caption" style={{ color: on ? S.bg : S.palette.textSecondary }}>{label}</T></View>;
-function Sources({ tab, active }: { tab: Tab; active: boolean }) {
+function Sources({ tab, active, onPhoto = false }: { tab: Tab; active: boolean; onPhoto?: boolean }) {
   if (!tab.sources?.length && !tab.checked) return null;
+  const ink = onPhoto ? S.palette.text : S.link; // on a photo's scrim the link blue is too faint (Phase 43a fit41 contrast)
   return <View testID={active ? "college-story-sources" : undefined} style={styles.sources}>
-    {(tab.sources ?? []).map((s) => <Pressable key={s.host} onPress={() => Linking.openURL(s.url)} hitSlop={{ top: 10, bottom: 10, left: 4, right: 4 }} accessibilityRole="link" accessibilityLabel={`Source ${s.host}`}
-      testID={active ? "college-story-source" : undefined} style={[styles.chip, { borderColor: S.chipRim, backgroundColor: S.chip }]}>
-      <Icon name="globe" size={12} color={S.link} /><T variant="caption" style={{ color: S.link }}>{s.host}</T>
+    {(tab.sources ?? []).map((s) => <Pressable key={s.host} onPress={() => Linking.openURL(s.url)} hitSlop={{ top: 10, bottom: 10, left: 4, right: 4 }} accessibilityRole="link" accessibilityLabel={s.official ? "Official website" : `Source ${s.host}`}
+      testID={active ? (s.official ? "college-story-official-site" : "college-story-source") : undefined} style={[styles.chip, { borderColor: S.chipRim, backgroundColor: onPhoto ? S.panel : S.chip /* Phase 44: solid on bright photos (contrast ≥4.5) */ }]}>
+      <Icon name="globe" size={12} color={ink} /><T variant="caption" style={{ color: ink }}>{s.official ? "Official website" : s.host}</T>
     </Pressable>)}
     {tab.checked ? <T variant="caption" style={{ color: S.palette.textTertiary }}>{`checked ${tab.checked}`}</T> : null}
   </View>;
@@ -96,6 +104,7 @@ function Points({ points }: { points?: string[] }) {
 function Body({ tab, a }: { tab: Tab; a: boolean }) {
   switch (tab.kind) {
     case "text": return <T testID={a ? "college-tab-text" : undefined} variant="body" style={styles.text}>{tab.text}</T>;
+    case "skeleton": return <LeadSkeleton testID={a ? "college-lead-skeleton" : undefined} />;
     case "points": return <Points points={tab.points} />;
     case "tiles": return <View testID={a ? "college-tab-tiles" : undefined} style={styles.tiles}>{(tab.facts ?? []).map((f, i) => <View key={`${f.label}${i}`} style={[styles.tile, { borderColor: S.chipRim, backgroundColor: S.chip }]}>
       <T variant="caption" style={{ color: S.palette.textTertiary }}>{f.label}</T><Quiet v={f.value} />
@@ -139,6 +148,10 @@ function Body({ tab, a }: { tab: Tab; a: boolean }) {
         </View>
       </View>; }
     case "links": return <View style={styles.points}>{(tab.links ?? []).map((l) => <LinkRow key={l.testID} l={l} active={a} />)}</View>;
+    case "lead": return <View testID={a ? tab.tid ?? "college-tab-lead" : undefined} style={styles.points}>
+      <LeadBody lead={tab.lead!} active={a} />
+      {(tab.links ?? []).map((l) => <LinkRow key={l.testID} l={l} active={a} />)}
+    </View>;
     default: return null;
   }
 }
@@ -215,6 +228,7 @@ function EndTab({ c, box, onClose }: { c: College; box: Box; onClose: () => void
 }
 
 const styles = StyleSheet.create({
+  repBadge: { position: "absolute", left: 16, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, borderWidth: 1 },
   scrim: { position: "absolute", left: 0, right: 0, bottom: 0 },
   credit: { alignSelf: "flex-start", maxWidth: "100%" }, // only the credit itself is a button; the rest of the row steps
   caption: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 18, gap: 4 },

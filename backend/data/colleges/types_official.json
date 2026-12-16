@@ -1,0 +1,966 @@
+{
+ "format": "types_official.v1",
+ "rules": "Phase 43b (REQ-1066/1067): a type only with the official page that states it, re-read through research.net (robots + refusals respected) and the quoted words found in its text. research/official.py checks it; the engine reads this before Wikidata. Never a guess.",
+ "official_hosts": {
+  "deemed.ugc.ac.in": "University Grants Commission (Government of India): the list of Deemed to be Universities",
+  "www.tnhealth.org": "Health & Family Welfare Department, Government of Tamil Nadu (Directorate of Medical Education)",
+  "www.manipal.edu": "Manipal Academy of Higher Education (Deemed to be University in the UGC list): its own official site",
+  "www.skcet.ac.in": "Sri Krishna College of Engineering and Technology: its own official site",
+  "www.rgipt.ac.in": "Rajiv Gandhi Institute of Petroleum Technology: its own official site",
+  "vmmc-sjh.mohfw.gov.in": "VMMC & Safdarjung Hospital: its own official site (Ministry of Health and Family Welfare domain)",
+  "nmc.org.in": "National Medical Commission (statutory body, Government of India): the final MBBS seat matrix"
+ },
+ "colleges": {
+  "vellore-institute-of-technology-vellore": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities (Tamil Nadu)",
+   "quote": "Vellore Institute of Technology Katpadi Thiruvalam Road, Vellore 632 014",
+   "website": "https://vit.ac.in/",
+   "website_quote": "Vellore Tamil Nadu 19-06-2001 http://www.vit.ac.in",
+   "checked_on": "2026-12-14"
+  },
+  "madras-medical-college-and-government-general-hospital-chenn": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://www.tnhealth.org/tngovin/dme/dme.php",
+   "says": "Directorate of Medical Education, Tamil Nadu: medical colleges and institutions",
+   "quote": "Govt Madras Medical College - Chennai",
+   "checked_on": "2026-12-14"
+  },
+  "anna-university-chennai": {
+   "type": "State Govt",
+   "shown": "State university",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "786. anna university, sardar patel road, guindy, chennai-600 025, tamil 1978 nadu. (state university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "thapar-institute-of-engineering-and-technology-deemed-to-be-": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "681. thapar institute of engineering & technology, thapar technology 30.12.1985 campus, bhadson road, patiala-147 004, punjab. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "kalasalingam-academy-of-research-and-education-krishnan-koil": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "802. kalasalingam academy of research and higher education, anand 20.10.2006 nagar, krishnankoil, virudhunagar - 626 190, via srivilliputhrur, tamilnadu. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "koneru-lakshmaiah-education-foundation-university-k-l-colleg": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "22. koneru lakshmaiah education foundation, greenfields, kunchanapalli 20.02.2009 post, vaddeswaram, guntur district-522002, andhra pradesh. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "international-institute-of-information-technology-hyderabad": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "844. international institute of information technology, prof. c.r. road, 21.08.2001 gachibowli, hyderabad-500032, telangana. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "institute-of-chemical-technology-mumbai": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "544. institute of chemical technology, matunga, mumbai, maharashtra. 12.09.2008 (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "saveetha-institute-of-medical-and-technical-sciences-chennai": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "816. saveetha institute of medical and technical sciences, no. 162, 18.03.2005 poonamalle high road, velappanchavadi, chennai-600 077, tamil nadu. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "symbiosis-international-pune": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "578. symbiosis international, gram lavale, tal mulshi, dt. pune-412115, 06.05.2002 maharashtra. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "s-r-m-institute-of-science-and-technology-chennai": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities",
+   "quote": "s.r.m. institute of science and technology kattankulathur campus s.r.m institute of science and technology kattankulathur, kancheepuram district chennai tamilnadu 603203 ",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-14"
+  },
+  "siksha-o-anusandhan-bhubaneswar": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities",
+   "quote": "siksha 'o'anusandhan j-15, khandagiri square, bhubaneswar-751030 dist.-khurda, odisha odisha orissa 17-07-2007 http://www.soauniversity.ac.in 128 sir j.j school of art ar",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-14"
+  },
+  "shanmugha-arts-science-technology-and-research-academy-thanj": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities",
+   "quote": "shanmugha arts, science, technology & research academy (sastra) sastra deemed to be university ,tirumalaisamudram,thanjavur-613 401,tamil nadu thanjavur tamil nadu 15-06-",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-14"
+  },
+  "jamia-millia-islamia-new-delhi": {
+   "type": "Central University",
+   "shown": "Central University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "1055. jamia mallia islamia university, maulana mohammad ali jauhar marg, 1988 jamia nagar, okhla, new delhi-110 025 (central university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "aligarh-muslim-university-aligarh": {
+   "type": "Central University",
+   "shown": "Central University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "871. aligarh muslim university, aligarh-202 002. (central university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14"
+  },
+  "amity-university-gautam-budh-nagar": {
+   "type": "Private",
+   "shown": "Private university",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "873. amity university, sector - 125, noida- 201313, uttar pradesh (private 24.03.2005 university",
+   "matched_by": "name + city in one official line (the line's place is in Gautam Budh Nagar: Wikidata P131)",
+   "checked_on": "2026-12-14"
+  },
+  "graphic-era-university-dehradun": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "960. graphic era, 566/6 bell road, clement town, dehradun-248 002, 14.08.2008 uttarakhand. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "sathyabama-institute-of-science-and-technology-chennai": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "815. sathyabama institute of science and technology, jeppiaar nagar, 16.07.2001 rajiv gandhi salai, chennai-600 119, tamil nadu. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "banasthali-vidyapith-banasthali": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "688. banasthali vidyapith, po banasthali vidyapith-304 022, dt. tonk, 25.10.1983 rajasthan. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "manipal-institute-of-technology-manipal": {
+   "type": "Deemed",
+   "shown": "Deemed to be University (constituent unit of MAHE)",
+   "source": "https://www.manipal.edu/mit.html",
+   "says": "MIT's own official page (CTO Phase 45 rule: a constituent / affiliated college's own home-page line); MAHE is in the UGC list of Deemed to be Universities",
+   "quote": "manipal institute of technology (mit), manipal, is one of india’s premier engineering institutions and a constituent unit of the manipal academy of higher education (mahe)",
+   "matched_by": "the college's own official page names it and its parent",
+   "checked_on": "2026-12-15"
+  },
+  "international-institute-of-information-technology-bangalore": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities",
+   "quote": "international institute of information technology iiitb, 26/c, electronics city, hosur road, bengaluru - 560100 karnataka karnataka 28-02-2005 https://www.iiitb.ac.in 62 ",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-14"
+  },
+  "christ-university-bengaluru": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "367. christ, hosur road, bangalore - 560 029, karnataka. (deemed 22.07.2008 university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "jain-university-bangalore": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "377. jain, jain global campus, 45th km, nh-209, jakkasandra post, 19.12.2008 kanakapura taluk, ramanagara district-562112, karnataka. (deemed university)",
+   "matched_by": "name + city in one official line (the line's place is in Bengaluru: Wikidata P131)",
+   "checked_on": "2026-12-15"
+  },
+  "vel-tech-rangarajan-dr-sagunthala-r-and-d-institute-of-scien": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "835. vel tech rangarajan dr. sagunthala r & d institute of science and 15.10.2008 technology, 42, avade-vel tech road, avadi, chennai-600062, tamilnadu. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "sri-krishna-college-of-engineering-and-technology-coimbatore": {
+   "type": "Private",
+   "shown": "Autonomous, affiliated to Anna University",
+   "source": "https://www.skcet.ac.in/",
+   "says": "the college's own official home page (CTO Phase 45 rule: an affiliated / autonomous college's home-page line); 'Private' = the nearest engineering type",
+   "quote": "autonomous institution, affiliated to anna university",
+   "matched_by": "the college's own official home page",
+   "checked_on": "2026-12-16"
+  },
+  "chitkara-university-rajpura": {
+   "type": "Private",
+   "shown": "Private university",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "656. chitkara university, chandigarh-patiala national highway (nh-64), 07.12.2010 village jhansla, tehsil rajpura, distt - patiala, punjab - 140 401. (private university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "rajiv-gandhi-institute-of-petroleum-technology-amethi": {
+   "type": "Institute of National Importance",
+   "shown": "Inst. of Natl Importance",
+   "source": "https://www.rgipt.ac.in/",
+   "says": "the institute's own official home page (CTO Phase 47: new type 'Institute of National Importance')",
+   "quote": "institution of national importance",
+   "matched_by": "the institute's own official home page",
+   "checked_on": "2026-12-16",
+   "shown_why": "the 24-letter fact limit; the type stays 'Institute of National Importance'"
+  },
+  "saveetha-institute-of-medical-and-technical-sciences-chennai-medical": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "816. saveetha institute of medical and technical sciences, no. 162, 18.03.2005 poonamalle high road, velappanchavadi, chennai-600 077, tamil nadu. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14",
+   "copied_from": "saveetha-institute-of-medical-and-technical-sciences-chennai",
+   "why": "the same institution's official type line (medical record)"
+  },
+  "siksha-o-anusandhan-bhubaneswar-medical": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities",
+   "quote": "siksha 'o'anusandhan j-15, khandagiri square, bhubaneswar-751030 dist.-khurda, odisha odisha orissa 17-07-2007 http://www.soauniversity.ac.in 128 sir j.j school of art ar",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-14",
+   "copied_from": "siksha-o-anusandhan-bhubaneswar",
+   "why": "the same institution's official type line (medical record)"
+  },
+  "s-r-m-institute-of-science-and-technology-chennai-medical": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities",
+   "quote": "s.r.m. institute of science and technology kattankulathur campus s.r.m institute of science and technology kattankulathur, kancheepuram district chennai tamilnadu 603203 ",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-14",
+   "copied_from": "s-r-m-institute-of-science-and-technology-chennai",
+   "why": "the same institution's official type line (medical record)"
+  },
+  "banaras-hindu-university-varanasi": {
+   "type": "Central University",
+   "shown": "Central University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "876. banaras hindu university, varanasi-221 005, uttar pradesh. 1916 (central university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "amrita-vishwa-vidyapeetham-coimbatore-medical": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "785. amrita vishwa vidyapeetham, amritanagar, ettimadai, coimbatore-641 13.01.2003 112, tamil nadu. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "datta-meghe-institute-of-higher-education-and-research-wardh": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities",
+   "quote": "datta meghe institute of higher education & research sawangi(meghe), wardha, maharashtra wardha maharashtra 24-05-2005 http://www.dmims.edu.in 25 dayalbagh educational in",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15"
+  },
+  "sri-ramachandra-institute-of-higher-education-and-research-c": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "820. sri ramachandra medical college and research institute, 1, 29.09.1994 ramachandra nagar, porur, chennai-600 116, tamil nadu. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "kalinga-institute-of-industrial-technology-bhubaneswar-medical": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities",
+   "quote": "kalinga institute of industrial technology at/po-kiit, bhubaneswar bhubaneswar orissa 16-02-2004 http://www.kiit.ac.in 72 kalinga institute of social sciences kiss rd, pa",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15"
+  },
+  "king-george-s-medical-university-lucknow": {
+   "type": "Govt Medical",
+   "shown": "State university",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "913. king george medical university, lucknow-226 003 (state university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "dr-d-y-patil-vidyapeeth-pune": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "533. dr. d.y. patil vidyapeeth, sant tukaram nagar, pimpri, pune-411 018, 11.01.2003 maharashtra. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-15"
+  },
+  "vardhman-mahavir-medical-college-and-safdarjung-hospital-new": {
+   "type": "Govt Medical",
+   "shown": "Govt medical college",
+   "source": "https://vmmc-sjh.mohfw.gov.in/",
+   "says": "the college's own official home page (a Government of India college)",
+   "quote": "website of vmmc & safdarjung hospital, new delhi भारत सरकार | government of india",
+   "matched_by": "the college's own official home page",
+   "checked_on": "2026-12-16"
+  },
+  "saveetha-institute-of-medical-and-technical-sciences": {
+   "type": "Deemed",
+   "shown": "Deemed to be University",
+   "source": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf",
+   "says": "UGC consolidated list of universities",
+   "quote": "816. saveetha institute of medical and technical sciences, no. 162, 18.03.2005 poonamalle high road, velappanchavadi, chennai-600 077, tamil nadu. (deemed university)",
+   "matched_by": "name + city in one official line",
+   "checked_on": "2026-12-14",
+   "copied_from": "saveetha-institute-of-medical-and-technical-sciences-chennai-medical",
+   "why": "the same institution's official type line (medical record)"
+  },
+  "christian-medical-college-vellore": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "TN/008/P/4 Christian Medical College, Vellore Private"
+  },
+  "institute-of-post-graduate-medical-education-and-research-ko": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "WB/014/G/1 Institute of Postgraduate Medical Education & Research, Kolkata Government"
+  },
+  "maulana-azad-medical-college-delhi": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Maulana Azad Medical College, New Delhi Government"
+  },
+  "st-john-s-medical-college-bengaluru": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "St. Johns Medical College, Bangalore Private"
+  },
+  "lady-hardinge-medical-college-new-delhi": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Lady Hardinge Medical College, New Delhi Government"
+  },
+  "govt-medical-college-and-hospital-chandigarh": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Government Medical College, Chandigarh Government"
+  },
+  "kasturba-medical-college-mangalore-mangaluru": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Kasturba Medical College, Mangalore Private"
+  },
+  "dayanand-medical-college-ludhiana": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Dayanand Medical College & Hospital, Ludhiana Private"
+  },
+  "jss-medical-college-mysore-mysuru": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "JSS Medical College, Mysore Private"
+  },
+  "university-college-of-medical-sciences-delhi": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "University College of Medical Sciences & GTB Hospital, New Delhi Government"
+  },
+  "sawai-man-singh-medical-college-jaipur": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "SMS Medical College, Jaipur Government"
+  },
+  "psg-institute-of-medical-sciences-and-research-coimbatore": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "PSG Institute of Medical Sciences, Coimbatore Private"
+  },
+  "jawaharlal-nehru-medical-college-belagavi": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Jawaharlal Nehru Medical College, Belgaum Private"
+  },
+  "christian-medical-college-brown-road-ludhiana": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Christian Medical College, Ludhiana Private"
+  },
+  "osmania-medical-college-hyderabad": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Osmania Medical College, Hyderabad Government"
+  },
+  "m-s-ramaiah-medical-college-bengaluru": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "M S Ramaiah Medical College, Bangalore Private"
+  },
+  "mahatma-gandhi-medical-college-and-research-institute-puduch": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Mahatma Gandhi Medical College & Research Institute, Pondicherry Private"
+  },
+  "b-j-medical-college-ahmadabad": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "B J Medical College, Ahmedabad Government"
+  },
+  "maharishi-markandeshwar-ambala-medical": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-15",
+   "quote": "Maharishi Markandeshwar Institute Of Medical Sciences & Research, 180 Haryana HR/011/P/3 Mullana, Ambala Private"
+  },
+  "armed-forces-medical-college-pune": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Maharashtra MH/002/G/1 Armed Forces Medical College, Pune Government",
+   "state": "Maharashtra"
+  },
+  "seth-gs-medical-college-and-kem-hospital-mumbai": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Maharashtra MH/073/G/1 Seth GS Medical College, Mumbai Government",
+   "state": "Maharashtra"
+  },
+  "bangalore-medical-college-and-research-institute-bengaluru": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Karnataka KA/005/G/1 Bangalore Medical College and Research Institute, Bangalore Government",
+   "state": "Karnataka"
+  },
+  "lokmanya-tilak-municipal-medical-college-and-general-hospita": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Maharashtra MH/055/G/1 Lokmanya Tilak Municipal Medical College, Sion, Mumbai Government",
+   "state": "Maharashtra"
+  },
+  "army-college-of-medical-sciences-new-delhi": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Delhi DL/001/P/4 Army College of Medical Sciences, New Delhi Private",
+   "state": "Delhi"
+  },
+  "atal-bihari-vajpayee-institute-of-medical-sciences-and-dr-rm": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Delhi DL/007/G/1 Hospital, New Delhi Government",
+   "state": "Delhi"
+  },
+  "ndmc-medical-college-delhi": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Delhi DL/006/G/1 North Delhi Muncipal Corporation Medical College, Delhi Government",
+   "state": "Delhi"
+  },
+  "govt-kilpauk-medical-college-chennai": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Tamil Nadu TN/043/G/1 Kilpauk Medical College, Chennai Government",
+   "state": "Tamil Nadu"
+  },
+  "dr-b-s-a-medical-college-delhi": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Delhi DL/002/G/1 Dr. Baba Saheb Ambedkar Medical College, Rohini, Delhi Government",
+   "state": "Delhi"
+  },
+  "govt-medical-college-kottayam": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Kerala KL/013/G/1 Government Medical College, Kottayam Government",
+   "state": "Kerala"
+  },
+  "gandhi-medical-college-musheerabad-secunderabad": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Telangana TS/013/G/1 Gandhi Medical College, Secunderabad Government",
+   "state": "Telangana"
+  },
+  "madurai-medical-college": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Tamil Nadu TN/047/G/1 Madurai Medical College, Madurai Government",
+   "state": "Tamil Nadu"
+  },
+  "govt-medical-college-srinagar": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Jammu and Kashmir JK/009/G/1 Government Medical College, Srinagar Government",
+   "state": "Jammu and Kashmir"
+  },
+  "s-c-b-medical-college-cuttack": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Odisha OD/017/G/1 SCB Medical College, Cuttack Government",
+   "state": "Odisha"
+  },
+  "topiwala-national-medical-college-mumbai": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Maharashtra MH/083/G/1 Topiwala National Medical College, Mumbai Government",
+   "state": "Maharashtra"
+  },
+  "indira-gandhi-medical-coll-shimla": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Himachal Pradesh HP/004/G/1 Indira Gandhi Medical College, Shimla Government",
+   "state": "Himachal Pradesh"
+  },
+  "mysore-med-and-research-inst-mysore-mysore-medical-college-a": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Mysore Medical College and Research Instt. (Prev.name Government 231 Karnataka KA/045/G/1 Medical College), Mysore Government",
+   "state": "Karnataka"
+  },
+  "government-medical-college-omandurar": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Tamil Nadu TN/024/G/1 Government Medical College, Omandurar Government",
+   "state": "Tamil Nadu"
+  },
+  "sardar-patel-medical-college-bikaner": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Rajasthan RJ/043/G/1 Sardar Patel Medical College, Bikaner Government",
+   "state": "Rajasthan"
+  },
+  "dr-ram-manohar-lohia-inst-of-med-sce-lucknow": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Uttar Pradesh UP/024/G/1 Dr. Ram Manohar Lohia Institute of Medical Sciences,Lucknow Government",
+   "state": "Uttar Pradesh"
+  },
+  "t-d-medical-college-allappuzha": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Kerala KL/035/G/1 T D Medical College, Alleppey (Allappuzha) Government",
+   "state": "Kerala"
+  },
+  "esic-medical-college-hyderbad": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Employees State Insurance Coporation Medical College, Sanath Nagar, 628 Telangana TS/011/G/1 Hyderabad Government",
+   "state": "Telangana"
+  },
+  "esic-medical-college-faridabad": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Haryana HR/005/G/1 Employees State Insurance Corporation Medical College, Faridabad Government",
+   "state": "Haryana"
+  },
+  "pt-b-d-sharma-pgims-rohtak": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Pt. B D Sharma Postgraduate Institute of Medical Sciences, Rohtak 171 Haryana HR/014/G/1 (Haryana) Government",
+   "state": "Haryana"
+  },
+  "chengalpattu-medical-coll": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Tamil Nadu TN/006/G/1 Chengalpattu Medical College, Chengalpattu Government",
+   "state": "Tamil Nadu"
+  },
+  "r-n-t-medical-college-udaipur": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Rajasthan RJ/041/G/1 R N T Medical College, Udaipur Government",
+   "state": "Rajasthan"
+  },
+  "andhra-medical-college-visakhapatnam": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Andhra Pradesh AP/003/G/1 Andhra Medical College, Visakhapatnam Government",
+   "state": "Andhra Pradesh"
+  },
+  "govt-medical-college-ernakulam": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Kerala KL/010/G/1 Government Medical College, Ernakulam Government",
+   "state": "Kerala"
+  },
+  "thanjavur-medical-coll": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Tamil Nadu TN/069/G/1 Thanjavur Medical College, Thanjavur Government",
+   "state": "Tamil Nadu"
+  },
+  "m-g-m-medical-college-indore": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Madhya Pradesh MP/021/G/1 M G M Medical College, Indore Government",
+   "state": "Madhya Pradesh"
+  },
+  "dr-rajendra-prasad-mc-tanda": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Himachal Pradesh HP/002/G/1 Dr. Rajendar Prasad Government Medical College, Tanda, H.P Government",
+   "state": "Himachal Pradesh"
+  },
+  "govt-institute-of-medcial-sciences-greater-noida": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Uttar Pradesh UP/031/G/1 Government Institute of Medical Sciences, Kasna, Greater Noida Government",
+   "state": "Uttar Pradesh"
+  },
+  "govt-vellore-medical-college": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Tamil Nadu TN/033/G/1 Government Vellore Medical College, Vellore Government",
+   "state": "Tamil Nadu"
+  },
+  "gmc-manjeri": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Kerala KL/015/G/1 Government Medical College, Manjeri, Malapuram Dist. Government",
+   "state": "Kerala"
+  },
+  "indira-gandhi-institute-of-medical-sciences-patna": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Bihar BR/007/G/1 Indira Gandhi Institute of Medical Sciences, Sheikhpura, Patna Government",
+   "state": "Bihar"
+  },
+  "government-medical-college-mumbai": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Maharashtra MH/048/G/1 Grant Medical College, Mumbai Government",
+   "state": "Maharashtra"
+  },
+  "govt-medical-college-kannur-p-o-pariyaram-medical-college": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Govt. Medical College,Pariyaram, Kannur (Prev. Known as Academy 300 Kerala KL/019/G/1 of Medical Sciences) Government",
+   "state": "Kerala"
+  },
+  "l-l-r-m-medical-college-meerut": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Uttar Pradesh UP/051/G/1 LLRM Medical College, Meerut Government",
+   "state": "Uttar Pradesh"
+  },
+  "medical-college-kolkata": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "West Bengal WB/012/G/1 Govt. Medical College, Kolkata Government",
+   "state": "West Bengal"
+  },
+  "chettinad-academy-of-research-and-education-kelambakkam-chen": {
+   "type": "Private",
+   "shown": "Private",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Tamil Nadu TN/007/P/3 Chettinad Hospital & Research Institute, Kanchipuram Private",
+   "state": "Tamil Nadu",
+   "note": "NMC lists the campus under Kanchipuram: Kelambakkam is in Chengalpattu district, carved out of Kanchipuram district in 2019 (Wikidata P131 history)."
+  },
+  "dr-b-r-ambedkar-state-institute-of-medical-sciences-sector-5": {
+   "type": "Govt Medical",
+   "shown": "Government",
+   "source": "https://nmc.org.in/whats-new/download/1870",
+   "says": "NMC final seat matrix (MBBS), management column",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16",
+   "quote": "Dr B R Ambedkar State Institute of Medical Sciences, SAS Nagar , 484 Punjab PB/004/G/1 Mohali Government",
+   "state": "Punjab"
+  },
+  "kasturba-medical-college-manipal": {
+   "type": "Deemed",
+   "shown": "Deemed to be University (constituent of MAHE)",
+   "source": "https://deemed.ugc.ac.in/Home/ListOfDeemedToBeUniversity",
+   "says": "UGC list of Deemed to be Universities: MAHE, Manipal (KMC Manipal is its constituent medical college)",
+   "quote": "manipal academy of higher education manipal academy of higher education (mahe)",
+   "matched_by": "name + city in one official row",
+   "checked_on": "2026-12-16"
+  }
+ }
+}

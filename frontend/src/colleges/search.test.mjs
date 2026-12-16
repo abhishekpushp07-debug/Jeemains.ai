@@ -40,3 +40,15 @@ test("fast: a keystroke over all rows stays far under 50 ms", () => {
   const t0 = performance.now(); for (let k = 0; k < 10; k++) for (const q of qs) rank(rows, q + k);
   const per = (performance.now() - t0) / (10 * qs.length); assert.ok(per < 10, `${per.toFixed(2)} ms per keystroke`); console.log(`per keystroke: ${per.toFixed(2)} ms`);
 });
+test("Phase 43b pilot names (REQ-1072)", () => {
+  first("VIT", "vellore-institute-of-technology-vellore"); first("vit vellore", "vellore-institute-of-technology-vellore");
+  assert.ok(top("vit", 5).includes("vemana-institute-of-technology"), "Vemana keeps its own initials");
+  first("Vellore Institute of Technology", "vellore-institute-of-technology-vellore");
+});
+test("Phase 43b medical pilot names (REQ-1072)", () => {
+  const med = process.env.COLLEGES_INDEX_MED ? JSON.parse(fs.readFileSync(process.env.COLLEGES_INDEX_MED, "utf8")).colleges : null;
+  if (!med) return;
+  const m1 = (q, id) => assert.equal(rank(med, q)[0]?.id, id, `"${q}"`);
+  for (const q of ["AIIMS Delhi", "aiims new delhi", "AIIMS"]) m1(q, "aiims-delhi-new-delhi");
+  for (const q of ["Madras Medical College", "MMC", "mmc chennai"]) m1(q, "madras-medical-college-and-government-general-hospital-chenn");
+});

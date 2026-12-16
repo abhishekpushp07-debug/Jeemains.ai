@@ -32,7 +32,9 @@ def test_index_medical(s):
     r = s.get(f"{BASE_URL}/api/colleges/index", params={"stream": "medical"})
     assert r.status_code == 200
     rows = _rows(r.json())
-    assert [x["id"] for x in rows] == ["test-medical"]
+    ids = {x["id"] for x in rows}
+    assert {"test-medical", "aiims-delhi-new-delhi", "madras-medical-college-and-government-general-hospital-chenn"} <= ids  # + the 43b pilots
+    assert all(x.get("stream", "medical") == "medical" and "neet" in x.get("exams", ["neet"]) for x in rows)  # Phase 48: + the medical 1-25 batch
 
 
 # Index: bad stream

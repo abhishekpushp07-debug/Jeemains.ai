@@ -66,7 +66,7 @@ def test_representative_and_drawings_are_labelled():
             assert r["caption"].startswith(pc.REPRESENTATIVE) and r["author"] and r["of_college"] != r["college_id"]
         if r["kind"] == "drawing":
             assert r["caption"] == "Illustration" and r["author"] == "Wit Cards" and r["source_page"] is None
-    n = db_run(lambda db: db[pc.DRAWINGS].count_documents({"live": True}))
+    n = db_run(lambda db: db[pc.DRAWINGS].count_documents({"live": True, "generated": {"$ne": True}}))  # Phase 51: the medical representative set is separate
     assert n <= 12
     themes = json.load(open(pc.DRAW_SRC))["drawings"]
     assert set(themes) == set(pc.SLOTS)  # one per section theme, imaginary (see data/colleges/drawings/sources.json)
@@ -108,10 +108,14 @@ def test_all_33_slots_filled_and_reviewed():
     review = json.load(open(pc.REVIEW))
     for cid in SAMPLES:
         mine = [r for r in recs if r["college_id"] == cid]
-        assert sorted(r["slot"] for r in mine) == sorted(pc.SLOTS)
+        # Phase 44 (CTO decision): NIT Trichy's v1 "fees" slot (the 957x350 Orion panorama) is withdrawn under the new picker rules (record kept)
+        # Phase 47 (CTO decision): every older v1 photo failing the positive photo rule is withdrawn (record kept):
+        # IIT Bombay about / campus_life / cutoffs / placements / scholarships / special, NIT Trichy admission / rankings
+        gone = {(w["college"], w["slot"]) for w in json.load(open("/app/memory/product/phase47/proof/v1_withdraw_47.json")) if w["withdraw"]} | WITHDRAWN_48
+        assert sorted(r["slot"] for r in mine) == sorted(s for s in pc.SLOTS if not (cid == "nit-trichy" and s == "fees") and (cid, s) not in gone)
         assert next(r for r in mine if r["slot"] == "hero")["title"] == review["hero"][cid]  # the by-eye hero
         assert not [r for r in mine if r.get("title") in review["reject"]]
-    assert len(recs) == 33
+    assert len(recs) == 24 - len(WITHDRAWN_48)  # Phase 48: minus the vision-rejected v1 photos (1: IIT Bombay admission, an interior); Phase 47 (CTO decision): 32 -> 24, the 8 v1 photos failing the positive rule; Phase 44: 33 -> 32, NIT Trichy's panorama
 
 
 # ---------- Q-283 sizes, served by us ----------
@@ -119,7 +123,8 @@ def test_sizes_webp_and_long_cache():
     recs = live_images()
     assert all(r["bytes_full"] <= 150_000 and r["bytes_thumb"] <= 25_000 and len(r["preview"]) <= 2_800 for r in recs)
     d = S.get(f"{API}/colleges/iit-bombay", timeout=60).json()
-    for p in [d["hero"], d["sections"]["about"]["picture"]]:
+    live = next(v["picture"] for v in d["sections"].values() if isinstance(v, dict) and v.get("picture"))  # Phase 47 / 48: withdrawn slots skipped
+    for p in [d["hero"], live]:
         for k, lim in (("full", 150_000), ("thumb", 25_000)):
             r = S.get(HOST + p[k], timeout=60)
             assert r.status_code == 200 and r.headers["content-type"] == "image/webp" and len(r.content) <= lim and r.content[8:12] == b"WEBP"
@@ -131,6 +136,11 @@ def test_sizes_webp_and_long_cache():
 
 
 # ---------- REQ-815/816, Q-284: samples + API ----------
+WITHDRAWN_47 = {(w["college"], w["slot"]) for w in json.load(open("/app/memory/product/phase47/proof/v1_withdraw_47.json")) if w["withdraw"]}
+# Phase 48 (CTO): v1 photos the vision check rejected (withdrawn, record kept)
+WITHDRAWN_48 = {(c, x["slot"]) for c, r in json.load(open("/app/memory/product/phase48/proof/vision_pass_48.json"))["rows"].items() for x in r["v1"] if x["keep"] is False}
+WITHDRAWN_47 |= WITHDRAWN_48
+
 def test_samples_imported_with_years_and_sources():
     found, problems = parse_text(open("/app/backend/data/colleges/samples/samples_v1.md").read())
     assert problems == [] and len(found) == 3
@@ -145,7 +155,9 @@ def test_samples_imported_with_years_and_sources():
         assert s["cutoffs"]["status"] == "published" and s["cutoffs"]["from"] == "rank_data"
         assert s["fees"]["status"] == "published" and s["fees"]["data"]["year"] and s["fees"]["data"]["sources"]
         assert sum(v["status"] == "published" for v in s.values()) >= 7
-        for v in [d["hero"], *[x["picture"] for x in s.values()]]:
+        for k, v in [("hero", d["hero"]), *[(k, x["picture"]) for k, x in s.items()]]:
+            if v is None and ((cid == "nit-trichy" and k == "fees") or (cid, k) in WITHDRAWN_47):
+                continue  # Phase 44 / 47 (CTO decisions): a withdrawn v1 photo slot shows the honest fallback
             assert v and v["thumb"] and v["full"] and v["preview"].startswith("data:image/webp;base64,") and v["kind"] in ("real", "representative", "drawing")
             assert (v["credit"] is None) == (v["kind"] == "drawing")
     assert S.get(f"{API}/colleges/iit-bombay", timeout=60).json()["sections"]["fees"]["data"]["tuition_per_year_inr"] == 200000

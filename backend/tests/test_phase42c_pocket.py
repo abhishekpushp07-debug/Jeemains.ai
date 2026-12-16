@@ -85,7 +85,7 @@ def _patch_run(monkeypatch, db, tmp_path, entry):
         return await db["colleges"].find_one({"id": cid}, {"_id": 0}) if cid else None
     monkeypatch.setattr(pocket, "_base", base)
 
-    async def imp(text, file, dry):
+    async def imp(text, file, dry, replace=frozenset()):
         return await im.import_text(db, text, file, dry=dry, pictures=False)
     monkeypatch.setattr(pocket, "_import", imp)
 
@@ -98,11 +98,11 @@ def test_pocket_dry_writes_nothing_then_imports(monkeypatch, tmp_path):
         assert rep["import"]["action"] == "created" and set(rep["import"]["stories"].values()) == {"ok (check only)"}
         assert await db["colleges"].count_documents({}) == n and await db["college_stories"].count_documents({}) == 0  # DRY: nothing written
         assert rep["q405"]["without_source"] == 0 and rep["timings_s"]["total"] < 120  # Q-405, Q-406
-        assert rep["ai"] == {"calls": 0, "usd": 0.0, "cap_usd": 0.5, "note": rep["ai"]["note"]} and (tmp_path / "cost_ledger.jsonl").read_text().count("\n") == 1
+        assert {k: rep["ai"][k] for k in ("calls", "usd", "cap_usd")} == {"calls": 0, "usd": 0.0, "cap_usd": 0.5} and rep["ai"]["vision_cap_usd"] == 0.05 and (tmp_path / "cost_ledger.jsonl").read_text().count("\n") == 1
         assert json.loads((tmp_path / "engineering_top200_7_iit-testpur.json").read_text())["format"] == v3.FORMAT
         rep = await pocket.run("engineering_top200", 7, dry=False, qa=False)  # the preview import path (here: a scratch database)
         assert rep["import"]["action"] == "created" and set(rep["import"]["stories"].values()) == {"published"}
-        assert await db["college_stories"].count_documents({"college_id": rep["college_id"], "live": True}) == 5
+        assert await db["college_stories"].count_documents({"college_id": rep["college_id"], "live": True}) == 6  # Phase 43a: + Fees "Not available" + Official website
     run(go)
 
 

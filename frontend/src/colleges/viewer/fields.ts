@@ -3,6 +3,7 @@
 // Phase 42a (REQ-1008): a college.v3 section is already split into tabs: readV3 reads it natively (the same conversion
 // as the checker's v3.display, so the checker's height estimate sees what the phone shows). v1 / v2 stories still go
 // through readSection + the tab templates (tabs.ts fromV2), unchanged.
+import type { LeadData } from "../medical/Lead";
 import type { College, Picture, Story } from "../api";
 import { day, host, inr, inrShort, isNA, num, str } from "./format";
 
@@ -30,7 +31,7 @@ export type Model = {
 
 /** A college.v3 tab as the phone draws it (tabs.ts Tab without its id / backdrop plumbing). */
 export type V3Tab = {
-  kind: "photo" | "band" | "text" | "points" | "tiles" | "ranks" | "list" | "route" | "big" | "chips" | "seats" | "links";
+  kind: "photo" | "band" | "text" | "points" | "tiles" | "ranks" | "list" | "route" | "big" | "chips" | "seats" | "links" | "lead"; lead?: LeadData;
   title?: string; text?: string; caption?: string; note?: string; year?: string | null; points?: string[]; facts?: Fact[]; rows?: Row[]; steps?: string[];
   chips?: string[]; chipOn?: number; seats?: Model["seats"]; links?: LinkItem[]; head?: { label: string; value: string } | null; pic?: Picture | null;
   sources?: { host: string; url: string }[]; checked?: string | null; tid?: string;
@@ -54,7 +55,15 @@ export function sharedTabs(s: Story): V3Tab[] {
 export function readV3(s: Story): V3Tab[] | null {
   const d: any = s.data;
   if (d?.format !== "college.v3") return null;
+  // Phase 50: a medical section comes presented by the server (data.lead: template sentences + numbers + a visual)
+  if (Array.isArray(d.lead)) return d.lead.map((t: any, i: number) => t.kind === "lead" ? leadTab(t) : readTabs([t], i ? "" : V3_TID[s.key])[0]);
   return [...readTabs(d.tabs, V3_TID[s.key]), ...sharedTabs(s)];
+}
+
+function leadTab(t: any): V3Tab {
+  const links = t.links ? readTabs([{ kind: "links", links: t.links }], "")[0].links : undefined;
+  return { kind: "lead", title: t.title, sources: v3Sources(t.sources), checked: day(t.checked_on), ...(t.tid ? { tid: t.tid } : {}), ...(links ? { links } : {}),
+    lead: { headline: t.headline, lines: t.lines ?? [], big: t.big ?? [], visual: t.visual, seeAll: t.see_all ?? null, seeLabel: t.see_label ?? "", stateQuota: t.state_quota ?? null } };
 }
 
 function readTabs(tabs: any[], first: string | undefined): V3Tab[] {
@@ -71,7 +80,7 @@ function readTabs(tabs: any[], first: string | undefined): V3Tab[] {
     if (t.kind === "tiles" || t.kind === "big" || t.kind === "table") out.facts = t.facts.map((f: any) => ({ label: f.label, value: v3Value(f.value) }));
     if (t.head) out.head = { label: t.head.label, value: inrShort(t.head.value.inr)! };
     if (t.kind === "ranks") out.rows = t.rows.map((r: any) => ({ label: r.type, value: r.rank === "Not ranked" || isNA(r.rank) ? null : `#${r.rank}`, chip: r.year ? String(r.year) : undefined }));
-    if (t.kind === "list" || t.kind === "quota") out.rows = t.rows.map((r: any) => ({ label: r.label, ...(r.sub ? { sub: r.sub } : {}), value: v3Value(r.value) }));
+    if (t.kind === "list" || t.kind === "quota") out.rows = t.rows.map((r: any) => ({ label: r.label, ...(r.sub ? { sub: r.sub } : {}), ...(r.value !== undefined ? { value: v3Value(r.value) } : {}) })); // a row with no value (a name: alumni, founder) shows no "Not available"
     if (t.kind === "quota") Object.assign(out, { chips: t.quotas, chipOn: t.on });
     if (t.kind === "route") out.steps = t.steps;
     if (t.kind === "chips") out.chips = t.chips;

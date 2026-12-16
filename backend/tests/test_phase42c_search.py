@@ -24,7 +24,8 @@ def test_top_rail_list_order_in_the_index():
     pos = list_order("engineering")
     assert pos["iit-madras"] == 1 and pos["iit-bombay"] == 3 and all(isinstance(v, int) for v in pos.values())
     rows = requests.get(f"{API}/index", params={"stream": "engineering"}, timeout=60).json()["colleges"]
-    assert {c["id"]: c["list_pos"] for c in rows if "list_pos" in c} == pos
+    ids = {c["id"] for c in rows}  # Phase 43b: a "new" list entry counts once its college exists (the pilot imports)
+    assert {c["id"]: c["list_pos"] for c in rows if "list_pos" in c} == {k: v for k, v in pos.items() if k in ids}
 
 
 def test_search_under_50ms_with_900_rows(tmp_path):

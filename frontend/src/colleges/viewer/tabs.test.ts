@@ -52,3 +52,14 @@ assert.deepEqual(adm.tabs.map((t) => t.kind), ["route", "list", "list", "list"])
 assert.deepEqual(adm.tabs[1].chips, ["AIQ 15%", "State 85%", "Deemed"]);
 console.log(`${n} tabs of 7 colleges fit (kinds: ${[...kinds].join(", ")}; max-length over the 6-tab cap: ${trimmed}); planted long content split into ${s.tabs.length} tabs`);
 console.log("all adapter checks passed");
+
+// Phase 43a (REQ-1048): every tab of every published section carries the "Official website" link (Contact's website)
+for (const id of ["test-engineering", "test-medical"]) {
+  const c = await (await fetch(API + id)).json();
+  const secs = toSections(shown(c), c);
+  const tabs = secs.flatMap((s) => s.tabs).filter((t) => t.kind !== "end");
+  const host = new URL(c.stories.find((s) => s.key === "contact").data.website).host.replace(/^www\./, "");
+  const bad = tabs.filter((t) => !t.sources?.some((x) => x.official && new URL(x.url).host.replace(/^www\./, "") === host));
+  assert.equal(bad.length, 0, `${id}: tabs without the Official website link: ${bad.map((t) => t.id).join(", ")}`);
+  console.log(`${id}: ${tabs.length} tabs, each with the Official website link`);
+}

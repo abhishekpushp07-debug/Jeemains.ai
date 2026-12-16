@@ -1,7 +1,7 @@
 // Luminous backgrounds (pocket g, Revision 3 r3-e): a calm vertical gradient plus a few large, very soft light orbs
 // that drift slowly, so the glass always has light behind it. The orbs are already fully blurred light, which is also
 // what Android's glass shows through (no live blur needed there). Still under Reduce Motion and Smooth Mode.
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
@@ -17,16 +17,34 @@ const ORBS: OrbSpec[] = [
   { key: "orbC", x: 0.9, y: 0.86, r: 0.8, dx: -32, dy: -22, ms: 26000, k: 0.7 },
 ];
 
+// Phase 43c (Q-426, measured): an opaque full-screen page (a college's page and its stories) hides the root backdrop,
+// yet its 3 drifting orbs kept running every frame under it (3 animation callbacks + a repaint per frame). Such a page
+// calls useCoverBackdrop(); the orbs hold still where they are while it is open and drift on when it closes.
+let covered = 0;
+const coverLs = new Set<() => void>();
+export function useCoverBackdrop() {
+  useEffect(() => {
+    covered++; coverLs.forEach((f) => f());
+    return () => { covered--; coverLs.forEach((f) => f()); };
+  }, []);
+}
+function useCovered() {
+  const [c, set] = useState(covered > 0);
+  useEffect(() => { const f = () => set(covered > 0); coverLs.add(f); f(); return () => { coverLs.delete(f); }; }, []);
+  return c;
+}
+
 function Orb({ spec, w, h, live }: { spec: OrbSpec; w: number; h: number; live: boolean }) {
   const { colors } = useTheme();
   const { decor } = useMotion();
   const t = useSharedValue(0);
-  const move = live && decor;
+  const hidden = useCovered();
+  const move = live && decor && !hidden;
   useEffect(() => {
-    if (move) t.value = withRepeat(withTiming(1, { duration: spec.ms, easing: Easing.inOut(Easing.sin) }), -1, true);
-    else { cancelAnimation(t); t.value = 0; }
+    if (move) t.value = withRepeat(withTiming(t.value < 0.5 ? 1 : 0, { duration: spec.ms, easing: Easing.inOut(Easing.sin) }), -1, true);
+    else { cancelAnimation(t); if (!decor || !live) t.value = 0; } // covered: hold still where it is
     return () => cancelAnimation(t);
-  }, [move, spec.ms, t]);
+  }, [move, decor, live, spec.ms, t]);
   const drift = useAnimatedStyle(() => ({ transform: [{ translateX: spec.dx * t.value }, { translateY: spec.dy * t.value }] }));
   const size = spec.r * w * 2;
   const id = `orb-${colors.name}-${spec.key}`;

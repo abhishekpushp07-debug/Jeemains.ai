@@ -3,10 +3,11 @@
 // Pocket 2: magazine look — covers instead of grey boxes, photo cards, staggered motion2 entrances.
 // Phase 39b (REQ-952/953): it follows the app's exam: NEET lists the medical colleges (medical type filters, NIRF Medical
 // on the Top rail, no Exam filter); while that list is empty, the 36c empty art says they are on the way.
+import { loadMedical } from "./medical/lazy";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
-import { FlatList, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { FlatList, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GlassCard, PressScale, RoundButton, tapFeedback } from "@/src/glass/Glass";
@@ -18,11 +19,11 @@ import { T } from "@/src/type/Text";
 import { RingFrame } from "@/src/objects/StoryRing";
 import { EmptyState, GlassError, GlassSheet, GlassSkeleton } from "@/src/kit/WaterKit";
 import { usePrefs } from "@/src/prefs/PrefsProvider";
-import { EXAM_LABEL, IndexRow, search, setBrowseList, streamOf, useDream, useIndex } from "./api";
+import { EXAM_LABEL, IndexRow, prefetchCollege, search, setBrowseList, streamOf, useDream, useIndex } from "./api";
 import { Chip, Cover, Eyebrow, Rise, Tag } from "./parts";
 
-const TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS"];
-const MED_TYPES = ["AIIMS", "JIPMER", "Govt Medical", "Central University", "ESIC", "AFMC", "Deemed", "Private"];
+const TYPES = ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS", "Central University", "Institute of National Importance"];
+const MED_TYPES = ["AIIMS", "JIPMER", "Govt Medical", "Central University", "ESIC", "AFMC", "Deemed", "Private", "Institute of National Importance"];
 const EXAMS = ["jee", "adv", "wb", "comedk", "bitsat"];
 type Sheet = "type" | "state" | "exam" | null;
 const slug = (s: string) => s.replace(/\s/g, "-").toLowerCase();
@@ -39,13 +40,23 @@ export function CollegesHome() {
   const [state, setState] = useState<string | null>(null);
   const [sheet, setSheet] = useState<Sheet>(null);
   useEffect(() => { setType(null); setExam(null); }, [med]); // the other stream's type / exam filters do not apply
+  // Phase 51 (Q-502): on web each route is its own chunk, so a first college open waited for the college route's chunk
+  // before asking for the college (one more round trip). Fetch those two small route chunks once the list is idle.
+  useEffect(() => {
+    if (Platform.OS !== "web") return;
+    const t = setTimeout(() => { void import("@/app/colleges/[id]"); void import("@/app/colleges/story/[id]"); }, 1200);
+    return () => clearTimeout(t);
+  }, []);
+  // Phase 51 (iteration_68): the medical list is open, so the medical page parts will be needed: load their chunk now
+  useEffect(() => { if (med) { const t = setTimeout(() => { void loadMedical(); }, 600); return () => clearTimeout(t); } }, [med]);
   const shown = useMemo(() => (rows ? search(rows, q, type, state, med ? null : exam) : []), [rows, q, type, state, exam, med]);
   setBrowseList(shown.map((c) => c.id)); // the end card's "next college" follows this list
   const states = useMemo(() => [...new Set((rows ?? []).map((r) => r.state).filter(Boolean))].sort(), [rows]);
   // Phase 42c (REQ-1028): the Top rail (colleges with our NIRF rank, as before) follows the 200-list's order; colleges
   // not in the list come after, by NIRF rank
-  const top = useMemo(() => (rows ?? []).filter((r) => typeof r.nirf === "number")
-    .sort((a, b) => (a.list_pos ?? 1000 + Number(a.nirf)) - (b.list_pos ?? 1000 + Number(b.nirf))), [rows]);
+  // Phase 53 (iteration_73): the medical rail also takes the list's live colleges without an NIRF rank (#51-75), in list order
+  const top = useMemo(() => (rows ?? []).filter((r) => (typeof r.nirf === "number" || (med && !!r.list_pos && r.has_content)) && !(med && r.id.startsWith("test-")))
+    .sort((a, b) => (a.list_pos ?? 1000 + Number(a.nirf)) - (b.list_pos ?? 1000 + Number(b.nirf))), [rows, med]);
   const filtered = !!(q || type || exam || state);
   const renderRow = useCallback(({ item, index }: { item: IndexRow; index: number }) => <Row c={item} i={index} />, []);
   const anyFilter = !!(type || exam || state);
@@ -58,13 +69,13 @@ export function CollegesHome() {
   const head = <View style={{ gap: space.xl, paddingBottom: space.md }}>
     {!filtered ? <Rise i={0}><DreamCard /></Rise> : null}
     {!filtered && top.length ? <Rise i={1} style={{ gap: space.md }}>
-      <Eyebrow text={med ? "TOP BY NIRF MEDICAL" : "TOP BY NIRF 2025"} />
+      <Eyebrow text={med ? "TOP NEET COLLEGES" : "TOP BY NIRF 2025"} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -space.lg }} contentContainerStyle={{ gap: space.md, paddingHorizontal: space.lg }}>
-        {top.map((c) => <PressScale key={c.id} testID={`colleges-top-${c.id}`} onPress={() => router.push(`/colleges/${c.id}`)} style={styles.topCard} accessibilityRole="button" accessibilityLabel={`${c.short}, NIRF ${c.nirf}`}>
+        {top.map((c) => <PressScale key={c.id} testID={`colleges-top-${c.id}`} onPressIn={() => prefetchCollege(c.id)} onPress={() => router.push(`/colleges/${c.id}`)} style={styles.topCard} accessibilityRole="button" accessibilityLabel={typeof c.nirf === "number" ? `${c.short}, NIRF ${c.nirf_year ?? ""} ${c.nirf}` : `${c.short}, list #${c.list_pos}`}>
           <View style={styles.topPhoto}>
             <Cover c={c} mono={36} style={StyleSheet.absoluteFill} />
             <LinearGradient colors={["rgba(6,10,28,0)", "rgba(6,10,28,0.55)"]} style={styles.topScrim} />
-            <View style={styles.nirf} testID={`colleges-top-${c.id}-nirf`}><T variant="eyebrow" style={styles.onPhoto}>NIRF</T><T style={styles.nirfNum}>#{String(c.nirf)}</T></View>
+            <View style={styles.nirf} testID={`colleges-top-${c.id}-nirf`}><T variant="eyebrow" style={styles.onPhoto}>{typeof c.nirf === "number" ? (c.nirf_year ? `NIRF '${String(c.nirf_year).slice(2)}` : "NIRF") : "LIST"}</T><T style={styles.nirfNum}>#{String(typeof c.nirf === "number" ? c.nirf : c.list_pos)}</T></View>
           </View>
           <View style={styles.topText}>
             <T variant="headline" numberOfLines={2}>{c.short}</T>
@@ -73,7 +84,7 @@ export function CollegesHome() {
         </PressScale>)}
       </ScrollView>
     </Rise> : null}
-    <Rise i={2}><Eyebrow testID="colleges-count" text={rows ? `${filtered ? `${shown.length} / ` : ""}${rows.length} COLLEGES` : " "} /></Rise>
+    <Rise i={2}><Eyebrow testID="colleges-count" text={rows ? `${filtered ? `${shown.length} / ` : ""}${med ? rows.filter((r) => r.has_content && !r.id.startsWith("test-")).length : rows.length} COLLEGES` : " "} /></Rise>
   </View>;
 
   return <Screen testID="colleges-screen">
@@ -150,7 +161,7 @@ function DreamCard() {
 const Row = memo(function Row({ c, i }: { c: IndexRow; i: number }) {
   const { colors } = useTheme();
   const moves = useMoves();
-  const body = <Pressable testID={`colleges-row-${c.id}`} onPress={() => { tapFeedback(); router.push(`/colleges/${c.id}`); }} accessibilityRole="button"
+  const body = <Pressable testID={`colleges-row-${c.id}`} onPressIn={() => prefetchCollege(c.id)} onPress={() => { tapFeedback(); router.push(`/colleges/${c.id}`); }} accessibilityRole="button"
     accessibilityLabel={`${c.short}, ${place(c)}`} style={({ pressed }) => [styles.row, { backgroundColor: colors.glassTop, borderColor: colors.border }, pressed && (moves ? styles.pressed : styles.dim)]}>
     <Cover c={c} style={styles.thumb} testID={`colleges-row-${c.id}-cover`} />
     <View style={{ flex: 1, gap: 4 }}>

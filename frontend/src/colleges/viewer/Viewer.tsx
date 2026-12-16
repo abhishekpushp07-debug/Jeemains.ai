@@ -27,7 +27,9 @@ import { T } from "@/src/type/Text";
 import { College, shownStories } from "../api";
 import { flushSeen, loadTabSeen, markTabSeen, resumeAt } from "./seen";
 import { toSections, type Section } from "./tabs";
-import { TabView } from "./TabView";
+import { photoUri, TabView } from "./TabView";
+import { Image } from "expo-image";
+import { CollegesBoundary } from "@/src/colleges/ErrorBoundary";  // Phase 49 (REQ-1160): one per section
 
 export const TAB_MS = 60000, SEEN_MS = 2000, TURN_MS = 420;
 // REQ-978: under Reduce Motion / Smooth Mode the sections cross-fade. An opacity fade is motion-safe, so it runs even
@@ -68,6 +70,11 @@ function Engine({ c, sections, start, onClose }: { c: College; sections: Section
   useEffect(() => flush, [flush]);
   useEffect(() => { if (!motion.appActive) flush(); }, [motion.appActive, flush]);
 
+  // Phase 49 (REQ-1152): the photos of the next 2 sections are fetched into the memory+disk cache while this one is read.
+  useEffect(() => {
+    const next = sections.slice(si + 1, si + 3).flatMap((s) => s.tabs.filter((t) => t.pic).slice(0, 2).map((t) => photoUri(t.pic!, W)));
+    if (next.length) void Image.prefetch(next, "memory-disk");
+  }, [si, sections, W]);
   const landed = useCallback((to: number) => { setSi(to); turning.set(0); flush(); }, [turning, flush]);
   const turn = useCallback((dir: 1 | -1) => {
     if (turning.get()) return;
@@ -245,13 +252,16 @@ const SectionFace = memo(function SectionFace({ c, section, k, m, active, run, b
       if (p.held) { p.held = false; holdLive.current(false); }
     },
   }), [box.width]);
-  const shown = active && warm === ti + 1 && ti + 1 < N ? [ti, ti + 1] : [ti]; // in index order: nodes never move
+  // Phase 43c (Q-426): on the tap's own frame the tab that was in front stays mounted and keeps its props (it is only
+  // restyled to "under"), so the tap re-renders no TabView at all; it unmounts in the low-priority update a frame later.
+  const keep = active && ids >= 0 && ids < N && ids !== ti ? [ids] : [];
+  const shown = [...new Set([ti, ...(active && warm === ti + 1 && ti + 1 < N ? [ti + 1] : []), ...keep])].sort((a, b) => a - b); // index order: nodes never move
   const ti0 = Math.min(ti, N - 1);
   return (
     <View testID={active ? `${P}-tap` : undefined} pointerEvents={active ? undefined : "none"} style={StyleSheet.absoluteFill} {...touch}>
       <View testID={`${P}-topic-${section.key}`} style={styles.fill}>
         {shown.map((j) => <View key={tabs[j].id} testID={active && j === ti0 ? `college-tab-${tabs[j].kind}` : undefined} style={[StyleSheet.absoluteFill, j === ti0 ? styles.front : styles.under]} pointerEvents={j === ti0 && live ? undefined : "none"}>
-          <TabView tab={tabs[j]} c={c} box={active && ids === j && j === ti0 ? boxOn : boxOff} fade={fade} onClose={onClose} />
+          <CollegesBoundary where={`section-${tabs[j]?.id ?? j}`}><TabView tab={tabs[j]} c={c} box={active && ids === j ? boxOn : boxOff} fade={fade} onClose={onClose} /></CollegesBoundary>
         </View>)}
         <Scrim h={box.top + 70} />
         <Animated.View pointerEvents="none" style={[styles.chrome, { paddingTop: box.top - 80 }, chrome]}>

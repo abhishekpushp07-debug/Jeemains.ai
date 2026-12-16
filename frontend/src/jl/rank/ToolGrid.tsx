@@ -34,12 +34,15 @@ export const TOOL_JEWEL: Record<Tool, Jewel> = { rank: "maroon", cutoff: "indigo
 /** The chosen tile's edge: its form's colour and white, chasing each other. */
 const CHOSEN_EDGE = Object.fromEntries((Object.keys(TOOL_JEWEL) as Tool[]).map(k => [k, [ACCENTS[k].text, colors.custom_tileInk, ACCENTS[k].text, colors.custom_tileInk, ACCENTS[k].text]])) as unknown as Record<Tool, readonly [string, string, ...string[]]>;
 
-export function ToolGrid({ value, onChange, saved, colleges, dreams }: { value: Tool; onChange: (t: Tool) => void; saved: number; colleges: number; dreams: number }) {
+/** `only` + `values` (Phase 50, NEET): the same tiles, just these tools with their own small line; JEE passes neither. */
+export function ToolGrid({ value, onChange, saved, colleges, dreams, only, values }: { value: Tool; onChange: (t: Tool) => void; saved: number; colleges: number; dreams: number;
+  only?: Tool[]; values?: Partial<Record<Tool, string>> }) {
   const narrow = useWindowDimensions().width < 360;
   const compare = [colleges ? `${colleges} college` : null, saved ? `${saved} branch` : null].filter(Boolean).join(" · ");
-  const valueOf = (t: Tile) => t.key === "compare" && compare ? compare : t.key === "dream" && dreams ? `${dreams} dream chune` : t.value;
+  const valueOf = (t: Tile) => values?.[t.key] ?? (t.key === "compare" && compare ? compare : t.key === "dream" && dreams ? `${dreams} dream chune` : t.value);
+  const rows = only ? [ROWS.flat().filter((t) => only.includes(t.key))] : ROWS;
   return <View accessibilityRole="tablist" style={styles.grid}>
-    {ROWS.map((row, r) => <View key={r} style={styles.row}>
+    {rows.map((row, r) => <View key={r} style={styles.row}>
       {row.map((t, c) => <ToolTile key={t.key} t={t} on={t.key === value} narrow={narrow} order={r * 2 + c} onPress={() => onChange(t.key)} value={valueOf(t)} />)}
     </View>)}
   </View>;

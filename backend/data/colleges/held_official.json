@@ -1,0 +1,64 @@
+{
+ "format": "held_official.v1",
+ "rules": "Phase 45 (CTO): a college whose own official site says it no longer admits students is HELD with that reason (never imported, never replaced by another college). source = the official page, quote = its line. Phase 47: kind owner_hold = an owner's standing hold with its reason (e.g. too thin).",
+ "colleges": {
+  "sri-sivasubramaniya-nadar-college-of-engineering-kalavakkam": {
+   "reason": "no longer admits students",
+   "source": "https://www.ssn.edu.in/",
+   "source_host": "ssn.edu.in",
+   "quote": "ssn college of engineering is no longer accepting applications",
+   "checked_on": "2026-12-15"
+  },
+  "sri-krishna-college-of-engineering-and-technology-coimbatore": {
+   "kind": "owner_hold",
+   "reason": "too thin (5 sections with a Wikidata item)",
+   "source": "/app/memory/product/phase47/proof/batch_47.json",
+   "quote": "5 sections with real facts; the coverage rule needs 6 when a Wikidata item exists",
+   "decided_by": "CTO Phase 47 decision 4 (withdrawn by rollback, nothing deleted)",
+   "checked_on": "2026-12-16"
+  },
+  "post-graduate-institute-of-medical-education-and-research-ch": {
+   "kind": "owner_hold",
+   "reason": "too thin (5 sections with a Wikidata item)",
+   "source": "/app/memory/product/phase48/proof/batch_48.json",
+   "quote": "5 sections with real facts; the coverage rule needs 6 when a Wikidata item exists",
+   "decided_by": "the coverage rule (Phase 47 SKCET precedent): withdrawn by rollback, nothing deleted",
+   "checked_on": "2026-12-16"
+  },
+  "kasturba-medical-college-manipal": {
+   "kind": "lifted",
+   "reason": "too thin (5 sections with a Wikidata item)",
+   "source": "/app/memory/product/phase48/proof/batch_48.json",
+   "quote": "5 sections with real facts; the coverage rule needs 6 when a Wikidata item exists",
+   "decided_by": "the coverage rule (Phase 47 SKCET precedent): withdrawn by rollback, nothing deleted",
+   "checked_on": "2026-12-16",
+   "lifted": {
+    "on": "2026-12-16",
+    "why": "Phase 54 held sweep: re-qualified by coverage - the draft now has 6 sections with real facts (about, rankings, courses, admission from the MCC 2025 rows, opportunities, contact); the coverage rule needs 6 when a Wikidata item exists"
+   }
+  },
+  "kalinga-institute-of-industrial-technology-bhubaneswar-medical": {
+   "kind": "owner_hold",
+   "reason": "too thin (5 sections with a Wikidata item)",
+   "source": "/app/memory/product/phase48/proof/batch_48.json",
+   "quote": "5 sections with real facts; the coverage rule needs 6 when a Wikidata item exists",
+   "decided_by": "the coverage rule (Phase 47 SKCET precedent): withdrawn by rollback, nothing deleted",
+   "checked_on": "2026-12-16"
+  },
+  "kalinga-institute-of-industrial-technology": {
+   "kind": "owner_hold",
+   "reason": "too thin (5 sections with a Wikidata item)",
+   "source": "/app/memory/product/phase48/proof/batch_48.json",
+   "quote": "5 sections with real facts; the coverage rule needs 6 when a Wikidata item exists",
+   "decided_by": "the coverage rule (Phase 47 SKCET precedent): withdrawn by rollback, nothing deleted",
+   "checked_on": "2026-12-16",
+   "copied_from": "kalinga-institute-of-industrial-technology-bhubaneswar-medical"
+  },
+  "esic-medical-college-hyderbad": {
+   "kind": "owner_hold",
+   "reason": "too thin: only the MCC cut-off section (no Wikidata item or official website found; Phase 54)",
+   "checked_on": "2026-12-16",
+   "source_host": "mcc.nic.in"
+  }
+ }
+}

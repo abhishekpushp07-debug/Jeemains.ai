@@ -3,7 +3,7 @@
 // Compare / Cut off / Branch Dream). Tapping a ring opens the College Story viewer (Story.tsx).
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import { PixelRatio, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, PixelRatio, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { GlassError, GlassSkeleton } from "@/src/kit/WaterKit";
@@ -15,17 +15,32 @@ import { fonts, radius, space, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import { StoryRing } from "@/src/objects/StoryRing";
 import { RING } from "@/src/chapterstories/Rail";
-import { College, EXAM_LABEL, NA, pageSize, rankLink, shownStories, Story, useCollege, useDream, useSeenStories, useStoryCompare } from "./api";
+import { College, collegeFromIndex, EXAM_LABEL, NA, pageSize, rankLink, shownStories, Story, useCollege, useDream, useSeenStories, useStoryCompare } from "./api";
 import { place } from "./CollegesHome";
 import { Cover, CreditLine, Photo, Rise, Tag } from "./parts";
 import { inviteMoment } from "@/src/account/invite/Invite";
+import { useCoverBackdrop } from "@/src/background/Backdrop";
+import React, { useEffect, useRef, useState } from "react";
+import { ChanceCard, HeroChips, InPlaceSections, loadMedical } from "./medical/lazy";
+import type { Medical } from "./medical/MedicalTop";
 
 const NOT_RANKED = "Not ranked";
 
 export function CollegePage({ id }: { id: string }) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions(); // the hero takes the 720 px photo on phones (Q-388)
-  const { c, error, retry } = useCollege(id);
+  useCoverBackdrop(); // Phase 43c: an opaque page: the root backdrop's orbs rest under it
+  const { colors } = useTheme();
+  const { c: loaded, error, retry } = useCollege(id);
+  // Phase 51 (Q-502): until the cover arrives, the hero paints from the index row on the phone (same tree, no flash)
+  const c = loaded ?? (error ? null : collegeFromIndex(id));
+  if (c?.stream === "medical") void loadMedical(); // Phase 51 (iteration_68): ask for the medical parts with the cover, not after it
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const y = useRef(0);
+  const bodyTop = useRef(0), listTop = useRef(0); // where the in-place list sits in the page (a card opens into view)
+  // Phase 51 (Q-502): the hero paints first; the body (facts, rings / sections, actions) follows one frame later
+  const [body, setBody] = useState(false);
+  useEffect(() => { const h = requestAnimationFrame(() => setBody(true)); return () => cancelAnimationFrame(h); }, []);
   if (!c) return <Screen testID="college-page" opaque>
     {/* Phase 36c: the glass error panel (same words, same Retry) or a glass skeleton of the page */}
     <View style={[styles.state, { paddingTop: insets.top + space.xl }]}>
@@ -34,10 +49,16 @@ export function CollegePage({ id }: { id: string }) {
   </Screen>;
   const stories = shownStories(c);
   const hero = c.hero ?? stories.find((s) => s.key === "campus")?.pictures[0] ?? null; // a v2 college: its first campus photo
+  // Phase 50 (REQ-1163..1171): a medical college: hero chips, Your chance, sections read in place (engineering: as before)
+  // (a medical college with no sections yet keeps the plain page: its quick facts and the "coming soon" rings)
+  const med = c.stream === "medical" && stories.length ? ((c as College & { medical?: Medical }).medical ?? null) : null;
   return <Screen testID="college-page" opaque>
-    <ScrollView testID="college-scroll" contentContainerStyle={{ paddingBottom: insets.bottom + space.xl }}>
-      <View style={styles.hero}>
-        <Cover c={{ ...c, hero }} size={pageSize(width, PixelRatio.get())} mono={64} style={StyleSheet.absoluteFill} testID="college-hero" />
+    <ScrollView ref={scroll} testID="college-scroll" contentContainerStyle={{ paddingBottom: insets.bottom + space.xl }}
+      onScroll={med ? (e) => { y.current = e.nativeEvent.contentOffset.y; } : undefined} scrollEventThrottle={med ? 16 : undefined}
+      onMomentumScrollEnd={med ? (e) => { y.current = e.nativeEvent.contentOffset.y; } : undefined}>
+      <View style={[styles.hero, c.stream === "medical" && !hero && styles.heroTall]}>
+        <Cover c={{ ...c, hero }} size={pageSize(width, PixelRatio.get())} mono={c.stream === "medical" ? 48 : 64} style={StyleSheet.absoluteFill} testID="college-hero"
+          monoTop={c.stream === "medical" && !hero ? insets.top + 64 : undefined} />
         <LinearGradient colors={["rgba(6,10,28,0.15)", "rgba(6,10,28,0)", "rgba(6,10,28,0.8)"]} style={StyleSheet.absoluteFill} />
         {/* Phase 40 (REQ-975): the photo itself reopens the stories where the student left off */}
         {stories.length ? <Pressable testID="college-hero-open" accessibilityRole="button" accessibilityLabel="Stories dekho" style={StyleSheet.absoluteFill}
@@ -45,20 +66,33 @@ export function CollegePage({ id }: { id: string }) {
         <View style={[styles.heroTop, { paddingTop: insets.top + space.sm }]}>
           <RoundButton icon="chevronLeft" testID="college-back" accessibilityLabel="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/colleges"))} />
         </View>
+        {c.stream === "medical" && !hero ? <View style={styles.monoGap} /> : null}
         <View testID="college-hero-text" style={styles.heroText}>
-          <Rise i={0}><T variant="eyebrow" style={styles.whiteSoft} testID="college-type">{c.type.toUpperCase()} · {place(c).toUpperCase()}</T></Rise>
+          <Rise i={0}><T variant="eyebrow" style={styles.whiteSoft} testID="college-type">{c.type.toUpperCase()} · {(c.stream === "medical" ? medPlace(c) : place(c)).toUpperCase()}</T></Rise>
           <Rise i={1}><T style={[styles.name, styles.white]} testID="college-short">{c.short}</T></Rise>
           {c.name !== c.short ? <Rise i={2}><T variant="callout" style={styles.whiteSoft} testID="college-name">{c.name}</T></Rise> : null}
+          {med ? <Rise i={2}><HeroChips m={med} /></Rise>
+            : !loaded && c.stream === "medical" && (c as College & { has_content?: boolean }).has_content ? <Rise i={2}><View style={styles.chipsHold} /></Rise> : null}
           <CreditLine pic={hero} testID="college-hero-credit" onPhoto />
         </View>
       </View>
-      <View style={styles.body}>
+      {!loaded ? <View style={styles.wait}><ActivityIndicator testID="college-loading" color={colors.textSecondary} /></View> : null}
+      {body && loaded ? <View style={styles.body} onLayout={med ? (e) => { bodyTop.current = e.nativeEvent.layout.y; } : undefined}>
         {c.exams.length ? <Rise i={2} style={styles.tags}>{c.exams.map((e) => <Tag key={e} label={EXAM_LABEL[e] ?? e.toUpperCase()} testID={`college-exam-${e}`} />)}</Rise> : null}
-        <Rise i={3}><QuickFacts c={c} /></Rise>
-        {stories.length ? <Rise i={3}><Rings c={c} stories={stories} /></Rise> : null}
+        {med ? <>
+          {med.admission ? <Rise i={3}><ChanceCard c={c} m={med} /></Rise> : null}
+          {stories.length ? <Rise i={3}><StoriesButton c={c} label={med.micro.stories} /></Rise> : null}
+          {stories.length ? <View onLayout={(e) => { listTop.current = e.nativeEvent.layout.y; }}><Rise i={3}>
+            <InPlaceSections c={c} getY={() => y.current} getTop={() => bodyTop.current + listTop.current} scrollTo={(to) => scroll.current?.scrollTo({ y: to, animated: false })}
+              title={med.micro.sections} hint={med.micro.tap_hint} />
+          </Rise></View> : null}
+        </> : <>
+          {c.stream !== "medical" || quickFacts(c).length ? <Rise i={3}><QuickFacts c={c} /></Rise> : null}
+          {stories.length ? <Rise i={3}><Rings c={c} stories={stories} /></Rise> : null}
+        </>}
         <Rise i={4}><Actions c={c} /></Rise>
         <T testID="college-footer" variant="caption" tone="tertiary">{c.last_updated ? `Last checked ${c.last_updated.slice(0, 10)}. ` : ""}Numbers are previous-year / estimates, guarantee nahi.</T>
-      </View>
+      </View> : null}
     </ScrollView>
   </Screen>;
 }
@@ -71,7 +105,9 @@ export function quickFacts(c: College): [string, string][] {
   const nirf = (story(c, "rankings")?.items ?? []).find((r: any) => r.type === (med ? "NIRF Medical" : "NIRF Engineering"));
   if (nirf && nirf.rank !== NOT_RANKED) out.push([med ? "NIRF Medical" : "NIRF", `#${nirf.rank}${nirf.year ? ` · ${nirf.year}` : ""}`]);
   const facts = (story(c, "about")?.cards ?? []).reduce((a: any, card: any) => ({ ...a, ...(card.facts ?? {}) }), {});
-  const est = facts.Established ?? facts.Founded;
+  // Phase 44 (REQ-1093): a v3 About (the full page Compare reads) keeps its facts in tabs, as {label, value}
+  const v3 = (story(c, "about")?.tabs ?? []).flatMap((t: any) => t.facts ?? []).find((f: any) => f.label === "Established" || f.label === "Founded");
+  const est = facts.Established ?? facts.Founded ?? (v3 && typeof v3.value !== "object" ? v3.value : undefined);
   if (est && est !== NA) out.push(["Established", String(est)]);
   const progs = story(c, "courses")?.programs ?? [];
   const mbbs = progs.find((p: any) => /mbbs/i.test(p.name));
@@ -114,6 +150,15 @@ function Rings({ c, stories }: { c: College; stories: Story[] }) {
       </PressScale>;
     })}
   </ScrollView>;
+}
+
+/** Phase 50 (REQ-1165): the optional full-screen story mode for a medical college. */
+function StoriesButton({ c, label }: { c: College; label: string }) {
+  const { colors } = useTheme();
+  return <PressScale testID="college-stories-open" accessibilityRole="button" onPress={() => { tapFeedback(); router.push({ pathname: "/colleges/story/[id]", params: { id: c.id } }); }}
+    style={[styles.pill, { backgroundColor: colors.glassTop, borderColor: colors.border, alignSelf: "flex-start" }]}>
+    <T variant="label">{label}</T>
+  </PressScale>;
 }
 
 function Actions({ c }: { c: College }) {
@@ -167,9 +212,18 @@ function Pill({ label, icon, on, onPress, testID }: { label: string; icon: IconN
   </PressScale></View>;
 }
 
+/** Phase 51: a medical college's place without "CHANDIGARH · CHANDIGARH" (city = state); engineering keeps place(). */
+const medPlace = (c: { city: string; state: string }) => (c.city && c.city.toLowerCase() === (c.state || "").toLowerCase() ? c.city : place(c));
+
 const styles = StyleSheet.create({
+  wait: { paddingVertical: space.xl, alignItems: "center" },
+  chipsHold: { height: 34 }, // Phase 51 (iteration_69): the medical chips row's height, held from the first paint off the index row
   state: { paddingHorizontal: space.lg, gap: space.md },
   hero: { height: 400, justifyContent: "space-between" },
+  // Phase 51: a medical hero without a photo: monogram up top, then a spacer that keeps the long name + chips clear of it;
+  // the hero grows when a name needs more lines (iteration_65: PGIMER, IPGMER, VMMC, Saveetha, Sri Ramachandra).
+  heroTall: { height: "auto", minHeight: 440 },
+  monoGap: { height: 124 },
   heroTop: { paddingHorizontal: space.lg },
   heroText: { padding: space.lg, gap: 6 },
   name: { fontFamily: fonts.bold, fontSize: 40, lineHeight: 46, letterSpacing: -1.6 },

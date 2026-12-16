@@ -4,6 +4,7 @@
 // mapping layer that Phase 42 will point at college.v3). A fit guard estimates each tab's height at the narrowest
 // content width (340 px screen → 272 px of text) with the real type sizes; anything too long moves to a "(contd.)" tab.
 import type { College, Picture, Story } from "../api";
+import type { LeadData } from "../medical/Lead";
 import { readSection, readV3, type Aspect, type Fact, type LinkItem, type Model, type Row } from "./fields";
 import { NA } from "./format";
 import LIMITS from "./limits.json"; // Phase 42a: the same file the college.v3 checker reads
@@ -11,7 +12,8 @@ import LIMITS from "./limits.json"; // Phase 42a: the same file the college.v3 c
 export type Link = LinkItem;
 export type Tab = {
   id: string; // `${section}-${n}`
-  kind: "photo" | "band" | "text" | "points" | "tiles" | "ranks" | "list" | "route" | "big" | "chips" | "seats" | "links" | "end";
+  kind: "photo" | "band" | "text" | "points" | "tiles" | "ranks" | "list" | "route" | "big" | "chips" | "seats" | "links" | "end" | "lead" | "skeleton"; // skeleton: Phase 54, a medical section still loading
+  lead?: LeadData; // Phase 50: a presented medical tab (headline, big numbers, one visual)
   title?: string;
   text?: string; // text tab body; photo note
   points?: string[];
@@ -26,7 +28,7 @@ export type Tab = {
   year?: string | null; // year chip next to the title
   pic?: Picture | null; // photo / band: the photo; info tabs: the dimmed backdrop
   caption?: string;
-  sources?: { host: string; url: string }[];
+  sources?: { host: string; url: string; official?: boolean }[]; // official: the college's own site (Phase 43a)
   checked?: string | null;
   tid?: string; // the content's testID (kept from 39b: college-story-fees, -rankings …)
   retry?: boolean; // Phase 42a: a section that could not be fetched: the glass error with Retry
@@ -57,11 +59,19 @@ export function tabHeight(t: Tab): number {
       case "chips": { let w = 0, r = 1; (t.chips ?? []).forEach((c) => { const cw = c.length * 7.6 + 30; if (w + cw > 272) { r++; w = 0; } w += cw + 8; }); return r * 42; }
       case "seats": return 120;
       case "links": return sum(t.links, (l) => Math.max(52, lines(l.label, 24) * 20 + (l.sub || !l.url ? lines(l.sub, 30) * 16 : 0) + 20) + 8 + (l.chip ? 30 : 0));
+      case "lead": { const L = t.lead!; const v = L.visual;
+        const vis = v.kind === "chips" ? Math.ceil(v.items.length / 3) * (v.items.some((x) => x.sub) ? 62 : 48) : v.kind === "bar" ? 24 + Math.ceil(Math.min(4, v.parts.length) / 2) * 18 : v.kind === "spark" ? 100 : Math.ceil(v.items.length / 2) * 44;
+        return lines(L.headline, 26) * 24 + sum(L.lines, (l) => lines(l, 34) * 20 + 10) + 92 + bigExtra(L) + vis + (L.stateQuota ? 54 : 0) + (L.seeAll ? 54 : 0) + 30
+          + sum(t.links, (l) => Math.max(52, lines(l.label, 24) * 20 + 20) + 8); }
       default: return 0;
     }
   })();
   return 36 + head + body;
 }
+/** Phase 51 (iteration_67): long amounts do not fit 3 tiles a row at 340 px: "₹7,00,000" two a row, "₹21,95,000" one a row. */
+export const bigWraps = (lead: { big: { value: string }[] }): "row" | "half" | "full" =>
+  lead.big.length > 1 && lead.big.some((b) => b.value.length >= 9) ? "full" : lead.big.length === 3 && lead.big.some((b) => b.value.length >= 7) ? "half" : "row";
+const bigExtra = (lead: { big: { value: string }[] }) => ({ row: 0, half: 66, full: (lead.big.length - 1) * 66 })[bigWraps(lead)];
 export const fits = (t: Tab) => t.kind === "photo" || t.kind === "end" || tabHeight(t) <= (t.kind === "band" ? BAND_PX : FIT_PX);
 
 /** Splits a list across tabs: at most `max` items each, and fewer when the tab would not fit. */
@@ -180,8 +190,27 @@ export function toSection(s: Story, c: College): Section {
   return { key: s.key, title: s.title, tabs, trimmed: all.length - kept.length };
 }
 
+/** Phase 43a (REQ-1048): the college's official website, from its Contact section (v1/v2 `website`, the cover's quick
+ * `website`, or a v3 Contact tab's globe link); null when it is not known. */
+export function officialSite(stories: Story[]): string | null {
+  const d: any = stories.find((s) => s.key === "contact")?.data ?? {};
+  if (typeof d.website === "string" && /^https?:\/\//.test(d.website)) return d.website;
+  return (d.tabs ?? []).flatMap((t: any) => t.links ?? []).find((l: any) => l.icon === "globe" && /^https?:\/\//.test(l.url ?? ""))?.url ?? null;
+}
+const hostOf = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+/** Every tab of a published section gets the "Official website" chip on its source line (a source already on that site is relabelled). */
+function withSite(sec: Section, site: string | null, keepHosts = false): Section {
+  if (!site) return sec;
+  const h = hostOf(site);
+  return { ...sec, tabs: sec.tabs.map((t) => t.id.endsWith("-loading") || t.kind === "end" ? t : {
+    ...t, sources: !keepHosts && (t.sources ?? []).some((x) => hostOf(x.url) === h) ? t.sources!.map((x) => (hostOf(x.url) === h ? { ...x, official: true } : x))
+      : [...(t.sources ?? []), { host: "Official website", url: site, official: true }] }) };
+}
+
 export function toSections(stories: Story[], c: College): Section[] {
-  const out = stories.map((s) => toSection(s, c));
+  const site = officialSite(stories);
+  // Phase 53: a medical Updates tab always names each admissions source by its domain (+ the Official website chip), one label for every college
+  const out = stories.map((s) => withSite(toSection(s, c), site, c.stream === "medical" && s.key === "updates"));
   const last = out[out.length - 1];
   if (last) {
     if (last.tabs.length >= MAX_TABS) last.trimmed += 1;

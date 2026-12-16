@@ -55,7 +55,17 @@ def parse(text: str, source: str, course: str | None = None, quota: str | None =
                    "category": head[-3], "candidate_category": head[-2], "remarks": head[-1], "line": line}
             rows.append(cur)
         elif cur and not SKIPLINE.search(line):
-            cur["institute"] += " " + re.sub(r"\s+", " ", line.strip())  # the institute's name wraps onto the next lines
+            # Phase 43b: a category that wraps ("Open" / "PwD" under it, far right) belongs to the category columns, by column
+            tail = list(re.finditer(r"(?<=\s{2})(PwD|PH)\b", line))
+            if tail and re.fullmatch(r"(\s*(PwD|PH))+\s*", line[tail[0].start():]):
+                row = cur["line"]
+                cat_col, cand_col = row.rfind(cur["category"], 0, row.rfind(cur["candidate_category"])), row.rfind(cur["candidate_category"])
+                for t in tail:
+                    k = "category" if abs(t.start() - cat_col) <= abs(t.start() - cand_col) else "candidate_category"
+                    cur[k] += " " + t.group(1)
+                line = line[:tail[0].start()]
+            if line.strip():
+                cur["institute"] += " " + re.sub(r"\s+", " ", line.strip())  # the institute's name wraps onto the next lines
         else:
             cur = None
     # every row re-found in the text: its rank, roll number and quota on one line
@@ -78,8 +88,13 @@ def parse(text: str, source: str, course: str | None = None, quota: str | None =
             continue
         if not TAKEN.search(r["remarks"]) or NOT_TAKEN.search(r["remarks"]):
             continue
-        k = (re.sub(r"\s+", " ", r["key"]).lower(), r["course"], r["quota"], r["category"])  # one institute = its name on the row line
-        g = groups.setdefault(k, {"institute": r["institute"], "closing_rank": 0, "next_highest": None, "seats_allotted": 0})
+        # Phase 43a (CTO): a category's closing rank counts non-PwD candidates only; PwD candidates (on a PwD seat or a
+        # PwD candidate on any seat) get their own row "<category>-PwD", the way MCC publishes horizontal PwD reservation
+        pwd = bool(re.search(r"pwd|ph\b", f"{r['category']} {r['candidate_category']}", re.I))
+        seat = re.sub(r"[\s-]*(PwD|PH)\b", "", r["category"], flags=re.I).strip() or r["category"]
+        cat = f"{seat}-PwD" if pwd else seat
+        k = (re.sub(r"\s+", " ", r["key"]).lower(), r["course"], r["quota"], cat)  # one institute = its name on the row line
+        g = groups.setdefault(k, {"institute": r["institute"], "closing_rank": 0, "next_highest": None, "seats_allotted": 0, "seat_category": r["category"], "pwd": pwd})
         g["seats_allotted"] += 1  # by the allotted seat (quota + seat category), whoever holds it
         if r["rank"] > g["closing_rank"]:
             g["next_highest"], g["closing_rank"] = (g["closing_rank"] or None), r["rank"]

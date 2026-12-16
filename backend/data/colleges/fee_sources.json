@@ -1,0 +1,65 @@
+{
+ "format": "fee_sources.v1",
+ "rules": "Phase 43b (REQ-1068/1069): at most ONE official fee page / PDF per college, on an official domain, read through research.net (robots + refusals respected, cached). Every amount carries the exact words of the document that state it (quote); research/official.py re-reads the document and uses the fee only when every quote is in its text and every amount is in its quote. Never an aggregator. Refused / missing / a quote not found: the Fees section says Not available with the Official website link.",
+ "official_hosts": {
+  "www.nitt.edu": "National Institute of Technology Tiruchirappalli's own website",
+  "tnmedicalselection.net": "Selection Committee, Directorate of Medical Education & Research, Government of Tamil Nadu (the official admission prospectus)"
+ },
+ "colleges": {
+  "iit-bombay": {
+   "source": "https://acad.iitb.ac.in/sites/default/files/Fee%20Circular%20for%20UG%20New%20Entrants%202025.pdf",
+   "year": "2025-26", "label": "IIT Bombay Academic Office: UG new entrants' fee circular", "title": "Fees per semester",
+   "head": {"label": "Tuition / semester", "inr": 100000, "quote": "Tuition Fee – Statutory Fees 100000 300000"},
+   "rows": [
+    {"label": "All semester fees", "sub": "Tuition + registration, gymkhana, medical, insurance", "inr": 107750, "quote": "Total I (B) 107750 307750"},
+    {"label": "One-time at admission", "sub": "Admission fee + student welfare fund", "inr": 10500, "quote": "Total I (A) 10500 10500"},
+    {"label": "Refundable deposits", "sub": "Institute + library", "inr": 10000, "quote": "Total I (C) 10000 10000"}
+   ],
+   "note": "Indian nationals. SC / ST / PwD pay no tuition fee."
+  },
+  "nit-trichy": {
+   "source": "https://www.nitt.edu/home/academics/fees_section/ug_courses_fee_structure/B.Tech%202025.pdf",
+   "year": "2025-26", "label": "NIT Tiruchirappalli Institute Fee Section: B.Tech. 2025 admission batch", "title": "B.Tech. fees",
+   "head": {"label": "Tuition / semester", "inr": 62500, "quote": "Tuition Fee 62500 62500"},
+   "rows": [
+    {"label": "First semester, all fees", "sub": "Open / EWS / OBC-NCL", "inr": 122950, "quote": "TOTAL 1,22,950"},
+    {"label": "Annual fee (year 1)", "inr": 25150, "quote": "Total Annual Fee 25150"},
+    {"label": "One-time fee", "sub": "Incl. refundable deposits", "inr": 35300, "quote": "Total One Time Fee 35300"}
+   ],
+   "note": "SC / ST / PwD and low family income: tuition remission."
+  },
+  "vellore-institute-of-technology-vellore": {
+   "source": "https://vit.ac.in/admission/ug/fee-structure",
+   "year": "2026-27", "label": "VIT's official UG fee structure page", "title": "B.Tech. tuition / year",
+   "rows": [
+    {"label": "Group A, category 1", "sub": "Lowest of 5 scholarship categories", "inr": 173000, "quote": "Group – A Tuition Fees (INR) 0 1,73,000 2,32,000 3,40,000 3,65,000 3,95,000"},
+    {"label": "Group A, category 5", "sub": "No scholarship", "inr": 395000, "quote": "Group – A Tuition Fees (INR) 0 1,73,000 2,32,000 3,40,000 3,65,000 3,95,000"},
+    {"label": "Group B, category 1", "sub": "CSE, ECE, Mech and more", "inr": 195000, "quote": "Group – B Tuition Fees (INR) 0 1,95,000 3,04,000 4,02,000 4,45,000 4,90,000"},
+    {"label": "Group B, category 5", "sub": "No scholarship", "inr": 490000, "quote": "Group – B Tuition Fees (INR) 0 1,95,000 3,04,000 4,02,000 4,45,000 4,90,000"},
+    {"label": "Caution deposit", "sub": "One time, refundable", "inr": 5000, "quote": "A one-time refundable Caution Deposit of INR 5,000"}
+   ],
+   "note": "By branch group and VITEEE scholarship category."
+  },
+  "aiims-delhi-new-delhi": {
+   "source": "https://docs.aiimsexams.ac.in/sites/Prospectus.pdf",
+   "year": "2022", "label": "AIIMS New Delhi MBBS prospectus 2022 (aiimsexams.ac.in)", "title": "MBBS fees",
+   "head": {"label": "Tuition fee", "inr": 1350, "quote": "Tuition Fee 1350.00"},
+   "rows": [
+    {"label": "Academic & other fees", "sub": "Registration, caution, tuition, lab, union", "inr": 1628, "quote": "TOTAL 1628.00"},
+    {"label": "Hostel & other fees", "sub": "Rent, gymkhana, pot fund, deposits", "inr": 4228, "quote": "TOTAL 4228.00"}
+   ],
+   "note": "Indian nationals. Fees are subject to revision."
+  },
+  "madras-medical-college-and-government-general-hospital-chenn": {
+   "source": "https://tnmedicalselection.net/news/16062025013552.pdf",
+   "year": "2025-26", "label": "Tamil Nadu MBBS / BDS prospectus 2025-26: Government medical colleges", "title": "MBBS fees / year",
+   "head": {"label": "Tuition / year", "inr": 6000, "quote": "MBBS Tuition Fee : 6,000/-"},
+   "rows": [
+    {"label": "Total per year", "sub": "Tuition, special, university, library and more", "inr": 18073, "quote": "Total :18,073/-"},
+    {"label": "University fee", "inr": 7473, "quote": "University Fee : 7,473/-"},
+    {"label": "Special fee", "sub": "Incl. medical exam", "inr": 2000, "quote": "Special Fee : 2,000/-"}
+   ],
+   "note": "Government medical colleges, Tamil Nadu. Hostel and mess extra."
+  }
+ }
+}

@@ -116,14 +116,15 @@ function XCollegesBody({ m, focus }: { m: XMeta; focus: { key: string; at: numbe
     const b = toXBody(m, src, true);
     if (typeof b === "string") { setProblem(b); setOpen(true); return; }
     setProblem(null); setPage(1); setBody(b); setOpen(false);
-    if (pending.current !== null) { setSheet(pending.current); pending.current = null; }
+    if (pending.current !== null) { setSheet(pending.current); pending.current = null; setWaiting(null); }
   };
   // Phase 39b: a College cover's college: its sheet, now if the form is filled, else right after
   const pending = useRef<number | null>(null);
+  const [waiting, setWaiting] = useState<number | null>(null); // that college, named on the form until it is filled
   useEffect(() => {
     if (!focus) return;
     if (body) { setSheet(Number(focus.key)); return; }
-    pending.current = Number(focus.key);
+    pending.current = Number(focus.key); setWaiting(pending.current);
     // Saved details that already make a valid form: shown straight away, so the sheet opens at once.
     void loadXProfile(m.exam).then(saved => { if (typeof toXBody(m, saved, true) === "string") setOpen(true); else show(saved); });
   }, [focus?.at]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -133,6 +134,8 @@ function XCollegesBody({ m, focus }: { m: XMeta; focus: { key: string; at: numbe
   const row = (it: XItem, testID: string, n?: number) => <XItemCard key={`${testID}-${it.id}`} it={it} n={n} trend={d!.trend_label} testID={testID} onPress={() => setSheet(it.inst)} />;
   return <>
     {open || !body ? <Strip form title={`Your ${m.name} score`} testID="xc-input">
+      {waiting !== null && m.colleges.some(c => c.id === waiting) ? <T testID="xc-focus-college" w="semibold" size={13} color={colors.custom_softText}>
+        {`${m.colleges.find(c => c.id === waiting)!.short}: score daalo, phir iske har branch ka cutoff khulega.`}</T> : null}
       <ScoreFields m={m} p={p} set={set} prefix="xc" onSubmit={() => show()} />
       <ProfileFields m={m} p={p} set={set} prefix="xc" />
       <View style={xStyles.wrap}><Toggle testID="xc-branch" label={branchLabel(branches)} on={branches.length > 0} caret onPress={() => setPicker(true)} /></View>

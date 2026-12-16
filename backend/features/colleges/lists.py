@@ -57,7 +57,8 @@ def same(a: dict, b: dict) -> bool:
 async def _base(stream: str) -> list:
     from core.db import get_db
     q = {"stream": "medical"} if stream == "medical" else {"stream": {"$ne": "medical"}}
-    return [c async for c in get_db()["colleges"].find({**q, "test_data": {"$ne": True}}, {"_id": 0, "id": 1, "name": 1, "short": 1, "city": 1, "state": 1})]
+    # Phase 43c: a college a list itself created (a pilot import, origin "import") is that list entry, not a base college
+    return [c async for c in get_db()["colleges"].find({**q, "test_data": {"$ne": True}, "origin": {"$ne": "import"}}, {"_id": 0, "id": 1, "name": 1, "short": 1, "city": 1, "state": 1, "rank_ids": 1})]
 
 
 COMMON = set("of and the for in at institute institutes technology technological engineering college colleges university vidyapeeth vishwavidyalaya "
@@ -203,6 +204,122 @@ def medical() -> dict:
             "problems": problems, "colleges": [{"pos": e.pop("pos"), **e} for e in out]}
 
 
+# ---------- Phase 43a pocket a (REQ-1034..1036): settle the "needs match" entries on evidence only ----------
+# CTO rule: merge only when the SAME CITY and at least one STRONG KEY agree: the NIRF institute id, the Rank-data
+# institute name, or the official website domain. Our base colleges carry no NIRF id and no website (they come from
+# the Rank data), so the key that can be checked is the Rank-data institute name (the name the counselling body's
+# own list gives, via base._rows()). Anything less stays "needs match" with the reason written beside it.
+CITY_SAME = [{"prayagraj", "allahabad"}, {"tumakuru", "tumkur"}, {"agartala", "agratala"}, {"sonipat", "sonepat"}, {"belagavi", "belgaum"},
+             {"gurugram", "gurgaon"}, {"mangaluru", "mangalore"}, {"kalaburagi", "gulbarga"}, {"hubballi", "hubli"}, {"tiruchirappalli", "trichy"},
+             {"bengaluru", "bangalore"}, {"mumbai", "bombay"}, {"chennai", "madras"}, {"kolkata", "calcutta"}, {"puducherry", "pondicherry"},
+             {"thiruvananthapuram", "trivandrum"}, {"mysuru", "mysore"}, {"vadodara", "baroda"}]
+
+
+def _city_forms(city: str) -> set:
+    k = _key(re.sub(r"\(.*?\)", "", city or ""))
+    out = {k, k.replace("new", "", 1) if k.startswith("new") else k}
+    for grp in CITY_SAME:
+        if out & grp:
+            out |= grp
+    return out - {""}
+
+
+def _name_forms(name: str, cities: set) -> set:
+    """A name, compared as letters only: whole, before a "-Place" / "(..." detail, and without any form of the city."""
+    out = set()
+    for n in {name, re.split(r"-(?=[A-Z])|\(", name)[0], re.split(r",", name)[0] if re.search(r",\s*[^,]*\d|,.*,", name) else name}:
+        k = _key(n.replace("&", " and ").replace("-", " "))
+        out.add(k)
+        for c in sorted(cities, key=len, reverse=True):
+            if k.endswith(c) and len(k) > len(c) + 8:
+                out.add(k[: -len(c)])
+    return out - {""}
+
+
+def _acronym_form(name: str, cities: set) -> str | None:
+    """'BITS Pilani' -> the acronym when the rest is the city (a Rank-data short name)."""
+    m = re.fullmatch(r"([A-Z]{3,6})\s+([A-Za-z ]+)", name.strip())
+    return m.group(1).lower() if m and _key(m.group(2)) in cities else None
+
+
+def _ac(name: str) -> str:
+    return "".join(w[0] for w in re.findall(r"[A-Za-z]+", re.split(r"\s-|,", name)[0].replace("&", " ")) if w.lower() not in ("of", "the", "and")).lower()
+
+
+def rank_names() -> dict:
+    """(exam, ref) -> the Rank data's own institute name (base._rows)."""
+    from features.colleges import base as B
+    return {(exam, ref): name for exam, ref, name, *_ in B._rows()}
+
+
+def evidence(e: dict, cand: dict, names: dict) -> dict:
+    """One list entry vs one base college -> {city, keys[], why} (keys empty: no strong key)."""
+    ec, bc = _city_forms(e["city"]), _city_forms(cand.get("city", ""))
+    named_city = next((c for c in bc if len(c) >= 4 and c in _key(e["name"])), None)
+    city = "same city" if ec & bc else (f"the NIRF name names the base city ({cand.get('city')})" if named_city else None)
+    keys = []
+    for (exam, ref) in cand.get("rank_ids", {}).items():
+        rn = names.get((exam, str(ref)))
+        if not rn:
+            continue
+        cities = ec | bc
+        if _name_forms(e["name"], cities) & _name_forms(rn, cities):
+            keys.append(f"Rank-data institute name ({exam} {ref}): '{rn}'")
+        elif (a := _acronym_form(rn, cities)) and a == _ac(e["name"]):
+            keys.append(f"Rank-data institute name ({exam} {ref}): '{rn}' = the acronym of '{e['name']}' + the city")
+    return {"candidate": cand["id"], "base_city": cand.get("city"), "city": city, "keys": keys}
+
+
+SOFT = {"new", "information", "regional"}  # words two different institutes often share ("New Horizon" / "Jawaharlal Nehru New College")
+
+
+def shared(e: dict, c: dict) -> set:
+    """The distinctive words an entry and a base college share (cities, state and common words left out)."""
+    drop = _words(e["city"]) | _words(c.get("city", "")) | _words(e.get("state", "")) | SOFT
+    return (_words(e["name"]) - drop) & (_words(c["name"] + " " + c.get("short", "")) - drop)
+
+
+def settle(doc: dict, base: list, names: dict) -> dict:
+    """Every "needs match" entry -> matched (exactly one candidate with the same city + a strong key), new (no candidate
+    shares the name at all, and no base college of this city has the name), or still "needs match" with the reason."""
+    by_id = {c["id"]: c for c in base}
+    taken = {c["id"] for c in doc["colleges"] if c.get("match") == "matched"}
+    out = {"matched": 0, "new": 0, "needs match": 0}
+    for e in doc["colleges"]:
+        if e.get("match") != "needs match":
+            continue
+        cands = [by_id[i] for i in e.get("candidates", []) if i in by_id]
+        ev = [evidence(e, c, names) for c in cands]
+        good = [x for x in ev if x["city"] and x["keys"]]
+        e["settled_on"] = net.today()
+        if len(good) == 1 and good[0]["candidate"] not in taken:
+            e.update(match="matched", id=good[0]["candidate"], evidence={"rule": "same city + a strong key (CTO, Phase 43a)", **good[0]})
+            taken.add(good[0]["candidate"])
+        elif not good and not any(x["keys"] for x in ev) and cands and not any(shared(e, c) for c in cands):
+            pid = (slug(f"{e['name']} {e['city']}") if "," not in e["name"] else slug(e["name"].replace(",", " "))).rstrip("-")
+            if pid in by_id or any(o.get("id") == pid for o in doc["colleges"] if o is not e):
+                e["reason"] = f"no candidate shares the name, but the proposed id '{pid}' is already used"
+            else:
+                e.update(match="new", id=pid, evidence={"rule": "no candidate has the name or a Rank-data institute name like it (CTO, Phase 43a)", "checked": [x["candidate"] for x in ev]})
+        else:
+            why = []
+            for x in ev:
+                if x["keys"] and not x["city"]:
+                    why.append(f"{x['candidate']}: name agrees but the city does not ({e['city']} / {x['base_city']})")
+                elif x["keys"] and x["candidate"] in taken:
+                    why.append(f"{x['candidate']}: already matched to another entry")
+                elif x["city"] and not x["keys"]:
+                    why.append(f"{x['candidate']}: same city, but no strong key (its Rank-data name differs)")
+                elif (w := shared(e, by_id[x["candidate"]])):
+                    why.append(f"{x['candidate']}: shares '{' '.join(sorted(w))}' in another city; not conclusive either way")
+            if len(good) > 1:
+                why.insert(0, f"{len(good)} candidates have the same city + a strong key")
+            e["reason"] = "; ".join(why)[:400] or "no candidate has the same city + a strong key"
+        out[e["match"]] += 1
+    doc.setdefault("problems", [])
+    return out
+
+
 def validate(doc: dict) -> list:
     """Q-408: 200 entries in order, no duplicates (name + city, id), a rule and a source on each."""
     bad, cs = [], doc.get("colleges", [])
@@ -215,6 +332,8 @@ def validate(doc: dict) -> list:
             bad.append(f"#{i + 1} {c.get('name')}: rule / source nahi")
         if c.get("match") not in ("matched", "new", "needs match") or (c["match"] == "needs match" and c.get("id")):
             bad.append(f"#{i + 1} {c.get('name')}: match '{c.get('match')}' theek nahi")
+        if c.get("settled_on") and ((c["match"] == "needs match" and not c.get("reason")) or (c["match"] != "needs match" and not c.get("evidence"))):
+            bad.append(f"#{i + 1} {c.get('name')}: settled without its evidence / reason")  # REQ-1034 / 1035
         for o in cs[:i]:
             if same(c, o) or (c.get("id") and c.get("id") == o.get("id")):
                 bad.append(f"#{i + 1} {c['name']} = #{o['pos']} {o['name']} (do baar)")
@@ -228,20 +347,39 @@ def validate(doc: dict) -> list:
     return bad
 
 
+def against_base(doc: dict, base: list) -> list:
+    """REQ-1036 / Q-412: a matched id is a real base college; a new id is not one (that would be a second copy)."""
+    ids = {c["id"] for c in base}
+    bad = [f"#{c['pos']} {c['name']}: matched to '{c['id']}', not a base college" for c in doc["colleges"] if c.get("match") == "matched" and c.get("id") not in ids]
+    bad += [f"#{c['pos']} {c['name']}: 'new' but '{c['id']}' is already a base college" for c in doc["colleges"] if c.get("match") == "new" and c.get("id") in ids]
+    return bad
+
+
 def main(argv: list) -> int:
-    if not argv or argv[0] in ("-h", "--help") or argv[0] not in ("build", "validate"):
+    if not argv or argv[0] in ("-h", "--help") or argv[0] not in ("build", "validate", "settle"):
         print(__doc__)
         return 0 if argv and argv[0] in ("-h", "--help") else 2
     kinds = [argv[1]] if len(argv) > 1 else ["engineering", "medical"]
     OUT.mkdir(parents=True, exist_ok=True)
     rc = 0
+
+    async def bases():  # one event loop for every query (the motor client stays on the loop it started on)
+        return {k: await _base(k) for k in kinds}
+    all_bases = asyncio.run(bases())
     for k in kinds:
         path = OUT / f"{k}_top200.json"
+        base = all_bases[k]
         if argv[0] == "build":
-            doc = engineering(asyncio.run(_base("engineering"))) if k == "engineering" else medical()
+            doc = engineering(base) if k == "engineering" else medical()
+            if k == "engineering":
+                settle(doc, base, rank_names())
+            path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+        if argv[0] == "settle":
+            doc = json.loads(path.read_text())
+            print(f"{path.name} settled: {settle(doc, base, rank_names())}")
             path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
         doc = json.loads(path.read_text())
-        bad = validate(doc)
+        bad = validate(doc) + against_base(doc, base)
         counts = {m: sum(c["match"] == m for c in doc["colleges"]) for m in ("matched", "new", "needs match")}
         print(f"{path.name}: {len(doc['colleges'])} colleges {counts}; problems recorded {len(doc['problems'])}; validator: {'OK' if not bad else bad[:8]}")
         rc |= bool(bad)

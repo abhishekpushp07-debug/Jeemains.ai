@@ -1,0 +1,284 @@
+{
+ "format": "medical_fees.v1",
+ "rules": "Phase 51 (REQ-1183, Q-497/498): official documents only (the college's own fee notice / prospectus / admission page, a state counselling brochure, MCC's CDN). Every amount is quoted verbatim; the verifier re-reads the document (net.py, robots respected, never a scan) and finds each quote and its amount. Not found -> no Fees section.",
+ "colleges": {
+  "christian-medical-college-vellore": {
+   "url": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2025/02/CMC-Vellore-college-prospectus-2025-2026.pdf",
+   "year": "2025-26",
+   "year_quote": "Prospectus 2025-2026",
+   "rows": [
+    {
+     "label": "Tuition",
+     "per": "year",
+     "inr": 3000,
+     "quote": "Tuition fee (per year) 3,000"
+    },
+    {
+     "label": "Other annual fee",
+     "per": "year",
+     "inr": 48345,
+     "quote": "Other annual fee 48,345"
+    },
+    {
+     "label": "College fee at admission",
+     "per": "one-time",
+     "inr": 18000,
+     "quote": "One time College fee at admission 18,000"
+    },
+    {
+     "label": "University payment",
+     "per": "one-time",
+     "inr": 14985,
+     "quote": "One time payment to University 14,985"
+    }
+   ],
+   "note": "Hostel: a deposit of 10,000 and monthly bills (about 8,000) are billed separately.",
+   "verified_on": "2026-12-15"
+  },
+  "amrita-vishwa-vidyapeetham-coimbatore-medical": {
+   "url": "https://www.amrita.edu/program/m-b-b-s/",
+   "year": "2026-27",
+   "year_quote": "Kochi MBBS Fee Structure 2026 – 2027",
+   "rows": [
+    {
+     "label": "Tuition",
+     "per": "year",
+     "inr": 2500000,
+     "quote": "MBBS 149 25,00,000"
+    },
+    {
+     "label": "Hostel + mess",
+     "per": "year",
+     "inr": 94000,
+     "quote": "Hostel & Mess Fees of Rs.94,000/- also to be paid in the beginning of each academic year"
+    },
+    {
+     "label": "Other fees (first year)",
+     "per": "one-time",
+     "inr": 181250,
+     "quote": "50,000 USD 1,81,250 94,000"
+    }
+   ],
+   "note": "General category, MBBS at the Kochi campus.",
+   "verified_on": "2026-12-15",
+   "campus": "Kochi"
+  },
+  "siksha-o-anusandhan-bhubaneswar-medical": {
+   "url": "https://www.ims.ac.in/news-notifications/admission-to-under-graduate-programme-mbbs-for-the-ay-2025-2026-by-dghsmcc-round-2",
+   "year": "2025-26",
+   "year_quote": "FOR THE AY - 2025-2026",
+   "rows": [
+    {
+     "label": "Tuition",
+     "per": "year",
+     "inr": 2195000,
+     "quote": "Mgt/Paid Seat Rs. 21,95000/- per year (4.5 years)"
+    },
+    {
+     "label": "Mess",
+     "per": "year",
+     "inr": 48000,
+     "quote": "Mess- Rs 48,000/- per year"
+    },
+    {
+     "label": "Student welfare fee",
+     "per": "one-time",
+     "inr": 2000,
+     "quote": "Student Welfare fee- Rs 2,000/- (One time non-refundable)"
+    },
+    {
+     "label": "Caution money (refundable)",
+     "per": "one-time",
+     "inr": 5000,
+     "quote": "Institute Caution Money - Rs 5,000/- (one time and refundable)"
+    }
+   ],
+   "note": "Hostel is optional: from Rs 70,000 to Rs 1,25,000 a year by room type.",
+   "verified_on": "2026-12-15"
+  },
+  "saveetha-institute-of-medical-and-technical-sciences": {
+   "url": "https://www.saveetha.com/admission2",
+   "year": null,
+   "year_quote": null,
+   "rows": [
+    {
+     "label": "Tuition",
+     "per": "year",
+     "inr": 2500000,
+     "quote": "Bachelor of Surgery 5.5 years 2,00,000 25,00,000"
+    },
+    {
+     "label": "Lab fee",
+     "per": "year",
+     "inr": 200000,
+     "quote": "Bachelor of Surgery 5.5 years 2,00,000 25,00,000"
+    },
+    {
+     "label": "Admission charge",
+     "per": "one-time",
+     "inr": 50000,
+     "quote": "25,00,000 (50,000 admission charge(one time))"
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "datta-meghe-institute-of-higher-education-and-research-wardh": {
+   "url": "https://www.dmiher.edu.in/uploads/topics/admission-25/Fees%20Structure%20UG%202025-26%20MBBS%20Wardha.PDF",
+   "year": "2025-26",
+   "year_quote": "for the academic session 2025-26",
+   "ocr": {
+    "page": 1,
+    "dpi": [
+     300,
+     400
+    ],
+    "page_image_sha256": [
+     "e95688d7d888663983474835e77bbc95f5859cee6d0ef85652abd0b8f298ee75",
+     "53ea0a8fb24b920624e78bf986c50db2abfdc9728a8235aa8871395bc28e4469"
+    ]
+   },
+   "rows": [
+    {
+     "label": "Tuition",
+     "per": "year",
+     "inr": 2200000,
+     "quote": "Under Graduate 22,00,000 1,25,000 1,50,000",
+     "column": "Tuition Fees"
+    },
+    {
+     "label": "University fee",
+     "per": "year",
+     "inr": 125000,
+     "quote": "Under Graduate 22,00,000 1,25,000 1,50,000",
+     "column": "University"
+    },
+    {
+     "label": "Enrolment & eligibility",
+     "per": "one-time",
+     "inr": 150000,
+     "quote": "Under Graduate 22,00,000 1,25,000 1,50,000",
+     "column": "(One Time)"
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "vardhman-mahavir-medical-college-and-safdarjung-hospital-new": {
+   "url": "https://www.vmmc-sjh.mohfw.gov.in/sites/default/files/Fee%20payment%20instructions.pdf",
+   "year": "2023-24",
+   "year_quote": "Student 2023-24",
+   "ocr": {
+    "page": 1,
+    "dpi": [
+     300,
+     400
+    ],
+    "page_image_sha256": [
+     "bbe175a1ff51d5891f16cc5669f803c93814348171d93908def3b224b4e5184b",
+     "8c8cfae2609e40aa876668e3a1b15e157a1871368308076e716773459de74565"
+    ]
+   },
+   "rows": [
+    {
+     "label": "Tuition",
+     "per": "year",
+     "inr": 15000,
+     "quote": "Tuition Fee — Rs.15000/-",
+     "column": "Tuition Fee"
+    },
+    {
+     "label": "University dues",
+     "per": "year",
+     "inr": 25000,
+     "quote": "University Dues— Rs.25,000/-",
+     "column": "University Dues"
+    },
+    {
+     "label": "Student activity",
+     "per": "year",
+     "inr": 5000,
+     "quote": "Student Activity — Rs.5000/-",
+     "column": "Student Activity"
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "kasturba-medical-college-mangalore-mangaluru": {
+   "url": "https://www.manipal.edu/academics/programs/mbbs-kmc-mangalore",
+   "year": "2026 admissions",
+   "year_quote": "Total Program Fee (2026 admissions)",
+   "rows": [
+    {
+     "label": "Total programme fee",
+     "per": "program",
+     "inr": 7100500,
+     "quote": "General: INR 71,00,500"
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "aiims-patna": {
+   "url": "https://api.aiimspatna.edu.in/advertisement/MBBS%202025%20Guidelines%20for%20Reporting%20and%20Admission-13082025-edited2.pdf",
+   "year": "2025",
+   "year_quote": "MBBS 2025",
+   "rows": [
+    {
+     "label": "Admission fees",
+     "per": "one-time",
+     "inr": 5856,
+     "quote": "Admission Fees: ₹ 5,856"
+    },
+    {
+     "label": "Mess fees (first 2 months)",
+     "per": "one-time",
+     "inr": 8100,
+     "quote": "Mess Fees (for 2 months): ₹ 8,100"
+    }
+   ],
+   "verified_on": "2026-12-15"
+  },
+  "govt-medical-college-and-hospital-chandigarh": {
+   "url": "https://gmch.gov.in/sites/default/files/documents/Prospectus_final_08082026.pdf",
+   "year": "2026-27",
+   "year_quote": "NEET (UG) - 2026",
+   "rows": [
+    {
+     "label": "Tuition",
+     "per": "year",
+     "inr": 24979,
+     "quote": "tentative annual fee structure including admission fee & tuition fee for indian citizens in various categories will be as under: general category, obc (ncl) (ut/all india quota / pwbd rs. 24,979/-"
+    }
+   ],
+   "note": "Tentative; General / OBC (NCL); includes the admission fee.",
+   "verified_on": "2026-12-15"
+  },
+  "b-j-medical-college-ahmadabad": {
+   "url": "https://bjmcabd.edu.in/ug/fee-structure/",
+   "year": null,
+   "year_quote": null,
+   "rows": [
+    {
+     "label": "Tuition",
+     "per": "year",
+     "inr": 25000,
+     "quote": "annual tuition fee first year (phase i) ₹ 25,000"
+    }
+   ],
+   "note": "Government quota; third year (Phase III part I) ₹37,500.",
+   "verified_on": "2026-12-15"
+  }
+ },
+ "not_found": {
+  "dr-d-y-patil-vidyapeeth-pune": "official fee PDF refused (HTTP 403); never bypassed",
+  "king-george-s-medical-university-lucknow": "kgmu.org fee pages render 'Connection failed:' (their server); no UP brochure with fees found",
+  "aiims-rishikesh": "fee annexure is an image; tesseract reads its table differently at 300 and 400 dpi (labels garbled)",
+  "jipmer-puducherry": "jipmer.edu.in refused the TLS connection",
+  "institute-of-post-graduate-medical-education-and-research-ko": "WB 2025 bulletin has no fee table; IPGMER admission page 404",
+  "s-r-m-institute-of-science-and-technology-chennai-medical": "official page refers to MCC; no amount",
+  "sri-ramachandra-institute-of-higher-education-and-research-c": "rendered page shows only a selector, no amount",
+  "banaras-hindu-university-varanasi": "UG bulletin 2025 has no MBBS fee table",
+  "aiims-bhopal": "no official fee document found in 1 search",
+  "aiims-bhubaneswar-khordha": "no official fee document found in 1 search",
+  "aiims-jodhpur": "no official fee document found in 1 search",
+  "national-institute-of-mental-health-and-neuro-sciences-banga": "no MBBS course"
+ }
+}

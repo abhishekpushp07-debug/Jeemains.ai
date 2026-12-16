@@ -23,6 +23,7 @@ from features.store import store as store_mod
 from features.trophy import trophy as trophy_mod
 from features.rank import router as rank_mod
 from features.colleges.router import router as colleges_router  # Phase 31: Colleges pipeline (read API)
+from features.colleges import errorlog as college_errorlog, release as college_release  # Phase 43c: error log + release loader
 from features.stories.router import router as stories_router  # Phase 34: Stories content (read API)
 from features.health.router import router as health_router
 from features.home.router import router as home_router
@@ -43,6 +44,7 @@ async def lifespan(_: FastAPI):
     await daily_mod.ensure_indexes(get_db())
     await trophy_mod.ensure_indexes(get_db())
     cups_mod.start_loop()  # Knockout Cups move on and Cup Night is drawn with no app open
+    college_release.start()  # Phase 43c: apply the checked college release bundle once (background; skips if applied)
     yield
     close_client()
 
@@ -58,9 +60,18 @@ app = FastAPI(
 )
 
 app.add_middleware(GZipMiddleware, minimum_size=1024)
+college_errorlog.install(app)  # Phase 43c (REQ-1090): college-route errors to a rotated file, no personal data
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST", "PUT"], allow_headers=["*"], expose_headers=["ETag", "Retry-After"])
 
 app.include_router(health_router, prefix="/api")
+from features.fast_mode import router as fast_router  # noqa: E402  Phase 49: preview-only Expo Go Fast mode
+app.include_router(fast_router, prefix="/api")
+
+
+@app.get("/api/health/colleges", tags=["health"])
+async def colleges_health():
+    """Phase 43c: the mode this server decided (preview / production) and the college release loader's last result."""
+    return await college_release.status()
 
 
 @app.get("/api/health/content", tags=["health"])
@@ -84,5 +95,7 @@ app.include_router(squads_mod.router, prefix="/api")
 app.include_router(daily_mod.router, prefix="/api")
 app.include_router(store_mod.router, prefix="/api")
 app.include_router(rank_mod.router, prefix="/api")
+from features.rank.neet import router as neet_router  # noqa: E402  Phase 50: NEET Cut off / College world
+app.include_router(neet_router, prefix="/api")
 app.include_router(colleges_router, prefix="/api")
 app.include_router(stories_router, prefix="/api")

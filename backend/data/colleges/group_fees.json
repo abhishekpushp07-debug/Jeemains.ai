@@ -1,0 +1,16 @@
+{
+ "format": "group_fees.v1",
+ "rules": "backend/features/colleges/research/FEES.md + research/fees.py: an official document on an allowed domain, readable as text, the quote found in it, with its academic year. Checked on 2026-12-15.",
+ "groups": [
+  {"group": "IIT", "stream": "engineering", "types": ["IIT"], "label": "Same for all IITs", "status": "not usable",
+   "why": "No citable TEXT of an official group document could be read honestly: education.gov.in and pib.gov.in refuse our crawler (HTTP 403, not worked around); the MHRD letter F.No. 24-2/2016-TS.I (8 Apr 2016) is on iitk.ac.in only as a scan (no text layer) and on fees.iitm.ac.in as a garbled OCR layer ('Bs. 2 lakh il yegr'); the IIT Council minutes (iitsystem.ac.in, 50th / 52nd / 55th meetings) name the item but not the amount. JoSAA 2025 business rules: each institute sets its own fees.",
+   "tried": ["https://www.education.gov.in/en/revision-fees-iits", "https://iitk.ac.in/doaa/data/Revision_of_Tuition_Fee_for_IITs.pdf", "https://fees.iitm.ac.in/assets/circular/waiver_080402016.pdf",
+             "https://iitsystem.ac.in/sites/default/files/councilminutes/minutes/50/ad313e4b3.pdf", "https://www.iitsystem.ac.in/sites/default/files/councilminutes/minutes/52/Approved%20Minutes%2052nd%20Meeting%20of%20the%20IIT%20Council%20held%20on%2020.08.2018(3).pdf"]},
+  {"group": "NIT", "stream": "engineering", "types": ["NIT"], "label": "Same for all NITs", "status": "not usable",
+   "why": "education.gov.in ('Revision of fees in NITs') refuses our crawler (HTTP 403, not worked around); the NIT Council 9th meeting minutes (nitcouncil.org.in) do not state the UG tuition amount as text.",
+   "tried": ["https://www.education.gov.in/en/revision-fees-national-institutes-technology-nits", "https://www.nitcouncil.org.in/minutes/ncm_9.pdf"]},
+  {"group": "MCC central / deemed medical", "stream": "medical", "types": ["AIIMS", "JIPMER", "Central University", "ESIC", "AFMC", "Deemed"], "label": "MCC fee list", "status": "not usable",
+   "why": "MCC publishes no fee list: its 2025 UG counselling notices say the fee structure is given by each college and that MCC takes no responsibility for it (only MCC's own registration fee / security deposit, which are counselling fees, not college fees).",
+   "tried": ["https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2025/07/2025072143.pdf", "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2025/07/2025072268.pdf"]}
+ ]
+}

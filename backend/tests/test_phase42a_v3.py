@@ -110,7 +110,7 @@ def test_v3_imports_lazy_sections_light_cover_and_dedupes_pictures():
         doc = await college_doc(db, "test-v3")
         cv = cover(doc)
         size = len(gzip.compress(json.dumps(cv, ensure_ascii=False, separators=(",", ":")).encode()))
-        assert size <= 8192 and "sections" not in cv and all(s["lazy"] and s["tabs"] == (5 if s["key"] == "contact" else 6) for s in cv["stories"])
+        assert size <= 8192 and "sections" not in cv and all((s.get("lazy") or s is cv["stories"][0]) and s["tabs"] == (5 if s["key"] == "contact" else 6) for s in cv["stories"])  # Phase 49: the first section comes whole
         camp = next(s for s in doc["stories"] if s["key"] == "campus")
         assert all(t["pic"]["mid"].endswith("-mid.webp") and t["pic"]["credit"]["license"] for t in camp["data"]["tabs"])
         assert cv["stories"][4]["data"]["items"] and cv["stories"][7]["data"]["tuition_per_year_inr"] == 5_000_000  # quick facts for the cover / Compare

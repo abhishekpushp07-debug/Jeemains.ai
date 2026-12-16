@@ -1,0 +1,28 @@
+// Phase 51: what a cold college open waits for (4x CPU + Fast 3G): requests after the tap, with start/end ms.
+import { createRequire } from 'module';
+const require = createRequire('/usr/lib/node_modules/');
+const { chromium } = require('@playwright/test');
+const BASE = process.argv[2], ID = process.argv[3] || 'iit-delhi';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const page = await ctx.newPage();
+const cdp = await ctx.newCDPSession(page);
+await cdp.send('Network.enable');
+await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 562, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 });
+await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+await page.evaluate(() => { localStorage.setItem('witcards.guest_id', JSON.stringify('t51n-' + Date.now())); localStorage.setItem('witcards.exam', JSON.stringify('JEE')); });
+await page.goto(BASE + '/colleges', { waitUntil: 'domcontentloaded' });
+await page.getByTestId('colleges-screen').waitFor({ timeout: 120000 });
+await page.waitForTimeout(8000);
+const log = []; let t0 = 0;
+page.on('request', (r) => log.push({ u: r.url().replace(/^https?:\/\/[^/]+/, '').slice(0, 90), s: Date.now() - t0, r }));
+page.on('requestfinished', (r) => { const x = log.find((l) => l.r === r); if (x) x.e = Date.now() - t0; });
+t0 = Date.now();
+await page.evaluate((u) => { window.history.pushState({}, '', u); window.dispatchEvent(new PopStateEvent('popstate')); }, '/colleges/' + ID);
+await page.getByTestId('college-name').first().waitFor({ timeout: 60000 });
+const shown = Date.now() - t0;
+await page.waitForTimeout(1500);
+console.log('college-name at', shown);
+for (const l of log) console.log(String(l.s).padStart(5), String(l.e ?? '-').padStart(5), l.u);
+await browser.close();

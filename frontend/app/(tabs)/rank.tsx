@@ -25,8 +25,9 @@ import { recordScore, setDreamAccount, useDreams } from "@/src/jl/dream/store";
 import { DreamCheerHost } from "@/src/jl/dream/DreamCheer";
 import { useWho } from "@/src/duel/api";
 import { useRankDetails } from "@/src/rank/details";
-import { RuleTitle, Strip } from "@/src/jl/rank/controls";
-import { SoonBody } from "@/src/jl/rank/Soon";
+import { RuleTitle } from "@/src/jl/rank/controls";
+import { NeetCutoff, NeetWorld } from "@/src/jl/rank/Neet";
+import type { NeetFocus } from "@/src/jl/rank/neetApi";
 import { ProfileBar } from "@/src/jl/rank/ProfileBar";
 import { Handover, RankWorld } from "@/src/jl/rank/RankWorld";
 import type { XExam } from "@/src/jl/rank/xApi";
@@ -38,14 +39,21 @@ import { usePrefs } from "@/src/prefs/PrefsProvider";
 
 const LINK: Record<string, Tool> = { world: "rank", cutoff: "cutoff", target: "target", college: "college" }; // college: Phase 32 "Branch Dream Rank mein set karo"
 let lastTool: Tool = "rank"; // the open tool survives tab switches
+let lastNeet: Tool = "cutoff"; // Phase 50: NEET's open tool (Cut off or College world)
 
 export default function RankTab() {
   const insets = useSafeAreaInsets();
   const pad = useTabContentPad();
   const { exam } = usePrefs();
-  const { tool: link, exam: linkExam, at: linkAt, college: linkCollege } = useLocalSearchParams<{ tool?: string; exam?: string; at?: string; college?: string }>();
+  const { tool: link, exam: linkExam, at: linkAt, college: linkCollege, quota: linkQuota, category: linkCat } = useLocalSearchParams<{ tool?: string; exam?: string; at?: string; college?: string; quota?: string; category?: string }>();
   // Phase 39b: a College cover's Cut off / Branch Dream hands its college over (exam + that exam's Rank id)
   const focus = useMemo(() => (linkCollege ? { exam: linkExam ?? "jee", key: String(linkCollege), at: Number(linkAt) || Date.now() } : null), [linkCollege, linkExam, linkAt]);
+  // Phase 50: a medical college's closing-rank row hands its MCC institute, quota and category to NEET Cut off
+  const neetFocus = useMemo<NeetFocus | null>(() => (linkExam === "neet" && linkCollege ? { id: String(linkCollege), quota: String(linkQuota ?? ""), category: String(linkCat ?? "Open"), at: Number(linkAt) || Date.now() } : null),
+    [linkExam, linkCollege, linkQuota, linkCat, linkAt]);
+  const [neetTool, setNeetTool] = useState<Tool>(lastNeet);
+  useEffect(() => { if (neetFocus) { lastNeet = "cutoff"; setNeetTool("cutoff"); scroll.current?.scrollTo({ y: 0, animated: false }); } }, [neetFocus]);
+  useEffect(() => { if (linkExam === "neet" && link === "college") { lastNeet = "college"; setNeetTool("college"); } }, [linkExam, link, linkAt]); // a college's "Apna NEET rank daalo"
   const [tool, setTool] = useState<Tool>(lastTool);
   const [seen, setSeen] = useState<Tool[]>([lastTool]);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -89,13 +97,21 @@ export default function RankTab() {
         <View style={{ gap: 6 }}>
           <RuleTitle>Wit Cards · Rank</RuleTitle>
           <T testID="rank-title" style={styles.title}>Rank & college world</T>
-          {neet ? null : <T size={12.5} color={colors.muted}>JEE Main 2026 ka data · NTA ke 15,38,468 candidates</T>}
+          <T size={12.5} color={colors.muted}>{neet ? "NEET UG 2025 · MCC ke har round ki closing AIR" : "JEE Main 2026 ka data · NTA ke 15,38,468 candidates"}</T>
         </View>
-        {neet ? <AccentContext.Provider value={ACCENTS.rank}>
-          <Strip form title="NEET" testID="rank-neet-soon">
-            <SoonBody text="NEET Rank World jald aa raha hai — MCC aur har state ke saath" />
-          </Strip>
-        </AccentContext.Provider> : <>
+        {neet ? <>
+          {/* Phase 50 (REQ-1172): NEET Cut off and NEET College world, the same tiles, forms and cards as JEE */}
+          <View testID="rank-neet-grid">
+            <ToolGrid value={neetTool} onChange={t => { lastNeet = t; setNeetTool(t); }} saved={0} colleges={0} dreams={0} only={["cutoff", "college"]}
+              values={{ cutoff: "college se, har round", college: "rank se colleges" }} />
+          </View>
+          <View testID="rank-neet-cutoff" style={[styles.tool, neetTool !== "cutoff" && styles.hidden]}>
+            <AccentContext.Provider value={ACCENTS.cutoff}><NeetCutoff focus={neetFocus} /></AccentContext.Provider>
+          </View>
+          {neetTool === "college" ? <View testID="rank-neet-world" style={styles.tool}>
+            <AccentContext.Provider value={ACCENTS.college}><NeetWorld /></AccentContext.Provider>
+          </View> : null}
+        </> : <>
           <ProfileBar />
           <View testID="rank-grid" onLayout={e => { formTop.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height + space.lg; }}>
             <ToolGrid value={tool} onChange={tapTool} saved={saved.length} colleges={colleges.length} dreams={dreams.dreams.length} />
@@ -112,7 +128,7 @@ export default function RankTab() {
           }} />)}
         </>}
         <View testID="rank-footer" style={{ gap: 4 }}>
-          <T size={12} color={colors.muted}>2026 ke data par estimate. Asli cutoff har saal badalta hai.</T>
+          <T size={12} color={colors.muted}>{neet ? "MCC 2025 ke data par. Seats aur cutoff har saal badalte hain." : "2026 ke data par estimate. Asli cutoff har saal badalta hai."}</T>
           {neet ? null : <T size={11.5} color={colors.custom_dim}>Data: NTA JEE Main 2026 result (20 Apr 2026).</T>}
         </View>
       </ScrollView>

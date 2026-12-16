@@ -71,8 +71,11 @@ def test_plain_no_shared(s, q):
 def test_index_list_pos(s):
     d = s.get(f"{BASE}/index", params={"stream": "engineering"}, timeout=60).json()
     rows = d if isinstance(d, list) else d.get("colleges") or d.get("items") or d.get("rows")
-    assert len(rows) == 382
-    assert sum(1 for r in rows if "list_pos" in r) == 46
+    assert len(rows) == 424  # Phase 47: + 14 new (76-100); Phase 46: + 8 new (51-75); Phase 45 CTO: + Amity; Phase 43b: + VIT; Phase 44: + SRM, Anna, SOA, Amrita, Jamia (batch 1-25); Phase 45: + 13 new (batch 26-50)
+    # Phase 43a pocket a settled 24 of the 44 "needs match" entries with evidence: 46 + 24 = 70 matched list entries;
+    # Phase 43b (REQ-1073): + the imported "new" pilot VIT Vellore at its list position (16)
+    assert sum(1 for r in rows if "list_pos" in r) == 112  # Phase 47: + 14 (RGIPT, Vel Tech after CTO decisions); Phase 44: + 5, Phase 45: + 14, Phase 46: + 8 new batch colleges on the list
+    assert next(r for r in rows if r["id"] == "vellore-institute-of-technology-vellore")["list_pos"] == 16
 
 
 def test_search_iitb(s):

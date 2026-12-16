@@ -21,10 +21,10 @@ TITLES = {"campus": "Campus", "campus_life": "Campus Life", "hostel_life": "Host
           "clinical": "Clinical Exposure", "opportunities": "Opportunities", "updates": "Updates", "contact": "Contact"}
 PICTURE_LED = {"campus", "campus_life", "hostel_life", "about", "placements", "clinical", "opportunities"}
 PICS_NEED, PICS_MAX, BACKDROPS_MAX = 3, 6, 2  # picture-led: 3 needed (3–4 asked); data stories: 1–2 backdrops
-TYPES = {"engineering": ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS"],
-         "medical": ["AIIMS", "JIPMER", "Govt Medical", "Central University", "ESIC", "AFMC", "Deemed", "Private"]}
-RANKINGS = {"engineering": ["NIRF Engineering", "NIRF Overall", "QS World", "THE World", "India Today", "Outlook-ICARE"],
-            "medical": ["NIRF Medical", "NIRF Overall", "India Today Medical", "Outlook-ICARE", "The Week"]}
+TYPES = {"engineering": ["IIT", "NIT", "IIIT", "GFTI", "State Govt", "Private", "Deemed", "BITS", "Central University", "Institute of National Importance"],
+         "medical": ["AIIMS", "JIPMER", "Govt Medical", "Central University", "ESIC", "AFMC", "Deemed", "Private", "Institute of National Importance"]}
+RANKINGS = {"engineering": ["NIRF Engineering", "NIRF Overall", "QS World", "THE World", "India Today", "Outlook-ICARE", "NIRF Research", "NIRF University"],
+            "medical": ["NIRF Medical", "NIRF Overall", "India Today Medical", "Outlook-ICARE", "The Week", "NIRF Research", "NIRF University"]}  # Phase 43a: + NIRF Research / University
 NIRF = {"engineering": "NIRF Engineering", "medical": "NIRF Medical"}  # the index's "nirf" number
 RANKINGS_NEED = 3
 COUNSELLING = ["MCC", "State", "Deemed", "AIIMS", "JIPMER", "ESIC"]

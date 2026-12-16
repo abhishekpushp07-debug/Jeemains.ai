@@ -4,6 +4,8 @@ from the research toolkit, every value cited, every unknown left out (CLI only).
     python -m features.colleges.pocket engineering_top200 1 --dry      draft + check + a check-only import (writes nothing)
     python -m features.colleges.pocket medical_top200 1 --dry
     python -m features.colleges.pocket engineering_top200 7            ... + import into this preview + the QA sheet
+    python -m features.colleges.pocket engineering_top200 1-25 --dry   Phase 43a: a batch in the background, one at a time,
+        resumable (re-run = continue at the first unfinished), numbers-only report drafts/batch_<list>_<a>-<b>[_dry].json
 
 Steps (each one timed in the report):
  1. the list entry (data/colleges/lists/<list>.json) and, when matched, our base college (id, short name, type, rank ids);
@@ -25,6 +27,7 @@ cache). The type is taken from our base list, or from the official name for IIT 
 ESIC only; any other new college's type is left empty, so its head fails the check until a human gives it."""
 import asyncio
 import json
+import os
 import re
 import subprocess
 import sys
@@ -33,7 +36,7 @@ from pathlib import Path
 
 from features.colleges import lists as L
 from features.colleges import v2, v3
-from features.colleges.research import commons, mcc, net, nirf, rankdata, wikidata
+from features.colleges.research import commons, mcc, net, nirf, rankdata, vision, wikidata
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "colleges"
 DRAFTS = DATA / "drafts"
@@ -48,6 +51,7 @@ CAT_ORDER = ["OPEN", "GEN", "EWS", "OBC", "SC", "ST"]
 PHOTOS = 4  # campus photo tabs a draft takes from the Commons candidates
 AI_CAP_USD = 0.50  # owner decision: AI only as a last resort, at most $0.50 a college (the pocket uses none today)
 LEDGER = "cost_ledger.jsonl"
+VISION = True  # Phase 48 (CTO): every photo that passes the code rules gets the vision check (tests turn it off)
 
 
 def caption(title: str, fallback: str) -> str:
@@ -126,6 +130,8 @@ def _mcc_rows(e: dict, stream: str) -> dict:
         hits = [k for k in by if k == L._mcc_name(e["mcc_institute"])]
     else:
         hits = [k for k in by if L.same(e, {"name": k[0], "city": k[1]})]
+        if not hits and (p := plain_name(_title(e["name"]), _title(e["city"]))):  # Phase 43a: the name as MCC writes it
+            hits = [k for k in by if L.same({**e, "name": p}, {"name": k[0], "city": k[1]})]
     if len(hits) != 1:
         return {"status": "needs match" if hits else "not in MCC round 1", "candidates": [", ".join(h) for h in hits[:5]], "source": L.MCC_R1, "fetched_on": r1.get("fetched_on")}
     return {"status": "ok", "institute": ", ".join(hits[0]), "raw": by[hits[0]][0]["institute"], "rows": by[hits[0]], "source": L.MCC_R1,
@@ -147,15 +153,59 @@ async def research(e: dict, base: dict | None, stream: str, timings: dict) -> di
         got["mcc"] = _mcc_rows(e, stream)
     timings["rank_or_mcc"] = round(time.time() - t, 1)
     t = time.time()
+    got["history"] = nirf.history(stream, e["name"], e["city"], e.get("nirf_id"))  # Phase 43a: 2023-2025, every category
+    timings["nirf_history"] = round(time.time() - t, 1)
+    t = time.time()
     got["wikidata"] = find_wikidata(e, got.get("mcc"))
     timings["wikidata"] = round(time.time() - t, 1)
     t = time.time()
+    if got["wikidata"].get("status") == "ok":  # Phase 43a: founder, motto, area, students, description, alumni, fests / clubs
+        try:
+            got["extras"] = wikidata.extras(got["wikidata"]["wikidata"].rsplit("/", 1)[1])
+        except Exception as x:  # an API hiccup leaves the extras out (reported), never a guess
+            got["extras"] = {"problem": f"{type(x).__name__}: {str(x)[:120]}"}
+    timings["wikidata_extras"] = round(time.time() - t, 1)
+    t = time.time()
+    who = {"name": e["name"], "short": e.get("short") or (base or {}).get("short") or short_of(e["name"]) or plain_name(_title(e["name"]), _title(e["city"])) or e["name"], "city": _title(e["city"])}
+    if got["wikidata"].get("status") == "ok":  # Phase 47 (CTO): Wikidata P18 (trusted candidate) + P373 (own category first)
+        try:
+            who.update({k: v for k, v in wikidata.media(got["wikidata"]["wikidata"].rsplit("/", 1)[1]).items() if v})
+        except Exception:  # an API hiccup: the plain search still runs
+            pass
     try:
-        got["commons"] = commons.candidates({"name": e["name"], "short": (base or {}).get("short") or short_of(e["name"]) or e["name"], "city": _title(e["city"])}, 12)
-    except Exception as x:  # a Commons outage must not stop the draft: the photos are a human pick anyway
+        got["commons"] = commons.candidates(who, 30)
+    except Exception as x:  # a Commons outage must not stop the draft
         got["commons"] = {"candidates": [], "problem": f"{type(x).__name__}: {str(x)[:120]}"}
+    used = await _live_files(base["id"]) if base else set()  # Phase 43b (JRN-588): a file already live in another section is not picked again
+    got["photos"] = commons.pick([c for c in got["commons"].get("candidates", []) if c["file_page"] not in used], {**who, "id": e.get("id") or e["name"]}, PHOTOS, _cities(), vision=VISION)  # the variety picker (+ Phase 48 vision check)
     timings["commons"] = round(time.time() - t, 1)
     return got
+
+
+async def _live_files(cid: str) -> set:
+    """The Commons file pages a college already shows live outside its Campus story (v1 slots + other stories)."""
+    from core.db import get_db
+    db = get_db()
+    out = {r.get("source_page") async for r in db["college_images"].find({"college_id": cid, "live": True, "slot": {"$ne": "campus"}}, {"_id": 0, "source_page": 1})}
+    out |= {r.get("source_page") async for r in db["college_story_images"].find({"college_id": cid, "live": True, "story": {"$ne": "campus"}}, {"_id": 0, "source_page": 1})}
+    return {x for x in out if x}
+
+
+def plain_name(name: str, city: str = "") -> str | None:
+    """Phase 43a: the college's own name without an attached-hospital tail or a trailing ", <City>" ("Madras Medical
+    College & Government General Hospital, Chennai" -> "Madras Medical College"), as other official lists write it."""
+    n = re.sub(r",\s*" + re.escape(city) + r"\s*$", "", name, flags=re.I) if city else name
+    n = re.sub(r"\s*(&|\band\b)\s+(Government\s+|Govt\.?\s+)?(General\s+)?Hospitals?\b.*$", "", n, flags=re.I).strip(" ,")
+    return n if n and n != name else None
+
+
+def _cities() -> set:
+    """Every city word of the two 200-lists (a photo whose title names another of them shows another campus)."""
+    out = set()
+    for f in L.OUT.glob("*_top200.json"):
+        for c in json.loads(f.read_text())["colleges"]:
+            out |= set(re.findall(r"[a-z]{5,}", (c.get("city") or "").lower()))
+    return out
 
 
 def find_wikidata(e: dict, m: dict | None) -> dict:
@@ -169,9 +219,23 @@ def find_wikidata(e: dict, m: dict | None) -> dict:
         tries.append(f"{name}, {city}")
     if m and m.get("status") == "ok":
         tries.append(L._mcc_name(m["institute"])[0])
+    if (p := plain_name(name, city)):
+        tries.append(p)
+    if "," in name and wikidata.same_place(name.rsplit(",", 1)[1].strip(), city):  # Phase 47: "Jain University,Bangalore" in Bengaluru
+        tries.append(name.rsplit(",", 1)[0].strip())
+    # Phase 53: the same name as the other official sources spell it: "&" = "and", "Govt." = "Government", the NMC seat-matrix name
+    esic = re.sub(r"^Employees'? State Insurance Corp(or)?ation\b|^ESIC\b", "ESIC", name, flags=re.I)  # Phase 54: Wikidata says "ESIC Medical College, Faridabad"
+    for v in (name.replace("&", "and"), re.sub(r"\bGovt\b\.?", "Government", name, flags=re.I), re.sub(r"\s+(and|&)\s+Hospital\b", "", esic, flags=re.I)):
+        if v != name:
+            tries += [v, f"{v}, {city}"]
+    from features.colleges.research import official
+    q = ((official._load(official.TYPES).get("colleges") or {}).get(e.get("id") or "") or {}).get("quote") or ""
+    if (mm := re.match(r"^(?:[A-Za-z &]+ )?[A-Z]{2}/\d{3}/[GP]/\d (.+?) (Government|Private|Society|Trust)$", q)):
+        tries += [mm.group(1), re.sub(r",[^,]+$", "", mm.group(1))]
     first = None
+    site = official.site_for(e.get("id"))  # Phase 43b: the official list's website, when Wikidata's place is not the city
     for q in dict.fromkeys(tries):
-        w = wikidata.find(q, city)
+        w = wikidata.find(q, city, site)
         if w.get("status") == "ok":
             return {**w, "tried": list(dict.fromkeys(tries))}
         first = first if first and first.get("status") == "needs match" else w
@@ -207,7 +271,7 @@ def draft(e: dict, base: dict | None, stream: str, got: dict) -> tuple:
         state = re.sub(r"\s*\(NCT\)$", "", m.group(1).strip()) if m else ""
     typ, typ_from = type_of(e["name"], base)
     head = {"format": v3.FORMAT, "stream": stream, "name": (base or {}).get("name") or _title(e["name"]),
-            **({"short_name": s} if (s := (base or {}).get("short") or short_of(e["name"])) else {}),
+            **({"short_name": s} if (s := e.get("short") or (base or {}).get("short") or short_of(e["name"])) else {}),
             "city": (base or {}).get("city") or _title(e["city"]), "state": (base or {}).get("state") or state, "type": typ, "updated": today}
     if not typ:
         unknown.append("type: not in our base list and not given by the official name: a human picks it")
@@ -236,6 +300,11 @@ def draft(e: dict, base: dict | None, stream: str, got: dict) -> tuple:
             facts.append({"label": lab, "value": phd[k]["value"]})
             fsrc.append(phd[k]["source"])
             notes.append(phd[k].get("year"))
+    if stream == "medical":  # Phase 52: a fact too long for its tile is left out (noted), instead of holding the whole About
+        unknown += [f"about.{f['label']}: {len(str(f['value']))} letters, over the 24 a tile holds" for f in facts if len(str(f["value"])) > 24]
+        keep = [len(str(f["value"])) <= 24 for f in facts]
+        facts = [f for f, k in zip(facts, keep) if k]
+        fsrc = [x for x, k in zip(fsrc, keep) if k] if len(fsrc) == len(keep) else fsrc
     if facts:
         yr = next((y for y in notes if y), None)
         secs["about"] = [{"kind": "tiles", "title": "At a glance", "facts": facts, **({"note": f"Ph.D.: NIRF {nirf.YEAR} data sheet, {yr}"} if yr else {}),
@@ -347,10 +416,14 @@ def audit(doc: dict) -> dict:
     return {"tabs": len(tabs), "values": sum(values(t) for t in tabs), "without_source": len(bad), "where": bad}
 
 
-async def _import(text: str, file: str, dry: bool) -> dict:
+HELD_OFFICIAL = Path(__file__).resolve().parents[2] / "data" / "colleges" / "held_official.json"  # Phase 45: "no longer admits" (official)
+REPLACE: set = set()  # Phase 43b: `--replace=campus` - sections the builder deliberately replaces (a wrong / duplicate photo), never-downgrade aside
+
+
+async def _import(text: str, file: str, dry: bool, replace: set = frozenset()) -> dict:
     from core.db import get_db
     from features.colleges import importer
-    return await importer.import_text(get_db(), text, file, dry=dry)
+    return await importer.import_text(get_db(), text, file, dry=dry, keep_richer=True, replace=set(replace))  # Phase 43a: never downgrade a live section
 
 
 async def run(list_name: str, n: int, dry: bool = True, qa: bool = True) -> dict:
@@ -360,7 +433,8 @@ async def run(list_name: str, n: int, dry: bool = True, qa: bool = True) -> dict
     base = await _base(e.get("id") if e.get("match") == "matched" else None)
     got = await research(e, base, stream, timings)
     t = time.time()
-    doc, filled, unknown, problems, typ_from = draft(e, base, stream, got)
+    from features.colleges import engine  # Phase 43a: the free-facts engine's templates (draft() above is the 42c runner's)
+    doc, filled, unknown, problems, typ_from = engine.draft(e, base, stream, got)
     timings["draft"] = round(time.time() - t, 1)
     t = time.time()
     chk = v3.check_v3(doc)
@@ -371,7 +445,14 @@ async def run(list_name: str, n: int, dry: bool = True, qa: bool = True) -> dict
     text = json.dumps(doc, indent=1, ensure_ascii=False)
     path.write_text(text + "\n")
     t = time.time()
-    imp = await _import(text, path.name, dry or e.get("match") == "needs match")
+    closed = (json.loads(HELD_OFFICIAL.read_text()).get("colleges") or {}).get(e.get("id") or "") if HELD_OFFICIAL.exists() else None
+    closed = None if closed and closed.get("kind") == "lifted" else closed  # Phase 54: a hold lifted by the held sweep (reason kept in the file)
+    hold = (closed["reason"] if closed and closed.get("kind") == "owner_hold"  # Phase 47 (CTO): an owner's standing hold ("too thin ...")
+            else f"no longer admits students (official site {closed['source_host']}): {closed['quote'][:120]}" if closed  # Phase 45 (CTO): a standing held reason
+            else "the list says 'needs match': not imported (dry or not) until the match is settled with evidence" if e.get("match") == "needs match"
+            else "type unknown: no official or structured source gives the type (REQ-1052); not imported" if not doc.get("type") else None)
+    imp = {"colleges": [{"action": "refused", "errors": [hold], "stories": {}}]} if hold else await _import(
+        text, path.name, dry, REPLACE - ({"campus"} if got["commons"].get("problem") or (got.get("photos") or {}).get("skipped", {}).get("vision_unchecked") or not (got["commons"].get("candidates") or any((got["commons"].get("dropped_by_research_rules") or {}).values())) else set()))  # held: never called. Phase 44: a Commons outage / an empty answer (nothing fetched) never replaces / withdraws the live photos
     timings["import"] = round(time.time() - t, 1)
     item = (imp.get("colleges") or [{}])[0]
     rep = {"list": e["list"], "pos": n, "entry": {k: e[k] for k in ("name", "city", "state", "rule", "match", "id", "sources") if k in e},
@@ -381,9 +462,14 @@ async def run(list_name: str, n: int, dry: bool = True, qa: bool = True) -> dict
            "filled": filled, "unknown": unknown, "problems": problems + [f"nirf: {p}" for p in got["nirf"].get("problems", []) if isinstance(p, str)],
            "wikidata": {k: got["wikidata"].get(k) for k in ("status", "wikidata", "picked", "candidates", "note") if got["wikidata"].get(k)},
            "photo_candidates": [{k: c[k] for k in ("file_page", "license", "author", "width")} for c in got["commons"].get("candidates", [])],
-           "q405": audit(doc), "timings_s": timings, "ai": {"calls": 0, "usd": 0.0, "cap_usd": AI_CAP_USD, "note": "no AI: every value is from the toolkit"}}
-    if e.get("match") == "needs match":  # never merged, never a second copy: a human settles the match in the list first
-        rep["hold"] = "the list says 'needs match': not imported (dry or not) until a human picks the base college or 'new'"
+           "commons_problem": got["commons"].get("problem"), "photo_dropped": got["commons"].get("dropped_by_research_rules"),
+           "q405": audit(doc), "type": doc.get("type"), "timings_s": timings, "ai": {**vision.spent(e.get("id") or e["name"]), "cap_usd": AI_CAP_USD, "vision_cap_usd": vision.CAP_USD, "note": "Phase 48: the only AI use is the photo vision check (yes / no); every value is from the toolkit"}}
+    if hold:  # never merged, never a second copy, never a guessed type (REQ-1052, 1056)
+        rep["hold"] = hold
+    rep["sections_with_facts"] = engine.fact_sections(doc)
+    rep["photos"] = [{"file_page": c["file_page"], "sub_place": c["sub_place"], "found_in": c.get("found_in"), "license": c["license"], "author": c.get("author", "")[:80]}
+                     for c in got.get("photos", {}).get("picked", [])]
+    rep["photo_skipped"] = got.get("photos", {}).get("skipped")
     if not dry and qa and item.get("action") in ("matched", "created"):
         t = time.time()
         if QA_PY.exists():
@@ -396,15 +482,90 @@ async def run(list_name: str, n: int, dry: bool = True, qa: bool = True) -> dict
     timings["total"] = round(time.time() - t0, 1)
     (DRAFTS / f"{e['list']}_{n}_{cid}_report.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
     with open(DRAFTS / LEDGER, "a") as f:  # the cost ledger: one line a run (AI calls and dollars; 0 while no AI is used)
-        f.write(json.dumps({"at": net.today(), "list": e["list"], "pos": n, "college": cid, "dry": dry, "ai_calls": 0, "usd": 0.0, "cap_usd": AI_CAP_USD}) + "\n")
+        f.write(json.dumps({"at": net.today(), "list": e["list"], "pos": n, "college": cid, "dry": dry, "ai_calls": rep["ai"]["calls"], "usd": rep["ai"]["usd"], "cap_usd": AI_CAP_USD}) + "\n")
     return rep
+
+
+# ---------- Phase 43a pocket i (REQ-1059..1063): batch mode ----------
+def _state_path(list_name: str, a: int, b: int, dry: bool) -> Path:
+    name = list_name if list_name.endswith("_top200") else f"{list_name}_top200"
+    return DRAFTS / f"batch_{name}_{a}-{b}{'_dry' if dry else ''}.json"
+
+
+def _alive(pid) -> bool:
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except (OSError, TypeError, ValueError):
+        return False
+
+
+def row_of(rep: dict, secs: float) -> dict:
+    """One college's numbers-only batch row."""
+    st = rep["import"].get("stories") or {}
+    errs = rep["import"].get("errors") or ([] if rep.get("hold") or rep.get("dry") or rep["import"].get("action") != "skipped" else ["import skipped"])
+    return {"pos": rep["pos"], "college": rep["college_id"], "status": "held" if rep.get("hold") else ("failed" if errs else "done"),  # Phase 45: truthful
+            "errors": errs,
+            "sections_live": 0 if rep.get("hold") else sum(v in ("ok (check only)", "published", "unchanged") for v in st.values()),
+            "sections_kept": sum(v == "kept" for v in st.values()), "sections_with_facts": len(rep.get("sections_with_facts", [])),
+            "tabs": rep["q405"]["tabs"], "sourced_facts": rep["q405"]["values"] - rep["q405"]["without_source"], "without_source": rep["q405"]["without_source"],
+            "photos": len(rep.get("photos", [])), "held": rep.get("hold"), "reason": rep.get("hold"), "ai_calls": rep["ai"]["calls"], "usd": rep["ai"]["usd"], "seconds": round(secs, 1)}
+
+
+async def batch(list_name: str, a: int, b: int, dry: bool) -> dict:
+    """Every college a..b, one at a time; resumable (a re-run starts at the first position not in the state file); a
+    failing or held college is recorded with its reason and the batch goes on. The state file is the numbers-only report."""
+    DRAFTS.mkdir(parents=True, exist_ok=True)
+    path = _state_path(list_name, a, b, dry)
+    st = json.loads(path.read_text()) if path.exists() else {"list": list_name, "range": [a, b], "dry": dry, "started": time.strftime("%Y-%m-%d %H:%M:%S"), "rows": []}
+    if st.get("pid") and st["pid"] != os.getpid() and _alive(st["pid"]) and not st.get("finished"):
+        raise SystemExit(f"batch already running (pid {st['pid']}): {path}")
+    st.update(pid=os.getpid(), finished=None, resumed_at=st.get("resumed_at", []) + ([len(st["rows"]) + a] if st["rows"] else []))
+    path.write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")  # the pid at once: a second runner is refused
+    seen = {r["pos"] for r in st["rows"]}
+    for n in range(a, b + 1):
+        if n in seen:
+            continue
+        t = time.time()
+        try:
+            rep = await run(list_name, n, dry=dry, qa=not dry)
+            row = row_of(rep, time.time() - t)
+        except (Exception, SystemExit) as x:  # one college's failure never stops the batch
+            why = f"{type(x).__name__}: {str(x)[:160]}"
+            row = {"pos": n, "college": None, "status": "failed", "held": why, "reason": why, "ai_calls": 0, "usd": 0.0, "seconds": round(time.time() - t, 1)}
+        st["rows"].append(row)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
+        tmp.replace(path)  # written after every college: a stop loses at most the college in progress
+    rows = st["rows"]
+    st["totals"] = {"colleges": len(rows), "done": sum(r["status"] == "done" for r in rows), "held": sum(r["status"] == "held" for r in rows),
+                    "failed": sum(r["status"] == "failed" for r in rows), "ai_calls": sum(r["ai_calls"] for r in rows), "usd": round(sum(r["usd"] for r in rows), 2),
+                    "seconds": round(sum(r["seconds"] for r in rows), 1), "max_usd_per_college": max((r["usd"] for r in rows), default=0.0)}
+    st["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    path.write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
+    return st
 
 
 def main(argv: list) -> int:
     args = [a for a in argv if not a.startswith("--")]
+    rng = re.fullmatch(r"(\d+)-(\d+)", args[1]) if len(args) == 2 else None
+    if rng:
+        a, b, dry = int(rng.group(1)), int(rng.group(2)), "--dry" in argv
+        if "--fg" in argv:  # the background child (or a foreground run)
+            st = asyncio.run(batch(args[0], a, b, dry))
+            print(json.dumps(st["totals"]))
+            return 0
+        path = _state_path(args[0], a, b, dry)
+        DRAFTS.mkdir(parents=True, exist_ok=True)
+        log = open(path.with_suffix(".log"), "a")
+        p = subprocess.Popen([sys.executable, "-m", "features.colleges.pocket", *argv, "--fg"], cwd=Path(__file__).resolve().parents[2],
+                             stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        print(f"batch started in the background: pid {p.pid}; report {path}; log {path.with_suffix('.log')}")
+        return 0
     if len(args) != 2 or not args[1].isdigit() or "-h" in argv or "--help" in argv:
         print(__doc__)
         return 0 if "-h" in argv or "--help" in argv else 2
+    REPLACE.update(k for a in argv if a.startswith("--replace=") for k in a.split("=", 1)[1].split(",") if k)
     rep = asyncio.run(run(args[0], int(args[1]), dry="--dry" in argv, qa="--no-qa" not in argv))
     print(f"{rep['list']} #{rep['pos']}: {rep['entry']['name']} -> {rep['college_id']} ({'DRY: nothing written' if rep['dry'] else 'imported into this preview'})")
     print(f"  check: head {'OK' if not rep['check']['head_errors'] else rep['check']['head_errors']}; sections " +

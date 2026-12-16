@@ -14,6 +14,7 @@ from urllib.parse import unquote
 
 from PIL import Image
 
+from features.colleges import storage
 from features.colleges.v2 import COMMONS, FREE_DECLARED, PICS_NEED, PICTURE_LED
 
 STORY_IMAGES = "college_story_images"
@@ -88,7 +89,9 @@ async def process(db, cid: str, key: str, entries: list, resolve: Optional[Calla
                 continue
             try:
                 made = pp.make(got["bytes"])
-                same = await db[STORY_IMAGES].find_one({"sha": made["sha"]}, {"_id": 0, "key_full": 1, "key_thumb": 1, "key_mid": 1, "bytes_full": 1, "bytes_thumb": 1,
+                # the same bytes already stored for THIS college are reused; another college's copy never is (Phase 43b:
+                # a pilot photo must not live in a TEST college's folder that 43c's fixture removal may clean up)
+                same = await db[STORY_IMAGES].find_one({"sha": made["sha"], "college_id": cid, "key_full": {"$regex": f"^{re.escape(storage.PREFIX + cid)}/"}}, {"_id": 0, "key_full": 1, "key_thumb": 1, "key_mid": 1, "bytes_full": 1, "bytes_thumb": 1,
                                                                              "bytes_mid": 1, "width": 1, "height": 1, "preview": 1, "sha": 1})
                 stored = same if same and same.get("key_mid") else pp._store(f"{cid}/story-{key}", made)
             except Exception as ex:

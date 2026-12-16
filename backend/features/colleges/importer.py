@@ -22,6 +22,7 @@ a roll-back that keeps every version:
 
     cd /app/backend && python -m features.colleges.importer --rollback COLLEGE_ID              # each section one version back
     cd /app/backend && python -m features.colleges.importer --rollback COLLEGE_ID --to 3       # each section to its version 3
+    cd /app/backend && python -m features.colleges.importer --rollback COLLEGE_ID --story campus   # (43b) that one section only
     cd /app/backend && python -m features.colleges.importer --versions COLLEGE_ID              # list the versions"""
 import asyncio
 import datetime as dt
@@ -77,7 +78,7 @@ async def _match(db, head: dict, matcher: "Matcher" = None):
 
 
 async def _create(db, head: dict, file: str) -> dict:
-    base = slug(head["short"]) or slug(head["name"])
+    base = head.get("id") or slug(head["short"]) or slug(head["name"])  # Phase 43a: the list's own id when the file gives one
     sid, n = base, 2
     while await db[COLLEGES].find_one({"id": sid}, {"_id": 1}):
         sid, n = f"{base}-{n}", n + 1
@@ -101,7 +102,7 @@ async def publish(db, cid: str, name: str, data: dict, file: str, now: str, coll
 
 
 async def import_text(db, text: str, file: str, dry: bool = False, pictures: bool = True, resolve=None, matcher: Matcher = None,
-                      log: bool = True) -> dict:
+                      log: bool = True, keep_richer: bool = False, replace: set = frozenset()) -> dict:
     """One owner file -> a report: {"file", "problems", "colleges": [{name, college_id, action, errors, sections: {name: status}}]}.
     college.v2 entries report "stories" instead of "sections" (see _import_v2)."""
     now = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -113,7 +114,7 @@ async def import_text(db, text: str, file: str, dry: bool = False, pictures: boo
             rep["colleges"].append(await _import_v2(db, c, file, now, dry, pictures, resolve, matcher))
             continue
         if c.get("format") == v3.FORMAT:
-            rep["colleges"].append(await _import_v3(db, c, file, now, dry, pictures, resolve, matcher))
+            rep["colleges"].append(await _import_v3(db, c, file, now, dry, pictures, resolve, matcher, keep_richer, replace))
             continue
         res = check_college(c)
         item = {"name": c.get("name") if isinstance(c.get("name"), str) else "?", "college_id": None, "action": None, "errors": list(res["errors"]), "sections": {}}
@@ -221,10 +222,11 @@ async def _head(db, head: dict, file: str, dry: bool, matcher: Matcher, item: di
     if not dry and not doc:
         doc = await _create(db, head, file)
         matcher.add(doc)
-    return doc["id"] if doc else slug(head["short"])
+    return doc["id"] if doc else head.get("id") or slug(head["short"])
 
 
-async def _import_v3(db, c: dict, file: str, now: str, dry: bool, pictures: bool, resolve, matcher: Matcher) -> dict:
+async def _import_v3(db, c: dict, file: str, now: str, dry: bool, pictures: bool, resolve, matcher: Matcher, keep_richer: bool = False,
+                     replace: set = frozenset()) -> dict:
     """One college.v3 college. Each section's photo / band tabs bring one picture each (the v2 pictures pipeline); a tab
     whose picture is dropped (licence / fetch) is left out and reported; a section with no tab left stays "coming soon"."""
     res = v3.check_v3(c)
@@ -237,9 +239,16 @@ async def _import_v3(db, c: dict, file: str, now: str, dry: bool, pictures: bool
     cid = item["college_id"] = await _head(db, head, file, dry, matcher, item)
     if not cid:
         return item
+    live = {}
+    if keep_richer and item.get("action") == "matched":  # Phase 43a (REQ-1055): what this college shows today, section by section
+        from features.colleges.router import college_doc
+        live = {s["key"]: v3.sourced_facts(s.get("data")) for s in (await college_doc(db, cid))["stories"] if s.get("status") == "published"}
     for key, r in res["sections"].items():
         if not r["ok"]:
             item["stories"][key] = {"status": "coming soon", "reason": r["reason"]}
+            continue
+        if key in live and key not in replace and v3.sourced_facts(r["data"]) < live[key]:  # never downgrade: the earlier section stays live
+            item["stories"][key] = {"status": "kept", "reason": f"never downgrade: the live section has {live[key]} sourced facts, the new draft {v3.sourced_facts(r['data'])}"}
             continue
         data, out = r["data"], {}
         asked = [{**t["picture"], "caption": t.get("caption") or t.get("title")} for t in data["tabs"] if "picture" in t]
@@ -257,6 +266,11 @@ async def _import_v3(db, c: dict, file: str, now: str, dry: bool, pictures: bool
         else:
             out["status"] = "ok (check only)" if dry else await publish(db, cid, key, data, file, now, STORIES_COLL, "story")
         item["stories"][key] = out
+    for key in sorted(set(replace) & set(live) - set(res["sections"])):  # Phase 44: a replaced section the new draft no longer has
+        if not dry:  # (no photo passes the tightened picker): not live any more, the honest fallback shows; every version is kept
+            await db[STORIES_COLL].update_many({"college_id": cid, "story": key}, {"$set": {"live": False}})
+            await db[sp.STORY_IMAGES].update_many({"college_id": cid, "story": key}, {"$set": {"live": False}})
+        item["stories"][key] = {"status": "withdrawn", "reason": "replaced: the new draft has no such section; every version kept"}
     return item
 
 
@@ -268,13 +282,20 @@ async def versions(db, cid: str) -> dict:
     return out
 
 
-async def rollback(db, cid: str, to: int | None = None) -> dict:
+async def rollback(db, cid: str, to: int | None = None, only: str | None = None) -> dict:
     """REQ-1014: each story of the college goes live at `to` (or one version back); nothing is deleted. The story's pictures
     go back to the set that was live with that version (the newest set fetched at or before it)."""
     rep = {}
     for key, vs in (await versions(db, cid)).items():
+        if only and key != only:  # Phase 43b: --story KEY rolls back that one section
+            continue
         live = next((v for v, _, l in vs if l), None)
         want = to if to is not None else (live - 1 if live else None)
+        if want == 0 and live:  # Phase 43a: --to 0 = before any import: the earlier content (v1 sections) shows again; nothing is deleted
+            await db[STORIES_COLL].update_many({"college_id": cid, "story": key}, {"$set": {"live": False}})
+            await db[sp.STORY_IMAGES].update_many({"college_id": cid, "story": key}, {"$set": {"live": False}})
+            rep[key] = f"v{live} -> v0 (the earlier content)"
+            continue
         target = next(((v, at) for v, at, _ in vs if v == want), None)
         if not target or want == live:
             rep[key] = f"v{live} (no change)" if live else "no live version"
@@ -351,7 +372,7 @@ def words(rep: dict) -> str:
             continue
         for name, s in c["sections"].items():
             mark = "✓" if s["status"] in ("published", "unchanged", "ok (check only)") else "…"
-            say = {"published": "live ho gaya", "unchanged": "pehle jaisa hi, kuch nahi badla", "ok (check only)": "theek hai", "coming soon": "coming soon rahega"}[s["status"]]
+            say = {"kept": "pehle wala live rahega (never downgrade)", "published": "live ho gaya", "unchanged": "pehle jaisa hi, kuch nahi badla", "ok (check only)": "theek hai", "coming soon": "coming soon rahega"}[s["status"]]
             out.append(f"    {mark} {name}: {say}" + (f": {s['reason']}" if s.get("reason") else "") + (f" ({s['note']})" if s.get("note") else ""))
     every = [s for c in rep["colleges"] for s in (c.get("sections") or c.get("stories") or {}).values()]
     ok = sum(1 for s in every if s["status"] in ("published", "unchanged", "ok (check only)"))
@@ -360,7 +381,7 @@ def words(rep: dict) -> str:
     return "\n".join(out)
 
 
-SAY = {"published": "live ho gayi", "unchanged": "pehle jaisi hi, kuch nahi badla", "ok (check only)": "theek hai", "coming soon": "coming soon rahegi (hold)",
+SAY = {"kept": "pehle wali live rahegi (never downgrade)", "published": "live ho gayi", "unchanged": "pehle jaisi hi, kuch nahi badla", "ok (check only)": "theek hai", "coming soon": "coming soon rahegi (hold)",
        "skipped": "nahi dikhegi"}
 
 
@@ -391,7 +412,7 @@ def batch_words(rep: dict) -> str:
 async def main(argv: list) -> int:
     from core.db import get_db
     dry, pics = "--check" in argv, "--no-pictures" not in argv
-    files = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--rollback", "--versions", "--to"))]
+    files = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in ("--rollback", "--versions", "--to", "--story"))]
     if not files and "--rollback" not in argv and "--versions" not in argv:
         print(__doc__)
         return 2
@@ -404,7 +425,7 @@ async def main(argv: list) -> int:
                 print(f"{k}: " + ", ".join(f"v{v}{' (live)' if l else ''} {at[:10]}" for v, at, l in vs))
             return 0
         to = int(argv[argv.index("--to") + 1]) if "--to" in argv else None
-        rep = await rollback(db, cid, to)
+        rep = await rollback(db, cid, to, argv[argv.index("--story") + 1] if "--story" in argv else None)
         for k, v in rep.items():
             print(f"{k}: {v}")
         return 0 if rep else 1

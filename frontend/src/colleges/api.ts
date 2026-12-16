@@ -13,8 +13,8 @@ export const BASE = process.env.EXPO_PUBLIC_BACKEND_URL;
 export const img = (path?: string | null) => (path ? `${BASE}${path}` : undefined);
 
 export type Credit = { title: string; author: string; license: string; license_url: string | null; source_page: string | null };
-export type Picture = { kind: "real" | "representative" | "drawing"; thumb: string; full: string; mid?: string; preview?: string; fill?: boolean; colour: string; width: number; height: number; caption: string; credit: Credit | null };
-export type IndexRow = { id: string; name: string; short: string; city: string; state: string; type: string; exams: string[]; nirf: number | string | null; has_content: boolean; hero_thumb?: string; preview?: string; aliases?: string[];
+export type Picture = { kind: "real" | "representative" | "drawing"; generated?: boolean; thumb: string; full: string; mid?: string; preview?: string; fill?: boolean; colour: string; width: number; height: number; caption: string; credit: Credit | null };
+export type IndexRow = { id: string; name: string; short: string; city: string; state: string; type: string; exams: string[]; nirf: number | string | null; has_content: boolean; hero_thumb?: string; preview?: string; aliases?: string[]; city_alt?: string[]; nirf_year?: number;
   /** Phase 42c: position in the 200-list (data/colleges/lists), for the Top rail */
   list_pos?: number };
 export type Section = { status: "published" | "coming soon"; from?: string; data?: any; picture?: Picture | null; updated?: string };
@@ -129,6 +129,20 @@ export function loadSection(id: string, key: string, retry = false): Promise<voi
   }
   return inflight.get(k)!;
 }
+// Phase 43c (Q-427): one cover request per college at a time, started as early as the finger lands (prefetchCollege on
+// press-in), so the network wait overlaps the screen change instead of following it. Kept 15 s, then a fresh request.
+const covers = new Map<string, { at: number; p: Promise<Response> }>();
+function coverFetch(id: string, fresh = false): Promise<Response> {
+  const hit = covers.get(id);
+  if (!fresh && hit && Date.now() - hit.at < 15000) return hit.p.then((r) => r.clone());
+  const p = fetch(`${BASE}/api/colleges/${encodeURIComponent(id)}?cover=1`);
+  covers.set(id, { at: Date.now(), p });
+  p.catch(() => covers.delete(id));
+  return p.then((r) => r.clone());
+}
+/** Starts the cover request for a college the student is pressing (no state, no render). */
+export const prefetchCollege = (id: string) => { if (!pages.has(id)) void coverFetch(id).catch(() => undefined); };
+
 export function useCollege(id: string) {
   const [c, setC] = useState<College | null>(pages.get(id) ?? null);
   const [error, setError] = useState<string | null>(null);
@@ -140,7 +154,7 @@ export function useCollege(id: string) {
     const on = (d: College) => { if (live) setC(d); };
     ls.add(on);
     setError(null);
-    fetch(`${BASE}/api/colleges/${encodeURIComponent(id)}?cover=1`).catch(() => { throw new Error("Internet nahi mil raha. Net check karke"); }).then(async (r) => {
+    coverFetch(id, tries > 0).catch(() => { throw new Error("Internet nahi mil raha. Net check karke"); }).then(async (r) => {
       if (!r.ok) throw new Error(r.status === 404 ? "Ye college nahi mila." : "Load nahi hua.");
       const raw = await r.text();
       if (texts.get(id) === raw) return; // Phase 40: the same page again: no second render under an open viewer
@@ -159,6 +173,18 @@ export function useCollege(id: string) {
   return { c, error, retry: () => setTries((t) => t + 1) };
 }
 export const cachedCollege = (id: string) => pages.get(id) ?? null;
+
+/** Phase 51 (Q-502): a college as far as the index row on the phone already knows it (name, place, type, thumb / colour),
+ * so its page paints the hero at once while the cover request runs; null when the index has not loaded. */
+export function collegeFromIndex(id: string): College | null {
+  for (const stream of ["engineering", "medical"] as Stream[]) {
+    const r = indexes[stream]?.find((x) => x.id === id);
+    if (!r) continue;
+    const hero: Picture | null = r.hero_thumb ? { kind: "real", thumb: r.hero_thumb, full: r.hero_thumb, mid: r.hero_thumb, preview: "", colour: r.preview ?? "", width: 0, height: 0, caption: r.short, credit: null } : null;
+    return { ...r, hero, sections: {}, sources: [], last_updated: null, rank_ids: {}, stream, stories: [] } as unknown as College;
+  }
+  return null;
+}
 // Phase 40 (REQ-980): the last 12 colleges opened stay on the phone for offline reopening (their photos sit in expo-image's disk cache).
 const texts = new Map<string, string>();
 const OFFLINE = (id: string) => `witcards.colleges.page.${id}`;
@@ -268,7 +294,8 @@ export function useDream() {
 }
 
 /** Q-388: photo pages take the 720 px WebP on phones; 1080 px only on a wide screen (> 500 pt) or a very dense one. */
-export const pageSize = (w: number, dpr: number) => (w > 500 || w * dpr > 1500 ? "full" : "mid") as "full" | "mid";
+// Phase 43c (REQ-1088): the largest variant not wider than the screen's pixels: 1080 from a 1080-px screen up, else 720.
+export const pageSize = (w: number, dpr: number) => (w > 500 || w * dpr >= 1080 ? "full" : "mid") as "full" | "mid";
 
 /** Phase 39b: Rank's Cut off / College World with this college chosen (its exam + that exam's Rank id). */
 export function rankLink(tool: "cutoff" | "college", c: College): `/rank?${string}` {
