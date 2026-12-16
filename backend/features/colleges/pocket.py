@@ -166,6 +166,11 @@ async def research(e: dict, base: dict | None, stream: str, timings: dict) -> di
             got["extras"] = {"problem": f"{type(x).__name__}: {str(x)[:120]}"}
     timings["wikidata_extras"] = round(time.time() - t, 1)
     t = time.time()
+    from features.colleges import photos as photos_switch
+    if photos_switch.OFF:  # Phase 55 (owner order): no photo picker, Openverse, vision check or representative step
+        got["commons"], got["photos"] = {"candidates": [], "problem": "photos off (Phase 55)"}, []
+        timings["commons"] = 0.0
+        return got
     who = {"name": e["name"], "short": e.get("short") or (base or {}).get("short") or short_of(e["name"]) or plain_name(_title(e["name"]), _title(e["city"])) or e["name"], "city": _title(e["city"])}
     if got["wikidata"].get("status") == "ok":  # Phase 47 (CTO): Wikidata P18 (trusted candidate) + P373 (own category first)
         try:

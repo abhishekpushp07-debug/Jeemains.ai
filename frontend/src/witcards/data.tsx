@@ -14,7 +14,16 @@ export type DiagramItem = Record<string, unknown> & { t: string; tone?: "ink" | 
 export type WitCard = {
   id: string; title: string; core: string; shortcut: string; insight: string; trap?: string; ncert: string; chapter_id: string;
   subtopic_id: string; subtopic_key: string; formula_svg?: string | null; diagram?: { w: number; h: number; items: DiagramItem[] } | null;
+  // Phase 59 (REQ-1249): witcard.v2, optional and backward compatible (a v1 card simply has neither)
+  figure?: CardFigure | null; example?: string | null;
 };
+export type CardFigure = { key: string; kind: "free" | "ai" | "diagram"; credit?: string; licence?: string; source_url?: string; url?: string; source?: string; labels?: string[] };
+/** Phase 59: one subject's saved (Important) cards, for the same viewer. */
+export async function loadImportant(exam: Exam, chapters: Chapter[], counts: Record<string, number> | null) {
+  const withCards = chapters.filter((c) => (counts ?? {})[c.id]);
+  const loaded = await Promise.all(withCards.map((c) => loadChapterCards(c.id)));
+  return { cards: loaded.flatMap((r) => r?.cards ?? []), glyphs: Object.assign({}, ...loaded.map((r) => r?.glyphs ?? {})) as Record<string, string> };
+}
 type Exam = "JEE" | "NEET";
 type Syllabus = { subjects: { name: string; classes?: { name: string; chapters: Chapter[] }[]; groups?: { name: string; classes: { name: string; chapters: Chapter[] }[] }[] }[] };
 
@@ -29,7 +38,13 @@ async function cached<T>(key: string, path: string): Promise<T | null> {
 export const loadSyllabus = (exam: Exam) => cached<Syllabus>(`witcards.syllabus.${exam}`, `/content/syllabus?exam=${exam}`);
 export const loadCounts = (exam: Exam) => cached<Record<string, number>>(`witcards.counts.${exam}`, `/witcards/counts?exam=${exam}`);
 export type ChapterCards = { chapter_id: string; cards: WitCard[]; glyphs?: Record<string, string> };
-export const loadChapterCards = (id: string) => cached<ChapterCards>(`witcards.chapter.${id}`, `/witcards/chapter/${id}`);
+const BACKEND = process.env.EXPO_PUBLIC_BACKEND_URL ?? "";
+/** Phase 60: the payload's figure URL is the app's own /api path; images need it absolute. */
+const withFigureUrls = (r: ChapterCards | null) => {
+  r?.cards.forEach((c) => { if (c.figure?.url && c.figure.url.startsWith("/")) c.figure.url = BACKEND + c.figure.url; });
+  return r;
+};
+export const loadChapterCards = (id: string) => cached<ChapterCards>(`witcards.chapter.${id}`, `/witcards/chapter/${id}`).then(withFigureUrls);
 
 /** Chapters of one subject in backbone order, grouped (Biology: Botany / Zoology) per class. */
 export function subjectChapters(s: Syllabus | null, subject: string, cls: "Class 11" | "Class 12") {

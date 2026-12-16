@@ -11,7 +11,9 @@ import { Chance, chanceOf, catLabel, fmtRank, neetLink, savedRank, useNeetProfil
 import type { NeetCutoff } from "@/src/jl/rank/neetApi";
 import { radius, space, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
-import type { College } from "../api";
+import { cutLink, type College } from "../api";
+
+type CutL = { exam: string; college: string; branch: string; category: string }; // Phase 56: an engineering v2 cut-off chip
 
 export type Medical = {
   hero: { type_chip: string; chips: { key: string; label: string; source?: string | null; link?: { id: string; quota: string; category: string } }[] };
@@ -27,7 +29,7 @@ export function HeroChips({ m }: { m: Medical }) {
   return <ScrollView horizontal showsHorizontalScrollIndicator={false} testID="college-hero-chips" contentContainerStyle={styles.chips} style={styles.chipRow}>
     <View testID="college-type-chip" style={[styles.chip, styles.typeChip]}><T variant="caption" style={styles.typeInk}>{m.hero.type_chip}</T></View>
     {m.hero.chips.map((c) => <PressScale key={c.key} testID={`college-stat-${c.key}`} accessibilityRole="link"
-      onPress={() => { tapFeedback(); if (c.link) router.dismissTo(neetLink(c.link)); else if (c.source) void Linking.openURL(c.source); }} style={styles.chip}>
+      onPress={() => { tapFeedback(); if (c.link && "exam" in c.link) router.dismissTo(cutLink(c.link as unknown as CutL)); else if (c.link) router.dismissTo(neetLink(c.link)); else if (c.source) void Linking.openURL(c.source); }} style={styles.chip}>
       <T variant="caption" numberOfLines={1} style={styles.white}>{c.label}</T>
     </PressScale>)}
   </ScrollView>;

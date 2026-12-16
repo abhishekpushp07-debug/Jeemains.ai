@@ -1,0 +1,454 @@
+{
+  "_doc": "Phase 56 (REQ-1222): the ONE template file for engineering v2 pages (pilot of 5). Every word the app shows on a v2 engineering page comes from here or from a verified fact's own value (an exact quote from its page). No model-written sentences. features/colleges/eng_v2.py fills it.",
+  "pilots": [
+    "iit-bombay",
+    "iit-delhi",
+    "nit-trichy",
+    "bits-pilani",
+    "vellore-institute-of-technology-vellore"
+  ],
+  "type_chip": {
+    "IIT": "IIT",
+    "NIT": "NIT",
+    "IIIT": "IIIT",
+    "Deemed": "Deemed",
+    "BITS": "Deemed",
+    "Private": "Private",
+    "State Govt": "State",
+    "Central University": "Central University",
+    "Institute of National Importance": "INI",
+    "GFTI": "GFTI"
+  },
+  "sections": {
+    "about": "At a glance",
+    "rankings": "Rankings",
+    "admission": "Admission & Cut-offs",
+    "courses": "Courses & Departments",
+    "placements": "Placements",
+    "hostel_life": "Facilities",
+    "campus_life": "Campus life",
+    "opportunities": "Research & innovation",
+    "fees": "Fees",
+    "updates": "Updates",
+    "contact": "Contact"
+  },
+  "hero": {
+    "nirf": "NIRF Engg '{yy} #{rank}",
+    "josaa": "{branch} Open: {close}",
+    "bitsat": "BITSAT {branch}: {close}",
+    "median": "Median ₹{lakh} L (NIRF)",
+    "area": "Campus {area}",
+    "nirf_any": "{label} '{yy} #{rank}",
+    "students": "Students: {v}",
+    "nirf_labels": {
+      "NIRF Overall": "NIRF Overall",
+      "NIRF University": "NIRF Univ",
+      "NIRF Research": "NIRF Research",
+      "NIRF Innovation": "NIRF Innovation"
+    }
+  },
+  "branch_short": {
+    "Computer Science and Engineering": "CSE",
+    "Computer Science": "CS",
+    "Computer Science and Engineering (Artificial Intelligence and Machine Learning)": "CSE (AI & ML)",
+    "Electrical Engineering": "EE",
+    "Electronics and Communication Engineering": "ECE",
+    "Mathematics and Computing": "MnC",
+    "Mechanical Engineering": "ME",
+    "Engineering Physics": "EP",
+    "Chemical Engineering": "ChE",
+    "Civil Engineering": "CE"
+  },
+  "segments": {
+    "basics": {
+      "icon": "college",
+      "title": "The basics"
+    },
+    "people": {
+      "icon": "users",
+      "title": "People"
+    },
+    "campus": {
+      "icon": "pin",
+      "title": "Campus"
+    },
+    "alumni": {
+      "icon": "star",
+      "title": "Famous alumni"
+    },
+    "nirf_eng": {
+      "icon": "trophy",
+      "title": "NIRF Engineering"
+    },
+    "nirf_other": {
+      "icon": "medal",
+      "title": "{type}"
+    },
+    "route": {
+      "icon": "target",
+      "title": "How you get in"
+    },
+    "top_branch": {
+      "icon": "rocket",
+      "title": "Most wanted branch"
+    },
+    "programmes": {
+      "icon": "formula",
+      "title": "Programmes"
+    },
+    "departments": {
+      "icon": "college",
+      "title": "Departments"
+    },
+    "placed": {
+      "icon": "check",
+      "title": "Placed (NIRF {year})"
+    },
+    "median": {
+      "icon": "gem",
+      "title": "Median salary (NIRF {year})"
+    },
+    "claims": {
+      "icon": "rocket",
+      "title": "Packages"
+    },
+    "recruiters": {
+      "icon": "star",
+      "title": "Recruiters"
+    },
+    "hostels": {
+      "icon": "home",
+      "title": "Hostels"
+    },
+    "mess": {
+      "icon": "food",
+      "title": "Mess & food"
+    },
+    "library": {
+      "icon": "book",
+      "title": "Library"
+    },
+    "labs": {
+      "icon": "flask",
+      "title": "Labs & centres"
+    },
+    "sports": {
+      "icon": "dumbbell",
+      "title": "Sports"
+    },
+    "health": {
+      "icon": "plus",
+      "title": "Health"
+    },
+    "it": {
+      "icon": "wifi",
+      "title": "Wi-Fi & IT"
+    },
+    "transport": {
+      "icon": "bus",
+      "title": "Transport"
+    },
+    "shops": {
+      "icon": "bank",
+      "title": "Banks, ATM & shops"
+    },
+    "innovation": {
+      "icon": "bolt",
+      "title": "Innovation"
+    },
+    "fests": {
+      "icon": "sparkle",
+      "title": "Fests"
+    },
+    "clubs": {
+      "icon": "users",
+      "title": "Clubs"
+    },
+    "research_nirf": {
+      "icon": "flask",
+      "title": "Research (NIRF {year})"
+    },
+    "incubation": {
+      "icon": "bolt",
+      "title": "Incubation"
+    },
+    "centres": {
+      "icon": "atom",
+      "title": "Research centres"
+    },
+    "tuition": {
+      "icon": "gem",
+      "title": "Tuition (official)"
+    },
+    "other_fees": {
+      "icon": "home",
+      "title": "Hostel & one-time"
+    },
+    "scholarship": {
+      "icon": "shield",
+      "title": "Fee waivers"
+    }
+  },
+  "facility_order": [
+    "hostels",
+    "mess",
+    "library",
+    "labs",
+    "sports",
+    "health",
+    "it",
+    "transport",
+    "shops",
+    "innovation"
+  ],
+  "facility_keys": {
+    "hostels": [
+      "hostels_count",
+      "hostel_capacity"
+    ],
+    "mess": [
+      "mess_count",
+      "food_outlet"
+    ],
+    "library": [
+      "library_books",
+      "library_ejournals",
+      "library_area",
+      "library_seats",
+      "library_hours"
+    ],
+    "labs": [
+      "lab_facility"
+    ],
+    "sports": [
+      "sports_facility"
+    ],
+    "health": [
+      "health_centre",
+      "health_beds",
+      "health_service"
+    ],
+    "it": [
+      "computer_centre",
+      "bandwidth",
+      "wifi"
+    ],
+    "transport": [
+      "transport"
+    ],
+    "shops": [
+      "bank",
+      "atm",
+      "post_office",
+      "shop"
+    ],
+    "innovation": [
+      "incubator",
+      "makerspace",
+      "startups_count"
+    ]
+  },
+  "grid": {
+    "title": "Facilities at a glance",
+    "on": "On the official site",
+    "off": "Not on the pages read"
+  },
+  "chip": {
+    "campus_area": "{v}",
+    "students_count": "Students: {v}",
+    "faculty_count": "Faculty: {v}",
+    "departments_count": "Departments: {v}",
+    "hostels_count": "Hostels: {v}",
+    "hostel_capacity": "Residents: {v}",
+    "mess_count": "Messes: {v}",
+    "food_outlet": "{v}",
+    "library_books": "Books: {v}",
+    "library_ejournals": "E-journals: {v}",
+    "library_area": "Area: {v}",
+    "library_seats": "Seats: {v}",
+    "library_hours": "Open: {v}",
+    "lab_facility": "{v}",
+    "sports_facility": "{V}",
+    "health_centre": "{v}",
+    "health_beds": "Beds: {v}",
+    "health_service": "{V}",
+    "wifi": "{V}",
+    "bandwidth": "Internet: {v}",
+    "computer_centre": "{v}",
+    "transport": "{V}",
+    "bank": "Bank: {v}",
+    "atm": "ATM: {v}",
+    "post_office": "{v}",
+    "shop": "{V}",
+    "incubator": "{v}",
+    "startups_count": "Startups: {v}",
+    "makerspace": "{v}",
+    "club": "{v}",
+    "tech_fest": "{v} (technical)",
+    "cultural_fest": "{v} (cultural)",
+    "research_centre": "{v}",
+    "highest_package": "Highest: {v}",
+    "average_package": "Average: {v}",
+    "placement_percent": "Placed: {v}",
+    "recruiter": "{v}",
+    "department": "{v}"
+  },
+  "claim": "As stated by the college",
+  "source_wiki": "Wikipedia (CC BY-SA)",
+  "admission": {
+    "route_adv": [
+      "JEE Main",
+      "JEE Advanced",
+      "JoSAA counselling"
+    ],
+    "route_jee": [
+      "JEE Main",
+      "JoSAA counselling",
+      "CSAB special rounds"
+    ],
+    "route_bitsat": [
+      "BITSAT",
+      "BITS admissions"
+    ],
+    "list": "Closing ranks · {category}",
+    "list_bitsat": "BITSAT closing scores",
+    "sub": "{category} · {round}",
+    "note": "JoSAA {year}, last round. Row tap: Rank mein wahi number.",
+    "note_bitsat": "BITSAT {year} final cut-off. Row tap: Rank mein wahi number.",
+    "route_wb": [
+      "WBJEE",
+      "WBJEE counselling"
+    ],
+    "route_comedk": [
+      "COMEDK UGET",
+      "COMEDK counselling"
+    ]
+  },
+  "updates": [
+    {
+      "label": "JoSAA",
+      "sub": "josaa.nic.in",
+      "url": "https://josaa.nic.in/"
+    },
+    {
+      "label": "CSAB",
+      "sub": "csab.nic.in",
+      "url": "https://csab.nic.in/"
+    },
+    {
+      "label": "JEE Main",
+      "sub": "jeemain.nta.nic.in",
+      "url": "https://jeemain.nta.nic.in/"
+    },
+    {
+      "label": "JEE Advanced",
+      "sub": "jeeadv.ac.in",
+      "url": "https://jeeadv.ac.in/"
+    },
+    {
+      "label": "WBJEE",
+      "sub": "wbjeeb.nic.in",
+      "url": "https://wbjeeb.nic.in/"
+    }
+  ],
+  "micro": {
+    "sections": "Is college ke baare mein",
+    "tap_hint": "Section tap karo, yahin khulega",
+    "stories": "▶ Stories"
+  },
+  "rollout": [
+    "iit-madras",
+    "iit-kanpur",
+    "iit-kharagpur",
+    "iit-roorkee",
+    "iit-hyderabad",
+    "iit-guwahati",
+    "iit-bhu-varanasi",
+    "iit-indore",
+    "nit-rourkela",
+    "s-r-m-institute-of-science-and-technology-chennai",
+    "iit-ism-dhanbad",
+    "nit-surathkal",
+    "jadavpur-university",
+    "iit-patna",
+    "anna-university-chennai",
+    "nit-calicut",
+    "siksha-o-anusandhan-bhubaneswar",
+    "amrita-vishwa-vidyapeetham-coimbatore",
+    "jamia-millia-islamia-new-delhi",
+    "iit-gandhinagar",
+    "iit-mandi",
+    "iit-jodhpur",
+    "nit-warangal",
+    "thapar-institute-of-engineering-and-technology",
+    "dtu-delhi",
+    "chandigarh-university-mohali",
+    "iit-ropar",
+    "kalasalingam-academy-of-research-and-education-krishnan-koil",
+    "aligarh-muslim-university-aligarh",
+    "koneru-lakshmaiah-education-foundation-university-k-l-colleg",
+    "kalinga-institute-of-industrial-technology-bhubaneswar",
+    "amity-university-gautam-budh-nagar",
+    "international-institute-of-information-technology-hyderabad",
+    "iit-bhubaneswar",
+    "shanmugha-arts-science-technology-and-research-academy-thanj",
+    "institute-of-chemical-technology-mumbai",
+    "mnit-jaipur",
+    "upes-dehradun",
+    "vnit-nagpur",
+    "saveetha-institute-of-medical-and-technical-sciences-chennai",
+    "symbiosis-international-pune",
+    "lovely-professional-university-phagwara",
+    "nit-durgapur",
+    "nit-silchar",
+    "bit-mesra",
+    "graphic-era-university-dehradun",
+    "nit-patna",
+    "iiest-shibpur",
+    "nit-jalandhar",
+    "iit-jammu",
+    "iit-tirupati",
+    "manipal-university-jaipur-jaipur",
+    "manipal-institute-of-technology-manipal",
+    "madan-mohan-malaviya-university-of-technology-gorakhpur",
+    "indian-institute-of-space-science-and-technology-thiruvanant",
+    "mnnit-allahabad",
+    "iiit-delhi",
+    "iit-palakkad",
+    "nit-delhi",
+    "svnit-surat",
+    "sathyabama-institute-of-science-and-technology-chennai",
+    "international-institute-of-information-technology-bangalore",
+    "nsut-delhi",
+    "banasthali-vidyapith-banasthali",
+    "iit-bhilai",
+    "nit-srinagar",
+    "university-of-hyderabad",
+    "m-s-ramaiah-institute-of-technology",
+    "christ-university-bengaluru",
+    "iit-dharwad",
+    "rajiv-gandhi-institute-of-petroleum-technology-amethi",
+    "sliet-longowal",
+    "vignan-s-foundation-for-science-technology-and-research",
+    "manit-bhopal",
+    "nit-jamshedpur",
+    "nit-meghalaya",
+    "jain-university-bangalore",
+    "nit-kurukshetra",
+    "nit-raipur",
+    "vel-tech-rangarajan-dr-sagunthala-r-and-d-institute-of-scien",
+    "chitkara-university-rajpura",
+    "coep-technological-university-pune",
+    "sr-university-warangal",
+    "defence-institute-of-advanced-technology-pune",
+    "panjab-university-chandigarh",
+    "jawaharlal-nehru-technological-university-hyderabad",
+    "c-v-raman-global-university-odisha",
+    "iiitm-gwalior",
+    "nit-hamirpur",
+    "pandit-deendayal-energy-university-gandhinagar",
+    "nit-puducherry"
+  ],
+  "_doc_rollout": "Phase 57: colleges rebuilt as v2 after the pilot (engineering positions 1-50), written by eng_v2_batch.py",
+  "chip_fee_all": "All branches: ₹{lakh} L a year"
+}

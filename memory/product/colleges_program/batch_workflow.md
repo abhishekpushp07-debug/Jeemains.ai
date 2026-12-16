@@ -1,5 +1,18 @@
 # Colleges: the batch workflow (Phases 44–59), one 25-college pocket
 
+> **PHASE 56 — ENGINEERING v2 (pilot of 5):** facts come only from `research/site_facts.py` (the official site, <= 10
+> requests, + Wikipedia CC BY-SA; never Reddit / Quora / aggregators / social) through the verifier; pages are built by
+> `features/colleges/eng_v2.py` from `templates/engineering_copy.json`. A college joins v2 only by being added to
+> `pilots` in that file (an owner decision).
+
+> **PHASE 55 (OWNER ORDER) — COLLEGE PHOTOS ARE OFF.** Every photo step below is DISABLED and kept only as history:
+> photo picker (pocket `commons`/`photos`), Openverse client, vision check (`research/vision.py`), representative set
+> (`research/representative.py`), medical photo slots (`research/medical_photos.py`). One switch: `features/colleges/photos.py`
+> (`OFF = True`). With it on, pocket skips these steps, the API returns no picture fields, the Campus story is hidden, the image
+> route returns 404, release export carries no picture keys and the loader drops picture records / campus stories from any
+> older release. Hostel / Campus life keep their facts + fixed cards, without images. Turning photos back on needs a new owner decision.
+
+
 Written in Phase 43c (REQ-1091). Every command runs from `/app/backend`. No AI is used anywhere: the cost is $0 per
 college (the cost ledger still records every run, with a hard $0.50 cap per college). Every number below is read
 from a file; nothing needs a screenshot. Proven end to end on `engineering_top200 26-50 --dry` (see the end).
@@ -200,3 +213,8 @@ See `/app/memory/product/phase43c/report.md`, pocket e: `engineering_top200 26-5
 - Phase 52: every medical photo must name the college (or be from its own Commons category/P18), name no other country/city, and have GPS inside India when given; run `medical_photos recheck` after any photo work. Non-MCC Updates = NTA + own admissions page and/or state link (template).
 
 - Phase 53: photo city rule = gazetteer (no other city/district in title/categories); shared-name colleges need their city or their own (unshared, first-in-list) Commons category; recheck withdraws only, compare stories with the last release bundle after every recheck. Every pocket position may run singly; check duplicates of live colleges before importing.
+
+## Phase 55 (OWNER ORDER): no college photos
+- `features/colleges/photos.py` `OFF = True`. The pocket runner skips the photo picker (Commons candidates/pick), vision check, Openverse (client returns nothing) and the representative step; `medical_photos apply|recheck` and `representative` exit with "photos are off".
+- The API serves no picture (no hero, no photo tabs, no Campus story, `/api/colleges/img/*` is 404); the release loader never loads picture records or Campus stories from any bundle.
+- Every standing photo rule above (slots, city gazetteer, shared-name, representative set) is retired while OFF. Turning photos back on needs a new owner decision.

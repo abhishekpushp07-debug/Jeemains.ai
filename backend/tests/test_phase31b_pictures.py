@@ -15,6 +15,10 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from core.config import DB_NAME, MONGO_URL
 from features.colleges import pictures as pc
 from features.colleges.check import SECTIONS, parse_text, check_college
+import pytest
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
+pytestmark = pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
+import pytest
 
 load_dotenv('/app/frontend/.env')
 HOST = os.environ['EXPO_PUBLIC_BACKEND_URL'].rstrip('/')

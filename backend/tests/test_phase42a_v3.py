@@ -11,6 +11,7 @@ import pytest
 from features.colleges import importer as im, testdata as td, v3, v3_fixtures as fx
 from features.colleges.router import college_doc, cover
 from test_phase39a_colleges import CALLS, fake_edges, run  # noqa: F401  (fake_edges: autouse, no network / storage)
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
 
 FRONT = Path(__file__).resolve().parents[2] / "frontend"
 PICS = [{"source": f"https://commons.wikimedia.org/wiki/File:Test_campus_{i}.jpg"} for i in range(40)]
@@ -95,6 +96,7 @@ def test_section_rules_and_updates_links_are_official():
     assert "plan ke order" in v3.check_v3(c)["errors"][0]
 
 
+@pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 def test_v3_imports_lazy_sections_light_cover_and_dedupes_pictures():
     async def go(db):
         CALLS["download"] = 0

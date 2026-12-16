@@ -2,7 +2,7 @@
 // Cut off: one college's every branch, or one branch's 100 most wanted college-branches, round by round (a score adds the chance).
 // Target marks: one college, every branch: the marks its 2026 closing rank needed, round by round.
 // College compare: 2-3 colleges side by side for the student's seat path (toughest, Computer Science, easiest branch).
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { ErrorBox, T } from "@/src/jl/components/ui";
 import { rankColors as colors, space } from "@/src/jl/theme";
@@ -13,7 +13,7 @@ import { Chooser, useTarget } from "./TargetMarks";
 import { FormButton } from "./accent";
 import { Dash, TableRow, tableStyles } from "./compareKit";
 import { Cells, Need, Notes, ProfileFields, RowCard, ScoreFields, useXMeta, YouLine } from "./XParts";
-import { toXBody, XBody, xBranch, xCollege, xCompare, XExam, XMeta, X_ITEMS, XSide, useXProfile } from "./xApi";
+import { toXBody, XBody, xBranch, xCollege, xCompare, XExam, XMeta, X_ITEMS, XSide, loadXProfile, useXProfile } from "./xApi";
 
 function Gate({ exam, prefix, children }: { exam: XExam; prefix: string; children: (m: XMeta) => React.ReactNode }) {
   const { meta, error, retry } = useXMeta(exam);
@@ -23,12 +23,19 @@ function Gate({ exam, prefix, children }: { exam: XExam; prefix: string; childre
 
 const collegeOptions = (m: XMeta) => m.colleges.map(c => ({ key: String(c.id), title: c.short, sub: `${c.kind} · ${c.city} · ${c.programs} branches`, find: c.name }));
 
-export function XCutoff({ exam, focus }: { exam: XExam; focus?: { key: string; at: number } | null }) {
-  return <Gate exam={exam} prefix="xcut">{m => <XCutoffBody key={`${exam}-${focus?.at ?? 0}`} m={m} start={focus ? Number(focus.key) : null} />}</Gate>;
+export function XCutoff({ exam, focus }: { exam: XExam; focus?: { key: string; at: number; branch?: string; category?: string } | null }) {
+  return <Gate exam={exam} prefix="xcut">{m => <XCutoffBody key={`${exam}-${focus?.at ?? 0}`} m={m} start={focus ? Number(focus.key) : null} branch={focus?.branch} category={focus?.category} />}</Gate>;
 }
 
-function XCutoffBody({ m, start }: { m: XMeta; start: number | null }) {
+const xLabel = (r: { branch: string; degree: string }) => `${r.branch}${r.degree ? ` (${r.degree})` : ""}`;
+
+function XCutoffBody({ m, start, branch, category }: { m: XMeta; start: number | null; branch?: string; category?: string }) {
   const [p, set] = useXProfile(m.exam);
+  // Phase 56 (REQ-1228): a college page's cut-off row: its category (gender-neutral, no PwD) and its branch first, marked
+  // (after the saved details are read, or the read would put the old category back)
+  useEffect(() => {
+    if (category && m.categories.some((x) => x.key === category)) void loadXProfile(m.exam).then((q) => { if (q.category !== category || q.female || q.pwd) set({ category, female: false, pwd: false }); });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [by, setBy] = useState<"college" | "branch">("college");
   const [college, setCollege] = useState<number | null>(start); // Phase 39b: the College cover's college
   const [group, setGroup] = useState<string | null>(null);
@@ -59,7 +66,8 @@ function XCutoffBody({ m, start }: { m: XMeta; start: number | null }) {
     {d ? <Strip title={d.college?.short ?? d.group ?? ""} titleLines={2} testID="xcut-list" right={t.busy ? <ActivityIndicator size="small" color={colors.muted} /> : <T size={12} color={colors.muted}>{d.rows.length} rows</T>}>
       {d.you ? <YouLine r={d.you} testID="xcut-you" /> : null}
       {d.rows.length === 0 ? <T testID="xcut-empty" size={13.5} color={colors.muted}>Aapki details ke liye yahan 2026 ki koi seat nahi thi.</T> : null}
-      {d.rows.map((r, i) => <RowCard key={r.prog} row={r} rounds={d.rounds} trend={d.trend_label} testID={`xcut-row-${i}`}
+      {(branch && by === "college" ? [...d.rows.filter((r) => xLabel(r) === branch), ...d.rows.filter((r) => xLabel(r) !== branch)] : d.rows).map((r, i) => <RowCard key={r.prog} row={r} rounds={d.rounds} trend={d.trend_label}
+        testID={branch && by === "college" && i === 0 && xLabel(r) === branch ? "xcut-row-focus" : `xcut-row-${i}`}
         title={by === "college" ? `${r.branch}${r.degree ? ` (${r.degree})` : ""}` : r.college ?? ""} sub={by === "college" ? r.group : `${r.branch} · ${r.kind} · ${r.place}`}>
         <Cells rounds={d.rounds} cells={r.cells} testID={`xcut-row-${i}-cells`} />
       </RowCard>)}

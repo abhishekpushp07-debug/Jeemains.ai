@@ -75,7 +75,7 @@ function ThemedRoot() {
           <Stack.Screen name="colleges/story/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
           <Stack.Screen name="chapter-stories/[id]" options={{ presentation: "transparentModal", animation: "fade", gestureEnabled: false, contentStyle: { backgroundColor: "transparent" } }} />
-          {["chapter/[id]", "cards/[id]", "favourites/[subject]", "entry", "recovery-code", "forgot-pin", "change-pin", "new-code", "delete-account", "privacy"].map((name) => (
+          {["chapter/[id]", "cards/[id]", "cards/credits/[id]", "favourites/[subject]", "entry", "recovery-code", "forgot-pin", "change-pin", "new-code", "delete-account", "privacy"].map((name) => (
             <Stack.Screen key={name} name={name} options={{ animation: "slide_from_right", gestureEnabled: name !== "recovery-code" }} />
           ))}
         </Stack>

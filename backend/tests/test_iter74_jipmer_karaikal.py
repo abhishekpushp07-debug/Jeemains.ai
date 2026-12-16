@@ -1,6 +1,10 @@
 # Iter74 retest: JIPMER Karaikal photo leak, Puducherry/UCMS photos restored, NEET Top rail #51-75, city_alt tightening
 import os, json, requests, pytest
 from dotenv import load_dotenv
+import pytest
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
+pytestmark = pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
+import pytest
 load_dotenv('/app/mobile/.env')
 BASE = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/')
 

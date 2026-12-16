@@ -5,6 +5,7 @@ import os
 import pytest
 import requests
 from dotenv import load_dotenv
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
 
 load_dotenv('/app/frontend/.env')
 BASE = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/')
@@ -34,6 +35,7 @@ def test_cover_light(s, cid):
         assert len(st.get("pictures", [])) <= (99 if st in whole else 1)  # the whole first section carries its own photos
 
 
+@pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 def test_v3_tab_counts(s):
     d = s.get(f"{BASE}/api/colleges/test-v3?cover=1").json()
     counts = {st["key"]: st.get("tabs") for st in d["stories"] if st["status"] == "published"}
@@ -42,6 +44,7 @@ def test_v3_tab_counts(s):
         assert v == (5 if k == "contact" else 6), (k, v)
 
 
+@pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 def test_v3_campus_section(s):
     r = s.get(f"{BASE}/api/colleges/test-v3/section/campus")
     assert r.status_code == 200
@@ -90,6 +93,7 @@ def test_all_sections(s, cid):
         assert sec["data"] == f["data"], st["key"]
 
 
+@pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 def test_picture_cache_headers(s):
     d = s.get(f"{BASE}/api/colleges/test-v3/section/campus").json()
     url = d["data"]["tabs"][0]["pic"]["mid"]

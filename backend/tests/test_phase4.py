@@ -55,7 +55,8 @@ def test_chapter_cards_etag_gzip_and_formula_svg():  # JRN-98, Q-30
 def test_shared_physics_card_reaches_neet():  # REQ-117b carried into Wit Cards
     n = httpx.get(f"{API}/witcards/counts?exam=NEET").json()
     j = httpx.get(f"{API}/witcards/counts?exam=JEE").json()
-    assert j["jee-phy-11-laws-of-motion"] == 10 and n.get("neet-phy-11-laws-of-motion") == 10
+    # Phase 60: Laws of Motion is the engine pilot (>= 120 cards); still shared JEE -> NEET
+    assert j["jee-phy-11-laws-of-motion"] >= 120 and n.get("neet-phy-11-laws-of-motion") == j["jee-phy-11-laws-of-motion"]
     assert n["neet-bio-11-cell-the-unit-of-life"] == 10
 
 

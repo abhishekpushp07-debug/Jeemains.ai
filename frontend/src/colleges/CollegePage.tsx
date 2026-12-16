@@ -34,7 +34,7 @@ export function CollegePage({ id }: { id: string }) {
   const { c: loaded, error, retry } = useCollege(id);
   // Phase 51 (Q-502): until the cover arrives, the hero paints from the index row on the phone (same tree, no flash)
   const c = loaded ?? (error ? null : collegeFromIndex(id));
-  if (c?.stream === "medical") void loadMedical(); // Phase 51 (iteration_68): ask for the medical parts with the cover, not after it
+  if (c?.stream === "medical" || c?.eng) void loadMedical(); // Phase 51 (iteration_68): ask for the medical parts with the cover, not after it (Phase 56: + engineering v2)
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const y = useRef(0);
   const bodyTop = useRef(0), listTop = useRef(0); // where the in-place list sits in the page (a card opens into view)
@@ -52,13 +52,17 @@ export function CollegePage({ id }: { id: string }) {
   // Phase 50 (REQ-1163..1171): a medical college: hero chips, Your chance, sections read in place (engineering: as before)
   // (a medical college with no sections yet keeps the plain page: its quick facts and the "coming soon" rings)
   const med = c.stream === "medical" && stories.length ? ((c as College & { medical?: Medical }).medical ?? null) : null;
+  // Phase 56 (REQ-1224, REQ-1227): an engineering v2 pilot: type chip + 3 stat chips, sections read in place, "▶ Stories" kept
+  const eng = c.stream !== "medical" && stories.length ? c.eng ?? null : null;
+  const inplace = !!med || !!eng;
+  const tall = (c.stream === "medical" || !!c.eng) && !hero; // the no-photo hero: initials up top, the long name and chips below
   return <Screen testID="college-page" opaque>
     <ScrollView ref={scroll} testID="college-scroll" contentContainerStyle={{ paddingBottom: insets.bottom + space.xl }}
-      onScroll={med ? (e) => { y.current = e.nativeEvent.contentOffset.y; } : undefined} scrollEventThrottle={med ? 16 : undefined}
-      onMomentumScrollEnd={med ? (e) => { y.current = e.nativeEvent.contentOffset.y; } : undefined}>
-      <View style={[styles.hero, c.stream === "medical" && !hero && styles.heroTall]}>
-        <Cover c={{ ...c, hero }} size={pageSize(width, PixelRatio.get())} mono={c.stream === "medical" ? 48 : 64} style={StyleSheet.absoluteFill} testID="college-hero"
-          monoTop={c.stream === "medical" && !hero ? insets.top + 64 : undefined} />
+      onScroll={inplace ? (e) => { y.current = e.nativeEvent.contentOffset.y; } : undefined} scrollEventThrottle={inplace ? 16 : undefined}
+      onMomentumScrollEnd={inplace ? (e) => { y.current = e.nativeEvent.contentOffset.y; } : undefined}>
+      <View style={[styles.hero, tall && styles.heroTall]}>
+        <Cover c={{ ...c, hero }} size={pageSize(width, PixelRatio.get())} mono={c.stream === "medical" || c.eng ? 48 : 64} style={StyleSheet.absoluteFill} testID="college-hero"
+          monoTop={tall ? insets.top + 64 : undefined} />
         <LinearGradient colors={["rgba(6,10,28,0.15)", "rgba(6,10,28,0)", "rgba(6,10,28,0.8)"]} style={StyleSheet.absoluteFill} />
         {/* Phase 40 (REQ-975): the photo itself reopens the stories where the student left off */}
         {stories.length ? <Pressable testID="college-hero-open" accessibilityRole="button" accessibilityLabel="Stories dekho" style={StyleSheet.absoluteFill}
@@ -66,25 +70,25 @@ export function CollegePage({ id }: { id: string }) {
         <View style={[styles.heroTop, { paddingTop: insets.top + space.sm }]}>
           <RoundButton icon="chevronLeft" testID="college-back" accessibilityLabel="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace("/colleges"))} />
         </View>
-        {c.stream === "medical" && !hero ? <View style={styles.monoGap} /> : null}
+        {tall ? <View style={styles.monoGap} /> : null}
         <View testID="college-hero-text" style={styles.heroText}>
           <Rise i={0}><T variant="eyebrow" style={styles.whiteSoft} testID="college-type">{c.type.toUpperCase()} · {(c.stream === "medical" ? medPlace(c) : place(c)).toUpperCase()}</T></Rise>
           <Rise i={1}><T style={[styles.name, styles.white]} testID="college-short">{c.short}</T></Rise>
           {c.name !== c.short ? <Rise i={2}><T variant="callout" style={styles.whiteSoft} testID="college-name">{c.name}</T></Rise> : null}
-          {med ? <Rise i={2}><HeroChips m={med} /></Rise>
+          {med ? <Rise i={2}><HeroChips m={med} /></Rise> : eng ? <Rise i={2}><HeroChips m={{ hero: eng } as unknown as Medical} /></Rise>
             : !loaded && c.stream === "medical" && (c as College & { has_content?: boolean }).has_content ? <Rise i={2}><View style={styles.chipsHold} /></Rise> : null}
           <CreditLine pic={hero} testID="college-hero-credit" onPhoto />
         </View>
       </View>
       {!loaded ? <View style={styles.wait}><ActivityIndicator testID="college-loading" color={colors.textSecondary} /></View> : null}
-      {body && loaded ? <View style={styles.body} onLayout={med ? (e) => { bodyTop.current = e.nativeEvent.layout.y; } : undefined}>
+      {body && loaded ? <View style={styles.body} onLayout={inplace ? (e) => { bodyTop.current = e.nativeEvent.layout.y; } : undefined}>
         {c.exams.length ? <Rise i={2} style={styles.tags}>{c.exams.map((e) => <Tag key={e} label={EXAM_LABEL[e] ?? e.toUpperCase()} testID={`college-exam-${e}`} />)}</Rise> : null}
-        {med ? <>
-          {med.admission ? <Rise i={3}><ChanceCard c={c} m={med} /></Rise> : null}
-          {stories.length ? <Rise i={3}><StoriesButton c={c} label={med.micro.stories} /></Rise> : null}
+        {inplace ? <>
+          {med?.admission ? <Rise i={3}><ChanceCard c={c} m={med} /></Rise> : null}
+          {stories.length ? <Rise i={3}><StoriesButton c={c} label={(med ?? eng)!.micro.stories} /></Rise> : null}
           {stories.length ? <View onLayout={(e) => { listTop.current = e.nativeEvent.layout.y; }}><Rise i={3}>
             <InPlaceSections c={c} getY={() => y.current} getTop={() => bodyTop.current + listTop.current} scrollTo={(to) => scroll.current?.scrollTo({ y: to, animated: false })}
-              title={med.micro.sections} hint={med.micro.tap_hint} />
+              title={(med ?? eng)!.micro.sections} hint={(med ?? eng)!.micro.tap_hint} />
           </Rise></View> : null}
         </> : <>
           {c.stream !== "medical" || quickFacts(c).length ? <Rise i={3}><QuickFacts c={c} /></Rise> : null}
@@ -97,7 +101,13 @@ export function CollegePage({ id }: { id: string }) {
   </Screen>;
 }
 
-const story = (c: College, k: string) => c.stories?.find((s) => s.key === k && s.status === "published")?.data;
+/** A section's data for quick facts / Compare. Phase 56 (iteration_77): an engineering v2 section keeps the old layout's
+ * facts in `quick` (NIRF items, Established, median, tuition), so v2 facts are read first and the old layout is the fallback. */
+export const storyData = (c: College, k: string): any => {
+  const d: any = c.stories?.find((s) => s.key === k && s.status === "published")?.data;
+  return d?.v2e ? { ...d, ...(d.quick ?? {}) } : d;
+};
+const story = storyData;
 /** REQ-941: 3–4 quick facts from the stories: NIRF, established, seats, median package / hospital beds. */
 export function quickFacts(c: College): [string, string][] {
   const med = c.stream === "medical";

@@ -69,12 +69,9 @@ export function CreditLine({ pic, testID, onPhoto = false }: { pic?: Picture | n
   if (!pic || pic.kind === "drawing") return null;
   const c = pic.credit;
   const tone = onPhoto ? { color: "#FFFFFF" } : undefined; // white on a dark photo scrim in both themes
-  // Phase 51 (REQ-1181): a medical college's representative image (the one-time set): it says so, and claims no credit
-  if (pic.generated) return <View testID={testID} style={styles.credit}>
-    <T variant="caption" style={[styles.rep, tone]} testID={`${testID}-representative`}>Representative image, not this college</T>
-  </View>;
+  // Phase 55 (owner order): college photos are removed, so the representative-image labels are gone too
+  if (pic.generated || pic.kind === "representative") return null;
   return <View testID={testID} style={styles.credit}>
-    {pic.kind === "representative" ? <T variant="caption" style={[styles.rep, tone]} testID={`${testID}-representative`}>Representative photo, not this campus</T> : null}
     <Pressable onPress={() => { tapFeedback(); setOpen(!open); }} hitSlop={10} accessibilityRole="button" accessibilityLabel="Photo credit" testID={`${testID}-toggle`} style={styles.creditRow}>
       <Icon name="info" size={12} color={onPhoto ? "#FFFFFF" : undefined} />
       <T variant="caption" tone="tertiary" numberOfLines={open ? undefined : 1} style={[styles.quiet, tone]}>

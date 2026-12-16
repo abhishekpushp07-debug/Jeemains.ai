@@ -45,9 +45,11 @@ export default function RankTab() {
   const insets = useSafeAreaInsets();
   const pad = useTabContentPad();
   const { exam } = usePrefs();
-  const { tool: link, exam: linkExam, at: linkAt, college: linkCollege, quota: linkQuota, category: linkCat } = useLocalSearchParams<{ tool?: string; exam?: string; at?: string; college?: string; quota?: string; category?: string }>();
+  const { tool: link, exam: linkExam, at: linkAt, college: linkCollege, quota: linkQuota, category: linkCat, branch: linkBranch } = useLocalSearchParams<{ branch?: string; tool?: string; exam?: string; at?: string; college?: string; quota?: string; category?: string }>();
   // Phase 39b: a College cover's Cut off / Branch Dream hands its college over (exam + that exam's Rank id)
-  const focus = useMemo(() => (linkCollege ? { exam: linkExam ?? "jee", key: String(linkCollege), at: Number(linkAt) || Date.now() } : null), [linkCollege, linkExam, linkAt]);
+  // Phase 56 (REQ-1228): an engineering v2 cut-off row also hands over its branch and category
+  const focus = useMemo(() => (linkCollege ? { exam: linkExam ?? "jee", key: String(linkCollege), at: Number(linkAt) || Date.now(), ...(linkBranch ? { branch: String(linkBranch), category: linkCat ? String(linkCat) : undefined } : {}) } : null),
+    [linkCollege, linkExam, linkAt, linkBranch, linkCat]);
   // Phase 50: a medical college's closing-rank row hands its MCC institute, quota and category to NEET Cut off
   const neetFocus = useMemo<NeetFocus | null>(() => (linkExam === "neet" && linkCollege ? { id: String(linkCollege), quota: String(linkQuota ?? ""), category: String(linkCat ?? "Open"), at: Number(linkAt) || Date.now() } : null),
     [linkExam, linkCollege, linkQuota, linkCat, linkAt]);

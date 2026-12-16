@@ -389,6 +389,9 @@ OWN_FOR = {"hostel_life": ("hostel", "mess"), "campus_life": ("sports", "auditor
 def life_tabs(key: str, doc: dict) -> list:
     """Phase 51 (REQ-1181/1185): Hostel life / Campus life. The college's own slot photos first, then (Hostel life) the two
     fixed cards, then a representative image (badged) for each slot it has no own photo of. Never in the Campus story."""
+    from features.colleges import photos
+    if photos.OFF:  # Phase 55: no photos - Hostel life keeps its two fixed cards; no own or representative pictures
+        return [{"kind": "points", "title": c["title"], "points": c["points"]} for c in (C()["cards"]["hostel_questions"], C()["cards"]["what_to_pack"])] if key == "hostel_life" else []
     from features.colleges.research.representative import flavour
     camp = next((x for x in doc.get("stories", []) if x["key"] == "campus" and x.get("status") == "published"), None)
     own = [t for t in ((camp or {}).get("data") or {}).get("tabs", []) if t.get("pic") and t.get("slot") in OWN_FOR[key]]

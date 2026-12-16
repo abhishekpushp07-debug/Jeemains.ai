@@ -48,6 +48,9 @@ def _auth() -> str:
 
 
 def search(q: str) -> list:
+    from features.colleges import photos
+    if photos.OFF:  # Phase 55 (owner order): the Openverse client is out of use
+        return []
     """Commercial-use CC images for one query (cached; [] on any failure or past the daily cap)."""
     c = _cache()
     if q in c["queries"]:

@@ -32,6 +32,7 @@ from features.colleges.base import TYPES
 from features.colleges.check import SECTIONS
 from features.colleges.cutoffs import comedk_fees, cutoffs
 from features.colleges.importer import COLLEGES, SECTIONS_COLL, STORIES_COLL
+from features.colleges import photos
 from features.colleges import medical_present  # noqa: E402  Phase 50
 from features.colleges import mode, v2, v3
 from features.colleges.story_pictures import STORY_IMAGES, THEME
@@ -161,7 +162,7 @@ async def build_index(db, stream: str = "engineering") -> list:
     live, told = {}, {}
     async for s in db[SECTIONS_COLL].find({"live": True}, {"_id": 0, "college_id": 1, "section": 1, "data.NIRF": 1}):
         live.setdefault(s["college_id"], {})[s["section"]] = s.get("data", {})
-    async for s in db[STORIES_COLL].find({"live": True, "data.applicable": {"$ne": False}}, {"_id": 0, "college_id": 1, "story": 1, "data.items": 1, "data.tabs.rows": 1, "data.tabs.kind": 1}):
+    async for s in db[STORIES_COLL].find({"live": True, "data.applicable": {"$ne": False}}, {"_id": 0, "college_id": 1, "story": 1, "data.items": 1, "data.tabs.rows": 1, "data.tabs.kind": 1, "data.quick.items": 1}):
         told.setdefault(s["college_id"], {})[s["story"]] = s.get("data", {})
     out = []
     async for c in db[COLLEGES].find({"stream": "medical"} if stream == "medical" else {"stream": {"$ne": "medical"}}, HEAD):
@@ -169,7 +170,8 @@ async def build_index(db, stream: str = "engineering") -> list:
         nirf = secs.get("rankings", {}).get("NIRF", {}).get("rank")
         v3rows = [r for t in st.get("rankings", {}).get("tabs", []) if t.get("kind") == "ranks" for r in t.get("rows", [])]  # Phase 42c: college.v3
         best = None
-        for r in st.get("rankings", {}).get("items", []) + v3rows:  # a v2 / v3 rankings story wins
+        v2e = st.get("rankings", {}).get("quick", {}).get("items", [])  # Phase 57: an engineering v2 Rankings keeps its NIRF rows in quick
+        for r in st.get("rankings", {}).get("items", []) + v3rows + v2e:  # a v2 / v3 rankings story wins
             if r.get("type") == v2.NIRF[stream] and (best is None or (r.get("year") or 0) >= (best.get("year") or 0)):
                 best = r  # Phase 43b: the newest year's rank (a v3 story has NIRF 2025, 2024, 2023)
         if best:
@@ -270,9 +272,19 @@ async def merge_dream(db, account: dict, guest_id: str, payload: dict) -> dict:
 register("college_dream", merge_dream)
 
 
+def _no_pics(d):
+    """Phase 55: a story's data without photo tabs or picture fields."""
+    if not isinstance(d, dict):
+        return d
+    tabs = [{k: v for k, v in t.items() if k not in ("picture", "pic")} for t in d.get("tabs", []) if t.get("kind") != "photo"]
+    return {**{k: v for k, v in d.items() if k not in ("pictures",)}, **({"tabs": tabs} if "tabs" in d else {})}
+
+
 @router.get("/img/{path:path}")
 async def image(path: str):
     """A stored picture (WebP), only if it belongs to a college or drawing record. Immutable: the name holds its checksum."""
+    if photos.OFF:  # Phase 55: college photos are removed; nothing under /img is served
+        raise HTTPException(404, "Not found")
     key = storage.PREFIX + path
     either = {"$or": [{"key_full": key}, {"key_thumb": key}, {"key_mid": key}]}
     rec = path.endswith(".webp") and (await get_db()[IMAGES].find_one(either, {"_id": 0, "college_id": 1}) or await get_db()["college_drawings"].find_one(either, {"_id": 1})
@@ -349,11 +361,13 @@ async def college_doc(db, cid: str) -> dict:
         sources += secs[name]["data"].get("sources", [])
     shown = {n: v["data"] for n, v in secs.items() if v["status"] == "published" and not (n == "cutoffs" and v.get("from") == "rank_data")}
     stories = await stories_of(db, c, shown)
+    if photos.OFF:  # Phase 55: no photos - the Campus story (photos only) is hidden, and no tab carries a picture
+        stories = [{**x, "data": _no_pics(x.get("data"))} for x in stories if x.get("key") != "campus"]
     for s in stories:
         if s["from"] == "owner" and s["status"] == "published":
             sources += s["data"].get("sources", [])
             updated.append(s["updated"])
-    return {**c, "hero": pics.get("hero"), "sections": secs, "sources": list(dict.fromkeys(sources)), "last_updated": max(updated) if updated else None,
+    return {**c, "hero": None if photos.OFF else pics.get("hero"), "sections": secs, "sources": list(dict.fromkeys(sources)), "last_updated": max(updated) if updated else None,
             "format": v2.FORMAT, "stream": c.get("stream", "engineering"), "stories": stories}
 
 
@@ -380,6 +394,8 @@ async def stories_of(db, c: dict, shown_v1: dict) -> list:
         if s and s["data"].get("applicable") is False:
             out.append({**row, "status": "skipped", "from": "owner", "version": s["version"], "updated": s["imported_at"], "data": {}, "pictures": []})
             continue
+        if s and s["data"].get("v2e"):  # Phase 56: an engineering v2 pilot section has its own title (templates/engineering_copy.json)
+            row["title"] = s["data"].get("section_title") or row["title"]
         if s:
             row.update(status="published", **{"from": "owner"}, version=s["version"], updated=s["imported_at"],
                        data={k: v for k, v in s["data"].items() if k != "pictures"})
@@ -415,8 +431,14 @@ async def stories_of(db, c: dict, shown_v1: dict) -> list:
                 d = await db["college_drawings"].find_one({"theme": slot, "live": True}, {"_id": 0})
                 if d:
                     pics.append(story_picture({**d, "kind": "drawing"}, fill=True))
-        row["pictures"] = pics
+        row["pictures"] = [] if photos.OFF else pics  # Phase 55: no photos
+        if photos.OFF:
+            row["needs_pictures"] = False
         out.append(row)
+    if any(((s.get("data") or {}).get("v2e")) for s in out):  # Phase 56: a v2 pilot reads in the template file's section order
+        from features.colleges import eng_v2
+        order = list(eng_v2.C()["sections"])
+        out.sort(key=lambda s: order.index(s["key"]) if s["key"] in order else len(order))
     return out
 
 
@@ -438,6 +460,13 @@ def stub(s: dict) -> dict:
     d = s.get("data") or {}
     q = v3.quick(s["key"], d) if d.get("format") == v3.FORMAT else QUICK.get(s["key"], lambda d: {})(d) if d else {}
     return {**{k: s[k] for k in STUB if k in s}, "lazy": True, "data": {k: v for k, v in q.items() if v not in ([], {})}, "pictures": s.get("pictures", [])[:1]}
+
+
+def eng_hero(doc: dict) -> dict:
+    """Phase 56 (REQ-1224): an engineering v2 pilot carries its hero (type chip + 3 stat chips) as `eng`; others unchanged."""
+    a = next((s for s in doc.get("stories", []) if s.get("key") == "about"), None)
+    h = ((a or {}).get("data") or {}).get("hero")
+    return {**doc, "eng": h} if h and ((a or {}).get("data") or {}).get("v2e") else doc
 
 
 def cover(doc: dict) -> dict:
@@ -526,5 +555,5 @@ async def college_section(cid: str, key: str):
 
 @router.get("/{cid}", summary="One college: the whole page (as before), or with ?cover=1 the light cover whose stories are lazy stubs")
 async def college(cid: str, cover_only: int = Query(0, ge=0, le=1, alias="cover", description="1 = the light cover (stories as lazy stubs; fetch each from /section/{key})")):
-    doc = medical_present.present(await medical_doc(get_db(), cid))  # Phase 50: medical only (engineering unchanged)
+    doc = eng_hero(medical_present.present(await medical_doc(get_db(), cid)))  # Phase 50: medical; Phase 56: engineering v2 pilots
     return cover(doc) if cover_only else doc

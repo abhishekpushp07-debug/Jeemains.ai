@@ -6,6 +6,8 @@ import sys
 import pytest
 import requests
 from dotenv import load_dotenv
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
+pytestmark = pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 
 load_dotenv('/app/frontend/.env')
 BASE = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/')

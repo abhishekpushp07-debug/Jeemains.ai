@@ -29,7 +29,12 @@ export type Story = { key: string; title: string; status: "published" | "coming 
   /** Phase 42c (REQ-1030): the Updates section brings its stream's shared exam feed, as checked college.v3 links tabs */
   shared?: { title: string; tabs: any[]; sources: string[]; checked_on: string | null } };
 export type College = IndexRow & { hero: Picture | null; sections: Record<string, Section>; sources: string[]; last_updated: string | null; rank_ids: Record<string, string>;
-  stream?: Stream; stories?: Story[] };
+  stream?: Stream; stories?: Story[]; eng?: EngHero };
+/** Phase 56 (REQ-1224): an engineering v2 pilot's hero: type chip + 3 sourced stat chips (server template words). */
+export type EngHero = { type_chip: string; chips: { key: string; label: string; source?: string | null; link?: { exam: string; college: string; branch: string; category: string } }[]; micro: Record<string, string> };
+/** Phase 56 (REQ-1228): Rank -> Cut off with that college, branch and category preselected (the p39b hand-over + branch). */
+export const cutLink = (x: { exam: string; college: string; branch: string; category: string }) =>
+  `/rank?tool=cutoff&exam=${x.exam}&college=${encodeURIComponent(x.college)}&branch=${encodeURIComponent(x.branch)}&category=${encodeURIComponent(x.category)}&at=${Date.now()}` as const;
 /** The stories a cover shows: published ones only (held, absent and "no hostel" are hidden). */
 export const shownStories = (c: College) => (c.stories ?? []).filter((s) => s.status === "published");
 /** The old reader's sections → the story that now holds them. */

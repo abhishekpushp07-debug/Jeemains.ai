@@ -448,6 +448,8 @@ def check_v3(c: dict) -> dict:
 
 # ---------- the cover (REQ-1012): the quick facts a v3 section gives, in the v2 shapes the cover / Compare read ----------
 def quick(key: str, data: dict) -> dict:
+    if data.get("v2e"):  # Phase 56: an engineering v2 pilot section keeps the quick facts its source section gave (Compare, quick facts)
+        return data.get("quick") or {}
     tabs, out = data.get("tabs", []), {}
     facts = {f["label"]: f["value"] for t in tabs for f in t.get("facts", [])}
     if key == "rankings":

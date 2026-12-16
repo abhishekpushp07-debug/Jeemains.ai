@@ -6,6 +6,7 @@ import re
 import pytest
 import requests
 from dotenv import load_dotenv
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
 
 load_dotenv('/app/frontend/.env')
 BASE = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/') + "/api"
@@ -39,6 +40,7 @@ def test_saveetha_campus_no_polish(medical):
 
 
 # BUG1 broad: every live medical campus section free of foreign place names
+@pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 def test_all_medical_campus_no_foreign(medical):
     bad, checked = [], 0
     for c in medical:

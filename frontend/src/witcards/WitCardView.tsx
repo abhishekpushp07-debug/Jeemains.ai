@@ -27,13 +27,14 @@ function smooth(pts: number[][]): string {
   return d;
 }
 
-export const Diagram = memo(function Diagram({ spec, width }: { spec: NonNullable<WitCard["diagram"]>; width: number }) {
+export const Diagram = memo(function Diagram({ spec, width, pad = 0 }: { spec: NonNullable<WitCard["diagram"]>; width: number; pad?: number }) {
   const { colors } = useTheme();
   const tone = (it: DiagramItem) => (it.tone === "accent" ? colors.text : it.tone === "muted" ? colors.iconMuted : colors.onSurface);
-  const h = (width * spec.h) / spec.w;
+  const vp = pad / 3; // Phase 59: `pad` widens (and a little heightens) the view so labels near the edge are not cut
+  const h = (width * (spec.h + 2 * vp)) / (spec.w + 2 * pad);
   const font = "Geist-500";
   return (
-    <Svg width={width} height={h} viewBox={`0 0 ${spec.w} ${spec.h}`}>
+    <Svg width={width} height={h} viewBox={`${-pad} ${-vp} ${spec.w + 2 * pad} ${spec.h + 2 * vp}`}>
       <Defs>
         <Marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
           <Path d="M0 0 L10 5 L0 10 z" fill={colors.text} />
@@ -96,11 +97,11 @@ const EM_PER_EX = 0.431;
 /** The formula as the hero: MathJax SVG (currentColor) whose glyphs come from the chapter's shared glyph table.
  *  At ≥ 24 px it is large text: the true royal red / royal blue with the titles' faint glow; shrunk wide ones use
  *  the small-text tone (≥ 4.5:1). */
-export function Formula({ svg, glyphs, maxWidth }: { svg: string; glyphs: Glyphs; maxWidth: number }) {
+export function Formula({ svg, glyphs, maxWidth, maxHeight }: { svg: string; glyphs: Glyphs; maxWidth: number; maxHeight?: number }) {
   const { colors, scheme } = useTheme();
   const w = parseFloat(/width="([\d.]+)ex"/.exec(svg)?.[1] ?? "10") * EX;
   const h = parseFloat(/height="([\d.]+)ex"/.exec(svg)?.[1] ?? "3") * EX;
-  const k = Math.min(1, maxWidth / w); // wide formulas shrink to fit (the importer refuses ones that would get too small)
+  const k = Math.min(1, maxWidth / w, maxHeight ? maxHeight / h : 1); // wide formulas shrink to fit (Phase 59: tall ones too) (the importer refuses ones that would get too small)
   const large = (EX * k) / EM_PER_EX >= 24;
   const ink = large ? colors.textLarge : colors.text;
   const ids = [...new Set([...svg.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]))];
@@ -124,7 +125,7 @@ const glow = (c: string) =>
 /** Phase 34c: each section is a barely tinted glass band of its own hue with a fine marker and icon (the band reaches
  *  into the card's padding and gaps by negative margins, so no text moves). Light: the label in the hue's deep ink;
  *  Royal Navy: white text, colour on the marker, icon and rim only. */
-function Labelled({ testID, icon, label, text, hue, water: onWater }: { testID: string; icon: "bolt" | "info" | "target"; label: string; text: string; hue: Hue; water?: boolean }) {
+export function Labelled({ testID, icon, label, text, hue, water: onWater }: { testID: string; icon: "bolt" | "info" | "target" | "formula" | "book"; label: string; text: string; hue: Hue; water?: boolean }) {
   const { colors, scheme } = useTheme();
   const light = scheme === "light";
   // Phase 34e: on the water card the band's hue sits over a pearl underlay, so green / amber / coral read calm on the tint

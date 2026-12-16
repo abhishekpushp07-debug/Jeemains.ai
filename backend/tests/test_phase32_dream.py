@@ -7,6 +7,9 @@ import uuid
 import requests
 from dotenv import load_dotenv
 from pymongo import MongoClient
+import pytest
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
+import pytest
 
 load_dotenv('/app/frontend/.env')
 load_dotenv('/app/backend/.env')
@@ -39,7 +42,7 @@ def test_one_dream_set_change_clear_and_newest_wins():
     assert requests.get(URL, headers=H, timeout=30).json() == {"college_id": None, "at": 0, "college": None}
     t = int(time.time() * 1000)
     d = put(H, "iit-bombay", t).json()
-    assert d["college_id"] == "iit-bombay" and d["college"]["short"] == "IIT Bombay" and d["college"]["hero"]["thumb"].startswith("/api/colleges/img/")
+    assert d["college_id"] == "iit-bombay" and d["college"]["short"] == "IIT Bombay" and (not d["college"].get("hero") if PHOTOS_OFF else d["college"]["hero"]["thumb"].startswith("/api/colleges/img/"))
     assert put(H, "nit-trichy", t + 5).json()["college_id"] == "nit-trichy"  # one dream: replaced, not added
     assert put(H, "iit-bombay", t + 1).json()["college_id"] == "nit-trichy"  # an older change from another phone loses
     assert put(H, None, t + 9).json() == {"college_id": None, "at": t + 9, "college": None}

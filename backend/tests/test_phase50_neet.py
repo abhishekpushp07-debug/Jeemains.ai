@@ -7,6 +7,7 @@ import sys
 import pytest
 import requests
 from dotenv import load_dotenv
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
 
 sys.path.insert(0, "/app/backend")
 load_dotenv('/app/mobile/.env')
@@ -142,4 +143,7 @@ def test_cover_inline_preview(s):
     c = s.get(f"{BASE_URL}/api/colleges/{AIIMS}", params={"cover": 1}, timeout=60).json()
     first = next(st for st in c["stories"] if not st.get("lazy"))
     pre = [p.get("preview") for p in [c.get("hero") or {}, (first.get("pictures") or [{}])[0]] if p.get("preview")]
+    if PHOTOS_OFF:  # Phase 55: no picture previews at all
+        assert not pre
+        return
     assert pre and all(x.startswith("data:image/") and len(x) <= 1024 for x in pre)

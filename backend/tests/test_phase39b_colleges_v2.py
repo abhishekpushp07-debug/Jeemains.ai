@@ -3,6 +3,7 @@ import os
 import pytest
 import requests
 from dotenv import load_dotenv
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
 
 load_dotenv('/app/frontend/.env')
 BASE_URL = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/')
@@ -49,7 +50,7 @@ def test_test_engineering_v2(s):
     assert r.status_code == 200
     j = r.json()
     assert j.get("format") == "college.v2"
-    assert len(j["stories"]) == 12
+    assert len(j["stories"]) == (11 if PHOTOS_OFF else 12)  # Phase 55: the Campus story is hidden
     assert "_id" not in j
 
 

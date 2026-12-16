@@ -1,0 +1,60 @@
+{
+ "college": "sr-university-warangal",
+ "site": "https://sru.edu.in",
+ "wikipedia": "SR_University",
+ "built_on": "2026-12-16",
+ "model": "gemini-2.5-flash",
+ "searches": 0,
+ "official_requests": 2,
+ "official_pages": 0,
+ "pages": [
+  {
+   "topic": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/SR_University",
+   "chars": 8795,
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "problems": [
+  {
+   "url": "https://sru.edu.in",
+   "topic": "home",
+   "problem": "https://sru.edu.in: refused (HTTP 403): use the body's official CDN file, or add a hand-downloaded copy with net --add"
+  }
+ ],
+ "facts": [
+  {
+   "key": "campus_area",
+   "value": "170 acres",
+   "quote": "It is in 170 acres, with both separate hostel facilities for boys and girls.",
+   "url": "https://en.wikipedia.org/wiki/SR_University",
+   "from": "wikipedia",
+   "topic": "wikipedia",
+   "claim": false
+  },
+  {
+   "key": "incubator",
+   "value": "SRiX",
+   "quote": "SR Group launched SRiX (SR Innovation Exchange), a Technology Business Incubator (TBI) in Warangal.",
+   "url": "https://en.wikipedia.org/wiki/SR_University",
+   "from": "wikipedia",
+   "topic": "wikipedia",
+   "claim": false
+  }
+ ],
+ "dropped": [
+  {
+   "key": "departments_count",
+   "value": "six schools",
+   "quote": "SR University offers six schools & ten centers.",
+   "url": "https://en.wikipedia.org/wiki/SR_University",
+   "reason": "no number in a numeric fact"
+  }
+ ],
+ "cost": {
+  "calls": 1,
+  "usd": 0.00132,
+  "target": 0.05,
+  "cap": 0.5
+ }
+}

@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from features.colleges.medical_present import SLOT_LABEL  # noqa: E402
 from features.colleges.research import medical_fees  # noqa: E402
 from features.colleges.research.medical_photos import SLOTS  # noqa: E402
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
 
 API = "http://localhost:8001/api"
 
@@ -47,11 +48,12 @@ def test_campus_story_in_slot_order_and_never_representative(live):
 def test_every_live_medical_has_hostel_and_campus_life(live):
     for cid in live:
         keys = {s["key"] for s in get(f"/colleges/{cid}")["stories"] if s["status"] == "published"}
-        assert {"hostel_life", "campus_life"} <= keys, cid
+        assert ({"hostel_life"} if PHOTOS_OFF else {"hostel_life", "campus_life"}) <= keys, cid  # Phase 55: photo-only Campus life is gone
         h = section(cid, "hostel_life")["data"]["lead"]
         titles = [t.get("title") for t in h if t["kind"] == "points"]
         assert titles == ["Hostel: questions to ask", "What to pack"], (cid, titles)
-        for t in h + section(cid, "campus_life")["data"]["lead"]:
+        for t in h + (section(cid, "campus_life")["data"]["lead"] if "campus_life" in keys else []):
+            assert not (PHOTOS_OFF and t.get("pic")), cid
             if (t.get("pic") or {}).get("generated"):
                 assert t["pic"]["kind"] == "representative" and t["pic"]["credit"] is None
                 assert "representative image" in t["caption"]
@@ -81,6 +83,7 @@ def test_fees_only_from_verified_official_documents(live):
             assert re.search(r"\([^)]*20\d\d[^)]*\)", lead["headline"]) or "as published on the official site · checked 20" in lead["headline"]
 
 
+@pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 def test_representative_images_served():
     d = get("/colleges/christian-medical-college-vellore/section/hostel_life")
     pic = next(t["pic"] for t in d["data"]["lead"] if (t.get("pic") or {}).get("generated"))

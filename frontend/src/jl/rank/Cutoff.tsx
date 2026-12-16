@@ -43,7 +43,7 @@ const ABOUT: Record<CutoffExam, string> = {
   bitsat: "BITS round-wise cutoff publish nahi karta, isliye 2022 se 2026 tak ke final cutoff score dikhenge. Category se cutoff nahi badalta.",
 };
 
-export type Focus = { exam: string; key: string; at: number } | null; // Phase 39b: a college handed over by its College cover
+export type Focus = { exam: string; key: string; at: number; branch?: string; category?: string } | null; // Phase 39b: a college handed over by its College cover (Phase 56: + branch, category)
 
 export function Cutoff({ states, onWorld, focus }: { states: string[]; onWorld: () => void; focus?: Focus }) {
   const [st, setSt] = useState<State>(DEFAULT);
@@ -70,7 +70,8 @@ export function Cutoff({ states, onWorld, focus }: { states: string[]; onWorld: 
     void storage.getItem<string | null>(SAVED.cutoff, null).then(raw => {
       let v: State = DEFAULT;
       try { if (raw) { const o = JSON.parse(raw); v = { ...DEFAULT, ...o, jee: { ...PICK, ...o.jee }, comedk: { ...PICK, ...o.comedk }, bitsat: { ...PICK, ...o.bitsat } }; } } catch { /* defaults */ }
-      const next: State = { ...v, exam: e, [e]: { ...v[e], by: "college", college: focus.key } };
+      const cat = focus.category && (CATS as string[]).includes(focus.category) ? (focus.category as Category) : null;
+      const next: State = { ...v, exam: e, ...(e === "jee" && cat ? { category: cat, female: false, pwd: false, state: null } : {}), [e]: { ...v[e], by: "college", college: focus.key, score: null, text: "" } };
       storage.setItem(SAVED.cutoff, JSON.stringify(next));
       setSt(next);
     });
@@ -115,7 +116,7 @@ export function Cutoff({ states, onWorld, focus }: { states: string[]; onWorld: 
     </Strip>
     <ErrorBox error={t.error ?? undefined} retry={t.retry} testID="cut-error" />
     {data && lists.data ? <CutoffList key={`${exam}-${p.by}-${data.key}`} data={data} busy={t.busy} pick={p} onPick={pick} kinds={lists.data[exam].score}
-        level={st.level} onLevel={level => patch({ level })} query={q!} />
+        level={st.level} onLevel={level => patch({ level })} query={q!} focusBranch={focus?.branch && focus.exam === exam && focus.key === q?.key ? focus.branch : undefined} />
       : q ? (t.error ? null : <ActivityIndicator testID="cut-loading" color={colors.muted} />)
       : <T testID="cut-hint" size={13} color={colors.muted}>
         {p.by === "college" ? `${w.college.pick}: uski har branch ka har round ka cut off dikhega.` : `${w.branch.pick}: us branch ke top 100 college, har round ke cut off ke saath dikhenge.`}

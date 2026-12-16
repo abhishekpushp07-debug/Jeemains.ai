@@ -1,0 +1,93 @@
+// Phase 59 (REQ-1245): the Power sheet: Exam shortcut (green), Insight, Example and Trap in their section colours.
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
+import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Icon } from "@/src/icons/Icon";
+
+import { GlassCard } from "@/src/glass/Glass";
+import { useTheme } from "@/src/theme";
+import { useHues } from "@/src/tint/tint";
+import { T } from "@/src/type/Text";
+import type { WitCard } from "./data";
+import { Labelled } from "./WitCardView";
+
+export function PowerSheet({ card, more, onClose }: { card: WitCard | null; more?: string; onClose: () => void }) {
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const h = useHues();
+  const router = useRouter();
+  const y = useSharedValue(0);
+  const { height: winH } = useWindowDimensions();
+  // JRN-710: it also closes with a swipe down (past 80 pt or a flick)
+  const drag = Gesture.Pan().activeOffsetY(8)
+    .onUpdate((e) => { y.set(Math.max(0, e.translationY)); })
+    .onEnd((e) => { if (e.translationY > 80 || e.velocityY > 900) runOnJS(onClose)(); else y.set(withSpring(0, { damping: 18 })); });
+  const slide = useAnimatedStyle(() => ({ transform: [{ translateY: y.get() }] }));
+  useEffect(() => { if (card) y.set(0); }, [card, y]);
+  if (!card) return null;
+  const parts = [
+    more ? { k: "more", icon: "book" as const, label: "More", text: more, hue: h.indigo } : null,
+    card.shortcut ? { k: "shortcut", icon: "bolt" as const, label: "Exam shortcut", text: card.shortcut, hue: h.green } : null,
+    card.insight ? { k: "insight", icon: "info" as const, label: "Insight", text: card.insight, hue: h.sky } : null,
+    card.example ? { k: "example", icon: "formula" as const, label: "Example", text: card.example, hue: h.amber } : null,
+    card.trap ? { k: "trap", icon: "target" as const, label: "Trap", text: card.trap, hue: h.coral } : null,
+  ].filter(Boolean) as { k: string; icon: "bolt" | "info" | "formula" | "target" | "book"; label: string; text: string; hue: (typeof h)["green"] }[];
+  return <Modal transparent animationType="slide" visible onRequestClose={onClose}>
+    <GestureHandlerRootView style={styles.root}>
+    <Pressable testID="power-sheet-backdrop" accessibilityLabel="Close" style={styles.back} onPress={onClose} />
+    <Animated.View style={[styles.sheetBox, slide]}>
+    <GlassCard testID="power-sheet" style={[styles.sheet, { paddingBottom: insets.bottom + 16, maxHeight: winH * 0.78 }]}>
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.under, { backgroundColor: colors.surface }]} />
+      <GestureDetector gesture={drag}>
+        <View testID="power-sheet-handle" style={styles.handle}>
+          <View style={[styles.grip, { backgroundColor: colors.borderStrong }]} />
+          <View style={styles.head}>
+            <T variant="headline" numberOfLines={2} style={[styles.flex, { color: colors.text }]}>{card.title}</T>
+            <Pressable testID="power-sheet-x" onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" hitSlop={4} style={[styles.x, { borderColor: colors.borderStrong }]}>
+              <Icon name="close" size={18} color={colors.text} />
+            </Pressable>
+          </View>
+        </View>
+      </GestureDetector>
+      <ScrollView style={styles.list} contentContainerStyle={styles.gap}>
+        {parts.length ? parts.map((p) => <Labelled key={p.k} testID={`power-${p.k}`} icon={p.icon} label={p.label} text={p.text} hue={p.hue} />)
+          : <T variant="callout" style={{ color: colors.textSecondary }}>Is card ke liye abhi koi power tip nahi.</T>}
+      </ScrollView>
+      {card.ncert ? <View testID="power-ncert" style={styles.credits}>
+        <Icon name="book" size={16} color={colors.textSecondary} />
+        <T variant="caption" style={{ color: colors.textSecondary }}>{`Source: ${card.ncert}`}</T>
+      </View> : null}
+      {card.figure?.url ? <Pressable testID="power-figure-credits" accessibilityRole="link" accessibilityLabel="Figure credits for this chapter"
+        onPress={() => { onClose(); router.push(`/cards/credits/${card.chapter_id}`); }} style={styles.credits}>
+        <Icon name="info" size={16} color={colors.textSecondary} />
+        <T variant="caption" style={{ color: colors.textSecondary }}>{card.figure.kind === "ai" ? "AI figure · Figure credits" : `Figure: ${[card.figure.source, card.figure.licence].filter(Boolean).join(" · ")} · Figure credits`}</T>
+      </Pressable> : null}
+      <Pressable testID="power-sheet-close" onPress={onClose} accessibilityRole="button" style={[styles.close, { borderColor: colors.borderStrong }]}>
+        <T variant="label" style={{ color: colors.text }}>Done</T>
+      </Pressable>
+    </GlassCard>
+    </Animated.View>
+    </GestureHandlerRootView>
+  </Modal>;
+}
+
+const styles = StyleSheet.create({
+  back: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)" }, // the scrim, same in both themes
+  root: { flex: 1 },
+  credits: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8 },
+  under: { opacity: 0.9, borderTopLeftRadius: 28, borderTopRightRadius: 28 }, // legibility: the card must not show through
+  sheetBox: { position: "absolute", left: 0, right: 0, bottom: 0 },
+  handle: { gap: 10 },
+  head: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
+  flex: { flex: 1 },
+  x: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  sheet: { borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, gap: 12 },
+  grip: { alignSelf: "center", width: 40, height: 4, borderRadius: 2 },
+  list: { flexGrow: 0, flexShrink: 1 },
+  gap: { gap: 16, paddingHorizontal: 11, paddingVertical: 6 }, // room for the bands' negative margins (Labelled)
+  close: { minHeight: 48, borderRadius: 24, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+});

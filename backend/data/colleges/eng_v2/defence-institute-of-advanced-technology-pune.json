@@ -1,0 +1,76 @@
+{
+ "college": "defence-institute-of-advanced-technology-pune",
+ "site": "https://www.diat.ac.in/",
+ "wikipedia": "Defence_Institute_of_Advanced_Technology",
+ "built_on": "2026-12-16",
+ "model": "gemini-2.5-flash",
+ "searches": 0,
+ "official_requests": 2,
+ "official_pages": 0,
+ "pages": [
+  {
+   "topic": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Defence_Institute_of_Advanced_Technology",
+   "chars": 21631,
+   "license": "CC BY-SA 4.0"
+  }
+ ],
+ "problems": [
+  {
+   "url": "https://www.diat.ac.in/",
+   "topic": "home",
+   "problem": "https://www.diat.ac.in/: refused (HTTP 403): use the body's official CDN file, or add a hand-downloaded copy with net --add"
+  }
+ ],
+ "facts": [
+  {
+   "key": "faculty_count",
+   "value": "67",
+   "quote": "Academic staff. .\n67.",
+   "url": "https://en.wikipedia.org/wiki/Defence_Institute_of_Advanced_Technology",
+   "from": "wikipedia",
+   "topic": "wikipedia",
+   "claim": false
+  },
+  {
+   "key": "students_count",
+   "value": "1,110",
+   "quote": "Students. 1,110( 2025 ).",
+   "url": "https://en.wikipedia.org/wiki/Defence_Institute_of_Advanced_Technology",
+   "from": "wikipedia",
+   "topic": "wikipedia",
+   "claim": false
+  },
+  {
+   "key": "campus_area",
+   "value": "496 acres",
+   "quote": "Its facilities are spread over 496 acres, with its main focus being on the development of indigenous contemporary defence-related technologies.",
+   "url": "https://en.wikipedia.org/wiki/Defence_Institute_of_Advanced_Technology",
+   "from": "wikipedia",
+   "topic": "wikipedia",
+   "claim": false
+  }
+ ],
+ "dropped": [
+  {
+   "key": "hostels_count",
+   "value": "4",
+   "quote": "A hostel (6 floors/100 rooms) exclusively for female students which can accommodate over 400 students. A hostel exclusively for male students. A hostel with 14 studio apartments for married students.",
+   "url": "https://en.wikipedia.org/wiki/Defence_Institute_of_Advanced_Technology",
+   "reason": "a number of the value is not in the quote"
+  },
+  {
+   "key": "recruiter",
+   "value": "Dassault Aviation",
+   "quote": "It also has partnerships with numerous national universities and organizations like BARC , DST , IITs , NITS, NIITS, IIIT, ATIRA, CIPET , state universities, and so on..",
+   "url": "https://en.wikipedia.org/wiki/Defence_Institute_of_Advanced_Technology",
+   "reason": "value not inside its quote"
+  }
+ ],
+ "cost": {
+  "calls": 2,
+  "usd": 0.00297,
+  "target": 0.05,
+  "cap": 0.5
+ }
+}

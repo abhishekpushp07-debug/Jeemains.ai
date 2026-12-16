@@ -21,9 +21,12 @@ const LEVELS: Level[] = ["tough", "normal", "easy"];
 const CHANCES: Chance[] = ["safe", "likely", "borderline"];
 const KIND_LABEL: Record<ScoreKind, string> = { marks: "Marks", percentile: "Percentile", rank: "Rank" };
 
-export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, query }: {
+export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, query, focusBranch }: {
   data: CutoffOut; busy: boolean; pick: Pick; onPick: (x: Partial<Pick>) => void; kinds: ScoreKind[]; level: Level; onLevel: (l: Level) => void; query: CutoffIn;
+  focusBranch?: string; // Phase 56 (REQ-1228): a college page's cut-off row: that branch comes first, marked
 }) {
+  const hit = focusBranch ? data.rows.filter((r) => r.branch === focusBranch) : [];
+  const rows = hit.length ? [...hit, ...data.rows.filter((r) => r.branch !== focusBranch)] : data.rows;
   const [editing, setEditing] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
@@ -89,7 +92,7 @@ export function CutoffList({ data, busy, pick, onPick, kinds, level, onLevel, qu
     {data.rows.length === 0 ? <T testID="cut-empty" size={13.5} color={colors.muted}>
       {you ? `Is score par yahan 2026 mein koi option eligible nahi tha.${data.near.length ? " Neeche dekho, kitna door ho." : ""}` : "Aapki category, gender aur home state ke liye yahan 2026 ki koi seat nahi thi."}
     </T> : null}
-    {data.rows.slice(0, shown).map((r, i) => <Row key={r.id} r={r} by={data.by} metric={data.metric} n={i + 1} testID={`cut-row-${i}`} labelLines={data.exam === "jee" ? 1 : 2} />)}
+    {rows.slice(0, shown).map((r, i) => <Row key={r.id} r={r} by={data.by} metric={data.metric} n={i + 1} testID={hit.length && i === 0 ? "cut-row-focus" : `cut-row-${i}`} labelLines={data.exam === "jee" ? 1 : 2} />)}
     {data.rows.length > shown ? <Press testID="cut-more" onPress={() => setShown(shown + PAGE)} style={styles.more} accessibilityRole="button">
       <T w="bold" size={14}>Aur dikhao ({data.rows.length - shown} baaki)</T>
     </Press> : null}

@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { College, NA, Stream, useCollege, useStoryCompare } from "@/src/colleges/api";
 import { CompareCollege, toggleCollege, useCompareColleges } from "@/src/jl/rank/colleges";
-import { quickFacts } from "@/src/colleges/CollegePage";
+import { quickFacts, storyData } from "@/src/colleges/CollegePage";
 import { place } from "@/src/colleges/CollegesHome";
 import { EmptyState } from "@/src/kit/WaterKit";
 import { PressScale, RoundButton, tapFeedback } from "@/src/glass/Glass";
@@ -17,7 +17,7 @@ import { radius, space, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 
 const inr = (v: unknown) => (typeof v === "number" ? `₹${v.toLocaleString("en-IN")}` : NA);
-const data = (c: College, k: string) => c.stories?.find((s) => s.key === k && s.status === "published")?.data ?? {};
+const data = (c: College, k: string) => storyData(c, k) ?? {}; // Phase 56: v2 sections read through their quick facts
 /** The compared rows: the cover's quick facts plus fees, from the stories. */
 function rowsOf(c: College): Record<string, string> {
   const f = data(c, "fees");

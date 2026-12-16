@@ -80,10 +80,10 @@ def test_new_imports_open(med_index):
 
 # Engineering untouched
 def test_engineering_no_medical_parts():
-    d = get('iit-delhi')
+    d = get('iiit-trichy')  # Phase 56/57: 1-50 are engineering v2 (Updates published, JoSAA / JEE links); IIIT Trichy is outside 1-50
     assert d.get('stream') != 'medical'
-    assert 'medical' not in d
-    # engineering keeps its pre-existing "coming soon" Updates ring; no NEET/MCC content on it
+    assert 'medical' not in d and 'medical' not in get('iit-delhi')
+    # a non-pilot engineering college keeps its pre-existing "coming soon" Updates ring; no NEET/MCC content on it
     up = next((s for s in d.get('stories', []) if s['key'] == 'updates'), None)
     if up:
         assert up['status'] == 'coming soon'

@@ -1,0 +1,105 @@
+// Phase 59 (REQ-1241, REQ-1248, REQ-1250): the Inshorts-style Wit Card. The top half (50 %) is the figure: the
+// code-drawn diagram (with the formula under it), else the formula, else a subject-hue placeholder (never empty).
+// The bottom half is the title (<= 2 lines) and the core (<= 4 lines). Nothing scrolls and nothing is cut: a core
+// longer than 4 lines shows its first whole sentences, the rest is in the Power sheet ("More").
+import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
+import { memo } from "react";
+import { StyleSheet, View } from "react-native";
+
+import { Icon } from "@/src/icons/Icon";
+import { fonts, type Hue, radius, useTheme } from "@/src/theme";
+import { T } from "@/src/type/Text";
+import type { WitCard } from "./data";
+import { type Fit, PAD } from "./fit";
+import { Diagram, Formula } from "./WitCardView";
+
+export const FIG = 0.5; // the figure's share of the card (49-52 %)
+const FORMULA_H = 52;
+const DPAD = 30; // diagram units of room each side, for labels drawn near the plate's edge
+
+export const CardFace = memo(function CardFace({ card, glyphs, subtopic, w, h, hue, index, total, fit, active }: {
+  card: WitCard; glyphs: Record<string, string>; subtopic?: string; w: number; h: number; hue: Hue; index: number; total: number; fit: Fit; active: boolean;
+}) {
+  const { colors } = useTheme();
+  const fh = Math.round(h * FIG);
+  const inner = w - PAD * 2;
+  const d = card.diagram;
+  const on = (id: string) => (active ? id : undefined);
+  return <View testID={active ? "witcard-face" : "witcard-face-behind"} accessible={false} style={[styles.card, { width: w, height: h, backgroundColor: colors.surface, borderColor: hue.stroke }]}>
+    <View testID={on(card.figure?.url || d || card.formula_svg ? "witcard-figure" : "witcard-figure-placeholder")} style={[styles.fig, { height: fh }]}>
+      <FigureArt card={card} glyphs={glyphs} fh={fh} inner={inner} hue={hue} />
+    </View>
+    <View style={[styles.seam, { backgroundColor: hue.stroke }]} />
+    <View style={styles.body}>
+      <View style={styles.meta}>
+        <T variant="eyebrow" numberOfLines={1} style={[styles.flex, { color: hue.ink }]}>{(subtopic ?? "").toUpperCase()}</T>
+        {card.ncert ? <T testID={on("witcard-ncert")} variant="caption" numberOfLines={1} accessibilityLabel={card.ncert} style={{ color: colors.textTertiary }}>{card.ncert.replace(/^NCERT Physics XI, /, "NCERT ")}</T> : null}
+        <T testID={on("witcard-count")} variant="caption" style={{ color: colors.textTertiary }}>{`${index + 1}/${total}`}</T>
+      </View>
+      <View style={styles.words}>
+      <T testID={on("witcard-title")} accessibilityRole="header" numberOfLines={2}
+        style={{ fontFamily: fonts.semibold, fontSize: fit.title.size, lineHeight: fit.title.line, letterSpacing: -0.4, color: colors.text }}>{card.title}</T>
+      <T testID={on("witcard-core")} numberOfLines={4} style={{ fontFamily: fonts.regular, fontSize: fit.core.size, lineHeight: fit.core.line, color: colors.textSecondary }}>{fit.shown}</T>
+      </View>
+    </View>
+  </View>;
+});
+
+/** The figure's drawing, kept apart so a card turning into the top card does not redraw its SVGs (Q-560). */
+const FigureArt = memo(function FigureArt({ card, glyphs, fh, inner, hue }: { card: WitCard; glyphs: Record<string, string>; fh: number; inner: number; hue: Hue }) {
+  const { colors } = useTheme();
+  const d = card.diagram;
+  const withFormula = !!((d || card.figure?.url) && card.formula_svg); // Phase 60: a formula sits under a stored figure too
+  const room = fh - 32 - (withFormula ? FORMULA_H + 8 : 0);
+  const dw = d ? Math.min(inner, (room * (d.w + 2 * DPAD)) / (d.h + (2 * DPAD) / 3)) : 0;
+  return <>
+    <LinearGradient colors={[hue.wash, colors.surfaceSecondary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+    {card.figure?.url ? <FigureImage fig={card.figure} title={card.title} h={fh - 24 - (card.formula_svg ? FORMULA_H + 8 : 0)} inner={inner} />
+      : d ? <Diagram spec={d} width={dw} pad={DPAD} />
+        : card.formula_svg ? <Formula svg={card.formula_svg} glyphs={glyphs} maxWidth={inner} maxHeight={fh - 48} />
+          : <Placeholder hue={hue} />}
+    {withFormula ? <View style={styles.formula}><Formula svg={card.formula_svg!} glyphs={glyphs} maxWidth={inner} maxHeight={FORMULA_H} /></View> : null}
+  </>;
+});
+
+/** Phase 60: a stored figure on a white plate (figures are drawn for white), its credit line, and, on AI figures, the
+ *  labels drawn by the app (AI images carry no text, REQ-1258). */
+function FigureImage({ fig, title, h, inner }: { fig: NonNullable<WitCard["figure"]>; title: string; h: number; inner: number }) {
+  const { colors } = useTheme();
+  const credit = fig.kind === "ai" ? "AI figure" : [fig.source, fig.licence].filter(Boolean).join(" · ");
+  return <View testID="witcard-figure-image" style={[styles.plate, { width: inner, height: h }]}>
+    <Image source={{ uri: fig.url }} style={StyleSheet.absoluteFill} contentFit="contain" transition={0} cachePolicy="memory-disk" accessibilityLabel={`Figure: ${title}`} />
+    {fig.kind === "ai" && fig.labels?.length ? <View testID="witcard-figure-labels" style={styles.labels}>
+      {fig.labels.map((l) => <View key={l} style={[styles.label, { backgroundColor: colors.surface, borderColor: colors.borderStrong }]}><T variant="caption" style={{ color: colors.text, fontFamily: fonts.semibold }}>{l}</T></View>)}
+    </View> : null}
+    {credit ? <View style={styles.creditBox}><T testID="witcard-figure-credit" variant="caption" numberOfLines={1} style={styles.creditText}>{credit}</T></View> : null}
+  </View>;
+}
+
+/** REQ-1248: no figure and no formula: a soft subject-hue plate with rings and the subject spark, never empty. */
+function Placeholder({ hue }: { hue: Hue }) {
+  return <View style={styles.ph}>
+    <View style={[styles.ring, { width: 168, height: 168, borderRadius: 84, borderColor: hue.stroke, opacity: 0.35 }]} />
+    <View style={[styles.ring, { width: 120, height: 120, borderRadius: 60, borderColor: hue.stroke, opacity: 0.6 }]} />
+    <View style={[styles.ring, { width: 72, height: 72, borderRadius: 36, borderColor: hue.stroke, backgroundColor: hue.wash }]}><Icon name="sparkle" size={30} color={hue.ink} /></View>
+  </View>;
+}
+
+const styles = StyleSheet.create({
+  card: { borderRadius: radius.xl, borderWidth: 1, overflow: "hidden" },
+  fig: { alignItems: "center", justifyContent: "center", overflow: "hidden", paddingHorizontal: PAD, gap: 8 },
+  formula: { alignItems: "center", height: FORMULA_H, justifyContent: "center" },
+  ph: { width: 168, height: 168, alignItems: "center", justifyContent: "center" },
+  ring: { position: "absolute", borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  plate: { borderRadius: 16, overflow: "hidden", backgroundColor: "#FFFFFF" }, // figures are drawn for white: the same in both looks
+  labels: { position: "absolute", left: 8, top: 8, flexDirection: "row", gap: 6 },
+  label: { minWidth: 28, height: 24, paddingHorizontal: 8, borderRadius: 12, borderWidth: 1, alignItems: "center", justifyContent: "center" },
+  creditBox: { position: "absolute", right: 6, bottom: 6, maxWidth: "80%", paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10, backgroundColor: "rgba(0,0,0,0.55)" },
+  creditText: { color: "#FFFFFF", fontSize: 10, lineHeight: 14 }, // white on the dark pill, the same in both looks
+  seam: { height: StyleSheet.hairlineWidth, opacity: 0.6 },
+  body: { flex: 1, paddingHorizontal: PAD, paddingTop: 14, paddingBottom: 14, gap: 8, overflow: "hidden" },
+  words: { flex: 1, justifyContent: "center", gap: 8, paddingBottom: 6 }, // title + core sit in the middle of the space left
+  meta: { flexDirection: "row", alignItems: "center", gap: 8 },
+  flex: { flex: 1 },
+});

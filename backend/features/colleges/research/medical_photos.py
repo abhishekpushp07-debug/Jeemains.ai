@@ -522,6 +522,10 @@ async def live_medical(db) -> list:
 
 
 def main(argv: list) -> int:
+    from features.colleges import photos
+    if photos.OFF:  # Phase 55 (owner order): college photos are off; this step does not run
+        print("photos are off (Phase 55 owner order): nothing to do")
+        return 0
     if argv[:1] == ["recheck"]:
         from core.db import get_db
         db = get_db()

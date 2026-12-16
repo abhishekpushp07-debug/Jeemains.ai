@@ -19,6 +19,7 @@ import { GlassError } from "@/src/kit/WaterKit";
 import { CreditLine } from "../parts";
 import { LeadBody, LeadSkeleton } from "../medical/lazy";
 import { NA } from "./format";
+import { CutRow, Grid, Segments } from "./Segments";
 import { tabFront } from "./seen";
 import type { Link, Tab } from "./tabs";
 
@@ -46,9 +47,6 @@ function PhotoTab({ tab, box, fade }: { tab: Tab; box: Box; fade: boolean }) {
     <Image source={{ uri: photoUri(pic, box.width) }} placeholder={pic.preview ? { uri: pic.preview } : undefined} placeholderContentFit="cover" contentFit="cover"
       cachePolicy="memory-disk" priority={a ? "high" : "normal"} transition={fade ? 200 : 0} recyclingKey={tab.id} style={StyleSheet.absoluteFill} accessibilityLabel={cap} />
     <LinearGradient colors={[...S.scrim]} style={[styles.scrim, { height: box.bottom + scrimFor(tab, cap) }]} pointerEvents="none" />
-    {pic.generated ? <View testID={a ? "college-rep-badge" : undefined} style={[styles.repBadge, { top: box.top + 12, backgroundColor: S.panel, borderColor: S.chipRim }]}>
-      <T variant="label" style={{ color: S.palette.text }}>Representative image</T>
-    </View> : null}
     <View testID={a ? "college-story-photo-text" : undefined} style={[styles.caption, { paddingBottom: box.bottom + 20 }]}>
       {band ? <View testID={a ? "college-tab-band" : undefined} style={[styles.band, { backgroundColor: S.panel, borderColor: S.chipRim }]}>
         <T variant="headline" style={{ color: S.palette.text }}>{tab.title}</T>
@@ -117,10 +115,15 @@ function Body({ tab, a }: { tab: Tab; a: boolean }) {
       {tab.head ? <View style={styles.head}><T variant="caption" style={{ color: S.palette.textTertiary }}>{tab.head.label}</T><T variant="title" style={styles.numeral}>{tab.head.value}</T></View> : null}
       {tab.chips ? <View style={styles.rowChips}>{tab.chips.map((q, i) => <Chip key={`${q}${i}`} label={q} on={i === tab.chipOn} />)}</View> : null}
       <View style={[styles.facts, { borderColor: S.chipRim }]}>
-        {(tab.rows ?? []).map((r, i) => <View key={`${r.label}${i}`} style={[styles.fact, i ? { borderTopWidth: StyleSheet.hairlineWidth, borderColor: S.chipRim } : null]}>
-          <View style={styles.flexText}><T variant="callout" style={{ color: S.palette.text }}>{r.label}</T>{r.sub ? <T variant="caption" style={{ color: S.palette.textTertiary }}>{r.sub}</T> : null}</View>
-          {r.value !== undefined ? <View style={styles.right}><Quiet v={r.value} style={styles.alignR} />{r.chip ? <T variant="caption" style={{ color: S.palette.textTertiary }}>{r.chip}</T> : null}</View> : null}
-        </View>)}
+        {(tab.rows ?? []).map((r, i) => {
+          const inner = <>
+            <View style={styles.flexText}><T variant="callout" style={{ color: S.palette.text }}>{r.label}</T>{r.sub ? <T variant="caption" style={{ color: S.palette.textTertiary }}>{r.sub}</T> : null}</View>
+            {r.value !== undefined ? <View style={styles.right}><Quiet v={r.value} style={styles.alignR} />{r.chip ? <T variant="caption" style={{ color: S.palette.textTertiary }}>{r.chip}</T> : null}</View> : null}
+          </>;
+          // Phase 56 (REQ-1228): a JoSAA / BITSAT row opens Rank -> Cut off with this college, branch and category
+          return r.link ? <CutRow key={`${r.label}${i}`} r={r} i={i} active={a} first={!i}>{inner}</CutRow>
+            : <View key={`${r.label}${i}`} style={[styles.fact, i ? { borderTopWidth: StyleSheet.hairlineWidth, borderColor: S.chipRim } : null]}>{inner}</View>;
+        })}
         {(tab.facts ?? []).map((f, i) => <View key={`${f.label}${i}`} style={[styles.fact, i || tab.rows?.length ? { borderTopWidth: StyleSheet.hairlineWidth, borderColor: S.chipRim } : null]}>
           <T variant="callout" style={[styles.flexText, { color: S.palette.textSecondary }]}>{f.label}</T><View style={styles.right}><Quiet v={f.value} style={styles.alignR} /></View>
         </View>)}
@@ -148,6 +151,8 @@ function Body({ tab, a }: { tab: Tab; a: boolean }) {
         </View>
       </View>; }
     case "links": return <View style={styles.points}>{(tab.links ?? []).map((l) => <LinkRow key={l.testID} l={l} active={a} />)}</View>;
+    case "segments": return <View testID={a ? "college-tab-segments" : undefined}><Segments segs={tab.segments ?? []} active={a} /></View>;
+    case "grid": return <Grid tiles={tab.grid ?? []} active={a} />;
     case "lead": return <View testID={a ? tab.tid ?? "college-tab-lead" : undefined} style={styles.points}>
       <LeadBody lead={tab.lead!} active={a} />
       {(tab.links ?? []).map((l) => <LinkRow key={l.testID} l={l} active={a} />)}

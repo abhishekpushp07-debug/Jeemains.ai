@@ -9,7 +9,11 @@ import { day, host, inr, inrShort, isNA, num, str } from "./format";
 
 export type Fact = { label: string; value: string | null }; // null → "Not available" in quiet text
 export type Aspect = { title: string; points: string[] };
-export type Row = { label: string; sub?: string; value?: string | null; chip?: string };
+export type CutLink = { exam: string; college: string; branch: string; category: string; close?: number }; // Phase 56: a JoSAA row -> Rank
+export type Row = { label: string; sub?: string; value?: string | null; chip?: string; link?: CutLink };
+/** Phase 56 (REQ-1225): one segment card: icon, title, 2-4 fact chips, its source line (a college claim says so). */
+export type Segment = { key: string; icon: string; title: string; chips: string[]; sources: { url: string; label: string }[]; claim?: boolean; claim_label?: string };
+export type GridTile = { key: string; icon: string; label: string; on: boolean };
 export type LinkItem = { icon: "bell" | "news" | "phone" | "mail" | "globe" | "pin"; label: string; sub?: string; chip?: string; url: string | null; testID: string };
 export type Model = {
   key: string; title: string; stream: "engineering" | "medical";
@@ -31,7 +35,7 @@ export type Model = {
 
 /** A college.v3 tab as the phone draws it (tabs.ts Tab without its id / backdrop plumbing). */
 export type V3Tab = {
-  kind: "photo" | "band" | "text" | "points" | "tiles" | "ranks" | "list" | "route" | "big" | "chips" | "seats" | "links" | "lead"; lead?: LeadData;
+  kind: "photo" | "band" | "text" | "points" | "tiles" | "ranks" | "list" | "route" | "big" | "chips" | "seats" | "links" | "lead" | "segments" | "grid"; lead?: LeadData; segments?: Segment[]; grid?: GridTile[];
   title?: string; text?: string; caption?: string; note?: string; year?: string | null; points?: string[]; facts?: Fact[]; rows?: Row[]; steps?: string[];
   chips?: string[]; chipOn?: number; seats?: Model["seats"]; links?: LinkItem[]; head?: { label: string; value: string } | null; pic?: Picture | null;
   sources?: { host: string; url: string }[]; checked?: string | null; tid?: string;
@@ -80,7 +84,9 @@ function readTabs(tabs: any[], first: string | undefined): V3Tab[] {
     if (t.kind === "tiles" || t.kind === "big" || t.kind === "table") out.facts = t.facts.map((f: any) => ({ label: f.label, value: v3Value(f.value) }));
     if (t.head) out.head = { label: t.head.label, value: inrShort(t.head.value.inr)! };
     if (t.kind === "ranks") out.rows = t.rows.map((r: any) => ({ label: r.type, value: r.rank === "Not ranked" || isNA(r.rank) ? null : `#${r.rank}`, chip: r.year ? String(r.year) : undefined }));
-    if (t.kind === "list" || t.kind === "quota") out.rows = t.rows.map((r: any) => ({ label: r.label, ...(r.sub ? { sub: r.sub } : {}), ...(r.value !== undefined ? { value: v3Value(r.value) } : {}) })); // a row with no value (a name: alumni, founder) shows no "Not available"
+    if (t.kind === "list" || t.kind === "quota") out.rows = t.rows.map((r: any) => ({ label: r.label, ...(r.sub ? { sub: r.sub } : {}), ...(r.value !== undefined ? { value: v3Value(r.value) } : {}), ...(r.link ? { link: r.link } : {}) }));
+    if (t.kind === "segments") out.segments = t.segments; // Phase 56: engineering v2 (server templates)
+    if (t.kind === "grid") out.grid = t.grid; // a row with no value (a name: alumni, founder) shows no "Not available"
     if (t.kind === "quota") Object.assign(out, { chips: t.quotas, chipOn: t.on });
     if (t.kind === "route") out.steps = t.steps;
     if (t.kind === "chips") out.chips = t.chips;

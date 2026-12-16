@@ -25,7 +25,11 @@ router = APIRouter(tags=["witcards"])
 TEX = Path("/app/content_kit/tools/tex2svg.mjs")
 SHAPES = {"line", "vector", "circle", "rect", "path", "arc", "angle", "label", "axes", "plot"}
 TONES = {None, "ink", "accent", "muted"}
-LIMITS = {"title": 70, "core": 60, "shortcut": 220, "insight": 220, "trap": 160}  # core in words, others in characters
+LIMITS = {"title": 70, "core": 60, "shortcut": 220, "insight": 220, "trap": 160, "example": 220}  # core in words, others in characters
+# Phase 59 (REQ-1250): witcard.v2 = v1 + an optional figure and example. v1 files and cards keep working unchanged.
+FORMATS = {"witcard.v1", "witcard.v2"}
+FIGURE_KINDS = {"free", "ai", "diagram"}
+FIGURE_KEYS = {"key", "kind", "credit", "licence", "source_url", "source", "labels"}  # Phase 60: + source name, app-drawn labels
 REQUIRED = ("id", "exams", "chapter_id", "subtopic_id", "title", "core", "shortcut", "insight", "ncert")
 
 
@@ -48,11 +52,12 @@ def check_card(c: dict, idx: dict) -> list[str]:
         errs.append("exams must include the chapter's exam")
     if len(c["core"].split()) > LIMITS["core"]:
         errs.append("core idea over 60 words")
-    for k in ("title", "shortcut", "insight", "trap"):
+    for k in ("title", "shortcut", "insight", "trap", "example"):
         if c.get(k) and len(c[k]) > LIMITS[k]:
             errs.append(f"{k} too long")
-    if re.search(r"\bPYQ|\d+\s*(times|%)\s*(in|asked)", " ".join(str(c.get(k, "")) for k in ("shortcut", "insight", "trap")), re.I):
+    if re.search(r"\bPYQ|\d+\s*(times|%)\s*(in|asked)", " ".join(str(c.get(k, "")) for k in ("shortcut", "insight", "trap", "example")), re.I):
         errs.append("no PYQ counts or statistics")
+    errs += check_figure(c.get("figure"))
     d = c.get("diagram")
     if d is not None:
         w, h, items = d.get("w"), d.get("h"), d.get("items")
@@ -69,6 +74,38 @@ def check_card(c: dict, idx: dict) -> list[str]:
                 if it.get("t") == "label" and len(str(it.get("text", ""))) > 40:
                     errs.append(f"diagram item {i}: label too long")
     return errs
+
+
+def check_figure(f) -> list[str]:
+    """witcard.v2 figure: {key, kind: free | ai | diagram, credit, licence, source_url}. A free figure names its licence and
+    source; an AI one is credited; a "diagram" one is the card's own code-drawn diagram."""
+    if f is None:
+        return []
+    if not isinstance(f, dict) or set(f) - FIGURE_KEYS:
+        return ["figure has unknown fields"]
+    errs = []
+    if not re.fullmatch(r"[a-z0-9][a-z0-9._/-]{0,119}", str(f.get("key", ""))):
+        errs.append("figure key missing or not allowed")
+    if f.get("kind") not in FIGURE_KINDS:
+        errs.append("figure kind must be free, ai or diagram")
+    if any(len(str(f.get(k) or "")) > 200 for k in ("credit", "licence", "source_url")):
+        errs.append("figure credit, licence or source too long")
+    if f.get("source_url") and not str(f["source_url"]).startswith("https://"):
+        errs.append("figure source_url must be https")
+    if f.get("kind") == "free" and not (f.get("licence") and f.get("source_url") and f.get("credit")):
+        errs.append("a free figure needs its credit, licence and source_url")
+    if f.get("kind") == "ai" and not f.get("credit"):
+        errs.append("an AI figure needs its credit")
+    labels = f.get("labels") or []
+    if not isinstance(labels, list) or len(labels) > 4 or any(not isinstance(x, str) or not 0 < len(x) <= 12 for x in labels):
+        errs.append("figure labels: up to 4 short strings")
+    if f.get("kind") == "free" and not re.search(r"^(public domain|cc0|cc[ -]?by(-sa)?)", str(f.get("licence", "")), re.I):
+        errs.append("figure licence must be PD, CC0, CC BY or CC BY-SA")
+    return errs
+
+
+def card_format(c: dict) -> str:
+    return "witcard.v2" if c.get("figure") or c.get("example") else "witcard.v1"
 
 
 def tex_to_svg(formulas: dict) -> dict:
@@ -123,7 +160,7 @@ def import_cards(db_sync, cards: list[dict]) -> dict:
             failures.append({"id": c["id"], "reasons": [f"formula too wide ({wx:.0f}ex > 64ex): split it or shorten it"]})
             continue
         svg, glyphs = shrink_svg(f["svg"]) if f else (None, {})
-        doc = {**c, "format": "witcard.v1", "formula_svg": svg, "glyphs": glyphs,
+        doc = {**c, "format": card_format(c), "formula_svg": svg, "glyphs": glyphs,
                "links": [c["chapter_id"]] + (["neet-" + c["chapter_id"][4:]] if c["chapter_id"].startswith("jee-") and "NEET" in c["exams"] else [])}
         doc["hash"] = hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()[:16]
         r = db_sync["witcards"].update_one({"id": c["id"]}, {"$set": doc, "$setOnInsert": {"created_at": datetime.now(timezone.utc)}}, upsert=True)
@@ -145,6 +182,8 @@ async def _chapter_payload(chapter_id: str):
     glyphs: dict = {}
     for d in docs:
         d["subtopic_key"] = d["subtopic_id"].rsplit("-", 1)[1]
+        if (d.get("figure") or {}).get("key"):  # Phase 60: v2 figure key -> the app's figure URL (long-cached)
+            d["figure"]["url"] = f"/api/witcards/fig/{d['figure']['key']}"
         glyphs.update(d.pop("glyphs", None) or {})
     sig = hashlib.sha256("".join(d["hash"] for d in docs).encode()).hexdigest()[:24]
     if _cache.get(chapter_id, (None,))[0] != sig:
@@ -166,6 +205,25 @@ async def chapter_cards(chapter_id: str, if_none_match: Optional[str] = Header(N
     if if_none_match == etag:
         return Response(status_code=304, headers=headers)
     return Response(content=body, media_type="application/json", headers=headers)
+
+
+@router.get("/witcards/fig/{key:path}")
+def figure_file(key: str):
+    """Phase 60 (REQ-1265): a stored figure (WebP), immutable by its content hash, so it is cached for a year."""
+    from features.witcards.engine.core import FIG_PREFIX, get_blob
+    if not re.fullmatch(r"[a-z0-9][a-z0-9._/-]{0,119}\.webp", key) or ".." in key:
+        return JSONResponse(status_code=404, content={"detail": "not found"})
+    try:
+        data = _figs.get(key) or get_blob(FIG_PREFIX + key)
+    except Exception:
+        return JSONResponse(status_code=404, content={"detail": "not found"})
+    _figs[key] = data
+    while len(_figs) > 256:
+        _figs.pop(next(iter(_figs)))
+    return Response(content=data, media_type="image/webp", headers={"Cache-Control": "public, max-age=31536000, immutable"})
+
+
+_figs: dict = {}
 
 
 @router.get("/witcards/counts")
@@ -245,6 +303,6 @@ if __name__ == "__main__":
     sdb["witcards"].create_index("links")
     sdb["witcard_marks"].create_index("account_id", unique=True)
     data = json.loads(Path(sys.argv[1]).read_text())
-    if data.get("format") != "witcard.v1":
-        sys.exit("file format must be witcard.v1")
+    if data.get("format") not in FORMATS:
+        sys.exit("file format must be witcard.v1 or witcard.v2")
     print(json.dumps(import_cards(sdb, data["cards"]), indent=1))

@@ -34,6 +34,7 @@ DIR = Path(__file__).resolve().parents[2] / "data" / "colleges" / "release"
 FORMAT = "college-release.v1"
 RELEASES = "college_releases"
 # collection -> the fields that make a document unique (its key)
+PICTURE_COLLS = ("college_images", "college_story_images", "college_drawings")  # Phase 55
 KEYS = {"colleges": ("id",), "college_sections": ("college_id", "section", "version"), "college_stories": ("college_id", "story", "version"),
         "college_images": ("college_id", "slot", "key_full"), "college_story_images": ("college_id", "story", "key_full"), "college_drawings": ("key_full",)}
 VERSIONED = {"college_sections": "section", "college_stories": "story"}
@@ -65,6 +66,9 @@ def export(db, out: Path = DIR) -> dict:
     files, counts = {}, {}
     for coll in KEYS:
         docs = colleges if coll == "colleges" else [d for d in db[coll].find({}, {"_id": 0}) if coll == "college_drawings" or d.get("college_id") in ids]
+        from features.colleges import photos
+        if photos.OFF:  # Phase 55: a release carries no picture records and no Campus (photos-only) story versions
+            docs = [] if coll in PICTURE_COLLS else [d for d in docs if not (coll == "college_stories" and d.get("story") == "campus")]
         docs.sort(key=lambda d: json.dumps(_key(coll, d), default=str))
         raw = "".join(json.dumps(d, ensure_ascii=False, sort_keys=True, separators=(",", ":"), default=str) + "\n" for d in docs).encode()
         name = f"{coll}.jsonl.gz"
@@ -145,6 +149,11 @@ async def apply(db, src: Path = DIR, pictures: bool = True) -> dict:
         _last.clear(); _last.update({**res, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})  # health shows it; no write
         return res
     bundle = {coll: _read_docs(src / f"{coll}.jsonl.gz") for coll in KEYS}
+    from features.colleges import photos
+    if photos.OFF:  # Phase 55 (owner order): an older release never re-adds picture records or photo tabs a newer version removed
+        for coll in PICTURE_COLLS:
+            bundle[coll] = []
+        bundle["college_stories"] = [d for d in bundle["college_stories"] if d.get("story") != "campus"]
     tests = [d["id"] for d in bundle["colleges"] if mode.is_test(d["id"])]
     if tests:  # never let a test college in, whatever the bundle says
         return await _record(db, {"status": "refused", "why": f"test-marked colleges in the bundle: {tests[:3]}", "release": man["release"], "changed": 0})

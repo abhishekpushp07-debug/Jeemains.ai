@@ -2,7 +2,7 @@
 // subtopic and card counts or "Soon", Biology grouped Botany / Zoology, and a Favourites button.
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { memo, useEffect, useMemo, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { isSubjectId, SUBJECTS } from "@/src/explore/explore";
@@ -66,6 +66,16 @@ export default function SubjectPage() {
         </View>
         <SheetButton testID="subject-favourites-button" icon="star" label="Favourites" onPress={() => router.push(`/favourites/${sid}`)} />
       </View>
+      {/* Phase 59 (REQ-1244): the Important section: the cards saved with the balloon, opened in the same viewer */}
+      <Pressable testID="subject-important-open" accessibilityRole="button" accessibilityLabel="Open Important cards" onPress={() => router.push(`/cards/important?subject=${sid}`)}
+        style={({ pressed }) => [styles.important, { borderColor: ink.soft, opacity: pressed ? 0.7 : 1 }]}>
+        <Icon name="star" size={18} color={ink.on} />
+        <View style={{ flex: 1 }}>
+          <T variant="headline" style={{ color: ink.on }}>Important</T>
+          <T testID="subject-important-hint" variant="caption" numberOfLines={1} style={{ color: ink.soft }}>Saved cards, one swipe at a time</T>
+        </View>
+        <Icon name="chevronRight" size={18} color={ink.soft} />
+      </Pressable>
       <WaterSwitch testID="subject-class-tabs" value={cls} onChange={pick} ids={["subject-tab-11", "subject-tab-12"]} />
       {syl && total.chapters ? ( // not while the exam / syllabus is still settling (no "0 chapters" flash)
         <View style={{ gap: 8 }}>
@@ -176,6 +186,7 @@ export function useSeenByChapter(counts: Record<string, number>) {
 }
 
 const styles = StyleSheet.create({
+  important: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, borderRadius: 16, borderWidth: 1 },
   sheet: { marginHorizontal: 12, marginBottom: 16 },
   top: { flexDirection: "row", alignItems: "center", gap: 12 },
   row: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 14 },

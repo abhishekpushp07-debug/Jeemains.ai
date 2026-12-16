@@ -2,6 +2,9 @@
 import os, json, re, subprocess, random
 import requests, pytest
 from dotenv import load_dotenv
+import pytest
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
+import pytest
 load_dotenv('/app/mobile/.env')
 BASE = os.environ.get('EXPO_PUBLIC_BACKEND_URL').rstrip('/')
 NEW4 = ["m-g-m-medical-college-indore", "r-n-t-medical-college-udaipur", "kasturba-medical-college-manipal",
@@ -36,8 +39,11 @@ def test_index_90_live(med):
 def test_new_page_sections(cid):
     d = get(f"/api/colleges/{cid}")
     pub = {s["key"]: s for s in d["stories"] if s["status"] == "published"}
-    for k in ("updates", "hostel_life", "campus_life", "admission", "courses"):
+    for k in ("updates", "hostel_life", "admission", "courses") + (() if PHOTOS_OFF else ("campus_life",)):
         assert k in pub, (cid, k)
+    if PHOTOS_OFF:  # Phase 55: life sections keep facts + fixed cards, no photo tabs
+        assert not any(t.get("kind") == "photo" for k in ("hostel_life", "campus_life") if k in pub for t in pub[k]["data"]["lead"])
+        return
     for k in ("hostel_life", "campus_life"):
         caps = [t.get("caption") for t in pub[k]["data"]["lead"] if t.get("kind") == "photo"]
         assert caps and all("representative image" in (c or "").lower() for c in caps), (cid, k, caps)

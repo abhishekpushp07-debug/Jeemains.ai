@@ -26,6 +26,7 @@ from features.colleges import storage
 from features.colleges import story_pictures as sp
 from features.colleges import v2
 from features.colleges.router import build_index, college_doc
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
 
 load_dotenv('/app/frontend/.env')
 API = os.environ['EXPO_PUBLIC_BACKEND_URL'].rstrip('/') + '/api'
@@ -77,6 +78,7 @@ def live_text(docs) -> str:
 
 
 # ---------- REQ-918..932, 936, 939: both streams in one file ----------
+@pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 def test_good_file_both_streams_publish_twelve_stories():
     async def go(db):
         rep = await im.import_text(db, (V2 / "good_two.md").read_text(), "good_two.md")
@@ -261,6 +263,7 @@ IMPORTED = {"iit-bombay", "nit-trichy", "jamia-millia-islamia-new-delhi", "thapa
     if r["status"] == "done"}  # Phase 45: + the 26-50 batch
 
 # ---------- REQ-937 / Q-383: v1 keeps working and is read as v2 ----------
+@pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 def test_v1_files_still_import_and_read_as_stories():
     async def go(db):
         rep = await im.import_text(db, (HERE / "good_chatgpt_three.md").read_text(), "good_chatgpt_three.md")
@@ -284,6 +287,12 @@ def no_mid(v):
     return [no_mid(x) for x in v] if isinstance(v, list) else v
 
 
+def _nopic(x):
+    if isinstance(x, dict):
+        return {k: _nopic(v) for k, v in x.items() if k not in ("picture", "pictures", "hero", "preview", "hero_thumb")}
+    return [_nopic(v) for v in x] if isinstance(x, list) else x
+
+
 def test_live_api_lost_nothing():
     """Q-383: the live index (engineering default) and the 3 live sample colleges, against the snapshot taken before 39a."""
     snap = HERE / "v2" / "before"
@@ -292,10 +301,12 @@ def test_live_api_lost_nothing():
     assert {c["id"] for c in before["colleges"]} <= {c["id"] for c in now["colleges"]} and now["count"] >= 379
     keep = {c["id"]: c for c in now["colleges"]}
     for c in before["colleges"]:
-        assert {k: keep[c["id"]].get(k) for k in c} == c or c["id"] in IMPORTED  # every field still there, same value (43b pilots + 44 batch: new versions)
+        assert {k: keep[c["id"]].get(k) for k in c if not (PHOTOS_OFF and k in ("preview", "hero_thumb"))} == {k: v for k, v in c.items() if not (PHOTOS_OFF and k in ("preview", "hero_thumb"))} or c["id"] in IMPORTED  # every field still there, same value (43b pilots + 44 batch: new versions)
     for cid in [x for x in SAMPLES if x not in IMPORTED]:  # Phase 43b: the pilot colleges are new versions by design (REQ-1065)
         b = json.loads((snap / f"{cid}.json").read_text())
         a = requests.get(f"{API}/colleges/{cid}", timeout=30).json()
+        if PHOTOS_OFF:  # Phase 55: compare everything except picture fields
+            a, b = _nopic(a), _nopic(b)
         assert {k: v for k, v in no_mid(a).items() if k in b} == b, cid  # 39b only adds the 720 px "mid" picture size
         st = {s["key"]: s for s in a["stories"]}
         for name, s in b["sections"].items():
@@ -352,6 +363,7 @@ def test_batch_of_100_colleges_is_fast(tmp_path):
 
 
 # ---------- Q-385: one 12-story college's JSON ----------
+@pytest.mark.skipif(PHOTOS_OFF, reason="Phase 55 owner order: college photos are off; covered by test_phase55_no_photos.py")
 def test_payload_of_one_twelve_story_college_is_small():
     async def go(db):
         txt = (V2 / "good_two.md").read_text()

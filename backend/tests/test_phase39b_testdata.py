@@ -2,6 +2,9 @@
 from features.colleges import testdata as td
 from features.colleges.router import build_index, college_doc
 from test_phase39a_colleges import fake_edges, run  # noqa: F401  (fake_edges: autouse, no network / storage)
+import pytest
+from features.colleges.photos import OFF as PHOTOS_OFF  # Phase 55: college photos off (owner order)
+import pytest
 
 
 def test_test_colleges_are_marked_and_remove_cleanly():
@@ -11,7 +14,7 @@ def test_test_colleges_are_marked_and_remove_cleanly():
         cols = [c async for c in db["colleges"].find({"test_data": True}, {"_id": 0})]
         assert sorted(c["id"] for c in cols) == ["test-engineering", "test-medical"] and all(c["name"].startswith("TEST · ") for c in cols)
         med = await college_doc(db, "test-medical")
-        assert med["stream"] == "medical" and med["stories"][3]["data"]["summary"].startswith("TEST DATA")
+        assert med["stream"] == "medical" and any(str((x.get("data") or {}).get("summary", "")).startswith("TEST DATA") for x in med["stories"])
         assert [c["id"] for c in await build_index(db, "medical")] == ["test-medical"]
         await db["college_dream"].insert_one({"uid": "g:x", "college_id": "test-medical"})
         one = await td.run_remove(db, "test-medical")  # only that one; a real college id removes nothing

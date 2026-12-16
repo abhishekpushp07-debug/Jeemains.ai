@@ -1,0 +1,2599 @@
+{
+ "chapter": "jee-phy-11-laws-of-motion",
+ "status": "complete",
+ "at": "2026-12-16T15:00:39.588039+00:00",
+ "cap": 4.3,
+ "published": 122,
+ "drafted": 129,
+ "dropped": [
+  {
+   "id": "wc-phy11-lom-s05-10",
+   "title": "Equal contact forces give inverse accelerations",
+   "why": "checker: Overgeneralized. Equal and opposite contact forces imply inverse accelerations only if those forces are the net forces on the two bodies. In many contact situations, such as blocks pushed tog"
+  },
+  {
+   "id": "wc-phy11-lom-s05-03",
+   "title": "Contact force between blocks pushed together",
+   "why": "trap too long"
+  },
+  {
+   "id": "wc-phy11-lom-s06-04",
+   "title": "Body at rest splits: equal, opposite momenta",
+   "why": "checker: The statement is only true for a body splitting into two fragments. If it breaks into more than two pieces, the individual fragment momenta need not be equal and opposite; only their vector s"
+  },
+  {
+   "id": "wc-phy11-lom-s06-08",
+   "title": "Momentum conserved does not mean energy conserved",
+   "why": "checker: False in general: kinetic energy after a collision can be greater than before in a superelastic/explosive collision where internal energy is converted to kinetic energy. The formula K_f <= K_"
+  },
+  {
+   "id": "wc-phy11-lom-s06-09",
+   "title": "Man walks on boat: displacements inversely proportional",
+   "why": "checker: The example is misleading/wrong if 'walks 3 m on the boat' means 3 m relative to the boat, as is usual. Then the boat moves 1.0 m backward, not 1.5 m. The relation m1 x1 = m2 x2 uses ground-f"
+  },
+  {
+   "id": "wc-phy11-lom-s06-11",
+   "title": "Horizontal momentum conserved despite gravity",
+   "why": "trap too long"
+  },
+  {
+   "id": "wc-phy11-lom-s08-01",
+   "title": "Normal force is perpendicular, not always mg",
+   "why": "checker: Core statement is misleading: N equals mg only on a horizontal surface with no other vertical/perpendicular forces and no vertical acceleration. On an incline with no other perpendicular forc"
+  }
+ ],
+ "import_failures": [
+  {
+   "id": "wc-phy11-lom-s04-06",
+   "reasons": [
+    "duplicate within the file",
+    "duplicate of existing card wc-phy11-lom-s02-12"
+   ]
+  },
+  {
+   "id": "wc-phy11-lom-s08-11",
+   "reasons": [
+    "figure labels: up to 4 short strings"
+   ]
+  },
+  {
+   "id": "wc-phy11-lom-s10-10",
+   "reasons": [
+    "figure labels: up to 4 short strings"
+   ]
+  },
+  {
+   "id": "wc-phy11-lom-s05-08",
+   "reasons": [
+    "formula too wide (97ex > 64ex): split it or shorten it"
+   ]
+  }
+ ],
+ "spend": {
+  "check": 0.9696,
+  "image": 2.24,
+  "text": 0.789,
+  "vision": 0.2865
+ },
+ "total_usd": 4.2851,
+ "figure_usd": 2.5265,
+ "projected_15000_usd": 310.64,
+ "free_share": 19.7,
+ "figures": 34,
+ "this_run": {
+  "source_fetches": 0,
+  "cached_fetches": 38,
+  "ai_calls": 0,
+  "cached_ai": 75
+ },
+ "refused": {
+  "openstax.org": "robots.txt disallows /apps/archive/20260604.144757/resources/",
+  "nroer.gov.in": "network: ConnectTimeout",
+  "www.googleapis.com": "finder skipped: no Google Custom Search key configured (finder only, never a source)"
+ },
+ "licence_rejected": [],
+ "rows": [
+  {
+   "id": "wc-phy11-lom-s01-01",
+   "title": "Aristotle wrongly thought force keeps bodies moving",
+   "old": false,
+   "group": "s01-aristotle_cart",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 4366,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s01-02",
+   "title": "Friction, not inertia, brings bodies to rest",
+   "old": false,
+   "group": "s01-sliding_block",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 6864,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s01-03",
+   "title": "Zero net force gives constant velocity, not zero force",
+   "old": false,
+   "group": "s01-air_puck",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY 2.0",
+   "bytes": 33948,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s01-04",
+   "title": "Galileo's incline shows motion persists without a push",
+   "old": false,
+   "group": "s01-galileo_incline",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 22180,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s01-05",
+   "title": "Zero friction predicts endless uniform straight motion",
+   "old": false,
+   "group": "s01-air_puck",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY 2.0",
+   "bytes": 33948,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s01-06",
+   "title": "Friction gives deceleration a = mu g on a level floor",
+   "old": false,
+   "group": "s01-sliding_block",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 6864,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s01-07",
+   "title": "Aristotle treated rest as the natural state of bodies",
+   "old": false,
+   "group": "s01-aristotle_cart",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 4366,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s01-08",
+   "title": "Impetus idea: a stored push that fades with time",
+   "old": false,
+   "group": "s01-sliding_block",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 6864,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s01-09",
+   "title": "Inertia is resistance to any change in velocity",
+   "old": false,
+   "group": "s01-sliding_block",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 6864,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s01-10",
+   "title": "Kinetic friction always opposes relative sliding motion",
+   "old": false,
+   "group": "s01-sliding_block",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 6864,
+   "published": true,
+   "fixed": "The example is under-specified/misleading: friction on the box is to the right only if the belt surface moves right relative to the box, e.g. the box is at rest or moving slower than the belt. If the box moves right faster than the belt, kinetic friction is to the left."
+  },
+  {
+   "id": "wc-phy11-lom-s01-11",
+   "title": "Net force, not applied force, sets the acceleration",
+   "old": false,
+   "group": "s01-sliding_block",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 6864,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s02-01",
+   "title": "Inertia is resistance to change in velocity",
+   "old": false,
+   "group": "s02-braking_car",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 23502,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s02-02",
+   "title": "First law: zero net force gives constant velocity",
+   "old": false,
+   "group": "s02-balanced_block",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 5832,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s02-03",
+   "title": "Zero net force means zero acceleration, not zero speed",
+   "old": false,
+   "group": "s02-braking_car",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 23502,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s02-04",
+   "title": "Friction changes velocity; it does not sustain it",
+   "old": false,
+   "group": "s02-frictionless_puck",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY 2.0",
+   "bytes": 33948,
+   "published": true,
+   "fixed": "Misleading/partly wrong: friction does not always reduce speed or oppose the body's motion; static friction can act forward and can accelerate a body, e.g. walking, a driven wheel, or a block on an accelerating belt. The formula a = -μg is valid only for kinetic sliding friction on a horizontal surface with no other horizontal forces, taking positive along motion."
+  },
+  {
+   "id": "wc-phy11-lom-s02-05",
+   "title": "Inertial frames: no acceleration, first law holds",
+   "old": false,
+   "group": "s02-accelerating_truck",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 18242,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s02-06",
+   "title": "Pseudo force equals minus ma in accelerating frames",
+   "old": false,
+   "group": "s02-accelerating_truck",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 18242,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s02-07",
+   "title": "Seatbelts supply the force that stops your body",
+   "old": false,
+   "group": "s02-braking_car",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 23502,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s02-08",
+   "title": "Mass stays fixed; weight changes with gravity",
+   "old": false,
+   "group": "s02-balanced_block",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 5832,
+   "published": true,
+   "fixed": "Core facts and numbers are correct, but the insight is misleading: although inertia/mass is unchanged on the Moon, starting or stopping a run is not simply 'as hard as on Earth' because the available ground friction/traction depends on the smaller normal force."
+  },
+  {
+   "id": "wc-phy11-lom-s02-09",
+   "title": "Uniform circular motion still needs a net force",
+   "old": false,
+   "group": "s02-frictionless_puck",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY 2.0",
+   "bytes": 33948,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s02-10",
+   "title": "Coasting spacecraft needs no thrust to keep going",
+   "old": false,
+   "group": "s02-frictionless_puck",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY 2.0",
+   "bytes": 33948,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s02-11",
+   "title": "For equilibrium, sum of forces vanishes on each axis",
+   "old": false,
+   "group": "s02-balanced_block",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 5832,
+   "published": true,
+   "fixed": "Misleading wording: a force angled above the horizontal reduces the normal force, but an ordinary push directed downward at an angle increases the normal force. The example's formula is correct only for an applied force with an upward vertical component."
+  },
+  {
+   "id": "wc-phy11-lom-s02-12",
+   "title": "Apparent weight changes in an accelerating lift",
+   "old": false,
+   "group": "s02-accelerating_truck",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 18242,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-01",
+   "title": "Constant velocity means zero net force",
+   "old": true,
+   "group": "s03-sliding_block_friction",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9868,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s03-01",
+   "title": "Inertia scales with mass, not speed",
+   "old": false,
+   "group": "s03-sliding_block_friction",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9868,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s03-02",
+   "title": "Accelerating frames need pseudo forces",
+   "old": false,
+   "group": "s03-passenger_braking",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 30744,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s03-03",
+   "title": "Friction stops sliding; removing it keeps motion",
+   "old": false,
+   "group": "s03-sliding_block_friction",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9868,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s03-04",
+   "title": "Only external forces change a system's momentum",
+   "old": false,
+   "group": "s03-force_vectors",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18462,
+   "published": true,
+   "fixed": "Use of \"system's total velocity\" is incorrect/misleading. Internal forces cannot change the system's total momentum or centre-of-mass velocity, but \"total velocity\" is not a well-defined conserved quantity."
+  },
+  {
+   "id": "wc-phy11-lom-s03-05",
+   "title": "Book at rest: weight and normal reaction balance",
+   "old": false,
+   "group": "s03-book_on_table",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 42056,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s03-06",
+   "title": "Jerked card leaves coin to drop by inertia",
+   "old": false,
+   "group": "s03-passenger_braking",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 30744,
+   "published": true,
+   "fixed": "The coin does not have exactly zero horizontal force while in contact with the card; friction acts for a short time and can give a small horizontal impulse. So \"drops straight down\" and \"keeps zero horizontal velocity\" are only approximate/idealized statements."
+  },
+  {
+   "id": "wc-phy11-lom-s03-07",
+   "title": "Seat belts supply the force that stops you",
+   "old": false,
+   "group": "s03-passenger_braking",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 30744,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s03-08",
+   "title": "Rest and motion depend on chosen frame",
+   "old": false,
+   "group": "s03-passenger_braking",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 30744,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s03-09",
+   "title": "Vector sum of forces decides first-law state",
+   "old": false,
+   "group": "s03-force_vectors",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18462,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s03-10",
+   "title": "Zero velocity does not mean zero net force",
+   "old": false,
+   "group": "s03-force_vectors",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18462,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s03-11",
+   "title": "Coasting needs negligible net external force",
+   "old": false,
+   "group": "s03-sliding_block_friction",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9868,
+   "published": true,
+   "fixed": "The insight phrase \"nothing to push against\" is misleading: rockets/spacecraft do not need an external medium to push against. Coasting continues because the net external force, especially resistive force, is negligible."
+  },
+  {
+   "id": "wc-phy11-lom-s03-12",
+   "title": "Mass is not weight: inertia stays the same",
+   "old": false,
+   "group": "s03-book_on_table",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 42056,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-02",
+   "title": "Force is the rate of change of momentum",
+   "old": true,
+   "group": "s04-fbd_single",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-03",
+   "title": "Impulse is the area under the F–t graph",
+   "old": true,
+   "group": "s04-ft_graph",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 12972,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s04-01",
+   "title": "Net force, not single forces, sets acceleration",
+   "old": false,
+   "group": "s04-fbd_single",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s04-02",
+   "title": "Resolve forces along axes before applying F = ma",
+   "old": false,
+   "group": "s04-incline",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 15932,
+   "published": true,
+   "fixed": "Misleading simplification: for an angled pull, weight and normal do not by themselves cancel vertically; vertical balance is N + F sinθ − mg = 0, so N is not generally mg."
+  },
+  {
+   "id": "wc-phy11-lom-s04-03",
+   "title": "One newton equals one kg·m/s² exactly",
+   "old": false,
+   "group": "s04-fbd_single",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s04-04",
+   "title": "Same force, acceleration inversely with mass",
+   "old": false,
+   "group": "s04-fbd_single",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s04-05",
+   "title": "Acceleration shares the direction of net force",
+   "old": false,
+   "group": "s04-fbd_single",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s04-06",
+   "title": "Apparent weight changes in an accelerating lift",
+   "old": false,
+   "group": "s04-fbd_single",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": "Apparent weight depends on acceleration, not on whether the lift is going up or down. N = m(g+a) only for upward acceleration; for downward acceleration N = m(g−a), even if the lift is moving upward while slowing down."
+  },
+  {
+   "id": "wc-phy11-lom-s04-07",
+   "title": "Atwood machine: a and tension from two masses",
+   "old": false,
+   "group": "s04-atwood",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 5566,
+   "published": true,
+   "fixed": "The acceleration formula needs a sign convention or an absolute value. a = (m1−m2)g/(m1+m2) is signed if positive is chosen in the direction of m1's downward motion; the magnitude is |m1−m2|g/(m1+m2)."
+  },
+  {
+   "id": "wc-phy11-lom-s04-08",
+   "title": "Table block pulled by hanging mass, no friction",
+   "old": false,
+   "group": "s04-atwood",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 5566,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s04-09",
+   "title": "Friction enters the net force with a minus sign",
+   "old": false,
+   "group": "s04-fbd_single",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s04-10",
+   "title": "Rocket thrust from exhaust speed and mass rate",
+   "old": false,
+   "group": "s04-fbd_single",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s04-11",
+   "title": "Frictionless incline: a = g sinθ, mass cancels",
+   "old": false,
+   "group": "s04-incline",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 15932,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s04-12",
+   "title": "Use the mass of the body you analyze only",
+   "old": false,
+   "group": "s04-fbd_single",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-04",
+   "title": "Action and reaction act on different bodies",
+   "old": true,
+   "group": "s05-g1",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9134,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s05-01",
+   "title": "Checking whether two forces form a true pair",
+   "old": false,
+   "group": "s05-g1",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9134,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s05-02",
+   "title": "Action-reaction forces don't cancel on a single body",
+   "old": false,
+   "group": "s05-g1",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9134,
+   "published": true,
+   "fixed": "Misleading absolute statement: action-reaction forces do not cancel in a single body's free-body diagram, but they do cancel as internal forces when the two bodies are treated as one system."
+  },
+  {
+   "id": "wc-phy11-lom-s05-04",
+   "title": "Tension pairs the string with the block",
+   "old": false,
+   "group": "s05-g4",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 14452,
+   "published": true,
+   "fixed": "The formula T = mg is only valid for a hanging block in equilibrium. If the block accelerates, or if other forces act, tension need not equal mg."
+  },
+  {
+   "id": "wc-phy11-lom-s05-05",
+   "title": "Gun recoil follows from equal and opposite impulses",
+   "old": false,
+   "group": "s05-g3",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 14284,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s05-06",
+   "title": "Rocket thrust comes from pushing exhaust backward",
+   "old": false,
+   "group": "s05-g3",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 14284,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s05-07",
+   "title": "Walking: ground friction pushes you forward",
+   "old": false,
+   "group": "s05-g1",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9134,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s05-08",
+   "title": "Weight and normal force are not a pair",
+   "old": false,
+   "group": "s05-g2",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": "N = mg is not generally true; it holds only for a body on a horizontal surface in vertical equilibrium with no other vertical forces. The example is fine only under that condition."
+  },
+  {
+   "id": "wc-phy11-lom-s05-09",
+   "title": "Apple and Earth pull with equal force",
+   "old": false,
+   "group": "s05-g1",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9134,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s05-11",
+   "title": "Internal pair forces cancel for the whole system",
+   "old": false,
+   "group": "s05-g1",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9134,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s05-12",
+   "title": "Scale reading in a lift is a normal force",
+   "old": false,
+   "group": "s05-g2",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 19050,
+   "published": true,
+   "fixed": "The lift formula is conditional. For downward acceleration, N = m(g - a) is valid only while contact is maintained and a < g; in free fall the reading is zero, not negative."
+  },
+  {
+   "id": "wc-phy11-lom-05",
+   "title": "Isolated system: momentum is conserved",
+   "old": true,
+   "group": "s06-split",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 5832,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s06-01",
+   "title": "Momentum conservation holds component by component",
+   "old": false,
+   "group": "s06-collision",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18062,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s06-02",
+   "title": "Only external net force changes total momentum",
+   "old": false,
+   "group": "s06-split",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 5832,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s06-03",
+   "title": "Gun recoil: equal and opposite momentum",
+   "old": false,
+   "group": "s06-split",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 5832,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s06-05",
+   "title": "Perfectly inelastic: bodies stick, momentum conserved",
+   "old": false,
+   "group": "s06-collision",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18062,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s06-06",
+   "title": "Elastic head-on, equal masses: velocities swap",
+   "old": false,
+   "group": "s06-collision",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18062,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s06-07",
+   "title": "1D elastic collision: general velocity formulas",
+   "old": false,
+   "group": "s06-collision",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18062,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s06-10",
+   "title": "Rocket thrust from exhaust momentum rate",
+   "old": false,
+   "group": "s06-rocket",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 15316,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s06-12",
+   "title": "Centre of mass velocity survives internal collisions",
+   "old": false,
+   "group": "s06-collision",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18062,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-06",
+   "title": "Three forces in equilibrium close a triangle",
+   "old": true,
+   "group": "s07-concurrent_triangle",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18462,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-01",
+   "title": "Equilibrium means zero net force on every axis",
+   "old": false,
+   "group": "s07-resolution_components",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 16520,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-02",
+   "title": "Lami's theorem for three concurrent forces",
+   "old": false,
+   "group": "s07-concurrent_triangle",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 18462,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-03",
+   "title": "Smooth incline: normal force equals mg cos θ",
+   "old": false,
+   "group": "s07-fbd_block_incline",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 18566,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-04",
+   "title": "Angle of repose satisfies tan θ = μs",
+   "old": false,
+   "group": "s07-fbd_block_incline",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 18566,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-05",
+   "title": "Balancing force equals negative of the resultant",
+   "old": false,
+   "group": "s07-resolution_components",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 16520,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-06",
+   "title": "Symmetric two strings: T = W / (2 cos θ)",
+   "old": false,
+   "group": "s07-pulley_tension",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 12138,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-07",
+   "title": "Ideal string tension is uniform over smooth pulley",
+   "old": false,
+   "group": "s07-pulley_tension",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 12138,
+   "published": true,
+   "fixed": "Tension is uniform in an ideal string over a smooth pulley, but T = mg only if the hanging mass is in equilibrium or moving with constant velocity. In an accelerating system, such as an Atwood machine, T is generally not equal to mg. The formula T1 = T2 is general for the ideal pulley/string; T = mg needs the extra equilibrium condition."
+  },
+  {
+   "id": "wc-phy11-lom-s07-08",
+   "title": "Spring under load: kx = mg at equilibrium",
+   "old": false,
+   "group": "s07-pulley_tension",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 12138,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-09",
+   "title": "Sideways pull on a hanging load",
+   "old": false,
+   "group": "s07-resolution_components",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 16520,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-10",
+   "title": "Torque matters for extended bodies, not particles",
+   "old": false,
+   "group": "s07-resolution_components",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 16520,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-11",
+   "title": "Impending motion: friction reaches μsN at limit",
+   "old": false,
+   "group": "s07-fbd_block_incline",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 18566,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s07-12",
+   "title": "Constant velocity is also equilibrium",
+   "old": false,
+   "group": "s07-resolution_components",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 16520,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-07",
+   "title": "Static friction adjusts up to μsN",
+   "old": true,
+   "group": "s08-block_on_surface",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 42056,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-08",
+   "title": "Apparent weight in a lift",
+   "old": true,
+   "group": "s08-block_on_surface",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 42056,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s08-02",
+   "title": "Tension is equal throughout an ideal string",
+   "old": false,
+   "group": "s08-pulley",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 15022,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s08-03",
+   "title": "Atwood machine acceleration formula",
+   "old": false,
+   "group": "s08-pulley",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 15022,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s08-04",
+   "title": "Kinetic friction is μkN, speed-independent",
+   "old": false,
+   "group": "s08-block_on_surface",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 42056,
+   "published": true,
+   "fixed": "The statement “μk is always smaller than μs” is too absolute. Usually μk < μs for dry surfaces, but at Class 11 level it is safer to say generally/typically smaller, not always."
+  },
+  {
+   "id": "wc-phy11-lom-s08-05",
+   "title": "Frictionless incline gives a = g sinθ",
+   "old": false,
+   "group": "s08-incline",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 4714,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s08-06",
+   "title": "Angle of repose gives tanθ = μs",
+   "old": false,
+   "group": "s08-incline",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 4714,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s08-07",
+   "title": "Hooke's law: spring force opposes stretch",
+   "old": false,
+   "group": "s08-spring",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 7378,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s08-08",
+   "title": "Spring balance reads force, not mass",
+   "old": false,
+   "group": "s08-spring",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 7378,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s08-09",
+   "title": "Weight is mg and changes with g",
+   "old": false,
+   "group": "s08-block_on_surface",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 42056,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s08-10",
+   "title": "Fixed pulley axle bears the tension resultant",
+   "old": false,
+   "group": "s08-pulley",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "bytes": 15022,
+   "published": true,
+   "fixed": "The support force is the vector sum of the two tensions. It equals 2T only when the two string segments pull the pulley in the same direction/are parallel, as in a usual Atwood pulley. In general it is not always 2T."
+  },
+  {
+   "id": "wc-phy11-lom-s08-11",
+   "title": "Upward pull at an angle reduces normal force",
+   "old": false,
+   "group": "s08-block_on_surface",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 42056,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s08-12",
+   "title": "Contact force between pushed blocks",
+   "old": false,
+   "group": "s08-block_on_surface",
+   "source": "Wikimedia Commons",
+   "licence": "CC0",
+   "bytes": 42056,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-09",
+   "title": "Banked road: speed with no friction",
+   "old": true,
+   "group": "s09-banked_curve",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 5832,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-01",
+   "title": "Centripetal force is a net force, not a new one",
+   "old": false,
+   "group": "s09-flat_turn_friction",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 25436,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-02",
+   "title": "Centripetal force does no work on the body",
+   "old": false,
+   "group": "s09-flat_turn_friction",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 25436,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-03",
+   "title": "Angular speed links speed, radius and period",
+   "old": false,
+   "group": "s09-vertical_loop",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 13958,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-04",
+   "title": "Friction-limited maximum speed on a level turn",
+   "old": false,
+   "group": "s09-flat_turn_friction",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 25436,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-05",
+   "title": "Vertical circle: minimum speed at the top",
+   "old": false,
+   "group": "s09-vertical_loop",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 13958,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-06",
+   "title": "Vertical circle: tension at the lowest point",
+   "old": false,
+   "group": "s09-vertical_loop",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 13958,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-07",
+   "title": "Vertical circle: tension at the highest point",
+   "old": false,
+   "group": "s09-vertical_loop",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 13958,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-08",
+   "title": "Conical pendulum: period depends on height",
+   "old": false,
+   "group": "s09-conical_pendulum",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 13958,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-09",
+   "title": "Conical pendulum: tension exceeds weight",
+   "old": false,
+   "group": "s09-conical_pendulum",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 13958,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-10",
+   "title": "Centrifugal pseudo-force exists only in rotating frame",
+   "old": false,
+   "group": "s09-flat_turn_friction",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 25436,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-11",
+   "title": "Non-uniform circular motion: net force tilts",
+   "old": false,
+   "group": "s09-vertical_loop",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 13958,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s09-12",
+   "title": "Banked road with friction gives a speed range",
+   "old": false,
+   "group": "s09-banked_curve",
+   "source": "Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "bytes": 5832,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-10",
+   "title": "Atwood machine: one line for a",
+   "old": true,
+   "group": "s10-connected-blocks",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9438,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-01",
+   "title": "Free-body diagram: only external forces on the body",
+   "old": false,
+   "group": "s10-fbd-block",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 3930,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-02",
+   "title": "Put one axis along the acceleration",
+   "old": false,
+   "group": "s10-fbd-block",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 3930,
+   "published": true,
+   "fixed": "The formula a = g sinθ is only for a frictionless incline with no other force along the plane; as written on a general axes card it is misleading. Also N = mg cosθ is only true for the simple incline case with no other perpendicular force."
+  },
+  {
+   "id": "wc-phy11-lom-s10-03",
+   "title": "Incline with kinetic friction, block sliding down",
+   "old": false,
+   "group": "s10-fbd-block",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 3930,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-04",
+   "title": "Critical angle: tanθ equals μs for impending slip",
+   "old": false,
+   "group": "s10-fbd-block",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 3930,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-05",
+   "title": "Pushed pair: common a = F/(m1+m2)",
+   "old": false,
+   "group": "s10-connected-blocks",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9438,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-06",
+   "title": "Table block with hanging mass: a = m2g/(m1+m2)",
+   "old": false,
+   "group": "s10-connected-blocks",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9438,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-07",
+   "title": "Lift accelerating up: apparent weight m(g+a)",
+   "old": false,
+   "group": "s10-lift-scale",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 13812,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-08",
+   "title": "Lift in free fall: apparent weight is zero",
+   "old": false,
+   "group": "s10-lift-scale",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 13812,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-09",
+   "title": "Three coplanar forces: Lami's theorem",
+   "old": false,
+   "group": "s10-three-force-equilibrium",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 19148,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-10",
+   "title": "Least pull to start a block: μmg/√(1+μ²)",
+   "old": false,
+   "group": "s10-fbd-block",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 3930,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-11",
+   "title": "Check answers with limiting cases",
+   "old": false,
+   "group": "s10-fbd-block",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain",
+   "bytes": 3930,
+   "published": true,
+   "fixed": null
+  },
+  {
+   "id": "wc-phy11-lom-s10-12",
+   "title": "Action-reaction pairs never cancel",
+   "old": false,
+   "group": "s10-connected-blocks",
+   "source": "AI (Nano Banana)",
+   "licence": "",
+   "bytes": 9438,
+   "published": true,
+   "fixed": null
+  }
+ ],
+ "groups": {
+  "s01-aristotle_cart": {
+   "idea": "A person pushes a wooden cart steadily to the right across a rough floor, with a forward push arrow, a backward friction arrow, and a forward velocity arrow.",
+   "query": "cart pushed rough floor friction free body diagram",
+   "labels": [
+    "F",
+    "f",
+    "v"
+   ],
+   "figure": {
+    "key": "laws-of-moti/f85d2614424951ed.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Maxmath12",
+    "licence": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Friction_diagram.svg",
+    "bytes": 4366,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6"
+    ]
+   }
+  },
+  "s01-sliding_block": {
+   "idea": "A block slides to the right on a horizontal table, with a downward weight arrow, an upward normal arrow, and a leftward friction arrow opposing its motion.",
+   "query": "block sliding table friction normal weight diagram",
+   "labels": [
+    "mg",
+    "N",
+    "f",
+    "v"
+   ],
+   "figure": {
+    "key": "laws-of-moti/57c6030ea11a2178.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "mg",
+     "N",
+     "f",
+     "v"
+    ],
+    "bytes": 6864,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 3",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s01-galileo_incline": {
+   "idea": "A ball rolls down one smooth inclined plane, up a second incline of gentler slope, and almost reaches its starting height, with height markers on both sides.",
+   "query": "Galileo inclined plane ball height experiment",
+   "labels": [
+    "h",
+    "v",
+    "mg"
+   ],
+   "figure": {
+    "key": "laws-of-moti/0977202b9bac4a27.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "h",
+     "v",
+     "mg"
+    ],
+    "bytes": 22180,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 4",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s01-air_puck": {
+   "idea": "An air hockey puck floats on a cushion of air moving at constant velocity, with a velocity arrow along the table and balanced weight and normal arrows.",
+   "query": "air hockey table puck frictionless diagram",
+   "labels": [
+    "v",
+    "mg",
+    "N"
+   ],
+   "figure": {
+    "key": "laws-of-moti/102d4916f33824b2.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Stuart Kerr",
+    "licence": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Air_Hockey_Puck_On_Table_%28Off_Centre%29_%2814309930358%29.jpg",
+    "bytes": 33948,
+    "reused_from": "s02-frictionless_puck",
+    "replaced_ai": "laws-of-moti/e79b12a8690391bf.webp",
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: chapter free figure"
+    ]
+   }
+  },
+  "s02-balanced_block": {
+   "idea": "A block on a horizontal table moving at constant velocity, with weight mg pointing down, normal force N pointing up, applied force F pointing forward and friction f pointing backward.",
+   "query": "free body diagram block table forces",
+   "labels": [
+    "N",
+    "mg",
+    "F",
+    "f"
+   ],
+   "figure": {
+    "key": "laws-of-moti/41b441da4200bdac.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Email4mobile at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Friction_relative_to_normal_force_%28diagram%29.png",
+    "bytes": 5832,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: friction force diagram"
+    ],
+    "replaced_ai": "laws-of-moti/d3e8403c0a4df9a2.webp"
+   }
+  },
+  "s02-frictionless_puck": {
+   "idea": "A puck gliding on a frictionless air table along a straight dashed path with a velocity arrow, plus a curved path drawn with an inward arrow showing a tethered puck on a circle.",
+   "query": "air hockey puck velocity arrow",
+   "labels": [
+    "v",
+    "F_c",
+    "N",
+    "mg"
+   ],
+   "figure": {
+    "key": "laws-of-moti/102d4916f33824b2.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Stuart Kerr",
+    "licence": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Air_Hockey_Puck_On_Table_%28Off_Centre%29_%2814309930358%29.jpg",
+    "bytes": 33948,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6"
+    ]
+   }
+  },
+  "s02-accelerating_truck": {
+   "idea": "A truck accelerating to the right with an acceleration arrow, and a block on its flat floor with a backward pseudo force arrow and its weight and normal force shown.",
+   "query": "truck accelerating block pseudo force diagram",
+   "labels": [
+    "a",
+    "-ma",
+    "N",
+    "mg"
+   ],
+   "figure": {
+    "key": "laws-of-moti/f812ec2a08f0211e.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "a",
+     "-ma",
+     "N",
+     "mg"
+    ],
+    "bytes": 18242,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s02-braking_car": {
+   "idea": "A car decelerating to the left with a seated passenger who lurches forward, and a seatbelt force arrow pointing backward on the passenger's torso.",
+   "query": "car braking seatbelt passenger inertia diagram",
+   "labels": [
+    "v",
+    "a",
+    "F_belt",
+    "mg"
+   ],
+   "figure": {
+    "key": "laws-of-moti/226670803297b95f.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "v",
+     "a",
+     "F_belt",
+     "mg"
+    ],
+    "bytes": 23502,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s03-sliding_block_friction": {
+   "idea": "A wooden block slides left along a horizontal table, with an arrow for its velocity, a friction arrow opposing motion, and vertical arrows for the normal force up and weight down.",
+   "query": "block sliding friction free body diagram",
+   "labels": [
+    "v",
+    "f",
+    "N",
+    "mg"
+   ],
+   "figure": {
+    "key": "laws-of-moti/eaeefd89b966acdd.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "v",
+     "f",
+     "N",
+     "mg"
+    ],
+    "bytes": 9868,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 1",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s03-passenger_braking": {
+   "idea": "A car brakes sharply while a passenger's body lurches forward, with a forward arrow for the car's motion and a backward arrow for the seat-belt force.",
+   "query": "passenger lurching forward braking car inertia",
+   "labels": [
+    "v",
+    "a",
+    "F"
+   ],
+   "figure": {
+    "key": "laws-of-moti/9143a4a565181f35.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "v",
+     "a",
+     "F"
+    ],
+    "bytes": 30744,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s03-book_on_table": {
+   "idea": "A closed book lies at rest on a flat table, with a downward arrow for its weight and an upward arrow for the table's normal reaction.",
+   "query": "book on table normal force weight diagram",
+   "labels": [
+    "N",
+    "mg"
+   ],
+   "figure": {
+    "key": "laws-of-moti/d61182651e79eded.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Pradana Aumars ( talk · contribs )",
+    "licence": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rectangular_object_with_horizontal_force_on_flat_surface.jpg",
+    "bytes": 42056,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: incategory:\"Friction\""
+    ],
+    "replaced_ai": "laws-of-moti/9a53042f43ed2442.webp"
+   }
+  },
+  "s03-force_vectors": {
+   "idea": "Two or three force arrows meet at one point at different angles, and a dashed resultant arrow shows their vector sum.",
+   "query": "vector addition of forces resultant diagram",
+   "labels": [
+    "F1",
+    "F2",
+    "R"
+   ],
+   "figure": {
+    "key": "laws-of-moti/97701cddceb53d45.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Klaus-Dieter Keller",
+    "licence": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Inclined_plane_with_forces.svg",
+    "bytes": 18462,
+    "reused_from": "s07-concurrent_triangle",
+    "replaced_ai": "laws-of-moti/96f97cec263351be.webp",
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: chapter free figure"
+    ]
+   }
+  },
+  "s04-fbd_single": {
+   "idea": "A single block on a horizontal floor, with its weight mg pulling down, the floor's normal force N pushing up, an applied pull F to the right and kinetic friction f pointing left.",
+   "query": "free body diagram block friction normal weight",
+   "labels": [
+    "N",
+    "mg",
+    "F",
+    "f"
+   ],
+   "figure": {
+    "key": "laws-of-moti/83b6192560083029.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Hkakanis",
+    "licence": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Freebodydiagram.jpg",
+    "bytes": 19050,
+    "reused_from": "s05-g2",
+    "replaced_ai": "laws-of-moti/09c6a09c4968d3df.webp",
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 2",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: chapter free figure"
+    ]
+   }
+  },
+  "s04-atwood": {
+   "idea": "Two masses hang on opposite ends of a light string over a pulley, with the tension T pulling up on each mass, the weights m1g and m2g pulling down, and an arrow showing the acceleration a.",
+   "query": "Atwood machine diagram two masses pulley",
+   "labels": [
+    "T",
+    "m1g",
+    "m2g",
+    "a"
+   ],
+   "figure": {
+    "key": "laws-of-moti/403a585dd1fc94bb.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Indolences",
+    "licence": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Atwood_machine.svg",
+    "bytes": 5566,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 2"
+    ]
+   }
+  },
+  "s04-incline": {
+   "idea": "A block sliding down a smooth inclined plane at angle θ, with its weight mg split into components along and perpendicular to the slope, and the normal force N perpendicular to the surface.",
+   "query": "inclined plane forces diagram weight normal",
+   "labels": [
+    "N",
+    "mg",
+    "mg sinθ",
+    "θ"
+   ],
+   "figure": {
+    "key": "laws-of-moti/7ddef4ed34e4335a.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "4C",
+    "licence": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rownia.svg",
+    "bytes": 15932,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 4"
+    ]
+   }
+  },
+  "s04-ft_graph": {
+   "idea": "A force versus time graph where a force pulse rises, stays flat and falls, with the area under the curve shaded to represent the impulse.",
+   "query": "force time graph impulse area shaded",
+   "labels": [
+    "F",
+    "t",
+    "Δp"
+   ],
+   "figure": {
+    "key": "laws-of-moti/1d7e2f8375129e58.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "F",
+     "t",
+     "Δp"
+    ],
+    "bytes": 12972,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 5",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s05-g1": {
+   "idea": "Two blocks touch on a frictionless floor, one pushing the other, with equal and opposite contact force arrows drawn on each block.",
+   "query": "two blocks pushing contact force diagram",
+   "labels": [
+    "F12",
+    "F21",
+    "m1",
+    "m2"
+   ],
+   "figure": {
+    "key": "laws-of-moti/8daaaa5074756863.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "F12",
+     "F21",
+     "m1",
+     "m2"
+    ],
+    "bytes": 9134,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s05-g2": {
+   "idea": "A single block rests on a table, with its weight arrow pointing down and the normal force arrow pointing up, plus the reaction arrow on the table.",
+   "query": "block on table normal force weight diagram",
+   "labels": [
+    "mg",
+    "N",
+    "N'",
+    "m"
+   ],
+   "figure": {
+    "key": "laws-of-moti/83b6192560083029.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Hkakanis",
+    "licence": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Freebodydiagram.jpg",
+    "bytes": 19050,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: weight force diagram"
+    ],
+    "replaced_ai": "laws-of-moti/d77d96bf44c34dfa.webp"
+   }
+  },
+  "s05-g3": {
+   "idea": "A gun fires a bullet to the right while the gun recoils to the left, with momentum arrows shown for each body.",
+   "query": "gun recoil bullet momentum diagram",
+   "labels": [
+    "v",
+    "m",
+    "F",
+    "-F"
+   ],
+   "figure": {
+    "key": "laws-of-moti/f96cb368c73d39ee.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "v",
+     "m",
+     "F",
+     "-F"
+    ],
+    "bytes": 14284,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 1",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s05-g4": {
+   "idea": "A block hangs from a string passing over a pulley, with tension arrows on the block and on the string and a downward weight arrow.",
+   "query": "Atwood machine free body diagram tension",
+   "labels": [
+    "T",
+    "mg",
+    "a"
+   ],
+   "figure": {
+    "key": "laws-of-moti/66f58f9de63b9111.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Ruta.62",
+    "licence": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:M%C3%A1quina_de_Atwood_23.svg",
+    "bytes": 14452,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6"
+    ]
+   }
+  },
+  "s06-collision": {
+   "idea": "Two bodies approach along a line, collide and either stick or separate, with arrows for velocities before (u1, u2) and after (v1, v2).",
+   "query": "collision two blocks velocity arrows momentum diagram",
+   "labels": [
+    "m1",
+    "m2",
+    "u1",
+    "u2"
+   ],
+   "figure": {
+    "key": "laws-of-moti/70e2c43e30dec495.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Maxmath12",
+    "licence": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Collision_with_mass_and_velocity.svg",
+    "bytes": 18062,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 2",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: incategory:\"Collisions\""
+    ],
+    "replaced_ai": "laws-of-moti/53ce83a6b83ffce4.webp"
+   }
+  },
+  "s06-split": {
+   "idea": "A body at rest breaks into two fragments that fly apart in opposite directions, with equal and opposite momentum arrows.",
+   "query": "explosion fragments momentum opposite directions physics diagram",
+   "labels": [
+    "m1",
+    "m2",
+    "p",
+    "-p"
+   ],
+   "figure": {
+    "key": "laws-of-moti/41b441da4200bdac.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Email4mobile at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Friction_relative_to_normal_force_%28diagram%29.png",
+    "bytes": 5832,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: friction force diagram"
+    ],
+    "replaced_ai": "laws-of-moti/d3e8403c0a4df9a2.webp",
+    "reused_from": "s02-balanced_block"
+   }
+  },
+  "s06-man-boat": {
+   "idea": "A man walks forward on a boat floating on still water while the boat moves backward, with arrows showing both directions and displacements.",
+   "query": "man walking on boat recoil displacement physics diagram",
+   "labels": [
+    "m",
+    "M",
+    "x",
+    "X"
+   ],
+   "figure": null
+  },
+  "s06-rocket": {
+   "idea": "A rocket rises as hot gas is ejected from its nozzle backward, with an arrow for exhaust velocity and an arrow for thrust forward.",
+   "query": "rocket exhaust gas thrust momentum diagram",
+   "labels": [
+    "u",
+    "F",
+    "dm/dt"
+   ],
+   "figure": {
+    "key": "laws-of-moti/0d106f178e0251c1.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "u",
+     "F",
+     "dm/dt"
+    ],
+    "bytes": 15316,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 2",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s07-fbd_block_incline": {
+   "idea": "A block resting on a sloped surface, with weight mg drawn straight down, normal force N perpendicular to the slope, and friction f along the slope, with the incline angle θ marked.",
+   "query": "block on inclined plane free body diagram",
+   "labels": [
+    "mg",
+    "N",
+    "f",
+    "θ"
+   ],
+   "figure": {
+    "key": "laws-of-moti/54c0ead75e520790.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Free_Body_Diagram.png : AndrewDressel ( talk ) The original uploader was AndrewD",
+    "licence": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Free_body_diagram.svg",
+    "bytes": 18566,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 5"
+    ]
+   }
+  },
+  "s07-concurrent_triangle": {
+   "idea": "Three forces F1, F2 and F3 acting at one point, drawn head to tail so they close into a triangle, with the angles between the force lines marked.",
+   "query": "three concurrent forces equilibrium triangle diagram",
+   "labels": [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "figure": {
+    "key": "laws-of-moti/97701cddceb53d45.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Klaus-Dieter Keller",
+    "licence": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Inclined_plane_with_forces.svg",
+    "bytes": 18462,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: inclined plane diagram"
+    ],
+    "replaced_ai": "laws-of-moti/3c82ef59405491b8.webp"
+   }
+  },
+  "s07-pulley_tension": {
+   "idea": "A block hanging from two strings tied to a ceiling at angles, with tension arrows pulling up along each string and the weight arrow pulling down.",
+   "query": "tension two strings hanging weight free body diagram",
+   "labels": [
+    "T1",
+    "T2",
+    "mg"
+   ],
+   "figure": {
+    "key": "laws-of-moti/ff62224fd661b3cf.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "T1",
+     "T2",
+     "mg"
+    ],
+    "bytes": 12138,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 1",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s07-resolution_components": {
+   "idea": "A single force arrow drawn at angle θ to the horizontal, with dashed lines showing its horizontal and vertical components along the axes.",
+   "query": "vector resolution into components angle diagram",
+   "labels": [
+    "F",
+    "Fx",
+    "Fy",
+    "θ"
+   ],
+   "figure": {
+    "key": "laws-of-moti/f4a15a9ff6f2e6c9.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Wikimedia Commons contributor",
+    "licence": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Torque_at_angle.png",
+    "bytes": 16520,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: force vectors diagram"
+    ],
+    "replaced_ai": "laws-of-moti/229df69b4b341449.webp"
+   }
+  },
+  "s08-block_on_surface": {
+   "idea": "A block on a horizontal floor with its weight mg pulling down, the floor's normal force N pushing up, an applied force F to the right and a friction force f opposing motion.",
+   "query": "free body diagram block horizontal surface friction normal force",
+   "labels": [
+    "mg",
+    "N",
+    "F",
+    "f"
+   ],
+   "figure": {
+    "key": "laws-of-moti/d61182651e79eded.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Pradana Aumars ( talk · contribs )",
+    "licence": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rectangular_object_with_horizontal_force_on_flat_surface.jpg",
+    "bytes": 42056,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: incategory:\"Friction\""
+    ],
+    "replaced_ai": "laws-of-moti/2a0e9f74e300175f.webp"
+   }
+  },
+  "s08-incline": {
+   "idea": "A block resting on a tilted plane, with mg acting vertically down and split into mg sinθ along the slope and mg cosθ perpendicular to it, plus normal force N and friction f.",
+   "query": "inclined plane free body diagram weight components",
+   "labels": [
+    "mg",
+    "N",
+    "f",
+    "θ"
+   ],
+   "figure": {
+    "key": "laws-of-moti/fd548954cd0669e7.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Own work by Studi111 at en.wikipedia",
+    "licence": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Free_body_diagram_mod.png",
+    "bytes": 4714,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 1"
+    ]
+   }
+  },
+  "s08-pulley": {
+   "idea": "Two blocks hanging on opposite ends of a string over a light pulley, with tension T in the string on both sides and weights m1g and m2g pulling down on each block.",
+   "query": "Atwood machine pulley two masses diagram",
+   "labels": [
+    "T",
+    "m1g",
+    "m2g"
+   ],
+   "figure": {
+    "key": "laws-of-moti/5aaff5a8ef4b8e98.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "MikeRun",
+    "licence": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Atwood-machine.svg",
+    "bytes": 15022,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 3"
+    ]
+   }
+  },
+  "s08-spring": {
+   "idea": "A block on a frictionless horizontal surface attached to a spring, with the spring force kx pulling back toward equilibrium, weight mg down and normal force N up.",
+   "query": "spring block horizontal surface Hooke's law diagram",
+   "labels": [
+    "kx",
+    "N",
+    "mg"
+   ],
+   "figure": {
+    "key": "laws-of-moti/fd093dd2f46c7811.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Thepalerider2012 and KCVelaga",
+    "licence": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bloco_a_oscilar_sobre_uma_superf%C3%ADcie_horizontal.svg",
+    "bytes": 7378,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 4"
+    ]
+   }
+  },
+  "s09-flat_turn_friction": {
+   "idea": "A car turning on a level road seen from above, with a friction arrow pointing to the circle's centre while weight and normal force balance vertically.",
+   "query": "car turning flat road friction centripetal diagram",
+   "labels": [
+    "f",
+    "N",
+    "mg",
+    "v"
+   ],
+   "figure": {
+    "key": "laws-of-moti/c651605faa577927.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "f",
+     "N",
+     "mg",
+     "v"
+    ],
+    "bytes": 25436,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s09-vertical_loop": {
+   "idea": "A bob on a string swinging in a vertical circle, with tension and weight arrows drawn at the lowest and highest points.",
+   "query": "vertical circle pendulum tension forces diagram",
+   "labels": [
+    "T",
+    "mg",
+    "v"
+   ],
+   "figure": {
+    "key": "laws-of-moti/6019094af45a615c.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "T",
+     "mg",
+     "v"
+    ],
+    "bytes": 13958,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 1",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s09-conical_pendulum": {
+   "idea": "A bob on a string sweeping a horizontal circle while the string traces a cone, with tension resolved into vertical and horizontal parts at angle θ.",
+   "query": "conical pendulum forces diagram",
+   "labels": [
+    "T",
+    "mg",
+    "θ"
+   ],
+   "figure": {
+    "key": "laws-of-moti/6019094af45a615c.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "T",
+     "mg",
+     "v"
+    ],
+    "bytes": 13958,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 1",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ],
+    "reused_from": "s09-vertical_loop"
+   }
+  },
+  "s09-banked_curve": {
+   "idea": "A car on a tilted banked road showing the normal force tilted toward the centre, weight straight down, and friction acting along the slope.",
+   "query": "banked curve forces normal friction diagram",
+   "labels": [
+    "N",
+    "f",
+    "mg"
+   ],
+   "figure": {
+    "key": "laws-of-moti/41b441da4200bdac.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Email4mobile at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Friction_relative_to_normal_force_%28diagram%29.png",
+    "bytes": 5832,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI",
+     "re-pass: friction force diagram"
+    ],
+    "replaced_ai": "laws-of-moti/9576cf423f9feeeb.webp"
+   }
+  },
+  "s10-fbd-block": {
+   "idea": "A block resting on a rough inclined plane, with arrows for weight mg pointing straight down, normal force N perpendicular to the slope, friction f along the slope, and a tilted x-y axis pair.",
+   "query": "free body diagram block inclined plane friction normal weight",
+   "labels": [
+    "mg",
+    "N",
+    "f",
+    "θ"
+   ],
+   "figure": {
+    "key": "laws-of-moti/58b41bf8eb486b64.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "SlaveOfExam at English Wikipedia",
+    "licence": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Free_body_diagram.png",
+    "bytes": 3930,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 2"
+    ]
+   }
+  },
+  "s10-connected-blocks": {
+   "idea": "Two blocks touching side by side on a smooth floor, pushed from the left by force F, with the contact force shown as an equal-and-opposite pair between them.",
+   "query": "two blocks in contact pushed force free body diagram",
+   "labels": [
+    "F",
+    "m1",
+    "m2",
+    "N"
+   ],
+   "figure": {
+    "key": "laws-of-moti/6a9a55bd9027dd80.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "F",
+     "m1",
+     "m2",
+     "N"
+    ],
+    "bytes": 9438,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s10-lift-scale": {
+   "idea": "A person standing on a bathroom scale inside a lift, with downward weight mg and upward normal force N from the scale, plus an upward acceleration arrow a drawn beside the body.",
+   "query": "person standing on scale in elevator forces diagram",
+   "labels": [
+    "N",
+    "mg",
+    "a"
+   ],
+   "figure": {
+    "key": "laws-of-moti/926767ff7929730e.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "N",
+     "mg",
+     "a"
+    ],
+    "bytes": 13812,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  },
+  "s10-three-force-equilibrium": {
+   "idea": "A point knot held by three ropes or cables pulling in different directions, with the three force vectors forming a closed triangle and the angles between them marked.",
+   "query": "three forces in equilibrium triangle rope knot diagram",
+   "labels": [
+    "F1",
+    "F2",
+    "F3",
+    "α"
+   ],
+   "figure": {
+    "key": "laws-of-moti/256e981bc5ef877e.webp",
+    "kind": "ai",
+    "source": "AI (Nano Banana)",
+    "credit": "AI-generated figure, labels drawn by the app",
+    "licence": "",
+    "source_url": "",
+    "labels": [
+     "F1",
+     "F2",
+     "F3",
+     "α"
+    ],
+    "bytes": 19148,
+    "tried": [
+     "cache: none",
+     "Wikimedia Commons: 6",
+     "OpenStax: 4",
+     "NROER: 0",
+     "NASA: 0",
+     "Google finder: 0",
+     "AI"
+    ]
+   }
+  }
+ }
+}

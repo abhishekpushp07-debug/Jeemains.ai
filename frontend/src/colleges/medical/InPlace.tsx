@@ -4,7 +4,7 @@
 // full-screen story route; the "▶ Stories" button (CollegePage) keeps the story mode. The tabs are the same ones the
 // story viewer shows (TabView), so both modes read the same words and numbers.
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { FlatList, PanResponder, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import { FlatList, PanResponder, Platform, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 
 import { PressScale, tapFeedback } from "@/src/glass/Glass";
@@ -24,8 +24,9 @@ const BAR = 52; // the card's top bar (title, dots, ✕)
 const pageH = (winH: number) => Math.max(520, Math.min(640, winH - 140));
 
 export function preview(sec: Section): string | null {
-  const t = sec.tabs.find((x) => x.kind === "lead" || x.kind === "photo");
-  return t?.lead?.headline ?? t?.caption ?? null;
+  const t = sec.tabs.find((x) => x.kind === "lead" || x.kind === "photo" || x.kind === "segments");
+  const g = t?.segments?.[0]; // Phase 56: engineering v2: the first segment's own chips
+  return g ? `${g.title}: ${g.chips.slice(0, 2).join(" · ")}` : t?.lead?.headline ?? t?.caption ?? null;
 }
 
 export function InPlaceSections({ c, getY, getTop, scrollTo, title, hint }: { c: College; getY: () => number; getTop: () => number; scrollTo: (y: number) => void; title: string; hint: string }) {
@@ -68,7 +69,16 @@ function OpenCard({ c, sec, onClose }: { c: College; sec: Section; onClose: () =
     onMoveShouldSetPanResponder: (_, g) => g.dy > 12 && Math.abs(g.dy) > Math.abs(g.dx),
     onPanResponderRelease: (_, g) => { if (g.dy > 50) onClose(); },
   })).current;
-  const go = (i: number) => { list.current?.scrollToIndex({ index: i, animated: true }); setPage(i); };
+  const at = useRef(0);
+  const go = (i: number) => { const n = Math.max(0, Math.min(sec.tabs.length - 1, i)); list.current?.scrollToIndex({ index: n, animated: true }); at.current = n; setPage(n); };
+  const goRef = useRef(go);
+  goRef.current = go;
+  // Phase 56 (iteration_77): on web a mouse / finger drag pages the card too (native: the FlatList's own paging swipe)
+  const drag = useRef(PanResponder.create({
+    onMoveShouldSetPanResponderCapture: (_, g) => Math.abs(g.dx) > 12 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
+    onPanResponderTerminationRequest: () => false,
+    onPanResponderRelease: (_, g) => { if (g.dx < -40) goRef.current(at.current + 1); else if (g.dx > 40) goRef.current(at.current - 1); },
+  })).current;
   return <Animated.View entering={FadeIn.duration(110)} testID="college-inplace-card" style={[styles.card, { borderColor: S.chipRim, backgroundColor: S.bg }]}>
     <View {...pan.panHandlers} testID="college-inplace-bar" style={[styles.bar, { backgroundColor: S.panel, borderColor: S.chipRim }]}>
       <View style={[styles.handle, { backgroundColor: S.chipRim }]} />
@@ -79,12 +89,14 @@ function OpenCard({ c, sec, onClose }: { c: College; sec: Section; onClose: () =
         <Icon name="close" size={18} color={S.palette.text} />
       </PressScale>
     </View>
+    <View testID="college-inplace-pager" {...(Platform.OS === "web" ? drag.panHandlers : {})}>
     <FlatList ref={list} data={sec.tabs} horizontal pagingEnabled showsHorizontalScrollIndicator={false} keyExtractor={(t) => t.id}
       getItemLayout={(_, i) => ({ length: W, offset: W * i, index: i })} initialNumToRender={2} windowSize={3}
-      onMomentumScrollEnd={(e) => setPage(Math.round(e.nativeEvent.contentOffset.x / W))}
+      onMomentumScrollEnd={(e) => { at.current = Math.round(e.nativeEvent.contentOffset.x / W); setPage(at.current); }}
       renderItem={({ item, index }) => <View testID={index === page ? "college-inplace-page" : undefined} style={{ width: W, height: H }}>
         <CollegesBoundary where={`inplace-${item.id}`}><TabView tab={item} c={c} box={{ width: W, top: 8, bottom: 8, active: index === page }} fade={false} onClose={onClose} /></CollegesBoundary>
       </View>} />
+    </View>
   </Animated.View>;
 }
 

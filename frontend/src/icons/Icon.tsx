@@ -8,6 +8,14 @@ import { WARRIOR_D } from "@/src/objects/tracedArt";
 import { useTheme } from "@/src/theme";
 
 const shapes = {
+  // Phase 56: facility segment icons (Lucide book-open, utensils, wifi, bus, dumbbell, landmark, users)
+  book: <><Path d="M12 7v14" /><Path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></>,
+  food: <><Path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><Path d="M7 2v20" /><Path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></>,
+  wifi: <><Path d="M12 20h.01" /><Path d="M2 8.82a15 15 0 0 1 20 0" /><Path d="M5 12.859a10 10 0 0 1 14 0" /><Path d="M8.5 16.429a5 5 0 0 1 7 0" /></>,
+  bus: <><Path d="M8 6v6" /><Path d="M15 6v6" /><Path d="M2 12h19.6" /><Path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /><Circle cx="7" cy="18" r="2" /><Path d="M9 18h5" /><Circle cx="16" cy="18" r="2" /></>,
+  dumbbell: <><Path d="M14.4 14.4 9.6 9.6" /><Path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" /><Path d="m21.5 21.5-1.4-1.4" /><Path d="M3.9 3.9 2.5 2.5" /><Path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" /></>,
+  bank: <><Path d="M10 18v-7" /><Path d="M14 18v-7" /><Path d="M18 18v-7" /><Path d="M6 18v-7" /><Path d="M3 22h18" /><Path d="M11.106 2.553a2 2 0 0 1 1.788 0l7.659 3.83A1 1 0 0 1 20.106 8H3.894a1 1 0 0 1-.447-1.618z" /></>,
+  users: <><Path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><Circle cx="9" cy="7" r="4" /><Path d="M22 21v-2a4 4 0 0 0-3-3.87" /><Path d="M16 3.13a4 4 0 0 1 0 7.75" /></>,
   home: <><Path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><Path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></>,
   rank: <><Path d="m12 14 4-4" /><Path d="M3.34 19a10 10 0 1 1 17.32 0" /></>,
   quiz: <><Line x1="10" x2="14" y1="2" y2="2" /><Line x1="12" x2="15" y1="14" y2="11" /><Circle cx="12" cy="14" r="8" /></>,

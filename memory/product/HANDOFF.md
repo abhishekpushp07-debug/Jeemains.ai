@@ -87,6 +87,66 @@
 - **Earlier:** 39a/b (v2 format, cover, NEET mode), 37a–c (guest-first + gentle invites), 36a–c (diamond disc, Instagram rings, polish), and every earlier phase.
 
 ## 4. In progress right now
+**Phase 60 (16 Dec 2026): figure + content engine, pilot Laws of Motion published (120 cards, all with figures). After the CTO
+re-pass (cap $3.50, engine/repass.py: 322-file Commons pool via api.wikimedia.org incategory: + IDF ranking + chapter reuse):
+free share 56.7 % ✓, pilot $3.4008, Q-565 (a) raw $205.28 / (b) steady state $102.6 ✗ (levers $63–84, not built).** See phase60/report.md. Engine: backend/features/witcards/engine/
+(core: cache wc_harvest, robots/1 rps fetch, refusals wc_refusals, ledger wc_spend + caps; text: Haiku draft / GPT check;
+figures: Commons via api.wikimedia.org (commons /w/api.php is robots-blocked), OpenStax figures robots-blocked, NROER timeout,
+NASA, Google finder skipped, AI Nano Banana text-free; run.py CLI). Route /api/witcards/fig/{key}; app: figure plate + credit,
+AI label chips, Power → Figure credits screen app/cards/credits/[id].tsx. Pilot ledger $2.9925 / $3 (cap hit; re-run = $0).
+iteration_82 fix: NCERT tag on face + Power sheet; 3 weak figures + Rownia replaced (engine/fix60.py, per-card overrides in
+wc_harvest "override:<chapter>"); tightened vision bar figures.BAR + judge() audit (10 of 16 free figures fail; 7 others still
+live, awaiting decision); NCERT fixes s02-06 → 4.11, s02-11 → 4.8; pilot $3.5865 / $3.90; free share now 39 %.
+Phase 61 cost lever (CTO): more sharing + Commons-first ($63 projected); cheaper image model = backup only.
+**Fix 2 (CTO: quality beats free share; Q-567 is now a tracked number; cap $4.65), engine/fix60b.py + figures.judge_set
+(judges the bar + JEE physics + fit to every card on the figure):**
+- All 7 rejected free figures, Torque_at_angle, the Angle-of-Repose swap, the old vertical circle (tension up at the top) and
+  the eaeefd sliding block are gone.
+- 16 new text-free AI figures with NCERT app labels; labels normalised to NCERT notation (≤ 4 each).
+- Builder physics review blocked 3 images (BUILDER_REJECT).
+- run.py counts are now taken from the live cards (published 120, not 122).
+- **Final: 120 cards / 38 figures (3.16 per figure), free share 19.2 % (23 cards, 5 free figures), ledger $4.6382 / $4.65.**
+- Audit: 37/38 pass. 1 contested: walking s05-07, which the builder review says is correct. 27 loose-fit flags on 12 figures:
+  the per-figure judge is unstable with card context.
+- Phase 61: judge per card (~$0.07) and add ~8 setup figures (~$0.40).
+- Overrides are in wc_harvest "override:jee-phy-11-laws-of-motion" (all 120 cards).
+
+## 4-p59. Phase 59 note
+**Phase 59 (16 Dec 2026): Wit Cards v2, DONE; see phase59/report.md (iteration_76 fixed, iteration_77 retest all pass).**
+Card = CardFace (50 % figure / text; fit.ts keeps whole sentences ≤ 4 lines, rest in Power "More"); Deck.tsx Tinder deck
+(RIGHT = next, LEFT = previous, 3 mounted, stable keys, commit at release); ⭐ Important (Balloon, role switch) on fav_cards +
+subject-sheet row → /cards/important?subject=; PowerSheet.tsx; witcard.v2 checker (importer.check_figure / card_format).
+Fit 160/160, swipe settle p50 233.5 ms / dropped p95 1, heap +0.6 MB, a11y 0, marks merge 0 lost / 0 dup. Owner score pending.
+Next: Phase 60 (figure + content engine).
+
+## 4-p58. Phase 58 note
+**Phase 58 (16 Dec 2026): engineering v2 rollout 51–100 (47 colleges), done; see phase58/report.md, release r-ed197ab6d4b54287.**
+Engineering v2 = 96 colleges (pilots + 1–100). Every segment cites the exact page of each chip; `site_facts reattribute <id>`
+re-checks each fact against its own cited page (0 moved / 0 dropped over 4,633). Medical unchanged. Next: Phase 59 (Wit Cards v2).
+
+## 4-p57. Phase 57 note
+**Phase 57 (16 Dec 2026): engineering v2 rollout, positions 1–50 (44 colleges + the 5 pilots), done; see phase57/report.md,
+release r-e98ebc0c8eb53cf8.** Batches via `python -m features.colleges.eng_v2_batch prep|run <n>|report <n>`, then
+`python -m features.colleges.eng_v2 apply <ids>` (ids in `rollout` of templates/engineering_copy.json). 11 official sites
+refuse whole (403 / TLS / robots / 404): Wikipedia only, recorded. Engineering 51–100 and medical unchanged.
+
+## 4-p56. Phase 56 note
+**Phase 56 (16 Dec 2026): engineering content v2, pilot of 5, done; see phase56/report.md, release r-dfd46d232fda65c1 (after the iteration_77 fixes).**
+Engineering is UNFROZEN for content (owner). Pilots: iit-bombay, iit-delhi, nit-trichy, bits-pilani, vellore-institute-of-technology-vellore.
+Recipe: `python -m features.colleges.research.site_facts run <id>` (official site <= 10 requests + Wikipedia, Flash extraction
+into a fixed schema, verifier, ledger) -> `python -m features.colleges.eng_v2 apply <id>` (code templates from
+data/colleges/templates/engineering_copy.json; pilots list lives there). Pilot pages: segment cards + Facilities grid,
+type chip + 3 stat chips, in-place reading, JoSAA rows -> Rank Cut off with college + branch + category. Everything else unchanged.
+Owner rating (Q-542) pending. Next: owner decides on rolling v2 out past the pilot.
+
+## 4-p55. Phase 55 note
+**Phase 55 (16 Dec 2026, OWNER ORDER): ALL college photos removed, done; see phase55/report.md, release r-bca436449d2f572a.**
+One switch `backend/features/colleges/photos.py` (OFF = True): API has no picture refs, Campus story hidden, image route 404,
+release/loader can never bring pictures back, disk cache 0, pocket photo / Openverse / vision / representative steps off.
+Storage objects under `witcards/colleges/` remain (the storage API has no delete); they are unreferenced and never fetched.
+Engineering is UNFROZEN for content (owner, Phase 56). Next: Phase 56 engineering content v2 pilot of 5 (phase56/requirement.md).
+
+## 4-older. In progress (before Phase 55)
 Nothing is running. **Phase 49 CLOSED (iteration_63, 15/15); 49b (slim shared shell for Lighthouse) DEFERRED by the CTO.**
 **Phase 50 (medical presentable + in-place reading + NEET Cut off / College world in Rank) is built; it waits for root**
 (report: phase50/report.md; release r-fa20e8ffff829376). Key files: NEET dataset `backend/data/colleges/neet/mcc_2025.json`

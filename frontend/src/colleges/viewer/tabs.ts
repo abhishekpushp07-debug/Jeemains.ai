@@ -5,15 +5,16 @@
 // content width (340 px screen → 272 px of text) with the real type sizes; anything too long moves to a "(contd.)" tab.
 import type { College, Picture, Story } from "../api";
 import type { LeadData } from "../medical/Lead";
-import { readSection, readV3, type Aspect, type Fact, type LinkItem, type Model, type Row } from "./fields";
+import { readSection, readV3, type Aspect, type Fact, type GridTile, type LinkItem, type Model, type Row, type Segment } from "./fields";
 import { NA } from "./format";
 import LIMITS from "./limits.json"; // Phase 42a: the same file the college.v3 checker reads
 
 export type Link = LinkItem;
 export type Tab = {
   id: string; // `${section}-${n}`
-  kind: "photo" | "band" | "text" | "points" | "tiles" | "ranks" | "list" | "route" | "big" | "chips" | "seats" | "links" | "end" | "lead" | "skeleton"; // skeleton: Phase 54, a medical section still loading
+  kind: "photo" | "band" | "text" | "points" | "tiles" | "ranks" | "list" | "route" | "big" | "chips" | "seats" | "links" | "end" | "lead" | "skeleton" | "segments" | "grid"; // skeleton: Phase 54, a medical section still loading; segments / grid: Phase 56
   lead?: LeadData; // Phase 50: a presented medical tab (headline, big numbers, one visual)
+  segments?: Segment[]; grid?: GridTile[]; // Phase 56: engineering v2
   title?: string;
   text?: string; // text tab body; photo note
   points?: string[];
@@ -63,10 +64,20 @@ export function tabHeight(t: Tab): number {
         const vis = v.kind === "chips" ? Math.ceil(v.items.length / 3) * (v.items.some((x) => x.sub) ? 62 : 48) : v.kind === "bar" ? 24 + Math.ceil(Math.min(4, v.parts.length) / 2) * 18 : v.kind === "spark" ? 100 : Math.ceil(v.items.length / 2) * 44;
         return lines(L.headline, 26) * 24 + sum(L.lines, (l) => lines(l, 34) * 20 + 10) + 92 + bigExtra(L) + vis + (L.stateQuota ? 54 : 0) + (L.seeAll ? 54 : 0) + 30
           + sum(t.links, (l) => Math.max(52, lines(l.label, 24) * 20 + 20) + 8); }
+      case "segments": return sum(t.segments, segHeight) + Math.max(0, (t.segments ?? []).length - 1) * 10;
+      case "grid": return Math.ceil((t.grid ?? []).length / 2) * 52;
       default: return 0;
     }
   })();
   return 36 + head + body;
+}
+/** Phase 56: a segment card's height at 340 px: padding, the icon + title row, the chip rows (240 px of chips), the source line. */
+export function segHeight(g: Segment): number {
+  let w = 0, r = 1;
+  g.chips.forEach((c) => { const cw = Math.min(240, c.length * 7.4 + 24); if (w + cw > 240) { r++; w = 0; } w += cw + 6; });
+  let sw = 0, sr = 1; // Phase 58: one source link per page, the line may wrap
+  (g.sources ?? []).forEach((x) => { const lw = x.label.length * 6.6 + 24; if (sw + lw > 240) { sr++; sw = 0; } sw += lw; });
+  return 28 + 32 + 8 + r * 34 + 26 + (sr - 1) * 22;
 }
 /** Phase 51 (iteration_67): long amounts do not fit 3 tiles a row at 340 px: "₹7,00,000" two a row, "₹21,95,000" one a row. */
 export const bigWraps = (lead: { big: { value: string }[] }): "row" | "half" | "full" =>
