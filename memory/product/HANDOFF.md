@@ -98,6 +98,19 @@ iteration_82 fix: NCERT tag on face + Power sheet; 3 weak figures + Rownia repla
 wc_harvest "override:<chapter>"); tightened vision bar figures.BAR + judge() audit (10 of 16 free figures fail; 7 others still
 live, awaiting decision); NCERT fixes s02-06 → 4.11, s02-11 → 4.8; pilot $3.5865 / $3.90; free share now 39 %.
 Phase 61 cost lever (CTO): more sharing + Commons-first ($63 projected); cheaper image model = backup only.
+**PHASE 61 (17 Dec, owner scored pilot 5/100; see phase61/report.md):**
+- **A (done):** /cards/[id] restored to git 25762e7c. Important has its own route app/cards/important.tsx (Phase 59 deck; face =
+  title + gist; More = full core). Stories (ChapterViewer + WitCardView bare) show card.figure in the pearl plate, plus a WORKED
+  EXAMPLE band.
+- **D (done):** core.BUCKETS + GLOBAL_CAP $100. Run(chapter, cap, bucket). Ledger: pilot $4.6847, p61 $0.6854, total $5.3701.
+- **B:** text2.py (v3 brief, 12-word copy check), kit.py (Figure Kit v1, RDKit installed), bakeoff.py → phase61/bakeoff.md.
+  NCERT site TLS-refused (not bypassed); grounding = OpenStax. Bake-off $/card: Haiku 0.0109, Gemini 3 Flash 0.0029,
+  Sonnet 0.0227. Only Gemini fits the caps.
+- Round 2 done (bakeoff2.md). Path (a) chosen; buckets rebalanced (physics 19, chemistry 15, maths 16, biology 30, reserve 11.36).
+- **Gold chapter LIVE** (engine/gold.py, phase61/gold.json, gold_map.json): 118 v3 cards, 10 original ids kept, 110 pilot ids
+  hidden and aliased (useMarks resolves). Figures: 118 unique Kit figures, 98 judged-alone pass, 20 concept.
+- Ledger: p61 $3.5322 / 4.00, total $8.2168. Measured ≈ $0.0133 / card ⇒ ≈ $178 for 4 subjects (over $100), levers in report.
+- Tests: test_phase61_kit (17), test_phase61_data (3), phase59/60 (10). Waiting for root's independent review.
 **Fix 2 (CTO: quality beats free share; Q-567 is now a tracked number; cap $4.65), engine/fix60b.py + figures.judge_set
 (judges the bar + JEE physics + fit to every card on the figure):**
 - All 7 rejected free figures, Torque_at_angle, the Angle-of-Repose swap, the old vertical circle (tension up at the top) and
@@ -219,3 +232,24 @@ Misses: Q-495 15 % (Must 50), Q-497 25 % (Must 60), Q-499 median 9 (Must 10). Op
 
 ## Final (medical polish done; STOPPED for the owner)
 - Final release r-11f99b0612e41119. Seats: one count/label (main quota incl. PwD, 'AIQ seats (MCC R1)'); medical loading skeleton; rail 'NIRF '25 #n'; NEET header counts live non-test colleges. Next work needs an owner decision.
+
+## Phase 61 fix pocket (after iteration_86) — status
+LoM gold chapter re-published: 118 cards, VERIFY pass on all (4 corrected), NCERT tags by code, 118 unique real diagrams (114 judge-pass, 4 builder-over-judge: lom-04, lom-06, v3-046, v3-104), 0 concept flows. New: engine/verify.py, engine/governor.py, engine/fix61figs.py (hand specs on Kit templates), gold.py --lean / --measure. Stories figure keyed (no stale flash). Tests: test_phase61_kit (25), test_phase61_data (6). p61 $4.41 / $4.50; total $9.09. Open CTO decisions: (1) the 4 judge-disputed figures, (2) rollout cost: $0.0136/card lean incl. verify → floor 80 needs ~$0.0098 (drop separate Haiku check) + bucket rebalance (report.md "Fix pocket").
+
+## Phase 61 iteration_87 fixes + Phase 62 start (Dec 2026)
+- LoM fixes (reserve, $0.02): traps v3-050/063/060, Unicode titles v3-076/077, v3-019 → 4.7, v3-045 hidden + aliased to v3-052 (root), 13 figures re-drawn (movable_pulley template for v3-106; v3-050 direction per example; lom-08 a down; mg on lom-07/v3-078/v3-105; coin mg). Live 117, 0 collisions, 0 gate hits (test_live_chapter_passes_every_code_gate).
+- Code gates (all in pipeline): kit.collisions (labels vs labels/lines/arrows/bodies/hatching, used in gold._store_fig), kit.card_figure_problems += FBD needs mg + accel direction vs example, gold.rules += trap required / no LaTeX in titles, verify prompt checks figure arrows vs example + section fit, verify.dupe_candidates + dupe_judge (Haiku) drops near duplicates.
+- CTO cost decisions: no separate Haiku check in lean mode; verify.quality_governor (15 % Haiku spot-check, full check if > 1 flagged). Gemini thinking calibrated (calibrate_thinking.py): extra_body generationConfig.thinkingConfig.thinkingBudget=1024 keeps all 3 sensitivity flags at 35 % less cost → phase61/thinking.json, used by verify.gem_params. Buckets: P 22 / C 16.5 / M 19.6 / B 25.1 / reserve 7.66; governor.topup_plan gives leftovers to Biology first.
+- Figure Kit physics families: engine/kit_physics.py (circuit loop/wheatstone/potentiometer, optics lenses/mirrors/prism, wave sine/standing/superposition/wavefront, field charges/wire/solenoid, pv cycles, modern photoelectric/decay/decay_chain) + tests/test_phase61_kit_physics.py (10 geometry tests).
+- Phase 62 rollout: engine/rollout.py (sets gold.* per chapter, section_map NCERT sections ↔ subtopics, governor card count, ids wc-phy{11|12}-{initials}-v3-NNN, exams JEE+NEET → links). Batch 1 running: units-and-measurement first (log /tmp/p62_uam.log, results phase62/batches.json + phase62/<chapter>.json); then motion-in-a-straight-line, current-electricity. Report to root after batch 1 (cards, $/card, gate counts, figure mix, projection).
+- Batch 1 status (paused, awaiting root go): Units and Measurement hit its $1.66 chapter cap before figures (nothing imported). Causes + fixes: figure-as-string crash guard, plan frozen per chapter (phase62/plans.json, Units = 82), verify batch 6 / max_tokens 16000 / no single re-verifies in lean, thinking_level "medium" (phase61/thinking.json; thinkingBudget is not honoured by the proxy), drafts require trap + plain title. Physics spent $1.82 / $22; total $10.94. Asked root: resume Units (~$0.6-0.8), and one of (a) medium thinking for drafts, (b) +$3-4 Physics from reserve, (c) floor 70 for small chapters.
+- Units and Measurement IMPORTED (58 live, ids wc-phy11-uam-v3-NNN, exams JEE+NEET), chapter ledger $2.39 (clean ≈ $0.021/card). Batch 1 PAUSED by the waste guard (3.2× estimate); MISL and Current Electricity not started. Root asked for cost options (drop field fixes, narrower verify, numeric-only quality governor, Gemini 2.5 Flash drafts bake-off, fewer cards) and a decision on Units' 58 cards (keep vs hide until a top-up to 70). Physics $2.68/22, total $11.80/100.
+
+## Phase 62-UI (Important blood-red)
+- Colours in `src/witcards/Balloon.tsx`: `BLOOD` (base #8A0B12, light #C3141F, deep #5C0509, navy heading #E0303B), `bloodInk(scheme)`, `BloodGloss` (vertical light→base→deep + 18 % white top highlight). Uses the existing expo-linear-gradient + reanimated (no new deps).
+- Subject screen (`SubjectScreen.tsx`, `ImportantTab`): `subject-important-open` is glossy blood red, white text/star; a soft white ray (`important-tab-ray`) swings first diagonal → second and back on the tab centre (2.4 s each way, 0.6 s rest, inOut cubic, reanimated UI thread, clipped to the 16 pt rounded tab); still on the first diagonal with Reduce Motion (`useReducedMotion`). Same testIDs + label.
+- Important deck (`app/cards/important.tsx`): segmented Physics · Chemistry · Maths · Biology tabs (`important-seg-<subjectId>`, `-count`) with saved counts (exact for opened subjects, else by card-id prefix wc-phy/wc-chem/wc-math/wc-bio|bot|zoo); `router.setParams({subject})` switches in place (load guarded against quick switches, deck resets to card 1); glossy sliding line `important-seg-line` (width = label, 280 ms; instant with Reduce Motion). Empty state keeps its line + blood-red `important-empty-open` → `/subject/<id>`.
+- `CardFace.tsx` (used only by Important): blood-red hairline frame, glossy 5 px left ribbon `important-card-border` (top card only), blood-red title. `PowerSheet.tsx`: local `Section` (same band as WitCardView's `Labelled`, which is untouched) with blood-red headings; Source is now a red "Source" heading + NCERT line. Deck.tsx untouched (swipe right = next, left = previous verified).
+- Contrast: white on #8A0B12 9.8:1; #8A0B12 on light surface 8.6:1; #E0303B on navy surface #141B45 ≈ 3.7:1 (passes large-text 3:1 for the card title, below Q-591's 4.5 for the 11 pt Power headings / seg labels; swap BLOOD.navy to #F24B55 for ≈ 4.7:1 if root wants Q-591 strict).
+- Chapter Stories, useMarks, other screens unchanged.
+- Follow-up: BLOOD.navy → #F24B55 (4.65:1 on navy #141B45; light #8A0B12 stays 8.6:1); Important tabs follow the exam (JEE Physics · Chemistry · Maths, NEET Physics · Chemistry · Biology; a ?subject= outside the exam falls back to Physics); Biology count prefix is wc-bio only (wc-bot / wc-zoo guesses dropped, none in code/data).

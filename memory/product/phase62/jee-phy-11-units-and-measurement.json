@@ -1,0 +1,3685 @@
+{
+ "plan": {
+  "s01": [
+   "Measurement involves comparing a physical quantity with an internationally accepted reference standard called a unit.",
+   "Measurement results are expressed as a numerical measure accompanied by a specific unit.",
+   "Base units represent fundamental quantities; all other units are derived from these base units.",
+   "A complete set of base and derived units is known as a system of units.",
+   "The CGS system uses centimetre, gram, and second for length, mass, and time.",
+   "The FPS (British) system uses foot, pound, and second for length, mass, and time.",
+   "The MKS system uses metre, kilogram, and second for length, mass, and time.",
+   "The International System of Units (SI) is the globally accepted standard for scientific and commercial work.",
+   "The SI system was significantly revised in 2018 by the General Conference on Weights and Measures.",
+   "SI is convenient because it uses a decimal system for simple conversions between units.",
+   "There are seven SI base quantities: length, mass, time, current, temperature, amount, and luminous intensity.",
+   "Plane angle is defined as the ratio of arc length to the radius.",
+   "Solid angle is defined as the intercepted spherical area divided by the square of the radius.",
+   "The SI unit for plane angle is the radian (rad).",
+   "The SI unit for solid angle is the steradian (sr).",
+   "Both radian and steradian are supplementary units and are dimensionless quantities.",
+   "The mole measures amount of substance and requires specifying the elementary entities involved.",
+   "Elementary entities can be atoms, molecules, ions, electrons, or other specified particles."
+  ],
+  "s02": [
+   "Significant figures include all reliably known digits plus the first uncertain digit in a measurement.",
+   "The number of significant figures indicates the precision of a measurement.",
+   "Precision depends on the least count of the instrument used for the measurement.",
+   "A change of units does not change the number of significant digits in a measurement.",
+   "The location of the decimal point does not affect the count of significant figures.",
+   "All non-zero digits in a reported measurement are always significant.",
+   "All zeros appearing between two non-zero digits are significant, regardless of decimal placement.",
+   "In numbers less than one, leading zeros before the first non-zero digit are not significant.",
+   "In 0.002308, the leading zeros are not significant; it has four significant figures.",
+   "Terminal or trailing zeros in a number without a decimal point are not significant.",
+   "12300 has three significant figures, as trailing zeros without a decimal are just placeholders.",
+   "Trailing zeros in a number with a decimal point are always significant.",
+   "3.500 and 0.06900 both possess exactly four significant figures.",
+   "Scientific notation (a × 10^b) removes ambiguity in determining significant figures.",
+   "In scientific notation, the base number 'a' must be between 1 and 10.",
+   "The power of 10 in scientific notation is irrelevant for determining significant figures.",
+   "All zeros appearing in the base number 'a' of scientific notation are significant.",
+   "Order of magnitude is the power of 10 when 'a' is rounded to 1 or 10.",
+   "If 'a' is less than or equal to 5, it is rounded to 1 for magnitude.",
+   "If 'a' is between 5 and 10, it is rounded to 10 for magnitude.",
+   "Diameter of Earth (1.28 × 10^7 m) has an order of magnitude of 7.",
+   "Zeroes conventionally placed left of a decimal for numbers less than one are never significant.",
+   "Exact numbers, like 2 in the formula for circumference (2πr), have infinite significant figures.",
+   "Exact factors can be written with as many zeros as required (e.g., 2.000).",
+   "The result of arithmetic operations must reflect the uncertainty of the original measured values.",
+   "In addition and subtraction, the result should have decimal places equal to the least precise term.",
+   "In multiplication and division, the result should have significant figures equal to the least precise term.",
+   "If the digit to be dropped is greater than five, the preceding digit is increased by one.",
+   "If the digit to be dropped is less than five, the preceding digit is left unchanged.",
+   "If the dropped digit is five, the preceding digit remains unchanged if it is even.",
+   "If the dropped digit is five, the preceding digit is increased by one if it is odd.",
+   "Intermediate results in multi-step calculations should retain one extra significant digit to avoid cumulative errors.",
+   "The relative error of a product of quantities is the sum of their individual relative errors.",
+   "The number of significant figures in a measurement cannot be increased by changing units.",
+   "Trailing zeros in 4.700 m are significant because they indicate the precision of the instrument.",
+   "If length is reported as 1.62 s, 1 and 6 are certain, while 2 is uncertain."
+  ],
+  "s03": [
+   "Dimensions are the powers to which base quantities are raised to represent a physical quantity.",
+   "Square brackets [ ] are used to denote that we are dealing with dimensions of a quantity.",
+   "The seven dimensions of the physical world are [M], [L], [T], [A], [K], [cd], [mol].",
+   "Dimensions represent the quality of a physical quantity, not its numerical magnitude.",
+   "In mechanics, most quantities are expressed using combinations of mass [M], length [L], and time [T]."
+  ],
+  "s04": [
+   "A dimensional formula shows which base quantities represent a physical quantity and their powers.",
+   "The dimensional formula for volume is [M^0 L^3 T^0] and for speed is [M^0 L T–1].",
+   "A dimensional equation is formed by equating a physical quantity with its dimensional formula.",
+   "Dimensional equations are derived from mathematical relationships between various physical quantities."
+  ],
+  "s05": [
+   "Units and dimensions in equations are treated as ordinary algebraic symbols for multiplication and cancellation.",
+   "The Principle of Homogeneity states that only quantities with the same dimensions can be added.",
+   "Physical quantities on both sides of a mathematical equation must have identical dimensions.",
+   "If the dimensions of all terms in an equation are not the same, the equation is wrong.",
+   "Dimensional consistency is a necessary preliminary test but does not guarantee an equation is correct.",
+   "Trigonometric, logarithmic, and exponential functions must have dimensionless arguments.",
+   "Pure numbers and ratios of similar physical quantities (like refractive index) have no dimensions.",
+   "Dimensional analysis cannot determine dimensionless constants or purely numerical factors in a formula.",
+   "A dimensionally wrong equation is definitely incorrect, while a dimensionally correct one may be wrong.",
+   "Dimensional testing is unit-independent, meaning conversions between multiples and sub-multiples are unnecessary.",
+   "Dimensional analysis can be used to deduce relations between up to three independent physical quantities.",
+   "To deduce relations, assume the quantity depends on others as a product of their powers.",
+   "Relations involving sums of terms (like s = ut + ½ at²) cannot be derived by dimensions.",
+   "Exponents in a proposed formula are found by equating powers of M, L, and T.",
+   "The argument of a log function must be a pure, dimensionless number.",
+   "Dimensions of different types of velocities (initial, final, average) are identical: [L T–1].",
+   "Example: In x = x0 + v0t + ½ at², every term must have dimension [L].",
+   "Kinetic energy formulae K = ma or K = m²v³ are ruled out by dimensional inconsistency.",
+   "Dimensional analysis helps check the consistency of derivations when the exact form is uncertain."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 9,
+   "cards": 9
+  },
+  {
+   "sub": "s01",
+   "ideas": 9,
+   "cards": 6
+  },
+  {
+   "sub": "s02",
+   "ideas": 18,
+   "cards": 17
+  },
+  {
+   "sub": "s02",
+   "ideas": 18,
+   "cards": 12
+  },
+  {
+   "sub": "s03",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s04",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s05",
+   "ideas": 10,
+   "cards": 9
+  },
+  {
+   "sub": "s05",
+   "ideas": 9,
+   "cards": 9
+  }
+ ],
+ "dropped": [
+  {
+   "title": "3D spatial opening: The solid angle dΩ",
+   "why": [
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Steradians: The SI unit for solid angle",
+   "why": [
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "The Mole: Measuring amount of substance",
+   "why": [
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Scientific Notation: $a \\times 10^b$ for Clarity",
+   "why": [
+    "formula is not an equation",
+    "copied 12+ words from NCERT: where a is a number between 1 and 10 and b is"
+   ]
+  },
+  {
+   "title": "Earth's Scale: Order of Magnitude Case Study",
+   "why": [
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Leading Zeros in Decimals: Significance Rule",
+   "why": [
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Rounding: The 'Greater Than Five' Rule",
+   "why": [
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Rounding the Digit Five: The Even Rule",
+   "why": [
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Rounding the Digit Five: The Odd Rule",
+   "why": [
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Anatomy of Measurement: Certain & Uncertain Digits",
+   "why": [
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Surety of Incorrectness vs. Correctness",
+   "why": [
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Decimal Point Location and Significant Figures",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "figure",
+     "reason": "The 'vectors' figure does not belong in a section on significant figures and decimal points."
+    }
+   ]
+  },
+  {
+   "title": "Dimensions: Powers of Fundamental Base Quantities",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "figure",
+     "reason": "A 'vectors' figure does not belong to the scalar quantity density or the general definition of dimensions."
+    }
+   ]
+  },
+  {
+   "title": "Base Dimensions of Mechanics: Mass, Length, and Time",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "dispute",
+     "issue": "Contradicts card; the figure field exists but the dispute claims it is absent."
+    },
+    {
+     "field": "figure",
+     "issue": "Missing normal force N to balance mg for horizontal motion."
+    }
+   ]
+  },
+  {
+   "title": "Dimensional Formula: Base Quantities and Powers",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "Truncated title 'Dimensional Formulae and'."
+    }
+   ]
+  },
+  {
+   "title": "Dimensional Formula for Volume and Speed",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "Truncated title 'Dimensional Formulae and'."
+    }
+   ]
+  },
+  {
+   "title": "Dimensional Equation: Equating Physical Quantities",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "Truncated title 'Dimensional Formulae and'."
+    }
+   ]
+  },
+  {
+   "title": "Deriving Dimensional Equations from Relations",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "Truncated title 'Dimensional Formulae and'."
+    }
+   ]
+  },
+  {
+   "title": "Units and dimensions as algebraic symbols",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "Truncated title 'Dimensional Analysis and Its'."
+    }
+   ]
+  },
+  {
+   "title": "The Product-Type Dependence Assumption",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "Truncated title 'Dimensional Analysis and Its'."
+    },
+    {
+     "field": "figure",
+     "issue": "Physics error: pendulums have tension, not a normal force N."
+    }
+   ]
+  },
+  {
+   "title": "Velocity Variations: Identical Dimensions [L T⁻¹]",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "section",
+     "issue": "Truncated title 'Dimensional Analysis and Its'."
+    }
+   ]
+  },
+  {
+   "title": "Metric convenience: SI as a decimal system",
+   "why": [
+    "after verify: ",
+    "core 138 words",
+    "core 138 words (90-120)"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 13,
+ "field_fixes": 10,
+ "lean": true,
+ "failed_rules": [
+  "free-body figure: body A has no force drawn",
+  "free-body figure: body A has no force drawn",
+  "free-body figure: body A has no force drawn",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "title has LaTeX (plain text with Unicode only, e.g. f_s ≤ μ_s N)",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "title has LaTeX (plain text with Unicode only, e.g. f_s ≤ μ_s N)",
+  "missing figure",
+  "unknown family None",
+  "free-body figure: body E has no force drawn",
+  "formula is not an equation",
+  "figure: flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "free-body figure: body B has no force drawn",
+  "formula is not an equation",
+  "copied 12+ words from NCERT: time t electric current a thermodynamic temperature k luminous intensity cd and",
+  "formula is not an equation",
+  "core 84 words (90-120)",
+  "formula is not an equation"
+ ],
+ "verify": {
+  "checked": 71,
+  "agreed": 55,
+  "disputed": 16,
+  "card_wrong": 3,
+  "verifier_wrong": 13,
+  "changed": 1,
+  "dropped": 10,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Radians: The dimensionless unit of plane angle",
+    "issues": [
+     "Section 1.2 is 'The International System of Units' in NCERT, not 'Introduction'."
+    ],
+    "mine": "90° is π/2 radians, approximately 1.571 rad.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Dimensionless units: Radian and Steradian",
+    "issues": [
+     "Section 1.2 is 'The International System of Units' in NCERT, not 'Introduction'."
+    ],
+    "mine": "Plane angle and solid angle both have dimensions M⁰L⁰T⁰.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Defining Elementary Entities in Molar Count",
+    "issues": [
+     "Section 1.2 is 'The International System of Units' in NCERT, not 'Introduction'."
+    ],
+    "mine": "1 mole of H2SO4 molecules contains 4 moles of oxygen atoms.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Decimal Point Location and Significant Figures",
+    "issues": [
+     "Figure: The 'vectors' tag is incorrect as significant figures are scalar properties.",
+     "Trap: The '0' in '0.5' is before the decimal point, not after it."
+    ],
+    "mine": "2.308 cm and 0.02308 m both have 4 significant figures; leading zeros are not significant.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "figure",
+       "reason": "The 'vectors' figure does not belong in a section on significant figures and decimal points."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Order of Magnitude: Estimating Power of 10",
+    "issues": [
+     "(Example) Contradiction: Example states order is 7, while Core defines it as 10^b and Example Check says 10^7.",
+     "(Core) Stated condition: 'a ≤ 10' is imprecise for scientific notation, which requires a < 10."
+    ],
+    "mine": "For $1.28 \\times 10^7$ m, $1.28 \\le 5$, so the order of magnitude is $10^7$.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Significant Figures in Exact Numbers and Constants",
+    "issues": [
+     "(Core) Self-contradiction: Formula and Core use symbol 's' for circumference, but Example and Core text use 'C'."
+    ],
+    "mine": "For $r = 1.25$ cm, $C = 2\\pi r \\approx 7.85$ cm, rounded to three significant figures.",
+    "card_wrong": true,
+    "why": "Formula and core use s for circumference, but the example uses C. Core also ends on a precision tip, not a limit.",
+    "changed": [
+     "core",
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Dimensions: Powers of Fundamental Base Quantities",
+    "issues": [
+     "physics error: figure 'vectors' is incorrect for density and dimensions, which are scalar quantities"
+    ],
+    "mine": "Density has dimensions [M L⁻³ T⁰]; it is 1 in mass and -3 in length.",
+    "card_wrong": false,
+    "why": "Examiner cites a 'vectors' figure that does not exist in the card. Density dimensions [M L⁻³ T⁰] are correct.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "figure",
+       "reason": "A 'vectors' figure does not belong to the scalar quantity density or the general definition of dimensions."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Seven Fundamental Dimensions of the Physical World",
+    "issues": [
+     "physics error: NCERT uses [I], [J], and [N] for dimensions of current, luminous intensity, and substance, not [A], [cd], [mol]"
+    ],
+    "mine": "Electric charge has dimensions [I T] (or [A T]). The exponents define the dimensions.",
+    "card_wrong": false,
+    "why": "Examiner's NCERT claim is wrong. NCERT uses [A], [K], [cd], [mol], as the card states.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Base Dimensions of Mechanics: Mass, Length, and Time",
+    "issues": [
+     {
+      "field": "physics",
+      "issue": "Figure arrow 'a' (right) contradicts net force direction (diagonal) because gravity 'mg' is shown but Normal force 'N' is missing."
+     }
+    ],
+    "mine": "Power = [ML²T⁻³]. Unit is Watt (kg·m²/s³).",
+    "card_wrong": false,
+    "why": "Examiner cites a figure arrow and missing normal force, but the card has no figure. Power = [ML²T⁻³] is correct.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "dispute",
+       "issue": "Contradicts card; the figure field exists but the dispute claims it is absent."
+      },
+      {
+       "field": "figure",
+       "issue": "Missing normal force N to balance mg for horizontal motion."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Dimensional Formula: Base Quantities and Powers",
+    "issues": [
+     {
+      "field": "section",
+      "issue": "NCERT section title is truncated: 'Dimensional Formulae and' (missing 'Dimensional Equations')."
+     }
+    ],
+    "mine": "Area = 20 m², dimension [M⁰L²T⁰].",
+    "card_wrong": false,
+    "why": "Examiner's truncated section title refers to a title field not present here. Area dimension [L²] is consistent throughout.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "Truncated title 'Dimensional Formulae and'."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Dimensional Formula for Volume and Speed",
+    "issues": [
+     {
+      "field": "section",
+      "issue": "NCERT section title is truncated: 'Dimensional Formulae and' (missing 'Dimensional Equations')."
+     }
+    ],
+    "mine": "Speed = 20 m/s, dimension [M⁰L¹T⁻¹].",
+    "card_wrong": false,
+    "why": "Dimensions, speed example and Check line are correct. The 'section' issue concerns a source title, not a card field.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "Truncated title 'Dimensional Formulae and'."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Dimensional Equation: Equating Physical Quantities",
+    "issues": [
+     {
+      "field": "section",
+      "issue": "NCERT section title is truncated: 'Dimensional Formulae and' (missing 'Dimensional Equations')."
+     }
+    ],
+    "mine": "Force = 20 N, dimension [MLT⁻²].",
+    "card_wrong": false,
+    "why": "Dimensional equation definition, F example and limit sentence are correct. The 'section' issue refers to a field the card lacks.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "Truncated title 'Dimensional Formulae and'."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Deriving Dimensional Equations from Relations",
+    "issues": [
+     {
+      "field": "physics",
+      "issue": "Stated limit that derivation is 'valid only' for multiplicative/divisional relations is false; additive relations also allow dimension derivation."
+     },
+     {
+      "field": "section",
+      "issue": "NCERT section title is truncated: 'Dimensional Formulae and' (missing 'Dimensional Equations')."
+     }
+    ],
+    "mine": "Kinetic energy = 9 J, dimension [ML²T⁻²].",
+    "card_wrong": true,
+    "why": "Core wrongly says derivation is valid only for multiplicative or divisional relations. Homogeneous additive relations such as v=u+at also work.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "Truncated title 'Dimensional Formulae and'."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Units and dimensions as algebraic symbols",
+    "issues": [
+     {
+      "field": "section",
+      "issue": "NCERT section title is truncated: 'Dimensional Analysis and Its' (missing 'Applications')."
+     }
+    ],
+    "mine": "Distance = 60 m, units (m/s) * s = m.",
+    "card_wrong": false,
+    "why": "Algebra of units, velocity-time example and multiplication/division limit are correct. The 'section' issue refers to a field the card lacks.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "Truncated title 'Dimensional Analysis and Its'."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Product-Type Dependence Assumption",
+    "issues": [
+     {
+      "field": "figure",
+      "note": "The figure (block A with normal force N) describes a different physical system than the pendulum example."
+     }
+    ],
+    "mine": "Dimensional analysis for a pendulum yields T = k√(l/g), where mass m has zero power.",
+    "card_wrong": false,
+    "why": "Pendulum solution a=1/2, b=-1/2, c=0 and T=k√(l/g) are correct. The figure issue refers to a field the card lacks.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "Truncated title 'Dimensional Analysis and Its'."
+      },
+      {
+       "field": "figure",
+       "issue": "Physics error: pendulums have tension, not a normal force N."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Velocity Variations: Identical Dimensions [L T⁻¹]",
+    "issues": [
+     {
+      "field": "physics",
+      "issue": "Figure shows rightward u and v but only downward mg; without horizontal acceleration or a normal force, the kinematics contradict the dynamics."
+     }
+    ],
+    "mine": "All velocity types (u, v, v_avg) and acceleration types (a, g) have consistent dimensions [LT⁻¹] and [LT⁻²].",
+    "card_wrong": true,
+    "why": "Core does not end with a limit or failure sentence. The examiner's figure issue refers to content absent from this card.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "section",
+       "issue": "Truncated title 'Dimensional Analysis and Its'."
+      }
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 9,
+  "sample_flagged_cards": 2,
+  "full_check": true,
+  "flags": 12
+ },
+ "dupes": [
+  "Significant Trailing Zeros in Decimals"
+ ],
+ "vision": [
+  {
+   "title": "Measurement is comparison with a standard unit",
+   "key": "kit/e74aa841d77aed19.webp",
+   "pass": true,
+   "why": "Valid text-box flow accurately representing measurement as comparison with a standard unit.",
+   "round": 1
+  },
+  {
+   "title": "Numerical measure and units in results",
+   "key": "kit/d07ad1cd7b178c3d.webp",
+   "pass": true,
+   "why": "Clearly illustrates numerical measure and units with inverse scaling.",
+   "round": 1
+  },
+  {
+   "title": "Base units and Derived units",
+   "key": "kit/f46782ba51d770b6.webp",
+   "pass": true,
+   "why": "Clear, accurate flowchart showing base and derived units hierarchy.",
+   "round": 1
+  },
+  {
+   "title": "A complete set: The System of Units",
+   "key": "kit/036b175d99d4204d.webp",
+   "pass": true,
+   "why": "Venn diagram clearly illustrates base units and derived units combining into a system of units.",
+   "round": 1
+  },
+  {
+   "title": "The CGS System: cm, g, and s",
+   "key": "kit/6511bdd048ec137e.webp",
+   "pass": true,
+   "why": "The diagram clearly and cleanly lists the fundamental quantities and their CGS units.",
+   "round": 1
+  },
+  {
+   "title": "The FPS (British) System: ft, lb, and s",
+   "key": "kit/d38e6993855deb18.webp",
+   "pass": true,
+   "why": "Clearly lists quantities and their corresponding FPS base units in a clean table.",
+   "round": 1
+  },
+  {
+   "title": "The MKS System: m, kg, and s",
+   "key": "kit/98c58612a0beda9c.webp",
+   "pass": true,
+   "why": "The diagram clearly presents the base quantities and their MKS units as required.",
+   "round": 1
+  },
+  {
+   "title": "The International System of Units (SI)",
+   "key": "kit/59a9319a2f9df2bb.webp",
+   "pass": true,
+   "why": "Accurately represents SI base and supplementary units in a clear flowchart structure.",
+   "round": 1
+  },
+  {
+   "title": "The 2018 SI Revision: Constant-based definitions",
+   "key": "kit/f95c4eb9fd340e55.webp",
+   "pass": true,
+   "why": "Clear comparison chart showing the 2018 SI system revision based on universal constants.",
+   "round": 1
+  },
+  {
+   "title": "Seven pillars of measurement: The SI base quantities",
+   "key": "kit/51a7a8a85393d804.webp",
+   "pass": false,
+   "why": "Missing base quantities like luminous intensity (candela), incorrect categorization structure, and incomplete base units.",
+   "round": 1
+  },
+  {
+   "title": "Measuring 2D rotation: The plane angle dθ",
+   "key": "kit/8b8bc3daebdf7284.webp",
+   "pass": false,
+   "why": "Missing angle d-theta and radius line from center to arc element ds.",
+   "round": 1
+  },
+  {
+   "title": "Radians: The dimensionless unit of plane angle",
+   "key": "kit/d1a263f1b8eb446b.webp",
+   "pass": true,
+   "why": "Accurately illustrates radian definition with radius r and arc length s equal to r.",
+   "round": 1
+  },
+  {
+   "title": "Dimensionless units: Radian and Steradian",
+   "key": "kit/3f9d48e504acd2f1.webp",
+   "pass": true,
+   "why": "Venn diagram correctly classifies rad and sr as dimensionless units with SI units.",
+   "round": 1
+  },
+  {
+   "title": "Defining Elementary Entities in Molar Count",
+   "key": "kit/149e3cc30098310f.webp",
+   "pass": true,
+   "why": "Clear hierarchical diagram accurately classifying elementary entities for molar count.",
+   "round": 1
+  },
+  {
+   "title": "Significant Figures: Reliable Digits and Uncertainty",
+   "key": "kit/d2ebc07169d56617.webp",
+   "pass": true,
+   "why": "Clearly illustrates significant figures using reliable and uncertain digits in a clean flow diagram.",
+   "round": 1
+  },
+  {
+   "title": "Significant Figures as a Measure of Precision",
+   "key": "kit/ce4799d398c007b8.webp",
+   "pass": false,
+   "why": "Significant figures count is incorrect in the table: 4.0 m has 2 sig figs, not 1.",
+   "round": 1
+  },
+  {
+   "title": "Precision and the Least Count of Instruments",
+   "key": "kit/da5ca9ec620a5cf0.webp",
+   "pass": false,
+   "why": "The diagram lacks actual plotted content or meaningful scale visualization for least count.",
+   "round": 1
+  },
+  {
+   "title": "Invariance of Significant Figures Under Unit Change",
+   "key": "kit/bb35fe39389590c6.webp",
+   "pass": true,
+   "why": "The table correctly illustrates the invariance of significant figures across different units.",
+   "round": 1
+  },
+  {
+   "title": "Significant Figures: All Non-Zero Digits are Significant",
+   "key": "kit/63dd0c32797d5adc.webp",
+   "pass": true,
+   "why": "Valid text-box flow accurately representing non-visual rules of significant figures.",
+   "round": 1
+  },
+  {
+   "title": "Significant Figures: Zeros Between Non-Zero Digits",
+   "key": "kit/56d3923122658afc.webp",
+   "pass": true,
+   "why": "Clear text-box flow illustrating trapped zeros rule with valid example.",
+   "round": 1
+  },
+  {
+   "title": "Non-Significance of Leading Zeros in Small Numbers",
+   "key": "kit/0726edd19a47986c.webp",
+   "pass": false,
+   "why": "The text boxes contain cut-off sentences and incomplete thoughts.",
+   "round": 1
+  },
+  {
+   "title": "Analysis of 0.002308: Four Significant Figures",
+   "key": "kit/b1cc0db02e4d6eb0.webp",
+   "pass": true,
+   "why": "Non-visual significant figures concept properly outlined using a valid text-box flow.",
+   "round": 1
+  },
+  {
+   "title": "Terminal Zeros in Numbers Without Decimals",
+   "key": "kit/bc39ee631ebe76d0.webp",
+   "pass": false,
+   "why": "The text in the boxes is cut off awkwardly and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Example: Precision in 12300",
+   "key": "kit/1819d8f2d6e763e5.webp",
+   "pass": true,
+   "why": "The text-box flow clearly outlines unit conversion and significant figures for 12300.",
+   "round": 1
+  },
+  {
+   "title": "Trailing Zeros with a Decimal Point",
+   "key": "kit/5f9ead289c2cc63e.webp",
+   "pass": false,
+   "why": "The text cuts off mid-sentence at the bottom box ('0.06900 has').",
+   "round": 1
+  },
+  {
+   "title": "Significant Figures in 3.500 and 0.06900",
+   "key": "kit/5c3afcbf0fee1f3f.webp",
+   "pass": false,
+   "why": "The text boxes contain fragmented and cut-off sentences failing to represent the card's specific idea.",
+   "round": 1
+  },
+  {
+   "title": "The Base Number 'a' in Scientific Notation",
+   "key": "kit/76ea7300a541015d.webp",
+   "pass": false,
+   "why": "The text inside the boxes gets cut off and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Irrelevance of 10ᵇ for Significant Figures",
+   "key": "kit/3529e11bab0d97ec.webp",
+   "pass": false,
+   "why": "Contains bad math notation (^b) inside the node text instead of proper superscript.",
+   "round": 1
+  },
+  {
+   "title": "Significance of Zeros in the Base Number 'a'",
+   "key": "kit/5d4447d15ca546ca.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly breaks down significant zeros in scientific notation.",
+   "round": 1
+  },
+  {
+   "title": "Order of Magnitude: Estimating Power of 10",
+   "key": "kit/ac5a8e62604a935f.webp",
+   "pass": false,
+   "why": "The table incorrectly shows order as 3 and 4 instead of 10^3 and 10^4.",
+   "round": 1
+  },
+  {
+   "title": "Order of Magnitude: Rounding a ≤ 5 to 10⁰",
+   "key": "kit/41cffec6ec6d34fe.webp",
+   "pass": true,
+   "why": "Clear, correct flowchart illustrating order of magnitude estimation steps for a <= 5.",
+   "round": 1
+  },
+  {
+   "title": "Order of Magnitude: Rounding 5 < a < 10 to 10¹",
+   "key": "kit/8bf507748eaebead.webp",
+   "pass": true,
+   "why": "Clear flowchart correctly representing the order of magnitude rounding steps for a > 5.",
+   "round": 1
+  },
+  {
+   "title": "Infinite Precision: Sig Figs of Exact Numbers",
+   "key": "kit/b052030bd1bba4a8.webp",
+   "pass": false,
+   "why": "Diagram shows a circle radius r, unrelated to exact numbers and significant figures concept.",
+   "round": 1
+  },
+  {
+   "title": "Significant Figures in Exact Numbers and Constants",
+   "key": "kit/d82e1d710d64f161.webp",
+   "pass": false,
+   "why": "Text formatting error in the final box ('textcm') and incomplete text.",
+   "round": 1
+  },
+  {
+   "title": "Arithmetic Uncertainty: The Basic Principle",
+   "key": "kit/03da9015b66f587c.webp",
+   "pass": true,
+   "why": "Clearly shows how output precision is limited by least precise input measurement in arithmetic.",
+   "round": 1
+  },
+  {
+   "title": "Addition and Subtraction: Decimal Place Rule",
+   "key": "kit/23c038e1ca1cd4f4.webp",
+   "pass": true,
+   "why": "Clearly shows addition decimal place rule with values, decimal places, and correct rounded result.",
+   "round": 1
+  },
+  {
+   "title": "Multiplication and Division: Sig Fig Rule",
+   "key": "kit/eee6519b6c3466d0.webp",
+   "pass": true,
+   "why": "The table clearly illustrates the multiplication and division significant figure rules with examples.",
+   "round": 1
+  },
+  {
+   "title": "Rounding: The 'Less Than Five' Rule",
+   "key": "kit/c6948a4c679aa165.webp",
+   "pass": true,
+   "why": "Clear text-box flow correctly illustrates the rounding steps for the less-than-five rule.",
+   "round": 1
+  },
+  {
+   "title": "Intermediate Steps: Retaining Extra Digits",
+   "key": "kit/1aaa3045cd4fe9e4.webp",
+   "pass": true,
+   "why": "Clear flowchart correctly depicting intermediate steps and final rounding to avoid error propagation.",
+   "round": 1
+  },
+  {
+   "title": "Relative Error in Products and Quotients",
+   "key": "kit/576a403b9d92e981.webp",
+   "pass": true,
+   "why": "Diagram accurately illustrates addition of relative errors for products and quotients using segment addition.",
+   "round": 1
+  },
+  {
+   "title": "Sig Figs and Unit Conversion: Invariant Precision",
+   "key": "kit/e72da33f2116a7ff.webp",
+   "pass": true,
+   "why": "Clear table demonstrating invariant significant figures across different units.",
+   "round": 1
+  },
+  {
+   "title": "The [ ] Notation: Defining 'Dimensions Of' a Quantity",
+   "key": "kit/d085378ef63930d4.webp",
+   "pass": true,
+   "why": "Clearly illustrates square bracket notation for dimensions versus quantity values with clean formatting.",
+   "round": 1
+  },
+  {
+   "title": "The Seven Fundamental Dimensions of the Physical World",
+   "key": "kit/69d3fdf1dd76d062.webp",
+   "pass": false,
+   "why": "The diagram misses mass (M) and groups the seven fundamental dimensions incorrectly into three arbitrary boxes.",
+   "round": 1
+  },
+  {
+   "title": "Quality vs Magnitude: Dimensional Equivalence",
+   "key": "kit/0fba25ecbbdfff85.webp",
+   "pass": true,
+   "why": "Clear tabular text-box flow correctly matches the card's dimensional equivalence concept.",
+   "round": 1
+  },
+  {
+   "title": "Principle of Homogeneity of Dimensions",
+   "key": "kit/271a5573903bfae6.webp",
+   "pass": true,
+   "why": "Clearly shows dimensional homogeneity using v = u + at terms with matching dimensions.",
+   "round": 1
+  },
+  {
+   "title": "Dimensional Equality in Physical Equations",
+   "key": "kit/373fda36d41248db.webp",
+   "pass": true,
+   "why": "Diagram correctly illustrates dimensional equality using a vector addition example v = u + at.",
+   "round": 1
+  },
+  {
+   "title": "Dimensional Inconsistency Implies Error",
+   "key": "kit/06b09e1d41b30374.webp",
+   "pass": true,
+   "why": "Clear flowchart correctly demonstrates dimensional consistency test principles.",
+   "round": 1
+  },
+  {
+   "title": "Limits of Dimensional Consistency",
+   "key": "kit/19c97b7395b94677.webp",
+   "pass": true,
+   "why": "Venn diagram clearly illustrates dimensionally consistent vs physically correct equations.",
+   "round": 1
+  },
+  {
+   "title": "Dimensionless Arguments of Special Functions",
+   "key": "kit/1d83e7abaea7d6b3.webp",
+   "pass": true,
+   "why": "The diagram clearly illustrates the dimensionless argument of trigonometric functions using a sine wave graph.",
+   "round": 1
+  },
+  {
+   "title": "Pure Numbers and Dimensionless Ratios",
+   "key": "kit/5d3e8caff93a040e.webp",
+   "pass": true,
+   "why": "Clear table correctly showing dimensionless ratios and their dimensions.",
+   "round": 1
+  },
+  {
+   "title": "Deducing Relations and Missing Constants",
+   "key": "kit/bf4bc22ba374985f.webp",
+   "pass": false,
+   "why": "Diagram shows a mass with weight, failing to illustrate dimensional analysis and missing constants.",
+   "round": 1
+  },
+  {
+   "title": "Unit-Independence of Dimensional Analysis",
+   "key": "kit/8ea93973fd4d430f.webp",
+   "pass": true,
+   "why": "The diagram clearly illustrates unit-independence of dimensional analysis comparing SI and CGS systems.",
+   "round": 1
+  },
+  {
+   "title": "Dimensional Analysis to Deduce Physical Relations",
+   "key": "kit/636b69c9e872eceb.webp",
+   "pass": false,
+   "why": "Diagram shows a hanging mass, unrelated to dimensional analysis of physical relations.",
+   "round": 1
+  },
+  {
+   "title": "Limits of Dimensions: Sums and Differences",
+   "key": "kit/73a5812d80c4e2dd.webp",
+   "pass": false,
+   "why": "Labels overlap with each other and the axis arrow, violating clarity rules.",
+   "round": 1
+  },
+  {
+   "title": "Equating Powers for Unknown Exponents",
+   "key": "kit/43435398205d50fc.webp",
+   "pass": true,
+   "why": "Clear dimensional comparison table matching LHS and RHS exponents for M, L, T.",
+   "round": 1
+  },
+  {
+   "title": "Arguments of Special Functions must be Dimensionless",
+   "key": "kit/a8eb5d0a8b0473a0.webp",
+   "pass": false,
+   "why": "Diagram shows a wave instead of dimensionless arguments like sin(wt).",
+   "round": 1
+  },
+  {
+   "title": "Homogeneity in x = x₀ + v₀t + ½at²",
+   "key": "kit/97cbaf345716cb31.webp",
+   "pass": false,
+   "why": "Diagram shows a moving car, which does not illustrate dimensional homogeneity of kinematic equations.",
+   "round": 1
+  },
+  {
+   "title": "Ruling Out Formulas by Dimensional Inconsistency",
+   "key": "kit/3302ae84113349e6.webp",
+   "pass": false,
+   "why": "Diagram shows a generic mechanics block instead of dimensional analysis concepts.",
+   "round": 1
+  },
+  {
+   "title": "Preliminary Tests via Dimensional Consistency",
+   "key": "kit/40e14a32969cda1f.webp",
+   "pass": true,
+   "why": "The text-box flow clearly outlines the steps for dimensional consistency checks as required.",
+   "round": 1
+  },
+  {
+   "title": "Measuring 2D rotation: The plane angle dθ",
+   "key": "kit/ca11e483047ac50d.webp",
+   "pass": false,
+   "why": "The angle d\\u03b8 is incorrectly labeled near the origin instead of between radius lines.",
+   "round": 2
+  },
+  {
+   "title": "Significant Figures as a Measure of Precision",
+   "key": "kit/cc0396fb9b35b1b4.webp",
+   "pass": false,
+   "why": "The precision for 4.000 m should be plus-minus 0.0005 m, not 0.001 m.",
+   "round": 2
+  },
+  {
+   "title": "Non-Significance of Leading Zeros in Small Numbers",
+   "key": "kit/213c7efd9535c4dd.webp",
+   "pass": true,
+   "why": "Clear table illustrating leading zeros and significant figures rules correctly.",
+   "round": 2
+  },
+  {
+   "title": "Terminal Zeros in Numbers Without Decimals",
+   "key": "kit/ce6fc7d53b6bd75b.webp",
+   "pass": true,
+   "why": "Clear table correctly illustrating significant figures for terminal zeros with and without decimals.",
+   "round": 2
+  },
+  {
+   "title": "Trailing Zeros with a Decimal Point",
+   "key": "kit/8a681c19db949222.webp",
+   "pass": true,
+   "why": "The diagram clearly illustrates trailing zeros with decimal points and their significance.",
+   "round": 2
+  },
+  {
+   "title": "Significant Figures in 3.500 and 0.06900",
+   "key": "kit/bf1f7ed2f78ed5ea.webp",
+   "pass": true,
+   "why": "Clearly compares significant figures for 3.500 and 0.06900 in a clean table format.",
+   "round": 2
+  },
+  {
+   "title": "The Base Number 'a' in Scientific Notation",
+   "key": "kit/5af2e27860be0351.webp",
+   "pass": true,
+   "why": "Clear table showing scientific notation base number 'a' and significant figures.",
+   "round": 2
+  },
+  {
+   "title": "Irrelevance of 10ᵇ for Significant Figures",
+   "key": "kit/d26cc0ed6c028ccb.webp",
+   "pass": true,
+   "why": "Clear table demonstrates that exponent scale does not affect significant figures.",
+   "round": 2
+  },
+  {
+   "title": "Order of Magnitude: Estimating Power of 10",
+   "key": "kit/e1beffd8c7c1e066.webp",
+   "pass": false,
+   "why": "Contains raw LaTeX dollar signs and caret symbols due to formatting failure.",
+   "round": 2
+  },
+  {
+   "title": "Infinite Precision: Sig Figs of Exact Numbers",
+   "key": "kit/ee4063b2a6ac6228.webp",
+   "pass": true,
+   "why": "The table clearly illustrates exact numbers, definitions, and counts having infinite significant figures.",
+   "round": 2
+  },
+  {
+   "title": "The Seven Fundamental Dimensions of the Physical World",
+   "key": "kit/9ab7f8a267304e05.webp",
+   "pass": true,
+   "why": "The diagram clearly lists the seven fundamental dimensions and quantities accurately.",
+   "round": 2
+  },
+  {
+   "title": "Deducing Relations and Missing Constants",
+   "key": "kit/c6bdb5b625c4be69.webp",
+   "pass": true,
+   "why": "Clearly illustrates dimensional analysis formula limitation and missing dimensionless constant k.",
+   "round": 2
+  },
+  {
+   "title": "Dimensional Analysis to Deduce Physical Relations",
+   "key": "kit/a4ac42e903273e76.webp",
+   "pass": true,
+   "why": "Clear flowchart showing dimensional analysis steps for deducing physical relations.",
+   "round": 2
+  },
+  {
+   "title": "Limits of Dimensions: Sums and Differences",
+   "key": "kit/afab7ed0fac557fc.webp",
+   "pass": false,
+   "why": "Labels overlap and touch the vector arrow and text.",
+   "round": 2
+  },
+  {
+   "title": "Arguments of Special Functions must be Dimensionless",
+   "key": "kit/9ed56110d6784e40.webp",
+   "pass": false,
+   "why": "Diagram shows a wave instead of illustrating dimensionless arguments of special functions.",
+   "round": 2
+  },
+  {
+   "title": "Ruling Out Formulas by Dimensional Inconsistency",
+   "key": "kit/e62ae3a040c0cc55.webp",
+   "pass": true,
+   "why": "The diagram clearly illustrates dimensional consistency and inconsistency using a clean table format.",
+   "round": 2
+  },
+  {
+   "title": "Measuring 2D rotation: The plane angle dθ",
+   "key": "kit/8ba59e3f0c009359.webp",
+   "pass": false,
+   "why": "The diagram lacks radius labels, angle d\\u03b8, and correct geometric representation for plane angle.",
+   "round": 3
+  },
+  {
+   "title": "Significant Figures as a Measure of Precision",
+   "key": "kit/1adefb9e5b62e984.webp",
+   "pass": true,
+   "why": "The diagram clearly illustrates significant figures, precision, and resolution using a structured table.",
+   "round": 3
+  },
+  {
+   "title": "Precision and the Least Count of Instruments",
+   "key": "kit/cf1891dacb3861ce.webp",
+   "pass": true,
+   "why": "The diagram clearly and accurately lists least counts and precisions for common measuring instruments.",
+   "round": 3
+  },
+  {
+   "title": "Order of Magnitude: Estimating Power of 10",
+   "key": "kit/6a1e8bd265fca062.webp",
+   "pass": false,
+   "why": "The last row has incorrect order calculation: 0.042 gives order 10^-2, not 10^-1.",
+   "round": 3
+  },
+  {
+   "title": "Limits of Dimensions: Sums and Differences",
+   "key": "kit/a137f891f3c58ba6.webp",
+   "pass": true,
+   "why": "Clearly shows vector addition of terms ut and 1/2at^2 equaling s.",
+   "round": 3
+  },
+  {
+   "title": "Arguments of Special Functions must be Dimensionless",
+   "key": "kit/2a46ccb586551157.webp",
+   "pass": false,
+   "why": "The diagram is a generic graph and does not illustrate the idea of dimensionless arguments.",
+   "round": 3
+  },
+  {
+   "title": "Homogeneity in x = x₀ + v₀t + ½at²",
+   "key": "kit/95b6a3a2244bfa38.webp",
+   "pass": true,
+   "why": "Diagram clearly illustrates dimensional homogeneity of all terms in the kinematic equation.",
+   "round": 3
+  }
+ ],
+ "figure_unresolved": [
+  "Seven pillars of measurement: The SI base quantities",
+  "Measuring 2D rotation: The plane angle dθ",
+  "Order of Magnitude: Estimating Power of 10",
+  "Significant Figures in Exact Numbers and Constants",
+  "Arguments of Special Functions must be Dimensionless"
+ ],
+ "concept_figures": 11,
+ "import": {
+  "checked": 59,
+  "imported": 58,
+  "added": 58,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-phy11-uam-v3-040",
+    "reasons": [
+     "no PYQ counts or statistics"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-uam-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "Measurement is comparison with a standard unit",
+   "gist": "Measuring a physical quantity means comparing it against a chosen, internationally accepted reference standard called a unit.",
+   "core": "To quantify any physical property, we need a benchmark known as a unit. This benchmark must be arbitrarily chosen yet internationally accepted to ensure consistency across the globe. Measurement is essentially the process of determining how many times this standard unit is contained within the given physical quantity. For instance, measuring length involves calculating how many 'metres' fit into that specific distance. Without such standards, scientific data cannot be shared or compared reliably between different researchers. This comparison forms the bedrock of all experimental physics, turning observations into hard data. In exams, ensure you only compare or add quantities with the same dimensions.",
+   "formula": "Q = n u",
+   "example": "To measure a room's length, we use a metre scale. If the scale fits exactly 5 times, the length is 5 metres. Here, 'metre' is the unit (u) and 5 is the numerical measure (n). The total quantity is the product of both. Check: Unit 'm' is the internationally accepted standard.",
+   "shortcut": "Think of a unit as the 'name' of the standard and the number as 'how many' of them exist.",
+   "insight": "Units are the universal language of science; for a measurement to be understood globally, we must all agree on the same reference standards.",
+   "trap": "Confusing the physical quantity itself (like mass) with its measurement unit (like kilogram).",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/e74aa841d77aed19.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "Numerical measure and units in results",
+   "gist": "Every measurement result must have two parts: a number representing the magnitude and a unit identifying the specific scale.",
+   "core": "A measurement result is logically incomplete if either the number or the unit is missing. The numerical measure tells us how many multiples of the reference standard are present, while the unit defines the nature of that standard. If the unit is changed, the numerical value changes inversely to keep the actual physical quantity constant. For example, a mass might be expressed as 2 kg or 2000 g; the substance is identical, but the numbers differ because the scales at which we view them differ. This relationship is vital for converting data between different systems of measurement. This principle of n₁u₁ = n₂u₂ is used in exams to convert units using dimensional analysis.",
+   "formula": "n_1 u_1 = n_2 u_2",
+   "example": "A mass of 3 kg is converted to grams. Since 1 kg = 1000 g, we have 3 × 1000 g = 3000 g. Here n₁=3, u₁=kg and n₂=3000, u₂=g. The product remains constant. Check: 3 kg = 3000 g is mathematically identical.",
+   "shortcut": "Larger the unit, smaller the numerical value (n ∝ 1/u).",
+   "insight": "Saying 'the car is moving at 100' is useless; it could mean 100 km/h or 100 m/s, which represent totally different physical realities.",
+   "trap": "Writing a pure number in a final answer without its unit, which makes the result physically ambiguous and contextless.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/d07ad1cd7b178c3d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "Base units and Derived units",
+   "gist": "Base units are independent standards for fundamental quantities; derived units are mathematical combinations of these base units.",
+   "core": "Physics relies on a small set of fundamental quantities that aren't defined by others, such as mass, length, and time. Their units are 'base units'. Because most physical quantities are interrelated, their units can be expressed as products or ratios of these base units. These are called derived units. For example, the unit for velocity is length divided by time. This hierarchical structure allows scientists to describe thousands of different physical properties using just a handful of independent standards. This system is applied to every calculation across classical and modern physics. In competitive exams, always break down derived units into base units to check for dimensional homogeneity.",
+   "formula": "1 \\text{ N} = 1 \\text{ kg} \\cdot \\text{m/s}^2",
+   "example": "Speed is defined as distance per unit time. In SI, the base units are metre (m) and second (s). Thus, the derived unit of speed is m/s. For Force, the derived unit is kg m s⁻², also called a Newton. Check: Newton is a combination of kg, m, and s.",
+   "shortcut": "Base units are the 'atoms' of measurement; derived units are the 'molecules'.",
+   "insight": "Just seven base units are sufficient to derive nearly every other unit in the known physical universe.",
+   "trap": "Treating named derived units like 'Joule' or 'Pascal' as being totally independent of the seven base units.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/f46782ba51d770b6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "A complete set: The System of Units",
+   "gist": "A system of units is the total collection comprising all the base units and the derived units that can be generated from them.",
+   "core": "To maintain scientific consistency, measurements must follow a standardized 'system'. A system of units is not merely a list of fundamental units; it encompasses the complete set of rules for deriving every other unit needed in that framework. Historically, different regions used unique systems like CGS or FPS, which often hampered international collaboration. By defining a specific set of base units, we effectively map out the entire landscape of possible measurements for that system. For any system to be scientifically viable, it must be capable of representing any physical quantity without ambiguity. When solving problems, stick to one system to avoid inconsistent numerical results.",
+   "formula": "\\text{System} = \\{u_{base}\\} \\cup \\{u_{derived}\\}",
+   "example": "In the MKS system, the unit of energy is the Joule. In the CGS system, the unit is the Erg. If you calculate work as Force × Distance, you must use units from the same system to get a valid result. Check: Joule belongs to MKS/SI; Erg belongs to CGS.",
+   "shortcut": "Consistency is key: never mix CGS and MKS units in a single equation.",
+   "insight": "A system of units acts like a universal coordinate grid for the physical world, ensuring everyone measures from the same logic.",
+   "trap": "Mixing different unit systems in one formula, such as using mass in grams with length in metres.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/036b175d99d4204d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "The CGS System: cm, g, and s",
+   "gist": "In the CGS system, the fundamental units for length, mass, and time are centimetre, gram, and second respectively.",
+   "core": "The CGS (Centimetre-Gram-Second) system was widely used before the global adoption of SI. It uses smaller magnitudes compared to MKS, making it convenient for laboratory-scale experiments. In this system, force is measured in 'dynes' and energy in 'ergs'. While the basic laws of mechanics look the same, the numerical constants in several electromagnetic formulas differ significantly between CGS and SI. It is still used in certain specialized fields of theoretical physics and chemistry. Understanding CGS is essential for reading historical scientific literature. In current JEE/NEET patterns, CGS is mainly used for identifying unit conversion factors in questions.",
+   "formula": "1 \\text{ dyne} = 1 \\text{ g} \\cdot \\text{cm/s}^2",
+   "example": "A mass of 4 g accelerates at 2 cm/s². In the CGS system, Force = 4 g × 2 cm/s² = 8 dynes. To convert this to SI, recall 1 N = 10⁵ dynes, so 8 dynes = 8 × 10⁻⁵ N. Check: 1 dyne = 1 g·cm·s⁻².",
+   "shortcut": "Useful conversion factors: 1 Newton = 10⁵ dynes; 1 Joule = 10⁷ ergs.",
+   "insight": "CGS units feel more 'human-sized' for small-scale experiments, like weighing a pinch of salt or measuring a drop of water.",
+   "trap": "Forgetting that numerical values of constants like G change between SI and CGS, and that Gaussian CGS electromagnetic formulas have no ε₀.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/6511bdd048ec137e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "The FPS (British) System: ft, lb, and s",
+   "gist": "The FPS system, also known as the British system, uses foot, pound, and second as the base units for length, mass, and time.",
+   "core": "The Foot-Pound-Second (FPS) system is a non-metric system historically used throughout the British Empire. Unlike metric systems, its conversions are often non-decimal; for instance, there are 12 inches in a foot. A major source of confusion is the 'pound', which can represent either mass or force depending on the context. In scientific research, it has been almost entirely replaced by the SI system due to the latter's simpler decimal logic. However, FPS remains common in specific industries and in the United States. In modern exams, the FPS system is typically avoided except in specific unit-transformation tasks.",
+   "formula": "1 \\text{ ft} = 12 \\text{ inches}",
+   "example": "An object moves 24 feet in 4 seconds. Its speed in the FPS system is distance/time = 24/4 = 6 ft/s. If its mass is 2 pounds, the momentum is 2 × 6 = 12 lb·ft/s. Check: All units used are within the FPS framework.",
+   "shortcut": "FPS is non-decimal; remember factors like 12 (inches to feet) and 3 (feet to yards) for basic conversions.",
+   "insight": "The FPS system is the reason why track and field events in some countries are still measured in yards and height in feet.",
+   "trap": "Assuming that the pound (lb) is always mass; in engineering, it often refers to 'pound-force' (lbf).",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/d38e6993855deb18.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "The MKS System: m, kg, and s",
+   "gist": "The MKS system uses metre, kilogram, and second as its base units for length, mass, and time, forming the basis of the modern SI.",
+   "core": "The Metre-Kilogram-Second (MKS) system was designed to provide a more practical scale for engineering than the small-scale CGS system. As a metric system, it utilizes base-10 multiples, which makes scaling quantities with prefixes like kilo- or milli- extremely simple. Most common derived units in mechanics, such as the Newton for force and the Joule for energy, were originally defined within this MKS framework. This system was later expanded to become the International System of Units (SI) by adding units for current, temperature, and light. MKS remains the primary framework for basic mechanics problems where electromagnetism or thermodynamics is not involved.",
+   "formula": "1 \\text{ J} = 1 \\text{ kg} \\cdot \\text{m}^2/\\text{s}^2",
+   "example": "A 10 kg block is moving at 4 m/s. Its Kinetic Energy in MKS units is 0.5 × 10 × 4² = 80 Joules. All inputs were already in MKS, so the result is automatically in Joules. Check: 1 J = 1 kg·m²·s⁻².",
+   "shortcut": "MKS is essentially the 'mechanical heart' of the broader SI system.",
+   "insight": "The 'K' in MKS stands for kilogram, which is unique among base units as it is the only one defined with a prefix (kilo-).",
+   "trap": "Confusing MKS with SI; SI is actually the expanded version of MKS that includes four additional base units.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/98c58612a0beda9c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "The International System of Units (SI)",
+   "gist": "SI is the modern, decimal-based international standard for measurement, essential for global science, industry, and commerce.",
+   "core": "The Système International d’Unités (SI) is the universally accepted standard today, maintained by the BIPM. It is built upon seven base units: metre, kilogram, second, ampere, kelvin, mole, and candela. There are also two supplementary units: radian for plane angles and steradian for solid angles. Its decimal nature makes it mathematically superior, as one can easily switch scales using prefixes like milli- (10⁻³) or kilo- (10³). It is a coherent system, meaning derived units are formed by simple multiplication or division of base units without introducing arbitrary numerical factors. The SI system is the default for all competitive exam questions unless stated otherwise.",
+   "formula": "1 \\text{ rad} = s/r",
+   "example": "In SI, current (I) is in Amperes (A). If 12 Coulombs of charge flow through a wire in 3 seconds, the current is I = Q/t = 12/3 = 4 A. All variables are standard SI. Check: Ampere is the coherent SI unit for current.",
+   "shortcut": "Look for the French acronym 'SI' to confirm that standard, internationally accepted units are being used.",
+   "insight": "SI ensures that an experiment performed in a lab in Delhi can be perfectly replicated and understood in a lab in Tokyo.",
+   "trap": "Using 'degrees' instead of 'radians' in formulas like v = rω; the SI unit for plane angles is the radian.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/59a9319a2f9df2bb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "The 2018 SI Revision: Constant-based definitions",
+   "gist": "In 2018, the SI system was revised to define all base units using fixed numerical values of universal physical constants.",
+   "core": "Historically, units like the kilogram were defined by physical artifacts, such as a metal cylinder kept in France. Since artifacts can change slightly over time, the General Conference on Weights and Measures redefined the SI units in 2018 using fundamental constants of nature. The kilogram is now defined via the Planck constant (h), the ampere via the elementary charge (e), and the kelvin via the Boltzmann constant (k). Because the laws of physics are the same everywhere, these definitions are truly universal and invariant. This change maintains continuity with previous definitions but removes reliance on physical objects. These definitions provide the ultimate precision required for high-energy physics and global standardization.",
+   "formula": "h = 6.62607015 \\times 10^{-34} \\text{ J s}",
+   "example": "The kilogram is defined by fixing the value of h. Given h = 6.62607015 × 10⁻³⁴ kg m² s⁻¹, if we know the exact values of the metre and second, the kilogram is uniquely determined. Check: Units of h lock the definition of mass.",
+   "shortcut": "Since 2018, units are defined by 'physical constants' (like h and c) rather than 'physical objects'.",
+   "insight": "This revision means that an alien civilization on another planet could reconstruct our SI units exactly using only the laws of physics.",
+   "trap": "Assuming that the physical 'size' of the kilogram changed in 2018; only the method of defining it was updated for better stability.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/f95c4eb9fd340e55.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "Seven pillars of measurement: The SI base quantities",
+   "gist": "All physical measurements are derived from seven independent base quantities: length, mass, time, current, temperature, amount, and luminous intensity.",
+   "core": "In the SI framework, seven quantities are chosen as fundamental. Their units—metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), and candela (cd)—are defined using fixed numerical values of physical constants like the speed of light (c) and Planck’s constant (h). All other physical quantities, such as force or energy, are 'derived' by combining these base units. This selection is sufficient to describe all known physical phenomena across mechanics, thermodynamics, and electromagnetism. The definitions are revised periodically by the General Conference on Weights and Measures to reflect the highest possible precision. These base units are independent; one cannot be defined in terms of the others.",
+   "example": "Speed is defined as distance/time, giving the derived unit m/s. Force is mass × acceleration, giving kg m s⁻². Energy is force × distance, giving kg m² s⁻². Check: Every derived unit in physics can be reduced back to these seven fundamental units.",
+   "shortcut": "Memorize the set using the mnemonic: 'L-M-T' for mechanics, plus Current (A), Temperature (K), Amount (mol), and Intensity (cd).",
+   "insight": "Just as primary colors can mix to form any hue, these seven base units combine to express the complexity of every measurable phenomenon in the universe.",
+   "trap": "Mistakenly treating 'Newton' or 'Joule' as base units; they are derived units and must be broken down for dimensional analysis.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/0798154469738d28.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "Measuring 2D rotation: The plane angle dθ",
+   "gist": "A plane angle is defined as the ratio of the arc length intercepted on a circle to its radius.",
+   "core": "The plane angle, denoted as dθ, measures the opening between two intersecting lines in a 2D plane. It is calculated as the ratio of the arc length ds to the radius r of the circle centered at the vertex. Because it is a ratio of two lengths (L/L), it has no physical dimensions. However, it is assigned the supplementary unit 'radian'. This definition ensures that for a complete circle, the total angle is 2πr / r = 2π radians. The value is independent of the actual radius chosen for the calculation. This ratio approach allows for a natural link between linear and angular variables. The formula holds only when the angle is expressed in radians.",
+   "formula": "d\\theta = \\frac{ds}{r}",
+   "example": "A circular arc has a length of 0.6 m and the circle has a radius of 2.0 m. The plane angle subtended at the center is dθ = 0.6 / 2.0 = 0.3 rad. Check: 0.6 m / 2.0 m = 0.3 (unitless ratio), expressed as 0.3 rad.",
+   "shortcut": "Use s = rθ directly for arc length, but ensure θ is always in radians, never degrees, for this relationship to be valid.",
+   "insight": "The radian is the 'natural' unit of angle because it relates the linear distance traveled along a curve directly to the radius of that curve.",
+   "trap": "Calculating θ = r/s (inverting the ratio) or assuming the resulting number from the ratio is in degrees.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/cf7797998b61ad5d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "Radians: The dimensionless unit of plane angle",
+   "gist": "The radian (rad) is the SI unit for plane angle, where an arc length equal to the radius subtends exactly one radian.",
+   "core": "While angles are often measured in degrees in daily life, physics uses the radian (rad) for mathematical consistency. One radian is the angle subtended at the center of a circle by an arc whose length is equal to the radius. Since 2π radians equal 360°, the conversion factor is π rad = 180°. Radians are essential in calculus and circular motion; for example, the derivative of sin(x) is cos(x) only if x is in radians. Although it has a unit name, it is technically dimensionless because it represents a ratio of two lengths. This unit is formally categorized as a supplementary unit in the SI system.",
+   "formula": "\\theta_{rad} = \\theta_{deg} \\times \\frac{\\pi}{180}",
+   "example": "Convert a 90° angle into radians. θ = 90 × (π / 180) = π / 2 ≈ 1.571 rad. Check: Since 90° is one-quarter of a circle, and a full circle is 2π, π/2 is correct.",
+   "shortcut": "Remember common conversions: 30° = π/6, 45° = π/4, 60° = π/3, and 180° = π.",
+   "insight": "Using radians removes the arbitrary number '360' from equations, linking geometry directly to the pure mathematical properties of circles.",
+   "trap": "Forgetting to set a calculator to 'Rad' mode when performing trigonometric operations in physics problems.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/d1a263f1b8eb446b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "Dimensionless units: Radian and Steradian",
+   "gist": "Radian and steradian are supplementary SI units that possess no physical dimensions (M⁰L⁰T⁰).",
+   "core": "A physical dimension represents the fundamental nature of a quantity. Since the radian is a ratio of length/length and the steradian is a ratio of area/length², their dimensions cancel out completely. They are purely numerical ratios. In the SI system, they are categorized as supplementary units. This dimensionless nature is why they can appear or disappear in equations without changing the dimensional balance. For example, in v = ωr, v is m/s and r is m; thus ω must have units of s⁻¹. The 'rad' in rad/s is ignored in dimensional analysis, as it is just a number. They represent purely geometric properties.",
+   "formula": "[rad] = [sr] = M^0 L^0 T^0",
+   "example": "Plane angle θ = arc/radius has dimensions [L]/[L] = [M⁰L⁰T⁰]. Solid angle Ω = area/radius² has dimensions [L²]/[L²] = [M⁰L⁰T⁰]. Check: Neither has mass, length, or time in their dimensional formula.",
+   "shortcut": "In dimensional analysis, always treat angles and solid angles as pure numbers with a dimension of 1.",
+   "insight": "They are 'units' for our record-keeping and clarity, but 'pure numbers' for the mathematical laws governing the universe.",
+   "trap": "Including 'rad' as a fundamental dimension (like L or T) when checking the dimensional consistency of a formula.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/3f9d48e504acd2f1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s01",
+   "title": "Defining Elementary Entities in Molar Count",
+   "gist": "Elementary entities are the specific particles—atoms, molecules, ions, or electrons—being counted in a molar measurement.",
+   "core": "The 'amount of substance' is only meaningful if the elementary entity is clearly defined. These entities are the basic building blocks relevant to the physical system being studied. They can be individual atoms (He), molecules (H₂O), ions (Na⁺), electrons, or even specified groups of particles (like a proton-neutron pair). For example, 1 mole of NaCl contains 1 mole of Na⁺ ions and 1 mole of Cl⁻ ions, but only 1 mole of NaCl formula units. Precision in specifying the entity prevents errors in stoichiometry and thermodynamics. The entity must be specified every time the unit mole is used in a scientific context.",
+   "example": "In 1 mole of H₂SO₄, the entities are molecules. If the entities were 'Oxygen atoms', there would be 4 moles of Oxygen atoms because each molecule contains 4 O atoms. Check: 1 mol H₂SO₄ = 2 mol H + 1 mol S + 4 mol O atoms.",
+   "shortcut": "Read the substance name carefully: '1 mole of nitrogen' usually implies N₂ molecules, but '1 mole of nitrogen atoms' implies N atoms.",
+   "insight": "It is like saying 'one dozen boxes of pens'. The 'dozen' refers to the boxes (entities). The total count of pens depends on how many are in each box.",
+   "trap": "Failing to specify the entity, which leads to a factor-of-two error in diatomic gases like O₂ or Cl₂.",
+   "ncert": "NCERT Physics XI, 1.2 Introduction",
+   "figure": {
+    "key": "kit/149e3cc30098310f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Significant Figures: Reliable Digits and Uncertainty",
+   "gist": "The count of all digits known with certainty in a measurement plus the first estimated (uncertain) digit.",
+   "core": "In physics, no measurement is perfectly exact. When we report a value, we include all digits we are sure of, plus one final digit that carries some doubt. For example, if a pendulum's period is 1.62 s, the '1' and '6' are reliable, while the '2' is an estimate based on the instrument's limits. These three digits together are the significant figures. They prevent us from overstating the precision of our data. Reporting extra digits would be misleading as it implies a better instrument than what was actually used. This rule applies to all measured physical quantities in labs.",
+   "example": "A rod's length is measured as 287.5 cm. Here, the digits 2, 8, and 7 are certain, while the 5 is the first uncertain digit. Total significant figures = 4.\nCheck: 4 digits are recorded, thus SF = 4.",
+   "shortcut": "Significant Figures = (Number of certain digits) + 1 (first uncertain digit).",
+   "insight": "The last digit is like a 'best guess' between the smallest marks on a scale; it's still useful info, which is why we include it.",
+   "trap": "Including more digits than those justified by the measurement process, which creates a false sense of precision.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/d2ebc07169d56617.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Significant Figures as a Measure of Precision",
+   "gist": "The number of significant figures directly reflects the precision of the measurement process and equipment.",
+   "core": "The precision of a measurement is not about how 'correct' it is, but how finely it is specified. A value like 5.00 m is more precise than 5 m because it indicates the measurement was taken with an instrument capable of resolving centimeters. The total count of significant figures informs the reader about the quality of the measurement. In competitive exams like JEE, maintaining the correct number of figures is crucial for valid calculations. Using more figures than the data justifies is scientifically incorrect. This holds true for all experimental reporting in the SI system.",
+   "example": "Measurement A: 2.3 s (2 SF).\nMeasurement B: 2.308 s (4 SF).\nMeasurement B is more precise because it is resolved to the thousandth of a second.\nCheck: Higher SF count = Higher precision.",
+   "shortcut": "More significant digits always imply a higher precision in the reported value.",
+   "insight": "Think of precision as the 'fineness' of your net; a finer net (more SF) catches smaller details in the measurement.",
+   "trap": "Confusing precision with accuracy; a very precise number can still be inaccurate if the instrument is poorly calibrated.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/1adefb9e5b62e984.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Precision and the Least Count of Instruments",
+   "gist": "The least count, or the smallest measurable unit of an instrument, determines the precision and significant figures.",
+   "core": "Every measuring tool has a 'least count'—the smallest division on its scale. For a standard meter rule, this is 1 mm. The precision of any measurement is limited by this value. When recording data, the last significant digit usually corresponds to a fraction of the least count that the observer estimates. Therefore, an instrument with a smaller least count allows for more significant figures in the result. In JEE problems, if an instrument's least count is given, the measurement must be reported consistent with that limit. This dependency is fundamental to experimental error analysis.",
+   "example": "A vernier caliper has a least count of 0.01 cm. A reading is taken as 2.45 cm. The '5' is the estimated digit at the 0.01 cm level.\nCheck: 0.01 cm is the position of the last SF.",
+   "shortcut": "The position of the last significant digit is generally at the decimal place of the instrument's least count.",
+   "insight": "You cannot measure the thickness of a hair accurately with a giant construction tape because its least count is too large.",
+   "trap": "Reporting a measurement to a decimal place smaller than the instrument's least count (e.g., 5.123 cm on a 0.1 cm scale).",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/cf1891dacb3861ce.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Invariance of Significant Figures Under Unit Change",
+   "gist": "The number of significant digits in a measurement remains the same, regardless of the units chosen to express it.",
+   "core": "Precision is an inherent property of the measurement process, not the unit. Whether you express a length in meters, centimeters, or kilometers, the number of significant figures must stay constant. For instance, 2.308 cm has four significant figures. Converting this to meters gives 0.02308 m, and to millimeters gives 23.08 mm. In all these forms, the reliable digits (2, 3, 0) and the uncertain digit (8) remain the same. This principle ensures that simply shifting a decimal point or changing a prefix does not artificially create or destroy precision. This rule is absolute for all unit conversions.",
+   "example": "2.308 cm (4 SF)\n= 0.02308 m (4 SF)\n= 23.08 mm (4 SF)\n= 0.00002308 km (4 SF)\nCheck: The digits 2, 3, 0, 8 are the only significant ones in every case.",
+   "shortcut": "Changing units only shifts the decimal or adds placeholder zeros; it never adds to the count of measured digits.",
+   "insight": "If you measure a desk with a ruler, the 'quality' of that measurement doesn't improve just because you write the answer in micrometers.",
+   "trap": "Thinking that 1.2 m (2 SF) becomes 1200 mm (4 SF). It must be written as 1.2 x 10³ mm to maintain 2 SF.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/bb35fe39389590c6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Significant Figures: All Non-Zero Digits are Significant",
+   "gist": "Every non-zero digit in a measured value is significant, representing both reliable digits and the first uncertain one.",
+   "core": "Significant figures indicate the precision of a measurement, which is limited by the instrument's least count. A reported result includes all digits known with certainty plus the first digit that is uncertain. For instance, in a length of 287.5 cm, the digits 2, 8, and 7 are certain, while 5 is the estimated uncertain digit. All four are significant. Changing the units, such as from centimeters to meters, does not change the number of significant figures. This rule applies to any non-zero digit regardless of its position relative to a decimal point. It ensures that the reported precision stays consistent.",
+   "example": "A wooden block's length is measured as 15.38 cm. Here, 1, 5, and 3 are certain digits, while 8 is the first uncertain digit. Total significant figures = 4. If converted to mm, it is 153.8 mm, still having 4 significant figures. Check: 15.38 cm has 4 non-zero digits.",
+   "shortcut": "Count all digits from 1 to 9 in the measurement; they are always significant.",
+   "insight": "Precision is not just about the number of digits, but about which digits were actually measured vs. those that are just placeholders.",
+   "trap": "Reporting a calculated result with more digits than the original measurement, which creates a false sense of precision.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/63dd0c32797d5adc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Significant Figures: Zeros Between Non-Zero Digits",
+   "gist": "Any zero 'trapped' between two non-zero digits is always significant, regardless of the decimal point's location.",
+   "core": "Zeros that appear between non-zero digits are called trapped zeros. These zeros are significant because they occupy a specific measured position within the value's precision range. For example, in 2.008, the two zeros are essential to the quantity and indicate that the measurement was precise enough to resolve those specific decimal places. This rule holds true whether the number is a whole integer or includes a decimal. Such zeros represent reliable information about the physical quantity being measured. This principle applies in all scientific calculations to ensure the integrity of the measurement's scale. The rule remains valid even if multiple trapped zeros exist in sequence.",
+   "example": "A mass is measured as 40.07 g. The two zeros are trapped between the non-zero digits 4 and 7. Thus, all four digits are significant. Check: 40.07 has 4 digits total including two trapped zeros.",
+   "shortcut": "If a zero is surrounded by digits 1-9 on both sides, count it as significant.",
+   "insight": "A trapped zero is a 'real' measurement, not just a placeholder, because it tells us that the value at that specific place was exactly zero.",
+   "trap": "Assuming zeros in 1001 are non-significant placeholders; they are actually significant because they are trapped.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/56d3923122658afc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Non-Significance of Leading Zeros in Small Numbers",
+   "gist": "In numbers less than 1, zeros to the left of the first non-zero digit are never significant; they are only placeholders.",
+   "core": "When a measurement is expressed as a decimal less than one, such as 0.0034, the zeros appearing after the decimal point but before the first non-zero digit are not significant. These zeros serve only to indicate the position of the decimal point and the magnitude of the number, not its precision. For example, in 0.002308, the leading zeros (underlined) are not significant, but the trapped zero is. This rule ensures that the number of significant figures does not change when units are converted, like 0.0023 m to 2.3 mm. It applies to all measurements smaller than unity. This rule is vital for maintaining consistent precision during scientific reporting.",
+   "example": "A wire diameter is 0.00052 m. The four zeros (one before decimal, three after) are placeholders. Only '5' and '2' are significant. Total sig figs = 2. Check: Converting to 0.52 mm shows only 2 digits are significant.",
+   "shortcut": "Start counting significant figures from the first non-zero digit you encounter from the left.",
+   "insight": "Leading zeros are like the '0' in '07' for a date; they help define the value's position but don't add detail to the measurement itself.",
+   "trap": "Counting the zeros in 0.004 as significant, mistakenly identifying it as having 4 sig figs instead of 1.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/213c7efd9535c4dd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Analysis of 0.002308: Four Significant Figures",
+   "gist": "In 0.002308, leading zeros are placeholders, but the trapped zero between 3 and 8 is significant.",
+   "core": "The number 0.002308 exemplifies two key rules: leading zeros are non-significant, while trapped zeros are significant. The zeros to the left of '2' only serve to locate the decimal point, defining the scale (thousandths). The digits '2', '3', and '8' are non-zero and thus significant. The zero between '3' and '8' is trapped, making it the fourth significant figure. Consequently, the value has exactly four significant figures. This count remains unchanged if the number is expressed in different units, such as 2.308 mm or 0.000002308 km. This specific case illustrates how to properly evaluate precision in small decimal measurements.",
+   "example": "Examine 0.002308 m. 1. Ignore leading zeros (0.00). 2. Identify non-zero digits (2, 3, 8). 3. Identify trapped zero (0 between 3 and 8). Total = 4 significant figures. Check: 2.308 × 10⁻³ m clearly shows 4 significant digits.",
+   "shortcut": "Leading zeros are 'invisible' for sig fig counting; only start counting from the first non-zero digit.",
+   "insight": "The leading zeros tell you 'how small' the number is, while the 2308 part tells you 'how precise' the measurement is.",
+   "trap": "Mistakenly counting the zeros after the decimal but before the non-zero digit, resulting in 6 sig figs for 0.002308.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/b1cc0db02e4d6eb0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Terminal Zeros in Numbers Without Decimals",
+   "gist": "Trailing zeros in an integer without a decimal point are not significant as they act only as placeholders.",
+   "core": "For numbers greater than 1 without a decimal point, terminal or trailing zeros are generally considered non-significant. They are placeholders used to indicate the magnitude or scale of the measurement. For example, if a distance is reported as 12300 mm, it has only three significant figures (1, 2, 3). This assumes the measurement was rounded to the nearest hundred. If the zeros were actually measured, the number should be reported using scientific notation to avoid ambiguity. This rule applies to any large integer measurement where a decimal point is absent. It fails if the zeros are explicitly indicated as significant by a decimal point or scientific notation.",
+   "example": "A mass is reported as 4500 kg. Without a decimal point, the two trailing zeros are non-significant. Significant figures = 2 (4 and 5). Check: 4.5 × 10³ kg has 2 sig figs.",
+   "shortcut": "No decimal point? Ignore the zeros at the very end of the number.",
+   "insight": "Writing 100 m usually means 'roughly a hundred', whereas 100.0 m means 'exactly a hundred to the tenth of a meter'.",
+   "trap": "Assuming 1000 m has 4 significant figures. Without a decimal, it has only one (the '1').",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/ce6fc7d53b6bd75b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Example: Precision in 12300",
+   "gist": "The number 12300 (no decimal) has 3 sig figs, representing the same precision as 123 or 123000 in specific contexts.",
+   "core": "When converting 123 m into other units like 12300 cm or 123000 mm, the number of significant figures must remain three. The trailing zeros added during unit conversion are purely placeholders to maintain the correct magnitude; they do not add to the precision of the original measurement. If the original measurement 123 m had three sig figs, any representation of this value must also reflect three sig figs. This demonstrates that trailing zeros in a number without a decimal point are not counted. This convention prevents the illusion of increased precision through simple unit manipulation. It applies to all standard unit conversions in physics.",
+   "example": "Length = 123 m (3 sig figs). Conversion to cm: 12300 cm. The zeros are added for magnitude. Total sig figs remains 3. Conversion to mm: 123000 mm. Sig figs = 3. Check: Scientific notation 1.23 × 10⁴ cm shows 3 sig figs.",
+   "shortcut": "Unit changes should never increase the number of significant figures.",
+   "insight": "A measurement doesn't become 'better' or 'more precise' just because you measure it in millimeters instead of meters.",
+   "trap": "Counting zeros as significant after converting units, such as thinking 123 m (3 sig figs) becomes 12300 cm (5 sig figs).",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/1819d8f2d6e763e5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Trailing Zeros with a Decimal Point",
+   "gist": "Zeros at the end of a number are significant if a decimal point is present, as they indicate measured precision.",
+   "core": "Unlike integers, trailing zeros in a number containing a decimal point are always significant. These zeros are explicitly written to communicate the measurement's precision and the least count of the instrument used. For example, reporting 4.700 m instead of 4.7 m implies that the measurement was taken with an instrument accurate to the nearest thousandth of a meter. If these zeros were not significant, writing them would be redundant and misleading. This rule applies to both numbers greater than 1 (like 3.500) and less than 1 (like 0.06900). It remains valid during unit changes when the decimal is preserved in scientific notation.",
+   "example": "A value is 3.500 s. Because there is a decimal, the two trailing zeros are significant. Total sig figs = 4. Another value is 0.06900 kg. Leading zeros are not sig, but trailing zeros are. Total sig figs = 4. Check: 3.500 has 4 digits; 0.06900 has 4 digits after the leading placeholders.",
+   "shortcut": "Decimal present? Count ALL zeros at the end of the number.",
+   "insight": "In science, '4.0' is different from '4'. '4.0' tells you the measurement was '4.0' and not '4.1' or '3.9'.",
+   "trap": "Ignoring trailing zeros after a decimal, like thinking 4.700 has only 2 significant figures.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/8a681c19db949222.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Significant Figures in 3.500 and 0.06900",
+   "gist": "Both numbers have 4 significant figures; trailing zeros after a decimal are significant, but leading zeros are not.",
+   "core": "The numbers 3.500 and 0.06900 each contain four significant figures, following different rules. In 3.500, all digits are significant because trailing zeros after a decimal point indicate precision. In 0.06900, the zeros before '6' are leading zeros (placeholders for a value less than 1) and are not significant. However, the two zeros after '9' are significant as they are trailing zeros in a decimal number. This comparison highlights that only zeros used to indicate precision—rather than just magnitude—are counted. This standard ensures that the reported number accurately reflects the measurement's reliability. It applies whenever data is reported with decimal precision.",
+   "example": "1. For 3.500: All digits are significant (3, 5, 0, 0). Total = 4. 2. For 0.06900: Skip leading 0.0. Significant digits are 6, 9, 0, 0. Total = 4. Check: Both numbers express precision to four digits of detail.",
+   "shortcut": "Ignore leading zeros; count everything else if there is a decimal.",
+   "insight": "Decimal trailing zeros are 'intentional'—the scientist chose to write them to show how carefully they measured.",
+   "trap": "Counting only non-zero digits, which would wrongly give 2 sig figs for both 3.500 and 0.06900.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/bf1f7ed2f78ed5ea.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "The Base Number 'a' in Scientific Notation",
+   "gist": "The base number 'a' in a × 10ᵇ contains only the significant digits of the measurement, including necessary trailing zeros.",
+   "core": "In the scientific notation format a × 10ᵇ, the base number 'a' represents the significant part of the measurement. All digits in 'a', including zeros, are counted as significant. The decimal point is conventionally placed after the first non-zero digit. This base number must be chosen carefully to reflect the instrument's precision. For example, if a length is 4.700 m, changing units to centimeters gives 4.700 × 10² cm. The zeros are kept in 'a' to show the measurement is reliable to the third decimal place. This rule applies to any physical quantity, ensuring that precision is not lost or artificially increased. It fails only if 'a' is incorrectly rounded.",
+   "formula": "1 \\le a < 10",
+   "example": "A measurement 0.0001200 s is written as 1.200 × 10⁻⁴ s. The base number 'a' is 1.200. It has 4 digits. Thus, there are 4 significant figures. Check: 1.200 contains one non-zero and two significant trailing zeros.",
+   "shortcut": "All zeros written in the 'a' part of a × 10ᵇ are significant. No exceptions.",
+   "insight": "The base number 'a' is the 'face' of the measurement; it shows exactly how much detail the measuring tool could see.",
+   "trap": "Removing trailing zeros from the base number 'a' (e.g., writing 4.7 instead of 4.700) and losing precision information.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/5af2e27860be0351.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Irrelevance of 10ᵇ for Significant Figures",
+   "gist": "The power of ten in scientific notation determines the scale but never changes the number of significant figures.",
+   "core": "The exponent 'b' in the scientific notation a × 10ᵇ defines the order of magnitude or the decimal scale of a number. It is not part of the precision measurement. Consequently, when determining the number of significant figures, the entire 10ᵇ term is ignored. For example, the speed of light 3.00 × 10⁸ m/s has three significant figures (3, 0, 0), despite the large exponent. Similarly, 1.06 × 10⁻¹⁰ m has three significant figures. Changing the exponent by changing units (e.g., from meters to kilometers) does not alter the count of significant figures in 'a'. This rule holds for all values expressed in standard scientific form. It ensures precision remains consistent across different scales of measurement.",
+   "formula": "N = a \\times 10^b",
+   "example": "Earth's diameter is 1.28 × 10⁷ m. The significant figures are in 1.28, which is 3. The 10⁷ only tells us it is in the millions of meters. Check: 1.28 has 3 non-zero digits; 10⁷ is the magnitude.",
+   "shortcut": "Sig figs come from 'a', order of magnitude comes from 'b'. They are separate.",
+   "insight": "The 10ᵇ is just like a zoom lens; it changes how large the object looks but not how much detail (pixels) is in the image.",
+   "trap": "Thinking that 2.0 × 10⁵ has more significant figures than 2.0 × 10² because the exponent is larger.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/d26cc0ed6c028ccb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Significance of Zeros in the Base Number 'a'",
+   "gist": "Every zero written in the base of scientific notation is significant, whether it is trapped or trailing.",
+   "core": "In scientific notation, the presence of a zero in the base number 'a' is a deliberate statement of precision. Therefore, all such zeros—whether between non-zero digits or at the end of the base number—are always significant. For instance, in 5.600 × 10³ m, both zeros are significant, indicating the measurement was taken to the nearest unit. If only two significant figures were intended, it would be written as 5.6 × 10³. This eliminates the ambiguity found in standard notation like 5600. This rule applies to all scientific reporting and is the primary reason scientific notation is preferred. It ensures that every digit communicated contributes to the value's known precision.",
+   "example": "Consider 2.080 × 10⁻² kg. 1. '2' and '8' are significant. 2. The '0' between 2 and 8 is trapped (significant). 3. The '0' at the end is a trailing decimal zero (significant). Total = 4 sig figs. Check: 2.080 has 4 digits.",
+   "shortcut": "If you see a zero in scientific notation's base, count it. It's there for a reason!",
+   "insight": "In scientific notation, we don't write anything 'extra'. If a zero is there, it's because it was measured.",
+   "trap": "Assuming trailing zeros in 5.0 × 10³ are not significant because they appear at the end.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/5d4447d15ca546ca.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Order of Magnitude: Estimating Power of 10",
+   "gist": "The order of magnitude is the power of 10 obtained by rounding the base 'a' to either 1 or 10.",
+   "core": "To find the order of magnitude, express a value as $a \\times 10^b$. If $a \\le 5$, round $a$ to 1, so the order is $10^b$. If $5 < a \\le 10$, round $a$ to 10, so the order becomes $10^{b+1}$. This provides a quick estimate of a quantity's scale. For example, the Earth's diameter ($1.28 \\times 10^7$ m) has an order of magnitude of $10^7$ (since $1.28 < 5$). A hydrogen atom ($1.06 \\times 10^{-10}$ m) has an order of magnitude of $10^{-10}$. We can then say Earth is 17 orders of magnitude larger than a hydrogen atom.",
+   "formula": "\\text{Order} \\approx 10^b \\text{ or } 10^{b+1}",
+   "example": "Diameter of Earth = $1.28 \\times 10^7$ m. \n$a = 1.28 \\le 5$, so round to 1. \nOrder of magnitude = 7.\nCheck: $10^7$ is the scale.",
+   "shortcut": "$a \\le 5 \\rightarrow 10^b$. $a > 5 \\rightarrow 10^{b+1}$.",
+   "insight": "Order of magnitude is like saying 'six-figure salary' vs 'seven-figure salary'; it's about the ballpark, not the exact rupees.",
+   "trap": "Using the exponent 'b' directly as the order of magnitude when the base 'a' is greater than 5.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/63194286861504e9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Order of Magnitude: Rounding a ≤ 5 to 10⁰",
+   "gist": "For a value a × 10ᵇ, if a is 5 or less, we treat a as 1 to determine the order of magnitude as 10ᵇ.",
+   "core": "To estimate the physical scale of a quantity without needing exact precision, we use scientific notation a × 10ᵇ, where 1 ≤ a < 10. The order of magnitude is the power of ten that best represents the value. If the multiplier a is less than or equal to 5, we round it down to 1 (10⁰), keeping the order of magnitude as 10ᵇ. This is a convention: the cutoff of 5 is a standard estimation rule, not the logarithmic midpoint (about 3.16). It allows quick comparison of vastly different scales, such as the size of a cell versus a planet. This rule is a standard estimation convention for JEE physics.",
+   "formula": "a \\times 10^b \\approx 10^b \\text{ if } a \\le 5",
+   "example": "The speed of light is roughly 3.00 × 10⁸ m/s. Since 3.00 is less than 5, we round it to 1. The order of magnitude is therefore 10⁸ m/s. Check: 3.00 is closer to 1 than to 10 on a log scale.",
+   "shortcut": "If the first digit of a number is 5 or less, the order of magnitude is simply the power of 10 when written in scientific notation.",
+   "insight": "Order of magnitude is like the 'exponent floor' of a number; it tells you roughly how many zeros follow the first digit.",
+   "trap": "Thinking 5.0 × 10² has an order of magnitude of 3. It only jumps to 10³ if the number is strictly greater than 5.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/41cffec6ec6d34fe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Order of Magnitude: Rounding 5 < a < 10 to 10¹",
+   "gist": "If the multiplier a in a × 10ᵇ is greater than 5, it is rounded to 10, increasing the order of magnitude to 10ᵇ⁺¹.",
+   "core": "When expressing a measurement in scientific notation a × 10ᵇ, the order of magnitude is defined by the power of ten closest to the actual value. If the coefficient a is greater than 5, it is closer to 10¹ than to 10⁰. Consequently, we approximate a as 10, which shifts the total order of magnitude to 10ᵇ⁺¹. This rule provides a consistent way to categorize physical quantities by their scale. For example, a quantity like 6 × 10² is logically closer to 10³ than to 10². This standard is crucial for quick ratio comparisons in competitive exams.",
+   "formula": "a \\times 10^b \\approx 10^{b+1} \\text{ if } 5 < a < 10",
+   "example": "The radius of a certain star is 7.2 × 10⁹ m. Since 7.2 > 5, we round it to 10. The order of magnitude becomes 10 × 10⁹ = 10¹⁰ m. Check: 10¹⁰ is the final power of 10.",
+   "shortcut": "If the leading digit is greater than 5, add 1 to the exponent of 10 to get the order of magnitude.",
+   "insight": "The threshold of 5 is a linear-scale convention: values above 5 pass the halfway point between 1 and 10. The logarithmic midpoint is √10 ≈ 3.16, so the cutoff of 5 is a rounding convention, not a log midpoint.",
+   "trap": "Forgetting to increase the exponent by 1 when the coefficient is larger than 5.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/8bf507748eaebead.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Infinite Precision: Sig Figs of Exact Numbers",
+   "gist": "Numbers that are exact by definition or count, not measurement, possess an infinite number of significant figures.",
+   "core": "In physics formulas, we often encounter constants that are not measured but are exact integers or defined values. For example, in the circumference formula 2πr, the '2' is exactly two, not 2.0 or 2.1. Similarly, in the period of a pendulum T = t/n, the number of oscillations 'n' is an exact count. Such numbers are treated as having infinite significant figures (2.000...). Consequently, they never limit the precision of a calculated result. When performing arithmetic, only the measured values (like 'r' or 't') determine the significant figures of the final answer. This is a fundamental rule for JEE calculation accuracy.",
+   "formula": "C = 2\\pi r \\quad (2 \\text{ is exact})",
+   "example": "The radius of a circle is 3.12 cm (3 sig figs). Circumference C = 2 × π × 3.12. Using π ≈ 3.14159, C = 19.6035... Rounding to 3 sig figs (limited by radius), C = 19.6 cm. Check: 19.6 has 3 sig figs.",
+   "shortcut": "Exact numbers (coefficients in formulas, counts of items) do not restrict the sig figs of your final answer.",
+   "insight": "An exact number is perfectly certain; there is zero doubt, so it doesn't add any uncertainty to the result.",
+   "trap": "Rounding your answer to 1 significant figure just because the number '2' appears in the formula.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/ee4063b2a6ac6228.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Significant Figures in Exact Numbers and Constants",
+   "gist": "Pure numbers and mathematical constants in formulas have infinite significant figures and do not limit the precision of calculated results.",
+   "core": "Integers like the 2 in the circumference formula $s = 2\\pi r$ or the number of oscillations $n$ in a time period calculation are exact. Unlike measurements, they possess no uncertainty, effectively having infinite significant figures. Consequently, when multiplying or dividing, these factors never set the significant digits; the limit comes solely from the least precise measurement. For instance, dividing a total time measured to three digits by an exact count of 10 swings yields a result with three significant figures. This logic applies to defined constants like $\\pi$ or $e$ as well. Rounding only at the final step avoids intermediate errors, but the answer is still capped by the least precise measured quantity.",
+   "formula": "s = 2\\pi r",
+   "example": "A wire's radius is $r = 1.25\\text{ cm}$ (3 sig figs). Circumference $s = 2\\pi r$. Here $2$ is exact ($2.000...$) and $\\pi \\approx 3.14159$. Calculation: $2 \\times 3.14159 \\times 1.25 = 7.853975\\text{ cm}$. Since $r$ has the least sig figs (3), we round the result to $7.85\\text{ cm}$. Check: cm is a unit of length, so $s$ is a length.",
+   "shortcut": "Ignore pure numbers (like 2, 4, $\\pi$) when checking for the least number of significant figures in a product or quotient.",
+   "insight": "An exact number is like a measurement with zero error; $2$ is exactly $2.000...$ to infinity, so it never reduces the precision of your experimental data.",
+   "trap": "Rounding the final answer to only 1 significant figure just because the formula contains a single-digit exact factor like '2'.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/dcbe24f24fce9ae6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Arithmetic Uncertainty: The Basic Principle",
+   "gist": "A calculated result cannot be more precise than the least precise measurement used in the calculation.",
+   "core": "The fundamental goal of significant figure rules is to ensure that the result of a calculation honestly reflects the uncertainty of the input data. If you measure mass with a precision of 0.1% and volume with 5%, reporting density to 10 decimal places is scientifically dishonest and misleading. The final result must 'inherit' the coarseness of the input measurements. This principle applies to all arithmetic operations. It prevents the propagation of false precision and ensures that anyone reading the result understands the true limit of the experimental setup used to obtain it.",
+   "formula": "\\text{Result Precision} \\le \\text{Data Precision}",
+   "example": "Mass = 4.237 g (4 sig figs), Volume = 2.51 cm³ (3 sig figs). Density = 4.237 / 2.51 = 1.68804... g/cm³. We must report it as 1.69 g/cm³ to match the 3 sig figs of volume. Check: 1.69 has 3 sig figs.",
+   "shortcut": "Your final answer should never have more significant digits than the least precise number you started with.",
+   "insight": "If you use a rough estimate for one part of a calculation, the entire answer becomes a rough estimate.",
+   "trap": "Writing all the digits displayed on a calculator as the final answer in a lab report or exam.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/03da9015b66f587c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Addition and Subtraction: Decimal Place Rule",
+   "gist": "In addition or subtraction, the result must have the same number of decimal places as the input value with the fewest decimal places.",
+   "core": "For sums and differences, the absolute precision (the position of the last certain digit) is what matters. When adding measurements like 436.32 g and 227.2 g, the latter is only certain to the tenths place. Therefore, any digits in the hundredths place of the sum would be based on an unknown value in the second measurement. The rule is: retain as many decimal places as the number with the least decimal places. This ensures the result does not claim precision where none exists. Note that this rule is distinct from the significant figure count used in multiplication.",
+   "formula": "\\text{dp}_{\\text{result}} = \\min(\\text{dp}_{\\text{inputs}})",
+   "example": "Sum: 436.32 g (2 dp) + 227.2 g (1 dp) + 0.301 g (3 dp) = 663.821 g. The least precise is 227.2 g (1 dp). Round to 663.8 g. Check: 663.8 has 1 decimal place.",
+   "shortcut": "Line up the decimal points; the column where the shortest number ends is where your answer must end.",
+   "insight": "You can't know the 'hundredths' of a total if you don't even know the 'tenths' of one of its parts.",
+   "trap": "Using the total number of significant figures instead of the number of decimal places for addition.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/23c038e1ca1cd4f4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Multiplication and Division: Sig Fig Rule",
+   "gist": "In multiplication or division, the final result should have as many significant figures as the original number with the fewest significant figures.",
+   "core": "When multiplying or dividing, relative precision is the limiting factor. The number of significant figures in the result must match the smallest number of significant figures among the input values. For example, if you multiply a 5-digit number by a 2-digit number, the result can only be trusted to 2 digits. This is because the percentage uncertainty of the 2-digit number is much larger and dominates the result. This rule is applied after all arithmetic is complete, though intermediate steps should retain one extra digit to prevent rounding errors.",
+   "formula": "\\text{sf}_{\\text{result}} = \\min(\\text{sf}_{\\text{inputs}})",
+   "example": "Density calculation: Mass = 5.74 g (3 sig figs), Volume = 1.2 cm³ (2 sig figs). Density = 5.74 / 1.2 = 4.7833... g/cm³. Round to 2 sig figs: 4.8 g/cm³. Check: 4.8 has 2 sig figs.",
+   "shortcut": "Count the total significant digits for each number; your answer must match the lowest count.",
+   "insight": "In products, the most 'vague' number sets the tone for the entire result's reliability.",
+   "trap": "Rounding based on decimal places (like addition) instead of counting the total significant figures.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/eee6519b6c3466d0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Rounding: The 'Less Than Five' Rule",
+   "gist": "If the insignificant digit to be dropped is less than 5, the preceding digit is left unchanged.",
+   "core": "When rounding a number to a specific number of significant figures, we examine the first digit beyond the desired precision. If this digit is 0, 1, 2, 3, or 4, we simply discard it and all digits to its right. The last significant digit remains exactly as it was. This is because the original value is numerically closer to the 'truncated' version than to the next higher value. For instance, 1.743 rounded to three significant figures is 1.74, as 1.743 is closer to 1.740 than to 1.750. This is the standard procedure for maintaining measurement integrity.",
+   "formula": "x_{\\text{round}} = x_{\\text{trunc}} \\quad (d_{\\text{next}} < 5)",
+   "example": "Round 1.743 to three significant figures. The digit to be dropped is 3. Since 3 < 5, the preceding digit 4 stays the same. Result: 1.74. Check: 1.74 is the nearest 3-digit approximation.",
+   "shortcut": "If the next digit is 4 or less, 'leave it be' and just drop the extra digits.",
+   "insight": "We don't change the last digit because the 'extra' part isn't large enough to push us closer to the next value.",
+   "trap": "Mistakenly rounding up just because there are many digits after the 3 (e.g., rounding 1.7439 to 1.75).",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/c6948a4c679aa165.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Intermediate Steps: Retaining Extra Digits",
+   "gist": "In multi-step calculations, keep one extra significant digit in intermediate results to avoid the buildup of rounding errors.",
+   "core": "Rounding at every single step of a complex physics problem can lead to 'rounding error propagation,' where the final answer drifts away from the true value. To prevent this, a common practice is to retain one more digit than the required significant figures during intermediate calculations. Only at the very final step should you round to the correct number of significant figures based on the original data. This ensures that the small errors introduced by rounding don't accumulate and significantly alter the result. This practice is vital for accuracy in JEE numerical response questions.",
+   "formula": "\\text{Intermediate SF} = \\text{Final SF} + 1",
+   "example": "Calculate 1/9.58. To 3 sig figs, it's 0.104. But if you then take 1/0.104, you get 9.62 (error!). If you kept an extra digit: 1/9.58 = 0.1044. Then 1/0.1044 = 9.578... which rounds back to 9.58. Check: The original value is recovered.",
+   "shortcut": "Don't round until the very end. Keep one extra digit in your calculator or on paper during the process.",
+   "insight": "Rounding too early is like trimming a piece of wood before you've finished measuring the whole cabinet; the errors add up.",
+   "trap": "Rounding every intermediate result to the final number of sig figs, leading to a slightly incorrect final answer.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/1aaa3045cd4fe9e4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Relative Error in Products and Quotients",
+   "gist": "The relative error of a product or quotient of multiple quantities is the sum of the relative errors of each individual quantity.",
+   "core": "When calculating a quantity Z from measured values A and B (e.g., Z = AB or Z = A/B), the uncertainties in A and B combine. The rule states that the fractional (or relative) error in the result is the sum of the fractional errors of the inputs. This assumes that errors are small and independent. This is why the result of a multiplication is limited by the least precise factor—the one with the largest relative error. In JEE, this rule is used to find the uncertainty in derived quantities like area, volume, or density. It fails if the errors are very large.",
+   "formula": "\\frac{\\Delta Z}{Z} = \\frac{\\Delta A}{A} + \\frac{\\Delta B}{B}",
+   "example": "A sheet has length l = 16.2 ± 0.1 cm (0.6% error) and width b = 10.1 ± 0.1 cm (1.0% error). Area A = l × b = 163.62 cm². Total relative error = 0.6% + 1.0% = 1.6%. Absolute error = 163.62 × 0.016 ≈ 2.6 cm². Result: 164 ± 3 cm². Check: 1.6% of 164 is 2.6.",
+   "shortcut": "Add the percentage errors of each part to get the total percentage error of the final product or division.",
+   "insight": "Uncertainty is like 'doubt'. If you have 1% doubt in the length and 1% in the width, your doubt about the area is 2%.",
+   "trap": "Subtracting relative errors when dividing quantities. Relative errors always add, never subtract.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/576a403b9d92e981.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s02",
+   "title": "Sig Figs and Unit Conversion: Invariant Precision",
+   "gist": "The number of significant figures in a measurement is independent of the units used; changing units does not change precision.",
+   "core": "Significant figures represent the inherent precision of a measurement, which is determined by the instrument's least count. Changing the units (e.g., from meters to millimeters) merely shifts the decimal point or adds power-of-ten placeholders; it does not magically make the measurement more or less precise. For example, 2.308 cm (4 sig figs) is the same as 0.02308 m. Both have four significant figures. To avoid ambiguity with trailing zeros in units like '23080 μm', scientific notation (2.308 × 10⁴ μm) is preferred. This principle ensures that the recorded precision reflects the original physical measurement.",
+   "formula": "\\text{SF}(\\text{unit}_1) = \\text{SF}(\\text{unit}_2)",
+   "example": "A length is 4.700 m (4 sig figs). In mm, it is 4700 mm. To maintain 4 sig figs, we must write it as 4.700 × 10³ mm. Writing just '4700' is ambiguous. Check: Both forms represent 4 digits of precision.",
+   "shortcut": "If you start with 3 sig figs, you must end with 3 sig figs, regardless of the unit conversion.",
+   "insight": "A ruler doesn't get more accurate just because you choose to read its marks in a different unit.",
+   "trap": "Thinking that 123 m (3 sig figs) becomes 123000 mm (6 sig figs). The zeros in 123000 are just placeholders.",
+   "ncert": "NCERT Physics XI, 1.3 Significant Figures",
+   "figure": {
+    "key": "kit/e72da33f2116a7ff.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s03",
+   "title": "The [ ] Notation: Defining 'Dimensions Of' a Quantity",
+   "gist": "Square brackets enclosing a symbol indicate we are analyzing the dimensions (the quality) of that physical quantity, not its value.",
+   "core": "In physics, using square brackets [ ] around a quantity is a shorthand convention. It signals that we are concerned with the dimensional nature—the fundamental base quantities involved—rather than the numerical magnitude or the specific system of units like SI or CGS. For example, [v] means 'the dimensions of velocity.' This notation helps in dimensional analysis to check equation homogeneity. When we write [L], we mean the dimension of length. This convention is universal in physics literature to distinguish between a variable's value and its dimensional identity. The use of brackets is strictly reserved for dimensional expressions and is not applied to numerical constants or dimensionless ratios.",
+   "formula": "[Q] = \\text{Dimensional Formula}",
+   "example": "If x is distance, we write [x] = [L]. If t is time, [t] = [T]. For speed v = x/t, we write [v] = [x]/[t] = [L]/[T] = [L T⁻¹]. Check: The result [L T⁻¹] corresponds to the unit m/s, which is the standard unit for speed.",
+   "shortcut": "Whenever you see [Q], think 'What are the base units of Q?' and ignore any numbers like 1/2 or π.",
+   "insight": "Square brackets act as a 'filter' that strips away numbers and directions, leaving only the fundamental physical 'flavor'.",
+   "trap": "Writing numerical constants inside brackets, like [2πr]. Dimensions ignore all pure numbers and only see the base quantity, so it is just [L].",
+   "ncert": "NCERT Physics XI, 1.4 Dimensions of Physical Quantities",
+   "figure": {
+    "key": "kit/d085378ef63930d4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s03",
+   "title": "The Seven Fundamental Dimensions of the Physical World",
+   "gist": "All derived physical quantities are built from seven independent base dimensions: [M], [L], [T], [A], [K], [cd], and [mol].",
+   "core": "Physical quantities represent nature's traits via dimensions, expressing derived units through seven fundamental base quantities. Each base quantity—Mass, Length, Time, Current, Temperature, Luminous Intensity, and Substance—is assigned a unique bracketed symbol. Dimensions are essentially the exponents to which these base quantities are raised to define a specific physical quantity's qualitative nature. While mechanics primarily utilizes [M], [L], and [T], complex fields like electromagnetism or thermodynamics require adding [A] and [K]. This system allows physicists to verify equation consistency and derive relationships between variables by ensuring both sides of an equality possess identical dimensional footprints. The dimensional method fails to determine dimensionless constants or provide the specific numerical coefficients required for a complete physical law.",
+   "formula": "[Q] = M^a L^b T^c A^d K^e cd^f mol^g",
+   "example": "Electric charge is Current × Time. Therefore, the dimensions of charge are [A] × [T] = [A¹ T¹]. It has zero dimensions in mass, length, and temperature. Check: The unit is Ampere-second, which is exactly the definition of a Coulomb.",
+   "shortcut": "Memorize the seven symbols. In mechanics, you only use M, L, T. Add A for electricity and K for heat.",
+   "insight": "Just as white light is made of seven colors, every complex unit in physics is a mixture of these seven base dimensions.",
+   "trap": "Using [I] for current or [θ] for temperature. NCERT standard symbols are [A] and [K].",
+   "ncert": "NCERT Physics XI, 1.4 Dimensions of Physical Quantities",
+   "figure": {
+    "key": "kit/9ab7f8a267304e05.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s03",
+   "title": "Quality vs Magnitude: Dimensional Equivalence",
+   "gist": "Dimensions focus on the 'type' of physical quantity; they ignore numerical values, directions, and whether a change is initial or final.",
+   "core": "Dimensions represent the inherent physical quality or nature of a quantity, completely independent of its numerical magnitude or specific units. Because of this, quantities of the same type are dimensionally identical regardless of their context. For instance, initial velocity, average speed, and the change in velocity all share the same dimensions [L T⁻¹]. Similarly, numerical constants like 2 or π do not possess dimensions and are ignored in dimensional formulas. This principle allows us to add or subtract only those quantities that have the same dimensions, ensuring the physical homogeneity of equations. However, this quality-based approach cannot distinguish between different quantities that share the same dimensions, such as work and torque.",
+   "formula": "[u] = [v] = [\\Delta v] = [L T^{-1}]",
+   "example": "Kinetic energy K = ½mv². The number ½ is dimensionless. Thus [K] = [m][v]² = [M][L T⁻¹]² = [M L² T⁻²]. Check: Work done is Force × Distance, [M L T⁻²][L] = [M L² T⁻²]. Both are energy types, so they must match.",
+   "shortcut": "Ignore coefficients like 2, π, sinθ or eˣ when finding the dimensions of a physical formula.",
+   "insight": "Dimensions are like 'currency type' (Dollars vs Euros); the amount doesn't change the fact that it is money.",
+   "trap": "Thinking that v + u has dimensions of 2[L T⁻¹]. Dimensions do not add like numbers; [L] + [L] = [L].",
+   "ncert": "NCERT Physics XI, 1.4 Dimensions of Physical Quantities",
+   "figure": {
+    "key": "kit/0fba25ecbbdfff85.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Principle of Homogeneity of Dimensions",
+   "gist": "Only physical quantities with identical dimensions can be added or subtracted.",
+   "core": "The Principle of Homogeneity states that we can only add or subtract physical quantities that possess the same dimensions. You cannot add a force to a velocity or subtract temperature from mass because they represent fundamentally different physical concepts. In any valid equation, every term separated by a plus sign, minus sign, or equality sign must have the same final dimensional formula. This principle is extremely powerful for checking the validity of mathematical expressions in physics. If the dimensions do not match, the equation is physically impossible. This principle is used to verify the consistency of new formulas during derivation.",
+   "formula": "[A] = [B] \\text{ if } A \\pm B = C",
+   "example": "In v = u + at, let u = 5 m/s, a = 2 m/s², and t = 3 s. Terms: [u] = LT⁻¹, [at] = (LT⁻²)(T) = LT⁻¹. Both terms have units of m/s, so they can be added. Check: LT⁻¹ + LT⁻¹ = LT⁻¹.",
+   "shortcut": "Every term in a sum or difference must have the same 'nature' (units).",
+   "insight": "Just as you can't add 5 apples to 3 oranges and get 8 'apploranges', you can't add 5 meters to 3 seconds.",
+   "trap": "Adding magnitudes of different quantities without checking their units first in complex multi-step problems.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/271a5573903bfae6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Dimensional Equality in Physical Equations",
+   "gist": "Both sides of a valid physical equation must possess identical dimensions.",
+   "core": "For any valid physical equation, the quantities on the left-hand side (LHS) must have the exact same dimensions as the net result of the right-hand side (RHS). This ensures that a quantity like 'Force' is not being equated to 'Energy'. When an expression is simplified, all the individual dimensions of the variables must combine to match the dimension of the resulting quantity. This consistency check is a foundational step in theoretical physics. If an equation for speed is derived, the RHS must simplify to [LT⁻¹]. This rule applies to all systems of units and is a standard tool for MCQ elimination.",
+   "formula": "[LHS] = [RHS]",
+   "example": "Kinetic Energy K = 0.5mv². LHS [K] = ML²T⁻². RHS [m][v]² = [M][LT⁻¹]² = ML²T⁻². Since LHS = RHS, the equation is dimensionally consistent. Check: kg·(m/s)² = kg·m²/s².",
+   "shortcut": "Quickly check if the final dimensions match the target quantity to rule out wrong formulas.",
+   "insight": "Nature is consistent; an equation is a statement that two things are the same in both value and physical kind.",
+   "trap": "Ignoring the powers of variables, such as thinking v and v² have the same dimensions.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/373fda36d41248db.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Dimensional Inconsistency Implies Error",
+   "gist": "An equation where terms have different dimensions is fundamentally incorrect.",
+   "core": "If the dimensions of terms in an equation do not match, the equation is wrong. This is a definitive test: dimensional inconsistency is a certain proof of error. For example, if a formula for distance contains a term with dimensions of time, it is physically meaningless. This 'fail-fast' test allows students to discard incorrect derivations immediately without performing complex calculations. Even if a formula looks complex, a quick dimensional check can reveal if it is structurally flawed. The test identifies structural flaws but cannot detect errors in numerical coefficients.",
+   "formula": "[A] = [B] = [C]",
+   "example": "Is v² = u + 2as correct? [v²] = L²T⁻². [u] = LT⁻¹. Since L²T⁻² ≠ LT⁻¹, the addition is impossible and the formula is incorrect. Check: v² is velocity squared, u is velocity.",
+   "shortcut": "If a formula fails the dimensional test, don't bother with numbers; it's definitely wrong.",
+   "insight": "Dimensional correctness is a 'necessary' but not 'sufficient' condition for a physical law to be true.",
+   "trap": "Thinking a dimensionally wrong equation might still give a correct numerical answer in specific cases.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/06b09e1d41b30374.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Limits of Dimensional Consistency",
+   "gist": "Passing the dimensional test doesn't guarantee an equation is physically correct.",
+   "core": "Dimensional analysis acts as a preliminary filter. While an inconsistent equation is definitely wrong, a consistent one might still be incorrect due to wrong numerical factors or missing dimensionless constants. For example, s = at² and s = 0.5at² are both dimensionally consistent as [L], but only the latter is the correct kinematic equation for motion starting from rest. Dimensions cannot distinguish between different numerical coefficients like π, 2, or 1/2. This limitation makes dimensional analysis a necessary check but not a final proof of a physical law.",
+   "formula": "[L] = [L] \\not\\Rightarrow \\text{Equation is correct}",
+   "example": "Kinetic energy K = 0.37mv² is dimensionally correct (ML²T⁻²) but physically wrong, as the correct coefficient is 0.5. Check: Dimensional test cannot detect the 0.37 vs 0.5 error.",
+   "shortcut": "Dimensions catch 'type' errors (like adding mass to time), not 'value' errors in numbers.",
+   "insight": "It's like checking if a sentence has a subject and a verb; it doesn't mean the sentence is factually true.",
+   "trap": "Assuming a formula is 100% correct just because the units on both sides happen to match.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/19c97b7395b94677.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Dimensionless Arguments of Special Functions",
+   "gist": "Arguments of trigonometric, logarithmic, and exponential functions must be dimensionless.",
+   "core": "Special functions like sin(x), log(x), and exp(x) are defined mathematically as infinite series of powers of their argument x. For such a series to be physically valid, every term (1, x, x², ...) must have the same dimension, which is only possible if x is a pure number. Therefore, the argument of any such function must be dimensionless. In the expression sin(ωt), the product ωt must be [M⁰L⁰T⁰]. This rule is used to find the dimensions of unknown parameters inside these functions. Arguments must be dimensionless even if the function itself has dimensions.",
+   "formula": "[\\theta] = [1] \\text{ in } \\sin(\\theta)",
+   "example": "In y = A sin(kx), kx must be dimensionless. If x = 2 m, then k must be in m⁻¹. For k = 0.5 m⁻¹, kx = 0.5 × 2 = 1.0 (dimensionless). Check: m⁻¹ × m = 1.",
+   "shortcut": "Everything inside a sin, cos, tan, log, or exp must have no net units.",
+   "insight": "You can calculate the sine of a ratio (like 30 degrees), but you cannot calculate the sine of 30 kilograms.",
+   "trap": "Taking ln or exp of a quantity with units (e.g., ln(5 m)) and treating the result as valid, instead of dividing by a reference value first to make it dimensionless.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/1d83e7abaea7d6b3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Pure Numbers and Dimensionless Ratios",
+   "gist": "Ratios of identical physical quantities and pure numbers have no dimensions.",
+   "core": "Pure numbers and ratios of identical physical quantities, such as refractive index ($n = c/v$) or strain ($\\Delta L/L$), possess no dimensions, represented as $[M^0 L^0 T^0]$. This holds because identical units in the numerator and denominator cancel algebraically. Furthermore, the arguments of special functions, including trigonometric ($\\sin \\theta$), logarithmic ($\\ln x$), and exponential ($e^{kt}$) expressions, must be dimensionless to ensure physical consistency. While most dimensionless ratios are unitless, specific quantities like plane angles have units (radians) without having dimensions. JEE problems often employ this property to solve for unknown variables located in exponents or function arguments. However, this method cannot predict the exact numerical value of these dimensionless constants or proportionality factors in an equation.",
+   "formula": "n = \\frac{c}{v} \\Rightarrow [n] = [M^0 L^0 T^0]",
+   "example": "Refractive index of glass n = 1.5. It is the ratio of light speed in vacuum (3e8 m/s) to speed in glass (2e8 m/s). 1.5 has no units. Check: (m/s) / (m/s) = 1.",
+   "shortcut": "Ratios like Strain (ΔL/L) or relative density have no units or dimensions.",
+   "insight": "Dimensionless quantities tell you 'how many times larger' something is compared to a reference, not what it is.",
+   "trap": "Confusing 'dimensionless' with 'unitless'. Angles have units (radians) but no dimensions.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/5d3e8caff93a040e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Deducing Relations and Missing Constants",
+   "gist": "Dimensional analysis finds functional dependencies but cannot determine numerical factors.",
+   "core": "We can derive how a quantity T depends on others like l and g by solving for exponents in T = k lˣ g˨. While the method correctly finds the powers (x=1/2, y=-1/2), it cannot determine the value of the dimensionless constant k. For a simple pendulum, the constant k is 2π, which must be found via experiment or deeper theory. The method is powerful for identifying which variables matter but is limited to simple product-type dependencies. This method is limited to relations involving at most three independent physical variables in mechanics.",
+   "formula": "T = k \\cdot l^x g^y m^z",
+   "example": "Period T depends on length l and gravity g. [T] = [L]^x [LT⁻²]^y. Matching T: -2y=1 → y=-1/2. Matching L: x+y=0 → x=1/2. Result: T = k√(l/g). Check: [L^{0.5}(LT^{-2})^{-0.5}] = [T].",
+   "shortcut": "If a formula has a factor like 2π, dimensional analysis will never be able to calculate it.",
+   "insight": "Dimensions find the 'skeleton' of the formula; the constants are the 'flesh' added by experiments.",
+   "trap": "Trying to derive equations that involve addition (like s = ut + 0.5at²) using only dimensional powers.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/c6bdb5b625c4be69.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Unit-Independence of Dimensional Analysis",
+   "gist": "Dimensional tests are valid regardless of the specific units (SI, CGS, etc.) used.",
+   "core": "Dimensions (M, L, T) represent the qualitative nature of physical quantities, not their quantitative scale. Whether you measure length in meters, inches, or light-years, its dimension remains [L]. A dimensional test avoids the hassle of converting between multiples (like km) and sub-multiples (like mm). If an equation is dimensionally consistent in SI units, it is guaranteed to be consistent in CGS or any other coherent system. This makes dimensional analysis a more universal tool for theoretical checking than simple unit analysis. This independence is valid as long as the system of units is coherent.",
+   "formula": "[L]_{\\text{SI}} = [L]_{\\text{CGS}} = [L]",
+   "example": "v = u + at. In SI: m/s = m/s + (m/s²)(s). In CGS: cm/s = cm/s + (cm/s²)(s). The dimensions [LT⁻¹] remain identical in both systems. Check: Both simplify to LT⁻¹.",
+   "shortcut": "Don't waste time converting units if you only need to check if a formula is logically sound.",
+   "insight": "Dimensions are the 'species' of the quantity; units are just the 'language' used to describe its size.",
+   "trap": "Thinking that a change in unit prefix (like milli- to kilo-) changes the fundamental dimension.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/8ea93973fd4d430f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Dimensional Analysis to Deduce Physical Relations",
+   "gist": "Determine how one quantity relates to up to three independent variables by comparing dimensions.",
+   "core": "If a physical quantity depends on others, we can often find the functional relationship using dimensions. This method works for product-type dependencies where a quantity is proportional to variables raised to unknown powers. Because mechanics relies on three base dimensions ([M], [L], [T]), we can solve for at most three unknown exponents. If a quantity depends on four or more independent variables, the system becomes underdetermined. This technique is frequently used in the early stages of physical research to hypothesize new laws. However, it cannot identify dimensionless constants like 2π or numerical coefficients.",
+   "formula": "Q = k A^x B^y C^z",
+   "example": "Force F depends on mass m, velocity v, and radius r. [MLT⁻²] = [M]^x [LT⁻¹]^y [L]^z. Equating powers: M: x=1; T: -y=-2 implies y=2; L: y+z=1 implies 2+z=1, so z=-1. The formula is F = k mv²/r. Check: [M][LT⁻¹]²[L]⁻¹ = [MLT⁻²], which matches force.",
+   "shortcut": "The number of base dimensions available (usually 3) limits the number of variables you can solve for simultaneously.",
+   "insight": "Units are treated as algebraic symbols that must balance on both sides, so only terms with matching dimensions can be equated.",
+   "trap": "Trying to solve for more than 3 independent variables without extra information; the system of equations will be unsolvable.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/a4ac42e903273e76.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Limits of Dimensions: Sums and Differences",
+   "gist": "Dimensional analysis cannot derive equations containing sums of terms with the same dimensions.",
+   "core": "The Principle of Homogeneity states that we can only add or subtract quantities with identical dimensions. While we can check if each term in a sum like s = ut + ½at² has the same dimensions, the method of dimensions cannot generate this additive structure from scratch. If a physical process involves independent effects contributing to the same total, their sum remains invisible to the product-type deduction method. Consequently, it can verify existing additive equations but not invent them. It is a tool for validation rather than discovery for complex, multi-term physical laws.",
+   "formula": "[A] = [B] = [C] \\text{ for } A = B \\pm C",
+   "example": "If we try to deduce s from u, a, and t, we might find s is proportional to ut or at², but dimensions cannot show that s = ut + 0.5at². Both ut and at² have dimension [L]. Check: [L] + [L] = [L] is consistent, but the '+' isn't derivable.",
+   "shortcut": "If a physical formula involves a '+' or '-' sign, dimensional analysis can only check its consistency, not derive it.",
+   "insight": "Dimensions represent the fundamental nature of a quantity; adding 'length' to 'length' still results in 'length', masking the individual contributors.",
+   "trap": "Assuming a derived product-type formula is the complete physical law; it might only represent one part of a larger sum.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/a137f891f3c58ba6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Equating Powers for Unknown Exponents",
+   "gist": "Match exponents of M, L, and T on both sides of an equation to solve for formula powers.",
+   "core": "The Principle of Homogeneity requires that the net dimension of the Left-Hand Side (LHS) must exactly match the Right-Hand Side (RHS). By expressing both sides as products of powers of M, L, and T, we create a system of three independent algebraic equations: one for the exponents of mass, one for length, and one for time. Solving these simultaneous equations yields the powers to which each variable must be raised in the formula. This is the standard procedure for verifying if a proposed law is physically possible under the current unit definitions and base dimension laws.",
+   "formula": "M^a L^b T^c = M^x L^y T^z \\implies a=x, b=y, c=z",
+   "example": "Verify v² = u² + 2as. LHS: [LT⁻¹]² = [L²T⁻²]. RHS terms: [u²] = [L²T⁻²] and [as] = [LT⁻²][L] = [L²T⁻²]. Since powers of L (2) and T (-2) match on both sides, the equation is consistent. Check: All terms simplify to [L²T⁻²].",
+   "shortcut": "Quickly sum the exponents of each base dimension on the right and check if they equal the exponent on the left.",
+   "insight": "This process is like balancing a chemical equation, but instead of atoms, you are balancing the fundamental 'ingredients' of physical quantities.",
+   "trap": "Equating powers of the variables directly instead of equating the powers of the base dimensions M, L, and T.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/43435398205d50fc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Arguments of Special Functions must be Dimensionless",
+   "gist": "The inputs to trigonometric, logarithmic, and exponential functions must have no units.",
+   "core": "Functions like sin(θ), log(x), and e^x are defined by power series expansions. For these expansions to be physically valid, every term in the series must have the same dimension. Since the first term '1' is dimensionless, all subsequent terms like x, x², and x³ must also be dimensionless. Therefore, the argument 'x' of any such function must have dimensions [M⁰ L⁰ T⁰]. For example, in the expression sin(ωt), the product ωt must be dimensionless, implying ω has dimensions of inverse time [T⁻¹]. This rule applies to all trigonometric, logarithmic, and exponential functions.",
+   "formula": "[\\log(x)] = 1 \\implies [x] = 1",
+   "example": "In y = A sin(kx - ωt), the term (kx - ωt) must be dimensionless. If x is length [L], k must be [L⁻¹]. If t is time [T], ω must be [T⁻¹]. Check: [L⁻¹][L] = 1 and [T⁻¹][T] = 1, so the argument is dimensionless.",
+   "shortcut": "If you see a log, sin, or exponential function, the entire expression inside the brackets MUST have all units cancel out.",
+   "insight": "You cannot take the logarithm of '5 kilograms'; it is mathematically undefined to scale a unit logarithmically without first making it a ratio.",
+   "trap": "Forgetting that the entire result of a sin or log function is also a dimensionless pure number, not just the argument.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/8c5215e067f8cba2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Homogeneity in x = x₀ + v₀t + ½at²",
+   "gist": "Every separate term in a valid physical equation must possess the same dimensions.",
+   "core": "The equation for position x at time t consists of four terms. For the equation to be valid, each must represent a length [L]. The term x is position [L], and x₀ is initial position [L]. The term v₀t is (velocity × time), giving [L T⁻¹][T] = [L]. Finally, ½at² is (acceleration × time squared), giving [L T⁻²][T²] = [L]. Since every term resolves to [L], the Principle of Homogeneity is satisfied. This check ensures no errors were made during algebraic manipulation of the kinematic equations, though it cannot verify the numerical factor of ½ or other dimensionless constants.",
+   "formula": "[x] = [x_0] = [v_0 t] = [\\frac{1}{2}at^2] = [L]",
+   "example": "x = 5m + (2m/s)(3s) + 0.5(10m/s²)(3s)² = 5 + 6 + 45 = 56m. Each term (5, 6, and 45) is a length in meters. Check: [L] = [L] + [L] + [L], which is dimensionally homogeneous.",
+   "shortcut": "In any equation involving a sum (A = B + C), verify that the units of A, B, and C are identical before proceeding.",
+   "insight": "You cannot add 5 meters to 2 seconds; homogeneity is the mathematical guard against such physical nonsense in equations.",
+   "trap": "Assuming a dimensionally homogeneous equation is numerically correct; dimensions cannot verify the factor ½ or other dimensionless constants.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/95b6a3a2244bfa38.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Ruling Out Formulas by Dimensional Inconsistency",
+   "gist": "If the dimensions of the LHS and RHS do not match, the formula is definitively wrong.",
+   "core": "Dimensional analysis is a powerful elimination tool. For kinetic energy K, the dimensions are [M L² T⁻²]. Any proposed formula like K = ma gives [M][L T⁻²] = [M L T⁻²], which is the dimension of Force, not Energy. Thus, K = ma is physically impossible. Similarly, K = m²v³ would be [M² L³ T⁻³], which is also incorrect. While dimensional consistency is necessary for a formula to be right, it is not sufficient—K = mv² and K = ½mv² are both dimensionally correct, but only one is physically true. It serves as a filter for invalid options.",
+   "formula": "[K] = [M L^2 T^{-2}]",
+   "example": "Check K = ½mv² + ma. The first term is [M][LT⁻¹]² = [ML²T⁻²]. The second is [M][LT⁻²] = [MLT⁻²]. You cannot add Energy and Force terms. The formula is invalid. Check: Summing different dimensions violates the Principle of Homogeneity.",
+   "shortcut": "If the dimensions don't match, the formula is definitely wrong. If they do match, it might be correct (but check the coefficients).",
+   "insight": "Dimensional analysis is like a syntax check in coding; it catches errors in structure and units but not in numerical logic.",
+   "trap": "Assuming a formula is correct just because it is dimensionally consistent; numerical factors like 5 or π are not verified.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/e62ae3a040c0cc55.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s05",
+   "title": "Preliminary Tests via Dimensional Consistency",
+   "gist": "Use dimensions to check derivations and verify accuracy when unsure of a final expression.",
+   "core": "During long derivations, it is easy to misplace a variable or exponent. Dimensional consistency serves as a preliminary test of accuracy. If you derive an expression for time and the final dimensions are not [T], a mistake must have occurred in the algebra. This method helps catch missing constants (like g or m) and incorrect powers. While it cannot confirm the presence of dimensionless numbers like π or ½, it effectively filters out algebraic blunders. It is most useful when dealing with unfamiliar physical relationships or checking competitive exam options quickly.",
+   "formula": "LHS_{dim} = RHS_{dim}",
+   "example": "You derive t = √(2gh) for the time to fall from height h. Checking: RHS = √([LT⁻²][L]) = [LT⁻¹]. This is velocity, not time. Correct formula must be t = √(2h/g). Check: √([L] / [LT⁻²]) = √[T²] = [T], which is correct.",
+   "shortcut": "Always check the dimensions of your final result in a complex problem to ensure the algebra hasn't introduced a unit error.",
+   "insight": "Dimensional analysis provides a way to verify physics equations without needing to know the specific units (SI, CGS, etc.) used.",
+   "trap": "Confusing the dimension of a constant with a variable; for instance, G has dimensions [M⁻¹ L³ T⁻²], but π is dimensionless.",
+   "ncert": "NCERT Physics XI, 1.6 Dimensional Analysis and Its",
+   "figure": {
+    "key": "kit/40e14a32969cda1f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-uam-v3-001": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Platinum-Iridium_meter_bar.jpg",
+   "title": "Platinum-Iridium_meter_bar.jpg"
+  },
+  "wc-phy11-uam-v3-002": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Digital_thermometer_displaying_40.2_%C2%B0C.jpg",
+   "title": "Digital_thermometer_displaying_40.2_°C.jpg"
+  },
+  "wc-phy11-uam-v3-003": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Kilograms-pml0013_K20_and_Friends_Four_of_the_five_U.S._national_prototype_kilogram_artifacts%2C_including_K20_%28front%29_and_K4_%28back%29.png",
+   "title": "Kilograms-pml0013_K20_and_Friends_Four_of_the_five_U.S._national_prototype_kilogram_artifacts,_including_K20_(front)_and_K4_(back).png"
+  },
+  "wc-phy11-uam-v3-004": {
+   "family": "venn",
+   "a_title": "Base Units",
+   "b_title": "Derived Units",
+   "a": "Independent",
+   "both": "System of Units",
+   "b": "Combinations"
+  },
+  "wc-phy11-uam-v3-005": {
+   "family": "compare",
+   "cols": [
+    "Quantity",
+    "CGS Unit"
+   ],
+   "rows": [
+    [
+     "Length",
+     "centimetre (cm)"
+    ],
+    [
+     "Mass",
+     "gram (g)"
+    ],
+    [
+     "Time",
+     "second (s)"
+    ]
+   ]
+  },
+  "wc-phy11-uam-v3-006": {
+   "family": "compare",
+   "cols": [
+    "Quantity",
+    "FPS Unit"
+   ],
+   "rows": [
+    [
+     "Length",
+     "foot (ft)"
+    ],
+    [
+     "Mass",
+     "pound (lb)"
+    ],
+    [
+     "Time",
+     "second (s)"
+    ]
+   ]
+  },
+  "wc-phy11-uam-v3-007": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Eddie_mulhern_with_kilogram_k92sample.jpg",
+   "title": "Eddie_mulhern_with_kilogram_k92sample.jpg"
+  },
+  "wc-phy11-uam-v3-008": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:SI_base_units.svg",
+   "title": "SI_base_units.svg"
+  },
+  "wc-phy11-uam-v3-009": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:KibbleBalanceNIST-4Model.png",
+   "title": "KibbleBalanceNIST-4Model.png"
+  },
+  "wc-phy11-uam-v3-010": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:SI_base_unit.svg",
+   "title": "SI_base_unit.svg"
+  },
+  "wc-phy11-uam-v3-011": {
+   "family": "parallax",
+   "baseline": "ds (arc)",
+   "distance": "r",
+   "object": "centre",
+   "note": "dθ = ds / r  (radian)"
+  },
+  "wc-phy11-uam-v3-012": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 57,
+     "label": "s=r"
+    }
+   ],
+   "radius_label": "r"
+  },
+  "wc-phy11-uam-v3-013": {
+   "family": "parallax",
+   "baseline": "arc = r",
+   "distance": "r",
+   "object": "centre",
+   "note": "1 radian: the arc equals the radius"
+  },
+  "wc-phy11-uam-v3-014": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Molecular_Modeling.png",
+   "title": "Molecular_Modeling.png"
+  },
+  "wc-phy11-uam-v3-015": {
+   "family": "sigfig",
+   "value": "287.5"
+  },
+  "wc-phy11-uam-v3-016": {
+   "family": "sigfig",
+   "value": "2.308",
+   "title": "2.308 s is more precise than 2.3 s"
+  },
+  "wc-phy11-uam-v3-017": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Vernier_calliper.jpg",
+   "title": "Vernier_calliper.jpg"
+  },
+  "wc-phy11-uam-v3-018": {
+   "family": "sigfig",
+   "value": "0.02308",
+   "title": "2.308 cm = 0.02308 m: still 4 significant figures"
+  },
+  "wc-phy11-uam-v3-019": {
+   "family": "sigfig",
+   "value": "15.38"
+  },
+  "wc-phy11-uam-v3-020": {
+   "family": "sigfig",
+   "value": "40.07"
+  },
+  "wc-phy11-uam-v3-021": {
+   "family": "sigfig",
+   "value": "0.00052"
+  },
+  "wc-phy11-uam-v3-022": {
+   "family": "sigfig",
+   "value": "0.002308"
+  },
+  "wc-phy11-uam-v3-023": {
+   "family": "sigfig",
+   "value": "4500"
+  },
+  "wc-phy11-uam-v3-024": {
+   "family": "sigfig",
+   "value": "12300",
+   "title": "3 significant figures (no decimal)"
+  },
+  "wc-phy11-uam-v3-025": {
+   "family": "sigfig",
+   "value": "4.700"
+  },
+  "wc-phy11-uam-v3-026": {
+   "family": "sigfig",
+   "value": "3.500"
+  },
+  "wc-phy11-uam-v3-027": {
+   "family": "sigfig",
+   "value": "1.200",
+   "title": "a contains all sig figs"
+  },
+  "wc-phy11-uam-v3-028": {
+   "family": "sigfig",
+   "value": "1.28 × 10^7"
+  },
+  "wc-phy11-uam-v3-029": {
+   "family": "sigfig",
+   "value": "2.080 × 10^-2"
+  },
+  "wc-phy11-uam-v3-030": {
+   "family": "magnitude",
+   "a": 1.28,
+   "b": 7
+  },
+  "wc-phy11-uam-v3-031": {
+   "family": "magnitude",
+   "a": 3,
+   "b": 8
+  },
+  "wc-phy11-uam-v3-032": {
+   "family": "magnitude",
+   "a": 7.2,
+   "b": 9
+  },
+  "wc-phy11-uam-v3-033": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:White_Eggs_in_Carton.jpg",
+   "title": "White_Eggs_in_Carton.jpg"
+  },
+  "wc-phy11-uam-v3-034": {
+   "family": "flow",
+   "steps": [
+    "Significant Figures in Exact",
+    "s = 2π r",
+    "Rounding only at the final step avoids",
+    "Check: cm is a unit of length, so s is"
+   ]
+  },
+  "wc-phy11-uam-v3-035": {
+   "family": "rounding",
+   "value": "1.68804",
+   "keep": 2
+  },
+  "wc-phy11-uam-v3-036": {
+   "family": "rounding",
+   "value": "663.821",
+   "keep": 1,
+   "note": "sum: fewest decimal places is 227.2 g (1 dp)"
+  },
+  "wc-phy11-uam-v3-037": {
+   "family": "rounding",
+   "value": "4.7833",
+   "keep": 1,
+   "note": "5.74 / 1.2: fewest sig figs is 2, so 4.8 g/cm³"
+  },
+  "wc-phy11-uam-v3-038": {
+   "family": "rounding",
+   "value": "1.743",
+   "keep": 2
+  },
+  "wc-phy11-uam-v3-039": {
+   "family": "rounding",
+   "value": "0.1044",
+   "keep": 3
+  },
+  "wc-phy11-uam-v3-040": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "len": 1,
+     "label": "ΔA/A"
+    },
+    {
+     "deg": 0,
+     "len": 1.5,
+     "label": "ΔB/B"
+    }
+   ],
+   "resultant": "ΔZ/Z"
+  },
+  "wc-phy11-uam-v3-041": {
+   "family": "sigfig",
+   "value": "4.700 × 10^3",
+   "title": "4.700 m = 4.700 × 10³ mm"
+  },
+  "wc-phy11-uam-v3-042": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "[v]",
+     "L": 1,
+     "T": -1
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-043": {
+   "family": "compare",
+   "cols": [
+    "Quantity",
+    "Dimension"
+   ],
+   "rows": [
+    [
+     "Mass, Length, Time",
+     "[M], [L], [T]"
+    ],
+    [
+     "Current, Temp",
+     "[A], [K]"
+    ],
+    [
+     "Luminous, Amount",
+     "[cd], [mol]"
+    ]
+   ]
+  },
+  "wc-phy11-uam-v3-044": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "F",
+     "M": 1,
+     "L": 1,
+     "T": -2
+    },
+    {
+     "name": "W = mg",
+     "M": 1,
+     "L": 1,
+     "T": -2
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-045": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "v",
+     "L": 1,
+     "T": -1
+    },
+    {
+     "name": "u + a t",
+     "L": 1,
+     "T": -1
+    }
+   ],
+   "note": "every term: L T⁻¹"
+  },
+  "wc-phy11-uam-v3-046": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "[LHS]",
+     "L": 1
+    },
+    {
+     "name": "[RHS]",
+     "L": 1
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-047": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "v²",
+     "L": 2,
+     "T": -2
+    },
+    {
+     "name": "u",
+     "L": 1,
+     "T": -1
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-048": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "E",
+     "M": 1,
+     "L": 2,
+     "T": -2
+    },
+    {
+     "name": "m v²",
+     "M": 1,
+     "L": 2,
+     "T": -2
+    }
+   ],
+   "note": "balanced ✓ yet the ½ cannot be checked"
+  },
+  "wc-phy11-uam-v3-049": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 6.28
+   },
+   "y": {
+    "label": "sin(x)",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "sin(x)",
+     "label": "y=sin(x)"
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-050": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "ΔL / L"
+    }
+   ],
+   "note": "dimensionless: M⁰ L⁰ T⁰"
+  },
+  "wc-phy11-uam-v3-051": {
+   "family": "mechanics",
+   "surface": {
+    "type": "ceiling"
+   },
+   "bodies": [
+    {
+     "id": "B",
+     "shape": "ball",
+     "label": "m",
+     "hang": true,
+     "angle": 20,
+     "length": 0.6
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": "down",
+     "label": "g",
+     "kind": "accel"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "T = k√(l/g)"
+    },
+    {
+     "x": 0.5,
+     "y": 0.9,
+     "text": "k (like 2π) is invisible to dimensions"
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-052": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "KE (joule)",
+     "M": 1,
+     "L": 2,
+     "T": -2
+    },
+    {
+     "name": "KE (erg)",
+     "M": 1,
+     "L": 2,
+     "T": -2
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-053": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "F",
+     "M": 1,
+     "L": 1,
+     "T": -2
+    },
+    {
+     "name": "m v² / r",
+     "M": 1,
+     "L": 1,
+     "T": -2
+    }
+   ],
+   "note": "Dimensional Analysis to Deduce Physical",
+   "seed": 66
+  },
+  "wc-phy11-uam-v3-054": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "u t",
+     "L": 1
+    },
+    {
+     "name": "a t²",
+     "L": 1
+    }
+   ],
+   "note": "both terms are L: dimensions cannot fix the ½"
+  },
+  "wc-phy11-uam-v3-055": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "F",
+     "M": 1,
+     "L": 1,
+     "T": -2
+    },
+    {
+     "name": "m v² / r",
+     "M": 1,
+     "L": 1,
+     "T": -2
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-056": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "ω t"
+    }
+   ],
+   "note": "sin(ωt): ωt must be dimensionless"
+  },
+  "wc-phy11-uam-v3-057": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "c1",
+     "shape": "car",
+     "label": "m",
+     "on": "surface",
+     "t": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "c1",
+     "dir": "right",
+     "label": "v₀",
+     "kind": "velocity",
+     "len": 0.8
+    },
+    {
+     "on": "c1",
+     "dir": "right",
+     "label": "a",
+     "kind": "accel",
+     "len": 0.6
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "[x] = [x₀] = [v₀t] = [½at²] = L"
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-058": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "½ m v² (energy)",
+     "M": 1,
+     "L": 2,
+     "T": -2
+    },
+    {
+     "name": "m a (force)",
+     "M": 1,
+     "L": 1,
+     "T": -2
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-059": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "[h]",
+     "L": 1
+    },
+    {
+     "name": "[ut + ½gt²]",
+     "L": 1
+    }
+   ],
+   "note": "Preliminary Tests via Dimensional Consistency",
+   "seed": 87
+  },
+  "wc-phy11-uam-v3-060": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "Work",
+     "M": 1,
+     "L": 2,
+     "T": -2
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-061": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "F",
+     "M": 1,
+     "L": 1,
+     "T": -2
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-062": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "V",
+     "L": 3,
+     "M": 0,
+     "T": 0
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-063": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "K",
+     "M": 1,
+     "L": 2,
+     "T": -2
+    },
+    {
+     "name": "½ m v²",
+     "M": 1,
+     "L": 2,
+     "T": -2
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-064": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "ρ",
+     "M": 1,
+     "L": -3,
+     "T": 0
+    }
+   ]
+  }
+ },
+ "figpass": {
+  "022": {
+   "pass": true,
+   "why": "The diagram clearly and accurately illustrates the significant figures rules for 0.002308."
+  },
+  "024": {
+   "pass": true,
+   "why": "Clearly illustrates significant figures and scientific notation for 12300."
+  },
+  "025": {
+   "pass": true,
+   "why": "Clearly shows significant trailing zeros with decimal point and counts figures correctly."
+  },
+  "026": {
+   "pass": true,
+   "why": "Clearly illustrates significant figure rules for 3.500 with clean layout."
+  },
+  "027": {
+   "pass": true,
+   "why": "Clearly illustrates significant digits in scientific notation with clean layout and accura"
+  },
+  "011": {
+   "pass": true,
+   "why": "Accurately illustrates arc length ds, radius r, and plane angle dθ."
+  },
+  "013": {
+   "pass": true,
+   "why": "Clear diagram illustrating radian definition as arc length equal to radius."
+  },
+  "042": {
+   "pass": true,
+   "why": "Clearly illustrates square bracket notation for dimensions of force with correct dimension"
+  },
+  "044": {
+   "pass": true,
+   "why": "Diagram correctly illustrates dimensional equivalence between force and weight."
+  },
+  "045": {
+   "pass": true,
+   "why": "Clearly shows dimensional homogeneity of terms using an equation example."
+  },
+  "048": {
+   "pass": true,
+   "why": "Clearly shows dimensional consistency cannot detect missing dimensionless constants like 1"
+  },
+  "050": {
+   "pass": true,
+   "why": "Clearly shows dimensionless ratio and M0 L0 T0 representation correctly."
+  },
+  "052": {
+   "pass": true,
+   "why": "Clearly shows dimensions remain identical across different units like SI and CGS."
+  },
+  "053": {
+   "pass": true,
+   "why": "Clearly shows dimensional analysis comparing both sides of an equation."
+  },
+  "055": {
+   "pass": true,
+   "why": "Clearly illustrates equating exponents of M, L, and T on both sides of an equation."
+  },
+  "056": {
+   "pass": true,
+   "why": "Clearly shows dimensionless argument \\u03c9t and [M\\u2070 L\\u2070 T\\u2070] for special fun"
+  },
+  "059": {
+   "pass": true,
+   "why": "Clearly shows dimensional consistency verification comparing dimensions of both sides of a"
+  },
+  "036": {
+   "pass": true,
+   "why": "Clearly illustrates decimal place rounding rule with a number line and correct example."
+  },
+  "037": {
+   "pass": true,
+   "why": "The diagram clearly illustrates the division sig fig rule and subsequent rounding correctl"
+  },
+  "038": {
+   "pass": true,
+   "why": "Clear number line showing rounding of 1.743 to 1.74."
+  },
+  "058": {
+   "pass": true,
+   "why": "Clearly illustrates dimensional comparison between energy and force formulas."
+  },
+  "015": "gate: duplicate",
+  "016": "gate: duplicate",
+  "017": {
+   "pass": false,
+   "why": "Example reading in card is 2.45 cm, diagram shows mm values (24 mm + 5 x 0.1 mm)."
+  },
+  "018": "gate: duplicate",
+  "019": "gate: duplicate",
+  "020": "gate: duplicate",
+  "021": "gate: duplicate",
+  "023": "gate: duplicate",
+  "028": {
+   "pass": true,
+   "why": "Clearly illustrates that 1.28 has three significant figures while 10^7 is ignored."
+  },
+  "029": "gate: duplicate",
+  "041": {
+   "pass": true,
+   "why": "Accurately represents the card's example of maintaining four significant figures during un"
+  },
+  "030": {
+   "pass": true,
+   "why": "Accurately represents the order of magnitude example for Earth's diameter with clear numbe"
+  },
+  "031": {
+   "pass": true,
+   "why": "Accurately visualizes order of magnitude rounding rule with the 3 \\u00d7 10\\u2078 example."
+  },
+  "032": {
+   "pass": true,
+   "why": "Accurately represents the order of magnitude rounding rule with the 7.2 x 10^9 star exampl"
+  },
+  "033": "gate: ['label (61, 191, 99, 209) touches a line']",
+  "034": "gate: [\"figure shows 7.85398 ('7.85398') - not in the card's text\"]",
+  "035": "gate: duplicate",
+  "039": "gate: duplicate",
+  "047": "gate: duplicate",
+  "054": "gate: duplicate",
+  "063": "gate: duplicate"
+ },
+ "fix88": {
+  "gate_fail": 21,
+  "judge_fail": 9,
+  "text_over_cap": 0,
+  "replaced": 7,
+  "fallback_text": 21,
+  "stopped": null,
+  "unresolved": {
+   "wc-phy11-uam-v3-008": [
+    "text family again"
+   ],
+   "wc-phy11-uam-v3-010": [
+    "text family again"
+   ],
+   "wc-phy11-uam-v3-014": [
+    "text family again"
+   ],
+   "wc-phy11-uam-v3-015": [
+    "figure shows 2.64 ('2.64') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-016": [
+    "figure shows 1.62 ('1.62') - not in the card's text",
+    "figure shows 3 ('3 significant figures reflect ') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-017": [
+    "vernier reading 23.4 mm is not the card's stated reading"
+   ],
+   "wc-phy11-uam-v3-018": [
+    "text family again"
+   ],
+   "wc-phy11-uam-v3-019": [
+    "figure shows 285.6 ('285.6') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-020": [
+    "figure shows 2.307 ('2.307') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-021": [
+    "figure shows 0.0045 ('0.0045') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-023": [
+    "figure shows 4600 ('4600') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-028": [
+    "figure shows 4.7 ('4.7 × 10⁻³') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-029": [
+    "figure shows 2.0300 ('2.0300') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-030": [
+    "magnitude a = 3.2 is not the card's number",
+    "magnitude b = 6 is not the card's number"
+   ],
+   "wc-phy11-uam-v3-031": [
+    "duplicate figure"
+   ],
+   "wc-phy11-uam-v3-032": [
+    "magnitude a = 7 is not the card's number"
+   ],
+   "wc-phy11-uam-v3-033": [
+    "text family again"
+   ],
+   "wc-phy11-uam-v3-034": [
+    "judge: The diagram incorrectly implies pi has only 6 significant figures, contradicting infinite precision."
+   ],
+   "wc-phy11-uam-v3-039": [
+    "figure shows 3.1416 ('3.1416') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-041": [
+    "figure shows 1.20 ('1.20') - not in the card's text",
+    "figure shows 1.20 ('1.20 m = 1.20 × 10² cm') - not in the card's text"
+   ],
+   "wc-phy11-uam-v3-047": [
+    "judge: The diagram fails to show the card's specific example of dimensional inconsistency."
+   ],
+   "wc-phy11-uam-v3-054": [
+    "judge: The diagram incorrectly shows vector addition of ut and 0.5at² to represent s."
+   ],
+   "wc-phy11-uam-v3-063": [
+    "text family again"
+   ]
+  }
+ }
+}

@@ -16,8 +16,10 @@ export type WitCard = {
   subtopic_id: string; subtopic_key: string; formula_svg?: string | null; diagram?: { w: number; h: number; items: DiagramItem[] } | null;
   // Phase 59 (REQ-1249): witcard.v2, optional and backward compatible (a v1 card simply has neither)
   figure?: CardFigure | null; example?: string | null;
+  // Phase 61 (witcard.v3): a <= 160-character summary for the Important face; retired ids whose star this card carries
+  gist?: string | null; aliases?: string[];
 };
-export type CardFigure = { key: string; kind: "free" | "ai" | "diagram"; credit?: string; licence?: string; source_url?: string; url?: string; source?: string; labels?: string[] };
+export type CardFigure = { key: string; kind: "free" | "ai" | "diagram" | "kit"; w?: number; h?: number; credit?: string; licence?: string; source_url?: string; url?: string; source?: string; labels?: string[] };
 /** Phase 59: one subject's saved (Important) cards, for the same viewer. */
 export async function loadImportant(exam: Exam, chapters: Chapter[], counts: Record<string, number> | null) {
   const withCards = chapters.filter((c) => (counts ?? {})[c.id]);
@@ -44,7 +46,18 @@ const withFigureUrls = (r: ChapterCards | null) => {
   r?.cards.forEach((c) => { if (c.figure?.url && c.figure.url.startsWith("/")) c.figure.url = BACKEND + c.figure.url; });
   return r;
 };
-export const loadChapterCards = (id: string) => cached<ChapterCards>(`witcards.chapter.${id}`, `/witcards/chapter/${id}`).then(withFigureUrls);
+// Phase 61 (REQ-1281): a regenerated chapter's card lists the retired ids it replaces; a star on a retired id shows on its card.
+const ALIAS: Record<string, string> = {};
+const aliasListeners = new Set<() => void>();
+const learnAliases = (r: ChapterCards | null) => {
+  let grew = false;
+  r?.cards.forEach((c) => c.aliases?.forEach((a) => { if (ALIAS[a] !== c.id) { ALIAS[a] = c.id; grew = true; } }));
+  if (grew) aliasListeners.forEach((f) => f());
+  return r;
+};
+/** The marked ids with every retired id replaced by the card that carries it (deduped). */
+export const resolveIds = (ids: string[]) => [...new Set(ids.map((x) => ALIAS[x] ?? x))];
+export const loadChapterCards = (id: string) => cached<ChapterCards>(`witcards.chapter.${id}`, `/witcards/chapter/${id}`).then(withFigureUrls).then(learnAliases);
 
 /** Chapters of one subject in backbone order, grouped (Biology: Botany / Zoology) per class. */
 export function subjectChapters(s: Syllabus | null, subject: string, cls: "Class 11" | "Class 12") {
@@ -131,7 +144,7 @@ export function MarksProvider({ children }: { children: React.ReactNode }) {
   const flip = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   const toggleCard = useCallback((id: string) => {
     const first = !latest.current.fav_cards.length && !latest.current.fav_chapters.length;
-    save((m) => ({ ...m, fav_cards: flip(m.fav_cards, id) }), true);
+    save((m) => ({ ...m, fav_cards: flip(resolveIds(m.fav_cards), id) }), true); // a toggle also moves retired ids onto their cards
     if (first && !token) inviteMoment("favourite"); // Phase 37b: the first favourite is a value moment
   }, [save, token]);
   const toggleChapter = useCallback((id: string) => {
@@ -154,6 +167,9 @@ export function MarksProvider({ children }: { children: React.ReactNode }) {
   }, [save, token]);
   const streak = useMemo(() => (account ? server ?? summarize({}) : summarize(days)), [account, server, days]);
 
-  const value = useMemo(() => ({ ...marks, toggleCard, toggleChapter, markSeen, streak }), [marks, toggleCard, toggleChapter, markSeen, streak]);
+  const [aliasV, setAliasV] = useState(0);
+  useEffect(() => { const f = () => setAliasV((v) => v + 1); aliasListeners.add(f); return () => { aliasListeners.delete(f); }; }, []);
+  const value = useMemo(() => ({ ...marks, fav_cards: resolveIds(marks.fav_cards), toggleCard, toggleChapter, markSeen, streak }),
+    [marks, toggleCard, toggleChapter, markSeen, streak, aliasV]); // eslint-disable-line react-hooks/exhaustive-deps
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

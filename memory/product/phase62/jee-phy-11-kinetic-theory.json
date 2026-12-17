@@ -1,0 +1,3890 @@
+{
+ "plan": {
+  "s01": [
+   "Kinetic theory explains gas behavior through rapidly moving atoms, neglecting short-range inter-atomic forces.",
+   "Molecular parameters relate measurable properties like viscosity, conduction, and diffusion to molecular sizes and masses.",
+   "Feynman’s Atomic Hypothesis: All things are made of atoms in perpetual motion, attracting and repelling.",
+   "Dalton’s Law of Definite Proportions: Any given compound has a fixed proportion by mass of constituents.",
+   "Dalton’s Law of Multiple Proportions: Elements combine in mass ratios of small integers for compounds.",
+   "Gay Lussac’s Law: Reacting gas volumes are in ratios of small integers at constant T, P.",
+   "Avogadro’s Law: Equal volumes of gases at same T and P contain equal numbers of molecules.",
+   "Atomic size is approximately 1 Angstrom; spacing in solids and liquids is about 2 Angstroms.",
+   "Gases: Interatomic distances are tens of Angstroms; mean free path is thousands of Angstroms.",
+   "Interatomic forces: Long-range attraction and short-range repulsion; repulsion occurs when molecules are squeezed together.",
+   "Solid vs Liquid: Atoms are rigidly fixed in solids but can move in liquids, enabling flow.",
+   "Ancient Indian Philosophy: Kanada’s Vaiseshika school proposed eternal, indivisible atoms called Paramanu.",
+   "Dalton's Atomic Theory: Atoms of an element are identical but differ from atoms of other elements.",
+   "Molecular Volume: The actual volume occupied by molecules is a tiny fraction of the total gas."
+  ],
+  "s02": [
+   "Ideal gas approximation: Satisfied by real gases at low pressures and high temperatures above liquefaction.",
+   "Equation of State: PV = μRT where μ is the number of moles.",
+   "Boltzmann constant (kB): R/NA = 1.38 x 10^-23 J/K; same for all gases.",
+   "Avogadro Number (NA): 6.02 x 10^23 molecules per mole; standard volume is 22.4 liters.",
+   "Molecular form of Gas Law: PV = N kB T where N is total number of molecules.",
+   "Pressure-Density Relation: P = n kB T where n is the number density (N/V).",
+   "Mass Density form: P = ρRT / M0 where ρ is mass density and M0 molar mass.",
+   "Ideal Gas definition: A theoretical model satisfying the gas equation exactly at all P and T.",
+   "Real gas behavior: Deviations vanish at low pressures and high temperatures as molecular interactions become negligible.",
+   "Boyle’s Law: For fixed mass and temperature, pressure varies inversely with volume (PV = constant).",
+   "Charles’ Law: For fixed pressure, gas volume is proportional to its absolute temperature (V ∝ T).",
+   "Dalton’s Law of Partial Pressures: Total pressure of a non-interacting mixture equals sum of partial pressures.",
+   "Partial Pressure: Pressure a gas component would exert alone in the same volume and temperature.",
+   "Equation for mixtures: PV = (μ1 + μ2 + ...) RT for non-interacting ideal gases.",
+   "S.T.P. Conditions: Standard temperature is 273 K and standard pressure is 1 atmosphere."
+  ],
+  "s03": [
+   "Random Motion: Molecules are in incessant random motion, moving freely in straight lines between collisions.",
+   "Elastic Collisions: Molecular and wall collisions conserve total momentum and total kinetic energy.",
+   "Momentum Change: A molecule hitting a wall reverses perpendicular velocity component, changing momentum by -2mv_x.",
+   "Momentum to Wall: Each collision imparts 2mv_x momentum to the container wall.",
+   "Collision Count: Molecules within distance (v_x Δt) strike area A; statistically, half move toward the wall.",
+   "Force on Wall: Calculated as rate of momentum transfer (Q/Δt) from all striking molecules.",
+   "Pressure and v_x: P = n m <v_x²> where n is number density and m is mass.",
+   "Isotropy: No preferred direction implies mean squared velocity components <v_x²>, <v_y²>, <v_z²> are equal.",
+   "Mean Squared Speed: <v²> = 3 <v_x²>; therefore Pressure P = (1/3) n m <v²>.",
+   "Pressure-Density Identity: P = (1/3) ρ <v²> where ρ is the mass density of the gas.",
+   "RMS Speed (v_rms): Defined as square root of <v²>; v_rms = sqrt(3P/ρ).",
+   "Kinetic Energy (E): Total internal energy of an ideal gas is purely translational kinetic energy.",
+   "Pressure-Energy Relation: P = (2/3) (E/V); pressure is two-thirds of the kinetic energy per volume.",
+   "Kinetic Temperature: Average translational kinetic energy per molecule is (3/2) kB T.",
+   "Temperature Universality: Average molecular kinetic energy depends only on T, not P, V, or gas nature.",
+   "Velocity Distribution: Collisions are random and maintain a steady-state distribution of molecular velocities.",
+   "Pascal’s Law: Pressure in equilibrium gas is uniform and independent of the container’s shape.",
+   "RMS vs Temperature: v_rms is proportional to sqrt(T) and inversely proportional to sqrt(m).",
+   "Absolute Zero: Classically, the temperature where all molecular translational motion ceases.",
+   "Steady State Assumption: Collision rates balance so velocity groups remain constant over time.",
+   "Boltzmann Constant Role: Acts as a bridge between macroscopic temperature and microscopic molecular kinetic energy."
+  ],
+  "s04": [
+   "Degree of Freedom (f): Number of independent quadratic terms in the expression for molecular energy.",
+   "Translational Degrees: Every molecule free to move in space has exactly three translational degrees of freedom.",
+   "Rotational Degrees: Monatomic gases have zero; rigid diatomic molecules have two independent axes of rotation.",
+   "Vibrational Mode: Consists of two quadratic terms (kinetic and potential), each contributing energy to the molecule.",
+   "Equipartition Law: In thermal equilibrium, total energy is distributed equally among all possible energy modes.",
+   "Mode Energy: Each translational and rotational degree of freedom contributes (1/2) kB T to average energy.",
+   "Vibrational Energy: Each vibrational frequency contributes kB T (2 x 1/2 kB T) to total energy.",
+   "Rigid Rotator: Approximation for diatomic molecules at moderate temperatures where vibrational modes are not active."
+  ],
+  "s05": [
+   "Molar Specific Heat (Cv): Derived as dU/dT; equals (3/2)R for monatomic gases.",
+   "Mayer’s Relation: Cp - Cv = R; holds for all ideal gases regardless of molecular complexity.",
+   "Monatomic Gas: Cv = (3/2)R, Cp = (5/2)R, and the ratio γ = 1.67.",
+   "Rigid Diatomic Gas: Cv = (5/2)R, Cp = (7/2)R, and the ratio γ = 1.40.",
+   "Non-Rigid Diatomic: Including one vibrational mode makes Cv = (7/2)R and Cp = (9/2)R.",
+   "Polyatomic formula: Cv = (3 + f)R and Cp = (4 + f)R for f vibrational modes.",
+   "Specific Heat of Solids: Atoms as 3D oscillators give U = 3RT and C = 3R.",
+   "Temperature Dependence: Discrepancies in predicted values often suggest vibrational modes activate at higher temperatures."
+  ],
+  "s06": [
+   "Mean Free Path (l): Average distance a molecule travels between two successive collisions.",
+   "Collision Volume: A molecule of diameter d sweeps a cylinder of volume πd²<v>Δt for collisions.",
+   "Collision Rate: Frequency of collisions is nπd²<v> where n is the number density.",
+   "Accurate Formula: l = 1 / (sqrt(2) n π d²); accounts for relative motion of molecules.",
+   "Parametric Dependence: Mean free path is inversely proportional to number density and square of molecular diameter."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 6,
+   "cards": 5
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 7,
+   "cards": 6
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s06",
+   "ideas": 5,
+   "cards": 5
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Solid vs Liquid: Atomic Rigidity and Flow",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only"
+   ]
+  },
+  {
+   "title": "Ideal Gas Limit: Low Pressure and High Temperature",
+   "why": [
+    "figure: isothermal Real→Ideal: P·V^1 not constant",
+    "isothermal Real→Ideal: P·V^1 not constant"
+   ]
+  },
+  {
+   "title": "Atomic Size and Inter-Atomic Spacing",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: 1.25 × 10²⁹"
+   ]
+  },
+  {
+   "title": "Steady State and Velocity Distribution",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "physics: n m v_x² A Δt"
+   ]
+  },
+  {
+   "title": "Force on Wall from Elastic Collisions",
+   "why": [
+    "after verify: ",
+    "formula contains words",
+    "formula too wide (83ex)"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "point (1.12, 0) is not on its curve",
+  "curve '(1/x**12 - 1/x**6)*10' uses 10 - not in the card's text (plot the card's own equation)",
+  "figure shows 3 ('3 Vol Hydrogen') - not in the card's text",
+  "formula is not an equation",
+  "figure: flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+  "figure shows 8.314 ('R = 8.314 J/mol·K') - not in the card's text",
+  "figure: hydro: rho = 1.2 is not the card's number",
+  "curve '1+0.05*x' uses 0.05 - not in the card's text (plot the card's own equation)",
+  "figure: isothermal Real→Ideal: P·V^1 not constant",
+  "isothermal Real→Ideal: P·V^1 not constant",
+  "curve '0.01*x' uses 0.01 - not in the card's text (plot the card's own equation)",
+  "third-law card: the figure must show the force pair acting on two different bodies",
+  "figure: vector 'v': angle 45° is not one of the card's angles",
+  "figure: thermometer: C = 27 is not the card's number",
+  "figure: hydro: rho = 1.2 is not the card's number",
+  "figure: hydro: depth = 0.1 is not the card's number",
+  "curve '0.025*x' uses 0.025 - not in the card's text (plot the card's own equation)",
+  "figure: vector 'v_z': magnitude 7.07 is not a number of the card",
+  "figure: vector 'v_z': angle 45° is not one of the card's angles",
+  "figure: rotational quantity (τ, α, ω, L) drawn as a straight arrow: use the torque / angmom / rollslip template",
+  "figure shows 3 ('3/2 RT') - not in the card's text",
+  "figure: shm: k = 100 is not the card's number",
+  "figure: bad curve '(x<500)*1.5 + (x>=500 && x<1500)*2.5 + (x>=1500)*3.5': bad function: (x<500)*1.5 + (x>=500 && x<1500)*2.5 + (x>=1500)*3.5",
+  "bad curve '(x<500)*1.5 + (x>=500 && x<1500)*2.5 + (x>=1500)*3.5': bad function: (x<500)*1.5 + (x>=500 && x<1500)*2.5 + (x>=1500)*3.5",
+  "curve '(x<500)*1.5 + (x>=500 && x<1500)*2.5 + (x>=1500)*3.5' uses 500 - not in the card's text (plot the card's own equation)",
+  "curve '(x<500)*1.5 + (x>=500 && x<1500)*2.5 + (x>=1500)*3.5' uses 1.5 - not in the card's text (plot the card's own equation)",
+  "curve '(x<500)*1.5 + (x>=500 && x<1500)*2.5 + (x>=1500)*3.5' uses 500 - not in the card's text (plot the card's own equation)",
+  "curve '(x<500)*1.5 + (x>=500 && x<1500)*2.5 + (x>=1500)*3.5' uses 1500 - not in the card's text (plot the card's own equation)",
+  "formula is not an equation"
+ ],
+ "verify": {
+  "checked": 69,
+  "agreed": 62,
+  "disputed": 7,
+  "card_wrong": 6,
+  "verifier_wrong": 1,
+  "changed": 5,
+  "dropped": 2,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Atomic Size and Inter-Atomic Spacing",
+    "issues": [
+     "numeric: exponent typo 10^-0 instead of 10^-10 in 1/(2x10^-0) calculation"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example arithmetic gives 1.25×10²⁸ atoms, and the 10⁻⁰ typo is a numeric error.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: 1.25 × 10²⁹"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Gaseous Micro-Structure: Distance and Mean Free Path",
+    "issues": [
+     "numeric: intermediate value 42.6*10^5 is mathematically inconsistent with the final result 1.87*10^-7"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Intermediate product 42.6×10⁵ is inconsistent with the correct denominator ≈53.3×10⁵ and the stated result.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Elastic Collisions and Pressure Derivation",
+    "issues": [
+     "numeric: P should be 3875 Pa; exponent math 10^24 * 10^-26 incorrectly resulted in 10^-22 and 10^-16."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example pressure should be 3.875×10³ Pa; the card's exponent arithmetic is wrong.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Mean Squared Speed and Pressure: P = (1/3) n m <v²>",
+    "issues": [
+     "numeric: pressure is 3 × 10⁴ Pa, not 3 × 10³ Pa."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Arithmetic gives 3 × 10⁴ Pa, not 3 × 10³ Pa; example numeric wrong.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Internal Energy (E) as Kinetic Energy",
+    "issues": [
+     "numeric: total energy value 6200 J, not 620 J"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "10²⁴ × 6.2×10⁻²¹ = 6200 J, not 620 J.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Velocity Distribution and Random Collisions",
+    "issues": [
+     "numeric: v_rms for Nitrogen at STP (273 K) is ~493 m/s, not 516 m/s (which corresponds to 300 K)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "v_rms of N₂ at STP (273 K) is about 493 m/s, not 516 m/s.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Steady State and Velocity Distribution",
+    "issues": [
+     "physics: formula for total momentum change ΣΔp has an extra factor of 2; it should be nm(v_x^2)AΔt."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Formula 2nmv_x²AΔt is the standard total momentum transfer; examiner's 'correction' is mistaken.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "physics: n m v_x² A Δt"
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 10,
+  "sample_flagged_cards": 4,
+  "full_check": true,
+  "flags": 52
+ },
+ "dupes": [
+  "Equation of State for Gas Mixtures",
+  "Mean Squared Speed and Pressure: P = (1/3) n m <v²>",
+  "Pressure-Density Identity: P = (1/3) ρ <v²>",
+  "Vibrational Modes: The Double Energy Contributor"
+ ],
+ "vision": [
+  {
+   "title": "Kinetic Theory of Gases: Rapid Molecular Motion",
+   "key": "kit/1fc15e930445afda.webp",
+   "pass": true,
+   "why": "Accurately illustrates rapid random molecular motion in a container with wall collision momentum change.",
+   "round": 1
+  },
+  {
+   "title": "Relating Molecular Parameters to Measurable Fluxes",
+   "key": "kit/ea59b89f8c0fae1a.webp",
+   "pass": false,
+   "why": "The text boxes contain truncated and incorrect text fragments from the card.",
+   "round": 1
+  },
+  {
+   "title": "Feynman's Atomic Hypothesis and Perpetual Motion",
+   "key": "kit/c9537f2c344f2559.webp",
+   "pass": false,
+   "why": "The text contains incorrect statements and cuts off awkwardly.",
+   "round": 1
+  },
+  {
+   "title": "Dalton's Law of Definite Proportions",
+   "key": "kit/ed073af2eb35201a.webp",
+   "pass": true,
+   "why": "The table correctly illustrates the constant mass ratio of 1:8 for different water samples.",
+   "round": 1
+  },
+  {
+   "title": "Dalton's Law of Multiple Proportions",
+   "key": "kit/cd91b1008ea3be9c.webp",
+   "pass": true,
+   "why": "Accurately represents Dalton's Law of Multiple Proportions using Carbon and Oxygen compounds with correct ratios.",
+   "round": 1
+  },
+  {
+   "title": "Gay Lussac's Law of Combining Volumes",
+   "key": "kit/211053899034c10c.webp",
+   "pass": false,
+   "why": "The text boxes are cut off and incomplete, lacking the example's volumes.",
+   "round": 1
+  },
+  {
+   "title": "Avogadro's Law: Equal Volume, Equal Molecules",
+   "key": "kit/1dde3b2ca04ef11a.webp",
+   "pass": true,
+   "why": "Clearly shows Avogadro's law comparing two different gases at identical V, P, T having equal molecules.",
+   "round": 1
+  },
+  {
+   "title": "Interatomic Forces: Short-range Repulsion & Attraction",
+   "key": "kit/51d11833532cba6e.webp",
+   "pass": true,
+   "why": "Accurately shows interatomic force versus separation curve with repulsion and equilibrium.",
+   "round": 1
+  },
+  {
+   "title": "Kanada’s Paramanu: Ancient Atomic Philosophy",
+   "key": "kit/79388495e435b062.webp",
+   "pass": true,
+   "why": "Accurately represents Kanada's atomic combinations into dvyanuka and tryanuka clearly and cleanly.",
+   "round": 1
+  },
+  {
+   "title": "Dalton's Atomic Theory and Laws of Proportion",
+   "key": "kit/62b5eaac60851c48.webp",
+   "pass": true,
+   "why": "Clean text boxes accurately illustrate elements combining to form a compound.",
+   "round": 1
+  },
+  {
+   "title": "Molecular Volume and Mean Free Path",
+   "key": "kit/d3f433ed08a6f060.webp",
+   "pass": false,
+   "why": "The third box mentions 'approximation holds only for ideal' which is incorrect and not on card.",
+   "round": 1
+  },
+  {
+   "title": "Ideal Gas Behavior: High T and Low P",
+   "key": "kit/138bcef46f2a8e69.webp",
+   "pass": true,
+   "why": "P-V diagram accurately depicts isothermal/ideal gas behavior matching the card's low pressure/high temp concept.",
+   "round": 1
+  },
+  {
+   "title": "Ideal Gas Equation of State: PV = μRT",
+   "key": "kit/4da38b4c0b936c20.webp",
+   "pass": false,
+   "why": "The flowchart contains incomplete text and irrelevant extraneous information not present in the card.",
+   "round": 1
+  },
+  {
+   "title": "Boltzmann Constant: The Bridge to Molecules",
+   "key": "kit/9077a8dfb57a0cbf.webp",
+   "pass": false,
+   "why": "The text boxes contain fragmented, cut-off sentences making the flow incomprehensible.",
+   "round": 1
+  },
+  {
+   "title": "Avogadro Number and Molar Volume",
+   "key": "kit/14cc10bb33b4bbd5.webp",
+   "pass": true,
+   "why": "Venn diagram correctly illustrates equal volumes, pressure, temperature containing equal molecules for different gases.",
+   "round": 1
+  },
+  {
+   "title": "Molecular Form of Gas Law: PV = N kB T",
+   "key": "kit/61e687a55e2a81c0.webp",
+   "pass": false,
+   "why": "First text box cuts off equation mid-sentence (PV = N) and text wrapping is poor.",
+   "round": 1
+  },
+  {
+   "title": "Pressure and Number Density: P = n kB T",
+   "key": "kit/681ec598d8d5dc4c.webp",
+   "pass": true,
+   "why": "Correctly shows linear proportionality between pressure P and number density n at constant T.",
+   "round": 1
+  },
+  {
+   "title": "Pressure-Mass Density Relation: P = ρRT / M₀",
+   "key": "kit/def668ca8eff1898.webp",
+   "pass": false,
+   "why": "The formula in the top box is truncated at P =.",
+   "round": 1
+  },
+  {
+   "title": "Ideal Gas Definition and Real Deviations",
+   "key": "kit/01aa3c900f94b8e8.webp",
+   "pass": false,
+   "why": "Text inside boxes is abruptly cut off.",
+   "round": 1
+  },
+  {
+   "title": "Boyle’s Law: PV = constant at constant T",
+   "key": "kit/c47ef99fc33c47d2.webp",
+   "pass": true,
+   "why": "Correct P-V isotherm curve representing Boyle's law with clear axes and label.",
+   "round": 1
+  },
+  {
+   "title": "Charles’ Law: V ∝ T at constant P",
+   "key": "kit/5e6cf453d822341f.webp",
+   "pass": false,
+   "why": "The text in the boxes is incomplete and cut off at the bottom.",
+   "round": 1
+  },
+  {
+   "title": "Dalton’s Law of Partial Pressures",
+   "key": "kit/1957c68db3936cd1.webp",
+   "pass": false,
+   "why": "The text-box flow contains awkward broken phrasing like 'is essentially a statement'.",
+   "round": 1
+  },
+  {
+   "title": "Partial Pressure: The Independent Contribution",
+   "key": "kit/f1851ac7d6f79f2a.webp",
+   "pass": false,
+   "why": "Example uses Neon and Oxygen with 3:2 ratio and 5 atm total pressure, not 1, 2, 3 atm.",
+   "round": 1
+  },
+  {
+   "title": "S.T.P. Conditions and Avogadro’s Number",
+   "key": "kit/27be57c342ed6070.webp",
+   "pass": false,
+   "why": "Diagram shows temperature scales instead of STP molar volume and Avogadro's number.",
+   "round": 1
+  },
+  {
+   "title": "Molecular Nature and Random Motion of Gases",
+   "key": "kit/f809f2a216b433ed.webp",
+   "pass": false,
+   "why": "Text in the middle box is cut off awkwardly.",
+   "round": 1
+  },
+  {
+   "title": "Elastic Collisions and Pressure Derivation",
+   "key": "kit/a3a80e42c0cef496.webp",
+   "pass": true,
+   "why": "Clearly shows molecule mass m with velocity vx before and -vx after collision.",
+   "round": 1
+  },
+  {
+   "title": "Momentum Change in Molecular Collisions: Δp = -2mvₓ",
+   "key": "kit/1e48fab854b7d1b8.webp",
+   "pass": false,
+   "why": "First text box has truncated text: 'Momentum Change In Molecular' instead of '...Collisions'.",
+   "round": 1
+  },
+  {
+   "title": "Momentum Imparted to the Wall: Δp(wall) = 2mvₓ",
+   "key": "kit/17f789577bdfcde4.webp",
+   "pass": false,
+   "why": "The text-box flow contains incomplete sentences and cuts off abruptly.",
+   "round": 1
+  },
+  {
+   "title": "Molecules Striking the Wall: Collision Count",
+   "key": "kit/5acfc0f872d3a8b1.webp",
+   "pass": true,
+   "why": "Valid text flow diagram accurately representing the molecule collision count formula and steps.",
+   "round": 1
+  },
+  {
+   "title": "Pressure and Mean Squared Velocity",
+   "key": "kit/ecae16b917cf2c48.webp",
+   "pass": true,
+   "why": "Clear text-box flow correctly presenting the card's pressure formula and worked example calculation.",
+   "round": 1
+  },
+  {
+   "title": "Isotropy in Gas Motion",
+   "key": "kit/7c8e68a5afe2626e.webp",
+   "pass": false,
+   "why": "The text boxes contain incomplete sentences and awkward text cutoffs.",
+   "round": 1
+  },
+  {
+   "title": "Root Mean Square Speed: vᵣₘₛ = √(3P/ρ)",
+   "key": "kit/96cce86d56795da3.webp",
+   "pass": false,
+   "why": "Diagram shows Maxwell distribution curve instead of v_rms calculation or formula.",
+   "round": 1
+  },
+  {
+   "title": "Internal Energy (E) as Kinetic Energy",
+   "key": "kit/ab3123cd190bd3f5.webp",
+   "pass": false,
+   "why": "Formula in second box has awkward line breaks and notation issues.",
+   "round": 1
+  },
+  {
+   "title": "Pressure-Energy Relation: P = (2/3) (E/V)",
+   "key": "kit/31aacdca90f11ddc.webp",
+   "pass": false,
+   "why": "The text boxes contain unrelated or cut-off text not matching the card's derivation and example.",
+   "round": 1
+  },
+  {
+   "title": "Kinetic Interpretation of Temperature: KE = (3/2) kB T",
+   "key": "kit/49d5e96bc2469870.webp",
+   "pass": false,
+   "why": "The text boxes contain cut off sentences and incorrect text fragments.",
+   "round": 1
+  },
+  {
+   "title": "Temperature Universality in Gas Mixtures",
+   "key": "kit/db54890d0acffd6c.webp",
+   "pass": true,
+   "why": "Clearly shows light and heavy gas properties matching card's temperature universality and KE concepts.",
+   "round": 1
+  },
+  {
+   "title": "Velocity Distribution and Random Collisions",
+   "key": "kit/a755046873cdafe5.webp",
+   "pass": false,
+   "why": "Text boxes have truncated and incomplete sentences, making the flow incorrect.",
+   "round": 1
+  },
+  {
+   "title": "Pascal’s Law in Gases",
+   "key": "kit/b27a76624474e6e0.webp",
+   "pass": false,
+   "why": "The text-box flow is cut off mid-sentence and lacks key quantitative details.",
+   "round": 1
+  },
+  {
+   "title": "RMS Speed: vrms = √(3kBT/m)",
+   "key": "kit/82f4c3bd23c4a6ab.webp",
+   "pass": false,
+   "why": "The third box contains corrupted text about liquefaction unrelated to RMS speed.",
+   "round": 1
+  },
+  {
+   "title": "Absolute Zero: The Limit of Motion",
+   "key": "kit/4a926cdf83893a71.webp",
+   "pass": true,
+   "why": "Clear text-box flow correctly represents the card's non-visual conceptual steps.",
+   "round": 1
+  },
+  {
+   "title": "Boltzmann Constant: The Micro-Macro Bridge",
+   "key": "kit/bfbe08528165b766.webp",
+   "pass": true,
+   "why": "Clearly bridges macroscopic thermodynamic variables and microscopic kinetic energy using clean layout.",
+   "round": 1
+  },
+  {
+   "title": "Degree of Freedom (f): Molecular Energy Modes",
+   "key": "kit/a657e1c95d82f97b.webp",
+   "pass": false,
+   "why": "Formula in second box has formatting error: 2fvib instead of 2f_{vib}.",
+   "round": 1
+  },
+  {
+   "title": "Translational Degrees of Freedom: Always Three",
+   "key": "kit/67ce2e0afe477680.webp",
+   "pass": false,
+   "why": "The text-box flow has incomplete and truncated sentences.",
+   "round": 1
+  },
+  {
+   "title": "Rotational Degrees: Monatomic vs. Rigid Diatomic",
+   "key": "kit/2c15863b0d9ccaeb.webp",
+   "pass": false,
+   "why": "Diagram shows torque/rotation of a rod, which mismatches the card's rotational degrees of freedom.",
+   "round": 1
+  },
+  {
+   "title": "Equipartition Law: Energy Distribution in Equilibrium",
+   "key": "kit/2964892582255427.webp",
+   "pass": true,
+   "why": "Valid text-box flow cleanly presenting the equipartition law formula, definition and check.",
+   "round": 1
+  },
+  {
+   "title": "Mode Energy: Translational and Rotational Shares",
+   "key": "kit/300f66f9c7f281b0.webp",
+   "pass": false,
+   "why": "Diagram shows velocity components instead of translational and rotational energy shares per degree of freedom.",
+   "round": 1
+  },
+  {
+   "title": "Vibrational Energy: Dual Quadratic Contributions",
+   "key": "kit/1e53d2a057dff80c.webp",
+   "pass": true,
+   "why": "Accurately shows harmonic oscillator potential energy parabola representing vibrational mode.",
+   "round": 1
+  },
+  {
+   "title": "Rigid Rotator: The Moderate Temperature Model",
+   "key": "kit/9c2f5806a77c23d9.webp",
+   "pass": false,
+   "why": "Text boxes have clipped/incomplete sentences cutting off abruptly.",
+   "round": 1
+  },
+  {
+   "title": "Molar Specific Heat at Constant Volume (Cv)",
+   "key": "kit/b058df3dcc8cb6e7.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly and contains irrelevant commentary inside boxes.",
+   "round": 1
+  },
+  {
+   "title": "Mayer's Relation: Cp - Cv = R",
+   "key": "kit/8344f75634d7b81a.webp",
+   "pass": true,
+   "why": "Correct P-V diagram showing isobaric expansion relevant to Mayer's relation.",
+   "round": 1
+  },
+  {
+   "title": "Specific Heats of Monatomic Gases",
+   "key": "kit/279a44d366fb715e.webp",
+   "pass": true,
+   "why": "Valid text-box flow correctly outlining monatomic gas specific heats and ratio.",
+   "round": 1
+  },
+  {
+   "title": "Rigid Diatomic Gas: 5 Degrees of Freedom",
+   "key": "kit/ef155b45b54bc53f.webp",
+   "pass": false,
+   "why": "First box text cuts off awkwardly ('Degrees of').",
+   "round": 1
+  },
+  {
+   "title": "Non-Rigid Diatomic: Vibrational Effects",
+   "key": "kit/5e219eba6fd70af0.webp",
+   "pass": false,
+   "why": "The text boxes contain cut-off text and incomplete statements.",
+   "round": 1
+  },
+  {
+   "title": "Polyatomic Gas Formula with f-Modes",
+   "key": "kit/bfb05e8fcdc1631b.webp",
+   "pass": false,
+   "why": "Rotational contribution for non-linear polyatomic is 3/2 R each (3 * 3/2 R = 9/2 R total), diagram shows incorrect 3/2 R.",
+   "round": 1
+  },
+  {
+   "title": "Specific Heat Capacity of Solids",
+   "key": "kit/43d8c4c4f8bae5c6.webp",
+   "pass": false,
+   "why": "The diagram introduces extraneous facts like carbon not mentioned in the main concept.",
+   "round": 1
+  },
+  {
+   "title": "Temperature Dependence of Specific Heats",
+   "key": "kit/5413a565955c3287.webp",
+   "pass": false,
+   "why": "Text is broken mid-sentence and content does not match the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Mean Free Path (l): Distance Between Collisions",
+   "key": "kit/8dd84de5ab9d46ef.webp",
+   "pass": true,
+   "why": "Clear text flow diagram accurately representing the mean free path concept and formula.",
+   "round": 1
+  },
+  {
+   "title": "Collision Volume Swept by a Molecule",
+   "key": "kit/8c5b116c43f21b2b.webp",
+   "pass": false,
+   "why": "Text inside the boxes is awkwardly cut off and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Collision Rate in a Dilute Gas",
+   "key": "kit/af704b617a4fae74.webp",
+   "pass": false,
+   "why": "The text in the third box is cut off abruptly and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Accurate Formula for Mean Free Path",
+   "key": "kit/a02c086eb6d6247d.webp",
+   "pass": false,
+   "why": "The text in the third box is cut off ('fails at very high').",
+   "round": 1
+  },
+  {
+   "title": "Parametric Dependence of Mean Free Path",
+   "key": "kit/136cff24e938f113.webp",
+   "pass": false,
+   "why": "The text boxes contain incomplete and truncated sentences breaking the flow of ideas.",
+   "round": 1
+  },
+  {
+   "title": "Relating Molecular Parameters to Measurable Fluxes",
+   "key": "kit/f75292794b6d7b0a.webp",
+   "pass": true,
+   "why": "Accurately represents the diffusion rate and molecular mass relationship from the worked example.",
+   "round": 2
+  },
+  {
+   "title": "Feynman's Atomic Hypothesis and Perpetual Motion",
+   "key": "kit/9bfa6010d637ed19.webp",
+   "pass": false,
+   "why": "Incorrect representation of atomic forces and distances for two argon atoms.",
+   "round": 2
+  },
+  {
+   "title": "Gay Lussac's Law of Combining Volumes",
+   "key": "kit/e63b25386a0e5408.webp",
+   "pass": false,
+   "why": "The ratio values 1 and 2 do not correctly reflect the 1:1:2 volume ratio.",
+   "round": 2
+  },
+  {
+   "title": "Molecular Volume and Mean Free Path",
+   "key": "kit/08cb7059f50f06c1.webp",
+   "pass": true,
+   "why": "The table correctly lists the worked example parameters, values, and ratio for molecular volume.",
+   "round": 2
+  },
+  {
+   "title": "Charles’ Law: V ∝ T at constant P",
+   "key": "kit/569d5174e0b6f43a.webp",
+   "pass": false,
+   "why": "Card discusses Charles' Law (V vs T), but the diagram shows a P-V isobaric process.",
+   "round": 2
+  },
+  {
+   "title": "Dalton’s Law of Partial Pressures",
+   "key": "kit/7186106590a7f3f3.webp",
+   "pass": true,
+   "why": "Accurately represents Dalton's law example with correct partial and total pressures.",
+   "round": 2
+  },
+  {
+   "title": "Partial Pressure: The Independent Contribution",
+   "key": "kit/3127a642074268d9.webp",
+   "pass": true,
+   "why": "Accurately represents the worked example with correct molar ratios and partial pressures.",
+   "round": 2
+  },
+  {
+   "title": "S.T.P. Conditions and Avogadro’s Number",
+   "key": "kit/3a4b1488503aab9b.webp",
+   "pass": true,
+   "why": "The diagram clearly represents the card's STP conditions and worked example for moles and molecules.",
+   "round": 2
+  },
+  {
+   "title": "Molecular Nature and Random Motion of Gases",
+   "key": "kit/d1ab95a1cb66038f.webp",
+   "pass": false,
+   "why": "Diagram introduces momentum delta formula not found on this card about random molecular motion.",
+   "round": 2
+  },
+  {
+   "title": "Isotropy in Gas Motion",
+   "key": "kit/75928b22e08b8790.webp",
+   "pass": false,
+   "why": "Irrelevant angle labels alpha, beta, gamma instead of showing equal velocity components.",
+   "round": 2
+  },
+  {
+   "title": "Internal Energy (E) as Kinetic Energy",
+   "key": "kit/8d3f4a9f0df3219e.webp",
+   "pass": true,
+   "why": "Accurately represents ideal gas kinetic energy and internal energy summation from the card.",
+   "round": 2
+  },
+  {
+   "title": "Degree of Freedom (f): Molecular Energy Modes",
+   "key": "kit/20f9f01e81e84bf4.webp",
+   "pass": true,
+   "why": "Accurately depicts 1D motion along the x-axis with velocity vector vx and f = 1.",
+   "round": 2
+  },
+  {
+   "title": "Rotational Degrees: Monatomic vs. Rigid Diatomic",
+   "key": "kit/898ddfc1868b0341.webp",
+   "pass": false,
+   "why": "Diagram shows a torque couple instead of diatomic molecular rotation axes.",
+   "round": 2
+  },
+  {
+   "title": "Rigid Rotator: The Moderate Temperature Model",
+   "key": "kit/763dfada7616a2be.webp",
+   "pass": true,
+   "why": "Correctly compares degrees of freedom and specific heat for monatomic and rigid diatomic gases.",
+   "round": 2
+  },
+  {
+   "title": "Molar Specific Heat at Constant Volume (Cv)",
+   "key": "kit/4258f0a5c9a4015d.webp",
+   "pass": true,
+   "why": "Correctly shows a constant volume (isochoric) process on a P-V diagram.",
+   "round": 2
+  },
+  {
+   "title": "Rigid Diatomic Gas: 5 Degrees of Freedom",
+   "key": "kit/53151d2d9ecf276f.webp",
+   "pass": true,
+   "why": "Accurately represents degrees of freedom and heat capacities for a rigid diatomic gas.",
+   "round": 2
+  },
+  {
+   "title": "Polyatomic Gas Formula with f-Modes",
+   "key": "kit/0126e9a84eae2990.webp",
+   "pass": true,
+   "why": "Clear, accurate text-flow diagram correctly breaking down polyatomic gas degrees of freedom and specific heats.",
+   "round": 2
+  },
+  {
+   "title": "Specific Heat Capacity of Solids",
+   "key": "kit/b0d39b0b4d18469e.webp",
+   "pass": true,
+   "why": "Accurately illustrates Dulong-Petit law with 3R constant line and copper example.",
+   "round": 2
+  },
+  {
+   "title": "Collision Rate in a Dilute Gas",
+   "key": "kit/e38768991b39cbfc.webp",
+   "pass": false,
+   "why": "Collision rate is constant per molecule, not linearly increasing with time as shown.",
+   "round": 2
+  },
+  {
+   "title": "Accurate Formula for Mean Free Path",
+   "key": "kit/96b78683fc4976b1.webp",
+   "pass": true,
+   "why": "Graph correctly shows mean free path inversely proportional to number density n.",
+   "round": 2
+  },
+  {
+   "title": "Dalton's Law of Definite Proportions",
+   "key": "kit/e058f60dd6d58cb2.webp",
+   "pass": true,
+   "why": "The diagram clearly represents the worked example with correct mass ratios for water.",
+   "round": 2
+  },
+  {
+   "title": "Dalton's Law of Multiple Proportions",
+   "key": "kit/8ba60c07f258cbfd.webp",
+   "pass": true,
+   "why": "Accurately represents Dalton's law with 12g carbon reacting with 16g and 32g oxygen yielding 1:2 ratio.",
+   "round": 2
+  },
+  {
+   "title": "Avogadro's Law: Equal Volume, Equal Molecules",
+   "key": "kit/69282e5aba9d71af.webp",
+   "pass": true,
+   "why": "Accurately represents Avogadro's law with correct volumes and number of molecules matching the example.",
+   "round": 2
+  },
+  {
+   "title": "Kanada’s Paramanu: Ancient Atomic Philosophy",
+   "key": "kit/1f30fb3d9b9e0a68.webp",
+   "pass": true,
+   "why": "Accurately represents Kanada's atomic theory, showing combination of Paramanu into Dvyanuka and Tryanuka molecules.",
+   "round": 2
+  },
+  {
+   "title": "Dalton's Atomic Theory and Laws of Proportion",
+   "key": "kit/b6b8144085ed62b1.webp",
+   "pass": true,
+   "why": "The table accurately displays the card's worked example comparing masses of H and O in H2O and H2O2.",
+   "round": 2
+  },
+  {
+   "title": "Avogadro Number and Molar Volume",
+   "key": "kit/652951df6ae2c839.webp",
+   "pass": true,
+   "why": "Accurately represents Avogadro number and molar volume concepts cleanly using a flowchart.",
+   "round": 2
+  },
+  {
+   "title": "Molecules Striking the Wall: Collision Count",
+   "key": "kit/31df107f2f0776ae.webp",
+   "pass": false,
+   "why": "Diagram shows momentum change rather than the collision count volume formula.",
+   "round": 2
+  },
+  {
+   "title": "Pressure and Mean Squared Velocity",
+   "key": "kit/c6237c96caf4fb44.webp",
+   "pass": true,
+   "why": "Clearly illustrates molecular motion, container rebound, momentum change, and pressure formula.",
+   "round": 2
+  },
+  {
+   "title": "Temperature Universality in Gas Mixtures",
+   "key": "kit/148d053d06fe4a9d.webp",
+   "pass": true,
+   "why": "Clear comparison table correctly showing equal average kinetic energy for different masses.",
+   "round": 2
+  },
+  {
+   "title": "Boltzmann Constant: The Micro-Macro Bridge",
+   "key": "kit/dffeed3fea442a8d.webp",
+   "pass": false,
+   "why": "Diagram shows kinetic theory momentum change instead of Boltzmann constant definition and temperature-energy relation.",
+   "round": 2
+  },
+  {
+   "title": "Equipartition Law: Energy Distribution in Equilibrium",
+   "key": "kit/0dcdc8f1e42a8edc.webp",
+   "pass": true,
+   "why": "Accurately represents degrees of freedom and translational energy comparison for Helium and Nitrogen.",
+   "round": 2
+  },
+  {
+   "title": "Feynman's Atomic Hypothesis and Perpetual Motion",
+   "key": "kit/78977226d29da346.webp",
+   "pass": false,
+   "why": "Incorrect representation of two-atom interaction forces; shows single atom with contradictory forces.",
+   "round": 3
+  },
+  {
+   "title": "Gay Lussac's Law of Combining Volumes",
+   "key": "kit/1c396d35179374a0.webp",
+   "pass": false,
+   "why": "Example uses H\\u2082 + Cl\\u2082 reaction, but card text mentions H\\u2082 and O\\u2082.",
+   "round": 3
+  },
+  {
+   "title": "Gaseous Micro-Structure: Distance and Mean Free Path",
+   "key": "kit/c07b221bc8b73c1f.webp",
+   "pass": false,
+   "why": "Diagram shows unrelated momentum change and rebounds instead of mean free path calculation.",
+   "round": 3
+  },
+  {
+   "title": "Ideal Gas Equation of State: PV = μRT",
+   "key": "kit/0df4f9e2073fd668.webp",
+   "pass": false,
+   "why": "Diagram shows microscopic momentum change, but the card is about the macroscopic ideal gas equation.",
+   "round": 3
+  },
+  {
+   "title": "Boltzmann Constant: The Bridge to Molecules",
+   "key": "kit/610e68d96ffe4e71.webp",
+   "pass": false,
+   "why": "Diagram shows gas molecules and momentum transfer, unrelated to Boltzmann constant definition and worked example.",
+   "round": 3
+  },
+  {
+   "title": "Momentum Imparted to the Wall: Δp(wall) = 2mvₓ",
+   "key": "kit/08287c08436060e5.webp",
+   "pass": true,
+   "why": "Accurately depicts third law force pair between molecule and wall with calculated average force.",
+   "round": 3
+  },
+  {
+   "title": "Isotropy in Gas Motion",
+   "key": "kit/9d05439799aece95.webp",
+   "pass": true,
+   "why": "Clearly shows 3D velocity component isotropy axes and labels matching the kinetic theory card.",
+   "round": 3
+  },
+  {
+   "title": "Pressure-Energy Relation: P = (2/3) (E/V)",
+   "key": "kit/edd1bf0c9540c8d8.webp",
+   "pass": true,
+   "why": "The text-box flow accurately outlines the worked example and pressure-energy relation.",
+   "round": 3
+  },
+  {
+   "title": "Kinetic Interpretation of Temperature: KE = (3/2) kB T",
+   "key": "kit/e8e356eb00ee507b.webp",
+   "pass": false,
+   "why": "Temperature is not a measure of randomness; entropy is. Fails physics accuracy.",
+   "round": 3
+  },
+  {
+   "title": "Pascal’s Law in Gases",
+   "key": "kit/d98024381a797ec2.webp",
+   "pass": true,
+   "why": "Accurately represents spherical vessel and uniform pressure at top, side, and bottom.",
+   "round": 3
+  },
+  {
+   "title": "Translational Degrees of Freedom: Always Three",
+   "key": "kit/8e39bb9866152c28.webp",
+   "pass": true,
+   "why": "Clearly illustrates mutually perpendicular velocity components vx, vy, vz for translational degrees of freedom.",
+   "round": 3
+  },
+  {
+   "title": "Rotational Degrees: Monatomic vs. Rigid Diatomic",
+   "key": "kit/6cb1aac1ead58fc0.webp",
+   "pass": false,
+   "why": "Irrelevant couple/force diagram used instead of showing rigid diatomic vs monatomic rotational degrees.",
+   "round": 3
+  },
+  {
+   "title": "Mode Energy: Translational and Rotational Shares",
+   "key": "kit/06f4ef1cf49007a9.webp",
+   "pass": false,
+   "why": "Rotational and translational degrees of freedom are incorrectly represented as spatial vector axes.",
+   "round": 3
+  },
+  {
+   "title": "Non-Rigid Diatomic: Vibrational Effects",
+   "key": "kit/c12999d6da071bb2.webp",
+   "pass": true,
+   "why": "Accurately presents the non-rigid diatomic gas worked example values in a clean table.",
+   "round": 3
+  },
+  {
+   "title": "Collision Volume Swept by a Molecule",
+   "key": "kit/c5122065f5963571.webp",
+   "pass": false,
+   "why": "Diagram shows wall collision momentum change instead of the swept collision volume cylinder.",
+   "round": 3
+  },
+  {
+   "title": "Collision Rate in a Dilute Gas",
+   "key": "kit/13cded3a4f58a749.webp",
+   "pass": true,
+   "why": "Graph correctly shows accumulated collisions over time with the worked example collision rate slope.",
+   "round": 3
+  },
+  {
+   "title": "Parametric Dependence of Mean Free Path",
+   "key": "kit/ec82e0e763315f19.webp",
+   "pass": true,
+   "why": "Graph correctly shows inverse proportionality between mean free path l and pressure P.",
+   "round": 3
+  },
+  {
+   "title": "Molecules Striking the Wall: Collision Count",
+   "key": "kit/b1e5cece1c633f48.webp",
+   "pass": false,
+   "why": "Diagram shows momentum change instead of collision count volume N = \\u00bdnA\\u1d0f\\u2093\\u0394t.",
+   "round": 3
+  },
+  {
+   "title": "Boltzmann Constant: The Micro-Macro Bridge",
+   "key": "kit/44cd5b18263632c5.webp",
+   "pass": false,
+   "why": "Graph axes and vector representation are uninformative and irrelevant for micro-macro bridge concept.",
+   "round": 3
+  },
+  {
+   "title": "Specific Heats of Monatomic Gases",
+   "key": "kit/1206f554756dee8c.webp",
+   "pass": true,
+   "why": "Accurately displays specific heat expressions and numerical values for monatomic gases.",
+   "round": 3
+  },
+  {
+   "title": "Mean Free Path (l): Distance Between Collisions",
+   "key": "kit/9b0c0dd0c986a657.webp",
+   "pass": true,
+   "why": "Accurately represents the worked example steps and mean free path calculation.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 14,
+  "sent_to_respec": 45
+ },
+ "figure_unresolved": [
+  "Feynman's Atomic Hypothesis and Perpetual Motion",
+  "Gay Lussac's Law of Combining Volumes",
+  "Gaseous Micro-Structure: Distance and Mean Free Path",
+  "Ideal Gas Equation of State: PV = μRT",
+  "Boltzmann Constant: The Bridge to Molecules",
+  "Molecular Form of Gas Law: PV = N kB T",
+  "Pressure-Mass Density Relation: P = ρRT / M₀",
+  "Ideal Gas Definition and Real Deviations",
+  "Charles’ Law: V ∝ T at constant P",
+  "Molecular Nature and Random Motion of Gases",
+  "Momentum Change in Molecular Collisions: Δp = -2mvₓ",
+  "Root Mean Square Speed: vᵣₘₛ = √(3P/ρ)",
+  "Kinetic Interpretation of Temperature: KE = (3/2) kB T",
+  "Velocity Distribution and Random Collisions",
+  "RMS Speed: vrms = √(3kBT/m)",
+  "Rotational Degrees: Monatomic vs. Rigid Diatomic",
+  "Mode Energy: Translational and Rotational Shares",
+  "Temperature Dependence of Specific Heats",
+  "Collision Volume Swept by a Molecule",
+  "Molecules Striking the Wall: Collision Count",
+  "Absolute Zero: The Limit of Motion",
+  "Boltzmann Constant: The Micro-Macro Bridge"
+ ],
+ "concept_figures": 43,
+ "import": {
+  "checked": 62,
+  "imported": 60,
+  "added": 60,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-phy11-kt-v3-027",
+    "reasons": [
+     "trap too long"
+    ]
+   },
+   {
+    "id": "wc-phy11-kt-v3-060",
+    "reasons": [
+     "trap too long"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-kt-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Kinetic Theory of Gases: Rapid Molecular Motion",
+   "gist": "Kinetic theory explains gas macroscopic behavior by treating gas as a collection of rapidly moving particles with negligible inter-atomic forces.",
+   "core": "Kinetic theory provides a bridge between microscopic molecular motion and macroscopic properties like pressure. It assumes a gas consists of atoms or molecules in continuous, rapid, and random motion. Unlike solids and liquids where particles are closely packed, gas molecules are separated by large distances. Because of this separation, short-range inter-atomic forces, which are crucial in condensed phases, are neglected in the ideal gas model. The theory interprets temperature as a measure of average kinetic energy and pressure as the result of molecular collisions with walls. It successfully accounts for gas laws and specific heats. The model works best for real gases at high temperatures and low pressures.",
+   "example": "In a 1 m³ container, oxygen molecules travel at speeds of hundreds of m/s. At room temperature, the average distance between gas molecules is roughly 10 times their diameter, making the volume of the particles themselves negligible compared to the container volume. Check: m³.",
+   "shortcut": "Neglect inter-atomic forces for gases; treat collisions as the source of pressure.",
+   "insight": "A gas is a 'dynamic equilibrium'—while individual molecule speeds change constantly due to collisions, the average statistical properties remain constant.",
+   "trap": "Applying the ideal gas model to solids or liquids, where inter-particle forces are significant and cannot be neglected.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/1fc15e930445afda.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "gasbox",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Relating Molecular Parameters to Measurable Fluxes",
+   "gist": "Measurable transport properties like viscosity and diffusion are linked to molecular sizes and masses through kinetic theory.",
+   "core": "Kinetic theory goes beyond pressure and temperature to explain transport phenomena. Viscosity (momentum transport), conduction (energy transport), and diffusion (mass transport) are all macroscopic manifestations of molecular motion. By measuring these properties, physicists can estimate microscopic parameters such as the diameter of a molecule and its mass. For example, the rate at which different gases diffuse is inversely proportional to the square root of their molecular masses. This consistency confirms that the atomic hypothesis accurately describes the physical reality of matter. These relations allow us to 'see' the microscopic world using macroscopic measurements. These approximations hold when the mean free path is significantly larger than the molecular size.",
+   "example": "If a gas with molecular mass M₁ diffuses 1.414 times faster than a gas with mass M₂, then √(M₂/M₁) = 1.414. Squaring both sides gives M₂/M₁ = 2. Thus, the second gas is twice as heavy as the first. Check: dimensionless ratio.",
+   "shortcut": "Transport properties (η, κ, D) are proportional to the mean free path λ.",
+   "insight": "Viscosity in gases arises because molecules moving between layers carry momentum, essentially a 'friction' caused by molecular chaos.",
+   "trap": "Assuming gas viscosity falls with temperature like liquid viscosity; in gases it rises because faster molecules transfer more momentum.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/f75292794b6d7b0a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Feynman's Atomic Hypothesis and Perpetual Motion",
+   "gist": "All matter is composed of tiny atoms in constant motion, attracting at a distance but repelling when squeezed together.",
+   "core": "Richard Feynman identified the atomic hypothesis as the single most important piece of scientific knowledge. It states that all things are made of atoms—small particles that move around in perpetual motion. These particles exhibit a dual-nature force: they attract each other when separated by a small distance (Van der Waals forces), which allows for the formation of liquids and solids. However, they exert a strong repulsive force upon being squeezed into one another, which explains the low compressibility of matter. This motion never stops, even at equilibrium, which is why it is called 'perpetual.' The specific arrangement and motion of these atoms determine the phase of matter. The hypothesis fails to describe subatomic effects where quantum mechanics dominates.",
+   "example": "Consider two argon atoms. At a separation of 4 Å, they experience a weak attraction. If pushed to a separation of 2 Å, the electron clouds overlap, and the repulsive force becomes extremely large, preventing them from occupying the same space. Check: Å units.",
+   "shortcut": "Attract at 'small' distance, repel when 'squeezed'.",
+   "insight": "If you could see a drop of water magnified a billion times, you wouldn't see a continuous fluid but a jiggling 'mosh pit' of molecules.",
+   "trap": "Thinking equilibrium means particles stop moving; at equilibrium the motion continues, but the net macroscopic state is unchanged.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/78977226d29da346.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lami",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Dalton's Law of Definite Proportions",
+   "gist": "A chemical compound always contains its constituent elements in a fixed, constant proportion by mass.",
+   "core": "John Dalton proposed the atomic theory to provide a physical basis for the observed laws of chemical combination. The Law of Definite Proportions states that regardless of the source or method of preparation, a specific compound is always composed of the same elements in the same mass ratio. For example, pure water always contains hydrogen and oxygen in a mass ratio of 1:8. This happens because a molecule of a compound is formed by a fixed number of atoms of each constituent element, and each atom has a characteristic mass. This law was a foundational pillar for the acceptance of atoms as real entities. It applies strictly to pure chemical compounds and does not account for isotopic variations.",
+   "example": "In 18 g of water (H₂O), there are 2 g of Hydrogen and 16 g of Oxygen. The ratio is 2:16 = 1:8. If we have 90 g of water, the mass of oxygen is (8/9) × 90 = 80 g. Check: 80 + 10 = 90 g.",
+   "shortcut": "Mass of Element A / Mass of Element B = Constant for a given compound.",
+   "insight": "Nature uses a fixed 'recipe' for every substance; you cannot make water with a different ratio of hydrogen to oxygen.",
+   "trap": "Using the mass of the fixed element as the denominator instead of the mass of the varying second element when forming the ratio.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/e058f60dd6d58cb2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Dalton's Law of Multiple Proportions",
+   "gist": "When two elements form multiple compounds, the masses of one element that combine with a fixed mass of the other are in small integer ratios.",
+   "core": "This law applies when two elements, such as Carbon and Oxygen, combine to form more than one compound (e.g., CO and CO₂). It states that if we fix the mass of one element, the different masses of the second element that react with it will stand in a ratio of small whole numbers. This is a direct consequence of Dalton's idea that atoms are indivisible units. Since molecules are formed by combining whole atoms (1:1, 1:2, etc.), the mass ratios must reflect these discrete steps. This provided the first quantitative evidence that matter is not continuous but particulate. The law is fundamental in stoichiometry for identifying the formulas of compounds. It holds as long as the atoms combine in simple ratios.",
+   "example": "Carbon forms two oxides. In CO, 12 g of C reacts with 16 g of O. In CO₂, 12 g of C reacts with 32 g of O. For a fixed 12 g of C, the ratio of Oxygen masses is 16:32 = 1:2. Check: 1 and 2 are small integers.",
+   "shortcut": "Fix mass of A, then Mass B₁ : Mass B₂ = n : m (where n, m are small integers).",
+   "insight": "This law is like Lego bricks; you can add one brick or two, but never half a brick, leading to discrete mass steps.",
+   "trap": "Calculating ratios using the total mass of the compound instead of the mass of the second element only.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/8ba60c07f258cbfd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Gay Lussac's Law of Combining Volumes",
+   "gist": "Gases react in volumes that bear a simple whole-number ratio to each other and to the product volumes at constant T and P.",
+   "core": "Gay Lussac observed that when gases combine chemically to form other gases, the volumes of the reactants and products (measured at the same temperature and pressure) are in the ratio of small integers. For instance, two volumes of hydrogen react with one volume of oxygen to produce two volumes of steam. This was an experimental observation that seemed to contradict Dalton's initial atomic theory until Avogadro provided the correct interpretation. The 'volumes' represent the relative number of molecules involved in the reaction. This law is specifically applicable to gaseous reactions. It assumes the gases behave ideally and that measurements are taken under identical conditions of T and P.",
+   "example": "In the reaction H₂ + Cl₂ → 2HCl, 10 L of Hydrogen reacts with 10 L of Chlorine to produce 20 L of Hydrogen Chloride. The volume ratio is 10:10:20 = 1:1:2. Check: 1, 1, 2 are small integers.",
+   "shortcut": "Volume ratios in gas reactions = Stoichiometric coefficient ratios.",
+   "insight": "This law implies that equal volumes of different gases 'count' the same way in a chemical reaction.",
+   "trap": "Applying volume ratios to solids or liquids in a reaction; the law is strictly for the gaseous phase.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/1c396d35179374a0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Avogadro's Law: Equal Volume, Equal Molecules",
+   "gist": "Equal volumes of all gases at the same temperature and pressure contain an equal number of molecules.",
+   "core": "Avogadro's hypothesis reconciled Dalton’s atomic theory with Gay Lussac’s volume observations. It states that the number of molecules in a gas depends only on its volume, temperature, and pressure, not on the chemical identity of the gas. This is because in a gas, the actual volume of the molecules is negligible compared to the empty space between them. Thus, whether the molecules are small (He) or large (CH₄), they occupy the same effective volume under identical conditions. This law allowed for the determination of molecular formulas and the definition of the 'mole' and 'Avogadro's number'. It is a cornerstone of the Ideal Gas Law. It deviates slightly for real gases at very high pressures.",
+   "example": "At STP, 22.4 L of Oxygen contains 6.022 × 10²³ molecules. Under the same STP conditions, 22.4 L of Helium also contains exactly 6.022 × 10²³ atoms. Check: 22.4 L/mol is the molar volume.",
+   "shortcut": "V₁/n₁ = V₂/n₂. One mole of any ideal gas occupies the same volume at given T, P.",
+   "insight": "Imagine containers of different sized balls, but the balls are so tiny and far apart that the size of the ball doesn't change how many fit in the room.",
+   "trap": "Confusing 'atoms' with 'molecules'; 1 L of O₂ and 1 L of He have equal molecules, but O₂ has twice the atoms.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/69282e5aba9d71af.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Gaseous Micro-Structure: Distance and Mean Free Path",
+   "gist": "Gases feature large interatomic gaps (~tens of Å) and even larger mean free paths (~thousands of Å), explaining their low density and rapid diffusion.",
+   "core": "In the kinetic theory of gases, the molecular nature of matter is understood by the relative spacing of particles. While atoms in solids and liquids are tightly packed with separations of approximately 2 Å, gas molecules are far apart, typically separated by tens of Angstroms (10⁻⁹ m). This vast empty space allows molecules to travel significant distances before hitting another particle. The average distance between successive collisions, known as the mean free path, is on the order of thousands of Angstroms (10⁻⁷ m). Because these distances are so large compared to the short-range interatomic forces, the molecules move almost independently, satisfying the ideal gas assumption. This model fails at very high pressures where molecules are squeezed close together.",
+   "formula": "\\lambda = \\frac{1}{\\sqrt{2} n \\pi d^2}",
+   "example": "Consider a gas where the molecular diameter is 2 Å (2 × 10⁻¹⁰ m) and the number density is 3 × 10²⁵ m⁻³. The denominator is √2 × 3 × 10²⁵ × π × (2 × 10⁻¹⁰)² ≈ 5.33 × 10⁶ m⁻¹, so λ ≈ 1.87 × 10⁻⁷ m = 1870 Å. Check: 1870 Å lies in the 'thousands of Angstroms' range, as expected.",
+   "shortcut": "Mean free path (λ) is roughly 100 to 1000 times the interatomic distance in a typical gas at STP.",
+   "insight": "The vacuum in a gas is immense; if a molecule were the size of a marble, the next molecule would be meters away, and it would roll for blocks before hitting another.",
+   "trap": "Confusing interatomic distance with mean free path; the mean free path is much larger because a molecule must actually 'aim' at another to collide.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/c07b221bc8b73c1f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "gasbox",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Interatomic Forces: Short-range Repulsion & Attraction",
+   "gist": "Matter is held by long-range attraction at few-angstrom distances, but molecules repel strongly when squeezed closer than their equilibrium size.",
+   "core": "Interatomic forces define the state of matter and originate from the molecular nature of atoms. At separations of a few angstroms (roughly 2 Å for solids), atoms experience a long-range attractive force that binds them together. However, if they are pushed closer, a powerful short-range repulsive force dominates, preventing atoms from collapsing into one another. This dual nature creates a stable equilibrium point where the net force is zero. In gases, molecules are spaced far apart (tens of angstroms), making these forces negligible except during brief collisions. The kinetic theory assumes these forces are short-range to explain why gas molecules move independently between collisions. This model fails at extremely high pressures where molecular volume and interatomic forces become significant.",
+   "formula": "F_{net} = 0 \\text{ at equilibrium separation } r_0",
+   "example": "In a solid, atoms are spaced at r ≈ 2 Å (2 × 10⁻¹⁰ m). If a 1 kg block is compressed slightly, the atoms move to r < 2 Å, and a massive repulsive force emerges to restore the shape. In a gas at STP, the separation is ≈ 10 times larger, so these forces are practically zero. Check: 1 Å = 10⁻¹⁰ m.",
+   "shortcut": "Forces are attractive at 'large' distances (~ Å) and repulsive at 'small' distances (< Å). Equilibrium occurs when these balance.",
+   "insight": "Think of atoms as being connected by springs: they pull you back if you wander too far (attraction) but push you away if you try to overlap them (repulsion).",
+   "trap": "Assuming interatomic forces in a gas are always zero; they act only briefly during close collisions, and are negligible otherwise.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/51d11833532cba6e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Kanada’s Paramanu: Ancient Atomic Philosophy",
+   "gist": "The Vaiseshika school proposed that matter is made of eternal, indivisible, and infinitesimal particles called Paramanu.",
+   "core": "In the 6th century B.C., Indian philosopher Kanada founded the Vaiseshika school, postulating that matter cannot be subdivided infinitely. He argued that if division had no limit, there would be no difference in size between a mustard seed and Mount Meru. He identified four types of atoms—Bhoomi (Earth), Ap (Water), Tejas (Fire), and Vayu (Air)—each possessing distinct masses and attributes. These atoms were considered eternal and indivisible. They combine to form molecules, such as a dvyanuka (diatomic) or tryanuka (triatomic), determining the properties of the resulting substance. This early conceptual framework predates modern atomic theory by over two millennia. This philosophy was purely qualitative and lacked the rigorous experimental verification required by modern scientific standards.",
+   "example": "If two Paramanu (atoms) combine, they form a dvyanuka. In modern terms, this is a diatomic molecule like H₂. If three atoms join, a tryanuka or triatomic molecule like O₃ (ozone) is created. These ancient units represent the smallest stable combinations of matter that define the substance's observable behavior. Check: No unit calculation needed.",
+   "shortcut": "Paramanu = indivisible atom; Dvyanuka = diatomic molecule; Tryanuka = triatomic molecule. Think of them as the building blocks of the universe.",
+   "insight": "Kanada's logic was a precursor to the law of conservation of mass: since atoms are eternal and indivisible, the fundamental essence of matter is never destroyed.",
+   "trap": "Mistaking ancient speculation for modern quantitative chemistry. These ideas were intuitive conjectures, not tested by controlled experiments.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/1f30fb3d9b9e0a68.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Dalton's Atomic Theory and Laws of Proportion",
+   "gist": "Dalton proposed that elements consist of identical atoms which combine in simple integer ratios to form compounds.",
+   "core": "John Dalton established the scientific atomic theory to explain chemical laws. He stated that atoms are the smallest, indivisible constituents of an element. All atoms of a specific element are identical in mass and properties but differ from atoms of other elements. Compounds are formed when atoms of different elements combine in small whole-number ratios. This explains the Law of Definite Proportions (fixed mass ratio in a compound) and the Law of Multiple Proportions (integer ratios of one element's mass for a fixed mass of another). Avogadro later clarified that equal volumes of gases at the same temperature and pressure contain equal numbers of molecules. This theory fails to account for isotopes, where atoms of the same element have different masses.",
+   "example": "In water (H₂O), Hydrogen and Oxygen always combine in a 1:8 mass ratio. For 2 g of H, we need 16 g of O. If they form Hydrogen Peroxide (H₂O₂), 2 g of H combines with 32 g of O. The ratio of Oxygen masses (16:32) is 1:2, a small integer. Check: 16/32 = 0.5 (integer ratio).",
+   "shortcut": "Identical atoms = same element. Fixed mass ratio = Law of Definite Proportions. Integer ratio of mass = Law of Multiple Proportions.",
+   "insight": "Dalton's theory bridged the gap between abstract particles and measurable laboratory results like mass and volume, turning philosophy into chemistry.",
+   "trap": "Thinking atoms of the same element are always identical in mass. They can differ if they are isotopes (e.g., Carbon-12 vs Carbon-14).",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/b6b8144085ed62b1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s01",
+   "title": "Molecular Volume and Mean Free Path",
+   "gist": "Molecules occupy a tiny fraction of a gas's volume, separated by distances much larger than their own 10⁻¹⁰ m size.",
+   "core": "Matter is composed of molecules with sizes roughly 1 Å (10⁻¹⁰ m). In solids and liquids, atoms are packed closely (separation ≈ 2 Å). However, in gases, interatomic distances are significantly larger, typically in the tens of angstroms. This means the actual volume of the molecules is negligible compared to the container's total volume. Because of this space, a molecule travels a long distance, known as the mean free path, before colliding with another. In a gas, the mean free path is about 1000 Å, which is a thousand times the atomic size. This vast empty space allows gases to be highly compressible and to disperse rapidly if not enclosed. This approximation holds only for ideal gases at low pressure and high temperature.",
+   "formula": "d \\approx 10^{-10} \\text{ m}",
+   "example": "An atom has a diameter d = 2 Å (2 × 10⁻¹⁰ m). In a gas, it travels a mean free path λ = 2000 Å (2 × 10⁻⁷ m) before a collision. The ratio λ/d = 2000/2 = 1000, consistent with the core's claim that λ is about a thousand times atomic size; note this is an order-of-magnitude illustration.\nCheck: (2 * 10^-7) / (2 * 10^-10) = 10^3, which equals 1000 exactly.",
+   "shortcut": "Atomic size ≈ 1 Å. In gases, separation ≈ 10 times atomic size, while mean free path ≈ 1000 times atomic size.",
+   "insight": "If an atom were the size of a marble, the next atom in a gas would be about 20 cm away, and it would roll 20 meters before hitting another.",
+   "trap": "Assuming molecules are far apart in liquids. Liquids are nearly as dense as solids; it is the freedom to move, not distance, that differentiates them.",
+   "ncert": "NCERT Physics XI, 12.2 Molecular nature of matter",
+   "figure": {
+    "key": "kit/08cb7059f50f06c1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Ideal Gas Behavior: High T and Low P",
+   "gist": "Real gases approximate ideal behavior only at low pressures and high temperatures where molecular interactions are negligible.",
+   "core": "In an ideal gas, molecules are treated as point masses with no mutual attraction. Real gases deviate from this because molecules occupy a finite volume and exert forces on one another. At high temperatures, the kinetic energy is much larger than the potential energy of interaction. At low pressures, molecules are far apart, making the volume of the particles negligible compared to the container volume. Under these specific conditions, real gases satisfy the PV = nRT relation. As pressure increases or temperature drops near liquefaction, these assumptions fail. All real gas curves converge toward ideal behavior as pressure approaches zero.",
+   "formula": "PV \\approx \\mu RT \\text{ (for low P, high T)}",
+   "example": "Steam at high T follows Boyle's law closely. If a gas at 500 K and 0.5 atm is cooled to its boiling point or compressed to 100 atm, the PV/T ratio will change significantly from the ideal constant R. Check: J/K units.",
+   "shortcut": "A gas is 'ideal' when molecules are 'socially distanced' (low P) and 'energetic' (high T).",
+   "insight": "Think of an ideal gas as a crowd where people are so far apart and moving so fast they never notice or touch each other.",
+   "trap": "Assuming a gas is ideal at very high pressures or near its liquefaction temperature.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/138bcef46f2a8e69.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pv",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Ideal Gas Equation of State: PV = μRT",
+   "gist": "The state of an ideal gas is defined by pressure, volume, and temperature linked by the universal gas constant R.",
+   "core": "The equation of state relates the macroscopic variables of a gas. Here, P is the absolute pressure, V is the volume, and T is the absolute temperature in Kelvin. The constant μ represents the number of moles of the gas. R is the Universal Gas Constant, equal to 8.314 J mol⁻¹K⁻¹, which is the same for every gas. This law combines Boyle's Law (PV = const) and Charles' Law (V/T = const). It serves as a fundamental bridge between the bulk properties of matter and the quantity of substance present. The law assumes non-interacting point particles. It fails for dense gases where molecular volume is significant.",
+   "formula": "PV = \\mu RT",
+   "example": "A 2 mole sample of gas occupies 0.0448 m³ at 273 K. The pressure is P = μRT/V = (2 × 8.314 × 273) / 0.0448 = 101325 Pa ≈ 1 atm. Check: Pa (N/m²).",
+   "shortcut": "Always convert temperature to Kelvin by adding 273 (or 273.15) to the Celsius value before using it in PV = μRT.",
+   "insight": "Pressure arises from the rapid 'bombardment' of molecules against the walls, while temperature measures their average kinetic energy.",
+   "trap": "Using temperature in Celsius (°C) instead of the absolute Kelvin scale (K).",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/0df4f9e2073fd668.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "gasbox",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Boltzmann Constant: The Bridge to Molecules",
+   "gist": "The Boltzmann constant kB relates the average relative kinetic energy of particles in a gas with the thermodynamic temperature.",
+   "core": "The Boltzmann constant (kB) is essentially the gas constant per molecule. It is defined as the ratio of the universal gas constant R to Avogadro's number NA. Since R and NA are universal constants, kB is also the same for all gases regardless of their chemical identity. In SI units, its value is 1.38 × 10⁻²³ J/K. It allows us to write the gas law in terms of the total number of molecules N instead of moles. This constant is fundamental in statistical mechanics, appearing in the equipartition theorem and entropy definitions. It remains valid as long as the system is in thermal equilibrium.",
+   "example": "Calculate the number of molecules N in 1 m³ of gas at 300 K and 10⁵ Pa. N = PV/(kB T) = (10⁵ × 1) / (1.38 × 10⁻²³ × 300) ≈ 2.42 × 10²⁵ molecules. Check: Dimensionless count.",
+   "shortcut": "kB is just 'R for one molecule'. If the problem mentions 'number of molecules' instead of 'moles', use kB.",
+   "insight": "kB is the 'exchange rate' between temperature (Kelvin) and energy (Joules) at the molecular level.",
+   "trap": "Confusing the Boltzmann constant (kB) with the Stefan-Boltzmann constant (σ) used in radiation.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/610e68d96ffe4e71.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "gasbox",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Avogadro Number and Molar Volume",
+   "gist": "One mole of any gas contains 6.022 × 10²³ molecules and occupies 22.4 liters at Standard Temperature and Pressure (STP).",
+   "core": "Avogadro’s hypothesis states that equal volumes of all gases at the same temperature and pressure contain an equal number of molecules. This number, for one mole of substance, is the Avogadro number (NA = 6.022 × 10²³). At STP (273 K and 1 atm), any ideal gas occupies a volume of 22.4 liters. This reflects the fact that in a gas, the actual volume of molecules is tiny compared to the empty space between them; hence, the chemical identity of the gas does not affect the volume it occupies at a given P and T. This constant links the atomic mass scale (u) to the macroscopic mass scale (grams).",
+   "formula": "N_A = 6.022 \\times 10^{23} \\text{ mol}^{-1}",
+   "example": "Find the mass of one molecule of Oxygen (O₂). Molar mass = 32 g/mol = 0.032 kg/mol. Mass of one molecule = M/NA = 0.032 / (6.022 × 10²³) = 5.31 × 10⁻²⁶ kg. Check: kg unit.",
+   "shortcut": "At STP, 1 mole = 22.4 L. Remember, STP is 0°C (273.15 K) and 1 atmosphere pressure.",
+   "insight": "Avogadro's number is so huge that if you had NA pennies, you could cover the entire Earth to a depth of several hundred meters.",
+   "trap": "Thinking that different gases (like H₂ vs O₂) occupy different volumes per mole at the same P and T.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/652951df6ae2c839.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Molecular Form of Gas Law: PV = N kB T",
+   "gist": "Expressing the ideal gas law using the total count of molecules N instead of moles, useful for kinetic theory derivations.",
+   "core": "By substituting μ = N/NA into the ideal gas equation PV = μRT, and using R = NA kB, we obtain PV = N kB T. Here, N is the total number of molecules in the sample. This form is particularly useful in the kinetic theory of gases because it directly relates macroscopic pressure and volume to the microscopic count of particles and their thermal energy. It emphasizes that for a fixed P, V, and T, the number of molecules N is identical for all gases, supporting Avogadro's hypothesis. This equation is the starting point for calculating molecular speeds and pressures. It assumes the gas is a collection of non-interacting point particles.",
+   "formula": "PV = N k_B T",
+   "example": "A vessel of 2 L (0.002 m³) contains 6 × 10²² molecules at 300 K. Find pressure P = N kB T / V = (6 × 10²² × 1.38 × 10⁻²³ × 300) / 0.002 = 1.242 × 10⁵ Pa. Check: Pa = N/m².",
+   "shortcut": "Use N for the number of particles and n for the number of particles per unit volume (number density).",
+   "insight": "This formula shows that pressure is simply 'energy density' (N kB T / V), where N kB T is proportional to the total internal energy.",
+   "trap": "Using the number of moles (μ) in place of the number of molecules (N) when kB is used.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/61e687a55e2a81c0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Pressure and Number Density: P = n kB T",
+   "gist": "Gas pressure is directly proportional to its number density (molecules per unit volume) and its absolute temperature.",
+   "core": "Number density (n) is defined as the total number of molecules (N) divided by the volume (V). Dividing both sides of the molecular gas law (PV = N kB T) by V gives P = (N/V) kB T, or P = n kB T. This expression shows that pressure depends only on how many molecules are packed into a unit volume and how fast they are moving (represented by T). If you double the number of molecules in the same volume at the same temperature, the pressure doubles. This form is common in astrophysics and plasma physics where total volume is often ill-defined. It holds only for non-interacting particles.",
+   "formula": "P = n k_B T",
+   "example": "The number density of a gas at STP is n = P / (kB T) = 1.013 × 10⁵ / (1.38 × 10⁻²³ × 273) = 2.69 × 10²⁵ molecules/m³. This is known as Loschmidt's number. Check: m⁻³ units.",
+   "shortcut": "Pressure is 'concentration times temperature' in molecular units.",
+   "insight": "Even in the 'vacuum' of outer space, there is a very low number density n, resulting in a non-zero (though tiny) pressure.",
+   "trap": "Confusing number density n (molecules/m³) with the number of moles μ.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/681ec598d8d5dc4c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Pressure-Mass Density Relation: P = ρRT / M₀",
+   "gist": "Pressure can be expressed in terms of the bulk mass density (ρ) and the molar mass (M₀) of the gas.",
+   "core": "Mass density ρ is the mass of the gas M divided by its volume V. Since total mass M = μM₀ (where μ is the number of moles and M₀ is the molar mass), we can substitute μ = M/M₀ into the ideal gas law PV = μRT. Rearranging gives P = (M/V) RT / M₀, which simplifies to P = ρRT / M₀. This equation is widely used in fluid mechanics and meteorology because density ρ is easier to measure than the number of moles. It allows for the calculation of the molar mass of an unknown gas if its P, T, and density are known. This relation assumes ideal behavior.",
+   "example": "Oxygen (M₀ = 0.032 kg/mol) has a density of 1.43 kg/m³ at 273 K. Find its pressure P = (1.43 × 8.314 × 273) / 0.032 = 1.015 × 10⁵ Pa ≈ 1 atm. Check: Pa (N/m²).",
+   "shortcut": "ρ/M₀ is just the molar concentration (moles per unit volume).",
+   "insight": "At a constant P and T, a denser gas must have a higher molar mass (M₀), which is why balloons filled with low-M₀ Helium rise in air.",
+   "trap": "Forgetting to convert molar mass M₀ to kg/mol (e.g., using 32 instead of 0.032 for O₂).",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/def668ca8eff1898.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Ideal Gas Definition and Real Deviations",
+   "gist": "An ideal gas is a theoretical model that perfectly obeys the gas law; real gases deviate due to molecular size and attractions.",
+   "core": "An ideal gas is defined as one that satisfies the equation PV = μRT exactly across all ranges of pressure and temperature. In this model, molecules are point-like (zero volume) and exert no forces on each other except during perfectly elastic collisions. In reality, no gas is truly ideal. Real gases like Oxygen or Hydrogen show deviations, especially at high pressures (where molecular volume matters) and low temperatures (where intermolecular attractions cause liquefaction). The 'compressibility factor' PV/μRT deviates from 1 for real gases. The ideal gas model is a simplified 'limit' that real gases approach as they become highly rarefied.",
+   "example": "For 1 mole of an ideal gas at STP, PV/RT = 1. If a real gas at very high pressure shows PV/RT = 1.2, it means the molecular volume is now significant, making the gas less compressible than predicted. Check: Dimensionless ratio.",
+   "shortcut": "Real gases behave ideally only when they are 'hot and lonely' (high T, low P).",
+   "insight": "The ideal gas is like a 'perfect geometry'—a useful mathematical limit that physical objects approach but never quite reach.",
+   "trap": "Using the ideal gas law for a real gas near its boiling or condensation point, where intermolecular forces dominate.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/01aa3c900f94b8e8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Boyle’s Law: PV = constant at constant T",
+   "gist": "For a fixed amount of gas at a steady temperature, the pressure is inversely proportional to its volume.",
+   "core": "Boyle's law describes the pressure-volume relationship for a gas when temperature and number of moles are kept constant. Since P = (nRT)/V, if the numerator is fixed, P varies as 1/V. Microscopically, as volume decreases, the number density of molecules increases. This leads to more frequent collisions with the walls per unit area, thereby increasing the pressure. The P-V graph is a rectangular hyperbola called an isotherm. While mathematically simple, real gases only follow this strictly at low pressures; at high pressures, molecular size limits the compression, causing deviations from the constant PV value. This law is fundamental for understanding respiratory mechanics and pneumatic systems.",
+   "formula": "PV = \\text{constant}",
+   "example": "A 10 L vessel contains 2 moles of H₂ and 3 moles of N₂ at 300 K. PH2 = (2 × 0.0821 × 300)/10 = 4.93 atm. PN2 = (3 × 0.0821 × 300)/10 = 7.39 atm. Total P = 4.93 + 7.39 = 12.32 atm. Check: P(total) = (2+3) × R × T / V.",
+   "shortcut": "If volume is halved, pressure doubles, provided temperature stays the same. The P vs 1/V graph is a straight line through the origin.",
+   "insight": "Imagine a piston in a cylinder. Pushing it down crowds the molecules, forcing them to hit the walls twice as often if you halve the space.",
+   "trap": "Applying Boyle's law when the temperature changes or when gas leaks out of the container.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/c47ef99fc33c47d2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Charles’ Law: V ∝ T at constant P",
+   "gist": "For a fixed mass of gas at constant pressure, the volume increases linearly with its absolute temperature.",
+   "core": "Charles' law states that at constant pressure, the volume of a gas sample is directly proportional to its temperature measured on the Kelvin scale. When a gas is heated, the average kinetic energy of its molecules increases, leading to more energetic collisions. To keep the pressure (force per unit area) constant, the gas must expand to reduce the collision frequency per unit area. On a V-T graph, this relationship is a straight line that, if extrapolated, hits zero volume at 0 K (absolute zero). In reality, all gases liquefy or solidify before reaching this point. This law defines the absolute temperature scale used in all thermodynamic equations.",
+   "example": "A balloon has a volume of 3.0 L at 300 K. If the air is heated to 400 K at constant pressure, the new volume V₂ = (3.0 × 400) / 300 = 4.0 L. Check: Volume must increase as temperature increases (4.0 > 3.0).",
+   "shortcut": "Always convert Celsius to Kelvin (TK = TC + 273.15) before using Charles' Law. V₁/T₁ = V₂/T₂.",
+   "insight": "A hot air balloon rises because the air inside expands when heated, becoming less dense than the cool surrounding air at the same pressure.",
+   "trap": "Using temperature in Celsius (°C) instead of Kelvin (K). Volume is not proportional to Celsius temperature.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/569d5174e0b6f43a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pv",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Dalton’s Law of Partial Pressures",
+   "gist": "The total pressure of a mixture of non-reactive ideal gases equals the sum of the pressures each gas would exert alone.",
+   "core": "In a mixture of non-interacting ideal gases, each gas acts independently of the others. Because ideal gas molecules have no intermolecular forces and negligible volume, the presence of one species does not affect the collision frequency of another against the walls. Consequently, the total pressure P is simply the algebraic sum of the partial pressures P₁, P₂, etc. This law holds strictly only for ideal gases where molecules do not react chemically. In a vessel of volume V at temperature T, P(total) = (μ₁ + μ₂ + ...)RT/V. This is essentially a statement that the total number of moles determines the total pressure, regardless of molecular identity.",
+   "formula": "P = P_1 + P_2 + \\dots",
+   "example": "A 10 L vessel contains 2 moles of H₂ and 3 moles of N₂ at 300 K. PH2 = (2 × 0.0821 × 300)/10 = 4.93 atm. PN2 = (3 × 0.0821 × 300)/10 = 7.39 atm. Total P = 4.93 + 7.39 = 12.32 atm. Check: P(total) = (2+3) × R × T / V.",
+   "shortcut": "Total pressure is just the sum of individual pressures. P(total) = Σ Pi.",
+   "insight": "Imagine blue and red balls bouncing in a box. The total force on the walls is the force from the blue balls plus the force from the red balls.",
+   "trap": "Adding partial pressures for gases that react with each other (like NH₃ and HCl), where the number of moles changes.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/7186106590a7f3f3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "Partial Pressure: The Independent Contribution",
+   "gist": "Partial pressure is the pressure a gas component would exert if it occupied the entire container volume alone.",
+   "core": "In a gas mixture, the partial pressure of a specific component is the pressure it would generate if it were the sole occupant of the vessel at the same temperature. According to the kinetic theory, since molecules of an ideal gas are point-like and do not attract or repel each other, the 'hit' of a Nitrogen molecule on the wall is independent of whether an Oxygen molecule is nearby. Therefore, the partial pressure Pᵢ depends only on the number of moles of that specific gas μᵢ, the temperature, and the total volume. It can be calculated using Pᵢ = μᵢ (RT/V). The ratio of partial pressure to total pressure equals the mole fraction of that gas in the mixture.",
+   "formula": "P_i = \\frac{\\mu_i RT}{V}",
+   "example": "In a mixture where Neon and Oxygen have a molar ratio of 3:2, if the total pressure is 5 atm, the partial pressure of Neon is (3/5) × 5 = 3 atm, and Oxygen is (2/5) × 5 = 2 atm. Check: 3 + 2 = 5 atm (Total).",
+   "shortcut": "Pᵢ = (Mole Fraction of i) × P(total). This is very useful when the total pressure and composition are known.",
+   "insight": "Each gas in a mixture 'feels' the entire volume of the container; it doesn't just occupy a portion of the space.",
+   "trap": "Assuming partial pressure depends on the mass of the gas; it actually depends only on the number of moles (molecules).",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/3127a642074268d9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s02",
+   "title": "S.T.P. Conditions and Avogadro’s Number",
+   "gist": "At 273 K and 1 atm, one mole of any ideal gas occupies 22.4 litres and contains 6.022 × 10²³ molecules.",
+   "core": "Standard Temperature and Pressure (S.T.P.) is defined as 273.15 K (0 °C) and 1 atmosphere (1.013 × 10⁵ Pa). Avogadro's hypothesis states that equal volumes of all gases under these conditions contain an identical number of molecules. For one mole of gas, this number is Avogadro's number NA ≈ 6.022 × 10²³. The volume occupied by one mole at S.T.P. is approximately 22.4 litres. This 'molar volume' allows us to link the macroscopic volume of a gas to the microscopic count of its constituents. The mass of this 22.4 L volume equals the molecular weight of the gas in grams. Kinetic theory confirms this by showing P is proportional to number density, not molecular mass.",
+   "formula": "V_{mole} \\approx 22.4 \\text{ L at S.T.P.}",
+   "example": "If you have 44.8 L of Oxygen at S.T.P., the number of moles is 44.8 / 22.4 = 2 moles. The total number of molecules is 2 × 6.02 × 10²³ = 1.204 × 10²⁴ molecules. Check: Volume is exactly double the molar volume.",
+   "shortcut": "1 mole = 22.4 L (at S.T.P.) = Molar Mass (in grams) = 6.022 × 10²³ molecules.",
+   "insight": "A mole of heavy Xenon and a mole of light Helium occupy the same space at S.T.P. because gas volume is mostly empty space.",
+   "trap": "Using 22.4 L for a gas at room temperature (e.g., 25 °C). The volume will be higher at higher temperatures.",
+   "ncert": "NCERT Physics XI, 12.3 Behaviour of gases",
+   "figure": {
+    "key": "kit/3a4b1488503aab9b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Molecular Nature and Random Motion of Gases",
+   "gist": "Gases consist of numerous molecules in continuous, chaotic motion, traveling in straight paths between occasional collisions.",
+   "core": "Kinetic theory describes a gas as a vast collection of molecules, typically ~10²³ in number, in perpetual random motion. At standard conditions, molecules are separated by distances roughly 10 times their own diameter (~2 Å), rendering intermolecular attractions negligible. Consequently, molecules obey Newton's first law, moving in straight lines at constant speed until they approach another molecule or the container wall. These interactions, termed collisions, are infrequent relative to the time spent in free flight. This molecular picture allows us to treat the gas as a collection of free particles whose collective motion determines macroscopic properties. The theory assumes the volume of the molecules themselves is tiny compared to the total container volume.",
+   "example": "In a gas at STP, a molecule of size 2 Å (2 × 10⁻¹⁰ m) has an average separation from others of roughly 20 Å. The ratio of separation to size is 20/2 = 10. The volume occupied per molecule is roughly (20 Å)³ = 8000 Å³, while the molecule volume is ~(2 Å)³ = 8 Å³. Check: Volume ratio is 1000:1.",
+   "shortcut": "Assume molecules are point masses moving in straight lines except during the brief moment of collision.",
+   "insight": "Like a crowded dance floor where dancers move straight until they bump into someone, the 'randomness' arises from billions of these unpredictable changes in direction.",
+   "trap": "Thinking molecules move in curved paths due to gravity; at molecular speeds, gravity's effect is negligible over the mean free path.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/d1ab95a1cb66038f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "gasbox",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Elastic Collisions and Pressure Derivation",
+   "gist": "Gas pressure results from molecules exerting force on walls via elastic collisions that conserve both total momentum and kinetic energy.",
+   "core": "When a gas molecule of mass m and x-velocity vᵣ hits a wall perpendicular to the x-axis, it rebounds with velocity -vᵣ. This elastic collision conserves kinetic energy (½mvᵣ²) and transfers momentum Δp = 2mvᵣ to the wall. Pressure P is the average force per unit area exerted by all such collisions. By summing the contributions of N molecules and assuming isotropy (vᵣ² = vሐ² = vሑ² = ⅓v²), we derive P = (⅓)nmvᵣ ², where n is number density. This result is independent of the container's shape and accounts for the steady-state distribution of velocities. The derivation assumes the time of collision is much shorter than the time between collisions.",
+   "formula": "P = \\frac{1}{3} n m \\bar{v^2}",
+   "example": "Consider 10²⁴ nitrogen molecules (m = 4.65 × 10⁻²⁶ kg) in a 1 m³ box at vᵣₘₛ = 500 m/s, so n = 10²⁴ m⁻³. Pressure P = (1/3) × 10²⁴ × 4.65 × 10⁻²⁶ × (500)² = 3.875 × 10³ Pa. Check: units are kg·m⁻³·(m/s)² = N/m² = Pa.",
+   "shortcut": "Pressure equals two-thirds of the total translational kinetic energy per unit volume: P = (2/3)(E/V), where E is the total translational kinetic energy of all molecules.",
+   "insight": "Even though a single molecular hit is tiny, the sheer frequency of billions of hits per second creates the steady, macroscopic 'push' we measure as pressure.",
+   "trap": "Using the full mean-square speed v̄² in P = (1/3)nm v̄² when the derivation's 1/3 already comes from averaging one Cartesian component; check that you use v̄² (total speed) with the 1/3 factor, not vₓ² without it.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/a3a80e42c0cef496.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "collision",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Momentum Change in Molecular Collisions: Δp = -2mvₓ",
+   "gist": "A gas molecule hitting a container wall reverses its perpendicular velocity component, resulting in a momentum change of -2mvₓ.",
+   "core": "Kinetic theory treats gas molecules as point masses in constant random motion. When a molecule of mass m and velocity (vₓ, vy, vz) strikes a wall parallel to the yz-plane, the collision is assumed to be perfectly elastic. In such a collision, the components of velocity parallel to the wall (vy and vz) remain unaffected because there is no force in those directions. However, the perpendicular component vₓ exactly reverses its direction to -vₓ. The final momentum is -mvₓ and the initial was mvₓ, so the change is (-mvₓ) - (mvₓ) = -2mvₓ. This result assumes the wall is stationary and infinitely massive compared to the molecule. It holds only for elastic collisions where kinetic energy is conserved.",
+   "formula": "\\Delta p_x = -2mv_x",
+   "example": "A nitrogen molecule (m = 4.65 × 10⁻²⁶ kg) hits a wall with vₓ = 500 m/s. Initial momentum pᵢ = (4.65 × 10⁻²⁶)(500) = 2.325 × 10⁻²³ kg m/s. Final momentum pf = -2.325 × 10⁻²³ kg m/s. Change Δp = pf - pᵢ = -4.65 × 10⁻²³ kg m/s. Check: Δp/m = -2vₓ = -1000 m/s.",
+   "shortcut": "The magnitude of momentum change for any elastic rebound is 2mv cosθ, where θ is the angle with the normal. For head-on, θ=0.",
+   "insight": "Even though the molecule's speed doesn't change, its velocity vector flips. This 'kick' against the wall is the microscopic origin of macroscopic gas pressure.",
+   "trap": "Forgetting the negative sign in Δp or thinking the total momentum change is zero because the speed is constant.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/1e48fab854b7d1b8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Momentum Imparted to the Wall: Δp(wall) = 2mvₓ",
+   "gist": "By Newton's third law, the momentum transferred to the wall in a single elastic collision is 2mvₓ, directed outward.",
+   "core": "When a molecule undergoes a change in momentum of -2mvₓ due to a collision with a container wall, the principle of conservation of momentum must be satisfied. Since the wall-molecule system is isolated during the impact, the momentum lost by the molecule is gained by the wall. Thus, the momentum imparted to the wall is exactly -(-2mvₓ) = 2mvₓ. This transfer happens over the very short duration of the collision. Summing these momentum transfers for all molecules hitting the wall per unit time allows us to calculate the pressure exerted by the gas. This derivation assumes the gas is in a steady state where molecular distributions are isotropic. This holds as long as the wall is rigid and doesn't move during the impact.",
+   "example": "In a container, 10²³ molecules each impart 3 × 10⁻²³ kg m/s of momentum to a wall in 1 second. Total momentum Q = (10²³)(3 × 10⁻²³) = 3 kg m/s. The average force F = Q/Δt = 3/1 = 3 N. If the wall area is 0.1 m², Pressure P = 3/0.1 = 30 Pa. Check: Units are kg m/(s² m²) = N/m² = Pa.",
+   "shortcut": "Pressure is the rate of momentum transfer per unit area. P = (1/A) Σ (Δp(wall) / Δt).",
+   "insight": "Imagine throwing tennis balls at a door; the door feels a constant push because of the rapid, discrete transfers of momentum from each ball.",
+   "trap": "Confusing the momentum of a single molecule with the total momentum transferred by a group (n A vₓ Δt / 2).",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/08287c08436060e5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Molecules Striking the Wall: Collision Count",
+   "gist": "Only molecules within distance vₓΔt moving toward the wall can strike it in time interval Δt.",
+   "core": "Kinetic theory views gas as a collection of massive, randomly moving molecules. For a wall of area A, a molecule with x-velocity vₓ can only hit the surface if its distance from the wall is less than or equal to vₓΔt. This defines a volume AvₓΔt containing n molecules per unit volume. Because motion is random, we assume half the molecules in this volume move toward the wall and half away from it. Thus, nAvₓΔt/2 molecules strike the wall. This statistical approach requires a large number of molecules (Avogadro's order) to ensure the average is stable. The derivation assumes collisions between molecules are rare enough not to disrupt this count during the tiny interval Δt.",
+   "formula": "N = \\frac{1}{2} n A v_x \\Delta t",
+   "example": "A box has a number density n = 2 × 10²⁵ m⁻³. For a wall area A = 0.01 m², time Δt = 10⁻⁶ s, and vₓ = 500 m/s, the striking volume is 0.01 × 500 × 10⁻⁶ = 5 × 10⁻⁶ m³. Number of molecules = ½(2 × 10²⁵)(5 × 10⁻⁶) = 5 × 10¹⁹ molecules. Check: Count is dimensionless.",
+   "shortcut": "Statistically, only 50% of the molecules in the 'reachable' cylinder actually hit the wall; the rest are heading the opposite way.",
+   "insight": "Randomness is the key. While one molecule might be knocked away by a collision, another is knocked into the 'hitting' group, maintaining a steady flux.",
+   "trap": "Forgetting the factor of ½, which accounts for the fact that molecules move in both +x and -x directions.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/b1e5cece1c633f48.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "gasbox",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Pressure and Mean Squared Velocity",
+   "gist": "Total pressure P = ⅓ n m <v²>, relating macroscopic pressure to the average of squared molecular speeds.",
+   "core": "In a real gas, molecules possess a distribution of velocities rather than a single value. The pressure is the sum of contributions from all velocity groups. By summing ni m vxi² over all molecules, we find the total pressure P = n m <vx²>, where <vx²> is the mean of the squared x-components. Since gas is a collection of particles in random motion, we use the average kinetic properties to define the state. The factor of ⅓ arises because the total speed v² = vx² + vy² + vz², and in an isotropic gas, each direction contributes equally. This result is valid for ideal gases where intermolecular potential energy is zero.",
+   "formula": "P = \\frac{1}{3} n m \\langle v^2 \\rangle",
+   "example": "Nitrogen gas (m = 4.65 × 10⁻²⁶ kg) at n = 2.5 × 10²⁵ m⁻³ has rms speed 500 m/s. Then <v²> = 500² = 2.5 × 10⁵ m²/s². P = ⅓(2.5 × 10²⁵)(4.65 × 10⁻²⁶)(2.5 × 10⁵) ≈ 9.7 × 10³ Pa, in N/m².\nCheck: 1/3 * 2.5e25 * 4.65e-26 * 2.5e5 = 9687.5 Pa, which rounds to 9.7 kPa.",
+   "shortcut": "Pressure depends on the number density (n), mass of one molecule (m), and the mean square speed. It does not depend on the shape of the vessel.",
+   "insight": "Pressure is a measure of the translational kinetic energy density of the gas. P = ⅔ (Total K.E. / Volume).",
+   "trap": "Confusing <v²> with <v>². The average of the squares is not the square of the average. Always use mean square speed.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/c6237c96caf4fb44.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "gasbox",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Isotropy in Gas Motion",
+   "gist": "In equilibrium, there is no preferred direction of motion, so <vx²> = <vy²> = <vz²> = ⅓ <v²>.",
+   "core": "Isotropy is a fundamental symmetry assumption in kinetic theory for a gas at equilibrium. It implies that for a large enough sample, the statistical distribution of molecular velocities is identical along the x, y, and z axes. There is no physical reason for molecules to prefer moving left-right over up-down. Consequently, the average value of the square of the velocity components must be equal in all three dimensions. Mathematically, this allows us to replace the specific <vx²> in the pressure formula with ⅓ of the total mean square speed <v²>. This symmetry breaks down if the gas has a bulk flow (like wind) or is subjected to strong external fields.",
+   "example": "A gas has a mean square speed <v²> = 300,000 m²/s². Due to isotropy, the mean square speed along the x-axis <vx²> = 300,000 / 3 = 100,000 m²/s². Similarly, <vy²> = 100,000 m²/s². Check: 100,000 + 100,000 + 100,000 = 300,000 m²/s².",
+   "shortcut": "Whenever you see a 1/3 in kinetic theory formulas, it usually comes from this 3D symmetry (splitting v² into 3 equal components).",
+   "insight": "Imagine a cube of gas. If more molecules hit the top wall than the side wall, the pressure wouldn't be uniform, and the gas would move. Equilibrium prevents this.",
+   "trap": "Assuming each molecule moves equally in all three directions. Isotropy holds only for the statistical average over many molecules.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/9d05439799aece95.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lami",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Root Mean Square Speed: vᵣₘₛ = √(3P/ρ)",
+   "gist": "The rms speed is the effective speed of gas molecules, calculated as the square root of the average of the squares of their velocities.",
+   "core": "The root mean square (rms) speed, denoted as vᵣₘₛ, is defined as the square root of the mean square speed <v²>. Rearranging the pressure-density equation P = (1/3)ρ<v²> gives vᵣₘₛ = √(3P/ρ). It is a vital statistical measure because kinetic energy depends on the square of the speed. Since P/ρ = RT/M, vᵣₘₛ is also equal to √(3RT/M), showing that lighter molecules move faster at the same temperature. This speed is typically close to the speed of sound in the gas. This definition is used because the simple average of molecular velocities in a container at rest is zero.",
+   "formula": "v_{rms} = \\sqrt{\\frac{3P}{\\rho}} = \\sqrt{\\langle v^2 \\rangle}",
+   "example": "Calculate vᵣₘₛ for Nitrogen at 1 atm (1.01 × 10⁵ Pa) where its density is 1.25 kg/m³. vᵣₘₛ = √(3 × 1.01 × 10⁵ / 1.25) = √(242400) ≈ 492.3 m/s. Check: This is approximately 500 m/s, which is typical for air molecules at room temperature.",
+   "shortcut": "No change required.",
+   "insight": "Even if a gas is at rest macroscopically, its molecules are moving at hundreds of meters per second in a chaotic, random dance.",
+   "trap": "Forgetting the '3' under the square root or using the molecular mass in grams instead of kg/mol.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/efd7ae2dc92cb521.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Internal Energy (E) as Kinetic Energy",
+   "gist": "In an ideal gas, the total internal energy is entirely composed of the translational kinetic energy of its molecules.",
+   "core": "The kinetic theory assumes that molecules of an ideal gas do not exert any long-range attractive or repulsive forces on each other. Consequently, there is no potential energy associated with their relative positions. The total internal energy (E) of such a gas is simply the sum of the kinetic energies of all its constituent molecules. For a monatomic gas, this is purely the energy of translational motion. In a sample of N molecules, E = N × (1/2) m <v²>. This assumption holds best at low pressures and high temperatures where the molecules are far apart and move freely between occasional collisions.",
+   "formula": "E = N \\times \\frac{1}{2} m \\langle v^2 \\rangle",
+   "example": "A container holds 10²⁴ molecules of Helium. Each molecule has an average kinetic energy of 6.2 × 10⁻²¹ J. The total internal energy E = 10²⁴ × 6.2 × 10⁻²¹ = 6200 J. Check: Energy is measured in Joules.",
+   "shortcut": "For ideal gases, Internal Energy U = Kinetic Energy K. Potential energy is strictly zero.",
+   "insight": "Imagine a box of perfectly bouncy, non-sticky billiard balls. Since they don't stick or attract, the 'energy' of the box is just the sum of their motion.",
+   "trap": "Including potential energy for an ideal gas. For 'real' gases at high pressure, potential energy must be included.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/8d3f4a9f0df3219e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "gasbox",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Pressure-Energy Relation: P = (2/3) (E/V)",
+   "gist": "The pressure of an ideal gas is numerically equal to two-thirds of its translational kinetic energy per unit volume.",
+   "core": "By comparing the pressure equation P = (1/3) n m <v²> with the internal energy equation E = (1/2) N m <v²>, we find a direct link between pressure and energy density. Since n = N/V, we can write P = (2/3) (E/V). This reveals that pressure is proportional to the kinetic energy concentrated in a given space. It is a powerful relation because it connects a force-based quantity (pressure) to an energy-based quantity. This formula applies to the translational kinetic energy of any ideal gas, regardless of whether the molecules are monatomic or polyatomic. It fails if the gas is so dense that intermolecular potential energy contributes to total energy.",
+   "formula": "P = \\frac{2}{3} \\frac{E}{V}",
+   "example": "If a 2 m³ tank of gas has a total translational kinetic energy of 3 × 10⁵ J, the pressure P = (2/3) × (3 × 10⁵ / 2) = 1 × 10⁵ Pa. Check: (J/m³) = (N·m/m³) = N/m² = Pa. Units are consistent.",
+   "shortcut": "Pressure is 2/3 of the energy density. To find energy from P and V, use E = 1.5 PV.",
+   "insight": "Doing work on the gas (e.g. compressing it) raises molecular kinetic energy, which appears as higher pressure at fixed volume reduction.",
+   "trap": "Using this for total energy in polyatomic gases; 'E' here must only be the translational part of the energy.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/edd1bf0c9540c8d8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Kinetic Interpretation of Temperature: KE = (3/2) kB T",
+   "gist": "Temperature is a macroscopic measure of the average translational kinetic energy per molecule of a gas.",
+   "core": "Combining the ideal gas law PV = N kB T with the kinetic theory result PV = (2/3) E, we derive that the average translational kinetic energy per molecule is (3/2) kB T. Here, kB is the Boltzmann constant (1.38 × 10⁻²³ J/K). This result provides the microscopic definition of absolute temperature. Temperature does not depend on the mass of the molecule; a heavy molecule and a light molecule at the same temperature have the same average kinetic energy, though different speeds. This relationship is the bridge between thermodynamics and molecular mechanics. It implies that at T = 0 K, all molecular translational motion ceases.",
+   "example": "No change required.\nCheck: Not applicable as no example was provided for this index.",
+   "shortcut": "Average KE per molecule depends ONLY on T. Eavg ∝ T.",
+   "insight": "Temperature is simply a 'speedometer' for the average molecular chaos. Hotter means faster-moving molecules.",
+   "trap": "Using Celsius temperature instead of Kelvin. Kinetic energy is proportional to absolute temperature only.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/e8e356eb00ee507b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Temperature Universality in Gas Mixtures",
+   "gist": "In a mixture of gases at thermal equilibrium, every molecule, regardless of its species, possesses the same average translational kinetic energy.",
+   "core": "When different non-reactive gases are mixed and reach equilibrium, they share a common temperature T. According to kinetic theory, the average translational kinetic energy (1/2)m<v²> is (3/2)kB T for every molecule in the mixture. This leads to Dalton's Law: the total pressure is the sum of partial pressures exerted by each gas. Because kinetic energy depends on both mass and squared speed, lighter molecules (like Hydrogen) must move with much higher rms speeds than heavier ones (like Oxygen) to maintain the same energy. This principle allows the separation of isotopes by diffusion, as lighter isotopes leak through porous walls faster due to their higher speeds.",
+   "formula": "\\frac{1}{2} m_1 \\langle v_1^2 \\rangle = \\frac{1}{2} m_2 \\langle v_2^2 \\rangle",
+   "example": "Argon (M=40) and Helium (M=4) are in a flask at 300 K. The ratio of their average KE is 1:1. The ratio of their rms speeds is vHe / vAr = √(MAr / MHe) = √(40/4) = √10 ≈ 3.16. Helium is faster, as expected.\nCheck: vHe / vAr = sqrt(40/4) = 3.162, confirming helium atoms move over thrice as fast.",
+   "shortcut": "At the same T: KE is same for all; vrms is inversely proportional to the square root of the molecular mass.",
+   "insight": "Imagine a heavy bowling ball and a light ping-pong ball. If they have the same 'temperature', the ping-pong ball is zipping around much faster.",
+   "trap": "Thinking that more massive molecules have more kinetic energy at the same temperature. They have the same energy, just less speed.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/148d053d06fe4a9d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Velocity Distribution and Random Collisions",
+   "gist": "Molecular collisions are random and elastic, ensuring the gas maintains a steady-state distribution of velocities over time.",
+   "core": "Kinetic theory assumes that molecules are in constant, random motion, frequently colliding with each other and container walls. These collisions are perfectly elastic, meaning total kinetic energy and momentum are conserved. In a steady state, the distribution of velocities remains constant; if one molecule changes its velocity due to a collision, another molecule elsewhere gains that velocity through a different collision. The derivation of pressure assumes that for every molecule moving away from a wall, another is moving towards it. This randomness makes the gas isotropic, ensuring pressure is the same in all directions. These assumptions hold as long as the time spent in a collision is negligible compared to the time between collisions.",
+   "example": "In Nitrogen at STP, a molecule undergoes roughly 10⁹ collisions per second. Despite these constant changes in individual velocities, the root mean square speed of the bulk gas remains constant at ~493 m/s. Check: Steady state means macroscopic properties are constant.",
+   "shortcut": "Collisions don't change the total energy or the pressure of the gas; they only redistribute energy among molecules.",
+   "insight": "Think of a crowded dance floor. Individuals change speed and direction constantly, but the overall 'activity level' of the crowd stays the same.",
+   "trap": "Assuming that collisions reduce the pressure. Elastic collisions conserve energy, so they don't cause pressure drop.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/a755046873cdafe5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Pascal’s Law in Gases",
+   "gist": "In an equilibrium gas, pressure is isotropic and uniform throughout the container, independent of the vessel's geometry.",
+   "core": "The kinetic theory derives pressure by considering molecular collisions with a wall. While the derivation often uses a cube for simplicity, the result is universal. In a gas at equilibrium, molecules move randomly in all directions with no preferred orientation. This isotropy ensures that the pressure exerted is the same in every direction. According to Pascal's law, the pressure at any point in a fluid at rest is the same in all directions. Furthermore, for a gas where gravitational effects are negligible, the pressure is identical at all points within the volume. The specific shape of the container does not alter the fundamental relationship between molecular motion and pressure. This principle holds provided the gas is in a steady state and the density is uniform.",
+   "example": "A gas is contained in a spherical vessel of radius 0.5 m. If the pressure measured at the top is 1.01 × 10⁵ Pa, the pressure at the bottom and against the side walls will also be 1.01 × 10⁵ Pa. Check: Units are Pa (N/m²).",
+   "shortcut": "Pressure depends on the state variables (n, T), not the container shape (sphere, cube, or cylinder).",
+   "insight": "Think of pressure as a scalar field in a gas; because molecules don't 'prefer' hitting a corner over a flat side, the force per unit area stays constant.",
+   "trap": "Assuming gas pressure varies noticeably from top to bottom of an ordinary container; for gases, the weight of the gas is negligible compared with molecular impact pressure.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/d98024381a797ec2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "RMS Speed: vrms = √(3kBT/m)",
+   "gist": "The root mean square speed of molecules depends solely on the absolute temperature and the mass of the molecule.",
+   "core": "The root mean square (rms) speed is the square root of the average of the squares of the molecular speeds. From the kinetic interpretation of temperature, the average translational kinetic energy of a molecule is (3/2)kBT. Equating this to ½ m v²_rms shows that speed is directly proportional to the square root of temperature and inversely proportional to the square root of the molecular mass. Consequently, at a given temperature, lighter molecules like Hydrogen move much faster than heavier ones like Nitrogen. This explains why lighter gases escape planetary atmospheres more easily. The formula assumes an ideal gas where internal energy is purely translational kinetic energy. It fails near the liquefaction point where intermolecular forces become significant.",
+   "formula": "v_{rms} = \\sqrt{\\frac{3k_B T}{m}} = \\sqrt{\\frac{3RT}{M}}",
+   "example": "Find vrms for Helium (M = 4 × 10⁻³ kg/mol) at 300 K. R = 8.31 J/mol·K. vrms = √(3 × 8.31 × 300 / 0.004) = √(1869750) ≈ 1367 m/s.\nCheck: Squaring 1367 gives 1,868,689, which matches 3RT/M within rounding limits.",
+   "shortcut": "For the same T, v1/v2 = √(M2/M1). Lighter is faster.",
+   "insight": "Even at room temperature, gas molecules travel at supersonic speeds (hundreds of m/s), but they don't cross a room instantly due to constant collisions.",
+   "trap": "Using temperature in Celsius directly in vrms = √(3RT/M). Always convert to Kelvin by adding 273.15 first; Celsius gives a wrong answer.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/82f4c3bd23c4a6ab.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Absolute Zero: The Limit of Motion",
+   "gist": "Classically, absolute zero (0 K) is the temperature where all molecular translational kinetic energy vanishes.",
+   "core": "Temperature is a macroscopic measure of microscopic motion. According to the relation E = (3/2)kBT, the average kinetic energy per molecule is directly proportional to the absolute temperature. As T approaches 0 K, the average kinetic energy approaches zero. In the classical kinetic theory, this implies that all molecular translation ceases and molecules become perfectly stationary. This defines the absolute zero of the Kelvin scale. However, real gases liquefy and solidify before reaching this point, and quantum effects (zero-point energy) prevent absolute stillness. In the ideal gas model, pressure also drops to zero at this temperature because there are no molecular impacts on the walls. This limit is used to define the Kelvin scale.",
+   "example": "If a gas at 300 K is cooled until its molecular kinetic energy is halved, the new temperature T' is found by (3/2)kB T' = 0.5 × (3/2)kB (300), so T' = 150 K. Check: T is proportional to E.",
+   "shortcut": "T = 0 K is the 'stoppage' point of classical ideal gas molecules.",
+   "insight": "Absolute zero is like a 'floor' for energy; you cannot have less than zero kinetic energy, which is why we cannot go below 0 Kelvin.",
+   "trap": "Thinking molecules have zero energy at 0°C. Molecules have significant energy at 273.15 K.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/4a926cdf83893a71.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s03",
+   "title": "Boltzmann Constant: The Micro-Macro Bridge",
+   "gist": "The Boltzmann constant kB relates the macroscopic temperature of a system to the average microscopic kinetic energy of its molecules.",
+   "core": "The Boltzmann constant kB is a fundamental physical constant that acts as a scaling factor between the absolute temperature (measured in Kelvin) and the energy per molecule (measured in Joules). It is defined as the universal gas constant R divided by Avogadro's number NA. In the equation E = (3/2)kBT, kB converts the thermodynamic variable T into the mechanical energy E. This relationship is central to kinetic theory, showing that temperature is simply a manifestation of molecular motion. It applies to all ideal gases regardless of their chemical nature. While R describes the behavior of a mole of gas, kB describes the behavior of a single molecule. It is used in physics to link the statistical mechanics of particles to the laws of thermodynamics.",
+   "formula": "k_B = \\frac{R}{N_A} = 1.38 \\times 10^{-23} J/K",
+   "example": "Calculate the average kinetic energy of one molecule at 27°C (300 K). E = 1.5 × (1.38 × 10⁻²³) × 300 = 6.21 × 10⁻²¹ J. Check: Joule is the SI unit for energy.",
+   "shortcut": "R is for Moles, kB is for Molecules.",
+   "insight": "Boltzmann's constant is essentially the 'exchange rate' between the world of human-scale thermometers and the world of atoms.",
+   "trap": "Using kB when you should use R (for moles). Use kB only when dealing with the number of individual molecules N.",
+   "ncert": "NCERT Physics XI, 12.4 Kinetic theory of an ideal gas",
+   "figure": {
+    "key": "kit/1431225b55b0a8ac.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s04",
+   "title": "Degree of Freedom (f): Molecular Energy Modes",
+   "gist": "The number of independent squared terms in a molecule's energy expression determines its degrees of freedom.",
+   "core": "The state of a molecule's motion is defined by its degrees of freedom, denoted by f. Formally, f is the count of independent coordinates or quadratic terms required to specify the total energy of a single molecule. For example, a point mass moving in 3D space has three translational terms (½mvx², ½mvy², ½mv₂²), giving f = 3. If constrained to a plane, f = 2. These modes are the 'channels' through which a molecule absorbs or stores energy. In classical physics, every such independent mode contributes to the internal energy of the gas. The total f includes translational, rotational, and vibrational components depending on molecular structure.",
+   "formula": "f = f_{trans} + f_{rot} + 2f_{vib}",
+   "example": "A particle moves strictly along a straight wire. Its velocity is vx and it has no rotation or vibration. The energy expression ε = ½mvx² has only one squared term. Thus, its degree of freedom f = 1. Check: Coordinates needed = 1 (x).",
+   "shortcut": "Degree of freedom is the number of ways a molecule can move or store energy independently.",
+   "insight": "Think of degrees of freedom as the number of 'slots' available to store energy; more complex molecules have more slots and thus higher heat capacities.",
+   "trap": "Counting vibrational modes as one term. Each vibrational mode involves two quadratic terms: one for kinetic and one for potential energy.",
+   "ncert": "NCERT Physics XI, 12.5 Law of equipartition of energy",
+   "figure": {
+    "key": "kit/20f9f01e81e84bf4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s04",
+   "title": "Translational Degrees of Freedom: Always Three",
+   "gist": "Every molecule, regardless of its shape or complexity, possesses exactly three translational degrees of freedom in 3D space.",
+   "core": "Translation refers to the displacement of the molecule's center of mass from one point to another. In our three-dimensional universe, any velocity vector v can be resolved into three mutually perpendicular components: vx, vy, and v₂. The corresponding kinetic energy is the sum of three quadratic terms: ½mvx², ½mvy², and ½mv₂². Because there is no preferred direction in a gas at equilibrium, the average energy in each direction is identical and equals ½kBT. This total translational energy 3/2 kBT is a universal feature for monatomic, diatomic, and polyatomic gases alike. This holds as long as the gas is free to move in all three spatial dimensions.",
+   "example": "A helium atom (monatomic) at 300 K has T = 300 K. According to equipartition, each translational degree contributes ½kBT. Total translational energy = 3 × ½ × (1.38 × 10⁻²³) × 300 = 6.21 × 10⁻²¹ J. Check: Unit is J per molecule.",
+   "shortcut": "Translational f is always 3 for any gas molecule moving freely in space, never 0, 1, or 2.",
+   "insight": "Even the most complex molecule's center of mass is just a point in space, which can only move in three independent directions.",
+   "trap": "Assuming heavy molecules have more translational degrees of freedom than light ones. Mass affects speed, but not the number of degrees (f = 3).",
+   "ncert": "NCERT Physics XI, 12.5 Law of equipartition of energy",
+   "figure": {
+    "key": "kit/8e39bb9866152c28.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lami",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s04",
+   "title": "Rotational Degrees: Monatomic vs. Rigid Diatomic",
+   "gist": "Monatomic atoms have zero rotational degrees; rigid diatomic molecules have two independent axes of rotation.",
+   "core": "Rotational energy depends on the moment of inertia (I). Monatomic atoms, like Argon, are treated as point masses with negligible I, so they possess zero rotational degrees (fᵣₒₜ = 0). Diatomic molecules (like O₂) are modeled as two atoms joined by a rigid rod. They can rotate about two independent axes perpendicular to the interatomic bond. Rotation about the bond axis itself is ignored because the moment of inertia is extremely small, and quantum effects prevent energy absorption in that mode at normal temperatures. Thus, for a rigid diatomic molecule, fᵣₒₜ = 2. These contribute ½Iω₁² and ½Iω₂² to the energy expression.",
+   "formula": "\\epsilon_r = \\frac{1}{2}I_1\\omega_1^2 + \\frac{1}{2}I_2\\omega_2^2",
+   "example": "For an O₂ molecule, f(trans) = 3 and fᵣₒₜ = 2. At T=300 K, E = 2.5 × 1.38 × 10⁻²³ × 300 = 1.035 × 10⁻²⁰ J.\nCheck: 5/2 * 1.38e-23 * 300 = 1.035e-20 J, consistent with five degrees of freedom.",
+   "shortcut": "Monatomic: f=3 (all trans). Rigid Diatomic: f=5 (3 trans + 2 rot).",
+   "insight": "The 'missing' third rotational axis in diatomic molecules is due to the atoms being point-like along the bond; spinning a needle around its own axis doesn't 'count'.",
+   "trap": "Counting three rotational degrees for a diatomic molecule. The rotation along the line joining the atoms is not excited.",
+   "ncert": "NCERT Physics XI, 12.5 Law of equipartition of energy",
+   "figure": {
+    "key": "kit/60934a4117a0c1e4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s04",
+   "title": "Equipartition Law: Energy Distribution in Equilibrium",
+   "gist": "In thermal equilibrium, the total energy of a gas is distributed equally among all its active energy modes.",
+   "core": "The Law of Equipartition, rooted in classical statistical mechanics, states that for a system in thermal equilibrium at absolute temperature T, the total internal energy is shared equally across all possible degrees of freedom. A degree of freedom is any independent way a molecule can store energy, represented by a squared term in the energy expression. Whether the motion is translational, rotational, or vibrational, each distinct mode receives an equal share of the average energy. This principle assumes that the energy levels are continuous, which is a hallmark of classical mechanics. However, at very low temperatures, certain modes may 'freeze out' due to quantum effects. The law applies strictly to gases where molecules are in constant, random thermal motion.",
+   "formula": "\\langle \\epsilon \\rangle = \\sum \\frac{1}{2} k_B T",
+   "example": "A gas mixture in equilibrium at 300 K contains Helium and Nitrogen. Despite different masses, the average translational kinetic energy per molecule for Helium (3 modes) and Nitrogen (3 modes) is identical. Total translational energy = 3 × 0.5 × 1.38 × 10⁻²³ × 300 = 6.21 × 10⁻²¹ J. Check: Unit is Joules.",
+   "shortcut": "Total internal energy U = (f/2)kB T per molecule, where f is the total number of degrees of freedom.",
+   "insight": "Think of temperature as a 'universal payer' that gives an equal allowance of energy to every available pocket a molecule has.",
+   "trap": "Assuming every molecule has the same total energy; equipartition fixes only the average energy per quadratic term.",
+   "ncert": "NCERT Physics XI, 12.5 Law of equipartition of energy",
+   "figure": {
+    "key": "kit/0dcdc8f1e42a8edc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s04",
+   "title": "Mode Energy: Translational and Rotational Shares",
+   "gist": "Each translational or rotational degree of freedom contributes exactly (1/2) kB T to the average energy.",
+   "core": "For a molecule in three-dimensional space, there are three translational degrees of freedom corresponding to motion along the x, y, and z axes. Since there is no preferred direction in space, the average kinetic energy for each component (0.5 m vx², etc.) is exactly 0.5 kB T. Similarly, rotational motion about an axis contributes a term 0.5 Iω². A monatomic gas has 3 such terms, while a diatomic gas adds 2 rotational terms (for axes perpendicular to the bond). The total energy contribution from these 'quadratic' modes is simply the number of degrees of freedom multiplied by 0.5 kB T. This holds true as long as the molecules can be treated as classical particles.",
+   "formula": "\\bar{\\epsilon}_{trans/rot} = \\frac{1}{2} k_B T",
+   "example": "Average energy = (3 + 2) × 0.5 × 1.38 × 10⁻²³ × 400 = 1.38 × 10⁻²⁰ J.\nCheck: 5 * 0.5 * 1.38e-23 * 400 = 1.38e-20 J, confirming the total internal energy per molecule.",
+   "shortcut": "Count 1/2 kB T for every squared velocity or angular velocity term in the energy equation.",
+   "insight": "Rotation along the axis joining the atoms in a diatomic molecule is ignored because its moment of inertia is extremely small, requiring huge energy to excite.",
+   "trap": "Counting 3 rotational degrees for a linear diatomic molecule; it only has 2 active rotational modes.",
+   "ncert": "NCERT Physics XI, 12.5 Law of equipartition of energy",
+   "figure": {
+    "key": "kit/4a1320704133fa8b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s04",
+   "title": "Vibrational Energy: Dual Quadratic Contributions",
+   "gist": "Each vibrational mode contributes kB T to the average energy because it involves both kinetic and potential terms.",
+   "core": "Unlike translation or rotation which involve only one squared variable (velocity or angular velocity), a vibrational mode is modeled as a one-dimensional harmonic oscillator. The total energy for such an oscillator includes a kinetic energy term (0.5 m v²) and a potential energy term (0.5 k y²). According to the Law of Equipartition, each of these two quadratic terms contributes 0.5 kB T. Therefore, every single vibrational frequency or 'mode' adds a total of kB T to the molecule's average energy. These modes typically become significant only at high temperatures where the thermal energy is sufficient to overcome the quantum spacing of vibrational levels.",
+   "formula": "\\bar{\\epsilon}_{vib} = 2 \\times \\frac{1}{2} k_B T = k_B T",
+   "example": "At high temperature, a CO molecule has 3 trans, 2 rot, and 1 vib mode. Total average energy = 3(0.5 kB T) + 2(0.5 kB T) + 1(kB T) = 3.5 kB T. At T = 2000 K, E = 3.5 × 1.38 × 10⁻²³ × 2000 = 9.66 × 10⁻²⁰ J. Check: 3.5 × 2.76 × 10⁻²⁰ = 9.66 × 10⁻²⁰ J.",
+   "shortcut": "Vibrational modes count double (2 × 1/2 kB T) compared to translational or rotational modes.",
+   "insight": "A vibrating molecule acts like a tiny spring; energy sloshes back and forth between motion and stretch, spending equal time in both forms.",
+   "trap": "Forgetting the potential energy term and only counting 1/2 kB T for vibration.",
+   "ncert": "NCERT Physics XI, 12.5 Law of equipartition of energy",
+   "figure": {
+    "key": "kit/1e53d2a057dff80c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s04",
+   "title": "Rigid Rotator: The Moderate Temperature Model",
+   "gist": "At moderate temperatures, diatomic molecules are treated as rigid rotators where vibrational modes are ignored.",
+   "core": "For most diatomic gases like Oxygen (O₂) or Nitrogen (N₂) at room temperature, the atoms are bonded so strongly that they do not significantly vibrate. In this regime, the molecule is modeled as a 'rigid rotator'—two point masses at a fixed distance. This model assumes the molecule has 5 degrees of freedom: 3 translational and 2 rotational. The vibrational energy is 'frozen' because the thermal energy kB T is much smaller than the energy gap between vibrational states. This approximation is crucial for calculating the specific heat capacities (Cp and Cv) of gases. The model only fails when the temperature is high enough to excite these internal oscillations.",
+   "example": "ΔU = Cv ΔT = (1.5 × 8.31) × 10 = 124.65 J for one mole.\nCheck: 1.5 * 8.31 * 10 = 124.65 J, the product is correct for a monatomic gas.",
+   "shortcut": "Use f = 5 for diatomic gases in JEE problems unless 'high temperature' or 'vibrational modes' are mentioned.",
+   "insight": "The term 'rigid' implies the bond length is constant, effectively removing the 0.5 ky² potential energy and the relative kinetic energy terms.",
+   "trap": "Using f = 3 for a diatomic gas by forgetting the rotational contribution.",
+   "ncert": "NCERT Physics XI, 12.5 Law of equipartition of energy",
+   "figure": {
+    "key": "kit/763dfada7616a2be.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s05",
+   "title": "Molar Specific Heat at Constant Volume (Cv)",
+   "gist": "Cv is the rate at which a gas's internal energy increases per mole per unit temperature rise at constant volume.",
+   "core": "The internal energy U of a gas is the sum of the kinetic energies of all its molecules. According to the Kinetic Theory, for one mole of an ideal gas, Cv is defined as the derivative of internal energy with respect to temperature, dU/dT. For a monatomic gas, each molecule has three translational degrees of freedom, giving an average energy of (3/2)kBT per molecule. Therefore, the total internal energy for one mole (NA molecules) is (3/2)RT. Differentiating this with respect to T yields Cv = (3/2)R. This derivation assumes that the volume remains fixed, meaning no external work is performed by the gas. It fails if the gas deviates significantly from ideal behavior at very high pressures.",
+   "formula": "C_v = \\frac{dU}{dT} = \\frac{3}{2}R",
+   "example": "Cv = 20.8 J/(mol·K) gives Cp = 20.8 + 8.31 = 29.11 J/(mol·K).\nCheck: 29.11 - 20.8 = 8.31, which is the value of the ideal gas constant R.",
+   "shortcut": "For any gas with 'f' degrees of freedom, Cv = (f/2)R. Always use this to find internal energy change ΔU = nCvΔT.",
+   "insight": "Since no work is done at constant volume (PdV=0), every bit of heat supplied goes directly into increasing the molecular kinetic energy, raising the temperature.",
+   "trap": "Using Cv to calculate heat when pressure is constant; Cv only equals dU/dT, not the total heat dQ if volume changes.",
+   "ncert": "NCERT Physics XI, 12.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/4258f0a5c9a4015d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pv",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s05",
+   "title": "Mayer's Relation: Cp - Cv = R",
+   "gist": "For any ideal gas, the molar heat capacity at constant pressure exceeds that at constant volume by the universal gas constant R.",
+   "core": "When a gas is heated at constant volume, heat only increases internal energy. However, at constant pressure, the gas expands, doing work PΔV against the surroundings. For one mole of an ideal gas, PV = RT implies PΔV = RΔT. From the First Law of Thermodynamics, dQ = dU + dW. At constant pressure, this becomes Cp dT = Cv dT + R dT, which simplifies to Cp - Cv = R. This relation is a direct consequence of the work done during isobaric expansion. It holds strictly for ideal gases where internal energy depends solely on temperature. It applies regardless of whether the gas is monatomic, diatomic, or polyatomic.",
+   "formula": "C_p - C_v = R",
+   "example": "A gas has Cv = 20.8 J/(mol·K). Using R = 8.31 J/(mol·K), the molar heat capacity at constant pressure is Cp = Cv + R = 20.8 + 8.31 = 29.11 J/(mol·K). \nCheck: Cp > Cv is always true for ideal gases.",
+   "shortcut": "Cp is always larger than Cv. The difference is exactly R ≈ 8.31 J/(mol·K) for one mole.",
+   "insight": "Cp is larger because the gas must 'pay' for the work of expansion while also raising its own temperature by the same amount as in the Cv process.",
+   "trap": "Applying Cp - Cv = R to liquids or solids. It is only valid for ideal gases where PΔV equals RΔT.",
+   "ncert": "NCERT Physics XI, 12.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/8344f75634d7b81a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pv",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s05",
+   "title": "Specific Heats of Monatomic Gases",
+   "gist": "Monatomic gases like He or Ar have three degrees of freedom, leading to specific values for Cv, Cp, and their ratio γ.",
+   "core": "In a monatomic gas, atoms are treated as point masses. They only possess translational motion along the x, y, and z axes, giving them 3 degrees of freedom (f=3). According to the law of equipartition, each degree of freedom contributes (1/2)RT to the molar internal energy. Thus, U = (3/2)RT. This leads to Cv = (3/2)R and, using Mayer's relation, Cp = (5/2)R. The ratio of specific heats, γ = Cp/Cv, is 5/3, which is approximately 1.67. These values are highly consistent with experimental data for noble gases at almost all temperatures because they lack rotational and vibrational structures.",
+   "formula": "\\gamma = \\frac{C_p}{C_v} = \\frac{5}{3} \\approx 1.67",
+   "example": "Helium gas (monatomic) has R = 8.31 J/(mol·K). \nCv = 1.5 × 8.31 = 12.465 J/(mol·K). \nCp = 2.5 × 8.31 = 20.775 J/(mol·K). \nRatio γ = 20.775 / 12.465 = 1.667. \nCheck: γ is dimensionless.",
+   "shortcut": "For monatomic gases: 3, 5, 5/3. (3 for Cv numerator, 5 for Cp numerator, 5/3 for γ).",
+   "insight": "Because the atoms are points, they cannot 'spin' in a way that stores energy, so all heat goes into straight-line speed.",
+   "trap": "Assuming γ changes with temperature for monatomic gases. It stays constant because they have no other modes to activate.",
+   "ncert": "NCERT Physics XI, 12.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/1206f554756dee8c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s05",
+   "title": "Rigid Diatomic Gas: 5 Degrees of Freedom",
+   "gist": "A rigid diatomic molecule has 3 translational and 2 rotational modes, resulting in Cv = (5/2)R and γ = 1.40.",
+   "core": "A diatomic molecule like O₂ or N₂ can be modeled as a rigid 'dumbbell'. It possesses 3 translational degrees of freedom. Additionally, it can rotate about two axes perpendicular to the bond connecting the atoms (rotation about the bond axis has negligible moment of inertia and energy). This gives a total of f = 5 degrees of freedom. Equipartition theory predicts a molar internal energy U = (5/2)RT. Consequently, Cv = (5/2)R and Cp = (7/2)R. The ratio γ = 7/5 = 1.40. This model accurately describes most diatomic gases at room temperature where vibrational motions are not yet active.",
+   "formula": "C_v = \\frac{5}{2}R, \\gamma = 1.40",
+   "example": "For Nitrogen (N₂) at 300 K, R = 8.31 J/(mol·K). \nCv = 2.5 × 8.31 = 20.775 J/(mol·K). \nCp = 3.5 × 8.31 = 29.085 J/(mol·K). \nγ = 29.085 / 20.775 = 1.4. \nCheck: γ = 1.4 matches common air properties.",
+   "shortcut": "At room temperature, treat diatomic gases as rigid: f=5, γ=1.4.",
+   "insight": "The two rotational modes appear because the molecule has a length, allowing it to tumble in space, unlike a single point atom.",
+   "trap": "Counting 3 rotational degrees of freedom for a diatomic molecule. The third (along the bond) is ignored in classical theory.",
+   "ncert": "NCERT Physics XI, 12.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/53151d2d9ecf276f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s05",
+   "title": "Non-Rigid Diatomic: Vibrational Effects",
+   "gist": "At high temperatures, molecules vibrate, adding 2 more energy contributions (kinetic + potential) and increasing heat capacity.",
+   "core": "If a diatomic molecule is not rigid, its atoms can oscillate toward and away from each other. A single vibrational mode consists of both kinetic and potential energy components. By the law of equipartition, each vibrational mode contributes 2 × (1/2)kBT = kBT to the average energy of a molecule. For one mole, this adds RT to the internal energy. For a diatomic gas with one vibrational mode active, the total energy becomes U = (5/2)RT (trans + rot) + RT (vib) = (7/2)RT. This results in Cv = (7/2)R, Cp = (9/2)R, and γ = 9/7 ≈ 1.29. Vibrational modes typically activate only at high temperatures.",
+   "example": "A non-rigid diatomic gas has R = 8.31 J/(mol·K). \nCv = 3.5 × 8.31 = 29.085 J/(mol·K). \nCp = 4.5 × 8.31 = 37.395 J/(mol·K). \nγ = 37.395 / 29.085 = 1.285. \nCheck: Adding modes always decreases the value of γ.",
+   "shortcut": "Vibration adds 'R' to Cv and Cp, not just 'R/2', because it has both kinetic and potential energy.",
+   "insight": "Vibration acts like a hidden sponge that soaks up extra heat energy without raising the translational temperature as quickly.",
+   "trap": "Adding only (1/2)R for a vibrational mode. Remember, vibration involves a pair of energy terms (KE + PE).",
+   "ncert": "NCERT Physics XI, 12.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/c12999d6da071bb2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s05",
+   "title": "Polyatomic Gas Formula with f-Modes",
+   "gist": "Polyatomic molecules have 3 translational, 3 rotational, and 'f' vibrational degrees of freedom, determining their specific heats.",
+   "core": "A general non-linear polyatomic molecule (like H₂O or CH₄) has 3 translational and 3 rotational degrees of freedom. If it has 'f' vibrational modes, each vibrational mode contributes two terms (kinetic and potential) to the energy. The total molar internal energy is U = [3/2 + 3/2 + f] RT = (3 + f)RT. This yields Cv = (3 + f)R and Cp = (4 + f)R. The ratio γ = (4 + f) / (3 + f). For a non-linear molecule with no vibration (f=0), Cv = 3R and γ = 4/3 = 1.33. As the number of atoms increases, 'f' usually increases, making γ closer to 1.",
+   "formula": "\\gamma = \\frac{4+f}{3+f}",
+   "example": "For a triatomic non-linear gas with f = 0, \nCv = 3R = 3 × 8.31 = 24.93 J/(mol·K). \nCp = 4R = 4 × 8.31 = 33.24 J/(mol·K). \nγ = 33.24 / 24.93 = 1.333. \nCheck: 4/3 = 1.33 is the standard γ for non-linear triatomic gases.",
+   "shortcut": "For non-linear polyatomic: Cv = 3R (if f=0). For linear (like CO₂): Cv = 2.5R (if f=0).",
+   "insight": "Complex molecules can store energy in many ways (spinning, bending, stretching), so they need more heat to raise their temperature.",
+   "trap": "Using f=3 for rotational degrees of freedom in linear polyatomic molecules; linear ones only have 2 rotational modes.",
+   "ncert": "NCERT Physics XI, 12.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/0126e9a84eae2990.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "tree",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s05",
+   "title": "Specific Heat Capacity of Solids",
+   "gist": "In solids, atoms act as 3D harmonic oscillators, leading to a molar specific heat of 3R, known as the Dulong-Petit law.",
+   "core": "In a solid, atoms do not move from place to place but vibrate about fixed lattice positions. Each atom is treated as a three-dimensional harmonic oscillator. A 1D oscillator has an average energy of kBT (1/2 kBT for kinetic + 1/2 kBT for potential). Thus, a 3D oscillator has 3kBT energy. For one mole of solid (NA atoms), the total internal energy is U = 3 RT. Since the volume change in solids is negligible during heating, Cp ≈ Cv = dU/dT = 3R. This prediction, C = 3R ≈ 24.9 J/(mol·K), matches many elements at room temperature. It fails for light elements like Carbon (diamond) at room temperature.",
+   "example": "Copper has a molar mass of 63.5 g/mol. Predicted molar heat capacity C = 3 × 8.314 = 24.94 J/(mol·K). Per unit mass: c = 24.94 / 0.0635 ≈ 393 J/(kg·K). Check: matches experimental copper value.",
+   "shortcut": "Dulong-Petit Law: Molar heat capacity of most solids is roughly 3R ≈ 25 J/(mol·K).",
+   "insight": "In a gas, molecules only have kinetic energy. In a solid, the 'spring-like' bonds store an equal amount of potential energy, doubling the heat capacity.",
+   "trap": "Using 3/2 R for solids. That only accounts for kinetic energy; you must include potential energy for oscillators.",
+   "ncert": "NCERT Physics XI, 12.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/b0d39b0b4d18469e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s05",
+   "title": "Temperature Dependence of Specific Heats",
+   "gist": "Experimental specific heats often exceed simple predictions because vibrational modes 'wake up' at higher temperatures.",
+   "core": "Classical kinetic theory predicts specific heats that are independent of temperature. However, experiments show that for many gases (like Cl₂ or ethane), Cv and Cp increase with temperature. This is because vibrational degrees of freedom are 'quantized'. At low temperatures, the thermal energy kBT is insufficient to excite these vibrations, so they remain 'frozen'. As temperature rises, these modes gradually contribute to the energy, increasing the measured heat capacity. This transition explains why the ratio γ is not a perfect constant over wide temperature ranges. The Law of Equipartition is best verified at 'ordinary' temperatures where translational and rotational modes are fully active but vibrations are mostly frozen.",
+   "example": "At 300 K, Hydrogen (H₂) has Cv ≈ 2.5R (rigid). At 2000 K, H₂ has Cv ≈ 3.5R as vibrational modes activate. \nChange in Cv = 3.5R - 2.5R = R ≈ 8.31 J/(mol·K). \nCheck: Higher T leads to higher Cv.",
+   "shortcut": "If experimental Cv > theoretical Cv, it's usually because vibrational modes are active.",
+   "insight": "Think of vibrational modes as 'expensive' energy levels; you need a high enough temperature 'budget' to start filling them.",
+   "trap": "Assuming all degrees of freedom are always active. In reality, they 'turn on' one by one as temperature increases.",
+   "ncert": "NCERT Physics XI, 12.6 Specific heat capacity",
+   "figure": {
+    "key": "kit/5413a565955c3287.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s06",
+   "title": "Mean Free Path (l): Distance Between Collisions",
+   "gist": "The average distance a gas molecule travels between two consecutive collisions is called the mean free path.",
+   "core": "In a gas, molecules move at speeds comparable to sound, yet diffusion is slow because they undergo frequent collisions. Due to their finite size, molecules do not move in straight lines for long; they follow a zig-zag path, constantly getting deflected. The mean free path (l) represents the statistical average of all such straight segments between hits. It is a microscopic length scale that determines macroscopic transport properties like viscosity and thermal conductivity. In high vacuum conditions where the number of molecules is extremely low, this path can become as large as the container itself. The concept assumes molecules are hard spheres of diameter d.",
+   "formula": "l = \\frac{1}{\\sqrt{2} n \\pi d^2}",
+   "example": "In a gas, if a molecule travels segments of 200 nm, 150 nm, and 250 nm between three successive hits, the mean free path l is the average: (200 + 150 + 250) / 3 = 200 nm. Check: Unit is meters (nm).",
+   "shortcut": "Think of l as the 'clearing distance'. If the gas is denser (higher n) or molecules are bigger (larger d), l must decrease.",
+   "insight": "Even though individual speeds are high (~500 m/s), the net displacement is slow because the molecule is constantly 'pushed' back and forth by collisions.",
+   "trap": "Confusing mean free path with the average inter-atomic distance; l is typically much larger (about 100-1000 times) than the distance between neighbors.",
+   "ncert": "NCERT Physics XI, 12.7 Mean free path",
+   "figure": {
+    "key": "kit/9b0c0dd0c986a657.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s06",
+   "title": "Collision Volume Swept by a Molecule",
+   "gist": "A moving molecule of diameter d effectively sweeps a cylinder of radius d and volume πd²<v>Δt to find collision partners.",
+   "core": "Consider a molecule moving with an average speed <v>. It will collide with any other molecule if the distance between their centers becomes less than or equal to d (the diameter). Thus, as it moves, we can imagine it carries an imaginary 'collision disc' of area πd². In a time interval Δt, it covers a distance <v>Δt, effectively carving out a cylindrical volume of πd²<v>Δt. Any molecule whose center lies within this specific volume will be struck. This geometric approach allows us to count the number of expected impacts by multiplying this volume by the number density. The model assumes the target molecules are points and the projectile has an effective radius d.",
+   "formula": "V_{swept} = \\pi d^2 \\langle v \\rangle \\Delta t",
+   "example": "In a gas, if a molecule travels segments of 200 nm, 150 nm, and 250 nm between three successive hits, the mean free path is (200 + 150 + 250)/3 = 200 nm = 2 × 10⁻⁷ m. Check: converted to SI, the unit is metres.",
+   "shortcut": "The effective collision cross-section is πd², not π(d/2)², because the centers only need to be within distance d.",
+   "insight": "It is like a car of width W driving down a road; it hits anything whose center is within W/2 of the car's path on either side.",
+   "trap": "Using the radius (d/2) in the area formula instead of the diameter d; the collision distance is the sum of two radii.",
+   "ncert": "NCERT Physics XI, 12.7 Mean free path",
+   "figure": {
+    "key": "kit/c5122065f5963571.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "gasbox",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s06",
+   "title": "Collision Rate in a Dilute Gas",
+   "gist": "The number of collisions per unit time for a single molecule is nπd²<v>, where n is the molecular number density.",
+   "core": "The collision rate is the frequency at which a single molecule hits others. If the number of molecules per unit volume is n, then the number of collisions in time Δt is simply the number of molecules present in the swept volume, which is n × (πd²<v>Δt). Dividing this by Δt gives the rate. The time interval between two hits, called the mean collision time τ, is the reciprocal of this rate. This derivation initially assumes that only one molecule moves while others are stationary. In reality, the collision rate depends on the relative velocity of the molecules, requiring a correction factor for a more accurate description. The rate increases linearly with density and speed.",
+   "formula": "Rate = n \\pi d^2 \\langle v \\rangle",
+   "example": "For air at STP, n = 2.7 × 10²⁵ m⁻³, d = 2 × 10⁻¹⁰ m, and <v> = 485 m/s. Collision rate = (2.7 × 10²⁵) × π × (2 × 10⁻¹⁰)² × 485 ≈ 1.65 × 10⁹ collisions/s. Check: Unit is s⁻¹.",
+   "shortcut": "Collision rate is 1/τ. If you double the pressure (and thus n), the molecule hits others twice as often.",
+   "insight": "The rate tells us how 'crowded' the journey is; higher speeds or higher density lead to a higher frequency of path deflections.",
+   "trap": "Confusing the collision rate with the mean free path: the rate is nπd²<v> (per second), while the mean collision time is its reciprocal, and the distance between collisions is <v> times that time.",
+   "ncert": "NCERT Physics XI, 12.7 Mean free path",
+   "figure": {
+    "key": "kit/13cded3a4f58a749.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s06",
+   "title": "Accurate Formula for Mean Free Path",
+   "gist": "The precise mean free path formula l = 1 / (√2 n π d²) accounts for the relative motion of all molecules in the gas.",
+   "core": "The simple derivation l = 1 / (nπd²) assumes that target molecules are frozen in space. In a real gas, all molecules move simultaneously with a distribution of velocities. The collision frequency actually depends on the average relative velocity <vᵣₑₗ>. For a Maxwellian velocity distribution, the average relative speed is √2 times the average speed of a single molecule. When this √2 factor is included in the collision rate, it appears in the denominator of the mean free path formula. This result is rigorous for ideal gases where molecules are treated as hard spheres. The formula fails at very high pressures where the finite volume of molecules themselves (excluded volume) becomes a significant fraction of the total volume.",
+   "formula": "l = \\frac{1}{\\sqrt{2} n \\pi d^2}",
+   "example": "Given n = 2 × 10²⁵ m⁻³ and d = 3 × 10⁻¹⁰ m. l = 1 / (1.414 × 2 × 10²⁵ × 3.14 × (3 × 10⁻¹⁰)²) = 1 / (1.414 × 2 × 10²⁵ × 3.14 × 9 × 10⁻²⁰) = 1 / 8 × 10⁶ ≈ 1.25 × 10⁻⁷ m. Check: Unit is m.",
+   "shortcut": "The √2 factor accounts for the fact that targets are moving too, making collisions more frequent than if they were still.",
+   "insight": "If you are running through a crowd, you hit more people if they are also running around randomly than if they are standing still.",
+   "trap": "Forgetting the √2 in the denominator; without it, you overestimate the distance a molecule can travel before a hit.",
+   "ncert": "NCERT Physics XI, 12.7 Mean free path",
+   "figure": {
+    "key": "kit/96b78683fc4976b1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-kt-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-kinetic-theory",
+   "subtopic_id": "jee-phy-11-kinetic-theory-s06",
+   "title": "Parametric Dependence of Mean Free Path",
+   "gist": "Mean free path is inversely proportional to number density (n) and the square of the molecular diameter (d²).",
+   "core": "The mean free path l is sensitive to both the environment and the molecule's nature. Since n = P/kT from the ideal gas law, l is directly proportional to temperature T and inversely proportional to pressure P. Doubling the pressure at constant temperature halves the mean free path because the molecules are packed tighter. Furthermore, l depends on 1/d², meaning even a small increase in molecular size significantly reduces the distance between collisions. This relationship is crucial in vacuum technology; by reducing n, we can make l very large. At extremely low densities, the mean free path is limited by the walls of the container rather than molecular collisions.",
+   "formula": "l \\propto \\frac{1}{n d^2} \\propto \\frac{T}{P d^2}",
+   "example": "At STP, l ≈ 2.9 × 10⁻⁷ m. If the pressure is reduced to 10⁻³ atm at constant T, the new density n' = n/1000. Thus, the new mean free path l' = l × 1000 = 2.9 × 10⁻⁴ m. Check: l increases as pressure P decreases.",
+   "shortcut": "l is proportional to T/P. Hotter, low-pressure gases have the longest mean free paths.",
+   "insight": "A 'fat' molecule (large d) in a 'crowded' room (high n) has no room to move, so its free path is very short.",
+   "trap": "Thinking l is inversely proportional to d; it is actually d² because it depends on the cross-sectional area, not just the width.",
+   "ncert": "NCERT Physics XI, 12.7 Mean free path",
+   "figure": {
+    "key": "kit/ec82e0e763315f19.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-kt-v3-001": {
+   "family": "gasbox"
+  },
+  "wc-phy11-kt-v3-002": {
+   "family": "compare",
+   "cols": [
+    "Gas 1 (M₁)",
+    "Gas 2 (M₂ = 2M₁)"
+   ],
+   "rows": [
+    [
+     "Diffusion Rate = 1.414v",
+     "Diffusion Rate = v"
+    ],
+    [
+     "Mass = M₁",
+     "Mass = 2M₁"
+    ],
+    [
+     "v ∝ 1/√M",
+     "v ∝ 1/√2M"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-003": {
+   "family": "lami",
+   "forces": [
+    {
+     "label": "F_att (4 Å)",
+     "angle": 0,
+     "mag": 10
+    },
+    {
+     "label": "F_rep (2 Å)",
+     "angle": 180,
+     "mag": 100
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-004": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Carbonato_rameico.JPG",
+   "title": "Carbonato_rameico.JPG"
+  },
+  "wc-phy11-kt-v3-005": {
+   "family": "tree",
+   "root": "12g Carbon",
+   "children": [
+    {
+     "label": "+16g Oxygen",
+     "children": [
+      "CO (1:1 ratio)"
+     ]
+    },
+    {
+     "label": "+32g Oxygen",
+     "children": [
+      "CO₂ (1:2 ratio)"
+     ]
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-006": {
+   "family": "compare",
+   "cols": [
+    "Reactants",
+    "Product"
+   ],
+   "rows": [
+    [
+     "10 L H₂ + 10 L Cl₂",
+     "20 L HCl"
+    ],
+    [
+     "Ratio: 1 : 1",
+     "Ratio: 2"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-007": {
+   "family": "compare",
+   "cols": [
+    "Gas Cylinder",
+    "Volume (L)",
+    "Molecules (N)"
+   ],
+   "rows": [
+    [
+     "Oxygen (O₂)",
+     "22.4",
+     "6.022e23"
+    ],
+    [
+     "Helium (He)",
+     "22.4",
+     "6.022e23"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-008": {
+   "family": "gasbox",
+   "note": "λ ≈ 1870 Å"
+  },
+  "wc-phy11-kt-v3-009": {
+   "family": "graph",
+   "x": {
+    "label": "r (Å)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "F(r)",
+    "min": -5,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "(1/x**7 - 0.5/x**4)*10",
+     "label": "Interatomic Force"
+    }
+   ],
+   "notes": [
+    {
+     "x": 1.5,
+     "y": 0.1,
+     "text": "r₀ (Equilibrium)"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-010": {
+   "family": "tree",
+   "root": "Paramanu (Atom)",
+   "children": [
+    {
+     "label": "Dvyanuka (H₂)",
+     "children": [
+      "2 Paramanu"
+     ]
+    },
+    {
+     "label": "Tryanuka (O₃)",
+     "children": [
+      "3 Paramanu"
+     ]
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-011": {
+   "family": "compare",
+   "cols": [
+    "Compound",
+    "Mass H",
+    "Mass O",
+    "O Ratio"
+   ],
+   "rows": [
+    [
+     "Water (H₂O)",
+     "2 g",
+     "16 g",
+     "1 (Base)"
+    ],
+    [
+     "Peroxide (H₂O₂)",
+     "2 g",
+     "32 g",
+     "2 (Multiple)"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-012": {
+   "family": "compare",
+   "cols": [
+    "Parameter",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Atomic Diameter (d)",
+     "2 Å"
+    ],
+    [
+     "Mean Free Path (λ)",
+     "2000 Å"
+    ],
+    [
+     "Ratio λ/d",
+     "1000"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-013": {
+   "family": "pv",
+   "states": [
+    {
+     "label": "A",
+     "V": 4,
+     "P": 1
+    },
+    {
+     "label": "B",
+     "V": 1,
+     "P": 4
+    }
+   ],
+   "processes": [
+    "isothermal"
+   ],
+   "gamma": 1.4
+  },
+  "wc-phy11-kt-v3-014": {
+   "family": "gasbox",
+   "note": "PV = μRT"
+  },
+  "wc-phy11-kt-v3-015": {
+   "family": "flow",
+   "steps": [
+    "Boltzmann Constant",
+    "Check: Dimensionless count"
+   ]
+  },
+  "wc-phy11-kt-v3-016": {
+   "family": "tree",
+   "root": "1 Mole of Gas (STP)",
+   "children": [
+    {
+     "label": "Volume",
+     "children": [
+      "22.4 Liters"
+     ]
+    },
+    {
+     "label": "Quantity",
+     "children": [
+      "6.022 × 10²³ molecules"
+     ]
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-017": {
+   "family": "flow",
+   "steps": [
+    "Molecular Form of Gas Law",
+    "PV = N kB T",
+    "Check: Pa = N/m²"
+   ]
+  },
+  "wc-phy11-kt-v3-018": {
+   "family": "graph",
+   "x": {
+    "label": "n (density)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "P (pressure)",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "P ∝ n (const T)"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Pressure-Mass Density Relation",
+    "relation assumes ideal behavior",
+    "Check: Pa (N/m²)"
+   ]
+  },
+  "wc-phy11-kt-v3-020": {
+   "family": "flow",
+   "steps": [
+    "Ideal Gas Definition and Real",
+    "Check: Dimensionless ratio"
+   ]
+  },
+  "wc-phy11-kt-v3-021": {
+   "family": "graph",
+   "x": {
+    "label": "V",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "P",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "2/x",
+     "label": "PV=k"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-022": {
+   "family": "pv",
+   "states": [
+    {
+     "label": "A",
+     "V": 3,
+     "P": 1
+    },
+    {
+     "label": "B",
+     "V": 4,
+     "P": 1
+    }
+   ],
+   "processes": [
+    "isobaric"
+   ]
+  },
+  "wc-phy11-kt-v3-023": {
+   "family": "gasbox",
+   "molecules": 10,
+   "vectors": [
+    {
+     "mag": 4.93,
+     "deg": 0,
+     "label": "P_{H2}"
+    },
+    {
+     "mag": 7.39,
+     "deg": 0,
+     "label": "P_{N2}"
+    }
+   ],
+   "note": "P_{total} = 12.32 atm"
+  },
+  "wc-phy11-kt-v3-024": {
+   "family": "gasbox",
+   "molecules": 15,
+   "vectors": [
+    {
+     "mag": 3,
+     "deg": 0,
+     "label": "P_{Ne}"
+    },
+    {
+     "mag": 2,
+     "deg": 0,
+     "label": "P_{O2}"
+    }
+   ],
+   "note": "P_{total} = 5 atm"
+  },
+  "wc-phy11-kt-v3-025": {
+   "family": "compare",
+   "cols": [
+    "1 mole at STP",
+    "2 moles (44.8 L)"
+   ],
+   "rows": [
+    [
+     "6.02 × 10²³ molecules",
+     "1.204 × 10²⁴ molecules"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-026": {
+   "family": "gasbox",
+   "note": "Sep/Size = 10:1"
+  },
+  "wc-phy11-kt-v3-027": {
+   "family": "collision",
+   "before": [
+    {
+     "label": "m",
+     "v": "v_x",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "after": [
+    {
+     "label": "m",
+     "v": "-v_x",
+     "dir": "left",
+     "size": 1
+    }
+   ],
+   "stuck": false
+  },
+  "wc-phy11-kt-v3-028": {
+   "family": "flow",
+   "steps": [
+    "Δp = -2mvₓ",
+    "Δ pₓ = -2mvₓ",
+    "Check: Δp/m = -2vₓ = -1000 m/s"
+   ]
+  },
+  "wc-phy11-kt-v3-029": {
+   "family": "pair",
+   "kind": "push",
+   "a": "Molecule",
+   "b": "Wall",
+   "label_a": "F_wm",
+   "label_b": "F_mw",
+   "note": "F_avg = 3 N"
+  },
+  "wc-phy11-kt-v3-030": {
+   "family": "gasbox",
+   "molecules": [
+    {
+     "v": [
+      500,
+      0
+     ],
+     "pos": [
+      0.1,
+      0.5
+     ]
+    },
+    {
+     "v": [
+      500,
+      0
+     ],
+     "pos": [
+      0.2,
+      0.5
+     ]
+    },
+    {
+     "v": [
+      500,
+      0
+     ],
+     "pos": [
+      0.3,
+      0.5
+     ]
+    }
+   ],
+   "note": "V = A v_x Δt"
+  },
+  "wc-phy11-kt-v3-031": {
+   "family": "gasbox",
+   "molecules": [
+    {
+     "v": [
+      400,
+      300
+     ],
+     "pos": [
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "v": [
+      -500,
+      100
+     ],
+     "pos": [
+      0.8,
+      0.4
+     ]
+    },
+    {
+     "v": [
+      200,
+      -450
+     ],
+     "pos": [
+      0.5,
+      0.7
+     ]
+    }
+   ],
+   "note": "P = 1/3 n m <v²>"
+  },
+  "wc-phy11-kt-v3-032": {
+   "family": "lami",
+   "forces": [
+    {
+     "label": "<v_x²>",
+     "angle": 0,
+     "mag": 100000
+    },
+    {
+     "label": "<v_y²>",
+     "angle": 90,
+     "mag": 100000
+    },
+    {
+     "label": "<v_z²>",
+     "angle": 210,
+     "mag": 100000
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-033": {
+   "family": "flow",
+   "steps": [
+    "Root Mean Square Speed: vᵣₘₛ = √",
+    "vᵣₘₛ = √(3P/ρ) = √(⟨ v² ⟩)",
+    "definition is used",
+    "Check: This is approximately 500 m/s"
+   ]
+  },
+  "wc-phy11-kt-v3-034": {
+   "family": "gasbox",
+   "note": "E = Σ K.E. = 6200 J"
+  },
+  "wc-phy11-kt-v3-035": {
+   "family": "gasbox",
+   "molecules": 12,
+   "vectors": [
+    {
+     "mag": 100000.0,
+     "deg": 0,
+     "label": "P"
+    }
+   ],
+   "note": "E_k = 3 \\times 10^5 J, V = 2 m^3"
+  },
+  "wc-phy11-kt-v3-036": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 500
+   },
+   "y": {
+    "label": "KE (J)",
+    "min": 0,
+    "max": 1.5e-20
+   },
+   "curves": [
+    {
+     "fn": "1.5 * 1.38e-23 * x",
+     "label": "KE = 1.5 k_B T"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-037": {
+   "family": "compare",
+   "cols": [
+    "Molecule",
+    "Mass (u)",
+    "Avg KE (3/2 kT)",
+    "v_rms"
+   ],
+   "rows": [
+    [
+     "Helium (He)",
+     "4",
+     "E",
+     "Fast (3.16x)"
+    ],
+    [
+     "Argon (Ar)",
+     "40",
+     "E",
+     "Slow (1x)"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-038": {
+   "family": "gasbox",
+   "molecules": [
+    {
+     "v": 493,
+     "label": "v_rms"
+    }
+   ],
+   "note": "Velocity Distribution and Random Collisions",
+   "seed": 55
+  },
+  "wc-phy11-kt-v3-039": {
+   "family": "gasbox",
+   "points": [
+    {
+     "x": 0.5,
+     "y": 0.9,
+     "label": "P_top = 1.01e5 Pa"
+    },
+    {
+     "x": 0.9,
+     "y": 0.5,
+     "label": "P_side = 1.01e5 Pa"
+    },
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "label": "P_bottom = 1.01e5 Pa"
+    }
+   ],
+   "note": "Isotropic Pressure"
+  },
+  "wc-phy11-kt-v3-040": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 400
+   },
+   "y": {
+    "label": "v_rms (m/s)",
+    "min": 0,
+    "max": 1600
+   },
+   "curves": [
+    {
+     "fn": "sqrt(3*8.31*x/0.004)",
+     "label": "He"
+    }
+   ],
+   "points": [
+    {
+     "x": 300,
+     "y": 1367,
+     "label": "1367 m/s"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-041": {
+   "family": "flow",
+   "steps": [
+    "Absolute Zero: The Limit of Motion",
+    "limit is used to define the Kelvin scale",
+    "Check: T is proportional to E"
+   ]
+  },
+  "wc-phy11-kt-v3-042": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 400
+   },
+   "y": {
+    "label": "E (J)",
+    "min": 0,
+    "max": 1e-20
+   },
+   "curves": [
+    {
+     "fn": "1.5*1.38e-23*x",
+     "label": "E = 1.5kT"
+    }
+   ],
+   "points": [
+    {
+     "x": 300,
+     "y": 6.21e-21,
+     "label": "27°C"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-043": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 1,
+     "label": "v_x",
+     "components": false
+    }
+   ],
+   "label": "f=1 (Linear Wire)"
+  },
+  "wc-phy11-kt-v3-044": {
+   "family": "lami",
+   "forces": [
+    {
+     "label": "v_x",
+     "angle": 0
+    },
+    {
+     "label": "v_y",
+     "angle": 90
+    },
+    {
+     "label": "v_z",
+     "angle": 225
+    }
+   ],
+   "note": "3 Degrees of Freedom"
+  },
+  "wc-phy11-kt-v3-045": {
+   "family": "flow",
+   "steps": [
+    "Rotational Degrees: Monatomic vs.",
+    "εᵣ = 1/2I₁ω₁² + 1/2I₂ω₂²",
+    "These contribute ½Iω₁² and ½Iω₂² to the",
+    "Check: 5/2 * 1.38e-23 * 300 = 1.035e-20"
+   ]
+  },
+  "wc-phy11-kt-v3-046": {
+   "family": "compare",
+   "cols": [
+    "Helium (Mono)",
+    "Nitrogen (Dia)"
+   ],
+   "rows": [
+    [
+     "3 translational",
+     "3 translational"
+    ],
+    [
+     "0 rotational",
+     "2 rotational"
+    ],
+    [
+     "⟨ε_tr⟩ = 1.5 k_B T",
+     "⟨ε_tr⟩ = 1.5 k_B T"
+    ],
+    [
+     "6.21e-21 J",
+     "6.21e-21 J"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-047": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 500
+   },
+   "y": {
+    "label": "E_total (J)",
+    "min": 0,
+    "max": 2e-20
+   },
+   "curves": [
+    {
+     "fn": "2.5*1.38e-23*x",
+     "label": "E = 2.5kBT"
+    }
+   ],
+   "points": [
+    {
+     "x": 400,
+     "y": 1.38e-20,
+     "label": "400 K"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-048": {
+   "family": "graph",
+   "x": {
+    "label": "y (displacement)",
+    "min": -2,
+    "max": 2
+   },
+   "y": {
+    "label": "Energy",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "PE = 1/2 ky^2"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-049": {
+   "family": "compare",
+   "cols": [
+    "Monatomic",
+    "Rigid Diatomic"
+   ],
+   "rows": [
+    [
+     "f_trans = 3",
+     "f_trans = 3"
+    ],
+    [
+     "f_rot = 0",
+     "f_rot = 2"
+    ],
+    [
+     "f_vib = 0",
+     "f_vib = 0"
+    ],
+    [
+     "C_v = 1.5R",
+     "C_v = 2.5R"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-050": {
+   "family": "pv",
+   "states": [
+    {
+     "label": "V₁",
+     "V": 1,
+     "P": 4
+    },
+    {
+     "label": "V₁",
+     "V": 1,
+     "P": 6
+    }
+   ],
+   "processes": [
+    "isochoric"
+   ],
+   "gamma": 1.67
+  },
+  "wc-phy11-kt-v3-051": {
+   "family": "pv",
+   "states": [
+    {
+     "label": "1",
+     "V": 1,
+     "P": 2
+    },
+    {
+     "label": "2",
+     "V": 2,
+     "P": 2
+    }
+   ],
+   "processes": [
+    "isobaric"
+   ],
+   "gamma": 1.4
+  },
+  "wc-phy11-kt-v3-052": {
+   "family": "compare",
+   "cols": [
+    "Quantity",
+    "Expression",
+    "Value (J/mol·K)"
+   ],
+   "rows": [
+    [
+     "Cᵥ",
+     "1.5 R",
+     "12.465"
+    ],
+    [
+     "Cₚ",
+     "2.5 R",
+     "20.775"
+    ],
+    [
+     "γ",
+     "Cₚ/Cᵥ",
+     "1.667"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-053": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 1000
+   },
+   "y": {
+    "label": "Cᵥ / R",
+    "min": 0,
+    "max": 4
+   },
+   "curves": [
+    {
+     "fn": "2.5",
+     "label": "Rigid: 2.5R",
+     "from": 100,
+     "to": 600
+    }
+   ],
+   "points": [
+    {
+     "x": 300,
+     "y": 2.5,
+     "label": "N₂ (300K)"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-054": {
+   "family": "compare",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Cv",
+     "29.085"
+    ],
+    [
+     "Cp",
+     "37.395"
+    ],
+    [
+     "gamma",
+     "1.285"
+    ]
+   ]
+  },
+  "wc-phy11-kt-v3-055": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Methane-3D-balls.png",
+   "title": "Methane-3D-balls.png"
+  },
+  "wc-phy11-kt-v3-056": {
+   "family": "graph",
+   "x": {
+    "label": "T (K)",
+    "min": 0,
+    "max": 1000
+   },
+   "y": {
+    "label": "C (J/mol·K)",
+    "min": 0,
+    "max": 30
+   },
+   "curves": [
+    {
+     "fn": "24.94",
+     "label": "3R (Dulong-Petit)"
+    }
+   ],
+   "points": [
+    {
+     "x": 300,
+     "y": 24.94,
+     "label": "Copper"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-057": {
+   "family": "flow",
+   "steps": [
+    "Temperature Dependence of Specific",
+    "Check: Higher T leads to higher Cv"
+   ]
+  },
+  "wc-phy11-kt-v3-058": {
+   "family": "flow",
+   "steps": [
+    "Path 1: 200 nm",
+    "Path 2: 150 nm",
+    "Path 3: 250 nm",
+    "l = Σλ / 3 = 200 nm"
+   ]
+  },
+  "wc-phy11-kt-v3-059": {
+   "family": "gasbox",
+   "molecules": [
+    {
+     "v": [
+      485,
+      0
+     ],
+     "pos": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "collision": {
+    "wall": "right",
+    "dv": "2mv"
+   },
+   "note": "Mean path = 200 nm"
+  },
+  "wc-phy11-kt-v3-060": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 1e-08
+   },
+   "y": {
+    "label": "Collisions",
+    "min": 0,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "1.65e9*x",
+     "label": "1.65e9 s^-1"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-061": {
+   "family": "graph",
+   "x": {
+    "label": "n (m⁻³)",
+    "min": 1,
+    "max": 10
+   },
+   "y": {
+    "label": "l (m)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10/x",
+     "label": "l ∝ 1/n"
+    }
+   ]
+  },
+  "wc-phy11-kt-v3-062": {
+   "family": "graph",
+   "x": {
+    "label": "P (atm)",
+    "min": 0.001,
+    "max": 1
+   },
+   "y": {
+    "label": "l (m)",
+    "min": 0,
+    "max": 0.0003
+   },
+   "curves": [
+    {
+     "fn": "0.00000029/x",
+     "label": "l vs 1/P"
+    }
+   ]
+  }
+ },
+ "regeom": {
+  "replaced": [],
+  "unresolved": {
+   "wc-phy11-kt-v3-015": [
+    "judge: The formula at bottom has a typo: kB = PV/NT instead of kB = PV/(NT)."
+   ]
+  },
+  "stopped": "Spend cap reached: $0.0015 spent of the $0.02 chapter cap"
+ },
+ "geom_fallback": {
+  "concept": [],
+  "no_figure": []
+ }
+}

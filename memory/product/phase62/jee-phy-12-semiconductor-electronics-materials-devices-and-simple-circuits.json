@@ -1,0 +1,3517 @@
+{
+ "plan": {
+  "s01": [
+   "Vacuum tubes: Controlled electron flow in vacuum using heated cathode, anode, and grids (valves).",
+   "Vacuum tube drawbacks: Bulky, high power consumption, high operating voltage (~100V), low reliability/life.",
+   "Semiconductor advantages: Small, low power, low voltage operation, high reliability, no external heating.",
+   "Classification by conductivity: Metals ($10^2$–$10^8$ S/m), Semiconductors ($10^5$–$10^{-6}$ S/m), Insulators ($10^{-11}$–$10^{-19}$ S/m).",
+   "Elemental semiconductors: Silicon (Si) and Germanium (Ge) from group IV of periodic table.",
+   "Compound semiconductors: Inorganic (GaAs, CdS, InP), Organic (anthracene), and Organic Polymers (polyaniline).",
+   "Energy Band formation: Overlapping outer orbits in solids create continuous energy level variations.",
+   "Valence Band (VB): The energy band containing valence electrons; fully occupied at $T=0$ K.",
+   "Conduction Band (CB): The energy band above valence band where electrons move freely for conduction.",
+   "Energy Gap ($E_g$): The forbidden energy range between the top of VB and bottom of CB.",
+   "Metal bands: Conduction and valence bands overlap or conduction band is partially filled.",
+   "Insulator bands: Large energy gap ($E_g > 3$ eV); VB filled, CB empty.",
+   "Semiconductor bands: Small energy gap ($E_g < 3$ eV); electrons can jump via thermal excitation.",
+   "Carbon (Diamond) vs Si/Ge: C is insulator because its $E_g$ is very large (~5.4 eV).",
+   "Silicon vs Germanium $E_g$: Si ($E_g \\approx 1.1$ eV) and Ge ($E_g \\approx 0.7$ eV) at room temperature.",
+   "Temperature effect: At 0 K, semiconductors behave as perfect insulators (empty conduction band).",
+   "Modern shift: Cathode Ray Tubes (CRT) are replaced by Liquid Crystal Displays (LCD) using semiconductors."
+  ],
+  "s02": [
+   "Lattice structure: Si and Ge form diamond-like crystals where each atom has 4 nearest neighbors.",
+   "Covalent bonding: Each atom shares its 4 valence electrons with neighbors, forming stable valence bonds.",
+   "Thermal generation: Thermal energy at $T > 0$ K breaks bonds, creating free electrons and vacancies.",
+   "Hole concept: A vacancy in a bond with effective charge $+q$; behaves as positive carrier.",
+   "Intrinsic carrier concentration: In pure semiconductors, electron density ($n_e$) equals hole density ($n_h$); $n_e=n_h=n_i$.",
+   "Hole motion: A bound electron jumps to a nearby vacancy, effectively moving the hole.",
+   "Total current ($I$): Sum of independent electron current ($I_e$) and hole current ($I_h$); $I = I_e + I_h$.",
+   "Dynamic Equilibrium: The rate of thermal generation equals the rate of electron-hole recombination."
+  ],
+  "s03": [
+   "Doping: Deliberate addition of impurities to increase conductivity by several orders of magnitude.",
+   "Dopant criteria: Impurity atom size must be nearly equal to Si/Ge to prevent lattice distortion.",
+   "Pentavalent dopants (n-type): Arsenic (As), Antimony (Sb), Phosphorus (P) provide one extra electron.",
+   "Donor atom: Pentavalent impurity that 'donates' a free electron to the conduction band.",
+   "n-type Majority carriers: Electrons ($n_e \\approx N_d$); holes are minority carriers generated thermally.",
+   "n-type energy level: Donor energy level $E_d$ lies just below the conduction band bottom.",
+   "n-type ionization energy: Small energy (~0.01 eV for Ge, 0.05 eV for Si) to free donor electron.",
+   "Trivalent dopants (p-type): Indium (In), Boron (B), Aluminum (Al) create a vacancy (hole).",
+   "Acceptor atom: Trivalent impurity that 'accepts' an electron, becoming a fixed negative ion.",
+   "p-type Majority carriers: Holes ($n_h \\approx N_a$); electrons are thermally generated minority carriers.",
+   "p-type energy level: Acceptor energy level $E_a$ lies just above the valence band top.",
+   "Mass Action Law: In equilibrium, $n_e n_h = n_i^2$ for both intrinsic and extrinsic semiconductors.",
+   "Charge Neutrality: Doped semiconductors are electrically neutral ($n_e + N_a^- = n_h + N_d^+$).",
+   "Minority carrier suppression: Increased majority carriers increase recombination rate, drastically reducing minority carrier density.",
+   "Conductivity formula: $\\sigma = e(n_e \\mu_e + n_h \\mu_h)$, where $\\mu$ is carrier mobility.",
+   "Temperature dependence: Majority carrier concentration is nearly constant over a wide range of $T$.",
+   "n-type vs p-type schematic: Fixed positive ions for n-type; fixed negative ions for p-type.",
+   "Intrinsic vs Extrinsic current: Extrinsic current is dominated by impurity-contributed carriers, not thermal generation.",
+   "Doping concentration: Typically a few parts per million (ppm) is sufficient for huge conductivity gains.",
+   "Mobility difference: In Si, electron mobility $\\mu_e$ is higher than hole mobility $\\mu_h$.",
+   "Energy gap vs temperature: Band gap slightly decreases as temperature increases.",
+   "Carrier concentration limit: At very high $T$, extrinsic semiconductors become intrinsic as $n_i$ dominates."
+  ],
+  "s04": [
+   "p-n Junction formation: Created by doping one side of a crystal p-type and other n-type.",
+   "Diffusion: Charge carriers move across the junction due to concentration gradients ($p \\to n$ holes, $n \\to p$ electrons).",
+   "Diffusion current ($I_{diff}$): Initial current flow directed from p-side to n-side.",
+   "Depletion region: Layer near junction devoid of mobile carriers, containing only fixed immobile ions.",
+   "Space Charge: Positive ion layer on n-side and negative ion layer on p-side of junction.",
+   "Internal Electric Field ($E$): Directed from n-side to p-side, opposing the diffusion of majority carriers.",
+   "Drift: Electric field sweeps minority carriers across the junction ($p \\to n$ electrons, $n \\to p$ holes).",
+   "Drift current ($I_{drift}$): Current flow directed from n-side to p-side, opposite to diffusion current.",
+   "Junction Equilibrium: Occurs when magnitude of $I_{diff} = I_{drift}$, resulting in zero net current.",
+   "Barrier Potential ($V_0$): The potential difference across the depletion layer that halts further diffusion.",
+   "Barrier Height: Energy barrier $eV_0$ that majority carriers must overcome to cross the junction.",
+   "Depletion Width ($W$): Physical thickness of the space charge region; typically $10^{-6}$ m (micrometer).",
+   "$V_0$ values: Barrier is approximately 0.7 V for Silicon and 0.3 V for Germanium.",
+   "Electric Potential profile: Potential increases from p-side to n-side across the depletion region.",
+   "Charge Density profile: Negative on p-side depletion, positive on n-side depletion, zero elsewhere.",
+   "Doping and $W$: Heavier doping leads to a narrower depletion width ($W \\propto 1/\\sqrt{N}$).",
+   "Minority carrier drift direction: Holes from n-side and electrons from p-side are 'pushed' by $E$.",
+   "Barrier vs Carrier Energy: Only carriers with kinetic energy $> eV_0$ can diffuse across.",
+   "Contact Potential: $V_0$ cannot be measured by a simple voltmeter as it requires carrier equilibrium.",
+   "Effect of junction on resistance: Depletion region has high resistance due to lack of mobile carriers.",
+   "Junction Capacitance: Depletion layer acts like a dielectric between two charged plates (junction capacitance).",
+   "Internal Field Strength: Strong field even for small $V_0$ ($E = V_0/W \\approx 0.7/10^{-6} = 7 \\times 10^5$ V/m)."
+  ],
+  "s05": [
+   "Semiconductor Diode: A p-n junction with metallic contacts; allows unidirectional current flow.",
+   "Diode Symbol: Triangle (p-side) points in conventional forward current direction toward bar (n-side).",
+   "Forward Bias (FB): Positive terminal to p-side, negative to n-side ($V$ opposes $V_0$).",
+   "FB effect: Depletion width decreases and effective barrier height reduces to $(V_0 - V)$.",
+   "Minority Carrier Injection: Electrons from n-side cross to p-side and holes from p-side to n-side.",
+   "FB Current: Diffusion current increases exponentially with applied voltage; typically in milliamperes (mA).",
+   "Knee Voltage ($V_k$): Threshold FB voltage after which current increases sharply (~0.7V for Si).",
+   "Reverse Bias (RB): Positive terminal to n-side, negative to p-side ($V$ aids $V_0$).",
+   "RB effect: Depletion width increases and effective barrier height rises to $(V_0 + V)$.",
+   "RB Current: Tiny drift current ($I_0$) due to minority carriers; independent of $V$; in microamperes ($\\mu$A).",
+   "Reverse Breakdown Voltage ($V_{br}$): Voltage where reverse current increases sharply due to carrier multiplication.",
+   "Dynamic Resistance ($r_d$): Defined as ratio of change in voltage to change in current ($\\Delta V / \\Delta I$).",
+   "Ideal Diode: Zero resistance in forward bias and infinite resistance in reverse bias.",
+   "Thermal destruction: Overheating occurs if forward or reverse current exceeds the diode's rated power value."
+  ],
+  "s06": [
+   "Rectifier: A circuit using diodes to convert Alternating Current (AC) to pulsating Direct Current (DC).",
+   "Half-wave Rectifier: Single diode conducts only during the positive half-cycle of input AC.",
+   "Half-wave waveform: Output appears as pulses with zero current during negative half-cycles.",
+   "Full-wave Rectifier (Center-tap): Two diodes and center-tapped transformer conduct in alternate half-cycles.",
+   "Full-wave waveform: Output current flows in the same direction through load for both AC halves.",
+   "Rectification Efficiency: Full-wave is more efficient than half-wave as it utilizes both cycles.",
+   "Filter Capacitor: Connected in parallel with load to smooth pulsations by charging/discharging.",
+   "Time Constant ($R_L C$): Large $C$ ensures slow discharge, keeping output voltage near the peak.",
+   "Ripple Factor: A measure of AC components remaining in the rectified DC output."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 2
+  },
+  {
+   "sub": "s01",
+   "ideas": 1,
+   "cards": 1
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 4
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s03",
+   "ideas": 6,
+   "cards": 5
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 3
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 6,
+   "cards": 4
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 5
+  },
+  {
+   "sub": "s05",
+   "ideas": 6,
+   "cards": 3
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s06",
+   "ideas": 1,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Extrinsic conduction: $n_e n_h = n_i^2$",
+   "why": [
+    "title has LaTeX (plain text with Unicode only, e.g. f_s ≤ μ_s N)"
+   ]
+  },
+  {
+   "title": "Diffusion Current ($I_{\\text{diff}}$) in a p-n Junction",
+   "why": [
+    "title has LaTeX (plain text with Unicode only, e.g. f_s ≤ μ_s N)"
+   ]
+  },
+  {
+   "title": "Semiconductor Diode and Symbolic Representation",
+   "why": [
+    "core 127 words",
+    "figure label has raw LaTeX: 'Symbolic p-n junction diode at'",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Forward Bias (FB): P-terminal to p-side, N-terminal to n-side",
+   "why": [
+    "core 129 words",
+    "title > 60 chars",
+    "core 129 words (90-120)"
+   ]
+  },
+  {
+   "title": "Vacuum Tubes: Control of Electrons in Vacuum",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section is 14.1, not 14.2."
+   ]
+  },
+  {
+   "title": "Drawbacks of Vacuum Tube Technology",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section is 14.1, not 14.2."
+   ]
+  },
+  {
+   "title": "The Semiconductor Revolution: Solid-State Benefits",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section is 14.1, not 14.2."
+   ]
+  },
+  {
+   "title": "p-n Junction: Diffusion and Drift currents",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section is 14.5, not 14.4."
+   ]
+  },
+  {
+   "title": "Junction Capacitance: The depletion layer dielectric",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: value is 1.04 nF; 1 nF deviates by 4%, exceeding the 2% limit.",
+    "other: idea (junction capacitance formula) does not belong to NCERT section 14.5."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: rotational quantity (τ, α, ω, L) drawn as a straight arrow: use the torque / angmom / rollslip template",
+  "formula is not an equation",
+  "curve '10 + 0.03*x' uses 0.03 - not in the card's text (plot the card's own equation)",
+  "title has LaTeX (plain text with Unicode only, e.g. f_s ≤ μ_s N)",
+  "figure label has raw LaTeX: 'Energy levels $ED$ and $EA$ in'",
+  "curve '9' uses 9 - not in the card's text (plot the card's own equation)",
+  "curve '8.8' uses 8.8 - not in the card's text (plot the card's own equation)",
+  "curve '1.2' uses 1.2 - not in the card's text (plot the card's own equation)",
+  "figure shows 1000 ('1000/T (K⁻¹)') - not in the card's text",
+  "title has LaTeX (plain text with Unicode only, e.g. f_s ≤ μ_s N)",
+  "curve '8*exp(-x)' uses 8 - not in the card's text (plot the card's own equation)",
+  "curve '8*(1-exp(-x))' uses 8 - not in the card's text (plot the card's own equation)",
+  "curve '0.1*(exp(20*(x-0.7))-1)' uses 0.1 - not in the card's text (plot the card's own equation)",
+  "curve '0.1*(exp(20*(x-0.3))-1)' uses 0.1 - not in the card's text (plot the card's own equation)",
+  "curve '0.7/(1+exp(-5*x))' uses 5 - not in the card's text (plot the card's own equation)",
+  "formula is not an equation",
+  "core 127 words",
+  "figure label has raw LaTeX: 'Symbolic p-n junction diode at'",
+  "core 127 words (90-120)",
+  "core 129 words",
+  "title > 60 chars",
+  "core 129 words (90-120)",
+  "figure: bad curve '(x>0.7)?(exp(5*(x-0.7))-1):((x<-10)?(-20):(-0.5))': bad function: (x>0.7)?(exp(5*(x-0.7))-1):((x<-10)?(-20):(-0.5))",
+  "bad curve '(x>0.7)?(exp(5*(x-0.7))-1):((x<-10)?(-20):(-0.5))': bad function: (x>0.7)?(exp(5*(x-0.7))-1):((x<-10)?(-20):(-0.5))",
+  "curve '(x>0.7)?(exp(5*(x-0.7))-1):((x<-10)?(-20):(-0.5))' cannot be evaluated",
+  "curve '(x>0.7)?(exp(5*(x-0.7))-1):((x<-10)?(-20):(-0.5))' uses 0.7 - not in the card's text (plot the card's own equation)",
+  "curve '(x>0.7)?(exp(5*(x-0.7))-1):((x<-10)?(-20):(-0.5))' uses 0.7 - not in the card's text (plot the card's own equation)",
+  "figure: bad curve 'x>0?x*10:0': bad function: x>0?x*10:0",
+  "bad curve 'x>0?x*10:0': bad function: x>0?x*10:0",
+  "curve 'x>0?x*10:0' cannot be evaluated",
+  "figure: bad curve '(x%2 < 1) ? 4*sin(pi*(x%2)) : 0': bad function: (x%2 < 1) ? 4*sin(pi*(x%2)) : 0",
+  "bad curve '(x%2 < 1) ? 4*sin(pi*(x%2)) : 0': bad function: (x%2 < 1) ? 4*sin(pi*(x%2)) : 0",
+  "curve '(x%2 < 1) ? 4*sin(pi*(x%2)) : 0' uses 4 - not in the card's text (plot the card's own equation)",
+  "curve '15*abs(sin(100*pi*x))' uses 15 - not in the card's text (plot the card's own equation)",
+  "curve '15*exp(-x/1.0)' uses 15 - not in the card's text (plot the card's own equation)"
+ ],
+ "verify": {
+  "checked": 66,
+  "agreed": 57,
+  "disputed": 9,
+  "card_wrong": 5,
+  "verifier_wrong": 4,
+  "changed": 4,
+  "dropped": 5,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Vacuum Tubes: Control of Electrons in Vacuum",
+    "issues": [
+     "fact: triode amplification factor is not in NCERT 2023; section 14.1 covers vacuum tubes, not 14.2."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference wrong: vacuum tubes are in 14.1, not 14.2.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section is 14.1, not 14.2."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Drawbacks of Vacuum Tube Technology",
+    "issues": [
+     "fact: section 14.1 discusses vacuum tube drawbacks; 14.2 is for classification of solids."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference wrong: vacuum tube drawbacks are in 14.1, not 14.2.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section is 14.1, not 14.2."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "The Semiconductor Revolution: Solid-State Benefits",
+    "issues": [
+     "fact: section 14.1 compares semiconductors to vacuum tubes; 14.2 is for classification of solids."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference wrong: the vacuum tube versus semiconductor comparison is in 14.1, not 14.2.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section is 14.1, not 14.2."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Diamond-like Crystal Structure of Si and Ge",
+    "issues": [
+     "numeric: volume V should be 1.6e-22 cm³; 5.43 cubed is ~160, not 16."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Volume arithmetic wrong: 5.43^3≈160, so V≈1.6e-22 cm^3, not 1.6e-23.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Covalent Bonding in Semiconductors",
+    "issues": [
+     "numeric: the expression (4N × 2) / 2 evaluates to 4N, contradicting the final result of 2N."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Expression (4N×2)/2 equals 4N, contradicting the stated 2N bonds.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "p-type Minority and Majority carriers: n_h ≫ n_e",
+    "issues": [
+     "numeric: n_i exponent '±6' is invalid; n_i² for Si is 2.25e32, not 2.25e22; n_e should be 2.25e10"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "n_i exponent invalid; n_i² = 2.25e32 so n_e = 2.25e10 m^-3, not 10^0.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Mass Action Law: nₑnₕ = nᵢ²",
+    "issues": [
+     "numeric: the check product (5e22 * 4.5e9) is 2.25e32, not 2.25e31"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Check product arithmetic is wrong: 5e22 × 4.5e9 = 2.25e32, not 2.25e31.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "p-n Junction: Diffusion and Drift currents",
+    "issues": [
+     {
+      "i": 4,
+      "field": "other",
+      "reason": "other: idea 'p-n Junction' belongs to NCERT section 14.5, not 14.4."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section: p-n junction is section 14.5, not 14.4.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section is 14.5, not 14.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Junction Capacitance: The depletion layer dielectric",
+    "issues": [
+     "numeric: ε = 10⁻⁰ is incorrect for Silicon; 10⁻⁰ calculation result 10⁻⁹ is mathematically inconsistent."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Permittivity written as 10⁻⁰ F/m is wrong; silicon ε ≈ 1.04 × 10⁻¹⁰ F/m.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: value is 1.04 nF; 1 nF deviates by 4%, exceeding the 2% limit.",
+      "other: idea (junction capacitance formula) does not belong to NCERT section 14.5."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 9,
+  "sample_flagged_cards": 5,
+  "full_check": true,
+  "flags": 51
+ },
+ "dupes": [
+  "Depletion Width (W): The Charge-Free Zone"
+ ],
+ "retagged": [],
+ "dropped_publish": [
+  {
+   "title": "Acceptor atom: Trivalent doping in Si and Ge",
+   "why": [
+    "duplicate field of another card in the chapter"
+   ]
+  }
+ ],
+ "vision": [
+  {
+   "title": "Elemental Semiconductors: Si and Ge",
+   "key": "kit/a0d39aed2d4afd79.webp",
+   "pass": true,
+   "why": "Accurately illustrates Silicon covalent bonding, crystal lattice, hole and free electron clearly.",
+   "round": 1
+  },
+  {
+   "title": "Compound Semiconductors: Inorganic and Organic",
+   "key": "kit/87164b765503009b.webp",
+   "pass": true,
+   "why": "Clean flowchart correctly displays compound semiconductors and valency balance check.",
+   "round": 1
+  },
+  {
+   "title": "Energy Band Formation in Solids",
+   "key": "kit/f9ce6bd48d274236.webp",
+   "pass": false,
+   "why": "Diagram shows overlapping bands in metals, but the card discusses general energy band formation.",
+   "round": 1
+  },
+  {
+   "title": "Valence Band (VB) and Conduction Band (CB)",
+   "key": "kit/e14f3f3a38f3aaaa.webp",
+   "pass": true,
+   "why": "Accurately represents conduction and valence bands with correct band gap for silicon.",
+   "round": 1
+  },
+  {
+   "title": "Energy Bands: Why Diamond is an Insulator",
+   "key": "kit/c1cc74ea80394819.webp",
+   "pass": false,
+   "why": "The text 'insulator: Eg > 3 eV' at the bottom is cut off.",
+   "round": 1
+  },
+  {
+   "title": "Semiconductor conduction at absolute zero (0 K)",
+   "key": "kit/30b8da8b0a35e00a.webp",
+   "pass": true,
+   "why": "Accurately represents semiconductor band structure at 0 K with filled valence and empty conduction bands.",
+   "round": 1
+  },
+  {
+   "title": "Modern shift: Vacuum Tubes to Solid State Devices",
+   "key": "kit/c44eb7afd4bbf827.webp",
+   "pass": false,
+   "why": "The diagram only shows a title line instead of illustrating the concept or comparison.",
+   "round": 1
+  },
+  {
+   "title": "Diamond-like Crystal Structure of Si and Ge",
+   "key": "kit/885a30b27e0fe711.webp",
+   "pass": false,
+   "why": "The diagram introduces holes and free electrons not mentioned in this specific crystal structure card.",
+   "round": 1
+  },
+  {
+   "title": "Covalent Bonding in Semiconductors",
+   "key": "kit/527dae539e17e1a5.webp",
+   "pass": false,
+   "why": "The card focuses on intact bonds at low temperatures, but diagram shows broken bonds with holes.",
+   "round": 1
+  },
+  {
+   "title": "Thermal Generation of Charge Carriers",
+   "key": "kit/59ec0d7ccb69485c.webp",
+   "pass": true,
+   "why": "Accurately depicts thermal generation of electron-hole pairs in a silicon crystal lattice.",
+   "round": 1
+  },
+  {
+   "title": "The Hole as a Positive Charge Carrier",
+   "key": "kit/982e8ff16466c22f.webp",
+   "pass": true,
+   "why": "Accurately depicts silicon lattice with a covalent bond vacancy acting as a positive hole.",
+   "round": 1
+  },
+  {
+   "title": "Intrinsic Carrier Concentration: nₑ = nₕ = nᵢ",
+   "key": "kit/20384706e0d2d0f9.webp",
+   "pass": true,
+   "why": "Accurately depicts intrinsic semiconductor lattice with thermally generated free electron and hole showing ne = nh = ni.",
+   "round": 1
+  },
+  {
+   "title": "Hole Motion vs. Electron Motion",
+   "key": "kit/7a73ee6d386c867b.webp",
+   "pass": true,
+   "why": "Clearly shows semiconductor lattice with a hole and a free electron correctly labeled.",
+   "round": 1
+  },
+  {
+   "title": "Total Current in an Intrinsic Semiconductor",
+   "key": "kit/a4eac7f848d90580.webp",
+   "pass": false,
+   "why": "The text-box flow contains truncated titles and incorrect unrelated content instead of the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Dynamic Equilibrium and Recombination",
+   "key": "kit/819b56174dbb79b6.webp",
+   "pass": true,
+   "why": "Accurately depicts electron-hole generation and recombination in a silicon lattice.",
+   "round": 1
+  },
+  {
+   "title": "Dopant criteria: Size and concentration in Si/Ge",
+   "key": "kit/9ae0aa88528baaa2.webp",
+   "pass": true,
+   "why": "Accurately depicts pentavalent P atom in a silicon crystal lattice with the extra electron.",
+   "round": 1
+  },
+  {
+   "title": "Energy Bands in n-type Semiconductors",
+   "key": "kit/86452b8f723e7fdd.webp",
+   "pass": false,
+   "why": "Missing donor energy level Ed just below the conduction band as specified in card.",
+   "round": 1
+  },
+  {
+   "title": "Ionization Energy of n-type Dopants",
+   "key": "kit/2523aaa22fb49932.webp",
+   "pass": false,
+   "why": "Missing donor energy level (0.05 eV) inside the band gap.",
+   "round": 1
+  },
+  {
+   "title": "Trivalent Dopants and p-type Semiconductors",
+   "key": "kit/b64522aa1a949318.webp",
+   "pass": true,
+   "why": "Accurately shows trivalent Al dopant replacing Si and creating an incomplete bond/hole in lattice.",
+   "round": 1
+  },
+  {
+   "title": "p-type Minority and Majority carriers: nh ≫ ne",
+   "key": "kit/95269864070d83fc.webp",
+   "pass": false,
+   "why": "Acceptor energy level EA missing from the valence band.",
+   "round": 1
+  },
+  {
+   "title": "Mass Action Law: nₑnₕ = nᵢ²",
+   "key": "kit/b27c9b8903ca0d97.webp",
+   "pass": false,
+   "why": "Diagram illustrates n-type doping lattice, not the Mass Action Law formula relation itself.",
+   "round": 1
+  },
+  {
+   "title": "Charge Neutrality: nₑ + Nₐ⁻ = nₕ + N^d⁺",
+   "key": "kit/0e0089d43b6451e5.webp",
+   "pass": true,
+   "why": "Accurately depicts n-type semiconductor charge neutrality with fixed positive donor ions and free electrons.",
+   "round": 1
+  },
+  {
+   "title": "Minority Carrier Suppression: nₑnₕ = nᵢ²",
+   "key": "kit/0bbcbe02686f5a96.webp",
+   "pass": false,
+   "why": "Diagram shows lattice doping instead of minority carrier suppression formula or concentration values.",
+   "round": 1
+  },
+  {
+   "title": "Conductivity Formula: σ = e(nₑμₑ + nₕμₕ)",
+   "key": "kit/0fe08edd8b1a18f8.webp",
+   "pass": false,
+   "why": "Diagram shows semiconductor band structure, not the conductivity formula and mobility required by the card.",
+   "round": 1
+  },
+  {
+   "title": "Temperature Dependence of Extrinsic Carriers",
+   "key": "kit/c4668019392a1f41.webp",
+   "pass": false,
+   "why": "Incomplete text-box flow; cuts off card title and misses carrier concentration graph.",
+   "round": 1
+  },
+  {
+   "title": "n-type vs p-type schematic representations",
+   "key": "kit/ee5a31f072a82123.webp",
+   "pass": false,
+   "why": "Shows only n-type, missing the p-type semiconductor representation required by the card.",
+   "round": 1
+  },
+  {
+   "title": "Doping concentration and conductivity",
+   "key": "kit/0d57dc42aabf5dbd.webp",
+   "pass": false,
+   "why": "Diagram shows lattice doping concept, but card's worked example is numerical concentration calculation.",
+   "round": 1
+  },
+  {
+   "title": "Energy band changes in extrinsic semiconductors",
+   "key": "kit/884f1ed18a37cfe8.webp",
+   "pass": false,
+   "why": "Incomplete text in top box and generic flow misses crucial energy band diagram.",
+   "round": 1
+  },
+  {
+   "title": "Temperature effects on carrier concentration",
+   "key": "kit/5f7d4ac2ee1b036e.webp",
+   "pass": false,
+   "why": "First text box has truncated title 'Temperature effects on carrier'.",
+   "round": 1
+  },
+  {
+   "title": "p-n Junction formation: Joining p and n regions",
+   "key": "kit/b4889f60da4665b4.webp",
+   "pass": false,
+   "why": "The diagram incorrectly separates the p and n regions with a gap, violating single-crystal formation.",
+   "round": 1
+  },
+  {
+   "title": "Diffusion: Motion due to concentration gradients",
+   "key": "kit/97ccd63124c229ed.webp",
+   "pass": true,
+   "why": "Accurately shows p-n junction diffusion setup with clear regions and clean labels.",
+   "round": 1
+  },
+  {
+   "title": "Depletion Region: The charge-free zone",
+   "key": "kit/8f60fbfd5939a001.webp",
+   "pass": true,
+   "why": "Accurately depicts the p-n junction depletion region with correct p and n sides.",
+   "round": 1
+  },
+  {
+   "title": "Junction Equilibrium: I(diff) = I(drift)",
+   "key": "kit/bee6fcde74ddf6d8.webp",
+   "pass": false,
+   "why": "The text inside the top box is truncated ('I = I').",
+   "round": 1
+  },
+  {
+   "title": "Barrier Potential (V₀): The Junction Guard",
+   "key": "kit/3d900fac62c620de.webp",
+   "pass": false,
+   "why": "Missing immobile ions and barrier potential representation inside the depletion layer.",
+   "round": 1
+  },
+  {
+   "title": "Barrier Height: The Energy Hill",
+   "key": "kit/02ac5960db0e101c.webp",
+   "pass": false,
+   "why": "Shows bandgap instead of p-n junction energy band shift for barrier height eV0.",
+   "round": 1
+  },
+  {
+   "title": "Typical Barrier Potential Values: Si vs Ge",
+   "key": "kit/6a09c2dd5a9a2f13.webp",
+   "pass": false,
+   "why": "Text boxes lack key barrier potential values (0.7V, 0.3V) and calculation steps.",
+   "round": 1
+  },
+  {
+   "title": "Electric Potential Profile across Junction",
+   "key": "kit/bf2948b28a0264e6.webp",
+   "pass": false,
+   "why": "Fails to show the potential profile graph V vs x.",
+   "round": 1
+  },
+  {
+   "title": "Charge Density Profile in Depletion Layer",
+   "key": "kit/30cb7a7c266cb52a.webp",
+   "pass": true,
+   "why": "Accurately depicts depletion layer charge density profile with positive and negative regions across junction.",
+   "round": 1
+  },
+  {
+   "title": "Doping and Depletion Width: W ∝ 1/√N",
+   "key": "kit/f95216edf2e9a746.webp",
+   "pass": true,
+   "why": "Accurately illustrates thin depletion region for heavily doped junction following card specifications.",
+   "round": 1
+  },
+  {
+   "title": "Contact Potential: V₀ in a p-n Junction",
+   "key": "kit/16fb8539afad3df8.webp",
+   "pass": true,
+   "why": "Accurately depicts the unbiased p-n junction with depletion layer and proper labeling.",
+   "round": 1
+  },
+  {
+   "title": "High resistance of the depletion region",
+   "key": "kit/354dc466eba204cf.webp",
+   "pass": true,
+   "why": "Accurately depicts the p-n junction depletion region lacking mobile carriers between p and n regions.",
+   "round": 1
+  },
+  {
+   "title": "Internal Electric Field and Barrier Potential",
+   "key": "kit/bf7fb30298200578.webp",
+   "pass": false,
+   "why": "Missing electric field vector arrows and barrier potential V0 representation inside the depletion region.",
+   "round": 1
+  },
+  {
+   "title": "Forward Bias Effect: Reduced Barrier (V₀ - V)",
+   "key": "kit/a5c2b7bbf2c91ec9.webp",
+   "pass": true,
+   "why": "Accurately shows forward-biased p-n junction with reduced barrier and narrowed depletion layer.",
+   "round": 1
+  },
+  {
+   "title": "Minority Carrier Injection in Forward Bias",
+   "key": "kit/ada355a10768cf48.webp",
+   "pass": true,
+   "why": "Accurately illustrates forward bias minority carrier injection with correct battery polarity and depleted region.",
+   "round": 1
+  },
+  {
+   "title": "Forward Bias Current Characteristics",
+   "key": "kit/8734a1b564aa1962.webp",
+   "pass": true,
+   "why": "Accurate exponential forward bias curve showing threshold voltage and milliamps current correctly.",
+   "round": 1
+  },
+  {
+   "title": "Knee Voltage or Threshold Voltage (Vₖ)",
+   "key": "kit/289a954e2cc76b9e.webp",
+   "pass": true,
+   "why": "Accurately shows diode V-I threshold voltage behavior with proper labels and clean layout.",
+   "round": 1
+  },
+  {
+   "title": "Reverse Bias (RB) and Saturation Current",
+   "key": "kit/7f434913b87fbe45.webp",
+   "pass": false,
+   "why": "The diagram lacks the actual diode symbol in the circuit loop.",
+   "round": 1
+  },
+  {
+   "title": "Reverse Breakdown Voltage (Vbr)",
+   "key": "kit/dda08ce4050d4cf1.webp",
+   "pass": false,
+   "why": "Lacks quantitative steps and numerical values from the worked example in the flow.",
+   "round": 1
+  },
+  {
+   "title": "Dynamic Resistance (rd): ΔV/ΔI",
+   "key": "kit/1734e7a24e562b62.webp",
+   "pass": true,
+   "why": "Accurately shows diode V-I curve with operating points for dynamic resistance.",
+   "round": 1
+  },
+  {
+   "title": "Ideal Diode: Forward and Reverse Bias Logic",
+   "key": "kit/e1d90449cf0cfb94.webp",
+   "pass": false,
+   "why": "The text-box flow contains unrelated/incorrect statements not matching the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Rectifier: Converting AC to Pulsating DC",
+   "key": "kit/a5d45517c55256d7.webp",
+   "pass": true,
+   "why": "Accurately illustrates half-wave rectification of an AC input signal into unidirectional pulsating DC output.",
+   "round": 1
+  },
+  {
+   "title": "Half-wave Rectifier: Single Diode Operation",
+   "key": "kit/d12b0561343ed5e2.webp",
+   "pass": true,
+   "why": "Accurately shows AC input and half-wave rectified pulsating output waveforms.",
+   "round": 1
+  },
+  {
+   "title": "Half-wave Waveform: Pulsating Unidirectional Output",
+   "key": "kit/f7c9ae502043e049.webp",
+   "pass": false,
+   "why": "Example uses 60 Hz input, but diagram shows 50 Hz input.",
+   "round": 1
+  },
+  {
+   "title": "Full-wave Rectifier: Center-Tap Transformer Method",
+   "key": "kit/cfc2f0977bc8f910.webp",
+   "pass": true,
+   "why": "Accurately shows input AC and rectified full-wave output waveforms with correct frequency relation.",
+   "round": 1
+  },
+  {
+   "title": "Full-wave Rectifier: Continuous Unidirectional Flow",
+   "key": "kit/e1ca370aae04210b.webp",
+   "pass": true,
+   "why": "Accurately shows input AC and rectified full-wave output with doubled frequency.",
+   "round": 1
+  },
+  {
+   "title": "Rectification Efficiency: Full-wave vs Half-wave",
+   "key": "kit/bed872e31db0f30f.webp",
+   "pass": false,
+   "why": "Diagram only shows half-wave rectification; lacks full-wave comparison output wave.",
+   "round": 1
+  },
+  {
+   "title": "Filter Capacitor: Smoothing the Pulsations",
+   "key": "kit/9f6ca1b252d5ab44.webp",
+   "pass": true,
+   "why": "Accurately shows capacitor in parallel with load resistor for smoothing rectified input.",
+   "round": 1
+  },
+  {
+   "title": "Time Constant (RₗC): Maintaining Peak Voltage",
+   "key": "kit/263e43e1a6538d64.webp",
+   "pass": false,
+   "why": "The idea is visual (RC filter waveform); text flow is insufficient for this concept.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 59,
+  "template_planned": 45,
+  "first_pass_ok": 15,
+  "rate": 0.333,
+  "photo_planned": 2,
+  "concept_planned": 12
+ },
+ "photos": [],
+ "figure_unresolved": [],
+ "concept_figures": 33,
+ "import": {
+  "checked": 59,
+  "imported": 59,
+  "added": 59,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy12-semdasc-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Classification by Conductivity and Resistivity",
+   "gist": "Solids are grouped into metals, semiconductors, and insulators based on their electrical resistivity (ρ) and conductivity (σ).",
+   "core": "Materials are classified by how easily they allow current flow. Metals have very low resistivity (ρ ≈ 10⁻² to 10⁻⁸ Ω m) and high conductivity (σ ≈ 10² to 10⁸ S/m). Insulators sit at the opposite extreme with ρ ≈ 10¹¹ to 10¹⁹ Ω m. Semiconductors occupy the intermediate range, with ρ between 10⁻⁵ and 10⁶ Ω m. Conductivity σ is the reciprocal of resistivity. While these values are general indicators, the distinct behavior of semiconductors—like their negative temperature coefficient of resistance—is what truly defines them beyond just the numerical range of their conductivity.",
+   "formula": "\\sigma = \\frac{1}{\\rho}",
+   "example": "If a sample has a resistivity of 0.5 Ω m, its conductivity σ = 1 / 0.5 = 2.0 S/m. This falls within the semiconductor conductivity range (about 10⁻⁶ to 10⁵ S/m). Check: S/m unit.",
+   "shortcut": "Metals: σ is high (+ve power). Insulators: σ is extremely low (-ve power). Semiconductors: In between.",
+   "insight": "Conductivity spans about 27 orders of magnitude across solids, which is one of the widest ranges of any physical property in nature.",
+   "trap": "Mixing up the units; resistivity is Ω m while conductivity is S/m or Ω⁻¹ m⁻¹.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Elemental Semiconductors: Si and Ge",
+   "gist": "Silicon (Si) and Germanium (Ge) are the primary Group IV elements used as the building blocks of most semiconductor devices.",
+   "core": "Elemental semiconductors consist of a single type of atom from Group IV of the periodic table. Silicon (Z=14) and Germanium (Z=32) are the most common examples. Each atom has four valence electrons, which it shares with four neighbors to form covalent bonds in a diamond-like crystal structure. Silicon is more widely used in modern electronics due to its abundance and its ability to operate at higher temperatures compared to Germanium. At absolute zero (0 K), these elements behave as perfect insulators because all electrons are locked in covalent bonds. As temperature increases, some bonds break, releasing electrons for conduction.",
+   "example": "Silicon has 14 protons. Its electronic configuration is 1s² 2s² 2p⁶ 3s² 3p². The number of valence electrons is 2 + 2 = 4. Check: Group IV property.",
+   "shortcut": "Group IV elements = 4 valence electrons = Elemental Semiconductors.",
+   "insight": "Silicon is the main ingredient in common sand (as SiO₂), making it the most cost-effective and available material for the digital age.",
+   "trap": "Thinking Carbon (also Group IV) is a standard semiconductor; in its diamond form, it is actually an insulator due to a large energy gap.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/a0d39aed2d4afd79.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "type": "si",
+     "atoms": 5,
+     "caption": "Covalent bonding in Silicon"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Compound Semiconductors: Inorganic and Organic",
+   "gist": "Semiconductors can be made from combinations of elements (inorganic) or from carbon-based molecules and polymers.",
+   "core": "Beyond Si and Ge, compound semiconductors offer tailored properties. Inorganic compounds combine elements from different groups, such as GaAs (Gallium Arsenide, III-V) or CdS (Cadmium Sulphide, II-VI). These are vital for optoelectronics like LEDs. Organic semiconductors include small molecules like anthracene and doped pthalocyanines. Furthermore, certain organic polymers like polyaniline and polythiophene exhibit semiconducting behavior, leading to the field of polymer electronics. While Si dominates computing, compound semiconductors are essential for high-speed circuits and light emission where elemental semiconductors are inefficient. Selection depends on the desired energy band gap.",
+   "example": "Gallium (Group III) and Arsenic (Group V) form GaAs. The average number of valence electrons per atom is (3 + 5) / 2 = 4, mimicking Group IV elements. Check: Valency balance.",
+   "shortcut": "GaAs, CdS = Inorganic. Polyaniline = Polymer. Si, Ge = Elemental.",
+   "insight": "Compound semiconductors allow us to 'engineer' the band gap to emit specific colors of light in LEDs, which Si cannot do easily.",
+   "trap": "Mistaking organic polymers for insulators; while most plastics are insulators, semiconducting polymers are specially synthesized.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/87164b765503009b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Compound Semiconductors",
+      "Check: Valency balance"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Energy Band Formation in Solids",
+   "gist": "In solids, overlapping electron orbits from many atoms create continuous bands of allowed energy levels instead of discrete states.",
+   "core": "In an isolated atom, electrons occupy discrete energy levels. However, in a crystal lattice, atoms are so close that their outer electron orbits overlap. According to the Pauli Exclusion Principle, no two electrons can have the same set of quantum numbers. Thus, each of the N atoms contributes levels that split into slightly different energies, forming a near-continuous 'band'. The width of these bands depends on the interatomic spacing. The range of energies that electrons are forbidden to occupy is called the energy gap (Eg). This band structure determines whether a material conducts electricity based on how easily electrons can reach an unfilled band.",
+   "formula": "N_{states} = 8N",
+   "example": "In a Silicon crystal of N atoms, there are 4N valence electrons. These electrons have 8N available states in the n=3 shell. At lattice distance, these split into two 4N bands. Check: Total states conserved.",
+   "shortcut": "Bands = Overlapping orbits + Pauli Exclusion Principle.",
+   "insight": "Energy bands are like rows of seats in a stadium; when atoms are alone, there is only one seat, but together they form wide benches of levels.",
+   "trap": "Thinking energy bands exist in isolated atoms; they only form when atoms are brought close together in a solid lattice.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/f3866d27e5666b9f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Energy Band Formation in Solids",
+      "Nstates = 8N",
+      "Check: Total states conserved"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Valence Band (VB) and Conduction Band (CB)",
+   "gist": "The Valence Band holds valence electrons and is full at 0 K, while the higher Conduction Band is empty at 0 K.",
+   "core": "The energy levels of the valence electrons in a crystal form the Valence Band (VB). Above it lies the Conduction Band (CB), which represents levels where electrons can move freely throughout the crystal to conduct current. At absolute zero (0 K), the VB is completely filled with the 4N valence electrons, and the CB is entirely empty. The energy difference between the top of the VB (EV) and the bottom of the CB (EC) is the band gap Eg. For conduction to occur, an electron must gain enough energy (thermal or optical) to jump from the VB into the CB, leaving behind a 'hole' in the VB.",
+   "formula": "E_g = E_C - E_V",
+   "example": "For Silicon, the band gap Eg is 1.1 eV at room temperature. For Germanium, Eg is 0.7 eV. If an electron in Si gains 1.2 eV, it can jump to the CB. Check: 1.2 > 1.1 eV.",
+   "shortcut": "VB: Filled at 0K (lower). CB: Empty at 0K (upper). Gap: Eg.",
+   "insight": "The Valence Band is like a crowded floor where no one can move; the Conduction Band is an empty floor above where movement is free.",
+   "trap": "Saying the conduction band is 'above' in a spatial sense; it is 'above' only in terms of energy levels.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/e14f3f3a38f3aaaa.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "band",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "band",
+     "kind": "semiconductor",
+     "Eg": 1.1,
+     "caption": "Band Gap in Silicon at 0 K"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Energy Bands: Why Diamond is an Insulator",
+   "gist": "Diamond is an insulator because its large energy gap (~5.4 eV) prevents electrons from being thermally excited into the conduction band at room temperature.",
+   "core": "In solids, the overlap of atomic orbitals creates continuous energy bands. The highest occupied band is the valence band, and the empty one above it is the conduction band. For Carbon in diamond form, the energy gap Eg is roughly 5.4 eV. This gap is significantly larger than the available thermal energy at room temperature (~0.025 eV). Consequently, no electrons can bridge the gap to become mobile charge carriers. In Silicon and Germanium, the gaps are much smaller (1.1 eV and 0.7 eV), allowing some thermal excitation. Thus, while C, Si, and Ge all belong to the same periodic group, the magnitude of Eg alone dictates their electrical nature. This classification fails at extremely high temperatures where even insulators might conduct.",
+   "formula": "E_g \\approx 5.4\\text{ eV} > 3\\text{ eV}",
+   "example": "At 300 K, thermal energy kT is 0.025 eV. For Diamond, Eg = 5.4 eV. The ratio Eg/kT = 5.4/0.025 = 216. Since the probability of excitation follows exp(-Eg/2kT), the number of free electrons is effectively zero. In contrast, for Si, Eg/kT = 1.1/0.025 = 44, allowing measurable conduction.\nCheck: 5.4 eV is much greater than the 3 eV limit.",
+   "shortcut": "If Eg > 3 eV, it is an insulator. If Eg < 3 eV, it is a semiconductor. If Eg = 0 or bands overlap, it is a metal.",
+   "insight": "Think of Eg as a tall wall. Thermal energy provides small jumps. If the wall is too high (Diamond), no one gets over. If it's short (Silicon), some get over.",
+   "trap": "Assuming all Group 14 elements are semiconductors. Carbon as diamond is a classic insulator due to its crystal structure and very small atomic spacing.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/8c7e983fc16e6864.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Energy Bands",
+      "Eg ≈ 5.4 eV > 3 eV"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Semiconductor conduction at absolute zero (0 K)",
+   "gist": "At 0 K, semiconductors have a completely filled valence band and an empty conduction band, making them perfect insulators.",
+   "core": "In a semiconductor crystal like Silicon or Germanium, the energy levels of electrons split into two distinct bands separated by a small energy gap Eg (typically < 3 eV). At absolute zero (0 K), thermal energy is zero. Consequently, all 4N valence electrons occupy the 4N states of the lower valence band, filling it completely. The upper conduction band, which also contains 4N states, remains entirely empty. Since there are no mobile electrons in the conduction band and no vacancies in the valence band to allow movement, no electrical conduction is possible. This state persists until external energy like heat or light excites electrons across the gap. The conductivity increases as temperature rises.",
+   "formula": "E_g < 3 \\text{ eV}",
+   "example": "For Silicon at 0 K, the energy gap Eg is 1.1 eV. Since the thermal energy kT at 0 K is 0 J, no electrons can jump from the valence band to the conduction band. The number of free electrons ni = 0. Therefore, the conductivity σ = ni e μe + nh e μh = 0 S/m. Check: σ = 0 S/m at 0 K.",
+   "shortcut": "At 0 K: Valence Band = Full, Conduction Band = Empty, Behavior = Insulator. Conductance increases with Temperature.",
+   "insight": "Imagine a theater where the ground floor (valence band) is packed and the balcony (conduction band) is empty; no one can move until someone climbs to the balcony.",
+   "trap": "Assuming all vacuum tubes conduct only one way; diodes are one-way valves, but triodes control current flow between cathode and anode through a grid.",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/30b8da8b0a35e00a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "band",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "band",
+     "kind": "semiconductor",
+     "Eg": 1.1,
+     "caption": "Silicon band structure at T = 0 K"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s01",
+   "title": "Modern shift: Vacuum Tubes to Solid State Devices",
+   "gist": "Vacuum valves are replaced by semiconductor devices due to their compact size, low power needs, and high reliability.",
+   "core": "Before 1948, electronic control relied on vacuum tubes (valves) like diodes and triodes. In these, a heated cathode emits electrons which travel through a vacuum to reach the anode. This requires high operating voltages (~100 V), generates significant heat, and carries risks of gas collisions, making devices bulky and fragile. Modern solid-state electronics, including LCDs, use semiconductors like Si and Ge. Here, charge carriers (electrons and holes) move within the solid lattice itself. No external heating or evacuation is needed. This allows for low-voltage operation, smaller dimensions, and vastly improved lifespan. This transition enabled the move from bulky CRTs to thin, efficient LCD monitors. However, vacuum tubes are still used in specific high-power RF applications where solid-state limits are exceeded.",
+   "example": "A typical vacuum tube might require a filament heating power of 6 W and an anode voltage of 200 V to function. In contrast, a modern semiconductor diode can operate at less than 1 V and consume less than 0.01 W of power. The power savings factor is 6/0.01 = 600 times. Check: Watts (W) = Joules per second.",
+   "shortcut": "Vacuum tubes: External heating, vacuum needed, bulky. Semiconductors: Internal carriers, no heating, compact.",
+   "insight": "In a vacuum tube, you have to 'boil' electrons off a metal into empty space; in a semiconductor, you simply 'nudge' them through a crystal lattice using small fields.",
+   "trap": "Assuming vacuum tubes allowed two-way flow; like semiconductor diodes, they are one-way 'valves' (cathode to anode).",
+   "ncert": "NCERT Physics XII, 14.2 Classification of Metals, Conductors and Semiconductors",
+   "figure": {
+    "key": "kit/c44eb7afd4bbf827.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "timeline",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "timeline",
+     "items": [
+      {
+       "time": "Pre-1948",
+       "event": "Vacuum Tubes (Bulky, Hot)"
+      },
+      {
+       "time": "1948",
+       "event": "Transistor Invented"
+      },
+      {
+       "time": "Modern",
+       "event": "Solid State / LCD (Compact, Cold)"
+      }
+     ],
+     "caption": "Evolution from vacuum valves to semiconductor electronics"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "Diamond-like Crystal Structure of Si and Ge",
+   "gist": "Silicon and Germanium form a diamond-like lattice where each atom is tetrahedrally bonded to four nearest neighbors.",
+   "core": "Silicon (Si) and Germanium (Ge) are group 14 elements with four valence electrons. In their crystalline form, they adopt a diamond-like lattice structure. Here, every atom is positioned at the center of a tetrahedron, surrounded by four equidistant nearest neighbors. This geometric arrangement is highly stable due to the directional nature of the bonds. The lattice constants for Carbon, Silicon, and Germanium are 3.56 Å, 5.43 Å, and 5.66 Å respectively. This structure is the fundamental template for all semiconductor device physics. At absolute zero, all these sites are perfectly occupied by electrons, making the crystal a perfect insulator.",
+   "example": "In a Silicon crystal, the lattice spacing is a = 5.43 Å. The cube volume is V = (5.43 × 10⁻⁸ cm)³ ≈ 1.6 × 10⁻²² cm³. With 8 atoms per unit cell, the atomic density is 8/V ≈ 5 × 10²² atoms/cm³. Check: units are cm⁻³.",
+   "shortcut": "Remember the coordination number is 4; each atom 'sees' 4 neighbors in a 3D tetrahedral geometry.",
+   "insight": "The diamond structure is a result of sp³ hybridization, where four valence orbitals directed toward the corners of a tetrahedron overlap to form bonds.",
+   "trap": "Confusing the 2D schematic (square lattice) with the actual 3D tetrahedral diamond-like structure.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/04456ba15883cf0d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Diamond-like Crystal Structure",
+      "At absolute zero",
+      "Check: units are cm⁻³"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "Covalent Bonding in Semiconductors",
+   "gist": "Stable valence bonds form by sharing electron pairs between neighboring atoms, keeping the crystal together.",
+   "core": "In the Si or Ge lattice, each atom shares one of its four valence electrons with each of its four neighbors. Conversely, it receives a share of one electron from each neighbor. This mutual sharing creates electron pairs that form covalent or valence bonds. These bonds involve two electrons shuttling back and forth, providing the strong attractive force that maintains the crystal's integrity. At very low temperatures, all valence electrons are tightly bound within these bonds. Since no electrons are free to move through the lattice, the material cannot conduct electricity. Thus, a pure semiconductor at T = 0 K is a perfect insulator.",
+   "example": "Consider a small Si crystal with N atoms. Each atom provides 4 valence electrons, so there are 4N valence electrons total. Since each bond shares 2 electrons, there are 4N / 2 = 2N covalent bonds in the crystal. Check: 2 electrons per bond.",
+   "shortcut": "Valence electrons = 4. Bonds per atom = 4. Total shared electrons per atom = 8 (octet rule).",
+   "insight": "Covalent bonding represents the 'ground state' of the semiconductor; conduction only begins when these bonds are disrupted.",
+   "trap": "Thinking that shared electrons are free to move; they are 'bound' to the specific bond region until excited.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/42c4a2b782bc172a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Covalent Bonding in Semiconductors",
+      "Check: 2 electrons per bond"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "Thermal Generation of Charge Carriers",
+   "gist": "Thermal energy at T > 0 K breaks covalent bonds, liberating electrons and creating positive vacancies (holes).",
+   "core": "As temperature rises above 0 K, thermal vibrations in the lattice increase. Some electrons gain enough kinetic energy to overcome the binding energy of the covalent bond. These electrons 'break away' from the bond and move into the conduction band as free electrons. When an electron leaves, it leaves behind a localized vacancy in the valence bond. This vacancy carries an effective positive charge of +q and is termed a 'hole'. The process of creating an electron-hole pair is called thermal generation. The number of such pairs increases exponentially with temperature, distinguishing semiconductors from metals.",
+   "example": "At 300 K, nᵢ ≈ 1.5 × 10¹⁰ cm⁻³ versus atomic density ≈ 5 × 10²² cm⁻³, so only about 1 in 3.3 × 10¹² atoms is ionized. Check: ratio is dimensionless.",
+   "shortcut": "T > 0 K implies nₑ and nₕ > 0. Conductivity increases as T increases for semiconductors.",
+   "insight": "Temperature 'ionizes' the lattice atoms not by removing electrons to infinity, but by moving them to a higher energy state within the crystal.",
+   "trap": "Assuming all electrons are freed at room temperature; actually, only a tiny fraction (1 in billions) are free.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/59ec0d7ccb69485c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "intrinsic",
+     "caption": "Thermal energy breaking a bond to create an e-h pair"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "The Hole as a Positive Charge Carrier",
+   "gist": "A vacancy in a covalent bond behaves like a particle with charge +q, contributing to current in the valence band.",
+   "core": "A hole is not a physical particle like an electron; it is the absence of an electron in a valence bond. Because the site was originally neutral, the departure of a negative electron (-q) leaves an effective positive charge (+q). If an electric field is applied, an electron from a neighboring bond can jump into this vacancy. As the electron fills the first hole, it leaves a new hole at its previous position. Effectively, the 'hole' has moved in the direction of the field, opposite to the electron flow. Thus, holes are treated as independent, mobile, positive charge carriers with their own effective mass and mobility.",
+   "formula": "q_{hole} = +e = 1.6 × 10⁻¹⁹ C",
+   "example": "An electron moves from site B to site A to fill a hole at A. The hole is now at B. If A is at x = 0 and B is at x = 0.5 nm, the hole has effectively moved +0.5 nm while the bound electron moved -0.5 nm. Check: net charge displacement is consistent.",
+   "shortcut": "Holes move in the valence band; free electrons move in the conduction band. Holes follow the Electric Field.",
+   "insight": "Think of a hole like a bubble in a liquid; the bubble moves up because the liquid (electrons) moves down to fill the space.",
+   "trap": "Treating a hole as a proton; a hole is a vacancy in the bond, not a nuclear particle.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/982e8ff16466c22f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "intrinsic",
+     "caption": "A vacancy in the valence bond acting as a +q hole"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "Intrinsic Carrier Concentration: nₑ = nₕ = nᵢ",
+   "gist": "In a pure semiconductor, the density of free electrons equals the density of holes, defined as nᵢ.",
+   "core": "In an intrinsic (pure) semiconductor, every free electron is produced solely by the thermal breaking of a covalent bond, which simultaneously creates exactly one hole. Therefore, the number density of free electrons (nₑ) must be exactly equal to the number density of holes (nₕ). This common value is known as the intrinsic carrier concentration, denoted by nᵢ. This concentration is a strong function of temperature and the bandgap energy of the material. For example, at the same temperature, nᵢ for Germanium is much higher than for Silicon because Ge has a smaller energy gap. This equality holds only for perfectly pure crystals.",
+   "formula": "n_e = n_h = n_i",
+   "example": "At 300 K, if Si has nᵢ = 1.5 × 10¹⁰ cm⁻³, then the total number of charge carriers per cm³ is nₑ + nₕ = 2nᵢ = 3.0 × 10¹⁰ cm⁻³. Check: nₑ = nₕ is satisfied.",
+   "shortcut": "Intrinsic means 'pure' or 'natural'. Look for nₑ = nₕ in problems to identify intrinsic cases.",
+   "insight": "nᵢ depends on the material's 'stubbornness' to release electrons (bandgap) and the 'shaking' provided by heat (temperature).",
+   "trap": "Assuming nₑ = nₕ in doped (extrinsic) semiconductors; this equality is ONLY for intrinsic materials.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/20384706e0d2d0f9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "intrinsic",
+     "caption": "Pure Si: equal number of free electrons and holes"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "Hole Motion vs. Electron Motion",
+   "gist": "Hole motion is the sequential jumping of bound electrons between bonds, distinct from free electron movement.",
+   "core": "There are two distinct types of charge transport in semiconductors. First, free electrons in the conduction band move through the inter-atomic spaces independently. Second, 'bound' electrons in the valence band can move if there is a vacancy (hole) nearby. When a bound electron jumps from site 2 to fill a hole at site 1, the hole 'moves' from 1 to 2. This collective motion of bound electrons is mathematically simplified as the motion of a single positive hole. Crucially, the free electron generated earlier is not part of this hole motion; they are separate entities moving in different energy bands.",
+   "example": "Under an E-field toward the right, a free electron moves left. Simultaneously, a bound electron jumps left into a hole, making the hole appear to move right. Both contribute to a current flowing to the right. Check: current directions add up.",
+   "shortcut": "Free electrons = Conduction Band; Hole motion = Valence Band (jumping of bound electrons).",
+   "insight": "Imagine a row of people with one empty chair. If people move one by one to fill the empty chair, the 'empty chair' travels across the room.",
+   "trap": "Subtracting Iₕ from Iₑ because the carriers move in opposite directions; their charges are opposite too, so the currents add.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/7a73ee6d386c867b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "intrinsic",
+     "caption": "Sequential electron jump resulting in hole displacement"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "Total Current in an Intrinsic Semiconductor",
+   "gist": "The total current is the arithmetic sum of the electron current (Iₑ) and the hole current (Iₕ).",
+   "core": "When an external electric field is applied to an intrinsic semiconductor, both free electrons and holes begin to drift. Electrons, being negatively charged, drift toward the positive potential, creating an electron current Iₑ. Holes, acting as positive charges, drift toward the negative potential, creating a hole current Iₕ. Although they move in opposite directions, the flow of positive charge and the flow of negative charge in the opposite direction both constitute a conventional current in the same direction. Therefore, the total current I measured in the circuit is the sum of these two independent components. This distinguishes semiconductors from metals, where only electrons carry current.",
+   "example": "If the electron current in a Si rod is 2 μA and the hole current is 1 μA, the total current measured is I = 2 + 1 = 3 μA. Check: I > Iₑ and I > Iₕ always.",
+   "shortcut": "Total current is the sum, not the difference, because opposite charges moving in opposite directions add up.",
+   "insight": "In metals, holes don't exist as carriers. In semiconductors, both 'empty spaces' and 'extra particles' work together to carry charge.",
+   "trap": "Subtracting Iₕ from Iₑ because they move in opposite directions; the charges also have opposite signs, so currents add.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/a4eac7f848d90580.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Total Current in an Intrinsic",
+      "distinguishes semiconductors from metals",
+      "Check: I > Iₑ and I > Iₕ always"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s02",
+   "title": "Dynamic Equilibrium and Recombination",
+   "gist": "At a steady temperature, the rate of carrier generation equals the rate of electron-hole recombination.",
+   "core": "While thermal energy constantly generates electron-hole pairs, a reverse process called recombination also occurs. Recombination happens when a free conduction electron loses energy and 'falls' into a hole in the valence band, effectively destroying both carriers and reforming a covalent bond. At any constant temperature, these two opposing processes reach a state of dynamic equilibrium. The rate at which new pairs are born equals the rate at which existing pairs vanish. This equilibrium determines the steady-state concentration nᵢ. As T increases, the generation rate rises, leading to a new, higher equilibrium concentration of carriers.",
+   "example": "At 300 K, if pairs are generated at rate G in a steady state, then recombination must occur at the same rate G so that nᵢ stays constant. Check: G = R.",
+   "shortcut": "Equilibrium: Generation rate = Recombination rate. This keeps the carrier density constant over time.",
+   "insight": "Like a crowded party where people enter and leave at the same rate, the total number of people inside stays the same.",
+   "trap": "Assuming recombination stops once equilibrium is reached; it is 'dynamic', meaning both processes continue at equal rates.",
+   "ncert": "NCERT Physics XII, 14.3 Intrinsic Semiconductor",
+   "figure": {
+    "key": "kit/819b56174dbb79b6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "intrinsic",
+     "caption": "Free electron falling into a hole (recombination)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Dopant criteria: Size and concentration in Si/Ge",
+   "gist": "Dopant atoms must have a size nearly equal to Si or Ge atoms to fit into the lattice without distorting its crystal structure.",
+   "core": "The conductivity of pure Si or Ge at room temperature is too low for practical devices. By adding a minute amount of impurity (a few parts per million), conductivity increases manifold. This deliberate addition is called doping. For the dopant to occupy a semiconductor atom site without distorting the original lattice, its atomic size must be nearly identical to the host atom. Silicon and Germanium are tetravalent (Group 14), so dopants are chosen from nearby Group 15 (pentavalent like P, As, Sb) or Group 13 (trivalent like B, Al, In). Excessively high doping or large size mismatch ruins the crystal regularity. This lattice integrity is essential for defined energy bands.",
+   "formula": "N_{dopant} \\approx 10^{-6} N_{host}",
+   "example": "A silicon crystal has 5 × 10²⁸ atoms/m³. If it is doped with Phosphorus at a concentration of 2 ppm, the number of dopant atoms is 2 × 10⁻⁶ × 5 × 10²⁸ = 10²³ atoms/m³. This small fraction increases conductivity significantly while maintaining the diamond-like lattice structure. Check: 10²³ is 1/500,000th of host atoms.",
+   "shortcut": "Doping concentration is usually in 'ppm' (parts per million). Use Group 13 for p-type and Group 15 for n-type to match the size of Group 14 hosts.",
+   "insight": "Think of a brick wall; if you replace one brick with a slightly larger stone, the whole wall may crack. Doping requires an 'atomic fit' to keep the wall standing.",
+   "trap": "Assuming any impurity increases useful conductivity; if the atom size is very different, it creates defects rather than neat donor/acceptor levels.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/9ae0aa88528baaa2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "n",
+     "dopant": "P",
+     "caption": "Pentavalent dopant P in tetravalent Si lattice"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Energy Bands in n-type Semiconductors",
+   "gist": "Doping with pentavalent atoms creates a donor energy level Eₚ just below the conduction band.",
+   "core": "In an n-type semiconductor, pentavalent dopants like P or As provide extra electrons. These electrons are weakly bound to their parent atoms with very low ionization energies (≈ 0.01 eV for Ge, 0.05 eV for Si). Consequently, a new energy level Eₚ appears in the forbidden gap, situated extremely close to the conduction band bottom Ec. At room temperature, thermal energy is sufficient to shift almost all electrons from Eₚ into the conduction band. While the number of electrons ne increases significantly, the hole concentration nh decreases due to the higher recombination rate. This description assumes a low doping concentration to avoid band-edge merging.",
+   "formula": "E_c - E_d \\approx 0.05\\text{ eV (for Si)}",
+   "example": "Pure Si at 300 K has ni = 1.5 × 10¹⁶ m⁻³. If we dope it with 1 ppm of Arsenic (As), the donor concentration Nd ≈ 5 × 10²² m⁻³. Since ne ≈ Nd, the hole concentration is nh = ni² / ne = (1.5 × 10¹⁶)² / (5 × 10²²) = 4.5 × 10⁹ m⁻³. Check: nh < ni holds.",
+   "shortcut": "In n-type, ne ≈ Nd (donor density) because thermal generation of Si atoms is negligible compared to dopant ionization.",
+   "insight": "Think of Eₚ as a shallow step. Electrons only need a tiny 'nudge' of 0.05 eV to reach the conduction highway, compared to the 1.1 eV leap required in pure silicon.",
+   "trap": "Assuming the donor level Eₚ is in the middle of the gap; it is always specifically near the conduction band.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/7a62a0cd2211f85c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Energy Bands in n-type",
+      "Ec - Ed ≈ 0.05 eV (for Si)",
+      "Check: nh < ni holds"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Ionization Energy of n-type Dopants",
+   "gist": "Very small energy (~0.01 eV for Ge, 0.05 eV for Si) is needed to free the fifth electron from a pentavalent donor atom at room temperature.",
+   "core": "In an n-type semiconductor, pentavalent atoms (As, P, Sb) replace tetravalent Si or Ge. Four electrons form covalent bonds; the fifth is weakly bound. This is because the bonded electrons effectively shield the core, making the fifth electron's binding energy much lower than the band gap. While Si requires ~1.1 eV to excite an electron across the gap, the donor electron needs only ~0.05 eV. Consequently, at room temperature, almost all donor atoms are ionized, providing a high density of conduction electrons (ne ≈ ND). This donor level ED lies just below the conduction band edge EC. The process depends on the dopant size matching the host lattice.",
+   "formula": "E_{ion} \\approx 0.01 \\text{ to } 0.05 \\text{ eV}",
+   "example": "A Silicon crystal is doped with Arsenic. The energy required to shift an electron from the valence band to the conduction band is 1.1 eV. However, the energy to free the Arsenic's 5th electron is only 0.05 eV. At 300 K, thermal energy kB T ≈ 0.026 eV is enough to ionize most donors. Check: 0.05 eV << 1.1 eV.",
+   "shortcut": "Donor energy level ED is placed slightly below EC. This makes ne >> nh, effectively making electrons the majority carriers.",
+   "insight": "Think of the 5th electron as a 'free agent'. It is already part of the lattice but just needs a tiny 'nudge' to leave its parent atom and join the conduction pool.",
+   "trap": "Confusing the ionization energy of the dopant with the band gap energy. The dopant energy is roughly 20-100 times smaller.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/fe106691b0faf508.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Ionization Energy of n-type Dopants",
+      "Eion ≈ 0.01 to 0.05 eV",
+      "Check: 0.05 eV << 1.1 eV"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Trivalent Dopants and p-type Semiconductors",
+   "gist": "Doping with Group-13 elements (Al, B, In) creates a vacancy or 'hole' because the dopant has one less electron than the host Si/Ge atoms.",
+   "core": "When a trivalent atom (valency 3) replaces a Si atom, it forms bonds with only three neighbors. The fourth bond remains incomplete, creating a hole. This hole is a positive charge carrier. An electron from a neighboring Si atom can jump to fill this vacancy, effectively moving the hole to a new site. The trivalent atom, after accepting an electron, becomes a fixed negative ion core. These acceptor atoms create an energy level EA just above the valence band EV. At room temperature, electrons from the valence band easily jump to EA, leaving behind a high concentration of mobile holes (nh ≈ NA). The crystal remains electrically neutral despite nh >> ne.",
+   "example": "A silicon wafer is doped with Indium such that there is 1 dopant atom per 10⁶ Si atoms. With Si density 5 × 10²⁸ m⁻³, the acceptor concentration is Na = (5 × 10²⁸) / 10⁶ = 5 × 10²² m⁻³. Each dopant provides one hole, so nh ≈ 5 × 10²² m⁻³. Check: holes per m³ units are correct.",
+   "shortcut": "Acceptor = Trivalent = p-type (Holes majority). Remember: B-Al-Ga-In-Tl (BAGIT) are the common p-type dopants.",
+   "insight": "A hole isn't a physical particle like an electron; it is the absence of an electron that behaves like a positive charge in the presence of an electric field.",
+   "trap": "Mistaking the p-type material as positively charged. The total charge is zero because ions and carriers cancel out.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/b64522aa1a949318.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "p",
+     "dopant": "Al",
+     "caption": "Trivalent Al dopant creating a hole in Si lattice"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "p-type Minority and Majority carriers: nh ≫ ne",
+   "gist": "Holes are majority carriers (nh ≈ Na) and electrons are minority carriers. ne nh = ni² holds at thermal equilibrium.",
+   "core": "In p-type semiconductors, holes are the majority carriers because they are provided by both the trivalent dopants and intrinsic thermal excitation. Electrons, generated only by thermal breaking of Si-Si bonds, are the minority carriers. When dopants are added, the large number of holes increases the probability of electron-hole recombination, which further reduces the concentration of minority electrons below the intrinsic level. The acceptor energy level EA lies slightly above the valence band edge EV, making it easy for valence electrons to jump into EA, leaving holes behind. At room temperature, almost all Na atoms are ionised. High temperatures eventually make ni dominant, turning it intrinsic.",
+   "formula": "n_e n_h = n_i^2",
+   "example": "In Si at 300K, ni = 1.5 × 10¹⁶ m⁻³. If doped with Boron to nh = 10²² m⁻³, the electron density is ne = (ni)² / nh = (2.25 × 10³²) / 10²² = 2.25 × 10¹⁰ m⁻³. Check: ne (10¹⁰) << nh (10²²) confirms p-type.",
+   "shortcut": "For p-type, nh ≈ Na. Use ne = ni² / Na to find the minority carrier concentration quickly.",
+   "insight": "Doping 'suppresses' the minority carriers. By adding more holes, you make it much harder for a lone electron to survive without being 'filled' by a hole.",
+   "trap": "Assuming nh = ni + Na. Since Na ≫ ni, we simply use nh ≈ Na after accounting for recombination.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/b92d0951109a67fd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "nh ≫ ne",
+      "nₑ nₕ = nᵢ²",
+      "turning it intrinsic"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Mass Action Law: nₑnₕ = nᵢ²",
+   "gist": "In thermal equilibrium, the product of electron and hole concentrations is constant and depends only on temperature for a given semiconductor.",
+   "core": "The Law of Mass Action states that in a semiconductor at thermal equilibrium, the product of the free electron concentration (nₑ) and the hole concentration (nₕ) equals the square of the intrinsic carrier concentration (nᵢ). This relation holds for both intrinsic and extrinsic types. In intrinsic semiconductors, nₑ = nₕ = nᵢ. When doped, say to n-type, nₑ increases significantly while nₕ decreases due to an increased rate of recombination, keeping the product nᵢ² constant. Since nᵢ depends exponentially on temperature, the product is highly temperature-sensitive. This law assumes the system is in thermal equilibrium and not under external excitation like light or high voltage.",
+   "formula": "n_e n_h = n_i^2",
+   "example": "Pure Silicon has nᵢ = 1.5 × 10¹⁶ m⁻³. It is doped with Arsenic to a donor density ND = 5 × 10²² m⁻³. Assuming nₑ ≈ ND, the hole concentration is nₕ = nᵢ²/nₑ = (1.5 × 10¹⁶)² / (5 × 10²²) = 2.25 × 10³² / (5 × 10²²) = 4.5 × 10⁹ m⁻³. Check: (5 × 10²²) × (4.5 × 10⁹) = 2.25 × 10³² = nᵢ².",
+   "shortcut": "Doping one carrier type by a factor of 1000 reduces the other carrier type by the same factor of 1000.",
+   "insight": "Think of it like a chemical equilibrium: adding more of one reactant (electrons) forces the other (holes) to combine and disappear, keeping the total product steady.",
+   "trap": "Applying this law to non-equilibrium states, such as a diode under heavy forward bias or during light illumination.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/79ca2e9b483b228d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Mass Action Law: nₑnₕ = nᵢ²",
+      "nₑ nₕ = nᵢ²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Charge Neutrality: nₑ + Nₐ⁻ = nₕ + N^d⁺",
+   "gist": "Doped semiconductors remain electrically neutral despite the presence of majority charge carriers.",
+   "core": "In an extrinsic semiconductor, charge neutrality is maintained because every added dopant atom starts as a neutral atom. In n-type, a pentavalent atom donates a conduction electron but its nucleus remains as a fixed positive ion. In p-type, a trivalent atom accepts an electron to form a hole, becoming a fixed negative ion. The total negative charge (electrons and ionized acceptors) exactly balances the total positive charge (holes and ionized donors). This is a static equilibrium condition of the lattice. This principle ensures that the semiconductor does not carry a net macroscopic charge unless an external field is applied. Note that the term n-type or p-type refers only to the majority carrier type, not the net charge of the material.",
+   "formula": "n_e + N_a^- = n_h + N_d^+",
+   "example": "A Si crystal is doped with 5 × 10²² m⁻³ phosphorus atoms (donors). If thermal generation is negligible, nₑ ≈ N^d⁺ = 5 × 10²² m⁻³. The negative charge of 5 × 10²² electrons is balanced by the positive charge of 5 × 10²² P⁺ ions. Check: Net charge = e(5×10²² - 5×10²²) = 0 C.",
+   "shortcut": "Net charge is always zero. Don't confuse 'n-type' with 'negatively charged'; the 'n' stands for the majority carrier, not the net state.",
+   "insight": "Think of it like a crowded room: adding people (electrons) and chairs (ions) doesn't change the net charge of the room as long as the people brought their own chairs.",
+   "trap": "Assuming n-type semiconductors are negatively charged or p-type are positively charged.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/0e0089d43b6451e5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lattice2d",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "lattice2d",
+     "kind": "n_schematic",
+     "dopant": "P",
+     "caption": "Neutral n-type lattice: free electrons and fixed ions"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Minority Carrier Suppression: nₑnₕ = nᵢ²",
+   "gist": "Adding majority carriers increases the recombination rate, which significantly lowers the concentration of minority carriers.",
+   "core": "In an intrinsic semiconductor, the electron and hole densities are equal (nᵢ). When we add dopants, say donors in n-type, the electron density nₑ increases. This higher concentration of electrons increases the probability of an electron finding and recombining with a hole. Since the product nₑnₕ remains constant at a given temperature (Mass Action Law), the hole density nₕ must decrease. Thus, the dopant not only provides majority carriers but also 'cleans' the crystal of minority carriers. This relationship holds specifically under thermal equilibrium. At very high temperatures, thermal generation dominates, and the material reverts toward intrinsic behavior.",
+   "formula": "n_e n_h = n_i^2",
+   "example": "In Si at 300 K, nᵢ = 1.5 × 10¹⁶ m⁻³. If doped to nₑ = 5 × 10²² m⁻³, then nₕ = nᵢ² / nₑ = (2.25 × 10³²) / (5 × 10²²) = 4.5 × 10⁹ m⁻³. Minority holes dropped from 1.5 × 10¹⁶ to 4.5 × 10⁹. Check: (5×10²²)(4.5×10⁹) = 2.25×10³².",
+   "shortcut": "If nₑ >> nᵢ, then nₑ ≈ N^d (donor density). Calculate nₕ using nᵢ²/N^d.",
+   "insight": "It is like a dating pool: if the number of boys increases massively, the few girls present find partners much faster, leaving very few single girls (minority carriers).",
+   "trap": "Using nₑ = nₕ = nᵢ for doped semiconductors. This only applies to pure (intrinsic) crystals.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Conductivity Formula: σ = e(nₑμₑ + nₕμₕ)",
+   "gist": "Total conductivity is the sum of contributions from both electrons and holes, depending on their densities and mobilities.",
+   "core": "The conductivity σ of a semiconductor is determined by two charge carriers: free electrons in the conduction band and holes in the valence band. The drift velocity of a carrier per unit electric field is called mobility (μ = v^d/E). Total current density J = Jₑ + Jₕ = e nₑ vₑ + e nₕ vₕ. Substituting v^d = μE gives σ = e(nₑμₑ + nₕμₕ). In intrinsic semiconductors, nₑ = nₕ = nᵢ. In extrinsic semiconductors, one term usually dominates. For n-type, σ ≈ e nₑ μₑ. Generally, electron mobility μₑ is higher than hole mobility μₕ because holes represent the movement of bound electrons. This formula assumes low electric fields where mobility is constant.",
+   "formula": "\\sigma = e(n_e \\mu_e + n_h \\mu_h)",
+   "example": "A Si sample has nₑ = 5 × 10²² m⁻³ and μₑ = 0.135 m²/Vs. Neglecting holes, σ = (1.6 × 10⁻¹⁹ C)(5 × 10²² m⁻³)(0.135 m²/Vs) = 8 × 10³ × 0.135 = 1080 Ω⁻¹m⁻¹. Check: Unit is C · m⁻³ · m² · V⁻¹ · s⁻¹ = A · V⁻¹ · m⁻¹ = S/m.",
+   "shortcut": "For n-type, ignore nₕ; for p-type, ignore nₑ. Mobility μₑ is typically 2-3 times μₕ in silicon.",
+   "insight": "Conductivity is like traffic flow: it depends on how many vehicles there are (density) and how easily they can move (mobility).",
+   "trap": "Adding mobilities (μₑ + μₕ) directly without multiplying by their respective densities.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/630b75b9b857d1d7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Conductivity Formula: σ = e",
+      "σ = e(nₑ μₑ + nₕ μₕ)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Temperature Dependence of Extrinsic Carriers",
+   "gist": "Majority carrier concentration remains stable over room temperature, unlike intrinsic semiconductors which vary exponentially.",
+   "core": "In extrinsic semiconductors, majority carriers are primarily provided by dopant ionization. Because the ionization energy for dopants is very small (~0.01 to 0.05 eV), almost all dopant atoms are ionized at room temperature. Thus, the majority carrier density (nₑ in n-type) is roughly equal to the dopant density (N^d) and stays nearly constant over a wide temperature range. This is called the 'extrinsic range'. At very low temperatures, carriers 'freeze out' back into dopant atoms. At very high temperatures, thermal generation of electron-hole pairs becomes so large that nᵢ exceeds N^d, making the material behave like an intrinsic semiconductor again. Most devices operate in the stable extrinsic range.",
+   "example": "A Ge crystal (Eg = 0.72 eV) is doped with N^d = 10²³ m⁻³. At 300 K, nᵢ ≈ 2 × 10¹⁹ m⁻³. Since N^d >> nᵢ, nₑ ≈ 10²³ m⁻³. If T increases to 400 K, nᵢ might rise to 10²², but nₑ remains ≈ 10²³ until nᵢ ≈ N^d. Check: Extrinsic behavior dominates as long as N^d > nᵢ.",
+   "shortcut": "In the operating range, the number of majority carriers is simply the number of dopant atoms added per unit volume.",
+   "insight": "Intrinsic semiconductors are like a forest where trees grow only when it's hot. Doping is like planting permanent trees that stay there regardless of the weather.",
+   "trap": "Forgetting that at very high temperatures, any doped semiconductor eventually becomes intrinsic.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/c4668019392a1f41.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Temperature Dependence of Extrinsic",
+      "unlike intrinsic semiconductors"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "n-type vs p-type schematic representations",
+   "gist": "n-type shows fixed positive donor ions with free electrons; p-type shows fixed negative acceptor ions with free holes.",
+   "core": "In n-type semiconductors, pentavalent dopants (like P or As) donate an electron, leaving behind a fixed positive core. The material is represented by positive circles (immobile ions) and dots (majority electrons). Conversely, in p-type semiconductors, trivalent dopants (like Al or B) create a hole and become negatively charged by 'accepting' a fourth electron. This is represented by negative circles (immobile ions) and empty circles (majority holes). Despite these charged carriers and ions, the total crystal remains electrically neutral because the dopant atom was neutral before entering the lattice. The schematic highlights only the majority species and their corresponding ionized sites.",
+   "example": "In a Si crystal with 5 × 10²² P atoms/m³, there are 5 × 10²² fixed positive P⁺ ions and approximately 5 × 10²² free electrons. The net charge density ρ = e(ND + p - NA - n) = 0. Check: Sum of charges is zero.",
+   "shortcut": "n-type: Positive ion + dot (electron). p-type: Negative ion + circle (hole). The 'n' and 'p' refer to the majority carrier sign.",
+   "insight": "Think of the ionized cores as 'anchors' in the lattice. They are stuck in the crystal structure while the associated carriers are free to roam.",
+   "trap": "Thinking n-type material is negatively charged. It is electrically neutral; only the carriers are negative.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/3ef4227f72a92296.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "n-type vs p-type schematic",
+      "Check: Sum of charges is zero"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Doping concentration and conductivity",
+   "gist": "Adding just a few parts per million (ppm) of impurity increases semiconductor conductivity by several orders of magnitude.",
+   "core": "Semiconductors at room temperature have very low intrinsic conductivity. To make them useful for devices, we add specific impurities (dopants) in a controlled process called doping. The dopant atoms must have a size similar to the host Si or Ge atoms to avoid distorting the lattice. Even a tiny amount, like 1 ppm (one dopant atom for every million host atoms), provides a massive increase in the number of free charge carriers. For example, in Si with 5 × 10²⁸ atoms/m³, 1 ppm doping provides 5 × 10²² carriers/m³, which is about 10⁶ times the intrinsic carrier density. The ionization energy required to free these extrinsic carriers is very low (~0.01 to 0.05 eV).",
+   "formula": "N_D = \\text{Doping Ratio} \\times N_{host}",
+   "example": "Si has 5 × 10²⁸ atoms/m³. If doped with Indium at 2 ppm, NA = 2 × 10⁻⁶ × 5 × 10²⁸ = 10²³ holes/m³. This dominates the intrinsic ni = 1.5 × 10¹⁶ m⁻³. Check: NA/ni ≈ 6.6 × 10⁶.",
+   "shortcut": "Conductivity σ ≈ n e μ. Since n increases 10⁶ times with ppm doping, σ also increases 10⁶ times.",
+   "insight": "Like adding a drop of ink to a bucket of water, a tiny amount of impurity completely changes the electrical 'color' of the crystal.",
+   "trap": "Thinking that any impurity increases conductivity. The dopant must be 'suitable' (Group 3 or 5) and sized correctly.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/c57fc3e7f7d890d8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Doping concentration",
+      "ND = Doping Ratio × Nhost",
+      "Check: NA/ni ≈ 6.6 × 10⁶"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Energy band changes in extrinsic semiconductors",
+   "gist": "Doping introduces new energy levels: Donor levels ED near the conduction band and Acceptor levels EA near the valence band.",
+   "core": "In n-type Si, donor atoms introduce a discrete energy level ED just below the conduction band edge EC. The gap EC - ED is very small, roughly 0.05 eV for Si and 0.01 eV for Ge. At room temperature, thermal energy kT is enough to ionize almost all donor atoms, moving their electrons into the conduction band. In p-type Si, acceptor atoms create a level EA just above the valence band edge EV. Electrons from the valence band easily jump to EA, leaving behind holes in the valence band. This requires very little energy, meaning that at room temperature, the majority carrier density is determined almost entirely by the dopant concentration.",
+   "example": "For Ge, Eg = 0.72 eV. The donor level ED is only 0.01 eV below EC. Thermal energy at 300 K is kB T ≈ 0.026 eV, which easily ionizes the donors. Check: kB T > Eion implies high ionization.",
+   "shortcut": "Donor level ED is near EC (n-type). Acceptor level EA is near EV (p-type).",
+   "insight": "Imagine a ladder where the rungs are too far apart (Intrinsic). Doping adds a tiny footstool near the top or bottom, making the climb easy.",
+   "trap": "Placing the donor level in the middle of the band gap. It must be very close to the Conduction Band.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/884f1ed18a37cfe8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Energy band changes in extrinsic",
+      "requires very little energy"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s03",
+   "title": "Temperature effects on carrier concentration",
+   "gist": "At very high temperatures, extrinsic semiconductors lose their n-type or p-type character and behave as intrinsic materials.",
+   "core": "The carrier concentration in an extrinsic semiconductor has two components: dopant-contributed (fixed) and thermally generated (temperature-dependent). At room temperature, the dopant contribution dominates. However, as temperature T increases, the intrinsic carrier concentration ni grows exponentially (ni ∝ T^(3/2) exp(-Eg/2kT)). Eventually, ni becomes much larger than the dopant concentration ND or NA. At this 'intrinsic temperature', the material's special extrinsic properties vanish, and ne ≈ nh ≈ ni. This sets an upper operating temperature limit for semiconductor devices like transistors and diodes. Below room temperature, if T is very low, carriers may 'freeze out' back into the impurity levels.",
+   "example": "A Si sample doped with 10²¹ As atoms/m³ is extrinsic at 300 K (ni ≈ 10¹⁶). If heated until ni reaches 10²² m⁻³, the As contribution becomes negligible. Check: ni ≫ ND means intrinsic behavior.",
+   "shortcut": "Extrinsic region is where ne ≈ ND. Intrinsic region is where ne ≈ ni. High T always leads to intrinsic.",
+   "insight": "Doping is like a head start in a race. As the race (temperature) gets long enough, the head start becomes insignificant compared to the total distance.",
+   "trap": "Assuming ne is always constant in an n-type semiconductor. It increases when T is high enough to generate ni.",
+   "ncert": "NCERT Physics XII, 14.4 Extrinsic Semiconductor",
+   "figure": {
+    "key": "kit/5f7d4ac2ee1b036e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Temperature effects on carrier",
+      "Below room temperature",
+      "Check: ni ≫ ND means intrinsic behavior"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "p-n Junction formation: Joining p and n regions",
+   "gist": "A p-n junction is created within a single semiconductor crystal by doping one part with acceptors and the other with donors, creating a metallurgical interface.",
+   "core": "A p-n junction is the fundamental building block of semiconductor electronics. It is not formed by physically pressing two separate slabs together because microscopic surface roughness prevents atomic-level contact, creating a discontinuity. Instead, it is fabricated on a single wafer of silicon or germanium. By precisely adding trivalent impurities to one section and pentavalent impurities to the adjacent section, a p-type and n-type region are formed within the same lattice. This creates a boundary known as the metallurgical junction where charge carrier concentrations change abruptly. The behavior of this junction under external bias governs the operation of diodes and transistors. The crystal remains electrically neutral as a whole.",
+   "example": "A silicon wafer is initially doped with boron (acceptors) at 10¹⁷ atoms/cm³. In a specific region, phosphorus (donors) is diffused at a higher concentration of 10¹⁸ atoms/cm³. The net dopant changes that region to n-type, forming a junction. Check: Net doping is ND - NA > 0.",
+   "shortcut": "A p-n junction must be a single continuous crystal lattice; separate blocks won't work due to air gaps and surface oxides.",
+   "insight": "Think of it as a single house where half the rooms are painted red and half blue; there is no gap in the structure, only a change in the internal environment.",
+   "trap": "Thinking a p-n junction can be made by just pressing a p-type and n-type block together.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/8d728a40177f123f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "p-n Junction formation",
+      "Check: Net doping is ND - NA > 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Diffusion: Motion due to concentration gradients",
+   "gist": "Majority carriers move across the junction (p → n for holes, n → p for electrons) solely due to their high concentration on one side.",
+   "core": "In a newly formed p-n junction, there is a massive concentration gradient. The p-region has a high density of holes, while the n-region has a high density of electrons. Due to thermal motion, holes naturally diffuse from the p-side to the n-side, and electrons diffuse from the n-side to the p-side. This process is purely statistical and does not require an external electric field. As carriers cross the junction, they leave behind immobile ionized dopant atoms (positive donors on the n-side and negative acceptors on the p-side). This diffusion is the primary mechanism that initiates the formation of the depletion region. The process eventually slows down as a counteracting electric field develops.",
+   "example": "If pₚ = 10¹8 cm⁻3 and pₙ = 10⁴ cm⁻3, the concentration ratio is 10¹8/10⁴ = 10¹4, so the hole diffusion drive is very large. Units cancel in the ratio.\nCheck: The ratio is dimensionless as expected, and 10^(18-4) confirms the magnitude of 10¹4.",
+   "shortcut": "Diffusion: p → n (holes) and n → p (electrons). It always moves carriers from high to low concentration zones.",
+   "insight": "It is like opening a perfume bottle; the molecules spread from the high-concentration bottle to the low-concentration room until equilibrium is reached.",
+   "trap": "Assuming diffusion is caused by an electric field; it is actually driven by the concentration gradient.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/97ccd63124c229ed.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pn",
+     "bias": "none",
+     "caption": "Diffusion of majority carriers across the junction"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Depletion Region: The charge-free zone",
+   "gist": "A thin layer (≈ 0.1 µm) at the junction, depleted of mobile carriers and containing only fixed, immobile ionised dopant atoms.",
+   "core": "As majority carriers diffuse across the junction, they recombine with carriers of the opposite type or simply move away from their parent dopant atoms. This leaves a region near the junction containing only fixed, immobile ions: positive donor ions on the n-side and negative acceptor ions on the p-side. Because this region is 'depleted' of mobile charge carriers (electrons and holes), it is called the depletion region. Its thickness is typically on the order of 10⁻⁷ m (0.1 mum). These fixed ions create a built-in electric field pointing from n → p, which opposes further diffusion. The existence of this region is why a diode does not conduct significantly until the barrier potential is overcome.",
+   "formula": "d \\approx 10^{-7} \\text{ m}",
+   "example": "A p-n junction has a depletion width of 0.5 mum. If the barrier potential is 0.7 V, the internal electric field E = V/d = 0.7 / (0.5 × 10⁻⁶) = 1.4 × 10⁶ V/m. Check: Unit is V/m, magnitude is very large.",
+   "shortcut": "Depletion region = Fixed ions only. No free electrons or holes. Points from n (+) to p (-).",
+   "insight": "Imagine a 'no-man's land' between two armies where only the heavy, immobile artillery (ions) remains, and the soldiers (carriers) have cleared out.",
+   "trap": "Thinking the depletion region is charged; the region has space charge, but the overall semiconductor crystal remains neutral.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/8f60fbfd5939a001.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pn",
+     "bias": "none",
+     "caption": "Depletion layer with fixed ions and built-in field"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Junction Equilibrium: I(diff) = I(drift)",
+   "gist": "Net current becomes zero when the diffusion of majority carriers is exactly balanced by the drift of minority carriers.",
+   "core": "In a p-n junction, a concentration gradient drives holes from p to n and electrons from n to p, creating a diffusion current I(diff). Simultaneously, the built-in electric field in the depletion region pushes minority carriers in the opposite direction, creating a drift current I(drift). Initially, I(diff) is much larger than I(drift). As the space-charge layer widens, the electric field strengthens, increasing I(drift). Equilibrium is reached when the magnitudes of these two currents are equal, resulting in zero net current across the junction. This state defines the steady-state barrier potential. This equilibrium holds only in the absence of any external biasing voltage.",
+   "example": "A p-n junction has a diffusion current of 2.0 µA. If the junction is in thermal equilibrium with no external circuit connected, the drift current must be exactly 2.0 µA in the opposite direction. The net current I = I(diff) - I(drift) = 2.0 - 2.0 = 0 µA. Check: Net current is 0 A.",
+   "shortcut": "At equilibrium, Inet = 0. Diffusion is due to concentration gradient; drift is due to electric field.",
+   "insight": "Think of it as a busy room: more people want to leave (diffusion), but a strong wind at the door pushes them back in (drift) until the flow rates match.",
+   "trap": "Thinking no carriers cross at equilibrium; individual carriers still cross both ways, and only the net current is zero.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/bee6fcde74ddf6d8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Junction Equilibrium: I = I",
+      "Check: Net current is 0 A"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Barrier Potential (V₀): The Junction Guard",
+   "gist": "The potential difference across the depletion layer created by immobile ions that opposes the further diffusion of majority carriers.",
+   "core": "When electrons diffuse from n to p, they leave behind immobile positive donor ions on the n-side. Similarly, holes diffusing from p to n leave immobile negative acceptor ions on the p-side. This separation of charges creates a space-charge region or depletion layer. The resulting potential difference, with the n-side positive and the p-side negative, is the barrier potential V₀. It acts as a hill that prevents majority carriers from crossing the junction. This potential depends on the semiconductor material, doping concentration, and temperature. It is a 'built-in' potential and cannot be measured directly with a voltmeter across the terminals.",
+   "formula": "V_0 = V_n - V_p > 0",
+   "example": "In a silicon p-n junction, if the potential at the edge of the p-region depletion layer is 0 V and at the n-region edge it is 0.7 V, the barrier potential is V₀ = 0.7 - 0 = 0.7 V. This 0.7 V must be overcome for significant current to flow. Check: V₀ unit is Volts.",
+   "shortcut": "The n-side is always at a higher potential than the p-side in a p-n junction at equilibrium.",
+   "insight": "The barrier is like a dam. Water (charge) can only flow over the top if its level (energy) is raised above the dam's height.",
+   "trap": "Trying to read V0 with a voltmeter across the terminals; contact potentials at the probes cancel the built-in barrier, so nothing is read.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/9714e915c2c32f04.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Barrier Potential",
+      "V₀ = Vₙ - Vₚ > 0",
+      "Check: V₀ unit is Volts"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Barrier Height: The Energy Hill",
+   "gist": "The energy barrier eV₀ that majority carriers must climb to cross the junction, represented by a shift in energy bands.",
+   "core": "Barrier height is the energy equivalent of the barrier potential, given by eV₀. On the energy band diagram, the bands on the n-side are shifted downwards relative to the p-side. For an electron to move from the n-side conduction band to the p-side, it must possess enough thermal energy to 'climb' this energy hill. Similarly, holes in the p-side valence band must overcome the same energy barrier to reach the n-side. Only a small fraction of majority carriers with high kinetic energy can cross this barrier at room temperature. External forward bias lowers this height, while reverse bias increases it.",
+   "formula": "E_{barrier} = e V_0",
+   "example": "For a Germanium diode with a barrier potential V₀ = 0.3 V, the barrier height for an electron is E = (1.6 × 10⁻¹⁹ C)(0.3 V) = 0.48 × 10⁻¹⁹ J. In electron-volts, this is simply 0.3 eV. Check: 0.3 V corresponds to 0.3 eV.",
+   "shortcut": "Energy barrier in eV is numerically equal to the barrier potential in Volts.",
+   "insight": "Doping creates the hill. Electrons are like balls trying to roll up the hill from the n-side; only the fastest make it.",
+   "trap": "Confusing barrier height (eV₀) with band gap (Eg). Band gap is a material property; barrier height depends on doping.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/f4a055a88b9f967a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Barrier Height: The Energy Hill",
+      "Ebarrier = e V₀",
+      "External forward bias lowers this height",
+      "Check: 0.3 V corresponds to 0.3 eV"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Typical Barrier Potential Values: Si vs Ge",
+   "gist": "At room temperature, the barrier potential V₀ is roughly 0.7 V for Silicon and 0.3 V for Germanium.",
+   "core": "The barrier potential V₀ is a characteristic value for a p-n junction that determines the 'knee voltage' at which it starts conducting significantly. For Silicon (Si), V₀ is approximately 0.7 V, and for Germanium (Ge), it is approximately 0.3 V. These values arise because Si has a larger band gap (~1.1 eV) than Ge (~0.7 eV), leading to different intrinsic carrier concentrations and different fermi level shifts upon doping. When a forward bias V is applied, the effective barrier becomes (V₀ - V). Thus, a Si diode requires more forward voltage to 'turn on' than a Ge diode. These values decrease slightly as temperature increases.",
+   "example": "A circuit has a Silicon diode in series with a 10 V battery. To find the voltage across the load, subtract the barrier: V(load) = 10 V - 0.7 V = 9.3 V. If it were Germanium, V(load) = 10 V - 0.3 V = 9.7 V. Check: Si drop > Ge drop.",
+   "shortcut": "Remember: 0.7 V for Si, 0.3 V for Ge. Si is much more common in modern electronics.",
+   "insight": "Silicon's higher barrier makes it more stable against temperature-induced leakage currents compared to Germanium.",
+   "trap": "Treating the diode as a perfect 0 V switch. Always account for the 0.7 V or 0.3 V drop in forward bias calculations.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/6a09c2dd5a9a2f13.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Typical Barrier Potential Values",
+      "Check: Si drop > Ge drop"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Electric Potential Profile across Junction",
+   "gist": "The potential increases smoothly from the p-side to the n-side within the depletion region.",
+   "core": "Outside the depletion region, the semiconductor is neutral, so the electric potential is constant. Inside the depletion region, an electric field exists, pointing from the positive ions (n-side) to the negative ions (p-side). Since the electric field E = -dV/dx, a field pointing from n to p implies the potential V increases from p to n. The potential profile is usually parabolic near the edges and reaches its maximum value on the n-side. This potential 'step' is the barrier V₀. The height of this step is what majority carriers see as an obstacle to their diffusion. This profile exists only within the depletion width W.",
+   "example": "If the potential on the p-side is Vₚ = 0 V and the barrier potential is 0.7 V, the potential on the n-side will be Vₙ = 0.7 V. The graph of V vs x will be a rising curve from 0 to 0.7 V across the distance W. Check: Potential is higher on n-side.",
+   "shortcut": "Graph of V vs x: Flat (p-side) → Rising (depletion) → Flat (n-side).",
+   "insight": "Moving from p to n is like walking uphill; the electric field is the 'slope' that pushes you back down if you are a positive charge.",
+   "trap": "Drawing the potential higher on the p-side. Remember n-side has positive ions, hence higher potential.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/bf2948b28a0264e6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Electric Potential Profile across",
+      "Check: Potential is higher on n-side"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Charge Density Profile in Depletion Layer",
+   "gist": "Net charge density is negative in the p-side depletion, positive in the n-side depletion, and zero in bulk regions.",
+   "core": "In the 'bulk' regions far from the junction, the number of mobile carriers equals the number of dopant ions, so net charge density ρ is zero. Within the depletion region, mobile carriers have left. On the p-side of the junction, immobile negative acceptor ions are exposed, giving a negative charge density (ρ = -eNA). On the n-side, immobile positive donor ions are exposed, giving a positive charge density (ρ = +eND). For a neutral crystal, the total negative charge on the p-side must equal the total positive charge on the n-side. This determines how far the depletion layer extends into each side.",
+   "formula": "q_p + q_n = 0",
+   "example": "If ND = 10²3 m⁻³ on the n-side, the charge density is ρ = (1.6 × 10⁻¹⁹ C)(10²³ m⁻³) = 1.6 × 10⁴ C/m³, and the p-side carries −1.6 × 10⁴ C/m³ when NA = 10²³ m⁻³. Check: ρ has units of C/m³.",
+   "shortcut": "Charge density ρ vs x: 0 (bulk p) → Negative (depletion p) → Positive (depletion n) → 0 (bulk n).",
+   "insight": "The junction acts like a charged capacitor, but the 'plates' are volumes of ionised atoms instead of thin metal sheets.",
+   "trap": "Assuming ρ is zero inside the depletion region. It is depleted of *mobile* charges, not all charges.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/30cb7a7c266cb52a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": -2,
+      "max": 2
+     },
+     "y": {
+      "label": "Charge Density",
+      "min": -2,
+      "max": 2
+     },
+     "bars": [
+      {
+       "x": -0.5,
+       "y": -1.5,
+       "label": "-q"
+      },
+      {
+       "x": 0.5,
+       "y": 1.5,
+       "label": "+q"
+      }
+     ],
+     "caption": "Space charge density ρ across the junction"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Doping and Depletion Width: W ∝ 1/√N",
+   "gist": "Heavy doping shrinks the depletion width because fewer atomic layers are needed to provide the required balancing charge.",
+   "core": "The width W of the depletion region is inversely related to the doping concentration. When a region is heavily doped (high NA or ND), the density of immobile ions is very high. Consequently, the required total space charge to set up the barrier potential V₀ can be found within a very thin layer. Conversely, in lightly doped semiconductors, the depletion region must extend deeper into the bulk to uncover enough ions, making W larger. If one side is doped much more heavily than the other, the depletion region extends almost entirely into the lightly doped side. This principle is used to control the breakdown voltage and capacitance of diodes.",
+   "formula": "W \\propto \\frac{1}{\\sqrt{N}}",
+   "example": "If the doping concentration is increased by a factor of 4, W decreases by √4 = 2. A width of 0.6 µm becomes 0.3 µm. Check: higher N means smaller W.",
+   "shortcut": "Heavy doping → Thin depletion layer → Stronger electric field for the same V₀.",
+   "insight": "Think of a crowd: if people are packed tightly (high doping), you only need to go a few rows deep to find 100 people (total charge).",
+   "trap": "Thinking W is larger for heavy doping. It's the opposite: more 'stuff' per unit volume means less volume is needed.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/f95216edf2e9a746.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pn",
+     "bias": "none",
+     "caption": "Thin depletion region in a heavily doped junction"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Contact Potential: V₀ in a p-n Junction",
+   "gist": "An internal potential barrier V₀ develops at the junction, opposing carrier diffusion and maintaining equilibrium without external current.",
+   "core": "When a p-n junction forms, holes from p-side and electrons from n-side diffuse across the boundary. This leaves behind immobile ionised donor ions (positive) on the n-side and acceptor ions (negative) on the p-side. This space-charge region, called the depletion layer, creates an electric field directed from n to p. This field causes a 'drift' current of minority carriers that eventually balances the 'diffusion' current. The resulting potential difference is the barrier potential V₀. Crucially, V₀ cannot be measured by a voltmeter because any probe contact creates new junctions whose contact potentials exactly cancel V₀ in a closed loop. The barrier height depends on doping levels and temperature.",
+   "formula": "I_{diff} = I_{drift} \\text{ (at equilibrium)}",
+   "example": "In a silicon p-n junction at 300 K, the barrier potential V₀ is typically 0.7 V. If the depletion width is 0.5 μm, the average electric field E = V₀/d = 0.7 / (0.5 × 10⁻⁶) = 1.4 × 10⁶ V/m. This massive field prevents further majority carrier flow. Check: V is in volts, d in meters, E in V/m.",
+   "shortcut": "V₀ is an internal equilibrium potential. It opposes majority carriers (diffusion) but assists minority carriers (drift).",
+   "insight": "Think of V₀ as a hill: electrons from the n-side need extra thermal energy to climb up to the p-side, while holes from the p-side must climb 'down' to the n-side.",
+   "trap": "Trying to measure V₀ by connecting a voltmeter to the ends of an unbiased diode; the meter will always read zero.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/16fb8539afad3df8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pn",
+     "bias": "none",
+     "caption": "Unbiased p-n junction showing the depletion region."
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "High resistance of the depletion region",
+   "gist": "The depletion layer lacks mobile charge carriers (electrons and holes), making it a high-resistance barrier within the p-n junction.",
+   "core": "During the formation of a p-n junction, majority carriers diffuse across the metallurgical boundary. Electrons from the n-side and holes from the p-side recombine near the interface, leaving behind immobile ionised donor and acceptor cores. This region is called the depletion region because it is depleted of free, mobile charge carriers. Since conductivity depends on the availability of mobile carriers, this layer behaves as a high-resistance region. The rest of the p-type and n-type bulk remains relatively conductive. This high-resistance barrier is the reason why a specific threshold voltage is needed to drive current through the junction. The thickness of this layer is typically on the order of 10⁻⁷ m.",
+   "example": "A silicon diode has a depletion width of 0.5 µm and a junction area of 1 mm². If the effective carrier concentration in this region drops by a factor of 10⁶ compared to the bulk, the resistance of this tiny 0.5 µm layer can exceed the resistance of the entire remaining cm-long bulk crystal. Check: Resistance ∝ 1/conductivity.",
+   "shortcut": "Think of the depletion layer as an insulator sandwiched between two conductors; it blocks flow until an external field 'pushes' carriers through.",
+   "insight": "It is like a 'no-man's land' between two armies where all soldiers (carriers) have neutralized each other, leaving only a static fence (ionised cores).",
+   "trap": "Assuming the depletion region is a physical gap. It is a region of the crystal lattice that is simply missing free charges.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/354dc466eba204cf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pn",
+     "bias": "none",
+     "caption": "Depletion region with immobile ions and no free carriers"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s04",
+   "title": "Internal Electric Field and Barrier Potential",
+   "gist": "The ionised cores in the depletion region create a strong electric field (up to 10⁶ V/m) that opposes diffusion and drives drift current.",
+   "core": "The separation of positive donor ions on the n-side and negative acceptor ions on the p-side creates an internal electric field directed from n to p. This field creates a barrier potential (V₀), typically 0.7 V for Si and 0.3 V for Ge. Because the depletion width (W) is extremely thin (approx 10⁻⁶ m), the resulting electric field strength E = V₀/W is enormous. This field opposes the further diffusion of majority carriers but assists the 'drift' of minority carriers across the junction. At equilibrium, the diffusion current and drift current are equal and opposite, resulting in zero net current. This internal field is the fundamental mechanism that governs diode rectification.",
+   "formula": "E = \\frac{V_0}{W}",
+   "example": "For a silicon p-n junction, the barrier potential is V₀ = 0.7 V and the depletion width is W = 10⁻⁷ m. The internal electric field E = 0.7 / 10⁻⁷ = 7 × 10⁶ V/m. This is a very high field, sufficient to cause dielectric breakdown in many insulators. Check: V/m is the unit for E-field.",
+   "shortcut": "Field points from N to P. It 'pushes' holes back to P and electrons back to N, stopping the majority carrier flow.",
+   "insight": "Even though 0.7 V seems small, the 'distance' over which it acts is so tiny that the electrical 'slope' is steeper than a mountain cliff.",
+   "trap": "Taking the field direction as p to n; it points n to p, from positive donor ions toward negative acceptor ions.",
+   "ncert": "NCERT Physics XII, 14.5 p-n Junction",
+   "figure": {
+    "key": "kit/052d17ce7e364ba0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Internal Electric Field and Barrier",
+      "E = V₀/W",
+      "Check: V/m is the unit for E-field"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Forward Bias Effect: Reduced Barrier (V₀ - V)",
+   "gist": "Forward bias narrows the depletion width and lowers the effective barrier height to (V₀ - V), facilitating majority carrier diffusion.",
+   "core": "When a p-n junction is forward biased, the applied potential V works against the equilibrium barrier potential V₀. This results in an effective barrier height of (V₀ - V). As the barrier lowers, the depletion region width decreases, allowing majority carriers from both sides to diffuse across the junction. Electrons from the n-side are 'injected' into the p-side, and holes from the p-side are 'injected' into the n-side, where they become minority carriers. This process creates a concentration gradient that drives carrier diffusion further into the neutral regions. The total forward current is the sum of these hole and electron diffusion currents, typically measured in milliamperes (mA). If the applied voltage exceeds V₀, the barrier is essentially eliminated.",
+   "formula": "V_{eff} = V_0 - V",
+   "example": "With V₀ = 0.7 V and forward bias V = 0.8 V, Veff = 0.7 − 0.8 = −0.1 V, meaning the barrier is fully removed and injection is strong. Check: Veff < 0 implies the barrier no longer opposes carriers.",
+   "shortcut": "In FB, depletion width ∝ (V₀ - V). As V increases, the width and the barrier height both shrink.",
+   "insight": "Majority carriers are 'injected' across the junction. Near the junction, the minority carrier density becomes much higher than its equilibrium value.",
+   "trap": "Mistakenly adding the voltages (V₀ + V) in forward bias; they are subtractive because the fields are in opposite directions.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/a5c2b7bbf2c91ec9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pn",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "pn",
+     "bias": "forward",
+     "caption": "Depletion layer narrows and barrier height reduces to V₀-V"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Minority Carrier Injection in Forward Bias",
+   "gist": "Applied voltage pushes majority carriers across the junction, where they become minority carriers near the boundary.",
+   "core": "When a p-n junction is forward biased, the external field opposes the built-in barrier potential V₀. This reduces the depletion width and lowers the barrier height to (V₀ - V). Consequently, electrons from the n-side gain enough energy to cross into the p-side, and holes from the p-side move into the n-side. Upon crossing, these charges are now minority carriers in their new regions. This localized increase in minority carrier concentration at the junction edges creates a gradient. These injected carriers then diffuse toward the ohmic contacts, maintaining a steady current flow. This process is the fundamental mechanism for current in a forward-biased diode.",
+   "example": "In a silicon diode, a forward bias of 0.8 V is applied. If the built-in potential V₀ is 0.7 V, the effective barrier height becomes 0.7 - 0.8 = -0.1 V. This negative effective barrier means the potential hill has been removed for majority carriers. Check: Veff < 0 implies heavy injection.",
+   "shortcut": "Injection = Crossing the junction. Once they cross, they are 'minority' and they 'diffuse'.",
+   "insight": "Imagine a hill being flattened by a bulldozer. As the hill lowers, the crowd (majority carriers) that was held back can easily flood the other side.",
+   "trap": "Thinking injection is a 'drift' process; it is actually driven by diffusion once the barrier is lowered.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/37bb653ea90ac4fd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Minority Carrier Injection",
+      "Check: Veff < 0 implies heavy injection"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Forward Bias Current Characteristics",
+   "gist": "Total diode current is the sum of hole and electron diffusion currents, typically measured in milliamperes (mA).",
+   "core": "The forward current in a semiconductor diode results from the diffusion of injected minority carriers. As the forward voltage V increases, the number of carriers with sufficient energy to overcome the barrier increases exponentially. For very low voltages, the current is negligible because the barrier still blocks most carriers. Once the threshold is crossed, the current rises sharply. This current is the sum of the hole diffusion current and the electron diffusion current. In typical junction diodes, this magnitude is in the mA range. The total current is limited by the external circuit resistance to prevent overheating and subsequent destruction of the device.",
+   "formula": "I \\approx I_s [exp(eV/kT) - 1]",
+   "example": "A silicon diode at room temperature shows a current of 2 mA at 0.6 V. If the voltage is increased to 0.7 V, the current might jump to 40 mA. The resistance is not constant. Dynamic resistance rd = ΔV/ΔI = (0.7-0.6)/(40-2) × 10³ ≈ 2.63 Ω. Check: unit is Ohm.",
+   "shortcut": "Forward current is mA (milliamps). It grows exponentially after the knee voltage.",
+   "insight": "Unlike a resistor where I ∝ V, a diode acts like a valve that opens wider and wider as you push harder.",
+   "trap": "Using a microammeter to measure forward current; the high mA current would likely damage a sensitive μA meter.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/8734a1b564aa1962.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "V (V)",
+      "min": 0,
+      "max": 1
+     },
+     "y": {
+      "label": "I (mA)",
+      "min": 0,
+      "max": 100
+     },
+     "curves": [
+      {
+       "fn": "0.1*(exp(7*x)-1)",
+       "label": "Si diode"
+      }
+     ],
+     "points": [
+      {
+       "x": 0.7,
+       "y": 13.3,
+       "label": "Knee"
+      }
+     ],
+     "caption": "Exponential current rise in forward bias"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Knee Voltage or Threshold Voltage (Vₖ)",
+   "gist": "The specific forward voltage (~0.7V for Si, ~0.2V for Ge) at which the diode current begins to increase rapidly.",
+   "core": "The V-I characteristic of a diode is non-linear. Below a certain voltage, the applied field is insufficient to significantly reduce the depletion layer's barrier. The current remains extremely small, almost zero on a mA scale. This characteristic voltage is known as the cut-in or knee voltage. For Silicon, it is approximately 0.7 V, while for Germanium, it is around 0.2 V. Once the applied bias exceeds this value, the barrier is effectively overcome, and current increases significantly even for small voltage increments. In circuit analysis, a diode is often treated as an open circuit below Vₖ and a battery of Vₖ in series with a small resistance above it.",
+   "formula": "V > V_{threshold}",
+   "example": "A circuit has a 5 V battery, a 1 kΩ resistor, and a Si diode (Vₖ = 0.7 V) in series. The voltage across the resistor is VR = 5 - 0.7 = 4.3 V. The current I = 4.3 / 1000 = 4.3 mA. Check: 4.3 mA + 0.7 V drop is consistent.",
+   "shortcut": "Si ≈ 0.7 V, Ge ≈ 0.2 V. Below this, the diode is effectively 'OFF'.",
+   "insight": "Think of it as a pressure-activated valve that stays shut until the pressure exceeds a specific 'cracking pressure'.",
+   "trap": "Assuming a diode starts conducting immediately at 0.1 V. It requires a minimum 'kick' to lower the barrier.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/289a954e2cc76b9e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "V (V)",
+      "min": 0,
+      "max": 1.5
+     },
+     "y": {
+      "label": "I (mA)",
+      "min": 0,
+      "max": 10
+     },
+     "curves": [
+      {
+       "fn": "(x>0.7)*10*(x-0.7)",
+       "label": "Idealized Knee"
+      }
+     ],
+     "caption": "Threshold voltage behavior for Silicon"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Reverse Bias (RB) and Saturation Current",
+   "gist": "Positive terminal to n-side widens the depletion layer, allowing only a tiny voltage-independent drift current (μA).",
+   "core": "In reverse bias, the p-side is connected to the negative terminal and the n-side to the positive. The applied voltage V acts in the same direction as the barrier potential V₀, increasing the effective barrier to (V₀ + V). This widening of the depletion region almost entirely halts the diffusion of majority carriers. However, the junction field helps minority carriers (electrons in p-side, holes in n-side) sweep across the junction. This results in a very small drift current, called the reverse saturation current, typically in microamperes (μA). This current is limited by minority carrier concentration, not the voltage magnitude, until the critical breakdown voltage is reached.",
+   "formula": "V_{total} = V_0 + V",
+   "example": "A silicon diode in reverse bias at -5 V has a current of 1 μA. Increasing the voltage to -10 V still results in approximately 1 μA. If the voltage reaches a breakdown value of -50 V, the current might suddenly surge to 100 mA, destroying the diode. Check: μA is 10⁻⁶ A.",
+   "shortcut": "Reverse Bias: P to Negative, N to Positive. Current is μA (tiny) and constant.",
+   "insight": "The depletion zone becomes a 'No Man's Land' that grows wider, making it impossible for majority carriers to jump across.",
+   "trap": "Thinking reverse current is exactly zero; it is a small, finite minority-carrier saturation current (μA).",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/6593a127032201e0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Reverse Bias and Saturation Current",
+      "Vtotal = V₀ + V",
+      "not the voltage magnitude",
+      "Check: μA is 10⁻⁶ A"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Reverse Breakdown Voltage (Vbr)",
+   "gist": "A critical reverse voltage where the current increases sharply, potentially destroying the diode if not limited.",
+   "core": "In reverse bias, the p-n junction typically allows only a tiny, voltage-independent saturation current (~μA) due to minority carrier drift. However, if the reverse voltage is increased to a specific threshold called the breakdown voltage (Vbr), the internal electric field becomes strong enough to cause a sudden, massive increase in current. This sharp rise occurs because carriers gain enough kinetic energy to knock electrons out of their covalent bonds, creating a cascade. While the diode conducts heavily here, it will be destroyed by overheating (thermal runaway) if the current exceeds the manufacturer's rated value. General purpose diodes are not intended for use in this region.",
+   "example": "A silicon diode has a breakdown voltage of 100 V. In reverse bias at 50 V, the current is 1 μA. As voltage reaches 100 V, the current suddenly jumps to 50 mA. If the circuit isn't protected, the power P = V I = 100 × 0.05 = 5 W will burn the junction. Check: 100 V > 50 V (breakdown reached).",
+   "shortcut": "Beyond Vbr, the diode acts like a closed switch for reverse current, but it's often a one-way trip to destruction unless it's a Zener diode.",
+   "insight": "Breakdown is like a dam bursting; the structure can no longer hold back the pressure of the electric field, leading to a flood of charge carriers.",
+   "trap": "Thinking breakdown destroys the diode instantly by voltage alone; it is the excessive current and I²R heating that destroys it unless current is limited.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/dda08ce4050d4cf1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Reverse Breakdown Voltage",
+      "Check: 100 V > 50 V (breakdown reached)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Dynamic Resistance (rd): ΔV/ΔI",
+   "gist": "Dynamic resistance is the ratio of a small change in voltage to the resulting change in current at a specific operating point on a diode's V-I curve.",
+   "core": "Unlike a linear resistor where V/I is constant, a p-n junction diode is a non-ohmic device. Its resistance varies depending on the applied bias. Dynamic or a.c. resistance (rd) is defined as the inverse of the slope of the V-I characteristic curve at a given point. In the forward bias region, rd is low (typically a few ohms) because the current increases exponentially with voltage. In the reverse bias region, rd is extremely high (often megaohms) because the current remains nearly constant (saturation current) until the breakdown voltage is reached. This parameter is crucial for analyzing small signal variations in circuits. It is only defined for a specific operating point (V, I) on the characteristic curve.",
+   "formula": "r_d = \\frac{\\Delta V}{\\Delta I}",
+   "example": "In a silicon diode, increasing the forward voltage from 0.7 V to 0.8 V causes the current to rise from 10 mA to 20 mA. ΔV = 0.1 V, ΔI = 0.01 A, so rd = 0.1 / 0.01 = 10 Ω.\nCheck: Substituting 10 ohms back, 10 ohms * 0.01 A gives the voltage change of 0.1 V.",
+   "shortcut": "rd is 1/slope of the V-I graph. Steeper the curve, lower the resistance.",
+   "insight": "Think of it as the 'local' resistance. Even if the total V/I is large, if a tiny push in V causes a huge jump in I, the dynamic resistance is small.",
+   "trap": "Confusing static resistance (V/I) with dynamic resistance (ΔV/ΔI); they are equal only for linear ohmic conductors.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/1734e7a24e562b62.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "V (V)",
+      "min": 0,
+      "max": 1
+     },
+     "y": {
+      "label": "I (mA)",
+      "min": 0,
+      "max": 30
+     },
+     "curves": [
+      {
+       "fn": "exp(10*(x-0.7))",
+       "label": "Forward Bias"
+      }
+     ],
+     "points": [
+      {
+       "x": 0.7,
+       "y": 1,
+       "label": "(V1, I1)"
+      },
+      {
+       "x": 0.8,
+       "y": 2.7,
+       "label": "(V2, I2)"
+      }
+     ],
+     "caption": "V-I curve: Slope determines dynamic resistance."
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s05",
+   "title": "Ideal Diode: Forward and Reverse Bias Logic",
+   "gist": "An ideal diode acts as a perfect conductor (R=0) when forward biased and a perfect insulator (R=∞) when reverse biased.",
+   "core": "A p-n junction diode is a two-terminal device that allows unidirectional current flow. In an ideal approximation, the forward bias threshold voltage (V₀) is neglected. When the p-side potential exceeds the n-side, it acts as a closed switch with zero resistance. Conversely, when the n-side is at a higher potential (reverse bias), it acts as an open switch with infinite resistance, allowing zero current. In real silicon diodes, significant current starts only after the knee voltage (~0.7 V). This nonlinear behavior makes it a non-ohmic device. The dynamic resistance rd = ΔV/ΔI varies across the V-I curve. At extremely high reverse voltages, the ideal model fails as the junction undergoes breakdown.",
+   "example": "A 10 V battery is connected to a 100 Ω resistor in series with an ideal diode. If forward biased, current I = V/R = 10/100 = 0.1 A. If the diode is reversed, R(total) = 100 + ∞ = ∞, so I = 10/∞ = 0 A. The voltage drop across the diode is 0 V in forward and 10 V in reverse.\nCheck: 0.1 A is 100 mA, a typical diode current.",
+   "shortcut": "Treat a forward-biased ideal diode as a plain wire and a reverse-biased one as a broken wire (gap) in your circuit diagram.",
+   "insight": "Think of it as a check valve in a water pipe that allows water to flow in one direction but slams shut if the pressure tries to push it backward.",
+   "trap": "Assuming a diode is forward biased merely because its p-side is positive; it must be more positive than the n-side by the barrier/knee voltage.",
+   "ncert": "NCERT Physics XII, 14.6 Semiconductor Diode",
+   "figure": {
+    "key": "kit/e1d90449cf0cfb94.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Ideal Diode",
+      "At extremely high reverse voltages",
+      "Check: 0.1 A is 100 mA"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s06",
+   "title": "Rectifier: Converting AC to Pulsating DC",
+   "gist": "A rectifier is a circuit that uses the unidirectional conduction property of a p-n junction diode to turn alternating voltage into a single-direction signal.",
+   "core": "The V-I characteristic of a junction diode shows that it conducts significant current only when forward biased, while the reverse saturation current is practically zero. By applying an alternating voltage across a diode, we can ensure that current flows only during specific portions of the AC cycle. This process of converting an alternating voltage into a unidirectional pulsating voltage is called rectification. The output is not a steady DC but consists of pulses that always have the same polarity. To protect the diode, its reverse breakdown voltage must exceed the peak secondary voltage of the transformer. Rectifiers are essential components in power supplies for electronic devices.",
+   "example": "An AC source provides a peak voltage of 15 V to a diode. During the positive half-cycle, the diode is forward biased and conducts. During the negative half-cycle, the diode is reverse biased. If the diode has a breakdown voltage of 50 V, it safely blocks the 15 V reverse peak. The output across the load is a series of 15 V pulses. Check: Output is unidirectional.",
+   "shortcut": "A diode acts like a one-way valve for current: it is 'ON' in forward bias and 'OFF' in reverse bias.",
+   "insight": "Think of a turnstile that only rotates one way; even if people try to push from both sides at different times, they can only exit in one direction.",
+   "trap": "Treating rectified output as smooth DC; it is pulsating and needs a filter (capacitor or inductor) to reduce ripple.",
+   "ncert": "NCERT Physics XII, 14.7 Application of Junction Diode as a Rectifier",
+   "figure": {
+    "key": "kit/a5d45517c55256d7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "rectifier",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "rectifier",
+     "kind": "half",
+     "caption": "Basic rectification of an AC input signal"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s06",
+   "title": "Half-wave Rectifier: Single Diode Operation",
+   "gist": "A half-wave rectifier uses one diode to allow only one half-cycle of the AC input to pass to the load, resulting in a pulsating output.",
+   "core": "In a half-wave rectifier, the AC supply is usually connected to the primary of a transformer. The secondary terminals, say A and B, are connected in series with a diode and a load resistor. When terminal A is positive relative to B, the diode is forward biased and current flows through the load. In the next half-cycle, A becomes negative, reverse biasing the diode and dropping the current to effectively zero. Consequently, the load receives power only during the positive halves of the input wave. This circuit is simple but inefficient as half the input energy is blocked. It is used in low-power applications where cost is a primary constraint.",
+   "example": "A transformer secondary provides V = 20 sin(ωt) to a half-wave rectifier. For 0 < t < T/2 the diode conducts and Vout ≈ 20 sin(ωt) minus the ~0.7 V drop; for T/2 < t < T, Vout = 0 V.\nCheck: At the peak, Vout = 20 - 0.7 = 19.3 V, which is less than the input as expected.",
+   "shortcut": "In a half-wave rectifier, the frequency of the output pulses is exactly equal to the frequency of the AC input.",
+   "insight": "It is like a heartbeat monitor that only shows the pulse when the heart contracts, leaving a flat line during the relaxation phase.",
+   "trap": "Forgetting that the diode consumes a small voltage (barrier potential) even when forward biased, slightly reducing the output peak.",
+   "ncert": "NCERT Physics XII, 14.7 Application of Junction Diode as a Rectifier",
+   "figure": {
+    "key": "kit/d12b0561343ed5e2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "rectifier",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "rectifier",
+     "kind": "half",
+     "caption": "Half-wave rectifier circuit with single diode"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s06",
+   "title": "Half-wave Waveform: Pulsating Unidirectional Output",
+   "gist": "The output of a half-wave rectifier consists of half-sinusoid pulses separated by intervals of zero current during the reverse-bias phase.",
+   "core": "The input to a rectifier is a full sine wave oscillating between positive and negative peaks. The half-wave rectifier output waveform shows only the positive half-cycles of this sine wave. During the negative half-cycle of the input, the diode is in reverse bias, and because the reverse saturation current is negligible, the output voltage across the load remains at zero. This results in a discontinuous, pulsating signal. While the current is unidirectional (it never goes negative), its magnitude varies constantly. Such a signal is called pulsating DC. The efficiency is low because the energy of the negative half-cycles is not utilized. For a 50 Hz input, the output has 50 pulses per second.",
+   "example": "If the input frequency is fin = 60 Hz, the output of a half-wave rectifier will have pulses occurring at fout = 60 Hz. If the peak input is 10 V, the output reaches 10 V and then stays at 0 V for the second half of the cycle. Check: Output frequency = Input frequency.",
+   "shortcut": "Waveform: Positive hump, then flat line, then positive hump. Total cycle time T remains unchanged from input to output.",
+   "insight": "The 'rectified' wave is like a ball bouncing on the floor; it moves up and down but never goes below the floor level.",
+   "trap": "Assuming the frequency doubles in a half-wave rectifier; the frequency stays the same as the input because the pattern repeats every full cycle.",
+   "ncert": "NCERT Physics XII, 14.7 Application of Junction Diode as a Rectifier",
+   "figure": {
+    "key": "kit/f7c9ae502043e049.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Half-wave Waveform",
+      "For a 50 Hz input"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s06",
+   "title": "Full-wave Rectifier: Center-Tap Transformer Method",
+   "gist": "A full-wave rectifier uses two diodes and a center-tapped transformer to provide output current during both halves of the AC cycle.",
+   "core": "A full-wave rectifier utilizes both halves of the AC input cycle. A center-tap transformer splits the secondary voltage into two equal halves. When terminal A is positive with respect to the center tap, diode D1 is forward biased and conducts, while D2 is reverse biased. In the next half-cycle, terminal B becomes positive with respect to the center tap, making D2 conduct while D1 is OFF. Crucially, the current through the load resistor RL flows in the same direction in both cases. This makes the circuit much more efficient than the half-wave version. The output frequency is twice the input frequency because there are two pulses for every one AC cycle.",
+   "example": "A 50 Hz AC signal is fed to a full-wave rectifier. During the first 10 ms, D1 conducts. During the next 10 ms, D2 conducts. The load sees pulses every 10 ms. The output frequency is 1 / (10 ms) = 100 Hz. Check: fout = 2 × fin.",
+   "shortcut": "In a full-wave rectifier, the output frequency is double the input frequency (fout = 2fin).",
+   "insight": "Imagine two people rowing a boat; one rows on the forward stroke and the other on the backward stroke, so the boat always moves forward.",
+   "trap": "Assuming each diode sees the full secondary voltage; in a center-tap rectifier each diode sees the whole secondary peak voltage in reverse bias, so its PIV must exceed twice the",
+   "ncert": "NCERT Physics XII, 14.7 Application of Junction Diode as a Rectifier",
+   "figure": {
+    "key": "kit/cfc2f0977bc8f910.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "rectifier",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "rectifier",
+     "kind": "full",
+     "caption": "Full-wave rectifier using center-tapped transformer"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s06",
+   "title": "Full-wave Rectifier: Continuous Unidirectional Flow",
+   "gist": "A center-tap transformer and two diodes ensure the load current flows in the same direction during both AC halves.",
+   "core": "In a full-wave rectifier, the p-sides of two diodes are connected to the ends of a center-tapped secondary transformer. During the first half-cycle, point A is positive relative to the center tap, forward-biasing diode D₁, which conducts. Meanwhile, point B is negative, keeping D₂ reverse-biased. In the next half-cycle, the polarities reverse: B becomes positive, D₂ conducts, and D₁ stops. Crucially, the circuit is designed so that the current from both diodes flows through the load resistor Rₗ in the same physical direction. This converts the bi-directional AC input into a unidirectional, albeit pulsating, DC output. The reverse breakdown voltage of the diodes must exceed the peak secondary voltage to prevent damage.",
+   "formula": "I_{out} = |I_0 \\sin(\\omega t)|",
+   "example": "A center-tap secondary gives 15 V peak across each half. D1 conducts in 0-180° and D2 in 180-360°, each delivering a peak load current of I = 15/1000 = 15 mA through the 1 kΩ load in the same direction. Check: output frequency is 2 × input frequency.",
+   "shortcut": "In a full-wave rectifier, if the input frequency is f, the output ripple frequency is 2f because two pulses occur per cycle.",
+   "insight": "Think of a full-wave rectifier like a team of two rowers: while one rests (reverse bias), the other pulls (forward bias), ensuring the boat always moves forward.",
+   "trap": "Thinking both diodes conduct simultaneously. They work in alternate half-cycles; only one is 'on' at any given time.",
+   "ncert": "NCERT Physics XII, 14.7 Application of Junction Diode as a Rectifier",
+   "figure": {
+    "key": "kit/e1ca370aae04210b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "rectifier",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "rectifier",
+     "kind": "full",
+     "caption": "Full-wave rectifier: Two diodes, one load direction"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s06",
+   "title": "Rectification Efficiency: Full-wave vs Half-wave",
+   "gist": "Full-wave rectifiers are more efficient because they utilize both halves of the AC cycle, unlike half-wave rectifiers which waste half.",
+   "core": "A half-wave rectifier uses a single diode that blocks the negative half-cycle, meaning the load receives power only 50% of the time. This results in a low average DC output and high ripple content. Conversely, a full-wave rectifier uses two (or four) diodes to redirect the negative half-cycle so it flows through the load in the positive direction. This effectively doubles the number of pulses reaching the load. Consequently, the full-wave configuration provides a higher average voltage and is significantly more efficient for power supplies. The center-tap transformer is a common way to achieve this, although bridge rectifiers are also used. For practical DC needs, full-wave is the standard choice.",
+   "formula": "V_{avg(full)} = 2 V_{avg(half)}",
+   "example": "A half-wave rectifier provides an average DC voltage of 10 V from a specific AC source. By switching to a full-wave rectifier with the same peak voltage at the secondary, the average DC voltage increases to 20 V. Check: 20 V / 10 V = 2 (efficiency doubling).",
+   "shortcut": "Full-wave output contains twice the energy pulses of half-wave for the same input frequency.",
+   "insight": "Half-wave rectification is like hopping on one leg; full-wave is like walking with both. Both get you there, but one is much smoother and faster.",
+   "trap": "Assuming 'rectified' means 'steady DC'. Rectified output is unidirectional but still highly pulsating (AC ripples).",
+   "ncert": "NCERT Physics XII, 14.7 Application of Junction Diode as a Rectifier",
+   "figure": {
+    "key": "kit/a313b7081a5cdfc2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Rectification Efficiency",
+      "Vavg(full) = 2 Vavg(half)",
+      "For practical DC needs"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s06",
+   "title": "Filter Capacitor: Smoothing the Pulsations",
+   "gist": "A large capacitor connected in parallel with the load Rₗ smooths pulsating DC by storing charge during peaks and releasing it during troughs.",
+   "core": "The output of a rectifier is unidirectional but pulsates between zero and peak voltage. To obtain a steady DC, a filter is required. A capacitor is placed in parallel with the load resistor Rₗ. As the rectified voltage rises, the capacitor charges to the peak value. When the rectified voltage begins to drop, the capacitor discharges through Rₗ, maintaining the voltage across the load. If the capacitor is large enough, it discharges very little before the next pulse arrives to recharge it. This significantly reduces the 'ripple' or fluctuations in the output. Inductors can also be used in series to achieve a similar smoothing effect by opposing changes in current.",
+   "formula": "V_{out} \\approx V_{peak}",
+   "example": "A full-wave rectifier produces a peak voltage of 12 V. A 1000 μF capacitor is placed in parallel with a 1 kΩ load. During the gap between pulses, the capacitor holds the voltage near 12 V instead of letting it drop to 0 V. Check: Output is now nearly a horizontal line at 12 V.",
+   "shortcut": "Connect C in parallel to smooth voltage; connect L in series to smooth current.",
+   "insight": "The capacitor acts like a water tank in a plumbing system, providing a steady flow even when the pump (rectifier) only delivers water in bursts.",
+   "trap": "Connecting the filter capacitor in series with the load. This would block DC and pass only AC ripples, the opposite of the goal.",
+   "ncert": "NCERT Physics XII, 14.7 Application of Junction Diode as a Rectifier",
+   "figure": {
+    "key": "kit/9f6ca1b252d5ab44.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "circuit",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "circuit",
+     "layout": "parallel",
+     "branches": [
+      [
+       {
+        "type": "capacitor",
+        "label": "C"
+       }
+      ],
+      [
+       {
+        "type": "resistor",
+        "label": "R_L"
+       }
+      ]
+     ],
+     "external": [
+      {
+       "type": "ac",
+       "label": "Rectified Input"
+      }
+     ],
+     "caption": "Capacitor filter connected in parallel with load"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-semdasc-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits",
+   "subtopic_id": "jee-phy-12-semiconductor-electronics-materials-devices-and-simple-circuits-s06",
+   "title": "Time Constant (RₗC): Maintaining Peak Voltage",
+   "gist": "A large time constant τ = RₗC ensures the capacitor discharges slowly, keeping the output voltage close to the peak value.",
+   "core": "The effectiveness of a capacitor filter depends on the time constant τ = RₗC. When the input pulse fades, the capacitor discharges through the load resistor Rₗ. The rate of voltage decay is governed by this product; a larger τ means a slower discharge. To keep the output voltage nearly constant and close to the peak Vₚ, we choose a capacitor with a large value such that τ is much greater than the time between pulses (T/2 for full-wave). This ensures that the voltage 'droop' is minimal before the next cycle recharges the capacitor. High-capacitance electrolytic capacitors are standard in power supply filters to maintain this steady state even under heavy loads.",
+   "example": "In a 50 Hz full-wave rectifier, the time between pulses is 10 ms. If Rₗ = 500 Ω and C = 2000 μF, then τ = 500 × 2000 × 10⁻⁶ = 1.0 s. Since 1.0 s >> 0.01 s, the voltage stays very close to the peak. Check: 1.0 / 0.01 = 100.",
+   "shortcut": "For low ripple, ensure RₗC is much larger than the period of the rectified waveform.",
+   "insight": "A tiny capacitor is like a small cup that empties instantly; a large capacitor is a deep reservoir that barely drops level when you take a sip.",
+   "trap": "Forgetting that if the load Rₗ decreases (more current drawn), the time constant decreases, and the output ripple increases.",
+   "ncert": "NCERT Physics XII, 14.7 Application of Junction Diode as a Rectifier",
+   "figure": {
+    "key": "kit/263e43e1a6538d64.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Time Constant",
+      "Check: 1.0 / 0.01 = 100"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy12-semdasc-v3-001": {
+   "family": "graph",
+   "x": {
+    "label": "log(σ)",
+    "min": -20,
+    "max": 10
+   },
+   "y": {
+    "label": "Material Type",
+    "min": 0,
+    "max": 3
+   },
+   "bars": [
+    {
+     "x": 5,
+     "y": 1,
+     "label": "Metal"
+    },
+    {
+     "x": -2,
+     "y": 2,
+     "label": "Semi"
+    },
+    {
+     "x": -15,
+     "y": 3,
+     "label": "Insul"
+    }
+   ]
+  },
+  "wc-phy12-semdasc-v3-002": {
+   "family": "lattice2d",
+   "type": "si",
+   "atoms": 5,
+   "caption": "Covalent bonding in Silicon"
+  },
+  "wc-phy12-semdasc-v3-003": {
+   "family": "flow",
+   "steps": [
+    "Compound Semiconductors",
+    "Check: Valency balance"
+   ]
+  },
+  "wc-phy12-semdasc-v3-004": {
+   "family": "flow",
+   "steps": [
+    "Energy Band Formation in Solids",
+    "Nstates = 8N",
+    "Check: Total states conserved"
+   ]
+  },
+  "wc-phy12-semdasc-v3-005": {
+   "family": "band",
+   "kind": "semiconductor",
+   "Eg": 1.1,
+   "caption": "Band Gap in Silicon at 0 K"
+  },
+  "wc-phy12-semdasc-v3-006": {
+   "family": "flow",
+   "steps": [
+    "Energy Bands",
+    "Eg ≈ 5.4 eV > 3 eV"
+   ]
+  },
+  "wc-phy12-semdasc-v3-007": {
+   "family": "band",
+   "kind": "semiconductor",
+   "Eg": 1.1,
+   "caption": "Silicon band structure at T = 0 K"
+  },
+  "wc-phy12-semdasc-v3-008": {
+   "family": "timeline",
+   "items": [
+    {
+     "time": "Pre-1948",
+     "event": "Vacuum Tubes (Bulky, Hot)"
+    },
+    {
+     "time": "1948",
+     "event": "Transistor Invented"
+    },
+    {
+     "time": "Modern",
+     "event": "Solid State / LCD (Compact, Cold)"
+    }
+   ],
+   "caption": "Evolution from vacuum valves to semiconductor electronics"
+  },
+  "wc-phy12-semdasc-v3-009": {
+   "family": "flow",
+   "steps": [
+    "Diamond-like Crystal Structure",
+    "At absolute zero",
+    "Check: units are cm⁻³"
+   ]
+  },
+  "wc-phy12-semdasc-v3-010": {
+   "family": "flow",
+   "steps": [
+    "Covalent Bonding in Semiconductors",
+    "Check: 2 electrons per bond"
+   ]
+  },
+  "wc-phy12-semdasc-v3-011": {
+   "family": "lattice2d",
+   "kind": "intrinsic",
+   "caption": "Thermal energy breaking a bond to create an e-h pair"
+  },
+  "wc-phy12-semdasc-v3-012": {
+   "family": "lattice2d",
+   "kind": "intrinsic",
+   "caption": "A vacancy in the valence bond acting as a +q hole"
+  },
+  "wc-phy12-semdasc-v3-013": {
+   "family": "lattice2d",
+   "kind": "intrinsic",
+   "caption": "Pure Si: equal number of free electrons and holes"
+  },
+  "wc-phy12-semdasc-v3-014": {
+   "family": "lattice2d",
+   "kind": "intrinsic",
+   "caption": "Sequential electron jump resulting in hole displacement"
+  },
+  "wc-phy12-semdasc-v3-015": {
+   "family": "flow",
+   "steps": [
+    "Total Current in an Intrinsic",
+    "distinguishes semiconductors from metals",
+    "Check: I > Iₑ and I > Iₕ always"
+   ]
+  },
+  "wc-phy12-semdasc-v3-016": {
+   "family": "lattice2d",
+   "kind": "intrinsic",
+   "caption": "Free electron falling into a hole (recombination)"
+  },
+  "wc-phy12-semdasc-v3-017": {
+   "family": "lattice2d",
+   "kind": "n",
+   "dopant": "P",
+   "caption": "Pentavalent dopant P in tetravalent Si lattice"
+  },
+  "wc-phy12-semdasc-v3-018": {
+   "family": "flow",
+   "steps": [
+    "Energy Bands in n-type",
+    "Ec - Ed ≈ 0.05 eV (for Si)",
+    "Check: nh < ni holds"
+   ]
+  },
+  "wc-phy12-semdasc-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Ionization Energy of n-type Dopants",
+    "Eion ≈ 0.01 to 0.05 eV",
+    "Check: 0.05 eV << 1.1 eV"
+   ]
+  },
+  "wc-phy12-semdasc-v3-020": {
+   "family": "lattice2d",
+   "kind": "p",
+   "dopant": "Al",
+   "caption": "Trivalent Al dopant creating a hole in Si lattice"
+  },
+  "wc-phy12-semdasc-v3-021": {
+   "family": "lattice2d",
+   "kind": "p",
+   "dopant": "B",
+   "note": "nh >> ne"
+  },
+  "wc-phy12-semdasc-v3-022": {
+   "family": "flow",
+   "steps": [
+    "Mass Action Law: nₑnₕ = nᵢ²",
+    "nₑ nₕ = nᵢ²"
+   ]
+  },
+  "wc-phy12-semdasc-v3-023": {
+   "family": "lattice2d",
+   "kind": "n_schematic",
+   "dopant": "P",
+   "caption": "Neutral n-type lattice: free electrons and fixed ions"
+  },
+  "wc-phy12-semdasc-v3-024": {
+   "family": "lattice2d",
+   "kind": "n",
+   "dopant": "As",
+   "caption": "n-type: As dopant donating a conduction electron"
+  },
+  "wc-phy12-semdasc-v3-025": {
+   "family": "flow",
+   "steps": [
+    "Conductivity Formula: σ = e",
+    "σ = e(nₑ μₑ + nₕ μₕ)"
+   ]
+  },
+  "wc-phy12-semdasc-v3-026": {
+   "family": "flow",
+   "steps": [
+    "Temperature Dependence of Extrinsic",
+    "unlike intrinsic semiconductors"
+   ]
+  },
+  "wc-phy12-semdasc-v3-027": {
+   "family": "lattice2d",
+   "kind": "n_schematic",
+   "dopant": "P"
+  },
+  "wc-phy12-semdasc-v3-028": {
+   "family": "lattice2d",
+   "kind": "p",
+   "dopant": "In"
+  },
+  "wc-phy12-semdasc-v3-029": {
+   "family": "flow",
+   "steps": [
+    "Energy band changes in extrinsic",
+    "requires very little energy"
+   ]
+  },
+  "wc-phy12-semdasc-v3-030": {
+   "family": "flow",
+   "steps": [
+    "Temperature effects on carrier",
+    "Below room temperature",
+    "Check: ni ≫ ND means intrinsic behavior"
+   ]
+  },
+  "wc-phy12-semdasc-v3-031": {
+   "family": "flow",
+   "steps": [
+    "p-n Junction formation",
+    "Check: Net doping is ND - NA > 0"
+   ]
+  },
+  "wc-phy12-semdasc-v3-032": {
+   "family": "pn",
+   "bias": "none",
+   "caption": "Diffusion of majority carriers across the junction"
+  },
+  "wc-phy12-semdasc-v3-033": {
+   "family": "pn",
+   "bias": "none",
+   "caption": "Depletion layer with fixed ions and built-in field"
+  },
+  "wc-phy12-semdasc-v3-034": {
+   "family": "flow",
+   "steps": [
+    "Junction Equilibrium: I = I",
+    "Check: Net current is 0 A"
+   ]
+  },
+  "wc-phy12-semdasc-v3-035": {
+   "family": "flow",
+   "steps": [
+    "Barrier Potential",
+    "V₀ = Vₙ - Vₚ > 0",
+    "Check: V₀ unit is Volts"
+   ]
+  },
+  "wc-phy12-semdasc-v3-036": {
+   "family": "flow",
+   "steps": [
+    "Barrier Height: The Energy Hill",
+    "Ebarrier = e V₀",
+    "External forward bias lowers this height",
+    "Check: 0.3 V corresponds to 0.3 eV"
+   ]
+  },
+  "wc-phy12-semdasc-v3-037": {
+   "family": "flow",
+   "steps": [
+    "Typical Barrier Potential Values",
+    "Check: Si drop > Ge drop"
+   ]
+  },
+  "wc-phy12-semdasc-v3-038": {
+   "family": "flow",
+   "steps": [
+    "Electric Potential Profile across",
+    "Check: Potential is higher on n-side"
+   ]
+  },
+  "wc-phy12-semdasc-v3-039": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": -2,
+    "max": 2
+   },
+   "y": {
+    "label": "Charge Density",
+    "min": -2,
+    "max": 2
+   },
+   "bars": [
+    {
+     "x": -0.5,
+     "y": -1.5,
+     "label": "-q"
+    },
+    {
+     "x": 0.5,
+     "y": 1.5,
+     "label": "+q"
+    }
+   ],
+   "caption": "Space charge density ρ across the junction"
+  },
+  "wc-phy12-semdasc-v3-040": {
+   "family": "pn",
+   "bias": "none",
+   "caption": "Thin depletion region in a heavily doped junction"
+  },
+  "wc-phy12-semdasc-v3-041": {
+   "family": "pn",
+   "bias": "none",
+   "caption": "Unbiased p-n junction showing the depletion region."
+  },
+  "wc-phy12-semdasc-v3-042": {
+   "family": "pn",
+   "bias": "none",
+   "caption": "Depletion region with immobile ions and no free carriers"
+  },
+  "wc-phy12-semdasc-v3-043": {
+   "family": "flow",
+   "steps": [
+    "Internal Electric Field and Barrier",
+    "E = V₀/W",
+    "Check: V/m is the unit for E-field"
+   ]
+  },
+  "wc-phy12-semdasc-v3-044": {
+   "family": "pn",
+   "bias": "forward",
+   "caption": "Depletion layer narrows and barrier height reduces to V₀-V"
+  },
+  "wc-phy12-semdasc-v3-045": {
+   "family": "pn",
+   "bias": "forward"
+  },
+  "wc-phy12-semdasc-v3-046": {
+   "family": "graph",
+   "x": {
+    "label": "V (V)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "I (mA)",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "0.1*(exp(7*x)-1)",
+     "label": "Si diode"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.7,
+     "y": 13.3,
+     "label": "Knee"
+    }
+   ],
+   "caption": "Exponential current rise in forward bias"
+  },
+  "wc-phy12-semdasc-v3-047": {
+   "family": "graph",
+   "x": {
+    "label": "V (V)",
+    "min": 0,
+    "max": 1.5
+   },
+   "y": {
+    "label": "I (mA)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "(x>0.7)*10*(x-0.7)",
+     "label": "Idealized Knee"
+    }
+   ],
+   "caption": "Threshold voltage behavior for Silicon"
+  },
+  "wc-phy12-semdasc-v3-048": {
+   "family": "pn",
+   "bias": "reverse"
+  },
+  "wc-phy12-semdasc-v3-049": {
+   "family": "flow",
+   "steps": [
+    "Reverse Breakdown Voltage",
+    "Check: 100 V > 50 V (breakdown reached)"
+   ]
+  },
+  "wc-phy12-semdasc-v3-050": {
+   "family": "graph",
+   "x": {
+    "label": "V (V)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "I (mA)",
+    "min": 0,
+    "max": 30
+   },
+   "curves": [
+    {
+     "fn": "exp(10*(x-0.7))",
+     "label": "Forward Bias"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.7,
+     "y": 1,
+     "label": "(V1, I1)"
+    },
+    {
+     "x": 0.8,
+     "y": 2.7,
+     "label": "(V2, I2)"
+    }
+   ],
+   "caption": "V-I curve: Slope determines dynamic resistance."
+  },
+  "wc-phy12-semdasc-v3-051": {
+   "family": "flow",
+   "steps": [
+    "Ideal Diode",
+    "At extremely high reverse voltages",
+    "Check: 0.1 A is 100 mA"
+   ]
+  },
+  "wc-phy12-semdasc-v3-052": {
+   "family": "rectifier",
+   "kind": "half",
+   "caption": "Basic rectification of an AC input signal"
+  },
+  "wc-phy12-semdasc-v3-053": {
+   "family": "rectifier",
+   "kind": "half",
+   "caption": "Half-wave rectifier circuit with single diode"
+  },
+  "wc-phy12-semdasc-v3-054": {
+   "family": "flow",
+   "steps": [
+    "Half-wave Waveform",
+    "For a 50 Hz input"
+   ]
+  },
+  "wc-phy12-semdasc-v3-055": {
+   "family": "rectifier",
+   "kind": "full",
+   "caption": "Full-wave rectifier using center-tapped transformer"
+  },
+  "wc-phy12-semdasc-v3-056": {
+   "family": "rectifier",
+   "kind": "full",
+   "caption": "Full-wave rectifier: Two diodes, one load direction"
+  },
+  "wc-phy12-semdasc-v3-057": {
+   "family": "flow",
+   "steps": [
+    "Rectification Efficiency",
+    "Vavg(full) = 2 Vavg(half)",
+    "For practical DC needs"
+   ]
+  },
+  "wc-phy12-semdasc-v3-058": {
+   "family": "circuit",
+   "layout": "parallel",
+   "branches": [
+    [
+     {
+      "type": "capacitor",
+      "label": "C"
+     }
+    ],
+    [
+     {
+      "type": "resistor",
+      "label": "R_L"
+     }
+    ]
+   ],
+   "external": [
+    {
+     "type": "ac",
+     "label": "Rectified Input"
+    }
+   ],
+   "caption": "Capacitor filter connected in parallel with load"
+  },
+  "wc-phy12-semdasc-v3-059": {
+   "family": "flow",
+   "steps": [
+    "Time Constant",
+    "Check: 1.0 / 0.01 = 100"
+   ]
+  }
+ },
+ "regeom": {
+  "replaced": [
+   "wc-phy12-semdasc-v3-021",
+   "wc-phy12-semdasc-v3-027",
+   "wc-phy12-semdasc-v3-028",
+   "wc-phy12-semdasc-v3-045",
+   "wc-phy12-semdasc-v3-048"
+  ],
+  "unresolved": {
+   "wc-phy12-semdasc-v3-003": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-004": [
+    "bad curve '(x>2)?(4/x):1/0': bad function: (x>2)?(4/x):1/0",
+    "bad curve '(x>2)?(-4/x):1/0': bad function: (x>2)?(-4/x):1/0"
+   ],
+   "wc-phy12-semdasc-v3-006": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-008": [
+    "text family again"
+   ],
+   "wc-phy12-semdasc-v3-009": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-010": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-015": [
+    "judge: Diagram misrepresents semiconductor current addition as a Kirchhoff junction rule problem."
+   ],
+   "wc-phy12-semdasc-v3-018": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-019": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-022": [
+    "text family again"
+   ],
+   "wc-phy12-semdasc-v3-025": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-026": [
+    "curve '2e19 * exp(0.065*(x-300))' uses 0.065 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-semdasc-v3-029": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-030": [
+    "curve '1e16 * exp(0.04*(x-300))' uses 0.04 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-semdasc-v3-031": [
+    "judge: Diagram shows donor lattice impurity instead of p-n junction formation."
+   ],
+   "wc-phy12-semdasc-v3-034": [
+    "text family again"
+   ],
+   "wc-phy12-semdasc-v3-035": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-036": [
+    "duplicate figure"
+   ],
+   "wc-phy12-semdasc-v3-037": [
+    "curve '0.7 / (1 + exp(-20*(x-0.5)))' uses 0.5 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy12-semdasc-v3-038": [
+    "no spec"
+   ],
+   "wc-phy12-semdasc-v3-043": [
+    "duplicate figure"
+   ]
+  },
+  "stopped": null
+ }
+}

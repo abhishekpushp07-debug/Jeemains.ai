@@ -1,0 +1,993 @@
+{
+"specs": {
+"Open system allows exchange of both matter and energy with the surroundings.": {
+"family": "systems",
+"highlight": "open",
+"caption": "Open System: Matter and Energy exchange"
+},
+"Closed system allows energy exchange but prevents matter exchange with surroundings.": {
+"family": "systems",
+"highlight": "closed",
+"caption": "Closed System: Energy exchange only"
+},
+"Isolated system prevents exchange of both matter and energy (e.g., ideal thermos flask).": {
+"family": "systems",
+"highlight": "isolated",
+"caption": "Isolated System: No exchange"
+},
+"State functions depend only on the system's state, not the path taken to reach it.": {
+"family": "statefn",
+"pA": 4,
+"VA": 1,
+"pB": 1,
+"VB": 4,
+"caption": "State Function: Path Independent ΔU"
+},
+"U is a state function; change (ΔU) depends only on initial and final states.": {
+"family": "statefn",
+"pA": 3,
+"VA": 1,
+"pB": 1,
+"VB": 3,
+"caption": "Internal Energy (U) as a State Function"
+},
+"Work done on the system is positive (+w); work done by the system is negative (-w).": {
+"family": "firstlaw",
+"q": 0,
+"w": 500,
+"unit": "J",
+"caption": "Work done on the system (+w)"
+},
+"Heat entering the system is positive (+q); heat leaving the system is negative (-q).": {
+"family": "firstlaw",
+"q": 500,
+"w": 0,
+"unit": "J",
+"caption": "Heat entering the system (+q)"
+},
+"Internal energy change results from heat transfer, work done, or matter entering/leaving the system.": {
+"family": "firstlaw",
+"q": 300,
+"w": -100,
+"unit": "J",
+"caption": "ΔU = q + w: Energy change by heat and work"
+},
+"Pressure-volume (PV) work involves mechanical expansion or compression against an external pressure (pex).": {
+"family": "pv",
+"states": [
+{
+"label": "i",
+"V": 1,
+"P": 4
+},
+{
+"label": "f",
+"V": 3,
+"P": 4
+}
+],
+"processes": [
+"isobaric"
+],
+"caption": "PV Work: Expansion against external pressure"
+},
+"Irreversible work at constant external pressure: w = -pex(Vf - Vi) = -pex ΔV.": {
+"family": "pv",
+"states": [
+{
+"label": "i",
+"V": 1,
+"P": 3
+},
+{
+"label": "f",
+"V": 4,
+"P": 3
+}
+],
+"processes": [
+"isobaric"
+],
+"caption": "Irreversible Work: w = -P_ex ΔV"
+},
+"Sign logic: Compression (ΔV < 0) yields positive work; expansion (ΔV > 0) yields negative work.": {
+"family": "firstlaw",
+"q": 0,
+"w": 250,
+"unit": "J",
+"caption": "Compression: ΔV < 0 leads to positive work"
+},
+"First Law of Thermodynamics: The energy of an isolated system is constant; ΔU = q + w.": {
+"family": "firstlaw",
+"q": 100,
+"w": -50,
+"unit": "J",
+"caption": "First Law: Energy Conservation ΔU = q + w"
+},
+"Isothermal reversible expansion: q = -w = 2.303 nRT log(Vf / Vi).": {
+"family": "pv",
+"states": [
+{
+"label": "1",
+"V": 1,
+"P": 4
+},
+{
+"label": "2",
+"V": 4,
+"P": 1
+}
+],
+"processes": [
+"isothermal"
+],
+"caption": "Isothermal reversible expansion (q = -w)"
+},
+"Comparing expansion: Reversible expansion does more work (larger magnitude) than irreversible expansion.": {
+"family": "pv",
+"states": [
+{
+"label": "i",
+"V": 1,
+"P": 4
+},
+{
+"label": "f",
+"V": 4,
+"P": 1
+}
+],
+"processes": [
+"isothermal"
+],
+"caption": "Max work done in reversible expansion"
+},
+"Enthalpy change ΔH equals ΔU + ΔngRT for reactions involving gaseous species.": {
+"family": "dhdu",
+"dU_kJ": -150,
+"dn_g": 1,
+"T": 298,
+"caption": "Relationship between ΔH and ΔU"
+},
+"Standard Enthalpy of Sublimation (ΔsubH°): Direct conversion of one mole solid to gas; ΔsubH° = ΔfusH° + ΔvapH°.": {
+"family": "heatcurve",
+"focus": "vaporization",
+"caption": "Sublimation: ΔsubH° = ΔfusH° + ΔvapH°"
+},
+"Standard Enthalpy of Formation (ΔfH°): Forming 1 mole compound from elements in reference states.": {
+"family": "hess",
+"steps": [
+-285.8,
+0
+],
+"species": [
+"H₂(g) + ½O₂(g)",
+"H₂O(l)",
+"N/A"
+],
+"caption": "Standard Enthalpy of Formation"
+},
+"Convention: Standard enthalpy of formation of an element in its reference state is zero.": {
+"family": "graph",
+"x": {
+"label": "Species",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "ΔfH°",
+"min": -10,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 0,
+"label": "O₂(g)"
+}
+],
+"caption": "ΔfH° of reference state element is zero"
+},
+"Enthalpy change of any reaction: Σ(product ΔfH°) - Σ(reactant ΔfH°).": {
+"family": "hess",
+"steps": [
+-393.5,
+-285.8
+],
+"species": [
+"Reactants",
+"Elements",
+"Products"
+],
+"caption": "ΔrH = ΣΔfH(prod) - ΣΔfH(react)"
+},
+"Hess’s Law: Total enthalpy change is independent of the path or number of reaction steps.": {
+"family": "hess",
+"steps": [
+-110.5,
+-283.0
+],
+"species": [
+"C + O₂",
+"CO + ½O₂",
+"CO₂"
+],
+"caption": "Hess's Law: Path Independent ΔH"
+},
+"Reverse reactions: The enthalpy change of a reverse reaction is equal in magnitude, opposite in sign.": {
+"family": "hess",
+"steps": [
+-285.8,
+285.8
+],
+"species": [
+"H₂ + ½O₂",
+"H₂O",
+"H₂ + ½O₂"
+],
+"caption": "Reverse reaction enthalpy sign change"
+},
+"Internal energy of vaporization: ΔvapU = ΔvapH° - ΔngRT (assuming ideal gas behavior).": {
+"family": "dhdu",
+"dU_kJ": 40.7,
+"dn_g": 1,
+"T": 373,
+"caption": "Internal energy of vaporization ΔvapU"
+},
+"Born-Haber Cycle: Uses Hess’s Law to determine lattice enthalpy through a multi-step thermodynamic path.": {
+"family": "bornhaber",
+"salt": "NaCl",
+"steps": {
+"sublimation": 108,
+"ionization": 496,
+"½ dissociation": 121,
+"electron gain": -349,
+"lattice": -788
+},
+"caption": "Born-Haber Cycle for Ionic Solids"
+},
+"Calculation tip: Combustion reactions are always exothermic (ΔcH° is always negative).": {
+"family": "energy",
+"levels": [
+0,
+-286
+],
+"names": [
+"Reactants",
+"Products"
+],
+"caption": "Combustion is always Exothermic"
+},
+"Hess's Law application: Adding thermochemical equations to find an unknown enthalpy of formation.": {
+"family": "hess",
+"steps": [
+-110.5,
+-283.0
+],
+"species": [
+"C + O₂",
+"CO + ½O₂",
+"CO₂"
+],
+"caption": "Hess's Law application to find ΔfH°"
+},
+"Water evaporation: Enthalpy change is always higher than internal energy change due to work.": {
+"family": "dhdu",
+"dU_kJ": 40.66,
+"dn_g": 1,
+"T": 373,
+"caption": "Water evaporation: ΔH > ΔU"
+},
+"Entropy (S): A measure of degree of randomness or disorder in the system.": {
+"family": "entropy",
+"change": "melting of ice",
+"caption": "Entropy (S): Measure of Disorder"
+},
+"Spontaneity criterion: ΔG < 0 (spontaneous), ΔG > 0 (non-spontaneous), ΔG = 0 (equilibrium).": {
+"family": "gibbs",
+"dH": -100,
+"dS": 50,
+"T_max": 1000,
+"caption": "Spontaneity criterion: ΔG < 0"
+},
+"Exothermic, entropy increase (ΔH < 0, ΔS > 0): Always spontaneous at all temperatures.": {
+"family": "gibbs",
+"dH": -100,
+"dS": 100,
+"T_max": 500,
+"caption": "Always spontaneous (ΔH < 0, ΔS > 0)"
+},
+"Endothermic, entropy decrease (ΔH > 0, ΔS < 0): Never spontaneous at any temperature.": {
+"family": "gibbs",
+"dH": 100,
+"dS": -100,
+"T_max": 500,
+"caption": "Never spontaneous (ΔH > 0, ΔS < 0)"
+},
+"Endothermic, entropy increase (ΔH > 0, ΔS > 0): Spontaneous only at high temperatures.": {
+"family": "gibbs",
+"dH": 100,
+"dS": 200,
+"T_max": 1000,
+"caption": "Spontaneous at high T (ΔH > 0, ΔS > 0)"
+},
+"Exothermic, entropy decrease (ΔH < 0, ΔS < 0): Spontaneous only at low temperatures.": {
+"family": "gibbs",
+"dH": -100,
+"dS": -200,
+"T_max": 1000,
+"caption": "Spontaneous at low T (ΔH < 0, ΔS < 0)"
+},
+"Crossover temperature: T = ΔH / ΔS is where spontaneity changes (equilibrium point).": {
+"family": "gibbs",
+"dH": 178,
+"dS": 160,
+"T_max": 2000,
+"caption": "Crossover temperature T = ΔH/ΔS"
+},
+"Third Law of Thermodynamics: The entropy of any perfectly crystalline substance is zero at 0 K.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "S (J/K)",
+"min": 0,
+"max": 50
+},
+"curves": [
+{
+"fn": "0.05*x**1.5",
+"label": "S"
+}
+],
+"caption": "Third Law: S=0 for crystal at 0 K"
+},
+"Criterion for equilibrium: Gibbs energy change (ΔrG) for the reaction must be zero.": {
+"family": "gibbs",
+"dH": 100,
+"dS": 200,
+"T_max": 1000,
+"caption": "Equilibrium criterion: ΔG = 0"
+},
+"Relationship: Standard Gibbs energy change ΔrG° = -RT ln K (where K is equilibrium constant).": {
+"family": "graph",
+"x": {
+"label": "ln K",
+"min": -5,
+"max": 5
+},
+"y": {
+"label": "ΔG° (kJ)",
+"min": -15,
+"max": 15
+},
+"curves": [
+{
+"fn": "-2.47*x",
+"label": "ΔG° = -RT ln K"
+}
+],
+"caption": "ΔG° and Equilibrium Constant relation"
+},
+"Conversion: ΔrG° = -2.303 RT log K; connects thermodynamic stability to chemical equilibrium.": {
+"family": "graph",
+"x": {
+"label": "log K",
+"min": -5,
+"max": 5
+},
+"y": {
+"label": "ΔG° (kJ)",
+"min": -30,
+"max": 30
+},
+"curves": [
+{
+"fn": "-5.7*x",
+"label": "ΔG° = -2.303 RT log K"
+}
+],
+"caption": "Standard Gibbs Energy vs log K"
+},
+"Strongly exothermic reactions (large negative ΔrH°) typically have large K and proceed to completion.": {
+"family": "energy",
+"levels": [
+100,
+0
+],
+"names": [
+"Reactants",
+"Products"
+],
+"caption": "Exothermic reaction: Large K"
+},
+"Strongly endothermic reactions (large positive ΔrH°) typically have very small K.": {
+"family": "energy",
+"levels": [
+0,
+100
+],
+"names": [
+"Reactants",
+"Products"
+],
+"caption": "Endothermic reaction: Small K"
+},
+"Temperature and K: K varies with temperature depending on the sign of ΔrH°.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 200,
+"max": 600
+},
+"y": {
+"label": "ln K",
+"min": -10,
+"max": 10
+},
+"curves": [
+{
+"fn": "4000/x - 10",
+"label": "Exothermic"
+}
+],
+"caption": "Variation of K with Temperature"
+},
+"ΔrG° vs ΔrG: ΔrG° is at standard conditions; ΔrG depends on current reaction composition.": {
+"family": "graph",
+"x": {
+"label": "Reaction progress",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "G",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "5*(x-0.6)**2 + 2",
+"label": "G"
+}
+],
+"points": [
+{
+"x": 0.6,
+"y": 2,
+"label": "Equilibrium"
+}
+],
+"caption": "ΔG vs Reaction Composition"
+},
+"Predicting K: If ΔrG° is negative, K > 1 (product favored at equilibrium).": {
+"family": "graph",
+"x": {
+"label": "ln K",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "ΔG°",
+"min": -15,
+"max": 0
+},
+"curves": [
+{
+"fn": "-2.47*x",
+"label": "K > 1"
+}
+],
+"caption": "Negative ΔG° implies K > 1"
+},
+"Predicting K: If ΔrG° is positive, K < 1 (reactant favored at equilibrium).": {
+"family": "graph",
+"x": {
+"label": "ln K",
+"min": -5,
+"max": 0
+},
+"y": {
+"label": "ΔG°",
+"min": 0,
+"max": 15
+},
+"curves": [
+{
+"fn": "-2.47*x",
+"label": "K < 1"
+}
+],
+"caption": "Positive ΔG° implies K < 1"
+},
+"Practical yield: Knowing ΔH° and ΔS° allows calculating K at any temperature for industrial planning.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 300,
+"max": 800
+},
+"y": {
+"label": "Yield",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1/(1 + exp(0.01*(x-500)))",
+"label": "Yield"
+}
+],
+"caption": "Industrial planning: Yield vs Temperature"
+},
+"Adiabatic process occurs without heat exchange (q = 0) between the system and surroundings.": {
+"family": "pv",
+"states": [
+{
+"label": "1",
+"V": 1,
+"P": 4
+},
+{
+"label": "2",
+"V": 2,
+"P": 1.51
+}
+],
+"processes": [
+"adiabatic"
+],
+"gamma": 1.4,
+"caption": "Adiabatic process: no heat exchange (q = 0)"
+},
+"In a P-V plot, work done is the area under the curve representing the process.": {
+"family": "graph",
+"x": {
+"label": "V (L)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "P (atm)",
+"min": 0,
+"max": 5
+},
+"curves": [
+{
+"fn": "4/x",
+"label": "Isotherm"
+}
+],
+"shade": {
+"fn": "4/x",
+"from": 1,
+"to": 4,
+"label": "Work"
+},
+"caption": "Work done is the area under the P-V curve"
+},
+"Reversible work formula: w = -∫ p dV from initial to final volume.": {
+"family": "graph",
+"x": {
+"label": "V",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "P",
+"min": 0,
+"max": 5
+},
+"curves": [
+{
+"fn": "2/x",
+"label": "P"
+}
+],
+"shade": {
+"fn": "2/x",
+"from": 1,
+"to": 4,
+"label": "w = -∫p dV"
+},
+"caption": "Work as integral of pressure over volume"
+},
+"Isothermal reversible work for ideal gas: w = -2.303 nRT log(Vf / Vi).": {
+"family": "pv",
+"states": [
+{
+"label": "A",
+"V": 1,
+"P": 4
+},
+{
+"label": "B",
+"V": 4,
+"P": 1
+}
+],
+"processes": [
+"isothermal"
+],
+"gamma": 1.4,
+"caption": "Isothermal reversible expansion work"
+},
+"In a constant volume process (isochoric), ΔV = 0, so ΔU = qV.": {
+"family": "pv",
+"states": [
+{
+"label": "1",
+"V": 1,
+"P": 1
+},
+{
+"label": "2",
+"V": 1,
+"P": 3
+}
+],
+"processes": [
+"isochoric"
+],
+"gamma": 1.4,
+"caption": "Isochoric process: ΔV = 0, no work done"
+},
+"Adiabatic change: q = 0, so the internal energy change equals adiabatic work (ΔU = wad).": {
+"family": "firstlaw",
+"q": 0,
+"w": -500,
+"unit": "J",
+"caption": "Adiabatic process: ΔU = w (since q = 0)"
+},
+"Standard Enthalpy of Combustion (ΔcH°): Enthalpy change when one mole of substance burns completely.": {
+"family": "hladder",
+"kind": "combustion",
+"reactants": "CH₄(g) + 2O₂(g)",
+"products": "CO₂(g) + 2H₂O(l)",
+"dH": -890,
+"caption": "Standard enthalpy of combustion of methane"
+},
+"Enthalpy of Atomization (ΔaH°): Breaking one mole of a substance completely into gaseous atoms.": {
+"family": "hladder",
+"kind": "atomization",
+"reactants": "H₂(g)",
+"products": "2H(g)",
+"dH": 436,
+"caption": "Enthalpy of atomization for hydrogen gas"
+},
+"Bond Dissociation Enthalpy: Enthalpy to break a specific covalent bond in one mole of gas.": {
+"family": "hladder",
+"kind": "atomization",
+"reactants": "Cl₂(g)",
+"products": "2Cl(g)",
+"dH": 242,
+"caption": "Bond dissociation enthalpy of Cl-Cl"
+},
+"Reaction enthalpy from bonds: Σ(reactant bond enthalpies) - Σ(product bond enthalpies) in gas phase.": {
+"family": "bondenth",
+"broken": {
+"H-H": 1,
+"Cl-Cl": 1
+},
+"formed": {
+"H-Cl": 2
+},
+"caption": "ΔrH = Σ(broken bonds) - Σ(formed bonds)"
+},
+"Lattice Enthalpy: Energy required to separate one mole of ionic solid into gaseous ions.": {
+"family": "bornhaber",
+"salt": "NaCl",
+"steps": {
+"sublimation": 108,
+"ionization": 496,
+"½ dissociation": 121,
+"electron gain": -349,
+"lattice": -788
+},
+"caption": "Born-Haber cycle for lattice enthalpy of NaCl"
+},
+"Enthalpy of Solution (ΔsolH°): Enthalpy change when one mole of solute dissolves in solvent.": {
+"family": "hladder",
+"kind": "solution",
+"reactants": "NaCl(s) + aq",
+"products": "NaCl(aq)",
+"dH": 3.9,
+"caption": "Enthalpy of solution of sodium chloride"
+},
+"Enthalpy of Ionization: Energy required to remove an electron from a gaseous atom.": {
+"family": "hladder",
+"kind": "ionization",
+"reactants": "Na(g)",
+"products": "Na⁺(g) + e⁻",
+"dH": 496,
+"caption": "First ionization enthalpy of sodium"
+},
+"Standard Enthalpy of Neutralization: Enthalpy change when 1 mole H+ reacts with 1 mole OH-.": {
+"family": "hladder",
+"kind": "neutralization",
+"reactants": "H⁺(aq) + OH⁻(aq)",
+"products": "H₂O(l)",
+"dH": -57.1,
+"caption": "Enthalpy of neutralization (strong acid/base)"
+},
+"Exothermic reactions are often spontaneous, but endothermic reactions can also be spontaneous.": {
+"family": "energy",
+"levels": [
+50,
+100,
+20
+],
+"names": [
+"R",
+"TS",
+"P"
+],
+"caption": "Exothermic reaction: often spontaneous"
+},
+"Entropy order: S(gas) >> S(liquid) > S(solid) for the same substance at constant T.": {
+"family": "entropy",
+"change": "melting of ice",
+"caption": "Entropy: Solid < Liquid < Gas"
+},
+"Qualitative Entropy: Entropy increases with phase transitions from solid to liquid to gas.": {
+"family": "entropy",
+"change": "boiling of water",
+"caption": "Entropy increase during phase transition"
+},
+"Second Law: For a spontaneous process, the total entropy of the universe must increase.": {
+"family": "stotal",
+"dH": -100,
+"dS": 50,
+"T": 298,
+"caption": "Second Law: ΔS_total > 0 for spontaneity"
+},
+"Total Entropy: ΔStotal = ΔSsystem + ΔSsurroundings; spontaneity requires ΔStotal > 0.": {
+"family": "stotal",
+"dH": -92.4,
+"dS": -198.3,
+"T": 298,
+"caption": "ΔS_total = ΔS_sys + ΔS_surr"
+},
+"Gibbs Energy (G): G = H - TS; change ΔG = ΔH - TΔS at constant T, P.": {
+"family": "gibbs",
+"dH": 178,
+"dS": 160,
+"T_max": 2000,
+"caption": "ΔG = ΔH - TΔS vs Temperature"
+},
+"System is the specific part of the universe under observation; remaining part is the surroundings.": {
+"family": "systems",
+"highlight": "closed",
+"caption": "Closed system: Energy exchange only."
+},
+"Reversible processes occur infinitely slowly through a series of equilibrium states.": {
+"family": "pv",
+"states": [
+{
+"label": "1",
+"V": 1,
+"P": 4
+},
+{
+"label": "2",
+"V": 4,
+"P": 1
+}
+],
+"processes": [
+"isothermal"
+],
+"gamma": 1.4,
+"caption": "Reversible isothermal expansion pathway."
+},
+"Free expansion occurs when a gas expands into a vacuum (pex = 0), resulting in zero work.": {
+"family": "firstlaw",
+"q": 0,
+"w": 0,
+"unit": "J",
+"caption": "Free expansion into vacuum: w = 0."
+},
+"Isothermal expansion of an ideal gas into a vacuum: ΔU = 0, q = 0, w = 0.": {
+"family": "firstlaw",
+"q": 0,
+"w": 0,
+"unit": "J",
+"caption": "Isothermal free expansion: q = 0, w = 0, ΔU = 0."
+},
+"Reaction Enthalpy (ΔrH): Sum of molar enthalpies of products minus reactants in balanced equation.": {
+"family": "hladder",
+"kind": "formation",
+"reactants": "Reactants",
+"products": "Products",
+"dH": -150,
+"caption": "Reaction enthalpy: H(products) - H(reactants)."
+},
+"Standard Enthalpy of Reaction (ΔrH°): Substances participate in their pure forms at 1 bar pressure.": {
+"family": "hladder",
+"kind": "formation",
+"reactants": "Pure Reactants",
+"products": "Pure Products",
+"dH": -200,
+"caption": "Standard reaction enthalpy at 1 bar pressure."
+},
+"Standard Enthalpy of Fusion (ΔfusH°): Heat required to melt one mole of solid at 1 bar.": {
+"family": "heatcurve",
+"focus": "fusion",
+"caption": "Enthalpy of fusion: heat required to melt solid."
+},
+"Thermochemical equations must always specify the physical state (s, l, g, aq) of each substance.": {
+"family": "hladder",
+"kind": "combustion",
+"reactants": "CH4(g) + 2O2(g)",
+"products": "CO2(g) + 2H2O(l)",
+"dH": -890,
+"caption": "Thermochemical equation: CH4 combustion."
+},
+"Mean Bond Enthalpy: Average energy needed to break a specific bond type in polyatomic molecules.": {
+"family": "bondenth",
+"broken": {
+"H-H": 1,
+"Cl-Cl": 1
+},
+"formed": {
+"H-Cl": 2
+},
+"caption": "Bond enthalpy: Σ(broken bonds) - Σ(formed bonds)."
+},
+"Spontaneous process: Potential to proceed without external agency; naturally occurring processes are spontaneous.": {
+"family": "gquad",
+"case": "-+",
+"caption": "Spontaneous process case: ΔH < 0, ΔS > 0."
+},
+"Reversible Entropy Change: ΔS = qrev / T; units are J / (K mol).": {
+"family": "entropy",
+"change": "melting of ice",
+"caption": "Entropy change: S(solid) < S(liquid) < S(gas)."
+},
+"Equilibrium state: The point where the total entropy of the universe is at its maximum.": {
+"family": "stotal",
+"dH": -100,
+"dS": -335.57,
+"T": 298,
+"caption": "Equilibrium: Total entropy change is zero."
+},
+"Work capacity: -ΔG represents the maximum useful (non-expansion) work obtainable from a process.": {
+"family": "gibbs",
+"dH": -100,
+"dS": -50,
+"T_max": 1000,
+"caption": "Gibbs energy: max useful non-expansion work."
+}
+},
+"report": {
+"template_planned": 69,
+"spec_written": 69,
+"code_ok": 66,
+"judged_ok": 77,
+"ideas": 92,
+"template_coverage_after": 0.837,
+"second_pass_added": 33
+},
+"why": {
+"System is the specific part of the universe under observation; remaining part is the surroundings.": "General overview card; lacks focus on specific system type.",
+"Adiabatic process occurs without heat exchange (q = 0) between the system and surroundings.": "Shows open, closed, isolated systems instead of adiabatic process.",
+"In a P-V plot, work done is the area under the curve representing the process.": "Missing shaded area under curve.",
+"Reversible processes occur infinitely slowly through a series of equilibrium states.": "Missing visual representation of infinite equilibrium states.",
+"Reversible work formula: w = -∫ p dV from initial to final volume.": "Missing integral bounds or shaded work region.",
+"Isothermal reversible work for ideal gas: w = -2.303 nRT log(Vf / Vi).": "Missing mathematical expression for isothermal work.",
+"Reaction Enthalpy (ΔrH): Sum of molar enthalpies of products minus reactants in balanced equation.": "Label shows formation enthalpy instead of reaction enthalpy.",
+"Standard Enthalpy of Fusion (ΔfusH°): Heat required to melt one mole of solid at 1 bar.": "Labels fusion and boiling plateaus incorrectly; mixes up fusion/vaporization.",
+"Standard Enthalpy of Vaporization (ΔvapH°): Heat required to vaporize one mole of liquid at 1 bar.": "Labels melting plateau with fusion, but diagram is for vaporization.",
+"Enthalpy of Atomization (ΔaH°): Breaking one mole of a substance completely into gaseous atoms.": "Incorrect thermochemical cycle reused across multiple different concepts.",
+"Bond Dissociation Enthalpy: Enthalpy to break a specific covalent bond in one mole of gas.": "Incorrect thermochemical cycle reused across multiple different concepts.",
+"Mean Bond Enthalpy: Average energy needed to break a specific bond type in polyatomic molecules.": "Incorrect thermochemical cycle reused across multiple different concepts.",
+"Reaction enthalpy from bonds: Σ(reactant bond enthalpies) - Σ(product bond enthalpies) in gas phase.": "Incorrect thermochemical cycle reused across multiple different concepts.",
+"Lattice Enthalpy: Energy required to separate one mole of ionic solid into gaseous ions.": "Born-Haber cycle structure and labels are chemically incorrect.",
+"Exothermic reactions are often spontaneous, but endothermic reactions can also be spontaneous.": "Exothermic spontaneous profile has incorrect endothermic-like rising profile.",
+"Entropy order: S(gas) >> S(liquid) > S(solid) for the same substance at constant T.": "Evaporation of water has Delta S > 0, not < 0.",
+"Qualitative Entropy: Entropy increases with phase transitions from solid to liquid to gas.": "Repeats the same generic particle diagram template.",
+"Second Law: For a spontaneous process, the total entropy of the universe must increase.": "Repeats the same generic particle diagram template.",
+"Total Entropy: ΔStotal = ΔSsystem + ΔSsurroundings; spontaneity requires ΔStotal > 0.": "Repeats the same generic particle diagram template.",
+"Equilibrium state: The point where the total entropy of the universe is at its maximum.": "Thermal equilibrium has Delta S = 0, not < 0.",
+"Gibbs Energy (G): G = H - TS; change ΔG = ΔH - TΔS at constant T, P.": "Incorrect slope and intercept signs for Delta G = Delta H - T Delta S.",
+"Gibbs energy of formation (ΔfG°): Calculated similarly to ΔfH° using products minus reactants.": "Mentions enthalpy and Hess's law instead of Gibbs free energy.",
+"Isothermal expansion of an ideal gas into a vacuum: ΔU = 0, q = 0, w = 0.": "Contradictory arrows and labels showing heat and work into system."
+},
+"figplan": {
+"System is the specific part of the universe under observation; remaining part is the surroundings.": "systems",
+"Open system allows exchange of both matter and energy with the surroundings.": "systems",
+"Closed system allows energy exchange but prevents matter exchange with surroundings.": "systems",
+"Isolated system prevents exchange of both matter and energy (e.g., ideal thermos flask).": "systems",
+"Boundary separates system from surroundings; it can be real, imaginary, rigid, or flexible.": "photo:beaker wall",
+"State of a system is defined by macroscopic properties like pressure, volume, temperature, and amount.": "concept",
+"State functions depend only on the system's state, not the path taken to reach it.": "statefn",
+"Internal energy (U) represents the sum of all microscopic kinetic and potential energies.": "concept",
+"U is a state function; change (ΔU) depends only on initial and final states.": "statefn",
+"Adiabatic process occurs without heat exchange (q = 0) between the system and surroundings.": "pv",
+"Work done on the system is positive (+w); work done by the system is negative (-w).": "firstlaw",
+"Heat entering the system is positive (+q); heat leaving the system is negative (-q).": "firstlaw",
+"Internal energy change results from heat transfer, work done, or matter entering/leaving the system.": "firstlaw",
+"Pressure-volume (PV) work involves mechanical expansion or compression against an external pressure (pex).": "pv",
+"Irreversible work at constant external pressure: w = -pex(Vf - Vi) = -pex ΔV.": "pv",
+"Sign logic: Compression (ΔV < 0) yields positive work; expansion (ΔV > 0) yields negative work.": "firstlaw",
+"In a P-V plot, work done is the area under the curve representing the process.": "graph",
+"Reversible processes occur infinitely slowly through a series of equilibrium states.": "pv",
+"Reversible work formula: w = -∫ p dV from initial to final volume.": "graph",
+"Isothermal reversible work for ideal gas: w = -2.303 nRT log(Vf / Vi).": "pv",
+"Free expansion occurs when a gas expands into a vacuum (pex = 0), resulting in zero work.": "firstlaw",
+"First Law of Thermodynamics: The energy of an isolated system is constant; ΔU = q + w.": "firstlaw",
+"In a constant volume process (isochoric), ΔV = 0, so ΔU = qV.": "pv",
+"Isothermal expansion of an ideal gas into a vacuum: ΔU = 0, q = 0, w = 0.": "firstlaw",
+"Isothermal reversible expansion: q = -w = 2.303 nRT log(Vf / Vi).": "pv",
+"Adiabatic change: q = 0, so the internal energy change equals adiabatic work (ΔU = wad).": "firstlaw",
+"Comparing expansion: Reversible expansion does more work (larger magnitude) than irreversible expansion.": "pv",
+"Calorimetry measures energy changes via temperature changes in a liquid of known heat capacity.": "photo:calorimeter",
+"Bomb calorimeter measures heat at constant volume (qV); thus it directly measures ΔU.": "photo:bomb calorimeter",
+"Constant pressure calorimeter measures heat at atmospheric pressure (qp); thus it directly measures ΔH.": "photo:coffee cup calorimeter",
+"Enthalpy change ΔH equals ΔU + ΔngRT for reactions involving gaseous species.": "dhdu",
+"Reaction Enthalpy (ΔrH): Sum of molar enthalpies of products minus reactants in balanced equation.": "hladder",
+"Standard Enthalpy of Reaction (ΔrH°): Substances participate in their pure forms at 1 bar pressure.": "hladder",
+"Standard Enthalpy of Fusion (ΔfusH°): Heat required to melt one mole of solid at 1 bar.": "heatcurve",
+"Standard Enthalpy of Vaporization (ΔvapH°): Heat required to vaporize one mole of liquid at 1 bar.": "concept",
+"Standard Enthalpy of Sublimation (ΔsubH°): Direct conversion of one mole solid to gas; ΔsubH° = ΔfusH° + ΔvapH°.": "heatcurve",
+"Standard Enthalpy of Formation (ΔfH°): Forming 1 mole compound from elements in reference states.": "hess",
+"Reference state: The most stable form of an element at 25°C and 1 bar.": "concept",
+"Convention: Standard enthalpy of formation of an element in its reference state is zero.": "graph",
+"Enthalpy change of any reaction: Σ(product ΔfH°) - Σ(reactant ΔfH°).": "hess",
+"Hess’s Law: Total enthalpy change is independent of the path or number of reaction steps.": "hess",
+"Extensive property: Enthalpy change scales proportionally with the molar amounts in the balanced equation.": "concept",
+"Reverse reactions: The enthalpy change of a reverse reaction is equal in magnitude, opposite in sign.": "hess",
+"Phase transformation magnitude reflects intermolecular interaction strength (e.g., water vs acetone).": "concept",
+"Internal energy of vaporization: ΔvapU = ΔvapH° - ΔngRT (assuming ideal gas behavior).": "dhdu",
+"Thermochemical equations must always specify the physical state (s, l, g, aq) of each substance.": "hladder",
+"Standard Enthalpy of Combustion (ΔcH°): Enthalpy change when one mole of substance burns completely.": "hladder",
+"Enthalpy of Atomization (ΔaH°): Breaking one mole of a substance completely into gaseous atoms.": "hladder",
+"Bond Dissociation Enthalpy: Enthalpy to break a specific covalent bond in one mole of gas.": "hladder",
+"Mean Bond Enthalpy: Average energy needed to break a specific bond type in polyatomic molecules.": "bondenth",
+"Reaction enthalpy from bonds: Σ(reactant bond enthalpies) - Σ(product bond enthalpies) in gas phase.": "bondenth",
+"Lattice Enthalpy: Energy required to separate one mole of ionic solid into gaseous ions.": "bornhaber",
+"Born-Haber Cycle: Uses Hess’s Law to determine lattice enthalpy through a multi-step thermodynamic path.": "bornhaber",
+"Enthalpy of Solution (ΔsolH°): Enthalpy change when one mole of solute dissolves in solvent.": "hladder",
+"Solution components: ΔsolH° = ΔlatticeH° + ΔhydH° (hydration enthalpy).": "concept",
+"Enthalpy of Ionization: Energy required to remove an electron from a gaseous atom.": "hladder",
+"Standard Enthalpy of Neutralization: Enthalpy change when 1 mole H+ reacts with 1 mole OH-.": "hladder",
+"Calculation tip: Combustion reactions are always exothermic (ΔcH° is always negative).": "energy",
+"Hess's Law application: Adding thermochemical equations to find an unknown enthalpy of formation.": "hess",
+"Water evaporation: Enthalpy change is always higher than internal energy change due to work.": "dhdu",
+"Reference state check: Oxygen is O2(g), Carbon is graphite(s), Hydrogen is H2(g).": "concept",
+"Spontaneous process: Potential to proceed without external agency; naturally occurring processes are spontaneous.": "gquad",
+"Spontaneity and Rate: Spontaneity predicts feasibility, but not the speed (kinetics) of a reaction.": "concept",
+"Exothermic reactions are often spontaneous, but endothermic reactions can also be spontaneous.": "energy",
+"Entropy (S): A measure of degree of randomness or disorder in the system.": "entropy",
+"Entropy order: S(gas) >> S(liquid) > S(solid) for the same substance at constant T.": "entropy",
+"Qualitative Entropy: Entropy increases with phase transitions from solid to liquid to gas.": "entropy",
+"Reversible Entropy Change: ΔS = qrev / T; units are J / (K mol).": "entropy",
+"Second Law: For a spontaneous process, the total entropy of the universe must increase.": "stotal",
+"Total Entropy: ΔStotal = ΔSsystem + ΔSsurroundings; spontaneity requires ΔStotal > 0.": "stotal",
+"Equilibrium state: The point where the total entropy of the universe is at its maximum.": "stotal",
+"Gibbs Energy (G): G = H - TS; change ΔG = ΔH - TΔS at constant T, P.": "gibbs",
+"Spontaneity criterion: ΔG < 0 (spontaneous), ΔG > 0 (non-spontaneous), ΔG = 0 (equilibrium).": "gibbs",
+"Exothermic, entropy increase (ΔH < 0, ΔS > 0): Always spontaneous at all temperatures.": "gibbs",
+"Endothermic, entropy decrease (ΔH > 0, ΔS < 0): Never spontaneous at any temperature.": "gibbs",
+"Endothermic, entropy increase (ΔH > 0, ΔS > 0): Spontaneous only at high temperatures.": "gibbs",
+"Exothermic, entropy decrease (ΔH < 0, ΔS < 0): Spontaneous only at low temperatures.": "gibbs",
+"Crossover temperature: T = ΔH / ΔS is where spontaneity changes (equilibrium point).": "gibbs",
+"Third Law of Thermodynamics: The entropy of any perfectly crystalline substance is zero at 0 K.": "graph",
+"Criterion for equilibrium: Gibbs energy change (ΔrG) for the reaction must be zero.": "gibbs",
+"Relationship: Standard Gibbs energy change ΔrG° = -RT ln K (where K is equilibrium constant).": "graph",
+"Conversion: ΔrG° = -2.303 RT log K; connects thermodynamic stability to chemical equilibrium.": "graph",
+"Strongly exothermic reactions (large negative ΔrH°) typically have large K and proceed to completion.": "energy",
+"Strongly endothermic reactions (large positive ΔrH°) typically have very small K.": "energy",
+"Temperature and K: K varies with temperature depending on the sign of ΔrH°.": "graph",
+"ΔrG° vs ΔrG: ΔrG° is at standard conditions; ΔrG depends on current reaction composition.": "graph",
+"Work capacity: -ΔG represents the maximum useful (non-expansion) work obtainable from a process.": "gibbs",
+"Predicting K: If ΔrG° is negative, K > 1 (product favored at equilibrium).": "graph",
+"Predicting K: If ΔrG° is positive, K < 1 (reactant favored at equilibrium).": "graph",
+"Gibbs energy of formation (ΔfG°): Calculated similarly to ΔfH° using products minus reactants.": "concept",
+"Equilibrium composition: System spontaneously moves to reach the minimum total Gibbs energy.": "concept",
+"Practical yield: Knowing ΔH° and ΔS° allows calculating K at any temperature for industrial planning.": "graph"
+}
+}

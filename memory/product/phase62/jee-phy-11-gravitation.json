@@ -1,0 +1,3337 @@
+{
+ "plan": {
+  "s01": [
+   "Law of Orbits: All planets move in elliptical orbits with the Sun at one focus.",
+   "Perihelion and Aphelion: Closest (P) and farthest (A) points from the Sun in an ellipse.",
+   "Semi-major axis: Half the distance between perihelion and aphelion (PA/2).",
+   "Law of Areas: Line joining Sun to planet sweeps equal areas in equal time intervals.",
+   "Speed Variation: Planets move faster near the Sun (perihelion) and slower when farther (aphelion).",
+   "Basis of Second Law: A consequence of angular momentum conservation for central forces.",
+   "Areal Velocity: dA/dt = L/(2m), which remains constant if angular momentum L is constant.",
+   "Law of Periods: Square of revolution period is proportional to the cube of semi-major axis.",
+   "T²/a³ Quotient: This ratio is approximately constant for all planets revolving around the Sun.",
+   "P-A Relation: Conservation of angular momentum gives m r_p v_p = m r_a v_a."
+  ],
+  "s02": [
+   "Newton's Reasoning: Centripetal acceleration of Moon compared to g verified the inverse square law.",
+   "Universal Law: Gravitational force is proportional to product of masses and inverse-square of distance.",
+   "Mathematical Form: F = G (m1 m2) / r², where G is the universal constant.",
+   "Direction of Force: The force acts along the line joining the centers of two masses.",
+   "Central Force: Gravitation is a central force directed toward the center of the attracting mass.",
+   "Universal Nature: The law applies to all bodies in the universe regardless of medium.",
+   "Superposition Principle: Total gravitational force on a mass is the vector sum of individual forces.",
+   "Symmetry and Force: Resultant force on a mass at the centroid of symmetric point-masses is zero.",
+   "Extended Objects: Forces from extended bodies are calculated by vectorially adding forces from point-mass components.",
+   "Shell Theorem (Outside): A sphere attracts external points as if its mass is at the center.",
+   "Force-Distance Graph: For point masses, force follows a 1/r² curve starting from the center."
+  ],
+  "s03": [
+   "Henry Cavendish: First to experimentally determine G in 1798 using a torsion balance.",
+   "Cavendish Apparatus: Uses gravitational torque between small and large lead spheres to twist a wire.",
+   "Equilibrium Condition: Gravitational torque (FL) equals the restoring torque (τα) of the suspended wire.",
+   "Accepted Value: G = 6.67 x 10⁻¹¹ N m² / kg², determined by measuring the twist angle."
+  ],
+  "s04": [
+   "Earth's Internal Shells: For points inside, only shells with radius less than r exert net force.",
+   "Surface Gravity: g = G M_E / R_E², where M_E and R_E are Earth's mass and radius.",
+   "Weighing the Earth: M_E can be estimated by knowing g, R_E, and the constant G."
+  ],
+  "s05": [
+   "Gravity at Height h: g(h) = G M_E / (R_E + h)², showing g decreases with altitude.",
+   "Binomial Approximation: For h << R_E, g(h) ≈ g(1 - 2h/R_E).",
+   "Internal Gravity: At depth d, force depends only on the mass within radius (R_E - d).",
+   "Shell Theorem (Inside): Gravitational force on a mass inside a uniform spherical shell is zero.",
+   "Gravity at Depth d: g(d) = g(1 - d/R_E), showing a linear decrease with depth.",
+   "Gravity at Center: Acceleration due to gravity is zero at the center of the Earth.",
+   "Maximum g Value: Acceleration due to gravity is maximum on the Earth's surface.",
+   "Graph of g vs r: g increases linearly inside Earth and decreases by 1/r² outside Earth."
+  ],
+  "s06": [
+   "Conservative Force: Gravitational work is path-independent, allowing the definition of potential energy.",
+   "Work Integral: Work done to lift mass m from r1 to r2 is GMm(1/r1 - 1/r2).",
+   "General PE Formula: U(r) = -G M_E m / r, valid for points outside Earth.",
+   "Reference Point: Potential energy is conventionally set to zero at infinite distance.",
+   "Negative Sign: Negative PE indicates an attractive field and a bound mass-Earth system.",
+   "PE near Surface: For small h, change in PE simplifies to ΔU = mgh.",
+   "Gravitational Potential: Defined as the gravitational potential energy per unit mass at a point.",
+   "System Potential Energy: For two masses m1 and m2, U = -G m1 m2 / r."
+  ],
+  "s07": [
+   "Escape Speed Definition: Minimum initial speed required for an object to reach infinity.",
+   "Energy Condition: Total energy (KE + PE) must be zero or positive to escape.",
+   "Surface Escape Formula: v_e = sqrt(2 G M_E / R_E) = sqrt(2 g R_E).",
+   "Numerical Value: Escape speed from Earth's surface is approximately 11.2 km/s.",
+   "Atmosphere and Escape: Low escape speed on the Moon (2.3 km/s) prevents it from retaining gas."
+  ],
+  "s08": [
+   "Centripetal Source: Earth's gravitational pull provides the centripetal force for a satellite's orbit.",
+   "Orbital Velocity: v = sqrt(G M_E / (R_E + h)); speed decreases as orbital height increases.",
+   "Satellite Period: T = 2π(R_E + h) / v = 2π(R_E + h)³/² / sqrt(G M_E).",
+   "Kepler's Third Law: T² = k(R_E + h)³, where k = 4π² / G M_E.",
+   "Low Earth Orbit: For h ≈ 0, the period T₀ ≈ 2π sqrt(R_E/g) ≈ 85 minutes."
+  ],
+  "s09": [
+   "Kinetic Energy (KE): K = G M_E m / [2(R_E + h)] for a circular orbit.",
+   "Potential Energy (PE): U = -G M_E m / (R_E + h), twice the magnitude of KE.",
+   "Total Mechanical Energy (E): E = K + U = -G M_E m / [2(R_E + h)].",
+   "Energy Sign: Total energy is negative for satellites, indicating they are trapped in orbit.",
+   "Magnitude Relation: In circular orbits, |U| = 2K and E = -K.",
+   "Elliptical Orbit Energy: Total energy E = -G M_E m / 2a, where a is semi-major axis.",
+   "KE-PE Variation: In ellipses, KE and PE vary, but total energy E remains constant.",
+   "Energy and Radius: Total energy increases (becomes less negative) as the orbital radius increases.",
+   "Work for Orbit Shift: Energy required to move orbits is ΔE = E_final - E_initial.",
+   "Escape from Orbit: Minimum energy to escape from orbit is |E_total|.",
+   "Angular Momentum Conservation: L is constant during the orbit, ensuring the path remains in a plane.",
+   "Linear Momentum: Not conserved for the satellite alone because gravitational force is external.",
+   "Binding Energy: The magnitude of total energy |E| required to separate the satellite from Earth.",
+   "Shell Theorem (Exterior): For orbiting bodies, Earth acts as a point mass at its center.",
+   "Circular vs Elliptic Speed: Circular orbital speed is constant; elliptic speed varies inversely with distance.",
+   "Total Energy Limit: If total energy becomes zero or positive, the orbit becomes open (unbound).",
+   "Conservative Work: Work done to change orbits depends only on the initial and final radii."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 10,
+   "cards": 0
+  },
+  {
+   "sub": "s02",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s02",
+   "ideas": 5,
+   "cards": 4
+  },
+  {
+   "sub": "s03",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s07",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s08",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s09",
+   "ideas": 9,
+   "cards": 9
+  },
+  {
+   "sub": "s09",
+   "ideas": 8,
+   "cards": 8
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Gravitational Force Inside a Spherical Shell",
+   "why": [
+    "figure: bad curve '(x>2)?(8/(x**2)):0': bad function: (x>2)?(8/(x**2)):0",
+    "bad curve '(x>2)?(8/(x**2)):0': bad function: (x>2)?(8/(x**2)):0"
+   ]
+  },
+  {
+   "title": "Gravitational Potential: Energy per Unit Mass",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "figure",
+     "issue": "physics: gravitational potential is a scalar and cannot be represented by vector arrows."
+    }
+   ]
+  },
+  {
+   "title": "Universal Law: Force, Mass, and Distance",
+   "why": [
+    "after verify: ",
+    "gist 169 chars"
+   ]
+  },
+  {
+   "title": "Mathematical Form: F = G m₁m₂ / r²",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Central Force Nature of Gravitation",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Superposition Principle in Gravitation",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Henry Cavendish: Measuring the Weakest Force",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "The Cavendish Torsion Balance Apparatus",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Gravity at Depth d: g(d) = g(1 - d/R_E)",
+   "why": [
+    "after verify: ",
+    "formula contains words",
+    "formula too wide (100ex)"
+   ]
+  },
+  {
+   "title": "Graph of g vs r: Linear Inside, Inverse-Square Outside",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Circular vs Elliptic Orbital Speed",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Total Energy Limit: Bound vs Unbound Orbits",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "free-body figure: body m2, m3 has no force drawn",
+  "free-body figure: body A, B, C has no force drawn",
+  "free-body figure: body rod has no force drawn",
+  "figure: bad curve '(x>2)?(8/(x**2)):0': bad function: (x>2)?(8/(x**2)):0",
+  "bad curve '(x>2)?(8/(x**2)):0': bad function: (x>2)?(8/(x**2)):0",
+  "figure shows 1687 ('1687') - not in the card's text",
+  "free-body figure: body bar, M1, M2 has no force drawn",
+  "free-body: body m1 has forces but no weight mg (add it, or say the card has no gravity)",
+  "free-body: body m2 has forces but no weight mg (add it, or say the card has no gravity)",
+  "figure shows 9.8 ('9.8') - not in the card's text",
+  "free-body figure: body E has no force drawn",
+  "free-body figure: body E has no force drawn",
+  "free-body figure: body S, m has no force drawn",
+  "free-body figure: body H, m has no force drawn",
+  "free-body figure: body E, m has no force drawn",
+  "free-body figure: body E has no force drawn",
+  "free-body: body b has forces but no weight mg (add it, or say the card has no gravity)",
+  "free-body figure: body 1, 2, 3 has no force drawn",
+  "free-body figure: body E has no force drawn",
+  "third-law card: the figure must show the force pair acting on two different bodies",
+  "free-body figure: body E has no force drawn",
+  "free-body figure: body E, S has no force drawn",
+  "free-body figure: body E, S1 has no force drawn",
+  "free-body: body S2 has forces but no weight mg (add it, or say the card has no gravity)",
+  "free-body figure: body E has no force drawn",
+  "free-body figure: body E has no force drawn",
+  "free-body figure: body E has no force drawn",
+  "free-body figure: body E, S2 has no force drawn"
+ ],
+ "verify": {
+  "checked": 60,
+  "agreed": 53,
+  "disputed": 7,
+  "card_wrong": 6,
+  "verifier_wrong": 1,
+  "changed": 6,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Mathematical Form: F = G m₁m₂ / r²",
+    "issues": [
+     "physics: unit string kg² m² kg⁻² m⁻² equals 1, not kg m s⁻²"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Unit string written in the example reduces to dimensionless 1; correct unit is N.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Henry Cavendish: Measuring the Weakest Force",
+    "issues": [
+     "fact: core: value of G is 6.674e-11 N m²/kg², not 2e-10 N m²/kg²"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example's derived G of 2 × 10⁻¹⁰ conflicts with the accepted value 6.67 × 10⁻¹¹.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Gravity Inside a Spherical Shell",
+    "issues": [
+     "physics: title and gist describe a hollow shell (F=0) but example calculates for solid Earth (F=mg/2)",
+     "physics: a spherical shell contains no interior mass so the gist second clause is inapplicable"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Title and gist describe a shell giving zero force, but the example and core treat a solid uniform Earth.",
+    "changed": [
+     "gist",
+     "title"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "PE Near Surface: ΔU = mgh",
+    "issues": [
+     "numeric: Exact ΔU is 979.997 J; the card's 980.00003 J incorrectly suggests ΔU > mgh."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Exact ΔU is 979.997 J, not 980.00003 J; the stated direction of the correction is wrong.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Gravitational Potential: Energy per Unit Mass",
+    "issues": [
+     "physics: Gravitational potential is a scalar; a vector figure is inappropriate."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner flags a vector figure, but the card contains no figure; the real issue is the described definition.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "figure",
+       "issue": "physics: gravitational potential is a scalar and cannot be represented by vector arrows."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Kinetic Energy of an Orbiting Satellite",
+    "issues": [
+     {
+      "i": 1,
+      "kind": "numeric",
+      "field": "example",
+      "value": "8.004E16",
+      "issue": "numeric: the product in the numerator should be 8.004 × 10¹⁶, not 10¹³."
+     },
+     {
+      "i": 1,
+      "kind": "numeric",
+      "field": "example",
+      "value": "5.72E6",
+      "issue": "numeric: the division results in 5.72 × 10⁶ given the card's stated numerator, contradicting 10⁹."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "The intermediate numerator should be 8.004e16, not 8.004e13, and the stated result must follow from it.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Circular vs Elliptic Orbital Speed",
+    "issues": [
+     "physics: 'v is inversely proportional to √r' is false for elliptical orbits"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Card wrongly generalises v∝1/√r to elliptical orbits; the speed relation holds only for circular orbits.",
+    "changed": [
+     "example",
+     "shortcut"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 9,
+  "sample_flagged_cards": 4,
+  "full_check": true,
+  "flags": 45
+ },
+ "dupes": [
+  "Internal Gravity: Mass within Radius (R_E - d)",
+  "Gravitational Potential Energy (U) of a Satellite",
+  "Shell Theorem for External Orbiting Bodies",
+  "Conservative Work in Orbital Transitions"
+ ],
+ "vision": [
+  {
+   "title": "Newton's Reasoning: Comparing Moon's Motion to g",
+   "key": "kit/7ca4cadac4c44630.webp",
+   "pass": true,
+   "why": "Accurately depicts orbital motion, centripetal force, velocity, and radius Rm matching card.",
+   "round": 1
+  },
+  {
+   "title": "Direction of Force: The Line of Centers",
+   "key": "kit/fbb472e209b232e7.webp",
+   "pass": true,
+   "why": "Accurately shows the line of centers, attractive gravitational forces, and action-reaction pair.",
+   "round": 1
+  },
+  {
+   "title": "Universal Nature and Independence of Medium",
+   "key": "kit/087976b96ed10ec1.webp",
+   "pass": true,
+   "why": "Clearly contrasts gravity's independence of medium with electrostatics using clean, accurate comparison boxes.",
+   "round": 1
+  },
+  {
+   "title": "Symmetry and Zero Resultant Force",
+   "key": "kit/6074a55f42118179.webp",
+   "pass": false,
+   "why": "The text boxes are cut off and incomplete, distorting the card's content.",
+   "round": 1
+  },
+  {
+   "title": "Gravitational Force of Extended Objects",
+   "key": "kit/71e4882e137fc543.webp",
+   "pass": false,
+   "why": "The text boxes contain cut-off and incomplete sentences.",
+   "round": 1
+  },
+  {
+   "title": "Shell Theorem: Outside a Spherical Shell",
+   "key": "kit/e34b6645b207c51a.webp",
+   "pass": true,
+   "why": "Accurately depicts the shell theorem with mass m, center, radius r, and gravitational force F.",
+   "round": 1
+  },
+  {
+   "title": "Equilibrium Condition in Cavendish Experiment",
+   "key": "kit/0bcfa536c75d3237.webp",
+   "pass": false,
+   "why": "The diagram shows a generic torque-angle graph instead of the Cavendish experiment apparatus.",
+   "round": 1
+  },
+  {
+   "title": "The Accepted Value of Gravitational Constant G",
+   "key": "kit/675b9937bd8a5e87.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly inside boxes, incomplete sentences.",
+   "round": 1
+  },
+  {
+   "title": "Gravity Inside a Uniform Solid Sphere",
+   "key": "kit/68481d52cb9ec3b2.webp",
+   "pass": false,
+   "why": "The text-box flow is cut off at the bottom and the idea is visual.",
+   "round": 1
+  },
+  {
+   "title": "Acceleration Due to Gravity: g = GM_E/R_E²",
+   "key": "kit/e49049431455876b.webp",
+   "pass": true,
+   "why": "Accurate diagram showing mass m on Earth's surface with weight mg pointing downwards.",
+   "round": 1
+  },
+  {
+   "title": "Weighing the Earth Using Cavendish's Constant",
+   "key": "kit/047e813fdc9ad54a.webp",
+   "pass": true,
+   "why": "Clear and accurate table defining all variables needed for weighing the Earth.",
+   "round": 1
+  },
+  {
+   "title": "Gravity at Height h: g(h) = G M_E / (R_E + h)²",
+   "key": "kit/0bca95160d6094e9.webp",
+   "pass": false,
+   "why": "Formula and text are severely truncated and cut off inside the boxes.",
+   "round": 1
+  },
+  {
+   "title": "Binomial Approximation: g(h) ≈ g(1 - 2h/R_E)",
+   "key": "kit/b9a32d87de18402e.webp",
+   "pass": true,
+   "why": "Accurately compares the exact inverse-square gravity curve with the linear binomial approximation.",
+   "round": 1
+  },
+  {
+   "title": "Shell Theorem (Inside): Net Force is Zero",
+   "key": "kit/5f71440144969da1.webp",
+   "pass": false,
+   "why": "The text-box flow contains incomplete and cut-off sentences.",
+   "round": 1
+  },
+  {
+   "title": "Gravity at Center: Acceleration Due to Gravity is Zero",
+   "key": "kit/68e2c2db445e9963.webp",
+   "pass": false,
+   "why": "The text in the boxes is cut off and contains incorrect statements not on the card.",
+   "round": 1
+  },
+  {
+   "title": "Maximum g Value: Max g is on the Earth's Surface",
+   "key": "kit/192adca639533332.webp",
+   "pass": true,
+   "why": "Accurately shows g vs r with linear increase inside and inverse-square decrease outside.",
+   "round": 1
+  },
+  {
+   "title": "Conservative Force: Gravitational Work",
+   "key": "kit/bf4bc22ba374985f.webp",
+   "pass": false,
+   "why": "Fails to show path independence and two paths (vertical vs spiral ramp) as described.",
+   "round": 1
+  },
+  {
+   "title": "Work Done in Lifting a Mass: The Integral Result",
+   "key": "kit/5b0b54eace288027.webp",
+   "pass": true,
+   "why": "Accurate F-r curve showing variable force integration for work done.",
+   "round": 1
+  },
+  {
+   "title": "General PE Formula: U(r) = -G Mₑ m / r",
+   "key": "kit/93c2067e13959f8a.webp",
+   "pass": false,
+   "why": "The curve label uses unprofessional notation with raw text '1/r curve' instead of proper math.",
+   "round": 1
+  },
+  {
+   "title": "Reference Point: Zero PE at Infinity",
+   "key": "kit/fad282b8e8373a99.webp",
+   "pass": false,
+   "why": "The text boxes contain cut-off sentences and content not matching the card details.",
+   "round": 1
+  },
+  {
+   "title": "Negative Sign: The Bound System",
+   "key": "kit/f1344126d4c73b67.webp",
+   "pass": true,
+   "why": "Correctly shows a bound satellite orbit with attractive gravitational force and radius r.",
+   "round": 1
+  },
+  {
+   "title": "PE Near Surface: ΔU = mgh",
+   "key": "kit/b0b477ce2601b136.webp",
+   "pass": false,
+   "why": "The text boxes are cut off and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "System Potential Energy and Superposition",
+   "key": "kit/e6f5361f87c9a2ba.webp",
+   "pass": false,
+   "why": "The text boxes contain cut-off sentences and incomplete thoughts from the card text.",
+   "round": 1
+  },
+  {
+   "title": "Escape Speed Definition: Reaching Infinity",
+   "key": "kit/a4bef5c3c2857773.webp",
+   "pass": false,
+   "why": "Text inside boxes is abruptly truncated and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Energy Condition for Escape: E ≥ 0",
+   "key": "kit/6b8da885ac48af8d.webp",
+   "pass": false,
+   "why": "Text inside the boxes is awkwardly cut off and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Surface Escape Formula: v_e = √(2gR_E)",
+   "key": "kit/e1ba2bc35eb63ffb.webp",
+   "pass": false,
+   "why": "Diagram only shows an arbitrary coordinate axis with an arrow, missing the planet and escape setup.",
+   "round": 1
+  },
+  {
+   "title": "Numerical Value: Earth's 11.2 km/s Barrier",
+   "key": "kit/274a787297895d76.webp",
+   "pass": true,
+   "why": "Accurately depicts the 11.2 km/s escape speed launch from Earth's surface with proper formatting.",
+   "round": 1
+  },
+  {
+   "title": "Atmosphere and Escape: The Moon's Case",
+   "key": "kit/76997788756266d2.webp",
+   "pass": true,
+   "why": "Accurately compares Earth and Moon escape speeds and atmospheric retention.",
+   "round": 1
+  },
+  {
+   "title": "Centripetal Source: Earth's Gravitational Pull",
+   "key": "kit/56490ff6e0adaba0.webp",
+   "pass": true,
+   "why": "Accurate orbital mechanics diagram showing gravitational force, tangential velocity, and radius clearly.",
+   "round": 1
+  },
+  {
+   "title": "Orbital Velocity: v = √(GM_E / r)",
+   "key": "kit/1bf359b77edc44d0.webp",
+   "pass": true,
+   "why": "Graph correctly shows orbital velocity decreasing with radius following v \\u221d 1/\\u221ar.",
+   "round": 1
+  },
+  {
+   "title": "Satellite Period: T = 2π√(r³/GM_E)",
+   "key": "kit/c601689a51a04971.webp",
+   "pass": true,
+   "why": "Accurately depicts satellite orbital motion with correct radius, velocity vector, and mass label.",
+   "round": 1
+  },
+  {
+   "title": "Kepler's Third Law: T² = k(R_E + h)³",
+   "key": "kit/473c842cb20f7b24.webp",
+   "pass": false,
+   "why": "Formula error in top box ($T^2 = k^3$ instead of $r^3$) and cut off text.",
+   "round": 1
+  },
+  {
+   "title": "Low Earth Orbit: T₀ ≈ 85 minutes",
+   "key": "kit/f51b009cccaca424.webp",
+   "pass": false,
+   "why": "Top label 'Earth' is overlapping/garbled and incorrect (should be satellite).",
+   "round": 1
+  },
+  {
+   "title": "Kinetic Energy of an Orbiting Satellite",
+   "key": "kit/8eac8cfa44166ee6.webp",
+   "pass": false,
+   "why": "Text boxes cut off awkwardly ('Orbiting', 'perfectly').",
+   "round": 1
+  },
+  {
+   "title": "Total Mechanical Energy (E) of a Satellite",
+   "key": "kit/3dcba0d164a1cae7.webp",
+   "pass": false,
+   "why": "The energy curves are incorrectly positioned and labeled; U should be negative below the axis.",
+   "round": 1
+  },
+  {
+   "title": "The Physical Meaning of Negative Total Energy",
+   "key": "kit/5eb3877da6a8eb9d.webp",
+   "pass": true,
+   "why": "The diagram clearly summarizes orbit types based on total energy conditions matching the card perfectly.",
+   "round": 1
+  },
+  {
+   "title": "Magnitude Relationships in Circular Orbits",
+   "key": "kit/b5959282a910017c.webp",
+   "pass": true,
+   "why": "Clear text-box flow correctly deriving the energy relationships for circular orbits.",
+   "round": 1
+  },
+  {
+   "title": "Total Energy in an Elliptical Orbit",
+   "key": "kit/b5c5f2fa32ef97f6.webp",
+   "pass": false,
+   "why": "The text boxes contain fragmented and cut-off sentences which fail to represent the worked example properly.",
+   "round": 1
+  },
+  {
+   "title": "Variation of KE and PE in Ellipses",
+   "key": "kit/57429b63b61c7898.webp",
+   "pass": false,
+   "why": "Graph of U is broken/floating incorrectly at the bottom, physics and layout error.",
+   "round": 1
+  },
+  {
+   "title": "Energy Levels and Orbital Radius",
+   "key": "kit/b34d47b7a9658432.webp",
+   "pass": false,
+   "why": "The text-box flow is cut off mid-sentence at 'greater than'.",
+   "round": 1
+  },
+  {
+   "title": "Work Required for Orbit Transfer",
+   "key": "kit/c9dd45672815f619.webp",
+   "pass": false,
+   "why": "Incorrect orbit transfer flow diagram; Hohmann transfer involves elliptical path, not a simple four-step cycle.",
+   "round": 1
+  },
+  {
+   "title": "Escape from Orbit: Energy required is |E_total|",
+   "key": "kit/7cbce16b9e9cd679.webp",
+   "pass": false,
+   "why": "The text cuts off mid-sentence in the second box.",
+   "round": 1
+  },
+  {
+   "title": "Angular Momentum Conservation in Orbit",
+   "key": "kit/c41c78f1d24054b4.webp",
+   "pass": true,
+   "why": "Accurately shows central gravitational force, velocity vector, and radius for orbital angular momentum conservation.",
+   "round": 1
+  },
+  {
+   "title": "Linear Momentum is not conserved for Satellites",
+   "key": "kit/1a68c3d305f3978c.webp",
+   "pass": true,
+   "why": "Accurately illustrates changing velocity vectors causing momentum non-conservation in a satellite.",
+   "round": 1
+  },
+  {
+   "title": "Binding Energy of a Satellite System",
+   "key": "kit/0b902224aad553a2.webp",
+   "pass": false,
+   "why": "Potential energy V must be negative (below axis), kinetic energy K positive.",
+   "round": 1
+  },
+  {
+   "title": "The Accepted Value of Gravitational Constant G",
+   "key": "kit/93e4668f78df627a.webp",
+   "pass": false,
+   "why": "The gravitational force vectors point away from each other instead of attracting towards each other.",
+   "round": 2
+  },
+  {
+   "title": "Gravity Inside a Uniform Solid Sphere",
+   "key": "kit/73aba118fc526f5d.webp",
+   "pass": true,
+   "why": "Graph correctly shows linear increase inside and inverse square decrease outside sphere.",
+   "round": 2
+  },
+  {
+   "title": "Reference Point: Zero PE at Infinity",
+   "key": "kit/d6ce1d4b86d07481.webp",
+   "pass": false,
+   "why": "Diagram shows forces between masses, but the card is about zero PE at infinity convention.",
+   "round": 2
+  },
+  {
+   "title": "Energy Condition for Escape: E ≥ 0",
+   "key": "kit/9a8a5b9b74df0ca4.webp",
+   "pass": true,
+   "why": "Clean text-flow correctly outlines the escape energy condition steps clearly.",
+   "round": 2
+  },
+  {
+   "title": "Low Earth Orbit: T₀ ≈ 85 minutes",
+   "key": "kit/fb4a783a5aa2c82e.webp",
+   "pass": false,
+   "why": "The diagram incorrectly labels the Earth as a small orbiting circle instead of the central body.",
+   "round": 2
+  },
+  {
+   "title": "Total Mechanical Energy (E) of a Satellite",
+   "key": "kit/e7f8d6d3349cec4d.webp",
+   "pass": false,
+   "why": "Potential energy U should be negative (below axis), but shown above kinetic energy K.",
+   "round": 2
+  },
+  {
+   "title": "Variation of KE and PE in Ellipses",
+   "key": "kit/c75edf6c9ab4c6ed.webp",
+   "pass": false,
+   "why": "Potential energy U should be negative, but blue curve is shown below axis while U label is misplaced.",
+   "round": 2
+  },
+  {
+   "title": "Binding Energy of a Satellite System",
+   "key": "kit/298a7af37ad0dccb.webp",
+   "pass": false,
+   "why": "Potential energy U is negative, so its curve must be below the axis.",
+   "round": 2
+  },
+  {
+   "title": "Universal Nature and Independence of Medium",
+   "key": "kit/cf9a1a8909052c0f.webp",
+   "pass": true,
+   "why": "Accurately depicts mutual gravitational attraction independent of the surrounding medium with correct force directions.",
+   "round": 2
+  },
+  {
+   "title": "Weighing the Earth Using Cavendish's Constant",
+   "key": "kit/cfa6e94935f40d76.webp",
+   "pass": true,
+   "why": "Accurately represents Earth mass calculation using surface gravity and Cavendish's constant G.",
+   "round": 2
+  },
+  {
+   "title": "Atmosphere and Escape: The Moon's Case",
+   "key": "kit/2c125b679ac43720.webp",
+   "pass": false,
+   "why": "Missing escape speed threshold markers (2.3 km/s and 11.2 km/s) on velocity axis.",
+   "round": 2
+  },
+  {
+   "title": "Magnitude Relationships in Circular Orbits",
+   "key": "kit/55e5082b3fe697ee.webp",
+   "pass": false,
+   "why": "Labels E, U, K are cluttered and incorrectly positioned relative to curves.",
+   "round": 2
+  },
+  {
+   "title": "Gravitational Force of Extended Objects",
+   "key": "kit/578d284ed0337c29.webp",
+   "pass": false,
+   "why": "Fails to show the rod and point mass setup from the worked example.",
+   "round": 3
+  },
+  {
+   "title": "The Accepted Value of Gravitational Constant G",
+   "key": "kit/d248664f1f79cd80.webp",
+   "pass": true,
+   "why": "Accurately shows gravitational constant value and mutual attractive forces between two masses.",
+   "round": 3
+  },
+  {
+   "title": "Conservative Force: Gravitational Work",
+   "key": "kit/e2a143c535314582.webp",
+   "pass": false,
+   "why": "Fails to show two different paths between start and end points A and B.",
+   "round": 3
+  },
+  {
+   "title": "General PE Formula: U(r) = -G Mₑ m / r",
+   "key": "kit/0543227772114f9b.webp",
+   "pass": true,
+   "why": "Accurate graph of U(r) = -GMm/r showing negative potential energy increasing towards zero.",
+   "round": 3
+  },
+  {
+   "title": "Reference Point: Zero PE at Infinity",
+   "key": "kit/47b121362cd6db45.webp",
+   "pass": false,
+   "why": "The logic flow contains mathematical nonsense (-GMm/infty = 0 instead of setting U(infty)=0).",
+   "round": 3
+  },
+  {
+   "title": "System Potential Energy and Superposition",
+   "key": "kit/e9823265ca8887f5.webp",
+   "pass": false,
+   "why": "Gravitational force vectors point towards other masses, but several arrow directions are incorrect.",
+   "round": 3
+  },
+  {
+   "title": "Kepler's Third Law: T² = k(R_E + h)³",
+   "key": "kit/3286c9d7070a9a40.webp",
+   "pass": false,
+   "why": "Diagram shows gravitational forces instead of an orbital diagram illustrating Kepler's Third Law.",
+   "round": 3
+  },
+  {
+   "title": "Low Earth Orbit: T₀ ≈ 85 minutes",
+   "key": "kit/24c854a51efe2229.webp",
+   "pass": false,
+   "why": "The diagram redundantly includes an extraneous second Earth icon on the orbit path.",
+   "round": 3
+  },
+  {
+   "title": "Total Energy in an Elliptical Orbit",
+   "key": "kit/7d3a75336865beff.webp",
+   "pass": false,
+   "why": "Fails to show an elliptical orbit with semi-major axis 'a'. Shows generic point forces.",
+   "round": 3
+  },
+  {
+   "title": "Variation of KE and PE in Ellipses",
+   "key": "kit/b0948faed04cee24.webp",
+   "pass": false,
+   "why": "Incorrect physics: U is negative (below axis) and total energy E_total should be constant/horizontal.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 5,
+  "sent_to_respec": 20
+ },
+ "figure_unresolved": [
+  "Symmetry and Zero Resultant Force",
+  "Gravitational Force of Extended Objects",
+  "Equilibrium Condition in Cavendish Experiment",
+  "Gravity at Height h: g(h) = G M_E / (R_E + h)²",
+  "Shell Theorem (Inside): Net Force is Zero",
+  "Gravity at Center: Acceleration Due to Gravity is Zero",
+  "Conservative Force: Gravitational Work",
+  "Reference Point: Zero PE at Infinity",
+  "PE Near Surface: ΔU = mgh",
+  "System Potential Energy and Superposition",
+  "Escape Speed Definition: Reaching Infinity",
+  "Surface Escape Formula: v_e = √(2gR_E)",
+  "Kepler's Third Law: T² = k(R_E + h)³",
+  "Low Earth Orbit: T₀ ≈ 85 minutes",
+  "Kinetic Energy of an Orbiting Satellite",
+  "Total Mechanical Energy (E) of a Satellite",
+  "Total Energy in an Elliptical Orbit",
+  "Variation of KE and PE in Ellipses",
+  "Energy Levels and Orbital Radius",
+  "Work Required for Orbit Transfer",
+  "Escape from Orbit: Energy required is |E_total|",
+  "Binding Energy of a Satellite System",
+  "Atmosphere and Escape: The Moon's Case",
+  "The Physical Meaning of Negative Total Energy",
+  "Magnitude Relationships in Circular Orbits"
+ ],
+ "concept_figures": 26,
+ "import": {
+  "checked": 45,
+  "imported": 45,
+  "added": 45,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-g-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s02",
+   "title": "Newton's Reasoning: Comparing Moon's Motion to g",
+   "gist": "Moon's centripetal acceleration is much smaller than g, proving the gravitational force weakens with the square of the distance.",
+   "core": "Newton observed that an apple falls at g ≈ 9.8 m/s², while the Moon, at 60 Earth radii away, stays in orbit with a much smaller centripetal acceleration. By calculating aₘ = V²/Rₘ = 4π²Rₘ/T² (with T ≈ 27.3 days and Rₘ ≈ 3.84 × 10⁸ m), he found aₘ ≈ 0.0027 m/s². The ratio g/aₘ is roughly 3600, which is exactly (60)². This confirmed that the Earth's pull follows an inverse square law. It unified terrestrial gravity (falling apples) with celestial mechanics (orbiting moons). This reasoning assumes the Earth acts as a point mass at its center for external objects.",
+   "formula": "\\frac{g}{a_m} = \\frac{R_m^2}{R_E^2} \\approx 3600",
+   "example": "Given R_m = 3.84 × 10⁸ m and T = 27.3 days = 2.36 × 10⁶ s. Acceleration a_m = 4π²(3.84 × 10⁸) / (2.36 × 10⁶)² = 0.00272 m/s². Comparing with g = 9.8 m/s², we get g/a_m = 9.8/0.00272 ≈ 3603. Since R_m/R_E ≈ 60, (60)² = 3600. \nCheck: m/s² units match.",
+   "shortcut": "If a body is at distance nR from the center, the acceleration due to gravity is g/n².",
+   "insight": "The Moon is essentially 'falling' toward Earth, but its high tangential velocity keeps it in a circular path instead of crashing.",
+   "trap": "Using the Earth's surface-to-Moon distance (3.84×10⁸ m minus R_E) instead of the center-to-center distance R_m in the inverse square ratio.",
+   "ncert": "NCERT Physics XI, 7.3 Universal Law of Gravitation",
+   "figure": {
+    "key": "kit/7ca4cadac4c44630.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s02",
+   "title": "Direction of Force: The Line of Centers",
+   "gist": "Gravitational force acts exclusively along the straight line connecting the centers of the two interacting masses.",
+   "core": "Newton's law treats objects as point masses. For real, extended objects, the total force is the vector sum of forces between every particle of one body and every particle of the other. However, for spherically symmetric bodies (like planets), the shell theorem proves that the force acts as if the entire mass is concentrated at the center. Therefore, the force vector always points directly toward the center of the other mass. This alignment along the 'line of centers' makes gravity a 'central force'. For non-spherical objects like a rod and a sphere, the direction may not point to the geometric center. This rule applies only to spherically symmetric or point-like masses.",
+   "formula": "\\vec{F}_{12} = - \\vec{F}_{21}",
+   "example": "A satellite is at (3, 4) km relative to Earth at (0, 0). The distance r = √(3² + 4²) = 5 km. The gravitational force on the satellite points in the direction of the vector (-3, -4), which is directly toward the Earth's center. \nCheck: Force direction is opposite to the position vector.",
+   "shortcut": "Always draw the force arrow from the center of one mass pointing straight toward the center of the other.",
+   "insight": "Because the force is radial (along the line of centers), it cannot produce torque about the center of attraction, leading to conservation of angular momentum.",
+   "trap": "Assuming the force points toward the surface of a planet rather than its center.",
+   "ncert": "NCERT Physics XI, 7.3 Universal Law of Gravitation",
+   "figure": {
+    "key": "kit/fbb472e209b232e7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s02",
+   "title": "Universal Nature and Independence of Medium",
+   "gist": "The gravitational interaction is independent of the surrounding medium or the presence of other intervening bodies.",
+   "core": "Unlike electric or magnetic forces, which change significantly when a dielectric or magnetic material is placed between charges/poles, the gravitational force between two masses remains identical regardless of what lies between them. If you place a lead shield, water, or a vacuum between two masses, the force G m₁m₂ / r² does not change. Furthermore, gravity is 'universal' because the constant G is the same for a pair of electrons, a pair of apples, or a pair of galaxies. The principle of superposition also applies: the total force on a mass is the vector sum of individual forces from all other masses. This independence allows us to calculate planetary motions without worrying about space dust or solar wind.",
+   "formula": "F_{net} = \\sum \\vec{F}_i",
+   "example": "Two 1 kg masses in a vacuum attract with force F. If they are submerged in water (density 1000 kg/m³), the gravitational attraction between them is still exactly F. (Note: Buoyancy is a separate fluid force, not a change in gravity). \nCheck: G is a 'Universal' constant.",
+   "shortcut": "Never change the value of G based on the material or medium in a problem.",
+   "insight": "If gravity were affected by the medium, the complex internal structure of the Earth would make calculating its pull on the Moon nearly impossible.",
+   "trap": "Thinking that placing a heavy object between two masses 'blocks' or 'screens' their gravitational attraction.",
+   "ncert": "NCERT Physics XI, 7.3 Universal Law of Gravitation",
+   "figure": {
+    "key": "kit/cf9a1a8909052c0f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s02",
+   "title": "Symmetry and Zero Resultant Force",
+   "gist": "In a perfectly symmetric arrangement of equal masses, the net gravitational force at the geometric center (centroid) is zero.",
+   "core": "Symmetry plays a vital role in gravitation. If equal masses are placed at the vertices of a regular polygon (like an equilateral triangle or a square), the gravitational pull from each mass on a central object is equal in magnitude. Because these force vectors are oriented at equal angles, their vector sum is null. For an equilateral triangle, the three force vectors are separated by 120°, which always sums to zero. This principle simplifies complex problems where one can identify that the net pull from a symmetric shell or ring at its center must vanish. If the symmetry is broken by changing even one mass, the net force becomes non-zero.",
+   "example": "Three 10 kg masses are at the vertices of an equilateral triangle. A 2 kg mass is at the centroid. The distance to each vertex is 1 m. Each vertex pulls with F = G(10)(2)/1² = 20G N. Since the three 20G N vectors are 120° apart, F_net = 0 N.\nCheck: Resultant of two equal vectors at 120° is equal to one vector, cancelling the third.",
+   "shortcut": "If a mass is surrounded symmetrically by identical masses, the net force is zero; if one mass m is added/removed, the net force is just the force of that single mass.",
+   "insight": "Imagine a tug-of-war where everyone pulls with equal strength in perfectly balanced directions; the center point stays perfectly still.",
+   "trap": "Assuming the force is zero even if the masses at the vertices are not equal or the distances are different.",
+   "ncert": "NCERT Physics XI, 7.3 Universal Law of Gravitation",
+   "figure": {
+    "key": "kit/6074a55f42118179.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s02",
+   "title": "Gravitational Force of Extended Objects",
+   "gist": "To find the force from a large body, we sum the vector forces from every infinitesimal point-mass element composing that body.",
+   "core": "Newton's Law of Gravitation is defined for point masses. For real-world objects like planets or rods, we must treat them as a collection of infinite point masses (elements). The total force is the integral of dF = G(dm)m/r² over the entire volume of the extended body. For objects with high symmetry, like spheres, this integration simplifies significantly. For non-symmetric objects, the force direction might not point towards the center of mass. This calculus-based approach is necessary whenever the size of the object is comparable to the distance to the point of interest. The result reduces to the point-mass formula only at very large distances.",
+   "example": "A uniform thin rod of mass M and length L lies on the x-axis from x=0 to x=L. A point mass m is at x = -d. The force is F = Gm(M/L) ∫[1/(x+d)²] dx from 0 to L. Integration gives F = GmM / [d(L+d)] Newtons.\nCheck: As d becomes much larger than L, F approaches GmM/d², matching the point mass law.",
+   "shortcut": "If the distance is much larger than the object's size, treat the whole object as a point mass at its center of mass.",
+   "insight": "Every atom in the Earth is pulling you; the 'downward' force you feel is the combined result of trillions of tiny individual pulls.",
+   "trap": "Applying F = Gm₁m₂/r² with r the centre-to-centre distance to a rod or irregular body, which is only exact for spherically symmetric bodies.",
+   "ncert": "NCERT Physics XI, 7.3 Universal Law of Gravitation",
+   "figure": {
+    "key": "kit/578d284ed0337c29.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s02",
+   "title": "Shell Theorem: Outside a Spherical Shell",
+   "gist": "A uniform spherical shell attracts an external point mass as if the shell's entire mass were concentrated at its geometric center.",
+   "core": "The Shell Theorem is a consequence of the inverse-square nature of gravity. For a point mass outside a uniform hollow shell of mass M and radius R, the gravitational forces from all parts of the shell sum up vectorially. While parts of the shell are closer and parts are farther, the integration shows the total force is exactly F = GmM/r², where r is the distance from the shell's center (r > R). This explains why we can treat planets and stars as point masses when calculating orbits. The components of force perpendicular to the line connecting the center and the point mass cancel out perfectly due to symmetry. This holds only for spherically symmetric mass distributions.",
+   "formula": "F = \\frac{G M m}{r^2} \\text{ for } r \\ge R",
+   "example": "Earth's mass is 6 × 10²⁴ kg and radius is 6.4 × 10⁶ m. For a satellite 3.6 × 10⁷ m from the center, F = (6.67 × 10⁻¹¹)(6 × 10²⁴)m / (3.6 × 10⁷)² ≈ 0.31m Newtons. The satellite 'sees' Earth as a point mass.\nCheck: Units are N/kg (acceleration) times kg, resulting in N.",
+   "shortcut": "For any point outside a sphere (solid or hollow), use the distance from the center in the standard Newton's law formula.",
+   "insight": "Even though the front of the Earth is closer to you than the back, the math works out so the net effect is a single pull from the dead center.",
+   "trap": "Using the distance from the surface of the shell instead of the distance from the center.",
+   "ncert": "NCERT Physics XI, 7.3 Universal Law of Gravitation",
+   "figure": {
+    "key": "kit/e34b6645b207c51a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s03",
+   "title": "Equilibrium Condition in Cavendish Experiment",
+   "gist": "Equilibrium is reached when the gravitational torque (FL) equals the wire's restoring torque (τα).",
+   "core": "As the gravitational force F = G M m / d² attracts the spheres, the bar rotates through an angle θ. This rotation twists the suspension wire, which creates a restoring torque proportional to the twist: τ_restoring = αθ, where α is the restoring couple per unit angle. At equilibrium, the gravitational torque equals the restoring torque, leading to the equation G M m L / d² = αθ. By measuring the deflection angle θ using a light beam and knowing the values of M, m, L, d, and α, the value of G is precisely calculated. The constant α is determined independently by observing the torsional oscillations of the system.",
+   "formula": "\\frac{G M m}{d^2} L = \\alpha \\theta",
+   "example": "If L=0.2m, M=10kg, m=0.1kg, d=0.1m, α=10⁻⁸ Nm/rad, and twist θ=0.01 rad. Then G = (αθ d²)/(M m L) = (10⁻⁸ × 0.01 × 0.1²)/(10 × 0.1 × 0.2) = 10⁻¹²/0.2 = 5 × 10⁻¹² N m²/kg². Check: Value of G is small, consistent with gravity's weakness.",
+   "shortcut": "Equating Torques: Gravitational Couple = Restoring Couple. (F × L) = (α × θ).",
+   "insight": "The 'restoring couple per unit twist' α depends on the wire's material and thickness; a thinner wire allows for a larger, more measurable θ.",
+   "trap": "Using the distance between the two large spheres as 'd'. d is the distance between the center of one large sphere and its nearest small sphere.",
+   "ncert": "NCERT Physics XI, 7.4 The Gravitational Constant",
+   "figure": {
+    "key": "kit/912c5540dd3648d2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s03",
+   "title": "The Accepted Value of Gravitational Constant G",
+   "gist": "The standard value of G is 6.67 × 10⁻¹¹ N m²/kg², a universal constant independent of the medium or environment.",
+   "core": "Through centuries of refinement since Cavendish's initial experiment, the internationally accepted value of the gravitational constant is G = 6.673 × 10⁻¹¹ N m² kg⁻². This constant is truly universal; unlike the electrical constant (k) which changes with the medium, G remains identical whether the masses are in a vacuum, water, or separated by a lead shield. It is one of the most difficult fundamental constants to measure with high precision because the gravitational force is roughly 10³⁶ times weaker than the electrostatic force. The value defines the scale of gravitational interactions in the universe, from falling apples to orbiting galaxies.",
+   "example": "Calculate force between two 1 kg masses 1 m apart: F = G(1)(1)/(1)² = 6.67 × 10⁻¹¹ N. For comparison, the weight of a grain of sand is roughly 10⁻⁶ N. This shows why we don't feel gravity between everyday objects. Check: Force is in Newtons.",
+   "shortcut": "Remember 6.67 and the power -11. The units are (Force × distance²) / mass².",
+   "insight": "Because G is so small, gravity only becomes a dominant force when at least one of the masses involved is planetary in size.",
+   "trap": "Confusing G (universal constant) with g (acceleration due to gravity). g varies by location, but G is constant everywhere.",
+   "ncert": "NCERT Physics XI, 7.4 The Gravitational Constant",
+   "figure": {
+    "key": "kit/d248664f1f79cd80.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s04",
+   "title": "Gravity Inside a Uniform Solid Sphere",
+   "gist": "Inside a uniform solid sphere, only the mass within the radius r pulls on you; gravity falls linearly toward the centre, reaching zero there.",
+   "core": "Earth can be modeled as a series of nested spherical shells. For a point at a distance r from the centre, shells with a radius larger than r exert no net gravitational pull because the forces from different parts of the shell cancel out perfectly. Only the shells with radii less than or equal to r contribute to the gravitational force. Effectively, the mass M_r within the sphere of radius r acts as if it were concentrated at the centre, while the outer layers are irrelevant. This assumes Earth has a uniform density. Consequently, gravity decreases linearly as you move from the surface toward the centre.",
+   "example": "At a depth d = R_E/2, the distance from the centre is r = R_E/2. The mass of the inner sphere is M_r = M_E (r/R_E)³ = M_E/8. The force is F = G m (M_E/8) / (R_E/2)² = G m M_E / (2 R_E²), which is half the surface value. Check: Force is proportional to r, so 0.5R_E gives 0.5g.",
+   "shortcut": "Inside a uniform planet, g varies directly with distance from the centre: g(r) = g₀ (r/R_E).",
+   "insight": "Because G is so small, gravity becomes noticeable only when at least one of the interacting masses is very large, such as a planet.",
+   "trap": "Thinking that all of Earth's mass attracts you when you are in a deep mine. Only the mass below your feet pulls you down.",
+   "ncert": "NCERT Physics XI, 7.5 Acceleration Due to Gravity of the Earth",
+   "figure": {
+    "key": "kit/73aba118fc526f5d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s04",
+   "title": "Acceleration Due to Gravity: g = GM_E/R_E²",
+   "gist": "The acceleration g experienced by a mass on Earth's surface depends only on Earth's mass and radius, not on the mass of the object.",
+   "core": "For any object on the surface, the distance to the Earth's centre is approximately the Earth's radius R_E. According to the Shell Theorem, Earth attracts external objects as if its entire mass M_E were concentrated at its centre. By Newton's Second Law, F = mg. Equating this to the Universal Law of Gravitation, mg = G M_E m / R_E², the mass of the object m cancels out. This proves that all bodies, regardless of their mass, fall with the same acceleration g in the absence of air resistance. This value is approximately 9.8 m/s² at the surface. The result assumes a perfectly spherical Earth.",
+   "formula": "g = \\frac{G M_E}{R_E^2}",
+   "example": "Given G = 6.67 × 10⁻¹¹ N m²/kg², M_E = 5.97 × 10²⁴ kg, and R_E = 6.37 × 10⁶ m. Then g = (6.67 × 10⁻¹¹ × 5.97 × 10²⁴) / (6.37 × 10⁶)² = 39.82 × 10¹³ / 40.58 × 10¹² ≈ 9.81 m/s². Check: Unit is (N m²/kg²)(kg)/m² = N/kg = m/s².",
+   "shortcut": "g is independent of the test mass m. If you double the planet's mass and double its radius, g becomes half.",
+   "insight": "Gravity is a property of the planet's geometry and mass density, creating a field that dictates how any object should accelerate.",
+   "trap": "Using the object's mass in the formula for g. The acceleration g is a property of the Earth, not the falling object.",
+   "ncert": "NCERT Physics XI, 7.5 Acceleration Due to Gravity of the Earth",
+   "figure": {
+    "key": "kit/e49049431455876b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s04",
+   "title": "Weighing the Earth Using Cavendish's Constant",
+   "gist": "Measuring the gravitational constant G allows us to calculate the Earth's total mass M_E using the known values of g and R_E.",
+   "core": "Before Henry Cavendish measured the value of G in 1798, the mass of the Earth was unknown. By rearranging the formula for surface gravity, we get M_E = g R_E² / G. Since the acceleration due to gravity g is easily measured with a pendulum or falling body, and the Earth's radius R_E was known from ancient geometry, determining G was the final piece of the puzzle. Cavendish used a torsion balance to measure the tiny force between lead balls, finding G. This enabled the first accurate 'weighing' of our planet. This method assumes Earth is a sphere of uniform density for simplified estimation.",
+   "formula": "M_E = \\frac{g R_E^2}{G}",
+   "example": "Using g = 9.8 m/s², R_E = 6.4 × 10⁶ m, and G = 6.67 × 10⁻¹¹ N m²/kg². M_E = (9.8 × (6.4 × 10⁶)²) / (6.67 × 10⁻¹¹) = (9.8 × 40.96 × 10¹²) / (6.67 × 10⁻¹¹) ≈ 6.0 × 10²⁴ kg. Check: Units result in (m/s² · m²) / (N m²/kg²) = kg.",
+   "shortcut": "M_E ∝ g R_E². If you know g and R_E, and have G from a lab, you have the planet's mass.",
+   "insight": "We don't need a giant scale to weigh planets; we just need to observe how strongly they pull on objects at a known distance.",
+   "trap": "Treating surface g (9.8 m/s²) as a universal constant, forgetting it changes with height, depth, and latitude, unlike G.",
+   "ncert": "NCERT Physics XI, 7.5 Acceleration Due to Gravity of the Earth",
+   "figure": {
+    "key": "kit/cfa6e94935f40d76.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s05",
+   "title": "Gravity at Height h: g(h) = G M_E / (R_E + h)²",
+   "gist": "Gravity decreases as you move away from Earth's center, following an inverse-square law with the total distance r = R_E + h.",
+   "core": "For any point outside the Earth, the entire mass M_E behaves as if concentrated at the center. At a height h above the surface, the distance from the center is R_E + h. The acceleration g(h) is the gravitational force per unit mass, calculated using the Universal Law of Gravitation. Since the denominator (R_E + h)² increases with h, the value of g strictly decreases as altitude increases. This formula is exact for all points outside the Earth's surface. It treats the Earth as a perfect, uniform sphere and ignores local variations or rotation. At very large distances, g(h) approaches zero as the field strength vanishes.",
+   "example": "Find g at h = R_E (one Earth radius high). g(h) = GM_E / (R_E + R_E)² = GM_E / (2R_E)² = (1/4) * (GM_E / R_E²). Since surface g ≈ 9.8 m/s², g(h) = 9.8 / 4 = 2.45 m/s². Check: Units are m/s²; value is less than 9.8.",
+   "shortcut": "If h is expressed as a multiple of R_E (h = nR_E), then g' = g / (n+1)².",
+   "insight": "Gravity is not a 'blanket' that ends at the atmosphere; it extends to infinity, getting weaker by the square of the distance from the center.",
+   "trap": "Using h instead of (R_E + h) in the denominator for the distance from the center.",
+   "ncert": "NCERT Physics XI, 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth",
+   "figure": {
+    "key": "kit/0bca95160d6094e9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s05",
+   "title": "Binomial Approximation: g(h) ≈ g(1 - 2h/R_E)",
+   "gist": "For small altitudes (h << R_E), the decrease in gravity is linear, dropping by approximately 1% for every 32 km of height.",
+   "core": "The exact formula for gravity at height h can be rewritten by factoring out R_E from the denominator. This gives g(h) = g(1 + h/R_E)⁻². Using the binomial expansion (1 + x)ⁿ ≈ 1 + nx for x << 1, we get the approximation g(h) ≈ g(1 - 2h/R_E). This simplified linear relation is extremely useful for terrestrial problems involving mountains or low-flying aircraft. It shows that for small heights, gravity decreases twice as fast as the ratio of height to Earth's radius. This approximation is only valid when h is much smaller than the Earth's radius (6400 km). It fails significantly when h exceeds about 5% of R_E.",
+   "formula": "g(h) \\approx g \\left(1 - \\frac{2h}{R_E}\\right)",
+   "example": "Calculate g at h = 32 km. Given R_E = 6400 km and g = 9.8 m/s². h/R_E = 32/6400 = 1/200. Using the formula: g' = 9.8 * (1 - 2 * 1/200) = 9.8 * (1 - 0.01) = 9.8 * 0.99 = 9.702 m/s². Check: Unit is m/s²; g decreased by 1%.",
+   "shortcut": "Percentage change in g for small h is Δg/g % = -(2h/R_E) * 100.",
+   "insight": "At low altitudes, the Earth looks like a flat plane, but the slight increase in distance from the mass center still saps gravitational strength linearly.",
+   "trap": "Using this linear approximation for high-altitude satellites (h ≈ R_E); it will give a negative or zero g.",
+   "ncert": "NCERT Physics XI, 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth",
+   "figure": {
+    "key": "kit/b9a32d87de18402e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s05",
+   "title": "Shell Theorem (Inside): Net Force is Zero",
+   "gist": "Inside a uniform hollow spherical shell, the gravitational forces from all parts of the shell perfectly cancel out at every point.",
+   "core": "The Shell Theorem is a fundamental result of the inverse-square law. For a point mass placed anywhere inside a uniform spherical shell, the pull from the nearer side is stronger but involves less mass, while the pull from the farther side is weaker but involves more mass. Mathematically, these opposing forces sum to zero vectorially. This means a person inside a hollow Earth (if it were a shell) would experience weightlessness regardless of their position inside the void. This property allows us to ignore the 'outer' layers of the Earth when calculating gravity at a certain depth. It strictly requires the shell to be spherically symmetric and uniform in density.",
+   "example": "A 100 kg astronaut is inside a hollow spherical planet of mass 10²⁴ kg and radius 5000 km. If he is 1000 km from the center, the force on him is 0 N. Check: Units are Newtons; the result is independent of position inside.",
+   "shortcut": "Inside a shell, g = 0. Outside a shell, it acts like a point mass at the center.",
+   "insight": "It's a perfect balance: the closer you get to one wall, the more 'total wall' is behind you on the opposite side to pull you back.",
+   "trap": "Thinking the force is only zero at the exact center of the shell; it is zero everywhere inside.",
+   "ncert": "NCERT Physics XI, 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth",
+   "figure": {
+    "key": "kit/5f71440144969da1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s05",
+   "title": "Gravity at Center: Acceleration Due to Gravity is Zero",
+   "gist": "At the center of the Earth, the gravitational pulls from all directions cancel out exactly, resulting in zero net acceleration.",
+   "core": "As we move toward the center of the Earth, the depth d increases until it equals the radius R_E. Substituting d = R_E into the depth formula g(d) = g(1 - d/R_E), we get g = 0. Physically, at the center, every element of Earth's mass pulls the object in a different direction. Due to the spherical symmetry of the Earth, for every mass element pulling in one direction, there is an equal mass element pulling in the opposite direction. Consequently, the net gravitational force on any object placed at the center is zero. This point represents a state of local weightlessness, though the pressure from surrounding layers would be immense. Any deviation from spherical symmetry would result in a non-zero force.",
+   "example": "At the center of a planet with twice the mass and thrice the radius of Earth, g = 0. Regardless of M and R, if the point is at the center of a symmetric sphere, the field vanishes. Check: Zero is a magnitude, units m/s².",
+   "shortcut": "Center of a uniform sphere = Point of zero gravity.",
+   "insight": "If you were at the center of the Earth, you would be 'pulled' toward the surface in every direction at once, resulting in no movement.",
+   "trap": "Thinking that gravity is maximum at the center because 'distance is zero'; the mass inside that distance is also zero.",
+   "ncert": "NCERT Physics XI, 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth",
+   "figure": {
+    "key": "kit/68e2c2db445e9963.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s05",
+   "title": "Maximum g Value: Max g is on the Earth's Surface",
+   "gist": "Gravity is strongest at the Earth's surface; it decreases whether you move upward into space or downward toward the core.",
+   "core": "The acceleration due to gravity g is a function of the distance r from the Earth's center. For r < R_E (inside), g increases linearly with r. For r > R_E (outside), g decreases following an inverse-square law (1/r²). Therefore, the peak value of g occurs at the transition point where r = R_E, which is the surface of the Earth. On the surface, you are as close to the entire mass of the Earth as possible without having any mass 'above' you to cancel the pull. This maximum value is approximately 9.8 m/s², though it varies slightly with latitude due to Earth's rotation and non-spherical shape. This finding assumes a uniform density model of Earth.",
+   "formula": "g_{max} = \\frac{G M_E}{R_E^2}",
+   "example": "Compare g at h=1km and d=1km. g_h = g(1 - 2/6400) and g_d = g(1 - 1/6400). Clearly, g_d > g_h, but both are less than g_surface. Check: Surface g is the global maxima in the g vs r function.",
+   "shortcut": "Move up? g drops. Move down? g drops. Max g is at the surface.",
+   "insight": "The surface is the 'sweet spot' where you benefit from the full mass of the Earth without being too distant from its bulk.",
+   "trap": "Assuming g keeps increasing as you go deeper because you are getting 'closer to the center'.",
+   "ncert": "NCERT Physics XI, 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth",
+   "figure": {
+    "key": "kit/192adca639533332.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s06",
+   "title": "Conservative Force: Gravitational Work",
+   "gist": "Gravitational force is conservative, meaning work done against it depends only on the start and end points, not the path.",
+   "core": "In physics, a force is conservative if the work done in moving a mass between two points is independent of the trajectory taken. Gravity satisfies this condition perfectly. Whether you lift a mass vertically or slide it up a jagged ramp to the same height, the work done by or against gravity remains identical. This path-independence allows us to define a unique potential energy value for every position in space. We define the change in potential energy as the negative of the work done by the gravitational force during the displacement. This property holds for any central force obeying the inverse square law.",
+   "example": "A 2 kg mass is moved from the ground to a 10 m high shelf. Path A is a direct vertical lift; Path B is a 50 m long spiral ramp. In both cases, work W = mgh = 2 × 9.8 × 10 = 196 J. The extra distance in Path B does not change the gravitational work. Check: Work unit is Joules (J).",
+   "shortcut": "If a force depends only on the distance from a center (central force), it is conservative. No closed-loop work is done.",
+   "insight": "Like a bank account where only the final balance matters, not how many transactions occurred, conservative fields care only about the final 'elevation'.",
+   "trap": "Assuming friction is conservative. Friction depends on path length, whereas gravity only depends on displacement.",
+   "ncert": "NCERT Physics XI, 7.7 Gravitational Potential Energy",
+   "figure": {
+    "key": "kit/4a07104a614aff3b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s06",
+   "title": "Work Done in Lifting a Mass: The Integral Result",
+   "gist": "Lifting a mass m from distance r₁ to r₂ from Earth's center requires work equal to GMₑm(1/r₁ - 1/r₂).",
+   "core": "When a mass m is moved in Earth's gravitational field, the force varies with distance r as 1/r². To calculate the total work done, we must integrate the variable force F = GMₑm/r² over the displacement from r₁ to r₂. The result of this integration shows that work depends only on the initial and final radial distances. If r₂ > r₁, we are moving the mass away from Earth, which requires positive external work to overcome the attractive pull. This formula is the exact general expression for work, which remains valid even for very large displacements across space. It fails only when the masses are no longer point-like or spherical.",
+   "formula": "W = GM_E m \\left( \\frac{1}{r_1} - \\frac{1}{r_2} \\right)",
+   "example": "Calculate work to lift 1 kg from Earth's surface (Rₑ ≈ 6.4 × 10⁶ m) to 2Rₑ. G = 6.67 × 10⁻¹¹, Mₑ = 6 × 10²⁴. W = (6.67 × 10⁻¹¹ × 6 × 10²⁴ × 1) × (1/Rₑ - 1/2Rₑ) = 4 × 10ⁱ⁴ × (1 / (2 × 6.4 × 10⁶)) ≈ 3.12 × 10⁷ J. Check: Positive work for increasing r.",
+   "shortcut": "Work done is simply U(final) - U(initial). Always check that lifting 'up' results in a positive work value.",
+   "insight": "The 1/r² force leads to a 1/r potential. As you move further away, the force weakens, so the 'cost' of moving another meter decreases.",
+   "trap": "Using W = mgh for large distances. This is wrong because 'g' is not constant over large changes in r.",
+   "ncert": "NCERT Physics XI, 7.7 Gravitational Potential Energy",
+   "figure": {
+    "key": "kit/5b0b54eace288027.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s06",
+   "title": "General PE Formula: U(r) = -G Mₑ m / r",
+   "gist": "Gravitational potential energy at a point r is the negative work done by gravity to bring a mass from infinity to that point.",
+   "core": "Gravitational potential energy (PE) represents the energy stored in the configuration of two masses. For a mass m at distance r from Earth's center (r > Rₑ), the PE is U(r) = -GMₑm/r. This formula treats Earth as a point mass at its center, which is valid for all external points due to the shell theorem. The value of PE is specific to the chosen system and position. It is derived by integrating the gravitational force from a reference point to the current position. Note that this specific form assumes the reference point is at infinity. It is used for calculating orbital mechanics and escape velocities.",
+   "formula": "U(r) = - \\frac{G M_E m}{r}",
+   "example": "Find PE of a 100 kg satellite at 2Rₑ from Earth's center. Rₑ = 6.4 × 10⁶ m, GMₑ ≈ 4 × 10ⁱ⁴. U = -(4 × 10ⁱ⁴ × 100) / (2 × 6.4 × 10⁶) = -4 × 10ⁱ⁶ / (12.8 × 10⁶) ≈ -3.12 × 10⁹ J. Check: Energy is negative and in Joules.",
+   "shortcut": "U is inversely proportional to r. If distance doubles, the potential energy becomes half as negative (increases).",
+   "insight": "The negative sign means the mass is 'trapped' in a hole. You must add energy (do work) to pull it out to infinity.",
+   "trap": "Forgetting the negative sign. Gravitational PE is always negative for bound systems if U is zero at infinity.",
+   "ncert": "NCERT Physics XI, 7.7 Gravitational Potential Energy",
+   "figure": {
+    "key": "kit/0543227772114f9b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s06",
+   "title": "Reference Point: Zero PE at Infinity",
+   "gist": "By convention, gravitational potential energy is set to zero when the separation between masses is infinite.",
+   "core": "Since only the change in potential energy has physical significance, we are free to choose a reference position where PE is zero. In gravitation, the most convenient reference is infinity (r = ∞). At this point, the gravitational pull between two masses vanishes. By setting U(∞) = 0, the potential energy at any finite distance r becomes equal to the work done by an external agent in bringing the mass from infinity to r at constant speed. This convention ensures that for all finite distances, the potential energy remains negative, signifying an attractive field. This choice is standard for all cosmic scale calculations.",
+   "example": "If a mass is at infinity, U = 0. As it is brought to a distance r = Rₑ, work done by gravity is positive, so the change ΔU = U(final) - U(initial) must be negative. Thus U(Rₑ) - 0 = Negative value. Check: Potential energy decreases as masses get closer.",
+   "shortcut": "Infinity is the 'top' of the gravitational hill. Everywhere else is 'down' in the negative energy region.",
+   "insight": "Choosing infinity as zero is like choosing the ceiling as the zero-height mark; everything in the room then has a negative height.",
+   "trap": "Thinking zero PE means no force. Force is zero at infinity, but PE can be zero wherever we define it.",
+   "ncert": "NCERT Physics XI, 7.7 Gravitational Potential Energy",
+   "figure": {
+    "key": "kit/47b121362cd6db45.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s06",
+   "title": "Negative Sign: The Bound System",
+   "gist": "The negative sign in U = -GMm/r indicates that the gravitational force is attractive and the system is bound.",
+   "core": "The negative value of gravitational potential energy is a fundamental indicator of a bound system. It means that the mass m does not have enough energy to escape Earth's pull on its own; an external energy source must provide work to increase the PE to zero (or more) for the mass to reach infinity. If the total energy (Kinetic + Potential) of a satellite is negative, it will stay in orbit. If total energy becomes zero or positive, the satellite can escape. The attractive nature of gravity always pulls masses together, reducing their potential energy as they approach, hence the negative slope toward the center.",
+   "formula": "U < 0",
+   "example": "A satellite has U = -200 MJ and KE = 100 MJ. Total Energy E = -200 + 100 = -100 MJ. Since E is negative, the satellite is bound to Earth and cannot fly off into deep space. Check: Total energy is less than zero.",
+   "shortcut": "Negative Energy = Bound (Circle/Ellipse). Zero Energy = Escape (Parabola). Positive Energy = Hyperbola.",
+   "insight": "Being in a 'potential well' is like being at the bottom of a bowl; you need a push to get out to the flat ground at the top.",
+   "trap": "Confusing negative energy with negative mass. Mass is always positive; the sign only describes the state of the bond.",
+   "ncert": "NCERT Physics XI, 7.7 Gravitational Potential Energy",
+   "figure": {
+    "key": "kit/f1344126d4c73b67.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s06",
+   "title": "PE Near Surface: ΔU = mgh",
+   "gist": "For small heights h << Rₑ, the change in potential energy simplifies to the familiar linear formula mgh.",
+   "core": "The general formula U = -GMₑm/r can be approximated when a mass moves from the surface (r = Rₑ) to a small height h (r = Rₑ + h). By calculating the difference ΔU = U(Rₑ+h) - U(Rₑ) and using binomial expansion for h/Rₑ << 1, the expression reduces to ΔU ≈ (GMₑm/Rₑ²)h. Since g = GMₑ/Rₑ² at the surface, this becomes ΔU = mgh. This linear approximation is extremely accurate for everyday heights like mountains or airplane altitudes. It assumes the gravitational force is constant, which is only true locally. For heights comparable to Earth's radius, this approximation fails significantly.",
+   "example": "A 5 kg stone is lifted 20 m. Using g = 9.8 m/s², mgh = 5 × 9.8 × 20 = 980 J. The exact formula gives 979.997 J, so mgh overestimates slightly by a negligible amount. Check: Energy increases with height, so ΔU is positive.",
+   "shortcut": "Use mgh if h is less than 1% of Earth's radius (about 64 km). Otherwise, use the 1/r difference formula.",
+   "insight": "On a local scale, Earth looks flat and gravity looks constant. mgh is the potential energy of a constant force field.",
+   "trap": "Using mgh for a satellite at 1000 km altitude. At that height, g has dropped significantly, making mgh an overestimate.",
+   "ncert": "NCERT Physics XI, 7.7 Gravitational Potential Energy",
+   "figure": {
+    "key": "kit/b0b477ce2601b136.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s06",
+   "title": "System Potential Energy and Superposition",
+   "gist": "The total potential energy of a multi-mass system is the sum of the potential energies of every unique pair of masses.",
+   "core": "For a collection of particles, the total gravitational potential energy is calculated using the Principle of Superposition. You must sum the interaction energy (-Gmᵢmᵢ/rᵢᵢ) for every possible pair of masses in the system. Each pair is counted only once. For a system of three masses m₁, m₂, and m₃, the total PE is U = U₁₂ + U₁₃ + U₂₃. This represents the total work required to assemble the system by bringing each mass from infinity to its final position. If the masses are moved, only the pairs whose separation distance changes will contribute to the change in the total potential energy of the system.",
+   "example": "Three 1 kg masses are at the corners of an equilateral triangle of side 1 m. Pairs are (1,2), (2,3), and (3,1). U = -G[(1×1)/1 + (1×1)/1 + (1×1)/1] = -3G. Total U ≈ -3 × 6.67 × 10⁻¹¹ ≈ -2 × 10⁻¹⁰ J. Check: All three pairs have the same r and masses.",
+   "shortcut": "For N masses, there are N(N-1)/2 pairs. Ensure you don't miss any or double-count.",
+   "insight": "Assembling a system is like building a house; you pay for each 'bond' you create between the parts.",
+   "trap": "Summing only adjacent masses. In a square of 4 masses, you must also include the two diagonal pairs.",
+   "ncert": "NCERT Physics XI, 7.7 Gravitational Potential Energy",
+   "figure": {
+    "key": "kit/e9823265ca8887f5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s07",
+   "title": "Escape Speed Definition: Reaching Infinity",
+   "gist": "The minimum initial speed an object needs at a starting point to escape a celestial body's gravity and reach infinity.",
+   "core": "Escape speed is the lowest speed at which a projectile, launched from a planet or moon, can overcome gravitational binding. At this speed, the object moves further and further away, its velocity approaching zero only at an infinite distance. It is not a velocity in the vector sense; any direction (away from the ground) will suffice if air resistance is ignored. This value depends on the mass and radius of the planet and the starting height. It is a critical parameter for space exploration and atmospheric studies. The result assumes no further propulsion after the initial launch.",
+   "example": "A stone is launched from Earth. If its speed is 5 km/s, it falls back. If launched at 11.2 km/s, it slows down as it rises but never stops until it is infinitely far away. Check: Unit is km/s.",
+   "shortcut": "Escape speed is the speed at which total mechanical energy of the system becomes zero.",
+   "insight": "Think of it as the 'speed cost' to buy your way out of a gravitational well forever.",
+   "trap": "Thinking escape speed depends on the mass of the projectile; it only depends on the planet's properties.",
+   "ncert": "NCERT Physics XI, 7.8 Escape Speed",
+   "figure": {
+    "key": "kit/a4bef5c3c2857773.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s07",
+   "title": "Energy Condition for Escape: E ≥ 0",
+   "gist": "An object escapes if its total mechanical energy (Kinetic + Potential) is zero or positive relative to infinity.",
+   "core": "To reach infinity, an object must have enough kinetic energy to compensate for its negative gravitational potential energy. At infinity, potential energy is defined as zero. If the total energy E = K + U is negative, the object is 'bound' and cannot escape. If E = 0, it reaches infinity with zero final speed. If E > 0, it reaches infinity with a leftover non-zero speed. Conservation of energy dictates that the sum of energy at the launch point must equal the energy at infinity. This principle allows us to calculate escape speed without knowing the path taken.",
+   "formula": "\\frac{1}{2}mv_i^2 - \\frac{GMM_E}{R_E + h} \\ge 0",
+   "example": "An object of mass 10 kg at Earth's surface has PE = -G M m / R ≈ -6.25 × 10^8 J. To escape, it must be given KE ≥ +6.25 × 10^8 J. Solving 0.5(10)v² = 6.25 × 10^8 gives v ≈ 11200 m/s. Check: Total energy E = 0 at the threshold.",
+   "shortcut": "Total Energy < 0 implies a bound orbit; Total Energy ≥ 0 implies escape.",
+   "insight": "Gravity is like a hole; kinetic energy is the ladder. If the ladder isn't long enough (KE < |PE|), you fall back in.",
+   "trap": "Forgetting the negative sign in the gravitational potential energy formula, leading to an incorrect energy sum.",
+   "ncert": "NCERT Physics XI, 7.8 Escape Speed",
+   "figure": {
+    "key": "kit/9a8a5b9b74df0ca4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s07",
+   "title": "Surface Escape Formula: v_e = √(2gR_E)",
+   "gist": "Escape speed from a planet's surface depends on its mass and radius, or its surface gravity and radius.",
+   "core": "By setting the total energy at the surface to zero, we find v_e = √(2GM/R). Since acceleration due to gravity g = GM/R², we can substitute GM = gR² into the escape formula. This yields v_e = √(2gR). This version is particularly useful because g and R are often easily measured surface parameters. The formula shows that for a fixed density, larger planets have much higher escape speeds. It applies to any spherical body, including moons and stars, by using their specific g and R values.",
+   "formula": "v_e = \\sqrt{\\frac{2GM_E}{R_E}} = \\sqrt{2gR_E}",
+   "example": "On Earth, g = 9.8 m/s² and R_E = 6.4 × 10^6 m. v_e = √(2 × 9.8 × 6.4 × 10^6) = √(125.44 × 10^6) = 11.2 × 10^3 m/s = 11.2 km/s. Check: Units work out to √(m/s² * m) = m/s.",
+   "shortcut": "v_e is exactly √2 times the orbital speed v_o = √(gR) of a satellite near the surface.",
+   "insight": "Even though gravity 'g' decreases with height, the '2' in the formula accounts for the total integrated work needed to reach infinity.",
+   "trap": "Using v_e = √(gR), which is actually the speed for a circular orbit near the surface, not escape.",
+   "ncert": "NCERT Physics XI, 7.8 Escape Speed",
+   "figure": {
+    "key": "kit/0b1f06f2e5ecdcc1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s07",
+   "title": "Numerical Value: Earth's 11.2 km/s Barrier",
+   "gist": "The escape speed from Earth's surface is approximately 11.2 km/s, regardless of the projectile's mass.",
+   "core": "For Earth, substituting the mass (M ≈ 6 × 10^24 kg) and radius (R ≈ 6400 km) into the escape formula gives approximately 11.2 km/s. This speed is quite high—over 40,000 km/h. Any object, whether a tiny molecule or a massive rocket, requires this same initial speed to leave Earth forever without further thrust. In reality, rockets achieve this by continuous fuel burning rather than a single initial 'throw'. However, for ballistic projectiles, air resistance would make the required launch speed even higher. This value is a fundamental constant for Earth-based ballistics.",
+   "formula": "(V_i)_{\\text{min}} \\approx 11.2 \\text{ km/s}",
+   "example": "A rocket needs to leave Earth. It must reach a speed of 11.2 km/s. In km/h, this is 11.2 × 3600 = 40,320 km/h. Check: This is much faster than a typical jet (0.25 km/s).",
+   "shortcut": "Earth's escape speed is roughly 11.2 km/s; Moon's is about 2.3 km/s.",
+   "insight": "If you could throw a baseball at 11.2 km/s and there was no air, it would never come down; it would become an interplanetary traveler.",
+   "trap": "Using the surface value 11.2 km/s for a launch from altitude h; the required speed √(2GM/(R_E+h)) is smaller at greater h.",
+   "ncert": "NCERT Physics XI, 7.8 Escape Speed",
+   "figure": {
+    "key": "kit/274a787297895d76.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s07",
+   "title": "Atmosphere and Escape: The Moon's Case",
+   "gist": "The absence of atmosphere on the Moon is due to its low escape speed compared to the thermal speeds of gas molecules.",
+   "core": "The escape speed on the Moon is only 2.3 km/s, nearly five times smaller than Earth's. Gas molecules at a given temperature have a range of thermal speeds. On the Moon, the thermal speeds of many gas molecules (like oxygen or nitrogen) easily exceed 2.3 km/s. Consequently, these molecules fly off into space rather than being held by gravity. Earth, with a much higher escape speed, can retain these gases. This explains why small bodies like asteroids and the Moon are airless, while massive planets can hold thick atmospheres.",
+   "formula": "v_{e, \\text{moon}} \\approx 2.3 \\text{ km/s}",
+   "example": "At a certain temperature, gas molecules move at 2.5 km/s. On Earth (v_e=11.2), they are trapped. On the Moon (v_e=2.3), they exceed escape speed and disappear. Check: 2.5 > 2.3, so escape occurs.",
+   "shortcut": "A planet retains an atmosphere only if its escape speed is much higher than the average thermal speed of gas molecules.",
+   "insight": "The Moon is like a 'shallow' gravitational bucket; the 'vibrations' of heat are enough to splash the gas right out of it.",
+   "trap": "Assuming gas escapes only if the 'average' speed exceeds vₑ. Even if only a fraction of molecules exceed vₑ, the atmosphere leaks away over time.",
+   "ncert": "NCERT Physics XI, 7.8 Escape Speed",
+   "figure": {
+    "key": "kit/dcc610aac5b0a044.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s08",
+   "title": "Centripetal Source: Earth's Gravitational Pull",
+   "gist": "Earth's gravity acts as the required centripetal force for a satellite, keeping it in a stable circular or elliptical orbit around the planet.",
+   "core": "A satellite in orbit is essentially a projectile in a state of continuous free fall towards Earth, but with enough tangential speed to stay above the surface. The gravitational force between the Earth (mass M_E) and the satellite (mass m) provides the necessary centripetal force directed toward the Earth's center. For a circular orbit of radius (R_E + h), we equate mv²/(R_E + h) to GmM_E/(R_E + h)². This balance ensures that the satellite maintains its path without flying off into space or crashing immediately into the ground. Kepler's laws for planets apply identically to these satellites. This relationship holds provided the only significant force is Earth's gravity.",
+   "formula": "\\frac{mv^2}{R_E + h} = \\frac{G m M_E}{(R_E + h)^2}",
+   "example": "A 500 kg satellite orbits at a height where the gravitational pull is 4000 N. The required centripetal force for this circular path must be exactly 4000 N. If its orbital radius is 8000 km, we find v² = (4000 × 8 × 10⁶) / 500 = 6.4 × 10⁷, so v ≈ 8000 m/s. Check: Force unit is N.",
+   "shortcut": "Centripetal force is not a new force; in this case, it is just the name given to the gravitational force acting on the satellite.",
+   "insight": "Like a stone whirled on a string, the string's tension is replaced by gravity's invisible pull to keep the satellite 'tethered' to its circular path.",
+   "trap": "Mistaking the satellite's mass for the Earth's mass in the force equation or assuming centripetal force is an extra force besides gravity.",
+   "ncert": "NCERT Physics XI, 7.9 Earth Satellites",
+   "figure": {
+    "key": "kit/56490ff6e0adaba0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s08",
+   "title": "Orbital Velocity: v = √(GM_E / r)",
+   "gist": "The speed required to maintain a circular orbit depends only on the Earth's mass and the orbital radius, decreasing as the height increases.",
+   "core": "The orbital velocity v is derived by balancing gravitational and centripetal forces. The resulting expression v = √(GM_E / (R_E + h)) shows that the speed is independent of the satellite's own mass m. As the height h above the Earth's surface increases, the denominator grows, causing the required orbital speed to decrease. For a satellite grazing the surface (h ≈ 0), the speed reaches its maximum value of approximately 7.9 km/s. This velocity is always perpendicular to the radius vector at every point in a circular orbit. The formula assumes a perfectly spherical Earth and neglects atmospheric drag.",
+   "formula": "v = \\sqrt{\\frac{G M_E}{R_E + h}}",
+   "example": "Calculate v for a satellite at h = R_E. Here, r = 2R_E. v = √(GM_E / 2R_E). Since g = GM_E/R_E², v = √(gR_E / 2). Using g = 9.8 m/s² and R_E = 6.4 × 10⁶ m, v = √(9.8 × 6.4 × 10⁶ / 2) ≈ 5600 m/s. Check: Speed is in m/s and is less than 7.9 km/s.",
+   "shortcut": "If height h increases, orbital speed v always decreases. Relationship: v ∝ 1/√r.",
+   "insight": "Higher orbits are 'slower' because gravity is weaker there, so less centripetal force (and thus less speed) is needed to keep the satellite in orbit.",
+   "trap": "Including the satellite's mass in the velocity formula. Velocity depends only on the central body's mass and the distance.",
+   "ncert": "NCERT Physics XI, 7.9 Earth Satellites",
+   "figure": {
+    "key": "kit/1bf359b77edc44d0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s08",
+   "title": "Satellite Period: T = 2π√(r³/GM_E)",
+   "gist": "The time taken for one full revolution depends on the orbital radius; a larger radius leads to a longer period due to a longer path and slower speed.",
+   "core": "The orbital period T is the time taken to complete one circumference 2π(R_E + h) at speed v. By substituting the expression for orbital velocity, we obtain T = 2π(R_E + h)³/²/√(GM_E). This shows that the period increases as the distance from Earth's center increases. For instance, the Moon, being very far, takes about 27.3 days, while a satellite near the surface takes only about 85 minutes. The period is independent of the satellite's mass, meaning a bolt and a space station in the same orbit move together. This calculation assumes a stable circular orbit.",
+   "formula": "T = \\frac{2\\pi(R_E + h)^{3/2}}{\\sqrt{G M_E}}",
+   "example": "A satellite orbits at 4R_E from the Earth's center. T = 2π√( (4R_E)³ / GM_E ). Since 2π√(R_E³/GM_E) ≈ 5070 s, T = 5070 × (4³/²) = 5070 × 8 = 40560 s ≈ 11.27 hours. Check: T is in seconds; period increases with radius.",
+   "shortcut": "For any satellite, T = (Distance / Velocity). Since v ∝ 1/√r and Distance ∝ r, T ∝ r/ (1/√r) = r³/².",
+   "insight": "The Moon and artificial satellites follow the same clock rules; the further out they are, the lazier (slower and longer) their journey.",
+   "trap": "Using the height h instead of the full radius (R_E + h) in the period formula. Always measure from the Earth's center.",
+   "ncert": "NCERT Physics XI, 7.9 Earth Satellites",
+   "figure": {
+    "key": "kit/c601689a51a04971.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s08",
+   "title": "Kepler's Third Law: T² = k(R_E + h)³",
+   "gist": "The square of the orbital period is proportional to the cube of the orbital radius, where the constant k depends only on the Earth's mass.",
+   "core": "Kepler's Law of Periods states that T² is proportional to r³. For Earth satellites, the constant of proportionality k is 4π²/(GM_E). This law is a direct consequence of the inverse-square nature of gravity. It applies to all satellites orbiting the same central body, regardless of their individual masses. If the orbit is elliptical, the radius (R_E + h) is replaced by the semi-major axis 'a'. This law allows astronomers to calculate the mass of a planet if the period and radius of its moon's orbit are known. It holds strictly for point masses or spherical bodies.",
+   "example": "For Earth, k ≈ 10⁻¹³ s²/m³. If a satellite is at r = 4.2 × 10⁷ m, T² = 10⁻¹³ × (4.2 × 10⁷)³ ≈ 10⁻¹³ × 7.4 × 10²² = 7.4 × 10⁹ s². So T = √(7.4 × 10⁹) ≈ 8.6 × 10⁴ s (about 24 hours). Check: Unit is s².",
+   "shortcut": "Use ratios for comparison: (T₁/T₂)² = (r₁/r₂)³. This eliminates the need to know the constant G or M_E.",
+   "insight": "This law links geometry (radius) to time (period), showing that the 'rhythm' of the cosmos is dictated by the strength of the central pull.",
+   "trap": "Forgetting to square the period or cube the radius; students often swap the powers (T³ ∝ r² is wrong).",
+   "ncert": "NCERT Physics XI, 7.9 Earth Satellites",
+   "figure": {
+    "key": "kit/3286c9d7070a9a40.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s08",
+   "title": "Low Earth Orbit: T₀ ≈ 85 minutes",
+   "gist": "A satellite orbiting very close to the Earth's surface (h ≈ 0) has a minimum period of approximately 85 minutes and a speed of 7.9 km/s.",
+   "core": "When a satellite's height h is much smaller than the Earth's radius R_E, we can approximate (R_E + h) as R_E. The orbital velocity becomes v₀ = √(GM_E/R_E) = √(gR_E). Similarly, the period T₀ = 2π√(R_E/g). Substituting R_E = 6400 km and g = 9.8 m/s², we get v₀ ≈ 7.9 km/s and T₀ ≈ 5070 seconds, which is about 85 to 86 minutes. This represents the fastest possible orbital period for any Earth satellite; no satellite can orbit faster without being inside the Earth. In reality, atmospheric friction prevents stable orbits at such low altitudes.",
+   "formula": "T_0 = 2\\pi \\sqrt{\\frac{R_E}{g}}",
+   "example": "Calculate T₀ using R_E = 6.37 × 10⁶ m and g = 9.81 m/s². T₀ = 2π × √(6.37 × 10⁶ / 9.81) = 2 × 3.1416 × √(649337) = 6.283 × 805.8 ≈ 5063 s. Dividing by 60 gives 84.4 minutes. Check: T₀ is ~85 mins.",
+   "shortcut": "For h << R_E, remember T ≈ 85 mins and v ≈ 8 km/s as your 'baseline' values for Earth.",
+   "insight": "A 'Low Earth Orbit' satellite must zip across the sky extremely fast to avoid being pulled down, completing over 15 laps around the world in one day.",
+   "trap": "Using this h ≈ 0 approximation for high-altitude satellites like geostationary ones (h ≈ 36,000 km), where h is not negligible.",
+   "ncert": "NCERT Physics XI, 7.9 Earth Satellites",
+   "figure": {
+    "key": "kit/d30e9531ea72fef2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Kinetic Energy of an Orbiting Satellite",
+   "gist": "A satellite's kinetic energy is G M_E m / [2(R_E + h)], derived from the centripetal force required for a circular path.",
+   "core": "For a satellite of mass m orbiting Earth at height h, the gravitational pull G M_E m / (R_E + h)² provides the necessary centripetal force m v² / (R_E + h). Solving for the orbital speed v shows that kinetic energy K = ½ m v² is exactly half the magnitude of the gravitational potential at that distance. This energy is always positive because mass and squared speed are positive quantities. It depends only on the mass of the central body and the orbital radius, not on the satellite's launch direction. This specific value is required to maintain a stable circular path at a given altitude. The formula assumes a perfectly circular orbit around a spherical Earth.",
+   "formula": "K = \\frac{G M_E m}{2(R_E + h)}",
+   "example": "A 200 kg satellite orbits at h = 600 km. R_E = 6400 km, so r = 7000 km = 7 × 10⁶ m. K = (6.67 × 10⁻¹¹ × 6 × 10²⁴ × 200) / (2 × 7 × 10⁶) = 8.004 × 10¹⁶ / 1.4 × 10⁷ ≈ 5.72 × 10⁹ J. Check: Unit is Joules (kg m² s⁻²).",
+   "shortcut": "In a circular orbit, Kinetic Energy is always half the magnitude of the Potential Energy: K = |U|/2.",
+   "insight": "Higher orbits require less speed and thus less kinetic energy because gravity is weaker further away from the Earth's center.",
+   "trap": "Using v = √(2gh) for orbital speed; that is for falling objects, not stable circular orbits.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/8eac8cfa44166ee6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Total Mechanical Energy (E) of a Satellite",
+   "gist": "The sum of KE and PE for an orbiting satellite is E = -G M_E m / [2(R_E + h)], which is half the potential energy.",
+   "core": "The total mechanical energy E is the sum of the positive kinetic energy K and the negative potential energy U. For a circular orbit, since K = |U|/2, the sum E = K + U results in E = -K. This means the total energy is negative and equal in magnitude to the kinetic energy. This negative total energy confirms that the satellite is trapped by Earth's gravity. If E were zero or positive, the satellite would have enough speed to escape to infinity and never return. This conservation of mechanical energy holds as long as no non-conservative forces like atmospheric drag act on the satellite.",
+   "formula": "E = -\\frac{G M_E m}{2(R_E + h)}",
+   "example": "A satellite has K = 4 × 10⁹ J. Its potential energy must be U = -2K = -8 × 10⁹ J. Therefore, its total mechanical energy is E = K + U = 4 × 10⁹ - 8 × 10⁹ = -4 × 10⁹ J. Check: Total energy E is equal to -K.",
+   "shortcut": "E = -K = U/2. This '1:2:-1' ratio for K:|U|:E is a powerful tool for solving orbital mechanics problems quickly.",
+   "insight": "To move a satellite to a higher orbit, you must increase its total energy (make it less negative) by doing work on it.",
+   "trap": "Thinking that a higher total energy means the satellite is moving faster; actually, E increases as h increases, but v decreases.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/1f8f4f5b9365cabc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "The Physical Meaning of Negative Total Energy",
+   "gist": "A negative total energy indicates a bound system where the satellite cannot escape the gravitational pull of the central body.",
+   "core": "In gravitational physics, the sign of the total mechanical energy E determines the path of the object. For satellites, E is always negative because they are in a 'bound' state. This means the satellite's kinetic energy is insufficient to overcome the negative potential energy. To escape, the satellite would need a total energy E ≥ 0. If E = 0, the satellite reaches infinity with zero velocity (escape condition). If E > 0, the orbit becomes a hyperbola. All planets and satellites in our solar system have negative total energy relative to their primary body, ensuring they remain in orbit.",
+   "formula": "E < 0 \\implies \\text{Bound Orbit}",
+   "example": "A satellite of mass 100 kg is stationary at a height where U = -6.4 × 10⁹ J. Its K = 0, so E = -6.4 × 10⁹ J. It is bound. If we give it K = 6.4 × 10⁹ J, E becomes 0, and it can just escape to infinity. Check: E=0 is the threshold for escape.",
+   "shortcut": "Negative E = Stuck/Orbiting. Zero or Positive E = Escaped/Flying away forever.",
+   "insight": "Think of the negative energy as a debt. The satellite must 'pay back' this energy to Earth to become free at infinity.",
+   "trap": "Confusing negative energy with negative speed or mass. Only the sum K+U is negative due to the chosen reference at infinity.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/315c0fe53aa1ef75.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Magnitude Relationships in Circular Orbits",
+   "gist": "In circular motion under gravity, Potential Energy magnitude is twice Kinetic Energy, and Total Energy is the negative of Kinetic Energy.",
+   "core": "The virial theorem for an inverse-square force law leads to a fixed ratio between energy components. For any satellite in a stable circular orbit, the magnitude of potential energy |U| is exactly twice the kinetic energy K. Consequently, the total energy E, being K + U, is equal to -K. This implies that |U| = 2K = 2|E|. These proportions are unique to the 1/r² force law and circular paths. If a satellite slows down due to air resistance, it loses total energy, its orbital radius decreases, and paradoxically, its kinetic energy increases as it falls into a deeper potential well.",
+   "formula": "|U| = 2K = 2|E|",
+   "example": "If a satellite's total energy is -5 × 10⁸ J, then its kinetic energy K must be 5 × 10⁸ J and its potential energy U must be -10 × 10⁸ J. Check: K + U = 5×10⁸ - 10×10⁸ = -5×10⁸ J = E. Correct.",
+   "shortcut": "Ratio K : U : E is 1 : -2 : -1. Use this to find all energies if any one is given.",
+   "insight": "Even though E = K + U, for orbits, E is numerically the same as -K. Losing total energy actually makes the satellite speed up.",
+   "trap": "Assuming K = U. In gravity, kinetic energy is only half as large as the potential energy magnitude.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/b1f7c72e2e94b699.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Total Energy in an Elliptical Orbit",
+   "gist": "For an elliptical orbit, the total energy is E = -G M_E m / 2a, where 'a' is the semi-major axis of the ellipse.",
+   "core": "Kepler's laws show that planets and many satellites move in ellipses rather than perfect circles. The total mechanical energy in such an orbit depends only on the semi-major axis 'a', which is the average of the closest (perigee) and farthest (apogee) distances. The formula E = -G M_E m / 2a is a generalization of the circular case where r = a. Although the satellite's speed and distance change constantly throughout the orbit, the sum of K and U remains constant at every point. This constant negative value ensures the orbit remains closed and periodic.",
+   "example": "A satellite moves in an ellipse with perigee R_p = 1.2 R_E and apogee R_a = 1.8 R_E. The semi-major axis a = (1.2 + 1.8)R_E / 2 = 1.5 R_E. E = -G M_E m / (2 × 1.5 R_E) = -G M_E m / 3R_E. Check: If R_p = R_a = R, a = R and E matches the circular formula.",
+   "shortcut": "Replace radius 'r' with semi-major axis 'a' to use circular formulas for elliptical orbits.",
+   "insight": "Energy only cares about the 'size' of the ellipse (the major axis), not how 'flat' or 'stretched' the ellipse is.",
+   "trap": "Using the instantaneous distance 'r' in the total energy formula for ellipses. Only 'a' gives the constant total energy.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/7d3a75336865beff.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Variation of KE and PE in Ellipses",
+   "gist": "In elliptical orbits, KE is maximum at perigee and minimum at apogee, while PE behaves inversely to keep total energy constant.",
+   "core": "In an elliptical orbit, the distance r from the center of Earth varies. At perigee (closest point), the potential energy U = -GMm/r is at its most negative (minimum) value. To keep the total energy E constant, the kinetic energy K must reach its maximum at this point, meaning the satellite moves fastest. Conversely, at apogee (farthest point), r is maximum, U is least negative (maximum), and K is minimum (slowest speed). This continuous exchange between K and U illustrates the conservation of mechanical energy in a central force field where no external work is done.",
+   "formula": "K + U = \\text{Constant}",
+   "example": "At perigee, a satellite has U = -10 units and K = 6 units (E = -4). If at apogee its distance doubles, U becomes -5 units. To keep E = -4, the K at apogee must be 1 unit. Check: -10 + 6 = -5 + 1. Correct.",
+   "shortcut": "Fastest at the bottom (perigee), slowest at the top (apogee). Just like a pendulum swinging.",
+   "insight": "Gravity does work on the satellite as it falls from apogee to perigee, speeding it up and converting potential energy into kinetic energy.",
+   "trap": "Saying KE is constant in an ellipse. Only Total Energy and Angular Momentum are constant; KE and PE change.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/d4cf3c86653f797a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Energy Levels and Orbital Radius",
+   "gist": "Total energy increases (becomes less negative) as the orbital radius increases, requiring work to be done against gravity.",
+   "core": "As a satellite is moved to a higher orbit (larger r), its total mechanical energy E = -GMm/2r increases. Note that since E is negative, 'increasing' means it becomes a smaller negative number (closer to zero). This increase in energy requires external work to be performed, usually by firing rocket boosters. While the total energy and potential energy increase with distance, the kinetic energy actually decreases (the satellite moves slower in higher orbits). Thus, to 'lift' a satellite, you must add enough energy to increase the potential energy by more than the kinetic energy decreases.",
+   "example": "Orbit 1: r=R, E=-10 J. Orbit 2: r=2R, E=-GMm/4R = -5 J. Change ΔE = -5 - (-10) = +5 J. Energy must be added. Check: Final E (-5) is greater than Initial E (-10).",
+   "shortcut": "Higher orbit = More Total Energy = More Potential Energy = Less Kinetic Energy.",
+   "insight": "Satellite 'speed' and 'energy' are often confused. Higher satellites are more 'energetic' (closer to escaping) but move 'slower'.",
+   "trap": "Thinking that E decreases with r because of the 'r' in the denominator; the negative sign flips the relationship.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/b34d47b7a9658432.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Work Required for Orbit Transfer",
+   "gist": "The energy needed to move a satellite between two circular orbits is the difference in their total mechanical energies: ΔE = E_f - E_i.",
+   "core": "Transferring a satellite of mass m from a circular orbit of radius r₁ to a radius r₂ requires a change in total energy ΔE = E₂ - E₁. Using the total energy formula, ΔE = (-GMm / 2r₂) - (-GMm / 2r₁), which simplifies to (GMm / 2) * [1/r₁ - 1/r₂]. If r₂ > r₁, ΔE is positive, meaning energy must be supplied by the engines. During this transition, the potential energy increases (becomes less negative) while the kinetic energy decreases. The work done specifically accounts for this net change in the system's mechanical energy, assuming no other losses.",
+   "formula": "W = \\Delta E = \\frac{GMm}{2} \\left( \\frac{1}{r_1} - \\frac{1}{r_2} \\right)",
+   "example": "A 400 kg satellite moves from r=2R_E to r=4R_E. ΔE = (GMm/2)[1/2R_E - 1/4R_E] = GMm/8R_E = mgR_E/8 (using g=GM/R_E²). ΔE = (400×9.8×6.4×10⁶)/8 = 3.136×10⁹ J. Check: Unit is Joules; ΔE is positive, so work must be done on the satellite.",
+   "shortcut": "Work done = Change in Total Energy. For orbit doubling (r to 2r), Work = |E_initial| / 2.",
+   "insight": "When a satellite moves to a higher orbit, half the work done goes into increasing the total energy, while the other half compensates for the loss in KE.",
+   "trap": "Calculating work as only the change in Potential Energy (ΔU). You must include the change in Kinetic Energy (ΔK).",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/afb810fb6a7cb009.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Escape from Orbit: Energy required is |E_total|",
+   "gist": "To remove a satellite from Earth's pull, we must provide energy equal to its binding energy |E|, making the final total energy zero.",
+   "core": "A satellite of mass m in an orbit of radius r has a negative total mechanical energy E = -GMe m / 2r. This negative value indicates a bound system; the satellite cannot leave the gravitational field without external work. To 'escape' to infinity, its total energy must reach at least zero. Thus, the minimum energy required to liberate the satellite is exactly the magnitude of its current total energy, often called the binding energy. If provided with more than |E|, the satellite escapes with a non-zero kinetic energy at infinity. This energy is provided by rocket propulsion. The result assumes potential energy at infinity is zero.",
+   "example": "A 200 kg satellite orbits at r = 2Re. Given GMe = gRe², E = -mgRe/4. Using g = 9.8 m/s² and Re = 6.4×10⁶ m: Energy = (200×9.8×6.4×10⁶)/4 = 3.136×10⁹ J. Check: Unit is Joule (kg m² s⁻²).",
+   "shortcut": "Energy to escape from the surface is mgRe; from a circular orbit at radius r, it is only GMem/2r.",
+   "insight": "Think of the satellite in an 'energy well'. The deeper it is (closer to Earth), the more 'debt' (negative energy) it must pay back to reach the surface of the well.",
+   "trap": "Confusing the escape energy from an orbit with the escape energy from the Earth's surface (which is GMe m / r).",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/7cbce16b9e9cd679.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Angular Momentum Conservation in Orbit",
+   "gist": "The gravitational force is central, exerting zero torque, which keeps the satellite's angular momentum L constant in magnitude and direction.",
+   "core": "In any orbit, the gravitational force acts along the line joining the satellite to the center of the Earth. Since the force vector and the position vector are collinear, the torque (τ = r × F) is zero. According to Newton's second law for rotation, dL/dt = τ, so L remains constant. This conservation implies that the satellite's motion is restricted to a fixed plane in space. For a circular orbit, L = mvr is constant because both v and r are fixed. In elliptical orbits, as r decreases, v must increase to keep mvr sinθ constant. This principle underlies Kepler's Second Law of equal areas.",
+   "formula": "\\vec{L} = \\vec{r} \\times \\vec{p} = \\text{constant}",
+   "example": "A satellite at perigee (closest point) is at r = 7000 km with v = 8 km/s. At apogee (farthest point) r = 14000 km. By L conservation: m × 8 × 7000 = m × v × 14000. So v_apogee = (8 × 7000) / 14000 = 4 km/s. Check: Velocity decreases as distance increases.",
+   "shortcut": "For any two points in an elliptical orbit: r₁v₁ sinθ₁ = r₂v₂ sinθ₂. At perigee/apogee, θ = 90°, so r₁v₁ = r₂v₂.",
+   "insight": "L conservation is the reason planets don't just fall into the Sun; their sideways motion (angular momentum) keeps them swinging around.",
+   "trap": "Assuming linear momentum is conserved. Only angular momentum is conserved because the net force is not zero.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/c41c78f1d24054b4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Linear Momentum is not conserved for Satellites",
+   "gist": "The gravitational pull of Earth acts as an external force on the satellite, constantly changing its velocity vector and thus its linear momentum.",
+   "core": "Linear momentum p = mv is conserved only when the net external force on a system is zero. For an orbiting satellite, the Earth's gravitational pull is a significant external force. Even in a circular orbit where the speed v is constant, the direction of velocity changes continuously, meaning the momentum vector p is always changing. If we consider the 'Earth + Satellite' system, the total linear momentum is conserved in an inertial frame, but for the satellite alone, it is not. The force causes a centripetal acceleration, continuously turning the momentum vector toward the Earth's center.",
+   "formula": "\\frac{d\\vec{p}}{dt} = \\vec{F}_g \\neq 0",
+   "example": "A 500 kg satellite moves in a circular orbit at 7000 m/s. After half a revolution, its velocity direction reverses. Initial p = 3.5 × 10⁶ kg m/s (say +x). Final p = -3.5 × 10⁶ kg m/s. Change Δp = 7 × 10⁶ kg m/s. Check: Momentum is a vector; direction change matters.",
+   "shortcut": "Always check for external forces. If a body moves in a curve, its linear momentum must be changing.",
+   "insight": "Linear momentum is 'straight-line' stubbornness. Since the satellite keeps turning, something (gravity) must be breaking that conservation.",
+   "trap": "Thinking p is conserved because the speed v is constant in a circular orbit. Momentum is a vector; direction counts!",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/1a68c3d305f3978c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s09",
+   "title": "Binding Energy of a Satellite System",
+   "gist": "Binding energy is the negative of the total mechanical energy; it represents the 'strength' of the gravitational attachment between bodies.",
+   "core": "The total mechanical energy E of a satellite is the sum of its positive kinetic energy K and negative potential energy V. For a circular orbit, K = |V|/2, which leads to E = -K. Because E is negative, the satellite is 'bound' to the Earth. The binding energy is defined as the work required to move the satellite to a distance where the gravitational influence is zero (infinity). It is numerically equal to |E|. A higher binding energy means the satellite is in a lower (closer) orbit and is more difficult to remove. This energy is zero for a satellite that has just escaped.",
+   "formula": "B.E. = -E = \\frac{GM_e m}{2r}",
+   "example": "A 1000 kg satellite is in orbit where its K.E. is 3 × 10¹⁰ J. In a circular orbit, E = -K.E. = -3 × 10¹⁰ J. The binding energy is |E| = 3 × 10¹⁰ J. To remove it to infinity, 3 × 10¹⁰ J must be added. Check: B.E. is always a positive quantity.",
+   "shortcut": "In circular orbits: B.E. = Kinetic Energy = Half of Potential Energy Magnitude.",
+   "insight": "Binding energy is like the 'bail money' needed to release the satellite from Earth's gravitational prison.",
+   "trap": "Using the formula for potential energy (-GMe m/r) instead of total energy (-GMe m/2r) for binding energy.",
+   "ncert": "NCERT Physics XI, 7.10 Energy of an Orbiting Satellite",
+   "figure": {
+    "key": "kit/bcffadf4143a4c47.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-g-v3-001": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "M",
+     "at_deg": 45,
+     "label": "Moon"
+    }
+   ],
+   "forces": [
+    {
+     "on": "M",
+     "dir": "centre",
+     "label": "F_g",
+     "kind": "force"
+    },
+    {
+     "on": "M",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "R_m"
+  },
+  "wc-phy11-g-v3-002": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "ball",
+     "label": "m_1",
+     "x": 0.3,
+     "y": 0.3
+    },
+    {
+     "id": "B",
+     "shape": "ball",
+     "label": "m_2",
+     "x": 0.7,
+     "y": 0.7
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "toward:B",
+     "label": "F",
+     "kind": "force"
+    },
+    {
+     "on": "B",
+     "dir": "toward:A",
+     "label": "-F",
+     "kind": "force"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "text": "Line of centers"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-003": {
+   "family": "pair",
+   "kind": "gravity",
+   "a": "Mass M",
+   "b": "Mass m",
+   "label_a": "F",
+   "label_b": "F",
+   "note": "Independent of Medium"
+  },
+  "wc-phy11-g-v3-004": {
+   "family": "lami",
+   "forces": [
+    {
+     "label": "F_g1",
+     "angle": 30
+    },
+    {
+     "label": "F_g2",
+     "angle": 150
+    },
+    {
+     "label": "F_g3",
+     "angle": 270
+    }
+   ],
+   "note": "ΣF = 0 at centroid"
+  },
+  "wc-phy11-g-v3-005": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "M",
+     "shape": "ball",
+     "x": 0.3,
+     "y": 0.5,
+     "label": "M"
+    },
+    {
+     "id": "dm",
+     "shape": "ball",
+     "x": 0.8,
+     "y": 0.5,
+     "label": "dm"
+    }
+   ],
+   "forces": [
+    {
+     "on": "M",
+     "dir": "toward:dm",
+     "label": "dF",
+     "kind": "force"
+    },
+    {
+     "on": "dm",
+     "dir": "toward:M",
+     "label": "dF'",
+     "kind": "force"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.3,
+     "text": "F = ∫ dF"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-006": {
+   "family": "circle",
+   "plane": "horizontal",
+   "bodies": [
+    {
+     "id": "m",
+     "at_deg": 0,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "m",
+     "dir": "centre",
+     "label": "F",
+     "kind": "force"
+    }
+   ],
+   "radius_label": "r"
+  },
+  "wc-phy11-g-v3-007": {
+   "family": "flow",
+   "steps": [
+    "Equilibrium Condition in Cavendish",
+    "(G M m)/d² L = α θ",
+    "Check: Value of G is small"
+   ]
+  },
+  "wc-phy11-g-v3-008": {
+   "family": "pair",
+   "kind": "gravity",
+   "a": "m₁",
+   "b": "m₂",
+   "label_a": "F₁₂",
+   "label_b": "F₂₁",
+   "note": "G = 6.67 × 10⁻¹¹"
+  },
+  "wc-phy11-g-v3-009": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "g",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "g ∝ r (r < R)"
+    },
+    {
+     "fn": "16/(x**2)",
+     "label": "g ∝ 1/r² (r > R)"
+    }
+   ],
+   "points": [
+    {
+     "x": 4,
+     "y": 4,
+     "label": "R"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-010": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "ball",
+     "label": "m",
+     "on": "surface",
+     "t": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "down",
+     "label": "mg",
+     "kind": "force"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-011": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "E",
+     "shape": "ball",
+     "label": "M_E",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "E",
+     "dir": "down",
+     "label": "g = GM_E/R_E²",
+     "kind": "accel"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "Solve for M_E = gR_E²/G"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-012": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "g(r)",
+    "min": 0,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "1/(x**2)",
+     "label": "g ∝ 1/r²"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "surface"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-013": {
+   "family": "graph",
+   "x": {
+    "label": "h",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "g(h)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10*(1-2*x)",
+     "label": "approx"
+    },
+    {
+     "fn": "10/(1+x)**2",
+     "label": "exact"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-014": {
+   "family": "shell",
+   "outside": false,
+   "note": "inside a uniform shell: pulls cancel, F = 0"
+  },
+  "wc-phy11-g-v3-015": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "g",
+    "min": 0,
+    "max": 1.2
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "g ∝ r (r < R)"
+    },
+    {
+     "fn": "1/(x**2)",
+     "label": "g ∝ 1/r² (r > R)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "Center"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-016": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "g",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "(x<=1)*10*x + (x>1)*10/(x**2)",
+     "label": "g vs r"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 10,
+     "label": "Surface (max)"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-017": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "F",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "2",
+     "label": "F_g"
+    }
+   ],
+   "shade": {
+    "fn": "2",
+    "from": 1,
+    "to": 4,
+    "label": "W = mgh (path independent)"
+   }
+  },
+  "wc-phy11-g-v3-018": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 1,
+    "max": 5
+   },
+   "y": {
+    "label": "F",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10/(x**2)",
+     "label": "F = k/r²"
+    }
+   ],
+   "shade": {
+    "fn": "10/(x**2)",
+    "from": 1.5,
+    "to": 3.5,
+    "label": "Work"
+   }
+  },
+  "wc-phy11-g-v3-019": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0.5,
+    "max": 5
+   },
+   "y": {
+    "label": "U(r)",
+    "min": -10,
+    "max": 0
+   },
+   "curves": [
+    {
+     "fn": "-10/x",
+     "label": "U(r) = -GMm/r"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-020": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0.5,
+    "max": 5
+   },
+   "y": {
+    "label": "U",
+    "min": -5,
+    "max": 0
+   },
+   "curves": [
+    {
+     "fn": "-1/x",
+     "label": "U = -GMm/r"
+    }
+   ],
+   "points": [
+    {
+     "x": 5,
+     "y": -0.2,
+     "label": "U → 0 as r → ∞"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-021": {
+   "family": "circle",
+   "plane": "horizontal",
+   "bodies": [
+    {
+     "id": "S",
+     "at_deg": 45,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "S",
+     "dir": "centre",
+     "label": "F_g",
+     "kind": "force"
+    }
+   ],
+   "radius_label": "r"
+  },
+  "wc-phy11-g-v3-022": {
+   "family": "graph",
+   "x": {
+    "label": "h",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "U",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "ΔU = mgh"
+    }
+   ],
+   "note": "Linear approximation for h << R"
+  },
+  "wc-phy11-g-v3-023": {
+   "family": "flow",
+   "steps": [
+    "System Potential Energy and",
+    "The total potential energy of a"
+   ]
+  },
+  "wc-phy11-g-v3-024": {
+   "family": "escape",
+   "escape_label": "v_e = √(2GM/R)",
+   "note": "Minimum speed to reach r = ∞"
+  },
+  "wc-phy11-g-v3-025": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 1,
+    "max": 10
+   },
+   "y": {
+    "label": "Energy",
+    "min": -2,
+    "max": 2
+   },
+   "curves": [
+    {
+     "fn": "-1/x",
+     "label": "U(r)"
+    },
+    {
+     "fn": "0.5/x",
+     "label": "K(r)"
+    },
+    {
+     "fn": "-0.5/x",
+     "label": "E_bound < 0"
+    },
+    {
+     "fn": "0",
+     "label": "E_escape = 0"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-026": {
+   "family": "escape",
+   "orbit_label": "v < v_e (Bound)",
+   "escape_label": "v_e = √(2gR)"
+  },
+  "wc-phy11-g-v3-027": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "B",
+     "shape": "ball",
+     "label": "m",
+     "on": "surface",
+     "t": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": 90,
+     "label": "11.2 km/s",
+     "kind": "velocity",
+     "len": 1.5
+    }
+   ]
+  },
+  "wc-phy11-g-v3-028": {
+   "family": "escape",
+   "orbit_label": "v_thermal = 2.5 km/s",
+   "escape_label": "v_e = 2.3 km/s",
+   "planet": "Moon",
+   "note": "Atmosphere and Escape: The Moon's Case",
+   "seed": 3
+  },
+  "wc-phy11-g-v3-029": {
+   "family": "satellite",
+   "h": "8000 km",
+   "v": "8000 m/s"
+  },
+  "wc-phy11-g-v3-030": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "3/sqrt(x)",
+     "label": "v ∝ 1/√r"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-031": {
+   "family": "circle",
+   "plane": "horizontal",
+   "bodies": [
+    {
+     "id": "S",
+     "at_deg": 0,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "S",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "r"
+  },
+  "wc-phy11-g-v3-032": {
+   "family": "pair",
+   "kind": "gravity",
+   "a": "Earth (M)",
+   "b": "Satellite (m)",
+   "label_a": "F_EM",
+   "label_b": "F_ME",
+   "note": "T² ∝ r³"
+  },
+  "wc-phy11-g-v3-033": {
+   "family": "satellite",
+   "h": "h ≈ 0",
+   "v": "v₀ = 7.9 km/s",
+   "note": "T ≈ 85 min"
+  },
+  "wc-phy11-g-v3-034": {
+   "family": "graph",
+   "x": {
+    "label": "r (10^6 m)",
+    "min": 1,
+    "max": 10
+   },
+   "y": {
+    "label": "K (10^9 J)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "80.04/(2*x)",
+     "label": "K = GMe m / 2r"
+    }
+   ],
+   "points": [
+    {
+     "x": 7,
+     "y": 5.72,
+     "label": "h=600km"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-035": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0.8,
+    "max": 5
+   },
+   "y": {
+    "label": "Energy",
+    "min": -2,
+    "max": 0.5
+   },
+   "curves": [
+    {
+     "fn": "-0.5/x",
+     "label": "E = -GMm/2r"
+    }
+   ],
+   "notes": "E < 0"
+  },
+  "wc-phy11-g-v3-036": {
+   "family": "graph",
+   "x": {
+    "label": "r/R",
+    "min": 1,
+    "max": 5
+   },
+   "y": {
+    "label": "Energy (10^9 J)",
+    "min": -7,
+    "max": 2
+   },
+   "curves": [
+    {
+     "fn": "-6.3/x",
+     "label": "U = -GMm/r"
+    },
+    {
+     "fn": "-3.15+0*x",
+     "label": "E = -3.1"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": -3.15,
+     "label": "Bound: K=0"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-037": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 1,
+    "max": 5
+   },
+   "y": {
+    "label": "E",
+    "min": -10,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "-2/x",
+     "label": "U = -GMm/r"
+    },
+    {
+     "fn": "1/x",
+     "label": "K = GMm/2r"
+    },
+    {
+     "fn": "-1/x",
+     "label": "E = -GMm/2r"
+    }
+   ],
+   "note": "|U| = 2K"
+  },
+  "wc-phy11-g-v3-039": {
+   "family": "orbit",
+   "e": 0.6,
+   "areas": false,
+   "note": "K_max at Perigee, U_max at Apogee"
+  },
+  "wc-phy11-g-v3-040": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 1,
+    "max": 5
+   },
+   "y": {
+    "label": "E",
+    "min": -1.5,
+    "max": 0
+   },
+   "curves": [
+    {
+     "fn": "-1/x",
+     "label": "E(r)"
+    }
+   ],
+   "points": [
+    {
+     "x": 1.5,
+     "y": -0.66,
+     "label": "E₁"
+    },
+    {
+     "x": 3.5,
+     "y": -0.28,
+     "label": "E₂"
+    }
+   ],
+   "notes": "ΔE > 0 (Work input)"
+  },
+  "wc-phy11-g-v3-041": {
+   "family": "flow",
+   "steps": [
+    "Work Required for Orbit Transfer",
+    "W = Δ E = GMm/2 ( 1/r₁ - 1/r₂ )",
+    "assuming no other losses",
+    "Check: Unit is Joules"
+   ]
+  },
+  "wc-phy11-g-v3-042": {
+   "family": "escape",
+   "orbit_label": "E = -GMm/2r",
+   "escape_label": "E_total = 0",
+   "note": "Escape from Orbit: Energy required is |Etotal|",
+   "seed": 89
+  },
+  "wc-phy11-g-v3-043": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 45,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "centre",
+     "label": "F_g",
+     "kind": "force"
+    },
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "r"
+  },
+  "wc-phy11-g-v3-044": {
+   "family": "circle",
+   "plane": "horizontal",
+   "bodies": [
+    {
+     "id": "S",
+     "at_deg": 0,
+     "label": "m"
+    },
+    {
+     "id": "S2",
+     "at_deg": 180,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "S",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    },
+    {
+     "on": "S2",
+     "dir": "tangent",
+     "label": "-v",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-045": {
+   "family": "satellite",
+   "note": "Binding Energy of a Satellite System"
+  },
+  "wc-phy11-g-v3-046": {
+   "family": "pair",
+   "kind": "gravity",
+   "a": "m₁",
+   "b": "m₂",
+   "label_a": "F₁₂",
+   "label_b": "F₂₁",
+   "note": "F ∝ m₁m₂/r²"
+  },
+  "wc-phy11-g-v3-047": {
+   "family": "orbit",
+   "e": 0.5,
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "F ∝ 1/r²"
+    }
+   ],
+   "note": "Central Force Nature of Gravitation",
+   "seed": 34
+  },
+  "wc-phy11-g-v3-048": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 6.67e-11,
+     "label": "G"
+    },
+    {
+     "deg": 90,
+     "mag": 6.67e-11,
+     "label": "G"
+    }
+   ],
+   "resultant": "G√2",
+   "chain": true
+  },
+  "wc-phy11-g-v3-049": {
+   "family": "flow",
+   "steps": [
+    "The Cavendish Torsion Balance",
+    "Check: Torque unit is N m"
+   ]
+  },
+  "wc-phy11-g-v3-050": {
+   "family": "graph",
+   "x": {
+    "label": "r (from center)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "g(r)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10*x",
+     "label": "g inside"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-051": {
+   "family": "graph",
+   "x": {
+    "label": "Distance r",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "Gravity g",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10*x",
+     "label": "r < R",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "fn": "10/(x**2)",
+     "label": "r > R",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 10,
+     "label": "R_E"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-053": {
+   "family": "escape",
+   "note": "Total Energy Limit: Bound vs Unbound Orbits"
+  },
+  "wc-phy11-g-v3-054": {
+   "family": "orbit"
+  },
+  "wc-phy11-g-v3-055": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": true,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 45,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "centre",
+     "label": "T",
+     "kind": "force"
+    },
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "r"
+  },
+  "wc-phy11-g-v3-056": {
+   "family": "graph",
+   "x": {
+    "label": "a (distance)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "T (period)",
+    "min": 0,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "x**1.5",
+     "label": "T = a^1.5"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "Earth"
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "label": "Planet X"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-057": {
+   "family": "graph",
+   "x": {
+    "label": "a³ (m³)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "T² (s²)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "slope = K"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 2,
+     "label": "Earth"
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "label": "Mars"
+    },
+    {
+     "x": 8,
+     "y": 8,
+     "label": "Jupiter"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-058": {
+   "family": "graph",
+   "x": {
+    "label": "θ (rad)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "τ (N m)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "τ = κθ"
+    }
+   ],
+   "points": [
+    {
+     "x": 3,
+     "y": 6,
+     "label": "κ = slope"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-059": {
+   "family": "pair",
+   "kind": "gravity",
+   "a": "m₁",
+   "b": "m₂",
+   "label_a": "F₁₂",
+   "label_b": "F₂₁",
+   "note": "d measured from centers"
+  },
+  "wc-phy11-g-v3-060": {
+   "family": "flow",
+   "steps": [
+    "Density Assumption",
+    "Earth is modeled as a sphere of"
+   ]
+  },
+  "wc-phy11-g-v3-038": {
+   "family": "orbit",
+   "e": 0.2,
+   "near": "perigee 1.2 RE",
+   "far": "apogee 1.8 RE",
+   "sun": "Earth (focus)",
+   "areas": false,
+   "exaggerate": true,
+   "note": "a = (1.2 + 1.8) RE / 2 = 1.5 RE; E = −GMm/2a"
+  },
+  "wc-phy11-g-v3-052": {
+   "family": "orbit",
+   "e": 0.25,
+   "near": "perigee 3Re (faster)",
+   "far": "apogee 5Re (slower)",
+   "sun": "Earth (focus)",
+   "areas": false,
+   "exaggerate": true,
+   "note": "speed is highest at perigee, lowest at apogee"
+  }
+ },
+ "topups": [
+  {
+   "verify": {
+    "checked": 10,
+    "agreed": 8,
+    "disputed": 2,
+    "card_wrong": 2,
+    "verifier_wrong": 0,
+    "changed": 1,
+    "dropped": 1,
+    "unverified": 0,
+    "items": [
+     {
+      "title": "Mathematical Form: F = G m₁m₂ / r²",
+      "issues": [
+       "numeric: other: unit string (kg² m² kg⁻² m⁻²) simplifies to 1, which does not equal N (kg m s⁻²)"
+      ],
+      "mine": null,
+      "card_wrong": true,
+      "why": "Unit string for G is wrong; it simplifies to 1, not N.",
+      "changed": [
+       "core",
+       "example",
+       "formula"
+      ],
+      "reverify": {
+       "agree": true,
+       "issues": []
+      }
+     },
+     {
+      "title": "Henry Cavendish: Measuring the Weakest Force",
+      "issues": [
+       "numeric: fact: example calculates G as 2e-10, which is inconsistent with the core universal constant 6.67e-11"
+      ],
+      "mine": null,
+      "card_wrong": true,
+      "why": "Example's computed G (2e-10) contradicts the accepted value 6.67e-11.",
+      "changed": [
+       "example"
+      ],
+      "reverify": {
+       "agree": false,
+       "issues": [
+        "numeric: internal contradiction; the stated force 6.67 × 10⁻¹¹ N disagrees with the calculated 3.3 × 10⁻⁸ N for given inputs."
+       ]
+      },
+      "dropped": true
+     }
+    ]
+   },
+   "quality": {
+    "sample": 1,
+    "sample_flagged_cards": 1,
+    "full_check": false,
+    "flags": 3
+   },
+   "dupes": [],
+   "text_cap": {
+    "cap": 0.05,
+    "text_before": 1,
+    "sent_to_respec": 3
+   }
+  }
+ ],
+ "refigure": {
+  "replaced": [
+   "wc-phy11-g-v3-026",
+   "wc-phy11-g-v3-033",
+   "wc-phy11-g-v3-036",
+   "wc-phy11-g-v3-037",
+   "wc-phy11-g-v3-039",
+   "wc-phy11-g-v3-046"
+  ],
+  "unresolved": {
+   "wc-phy11-g-v3-007": [
+    "judge: Generic diagram showing torques incorrectly as linear forces acting on a point."
+   ],
+   "wc-phy11-g-v3-014": [
+    "judge: Diagram shows outside case, but card is about the inside case where F=0."
+   ],
+   "wc-phy11-g-v3-028": [
+    "point (2.3, 0.48) is not on its curve"
+   ],
+   "wc-phy11-g-v3-041": [
+    "label (225, 35, 295, 53) touches a line"
+   ],
+   "wc-phy11-g-v3-045": [
+    "judge: The labels overlap and touch the curves and axes, making it messy."
+   ],
+   "wc-phy11-g-v3-049": [
+    "text family again"
+   ]
+  },
+  "stopped": null
+ },
+ "regeom": {
+  "replaced": [],
+  "unresolved": {
+   "wc-phy11-g-v3-023": [
+    "judge: Card focuses on potential energy and superposition, but diagram shows force vectors instead."
+   ]
+  },
+  "stopped": "Spend cap reached: $0.0049 spent of the $0.02 chapter cap"
+ },
+ "geom_fallback": {
+  "concept": [],
+  "no_figure": [
+   "wc-phy11-g-v3-038",
+   "wc-phy11-g-v3-052"
+  ]
+ }
+}

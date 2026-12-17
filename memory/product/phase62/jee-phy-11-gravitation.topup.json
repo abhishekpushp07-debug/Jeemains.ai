@@ -1,0 +1,614 @@
+{
+ "plan": {
+  "s01": [
+   "Focal Distance Sum: For any point on the orbit, the distance sum from both foci is constant.",
+   "Semi-Major Axis Calculation: Distance a is half the sum of the planet's perihelion and aphelion distances.",
+   "Areal Velocity Equation: dA/dt = L / (2m) remains constant for any planet in a central force field.",
+   "Central Force Property: A force directed towards the Sun ensures zero torque, conserving planetary angular momentum.",
+   "Law of Areas Generality: The second law holds for any motion governed by a central force.",
+   "Law of Periods Variable: In T² ∝ a³, 'a' specifically represents the semi-major axis of the ellipse.",
+   "Universality of Kepler's Constant: The ratio T²/a³ is approximately identical for all planets orbiting the Sun."
+  ],
+  "s03": [
+   "Pure Torque Setup: Large lead spheres are positioned on opposite sides to create torque without net force.",
+   "Calibrating Torsion Constant: The wire's restoring couple per unit twist is measured independently using known torques.",
+   "Cavendish Sphere Approximation: Gravitational force between spheres acts as if their masses are concentrated at their centers."
+  ],
+  "s04": [
+   "Density Assumption: Earth is modeled with uniform density ρ = M_E / (4/3 π R_E³) for internal gravity.",
+   "Mass of Inner Sphere: Mass M_r of Earth within radius r is calculated as (r/R_E)³ × M_E.",
+   "Effective Gravity Source: For r < R_E, only the mass within radius r exerts a net force."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 7,
+   "cards": 6
+  },
+  {
+   "sub": "s03",
+   "ideas": 3,
+   "cards": 2
+  },
+  {
+   "sub": "s04",
+   "ideas": 3,
+   "cards": 3
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Semi-Major Axis Calculation: a = (rₚ + rₐ)/2",
+   "why": [
+    "point (4, 0) is not on its curve"
+   ]
+  },
+  {
+   "title": "Pure Torque Setup in Cavendish Experiment",
+   "why": [
+    "core 136 words",
+    "free-body figure: body bar has no force drawn",
+    "free-body: body m1 has forces but no weight mg (add it, or say the card has no gravity)",
+    "free-body: body m2 has forces but no weight mg (add it, or say the card has no gravity)",
+    "core 136 words (90-120)"
+   ]
+  },
+  {
+   "title": "Focal Distance Sum of Elliptical Orbits",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: if perihelion is 147 and focal sum is 300, aphelion must be 153, not 152"
+   ]
+  },
+  {
+   "title": "Mass of Inner Sphere: M_r = (r/R_E)³ × M_E",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section should be 7.6 as it covers gravity below the surface"
+   ]
+  },
+  {
+   "title": "Effective Gravity Source: Only Inner Mass Counts",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section should be 7.6 as it covers gravity below the surface"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "free-body figure: body S has no force drawn",
+  "point (4, 0) is not on its curve",
+  "figure shows 15.0 ('15.0') - not in the card's text",
+  "figure shows 2.96 ('2.96') - not in the card's text",
+  "figure shows 22.8 ('22.8') - not in the card's text",
+  "figure shows 1.88 ('1.88') - not in the card's text",
+  "core 136 words",
+  "free-body figure: body bar has no force drawn",
+  "free-body: body m1 has forces but no weight mg (add it, or say the card has no gravity)",
+  "free-body: body m2 has forces but no weight mg (add it, or say the card has no gravity)",
+  "core 136 words (90-120)",
+  "free-body figure: body E has no force drawn",
+  "free-body figure: body inner has no force drawn"
+ ],
+ "verify": {
+  "checked": 11,
+  "agreed": 6,
+  "disputed": 5,
+  "card_wrong": 1,
+  "verifier_wrong": 4,
+  "changed": 1,
+  "dropped": 3,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Focal Distance Sum of Elliptical Orbits",
+    "issues": [
+     "numeric: aphelion distance should be 153 million km to be consistent with its focal sum of 300."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Card's numbers satisfy the constant focal-sum rule; the examiner's requested change is unnecessary.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: if perihelion is 147 and focal sum is 300, aphelion must be 153, not 152"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Areal Velocity Equation: dA/dt = L / (2m)",
+    "issues": [
+     "numeric: dA/dt should be 1.5e9 m²/s and swept area 1.5e10 m²."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Arithmetic error: 6e12/4000 is 1.5e9, not 1.5e8; swept area in 10 s is 1.5e10.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Cavendish Sphere Approximation",
+    "issues": [
+     "physics: figure missing mg arrow"
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Physics and numbers are correct; the missing figure is not a card text error.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Mass of Inner Sphere: M_r = (r/R_E)³ × M_E",
+    "issues": [
+     "fact: section should be 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section; mass and example are correct.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section should be 7.6 as it covers gravity below the surface"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Effective Gravity Source: Only Inner Mass Counts",
+    "issues": [
+     "fact: section should be 7.6 Acceleration Due to Gravity Below and Above the Surface of Earth"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Wrong NCERT section; physics and example are correct.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section should be 7.6 as it covers gravity below the surface"
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 3
+ },
+ "dupes": [
+  "Central Force and Angular Momentum Conservation"
+ ],
+ "vision": [
+  {
+   "title": "Areal Velocity Equation: dA/dt = L / (2m)",
+   "key": "kit/4bca2ade79f118d7.webp",
+   "pass": false,
+   "why": "The text inside the boxes is cut off or truncated incorrectly.",
+   "round": 1
+  },
+  {
+   "title": "Generality of the Law of Areas",
+   "key": "kit/41f8e7c654302357.webp",
+   "pass": true,
+   "why": "Accurately illustrates central force motion on a smooth table matching the worked example.",
+   "round": 1
+  },
+  {
+   "title": "Law of Periods: T² ∝ a³",
+   "key": "kit/053b3ce192072396.webp",
+   "pass": true,
+   "why": "Accurately represents Kepler's third law T squared proportional to a cubed.",
+   "round": 1
+  },
+  {
+   "title": "Universality of Kepler's Constant",
+   "key": "kit/96dbc69d6b9b64e7.webp",
+   "pass": false,
+   "why": "The text-box flow contains extraneous text not present in the card.",
+   "round": 1
+  },
+  {
+   "title": "Calibrating Torsion Constant: Restoring Torque τ = κθ",
+   "key": "kit/009f56b3e700dcf6.webp",
+   "pass": true,
+   "why": "Accurately depicts the torque versus twist relationship with proper linear graph and slope interpretation.",
+   "round": 1
+  },
+  {
+   "title": "Cavendish Sphere Approximation",
+   "key": "kit/12788540000eb92b.webp",
+   "pass": true,
+   "why": "Clear, correct text-box flow accurately summarizing Cavendish sphere approximation concepts and checks.",
+   "round": 1
+  },
+  {
+   "title": "Density Assumption: Earth as a Uniform Sphere",
+   "key": "kit/b78db49cfc9529f8.webp",
+   "pass": false,
+   "why": "The text boxes are cut off and incomplete, making the flow unreadable.",
+   "round": 1
+  },
+  {
+   "title": "Universality of Kepler's Constant",
+   "key": "kit/881db4ffd2793939.webp",
+   "pass": true,
+   "why": "Graph correctly shows T\\u00b2 vs a\\u00b3 linear relation with constant slope K for planets.",
+   "round": 2
+  },
+  {
+   "title": "Cavendish Sphere Approximation",
+   "key": "kit/2c7b969ee0df2d26.webp",
+   "pass": false,
+   "why": "Force arrows point away from each other instead of towards each other.",
+   "round": 2
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 1,
+  "sent_to_respec": 4
+ },
+ "figure_unresolved": [
+  "Areal Velocity Equation: dA/dt = L / (2m)",
+  "Density Assumption: Earth as a Uniform Sphere",
+  "Cavendish Sphere Approximation"
+ ],
+ "concept_figures": 3,
+ "import": {
+  "checked": 7,
+  "imported": 7,
+  "added": 7,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-g-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s01",
+   "title": "Areal Velocity Equation: dA/dt = L / (2m)",
+   "gist": "A planet sweeps out equal areas in equal times because its areal velocity is proportional to its conserved angular momentum.",
+   "core": "Kepler's second law states that the rate at which a planet's radius vector sweeps out area is constant. Mathematically, in a small time interval dt, the area dA is half the magnitude of the cross product of position r and displacement v dt. Dividing by dt gives the areal velocity dA/dt = (1/2)|r × v|. Since linear momentum p = mv, we can write this as L/(2m), where L is the angular momentum. Because gravity is a central force, L remains constant, and since the planet's mass m is constant, the areal velocity must also be constant. This implies planets move faster when closer to the Sun.",
+   "formula": "\\frac{dA}{dt} = \\frac{L}{2m}",
+   "example": "A satellite has an angular momentum of 6 × 10¹² kg m²/s and a mass of 2000 kg. Its areal velocity dA/dt = (6 × 10¹²) / (2 × 2000) = 1.5 × 10⁹ m²/s. In 10 seconds, it sweeps 1.5 × 10¹⁰ m². Check: m²/s are correct units for areal rate.",
+   "shortcut": "Equal areas in equal times means v₁r₁ = v₂r₂ at the perihelion and aphelion points specifically.",
+   "insight": "Like a figure skater pulling in their arms to spin faster, a planet speeds up as r decreases to keep L (and area rate) steady.",
+   "trap": "Thinking linear velocity is constant; only the areal velocity is constant. v is higher at perihelion.",
+   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "figure": {
+    "key": "kit/4bca2ade79f118d7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s01",
+   "title": "Generality of the Law of Areas",
+   "gist": "Kepler's Second Law is not exclusive to gravity; it is a universal property of any object moving under a central force.",
+   "core": "While Kepler discovered the law of areas by studying planets, physics shows it is a broader principle. Any motion where the force is always directed toward a single center will satisfy this law. This includes the motion of an electron around a nucleus in simple models or a mass attached to a spring on a frictionless table. The law holds because the torque about the center is always zero, ensuring the conservation of angular momentum. It does not depend on the inverse-square nature of the force; even if the force were proportional to r or 1/r³, the area swept per unit time would remain constant. It fails if external torques act.",
+   "formula": "\\frac{dA}{dt} = \\text{constant}",
+   "example": "A 0.5 kg ball attached to a string on a smooth floor moves in a circle. If the string is pulled to halve the radius, the speed doubles to conserve L = mvr. The area swept per second dA/dt = (1/2)rv remains (1/2)(r/2)(2v) = (1/2)rv. Check: The rate stays the same.",
+   "shortcut": "Whenever you see 'Central Force', immediately think 'Angular Momentum is conserved' and 'Law of Areas applies'.",
+   "insight": "The law of areas is essentially a 'geometric map' of angular momentum conservation in two dimensions.",
+   "trap": "Applying the law of areas to a body experiencing a tangential force (like a rocket firing its thrusters).",
+   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "figure": {
+    "key": "kit/41f8e7c654302357.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s01",
+   "title": "Law of Periods: T² ∝ a³",
+   "gist": "The square of the orbital period T is proportional to the cube of the semi-major axis 'a' of the elliptical orbit.",
+   "core": "Kepler's third law relates the time a planet takes to complete one revolution to the size of its orbit. Specifically, T² is proportional to a³, where 'a' is the semi-major axis. This means that planets further from the Sun not only have longer paths but also move slower, leading to much longer years. Newton later proved this using his law of universal gravitation, showing that the constant of proportionality depends on the mass of the Sun. This law allows astronomers to calculate the distance of a planet if its period is known. It applies to planets, moons, and artificial satellites orbiting a central mass.",
+   "formula": "T^2 \\propto a^3",
+   "example": "Earth has T = 1 year and a = 1 AU. For a planet with a = 4 AU, its period T² = 4³ = 64. Thus, T = √64 = 8 years. Check: T²/a³ for Earth is 1²/1³ = 1; for the planet 8²/4³ = 64/64 = 1.",
+   "shortcut": "If the distance becomes 'x' times, the period becomes x^(3/2) times (e.g., 4 times distance → 4^1.5 = 8 times period).",
+   "insight": "Double the distance, and the period increases by a factor of 2^1.5 ≈ 2.83.",
+   "trap": "Using the semi-minor axis 'b' or the full major axis '2a' instead of the semi-major axis 'a'.",
+   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "figure": {
+    "key": "kit/053b3ce192072396.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s01",
+   "title": "Universality of Kepler's Constant",
+   "gist": "The ratio T²/a³ is nearly identical for all planets in our solar system, confirming a single central gravitational source.",
+   "core": "Data for the eight planets shows that the quotient Q = T²/a³ is approximately constant at about 2.9 × 10⁻³⁴ y² m⁻³. This remarkable consistency across vast distances (from Mercury to Neptune) implies that the same physical law and the same central mass (the Sun) govern all their motions. If a planet had a significantly different Q value, it would suggest it is not orbiting the Sun or is being acted upon by other major forces. This universality allows us to use the same 'Keplerian constant' for any object orbiting the Sun. However, satellites orbiting Earth have a different Q value because the central mass (Earth) is different.",
+   "example": "Mercury: a = 5.79 × 10¹⁰ m, T = 0.24 y. Q = (0.24)² / (5.79)³ ≈ 0.0576 / 194.1 ≈ 2.97 × 10⁻³⁴. Venus: a = 10.8 × 10¹⁰ m, T = 0.615 y. Q = (0.615)² / (10.8)³ ≈ 0.378 / 1259 ≈ 3.00 × 10⁻³⁴. Check: Both values are approx 3.0.",
+   "shortcut": "If T²/a³ is given for one planet, use it for any other planet orbiting the same star.",
+   "insight": "This constant is a 'signature' of the Sun's mass; every star system has its own unique T²/a³ value.",
+   "trap": "Comparing T²/a³ of a moon orbiting Earth with a planet orbiting the Sun; the constant depends on the central mass.",
+   "ncert": "NCERT Physics XI, 7.2 Kepler’s Laws",
+   "figure": {
+    "key": "kit/881db4ffd2793939.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s03",
+   "title": "Calibrating Torsion Constant: Restoring Torque τ = κθ",
+   "gist": "The wire's restoring couple per unit twist is determined by applying a known torque and measuring the resulting angle of deflection.",
+   "core": "The sensitivity of the Cavendish balance depends on the torsion constant (κ) of the suspending wire. When the gravitational torque twists the wire by an angle θ, the wire generates a restoring torque proportional to the twist: τ_restoring = κθ. To find G, κ must be known accurately. This is measured independently by applying a known mechanical torque (often via oscillations or known weights) and recording the twist. In equilibrium, the gravitational torque (G M m L / d²) equals κθ. Smaller values of κ allow for larger, more measurable angles for the same tiny gravitational force. This calibration ensures that the rotational 'stiffness' of the wire is factored out.",
+   "formula": "\\tau = \\kappa \\theta",
+   "example": "A wire twists by 0.1 radians when a torque of 2 × 10⁻⁸ N m is applied. The torsion constant κ = τ/θ = 2 × 10⁻⁸ / 0.1 = 2 × 10⁻⁷ N m/rad. If a gravity experiment later shows a twist of 0.05 rad, the gravity torque must be 10⁻⁸ N m. Check: κ unit is N m/rad.",
+   "shortcut": "Think of the torsion constant κ like the spring constant k; instead of F=kx for linear motion, we use τ=κθ for rotation.",
+   "insight": "The experiment transforms the problem of measuring a force as light as a mosquito's weight into measuring a visible angle of rotation.",
+   "trap": "Confusing the restoring torque with the gravitational force itself; κθ equals the gravitational torque, not the force.",
+   "ncert": "NCERT Physics XI, 7.4 The Gravitational Constant",
+   "figure": {
+    "key": "kit/009f56b3e700dcf6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s03",
+   "title": "Cavendish Sphere Approximation",
+   "gist": "Gravitational attraction between two uniform spheres is calculated as if their entire masses were concentrated at their geometric centers.",
+   "core": "Newton's Law of Gravitation technically applies to point masses. For extended objects, one must sum the forces from every particle vectorially using calculus. However, a crucial theorem in gravitation states that for a spherically symmetric mass distribution, the external gravitational field is identical to that of a point mass at the center. In the Cavendish experiment, both the large lead spheres (M) and the small spheres (m) are uniform. Therefore, the distance 'd' used in the formula F = G M m / d² is exactly the distance between the two centers of the spheres, not the distance between their surfaces. This simplifies a complex 3D integral into a simple algebraic product. This holds only for spheres or shells outside their boundaries.",
+   "formula": "F = G \\frac{M m}{d^2}",
+   "example": "A 100 kg lead sphere and a 1 kg sphere have radii 0.1 m and 0.02 m. If they are touching, the distance between centers d = 0.1 + 0.02 = 0.12 m. F = (6.67 × 10⁻¹¹ × 100 × 1) / (0.12)² = 4.63 × 10⁻⁷ N. Check: d is the sum of radii, not zero.",
+   "shortcut": "For any two uniform spheres, always measure the distance 'r' or 'd' from center-to-center, never surface-to-surface.",
+   "insight": "Gravity from a sphere acts 'honestly'—the closer parts pull harder and the farther parts pull weaker, but for a perfect sphere, it all averages out to the center point.",
+   "trap": "Using the air gap distance between the spheres for 'd' instead of the center-to-center distance.",
+   "ncert": "NCERT Physics XI, 7.4 The Gravitational Constant",
+   "figure": {
+    "key": "kit/2c7b969ee0df2d26.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-g-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-gravitation",
+   "subtopic_id": "jee-phy-11-gravitation-s04",
+   "title": "Density Assumption: Earth as a Uniform Sphere",
+   "gist": "Earth is modeled as a sphere of constant density ρ = Mᴇ / (4/3 π Rᴇ³) to simplify internal gravity calculations.",
+   "core": "In NCERT gravitation, we often treat the Earth as a perfectly symmetric sphere. This model assumes that mass is distributed evenly such that density remains constant from the core to the surface. While the real Earth has a dense metallic core and a lighter rocky crust, the uniform density ρ is calculated by dividing the total mass Mᴇ by the total volume of a sphere with radius Rᴇ. This simplification allows us to apply shell theorems to find the force at any depth. It is essential for deriving the linear relation of gravity inside the Earth. This assumption is only valid for theoretical approximations or when specific density variations are not provided.",
+   "example": "Given Earth's mass Mᴇ ≈ 5.97 × 10²⁴ kg and radius Rᴇ ≈ 6.37 × 10⁶ m. The volume V = (4/3)π(6.37 × 10⁶)³ ≈ 1.08 × 10²¹ m³. Then ρ = 5.97 × 10²⁴ / 1.08 × 10²¹ ≈ 5500 kg/m³. Check: Density is approx 5.5 times that of water (1000 kg/m³).",
+   "shortcut": "Uniform density implies mass M_r ∝ r³, which leads to g inside being directly proportional to distance from the center (g ∝ r).",
+   "insight": "Think of Earth as a giant solid ball of uniform clay; if you cut a small marble out of the center, its mass-to-volume ratio is the same as the whole ball.",
+   "trap": "Using this constant density for problems involving the Earth's atmosphere or individual crust layers where ρ varies significantly.",
+   "ncert": "NCERT Physics XI, 7.5 Acceleration Due to Gravity of the Earth",
+   "figure": {
+    "key": "kit/b78db49cfc9529f8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-g-v3-054": {
+   "family": "flow",
+   "steps": [
+    "Areal Velocity Equation: dA/dt = L /",
+    "dA/dt = L/2m",
+    "implies planets move faster when closer",
+    "Check: m²/s are correct units for areal"
+   ]
+  },
+  "wc-phy11-g-v3-055": {
+   "family": "mechanics",
+   "surface": {
+    "type": "table"
+   },
+   "bodies": [
+    {
+     "id": "m",
+     "shape": "ball",
+     "label": "m",
+     "on": "surface",
+     "x": 0.6,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "m",
+     "dir": "left",
+     "label": "F_central",
+     "kind": "force"
+    },
+    {
+     "on": "m",
+     "dir": "up",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-056": {
+   "family": "graph",
+   "x": {
+    "label": "a (distance)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "T (period)",
+    "min": 0,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "x**1.5",
+     "label": "T = a^1.5"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "Earth"
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "label": "Planet X"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-057": {
+   "family": "graph",
+   "x": {
+    "label": "a³ (m³)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "T² (s²)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "slope = K"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 2,
+     "label": "Earth"
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "label": "Mars"
+    },
+    {
+     "x": 8,
+     "y": 8,
+     "label": "Jupiter"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-058": {
+   "family": "graph",
+   "x": {
+    "label": "θ (rad)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "τ (N m)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "τ = κθ"
+    }
+   ],
+   "points": [
+    {
+     "x": 3,
+     "y": 6,
+     "label": "κ = slope"
+    }
+   ]
+  },
+  "wc-phy11-g-v3-059": {
+   "family": "pair",
+   "kind": "gravity",
+   "a": "m₁",
+   "b": "m₂",
+   "label_a": "F₁₂",
+   "label_b": "F₂₁",
+   "note": "d measured from centers"
+  },
+  "wc-phy11-g-v3-060": {
+   "family": "flow",
+   "steps": [
+    "Density Assumption: Earth as a",
+    "assumption is only valid for",
+    "Check: Density is approx 5.5 times that"
+   ]
+  }
+ }
+}

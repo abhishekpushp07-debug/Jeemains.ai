@@ -1,0 +1,3685 @@
+{
+ "plan": {
+  "s01": [
+   "Visible light spectrum: Electromagnetic waves with wavelengths ranging from about 400nm to 750nm.",
+   "Speed of light in vacuum c is approximately 3e8 meters per second; highest speed in nature.",
+   "Ray of light: The path along which light travels in a straight line; bundle is beam.",
+   "First Law: The angle of incidence equals the angle of reflection for any reflecting surface.",
+   "Second Law: Incident ray, reflected ray, and normal lie in the same plane at incidence point.",
+   "Normal to spherical mirror: The line joining the center of curvature C to point of incidence.",
+   "Pole P: The geometric center of a spherical mirror surface.",
+   "Principal Axis: The line joining the pole P and the center of curvature C.",
+   "Cartesian convention: Distances measured from pole; incident light direction is positive.",
+   "Distances measured opposite to the direction of incident light are taken as negative.",
+   "Height measured upwards and normal to the principal axis is positive.",
+   "Height measured downwards and normal to the principal axis is negative.",
+   "Concave mirror focus: Parallel paraxial rays converge at point F on principal axis.",
+   "Convex mirror focus: Parallel paraxial rays appear to diverge from point F on principal axis.",
+   "Focal length f: The distance between the pole P and the principal focus F.",
+   "Focal plane: Plane through F normal to axis where non-parallel paraxial beams converge.",
+   "Paraxial rays: Incident rays close to pole making small angles with the principal axis.",
+   "Geometric derivation: For paraxial rays, angle at focus is double the angle at center.",
+   "Mirror relation f=R/2: Focal length is half the radius of curvature for paraxial rays.",
+   "Mirror equation: 1/v + 1/u = 1/f relates object, image distances and focal length.",
+   "Standard ray 1: Ray parallel to axis passes through F after reflection.",
+   "Standard ray 2: Ray through F emerges parallel to the principal axis.",
+   "Standard ray 3: Ray through C reflects back along the same path.",
+   "Standard ray 4: Ray incident at P reflects at equal angle to axis.",
+   "Linear magnification m: Ratio of image height to object height, equal to -v/u.",
+   "Sign of m: Negative for real images (inverted); positive for virtual images (erect)."
+  ],
+  "s02": [
+   "Snell's Law: Ratio of sine of incidence to refraction angle is constant (refractive index n21).",
+   "Refraction direction: Bends toward normal if n2>n1 (denser); away if n2<n1 (rarer).",
+   "Optical vs Mass density: Turpentine has lower mass density but higher optical density than water.",
+   "Lateral shift: Emergent ray from rectangular slab is parallel to incident ray but displaced.",
+   "Apparent depth: A tank's bottom appears raised; apparent depth equals real depth divided by n."
+  ],
+  "s03": [
+   "Internal reflection: Part of light reflects back when traveling from denser to rarer medium.",
+   "Critical angle (ic): Incident angle in denser medium where refraction angle is 90 degrees.",
+   "TIR condition: Light must travel from denser to rarer medium; incidence angle i > ic.",
+   "Snell's relation for TIR: sin(ic) = 1/n, where n is index of denser w.r.t. rarer.",
+   "Total Internal Reflection: No light is transmitted; 100% is reflected into the denser medium.",
+   "TIR efficiency: Reflected ray is more intense than in ordinary reflection from mirrors.",
+   "Mirage: Atmospheric TIR due to hot air near ground having lower refractive index.",
+   "Diamond brilliance: High refractive index (2.42) gives small ic (24.4 degrees), causing multiple TIRs.",
+   "Bending light 90/180 degrees: Right-angled isosceles prisms use TIR to deviate rays.",
+   "Inverting images: Prisms use TIR to flip images without changing their size.",
+   "Optical fiber structure: High refractive index core surrounded by lower index cladding.",
+   "Optical fiber signal: Light undergoes repeated TIR to travel long distances with minimal loss.",
+   "Optical pipe: Bundles of fibers transmit light even when bent.",
+   "Endoscopy: Optical fibers allow doctors to view internal organs using transmitted light."
+  ],
+  "s04": [
+   "Spherical surface refraction: n2/v - n1/u = (n2 - n1)/R for small apertures.",
+   "Normal at spherical interface: Passes through the center of curvature C of the surface.",
+   "Virtual object: Image from first lens surface acts as object for the second surface.",
+   "Lens Maker's Formula: 1/f = (n2/n1 - 1) * (1/R1 - 1/R2) for thin lenses.",
+   "Focal length sign: f is positive for convex (converging) and negative for concave (diverging).",
+   "Thin lens formula: 1/v - 1/u = 1/f relates object, image distances and focus.",
+   "Equidistant foci: F and F' are equidistant from the optical centre of thin lenses.",
+   "Lens ray 1: Ray parallel to principal axis passes through second focal point.",
+   "Lens ray 2: Ray passing through the optical centre emerges without deviation.",
+   "Lens ray 3: Ray through first focal point emerges parallel to principal axis.",
+   "Real image: Formed on the opposite side of lens from object (v positive).",
+   "Virtual image: Formed on the same side of lens as object (v negative).",
+   "Linear magnification m: Ratio of image height to object height, equal to v/u.",
+   "Power of lens P: Reciprocal of focal length (in meters); SI unit is Dioptre (D).",
+   "Power sign: Converging lenses have positive power; diverging lenses have negative power.",
+   "Combination power: Total power of lenses in contact is the algebraic sum P1+P2+...",
+   "Effective focal length: 1/F = 1/f1 + 1/f2 for thin lenses in contact.",
+   "Total magnification: Product of individual magnifications (m = m1 * m2 * ...) for combinations.",
+   "Image formation convex: Object between F and lens gives virtual, erect, magnified image.",
+   "Image formation convex: Object between F and 2F gives real, inverted, magnified image.",
+   "Image formation convex: Object at 2F gives real, inverted image of same size.",
+   "Concave lens property: Always produces virtual, erect, and diminished images for real objects.",
+   "Lateral magnification vs Angular: Linear m applies to size; angular m applies to visual angles.",
+   "Small angle approximation: tan(theta) is roughly theta; used to derive lens and mirror formulas.",
+   "Aperture effect: Large apertures cause spherical aberration; ray optics assumes paraxial/small aperture."
+  ],
+  "s05": [
+   "Prism geometry: Sum of internal refraction angles r1 + r2 equals prism angle A.",
+   "Prism deviation: Total angle of deviation delta = i + e - A.",
+   "Minimum deviation (Dm): Occurs when i = e; refracted ray is parallel to prism base.",
+   "Prism formula: Refractive index n = sin((A+Dm)/2) / sin(A/2)."
+  ],
+  "s06": [
+   "Simple microscope: A single converging lens of small focal length producing virtual magnified image.",
+   "Near point D: Closest distance for comfortable viewing, typically 25 cm for adults.",
+   "Magnification (Near Point): m = 1 + D/f for image at D.",
+   "Magnification (Infinity): m = D/f for image at infinity, providing relaxed eye viewing.",
+   "Compound microscope: Uses objective (real magnified image) and eyepiece (simple magnifier effect).",
+   "Total magnification (Compound): Product of objective's linear magnification and eyepiece's angular magnification.",
+   "Tube length L: Distance between the objective's second focus and eyepiece's first focus.",
+   "Objective magnification (approx): mo = L / fo.",
+   "Eyepiece magnification (Infinity): me = D / fe.",
+   "Microscope final image: Inverted with respect to the original object.",
+   "Telescope: Used to provide angular magnification of distant objects (like stars).",
+   "Refracting telescope: Objective has large focal length fo and large aperture for light gathering.",
+   "Angular magnification (Telescope): m = fo / fe for final image at infinity.",
+   "Telescope tube length: Total length L = fo + fe for normal adjustment.",
+   "Reflecting telescope (Cassegrain): Uses a large concave primary mirror and a secondary mirror.",
+   "Advantage (No Aberration): Mirrors do not suffer from chromatic aberration unlike lenses.",
+   "Advantage (Weight): Large mirrors are lighter and easier to support than equivalent large lenses.",
+   "Resolution: Large objective apertures are needed to resolve closely spaced distant objects."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 2
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 3
+  },
+  {
+   "sub": "s01",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s02",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s05",
+   "ideas": 4,
+   "cards": 1
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s06",
+   "ideas": 2,
+   "cards": 0
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Principal Axis of a Spherical Mirror",
+   "why": [
+    "core 137 words",
+    "core 137 words (90-120)"
+   ]
+  },
+  {
+   "title": "Sign of Transverse Heights: Upward is Positive",
+   "why": [
+    "core 83 words (90-120)"
+   ]
+  },
+  {
+   "title": "Sign of Transverse Heights: Downward is Negative",
+   "why": [
+    "core 79 words (90-120)"
+   ]
+  },
+  {
+   "title": "Paraxial rays: light close to the principal axis",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Ray incident at Pole P reflects at equal angle to axis",
+   "why": [
+    "core 127 words",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Prism geometry: r₁ + r₂ = A",
+   "why": [
+    "core 129 words",
+    "core 129 words (90-120)"
+   ]
+  },
+  {
+   "title": "Prism deviation: δ = i + e - A",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Prism formula for refractive index n",
+   "why": [
+    "core 132 words",
+    "core 132 words (90-120)"
+   ]
+  },
+  {
+   "title": "Tube Length (L) of a Microscope",
+   "why": [
+    "copied 12+ words from NCERT: distance between the second focal point of the objective and the first"
+   ]
+  },
+  {
+   "title": "Reflecting Telescope: Mirror Advantages",
+   "why": [
+    "figure: optics: unknown element None",
+    "optics: unknown element None"
+   ]
+  },
+  {
+   "title": "Total Magnification of a Compound Microscope",
+   "why": [
+    "f has subscripts ₑₒ: write the components as fx, fy, fz",
+    "m has subscripts ₑₒ: write the components as mx, my, mz"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "core 137 words",
+  "core 137 words (90-120)",
+  "core 83 words (90-120)",
+  "core 79 words (90-120)",
+  "formula is not an equation",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "core 127 words",
+  "core 127 words (90-120)",
+  "figure: unknown family 'text'",
+  "unknown family 'text'",
+  "figure shows 45 ('TIR in a 45-45-90 prism: 100% ') - not in the card's text",
+  "figure shows 45 ('TIR in a 45-45-90 prism: 100% ') - not in the card's text",
+  "figure shows 90 ('TIR in a 45-45-90 prism: 100% ') - not in the card's text",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "core 129 words",
+  "core 129 words (90-120)",
+  "core 126 words",
+  "core 126 words (90-120)",
+  "curve 'asin(1.5*sin(60*pi/180 - asin(sin(x*pi/180)/1.5)))*180/pi + x - 60' uses 1.5 - not in the card's text (plot the card's own equation)",
+  "curve 'asin(1.5*sin(60*pi/180 - asin(sin(x*pi/180)/1.5)))*180/pi + x - 60' uses 180 - not in the card's text (plot the card's own equation)",
+  "curve 'asin(1.5*sin(60*pi/180 - asin(sin(x*pi/180)/1.5)))*180/pi + x - 60' uses 180 - not in the card's text (plot the card's own equation)",
+  "curve 'asin(1.5*sin(60*pi/180 - asin(sin(x*pi/180)/1.5)))*180/pi + x - 60' uses 1.5 - not in the card's text (plot the card's own equation)",
+  "core 132 words",
+  "core 132 words (90-120)",
+  "copied 12+ words from NCERT: distance between the second focal point of the objective and the first",
+  "missing figure",
+  "unknown family None",
+  "figure: optics: unknown element None",
+  "optics: unknown element None"
+ ],
+ "verify": {
+  "checked": 72,
+  "agreed": 69,
+  "disputed": 3,
+  "card_wrong": 3,
+  "verifier_wrong": 0,
+  "changed": 3,
+  "dropped": 0,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Principal Focus of a Concave Mirror",
+    "issues": [
+     "physics: focal length f and radius R must be negative (-10 cm, -20 cm) per Cartesian convention."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Cartesian sign convention requires f and R negative for concave mirrors; card gives positive values.",
+    "changed": [
+     "example",
+     "formula"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Inverting images using Total Internal Reflection",
+    "issues": [
+     "numeric: i_c for n=1.62 is 38.1°, not 37.3°",
+     "physics: path described (entering/exiting faces) deviates light by 90°, contradicting gist of 'no direction change'"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Critical angle value is wrong (38.1°), and the described path deviates light by 90° contrary to the gist.",
+    "changed": [
+     "example",
+     "gist"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Small Angle Approximation in Ray Optics",
+    "issues": [
+     "numeric: the difference between sin(5°) and tan(5°) is 0.38%, contradicting the 'less than 0.3%' claim."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Relative difference between sin and tan at 5° is about 0.38%, not below 0.3%.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 11,
+  "sample_flagged_cards": 5,
+  "full_check": true,
+  "flags": 61
+ },
+ "dupes": [
+  "Snell's Law and the Critical Angle Relation",
+  "Ray through the First Principal Focus",
+  "Linear Magnification (m) of a Lens",
+  "The Sign Convention for Lens Power",
+  "Equivalent Focal Length of Thin Lenses in Contact",
+  "Simple Microscope: Magnification at Infinity"
+ ],
+ "retagged": [],
+ "latex_dropped": 1,
+ "dropped_publish": [],
+ "vision": [
+  {
+   "title": "The Laws of Reflection: θᵢ = θᵣ",
+   "key": "kit/be3b06a98ed1a2da.webp",
+   "pass": false,
+   "why": "Diagram shows object and image formation instead of the laws of reflection ray angles.",
+   "round": 1
+  },
+  {
+   "title": "The Pole P of a Spherical Mirror",
+   "key": "kit/b77adfb1c12e16a3.webp",
+   "pass": false,
+   "why": "The concept of pole P in a spherical mirror should be graphically illustrated, not just text.",
+   "round": 1
+  },
+  {
+   "title": "Cartesian Sign Convention: The Origin and Positive X",
+   "key": "kit/a8a1601c19b89474.webp",
+   "pass": true,
+   "why": "Accurate text flow representing Cartesian sign convention, positive direction, and worked example check.",
+   "round": 1
+  },
+  {
+   "title": "Negative Distances in Cartesian Convention",
+   "key": "kit/b0c1bc599d9c2adb.webp",
+   "pass": true,
+   "why": "Accurately illustrates negative u, f, and R for a concave mirror with correct ray tracing.",
+   "round": 1
+  },
+  {
+   "title": "Principal Focus of a Concave Mirror",
+   "key": "kit/fccea524c4b49b75.webp",
+   "pass": false,
+   "why": "Concave mirror ray diagram is visual; a text box flow fails to show optics setup.",
+   "round": 1
+  },
+  {
+   "title": "Principal Focus of a Convex Mirror",
+   "key": "kit/d1eae5a35973c347.webp",
+   "pass": false,
+   "why": "The card is about parallel incident rays converging virtually at F, not object O ray tracing.",
+   "round": 1
+  },
+  {
+   "title": "Focal Length and Radius of Curvature",
+   "key": "kit/32faf8478f7cedf4.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly representing the card's title, formula, and check step.",
+   "round": 1
+  },
+  {
+   "title": "The Focal Plane",
+   "key": "kit/249dcbba37a55c81.webp",
+   "pass": false,
+   "why": "The optical concept of the focal plane should be drawn, not shown as text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Spherical Mirror Equation: 1/v + 1/u = 1/f",
+   "key": "kit/ba439bceef9c4402.webp",
+   "pass": true,
+   "why": "Accurate ray diagram for concave mirror matching spherical mirror equation and sign conventions.",
+   "round": 1
+  },
+  {
+   "title": "Ray through the Focus: The Path to Parallelism",
+   "key": "kit/f50d0df2932f1b2f.webp",
+   "pass": true,
+   "why": "Accurately illustrates a ray passing through F reflecting parallel to the principal axis for concave mirror.",
+   "round": 1
+  },
+  {
+   "title": "Ray through the Center of Curvature (Standard Ray 3)",
+   "key": "kit/060a2d9644eb8226.webp",
+   "pass": false,
+   "why": "Ray diagram should be visual, not generic text boxes with degree caret symbol.",
+   "round": 1
+  },
+  {
+   "title": "Linear magnification m: ratio of heights",
+   "key": "kit/d222981a36138a15.webp",
+   "pass": true,
+   "why": "Accurate concave mirror ray diagram showing real, inverted, magnified image formation matching magnification concepts.",
+   "round": 1
+  },
+  {
+   "title": "Sign of m: determining image nature",
+   "key": "kit/952912e32209c3c9.webp",
+   "pass": true,
+   "why": "Accurate ray diagram showing virtual, erect, magnified image for object between P and F.",
+   "round": 1
+  },
+  {
+   "title": "Snell's Law: Refraction Constant n₂₁",
+   "key": "kit/79fc5ae47229877d.webp",
+   "pass": false,
+   "why": "Diagram shows reflection from a plane mirror instead of refraction and Snell's law.",
+   "round": 1
+  },
+  {
+   "title": "Refraction Direction: Bending Toward or Away",
+   "key": "kit/e3063dd43cf3c87d.webp",
+   "pass": false,
+   "why": "Diagram incorrectly shows reflection from a mirror instead of refraction through media.",
+   "round": 1
+  },
+  {
+   "title": "Optical Density vs Mass Density",
+   "key": "kit/24670c57f835bf13.webp",
+   "pass": false,
+   "why": "The diagram lacks specific worked example values like turpentine and water densities.",
+   "round": 1
+  },
+  {
+   "title": "Lateral Shift in a Rectangular Glass Slab",
+   "key": "kit/0674f0879887a8a2.webp",
+   "pass": false,
+   "why": "Diagram shows plane mirror reflection, not refraction through a glass slab.",
+   "round": 1
+  },
+  {
+   "title": "Apparent Depth: Refraction from Denser to Rarer",
+   "key": "kit/3480d1c55fe27db2.webp",
+   "pass": false,
+   "why": "The diagram incorrectly depicts refraction using a mirror/reflection setup instead of a refracting boundary.",
+   "round": 1
+  },
+  {
+   "title": "Internal Reflection at a Denser-Rarer Interface",
+   "key": "kit/c5165a1f8de84e7f.webp",
+   "pass": false,
+   "why": "Diagram incorrectly shows plane mirror reflection instead of refraction and internal reflection at interface.",
+   "round": 1
+  },
+  {
+   "title": "Critical Angle (ic): The Boundary of Refraction",
+   "key": "kit/4d206f1d953b2806.webp",
+   "pass": false,
+   "why": "Diagram shows reflection from a mirror instead of critical angle refraction.",
+   "round": 1
+  },
+  {
+   "title": "Conditions for Total Internal Reflection (TIR)",
+   "key": "kit/c1e7e330e1b090ed.webp",
+   "pass": false,
+   "why": "Diagram shows mirror reflection instead of total internal reflection refraction boundary.",
+   "round": 1
+  },
+  {
+   "title": "Total Internal Reflection: 100% Energy Return",
+   "key": "kit/49ff8357dccaf670.webp",
+   "pass": false,
+   "why": "The diagram is incomplete and cuts off abruptly at 'In TIR'.",
+   "round": 1
+  },
+  {
+   "title": "High Efficiency of TIR vs. Conventional Mirrors",
+   "key": "kit/c4114cef12a2660a.webp",
+   "pass": false,
+   "why": "Text boxes cut off awkwardly and fail to complete the key points of the card.",
+   "round": 1
+  },
+  {
+   "title": "Mirage: Atmospheric Total Internal Reflection",
+   "key": "kit/48a5281c027e76f5.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly and a mirage requires a ray diagram showing refraction.",
+   "round": 1
+  },
+  {
+   "title": "Brilliance of Diamond: High n and Small ic",
+   "key": "kit/3050b291d4b1ced1.webp",
+   "pass": false,
+   "why": "Physics diagrams should illustrate optics like TIR and critical angles, not text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Ray deviation by 90° or 180° using TIR Prisms",
+   "key": "kit/9fdf80208127011a.webp",
+   "pass": false,
+   "why": "Ray path for 90 degree TIR deviation inside the prism is geometrically incorrect.",
+   "round": 1
+  },
+  {
+   "title": "Inverting images using Total Internal Reflection",
+   "key": "kit/95c742f2c0c60e4b.webp",
+   "pass": false,
+   "why": "Shows standard deviation through prism instead of total internal reflection image inversion setup.",
+   "round": 1
+  },
+  {
+   "title": "Anatomy of an Optical Fiber: Core and Cladding",
+   "key": "kit/c29dbcfa4d40228e.webp",
+   "pass": false,
+   "why": "Optical fiber anatomy is visual; text-flow is not appropriate, and notation has missing subscripts.",
+   "round": 1
+  },
+  {
+   "title": "Signal transmission via repeated TIR",
+   "key": "kit/b8434332ba28330f.webp",
+   "pass": true,
+   "why": "Accurate text-box flow representing signal transmission principles, power loss formula, and mW check.",
+   "round": 1
+  },
+  {
+   "title": "The Optical Pipe: Flexibility in Transmission",
+   "key": "kit/c820e274f3c82004.webp",
+   "pass": true,
+   "why": "Clean text-flow representing optical pipe concept and condition.",
+   "round": 1
+  },
+  {
+   "title": "Medical Endoscopy and Optical Fibers",
+   "key": "kit/f8fee7cdef1418b7.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly summarizing endoscopy concept and worked example check.",
+   "round": 1
+  },
+  {
+   "title": "Spherical surface refraction: n₂/v - n₁/u = (n₂ - n₁)/R",
+   "key": "kit/cfa030386d08ad1f.webp",
+   "pass": false,
+   "why": "The diagram shows reflection (shaded back surface) instead of refraction through a spherical interface.",
+   "round": 1
+  },
+  {
+   "title": "Normal at spherical interface: Passes through C",
+   "key": "kit/94e583f6f4a7e6a6.webp",
+   "pass": false,
+   "why": "Optics card requires an optical ray diagram showing the sphere and normal passing through C.",
+   "round": 1
+  },
+  {
+   "title": "Virtual object: Image of surface 1 acts as object for 2",
+   "key": "kit/b944704ff2c2b14a.webp",
+   "pass": false,
+   "why": "Optics requires a ray diagram showing two refracting surfaces, object O, and intermediate image I1.",
+   "round": 1
+  },
+  {
+   "title": "Lens Maker's Formula: 1/f = (n₂/n₁ - 1)(1/R₁ - 1/R₂)",
+   "key": "kit/eec2df2511d83c13.webp",
+   "pass": false,
+   "why": "The diagram cuts off the formula abruptly at the end of the top box.",
+   "round": 1
+  },
+  {
+   "title": "Focal length sign: +ve for convex, -ve for concave",
+   "key": "kit/6ea7d08493440ec6.webp",
+   "pass": true,
+   "why": "Accurately illustrates negative focal length of a concave diverging lens with correct ray optics.",
+   "round": 1
+  },
+  {
+   "title": "Thin lens formula: 1/v - 1/u = 1/f",
+   "key": "kit/a26315ddb13907d3.webp",
+   "pass": false,
+   "why": "Redundant repeating text boxes with incomplete sentence at the bottom.",
+   "round": 1
+  },
+  {
+   "title": "Equidistant foci: F and F' in thin lenses",
+   "key": "kit/abd037cc2e779dfe.webp",
+   "pass": false,
+   "why": "Physics diagrams should visually represent optical rays and focal lengths, not just text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Lens ray 1: Parallel ray passes through focus",
+   "key": "kit/eb57d2a8e976b840.webp",
+   "pass": false,
+   "why": "Ray tracing is visual; a text box flow is incorrect and text is cut off.",
+   "round": 1
+  },
+  {
+   "title": "The Undeviated Ray through the Optical Centre",
+   "key": "kit/36836a0bdffe5643.webp",
+   "pass": false,
+   "why": "The text cuts off mid-sentence ('The Undeviated Ray through') and the concept is visual.",
+   "round": 1
+  },
+  {
+   "title": "Real Image Formation by Lenses",
+   "key": "kit/ffab57735adf894b.webp",
+   "pass": false,
+   "why": "Ray diagram for lens formation is visual and should be drawn, not a text-box flow.",
+   "round": 1
+  },
+  {
+   "title": "Virtual Image Formation by Lenses",
+   "key": "kit/066319e1d4691fe1.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly summarizing virtual image lens formula and checks.",
+   "round": 1
+  },
+  {
+   "title": "Power of a Lens (P) and Dioptre",
+   "key": "kit/3ccaa2daca9cdcd8.webp",
+   "pass": false,
+   "why": "Optical ray diagram or formula is much better suited than a minimal text box flow.",
+   "round": 1
+  },
+  {
+   "title": "Combination of Thin Lenses in Contact",
+   "key": "kit/9ef35d51afb871a5.webp",
+   "pass": true,
+   "why": "Clear text-box flow displaying lens combination title and numerical check correctly.",
+   "round": 1
+  },
+  {
+   "title": "Total Magnification in Lens Combinations",
+   "key": "kit/f9c352aad1c973e3.webp",
+   "pass": false,
+   "why": "The text inside the first box is truncated: 'Total Magnification in Lens'.",
+   "round": 1
+  },
+  {
+   "title": "Convex Lens: Object Between Focus and Optical Centre",
+   "key": "kit/166040d91062aa5d.webp",
+   "pass": false,
+   "why": "Ray diagram required for optics card instead of generic flowchart.",
+   "round": 1
+  },
+  {
+   "title": "Convex Lens: Object Between F and 2F",
+   "key": "kit/b17478c4d56204d3.webp",
+   "pass": true,
+   "why": "Clean text flow correctly summarizes lens setup, formula, motion, and image check.",
+   "round": 1
+  },
+  {
+   "title": "Convex Lens: Object at 2F",
+   "key": "kit/c6540353afd41895.webp",
+   "pass": true,
+   "why": "Valid text-box flow cleanly presenting the card's exact formula and check steps.",
+   "round": 1
+  },
+  {
+   "title": "Concave Lens Image Properties",
+   "key": "kit/9fe65503cdab1090.webp",
+   "pass": true,
+   "why": "Accurate ray diagram for concave lens showing virtual, erect, and diminished image.",
+   "round": 1
+  },
+  {
+   "title": "Lateral vs. Angular Magnification",
+   "key": "kit/7ca423941bf3927c.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly outlining definitions and checks for lateral vs. angular magnification.",
+   "round": 1
+  },
+  {
+   "title": "Small Angle Approximation in Ray Optics",
+   "key": "kit/ab0b6efe3f1b1b5f.webp",
+   "pass": false,
+   "why": "Diagram shows prism refraction instead of spherical mirrors, lenses, or general paraxial rays.",
+   "round": 1
+  },
+  {
+   "title": "Minimum deviation (Dₘ): i = e and r₁ = r₂",
+   "key": "kit/5d000428c80bdb71.webp",
+   "pass": false,
+   "why": "Optical ray diagram for prism minimum deviation required instead of text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Simple Microscope: Single Convex Lens Magnifier",
+   "key": "kit/b5364f83fc4958d0.webp",
+   "pass": true,
+   "why": "Valid text-flow diagram correctly presenting the topic, formula, and numerical check.",
+   "round": 1
+  },
+  {
+   "title": "The Near Point (D) for Comfortable Viewing",
+   "key": "kit/5fa043b945a53e04.webp",
+   "pass": true,
+   "why": "The text-box flow cleanly summarizes the near point concept, standard value, and check correctly.",
+   "round": 1
+  },
+  {
+   "title": "Magnification at Near Point: m = 1 + D/f",
+   "key": "kit/80801bf17a626312.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly presenting the card topic, formula, and check.",
+   "round": 1
+  },
+  {
+   "title": "Magnification for Relaxed Eye: m = D/f",
+   "key": "kit/21552924f73509bd.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly presenting the formula and numerical check for relaxed eye magnification.",
+   "round": 1
+  },
+  {
+   "title": "Compound Microscope: Objective and Eyepiece",
+   "key": "kit/b23b4a788838cc81.webp",
+   "pass": false,
+   "why": "Optical diagrams should show ray diagrams rather than generic text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Compound Microscope: Final Image Inversion",
+   "key": "kit/9003644ae66cc2e9.webp",
+   "pass": false,
+   "why": "The text in the lower box is cut off and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Telescope: Angular Magnification of Distant Objects",
+   "key": "kit/246141f0bdd6fa4d.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists the telescope concept, formula, and worked example check.",
+   "round": 1
+  },
+  {
+   "title": "Refracting Telescope: Objective Design",
+   "key": "kit/33bbdd241283ea02.webp",
+   "pass": true,
+   "why": "Clean text-box flow accurately outlines key concepts of the refracting telescope objective design.",
+   "round": 1
+  },
+  {
+   "title": "Telescope Magnifying Power: m = fₒ / fₑ",
+   "key": "kit/a27754b29662d435.webp",
+   "pass": true,
+   "why": "Valid flowchart clearly presenting telescope magnifying power and conditions for infinity.",
+   "round": 1
+  },
+  {
+   "title": "Telescope Tube Length: L = fₒ + fₑ",
+   "key": "kit/8ccf7191a5728d40.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists key quantities and check from the example.",
+   "round": 1
+  },
+  {
+   "title": "Reflecting Telescope: The Cassegrain Design",
+   "key": "kit/a3d264cf3f4fdbb0.webp",
+   "pass": false,
+   "why": "The diagram should illustrate the Cassegrain reflector optical layout instead of generic text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Advantages of Mirrors: No Chromatic Aberration",
+   "key": "kit/f1b3b8c8b2c0da13.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly representing the advantage of mirrors avoiding chromatic aberration.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 65,
+  "template_planned": 51,
+  "first_pass_ok": 7,
+  "rate": 0.137,
+  "photo_planned": 5,
+  "concept_planned": 9
+ },
+ "photos": [
+  [
+   "Mirage: Atmospheric Total Internal Reflection",
+   "A_Highway_Mirage_(5994891327).jpg"
+  ],
+  [
+   "Brilliance of Diamond: High n and Small ic",
+   "Asscher_cut_diamond_7.png"
+  ],
+  [
+   "The Optical Pipe: Flexibility in Transmission",
+   "Fibreoptic.jpg"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 55,
+ "import": {
+  "checked": 65,
+  "imported": 64,
+  "added": 64,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-phy12-roaoi-v3-031",
+    "reasons": [
+     "no PYQ counts or statistics"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy12-roaoi-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "The Laws of Reflection: θᵢ = θᵣ",
+   "gist": "The angle of incidence equals the angle of reflection, and the incident ray, reflected ray, and normal all lie in a single plane.",
+   "core": "Reflection occurs at the boundary where light strikes a surface. The law of reflection states that θᵣ = θᵢ, where angles are measured between the rays and the normal to the surface at the point of incidence. Crucially, the incident ray, the reflected ray, and the normal are coplanar. These laws are universal; they apply to every point on any reflecting surface, whether it is a flat plane or a curved spherical mirror. For curved mirrors, the normal is simply the radius of the sphere passing through the point of incidence. This geometric symmetry is the basis for all image formation in mirrors. The law holds regardless of the light's wavelength.",
+   "formula": "\\theta_i = \\theta_r",
+   "example": "A light ray strikes a plane mirror at an angle of 30° with the mirror surface. The angle of incidence is θᵢ = 90° - 30° = 60°. By the law of reflection, θᵣ = 60°. The total angle between incident and reflected rays is 120°.\nCheck: The sum of angles 60 + 60 = 120 degrees confirms the total deviation from the normal.",
+   "shortcut": "Always measure angles from the Normal, not the surface. If a ray is incident normally (θ₁ = 0°), it retraces its path.",
+   "insight": "Reflection is like a perfectly elastic collision of a ball with a wall, where the component of velocity parallel to the wall remains unchanged.",
+   "trap": "Mistaking the angle with the mirror surface for the angle of incidence; always draw the normal first.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/b0372d3283cd18cc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Laws of Reflection: θᵢ = θᵣ",
+      "θᵢ = θᵣ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "The Pole P of a Spherical Mirror",
+   "gist": "The pole is the geometric center of the reflecting surface of a spherical mirror, acting as the origin for all distance measurements.",
+   "core": "A spherical mirror is a small part of a hollow sphere. The center of this curved reflecting surface is defined as the pole P. It lies on the surface of the mirror itself. In the Cartesian sign convention, the pole serves as the origin (0,0). All horizontal distances (object distance u, image distance v, and focal length f) are measured starting from the pole along the principal axis. For a concave mirror, the surface curves inward toward the center, while for a convex mirror, it bulges outward. The laws of reflection apply at the pole just as they do at any other point on the mirror, with the principal axis acting as the normal. This definition holds only for mirrors with a well-defined geometric center.",
+   "example": "In a concave mirror experiment, a screen is moved until a sharp image is formed. If the distance from the mirror's center to the screen is 20 cm, the image distance v is recorded as -20 cm (using sign convention), with the measurement starting exactly from the pole P.\nCheck: Distance is a length unit (cm).",
+   "shortcut": "Treat the pole P as the 'zero mark' on a ruler when measuring u, v, or R.",
+   "insight": "Think of the pole as the 'nose' of the mirror. It is the point where the principal axis pierces the mirror surface.",
+   "trap": "Measuring distances from the center of curvature C instead of the pole P.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/b77adfb1c12e16a3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Pole P of a Spherical Mirror",
+      "Check: Distance is a length unit (cm)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Cartesian Sign Convention: The Origin and Positive X",
+   "gist": "In spherical optics, the pole (mirror) or optical centre (lens) is the origin. Direction of incident light is always positive.",
+   "core": "To maintain consistency in formulae, we use the Cartesian sign convention. The pole of a mirror or optical centre of a lens is treated as the origin (0,0). The principal axis serves as the x-axis. Light is traditionally incident from left to right, making the rightward direction from the pole positive. Any distance measured along the direction of incident light is positive. This convention ensures that a single mirror or lens formula can work for all object positions and image types. It is standard to place the object to the left of the optical element.",
+   "formula": "x > 0 \\text{ (along incident light)}",
+   "example": "An object is placed 20 cm to the left of a mirror. Light travels from the object toward the mirror (rightward). Since we measure from the pole to the object by moving left (against incident light), the object distance u = -20 cm. Check: u is negative for real objects.",
+   "shortcut": "Always measure from the Pole. If you move with the light rays, it is plus; if you move against the rays to reach the point, it is minus.",
+   "insight": "Think of the pole as the center of a graph paper. Light always flows toward the positive x-direction, so anything 'downstream' is positive.",
+   "trap": "Measuring distances from the object instead of the pole. All measurements must originate from the mirror surface.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/a8a1601c19b89474.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Cartesian Sign Convention",
+      "x > 0 (along incident light)",
+      "Check: u is negative for real objects"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Negative Distances in Cartesian Convention",
+   "gist": "Distances measured in the direction opposite to incident light are taken as negative. This usually includes real objects.",
+   "core": "When measuring a position, if you must move from the pole (or optical centre) in a direction opposite to the path of incident light, that distance is negative. Since objects are traditionally placed to the left and light travels to the right, the object distance u is almost always negative for real objects. Similarly, for a concave mirror, the center of curvature and focus lie to the left, making R and f negative. This systematic approach allows algebraic substitution into the mirror and lens equations to correctly predict image characteristics.",
+   "formula": "u < 0 \\text{ (for real objects)}",
+   "example": "A concave mirror has a radius of 30 cm. Since the center of curvature is on the reflecting side (left), we move against the incident light to reach it. Thus, R = -30 cm and f = R/2 = -15 cm. Check: f is negative for concave mirrors.",
+   "shortcut": "Real side (where light comes from) is negative for distances; virtual side (behind the mirror) is positive.",
+   "insight": "The 'negative' sign doesn't mean the distance is less than zero; it indicates the vector direction relative to the light's travel.",
+   "trap": "Entering f = +R/2 for a concave mirror, giving a wrong sign for f in 1/v + 1/u = 1/f.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/b0c1bc599d9c2adb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "optics",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "optics",
+     "element": "concave_mirror",
+     "u": 1.5,
+     "h": 1,
+     "caption": "Negative u and f for a concave mirror"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Principal Focus of a Concave Mirror",
+   "gist": "Parallel paraxial rays incident on a concave mirror converge at a single point F on the principal axis called the focus.",
+   "core": "A concave mirror is a converging mirror. When rays parallel to the principal axis strike the mirror, they reflect according to the law of reflection (i = r). For paraxial rays (those close to the axis), these reflected rays actually intersect at a point F. This point is the real principal focus. It lies halfway between the pole and the center of curvature for mirrors with a large radius of curvature. Because the rays physically meet there, the focus of a concave mirror is real and can be caught on a screen.",
+   "formula": "f = \\frac{R}{2} \\text{ (for paraxial rays, Cartesian sign convention)}",
+   "example": "A concave mirror has a radius of curvature R = -20 cm. According to the paraxial approximation, its focal length f = R/2 = -10 cm. The negative sign follows the Cartesian convention, meaning the focus lies 10 cm in front of the mirror. Check: Unit is cm and f is negative.",
+   "shortcut": "Concave mirrors 'collect' light. Parallel rays always pass through F after reflection.",
+   "insight": "If you place a tiny light bulb at F, the mirror will produce a perfectly parallel beam of light, like a searchlight.",
+   "trap": "Assuming all rays meet at F. Only paraxial rays (small angles) meet at a sharp point; others cause 'spherical aberration'.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/fccea524c4b49b75.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Principal Focus of a Concave Mirror",
+      "Check: Unit is cm and f is negative"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Principal Focus of a Convex Mirror",
+   "gist": "Parallel paraxial rays incident on a convex mirror appear to diverge from a point F behind the mirror, known as the virtual focus.",
+   "core": "A convex mirror is a diverging mirror. When a beam of rays parallel to the principal axis hits the surface, the rays spread out upon reflection. If these reflected rays are extended backwards, they appear to originate from a specific point F on the principal axis behind the mirror. This point is the virtual principal focus. Since the light rays do not actually pass through this point, the focus cannot be projected onto a screen. For paraxial rays, the distance PF is approximately half the radius of curvature.",
+   "formula": "f = R/2 > 0",
+   "example": "A convex mirror has a radius of 40 cm. Its focal length is f = R/2 = +20 cm. The positive sign indicates the focus is behind the mirror, in the direction of the incident light. Check: f is always positive for convex mirrors.",
+   "shortcut": "Convex mirrors 'scatter' light. The rays seem to come from a 'ghost' point F behind the mirror.",
+   "insight": "The driver's side mirror is convex to give a wider field of view by diverging light from a large area into the eye.",
+   "trap": "Treating the focus of a convex mirror as real. You cannot catch the 'diverged' light on a screen at the focus.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/5478c7bff7474dc8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Principal Focus of a Convex Mirror",
+      "f = R/2 > 0",
+      "For paraxial rays"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Focal Length and Radius of Curvature",
+   "gist": "The focal length f is the distance from pole to focus. For spherical mirrors, f is exactly half the radius of curvature R.",
+   "core": "The focal length f is defined as the distance PF. By considering a ray parallel to the axis and using the geometry of the triangle formed by the ray, the normal (radius), and the axis, we find that the angle of incidence equals the angle of reflection. For small angles (paraxial rays), the tangent of the angle can be approximated by the angle itself. This geometry proves that the focus F lies exactly midway between the pole P and the center of curvature C. This relation f = R/2 is a property of the mirror's geometry.",
+   "formula": "f = R/2",
+   "example": "An object is placed 10 cm from a mirror with R = 30 cm. First, f = 30/2 = 15 cm. If the mirror is concave, f = -15 cm. If convex, f = +15 cm. Then use 1/v + 1/u = 1/f. Check: f has the same units as R.",
+   "shortcut": "Always halve the radius to find the focal length before starting any mirror equation problem.",
+   "insight": "This relation assumes the mirror is a small 'slice' of a sphere. If the mirror is too wide, the rays don't meet at a single point.",
+   "trap": "Using f = R/2 for lenses. This relation is only for mirrors; lens focal length depends on the refractive index and two radii.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/32faf8478f7cedf4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Focal Length and Radius of Curvature",
+      "f = R/2",
+      "Check: f has the same units as R"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "The Focal Plane",
+   "gist": "Parallel rays incident at an angle to the principal axis converge to (or diverge from) a point on the focal plane.",
+   "core": "If a bundle of parallel rays is not parallel to the principal axis but makes a small angle with it, they will not converge at the principal focus F. Instead, they converge at a point in a plane that passes through F and is perpendicular to the principal axis. This is called the focal plane. Every point on the focal plane corresponds to a specific direction of incident parallel rays. This concept is vital for understanding image formation of distant objects that are not centered on the axis, such as stars in a telescope.",
+   "example": "Parallel rays from a distant star strike a concave mirror of f = 50 cm at an angle of 1 degree to the axis. They will focus at a point 50 cm from the pole, but slightly off the principal axis, on the focal plane. Check: Distance from pole = f.",
+   "shortcut": "Parallel rays = Focus. If they are tilted, the focus just moves up or down on the focal plane.",
+   "insight": "Think of the focal plane as a 'collection screen' for all parallel beams, regardless of their tilt.",
+   "trap": "Thinking that non-parallel rays always meet at F. They only meet at F if they are parallel to the principal axis.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/249dcbba37a55c81.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Focal Plane",
+      "such as stars in a telescope",
+      "Check: Distance from pole = f"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Spherical Mirror Equation: 1/v + 1/u = 1/f",
+   "gist": "Relates object distance u, image distance v, and focal length f using the Cartesian sign convention.",
+   "core": "For spherical mirrors, the pole is the origin. The mirror equation connects u, v, and f, where f = R/2 for paraxial rays. By the Cartesian sign convention, distances in the direction of incident light are positive, while those opposite are negative. For a concave mirror, f is negative; for a convex mirror, f is positive. Linear magnification m = -v/u describes the image height relative to the object height. This formula assumes paraxial rays, which strike the mirror close to the principal axis and make small angles with it. It applies to both real and virtual images across all spherical mirrors. Large aperture mirrors suffer from spherical aberration where non-paraxial rays do not meet at a single focus.",
+   "formula": "\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}",
+   "example": "A 2 cm tall object is 10 cm from a concave mirror (f = -7.5 cm). Using 1/v + 1/(-10) = 1/(-7.5), 1/v = -1/7.5 + 1/10 = -1/30, so v = -30 cm (real image). Magnification m = -v/u = -(-30)/(-10) = -3, so h' = -6 cm (inverted).\nCheck: Magnification m = -30/-10 = -3; -3 * 2 cm = -6 cm, consistent with the calculated height.",
+   "shortcut": "Always solve for the unknown first: v = uf/(u-f). This prevents reciprocal addition errors common in multi-step calculations.",
+   "insight": "The equation represents a point-to-point correspondence; every ray from an object point that reflects off the mirror is directed toward (or appears to come from) the image point.",
+   "trap": "Using distances as absolute magnitudes. You must plug in u = -10, not 10, if the object is in front of the mirror.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/ba439bceef9c4402.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "optics",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "optics",
+     "element": "concave_mirror",
+     "u": 1.333,
+     "h": 1,
+     "caption": "Concave mirror: Real, magnified, and inverted image."
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Ray through the Focus: The Path to Parallelism",
+   "gist": "A ray passing through (or aimed at) the principal focus emerges parallel to the principal axis after reflection.",
+   "core": "This principle is a direct consequence of the principle of reversibility of light and the law of reflection at spherical surfaces. For a concave mirror, a ray that passes through the focus F hits the reflecting surface and reflects such that it travels parallel to the principal axis. For a convex mirror, a ray that is directed toward the virtual focus F behind the mirror reflects and travels parallel to the principal axis. In both cases, the incident ray, the normal (radius), and the reflected ray satisfy the equality of incident and reflection angles. This standard ray is one of the two needed to graphically locate an image. It holds strictly for paraxial rays where the mirror's aperture is small compared to its radius.",
+   "formula": "\\theta_i = \\theta_r",
+   "example": "An object is placed at u = -15 cm from a concave mirror with R = 20 cm (so f = -10 cm). A ray from the object top passes through F. At the mirror, it reflects. By the mirror formula, 1/v = 1/-10 - 1/-15 = -1/30, so v = -30 cm. The reflected ray is found to be parallel to the axis if the incident ray originated from F. Check: Rays from F always emerge parallel.",
+   "shortcut": "Ray through F → Parallel to axis; Ray parallel to axis → through F. They are reciprocal paths.",
+   "insight": "Think of the focus as the 'point of infinity's partner'. Since parallel rays (from infinity) meet at the focus, rays from the focus must 'meet' at infinity.",
+   "trap": "Drawing the ray through the center of curvature (C) and making it parallel; only rays through F become parallel.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/f50d0df2932f1b2f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "optics",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "optics",
+     "element": "concave_mirror",
+     "u": 1.5,
+     "h": 1,
+     "caption": "Ray through F reflecting parallel to the principal axis"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Ray through the Center of Curvature (Standard Ray 3)",
+   "gist": "A ray passing through the Center of Curvature (C) strikes the mirror normally and reflects back along its original path.",
+   "core": "In spherical mirrors, any line passing through the center of curvature (C) is a radius. According to the geometry of a circle, the radius is always perpendicular to the tangent at the point where it meets the surface. Thus, a ray incident along the direction of C strikes the mirror at an angle of incidence i = 0°. By the law of reflection, the angle of reflection must also be r = 0°. This causes the light to retrace its path exactly. This 'normal incidence' rule applies to both concave mirrors (where the ray physically passes through C) and convex mirrors (where the ray is directed toward the virtual C).",
+   "formula": "i = r = 0^{\\circ}",
+   "example": "A ray directed toward the virtual center of curvature C of a convex mirror (R = 20 cm) strikes the surface along a radius, meeting it at normal incidence (i = 0°). It therefore reflects back along its own path, reversed by 180°.\nCheck: Rays passing through the center of curvature are perpendicular to the surface, so the angle of incidence is 0.",
+   "shortcut": "For any ray passing through C, the mirror behaves like a plane mirror at that specific point, reflecting the light directly back.",
+   "insight": "Think of it like a ball hitting a wall head-on; it bounces straight back. C is the only point from which all points on the mirror look 'flat' and perpendicular.",
+   "trap": "Confusing the Center of Curvature (C) with the Focus (F). Rays through F reflect parallel, but rays through C reflect back on themselves.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/060a2d9644eb8226.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Ray through the Center of Curvature",
+      "i = r = 0^°"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Linear magnification m: ratio of heights",
+   "gist": "Magnification m is the ratio of image height to object height, relating strictly to the object and image distances as m = -v/u.",
+   "core": "In spherical mirrors, the size of the image relative to the object is defined as linear magnification m. It represents the ratio of the image height h' to the object height h. Using the similarity of triangles formed by the rays incident at the pole, we derive that m is also equal to the negative ratio of the image distance v to the object distance u. This geometric property holds because the angle of incidence equals the angle of reflection at the pole. The heights are measured perpendicular to the principal axis. The formula applies to both concave and convex mirrors under paraxial ray approximations. It fails for marginal rays where spherical aberration occurs.",
+   "formula": "m = \\frac{h'}{h} = -\\frac{v}{u}",
+   "example": "An object of height 2 cm is placed 10 cm in front of a concave mirror. If the real image is formed 30 cm from the mirror, u = -10 cm and v = -30 cm. Then m = -(-30)/(-10) = -3. The image height h' = m × h = -3 × 2 = -6 cm. Check: h' is negative, indicating an inverted image.",
+   "shortcut": "If you know f and u, use m = f/(f-u). This saves the step of calculating v first from the mirror formula.",
+   "insight": "Magnification is a scaling factor. If |m| > 1, the image is enlarged; if |m| < 1, it is diminished; if |m| = 1, it is the same size as the object.",
+   "trap": "Forgetting the negative sign in m = -v/u. Unlike lenses, mirrors have a negative sign in the magnification-distance relation.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/d222981a36138a15.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "optics",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "optics",
+     "element": "concave_mirror",
+     "u": 1.33,
+     "h": 1,
+     "caption": "Real, inverted, and magnified image (u between C and F)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s01",
+   "title": "Sign of m: determining image nature",
+   "gist": "Magnification m is the ratio of image height to object height and equals -v/u under the sign convention, valid for paraxial rays.",
+   "core": "The Cartesian sign convention dictates that heights measured upwards from the principal axis are positive, and downwards are negative. Since a real image formed by a single mirror is always inverted relative to the object, h' and h have opposite signs, making m negative. Conversely, virtual images are always erect, meaning h' and h have the same sign, resulting in a positive m. For a concave mirror, m can be positive (object between P and F) or negative (object beyond F). For a convex mirror, the image is always virtual and diminished, so m is always positive and less than one. This rule is a fundamental diagnostic tool in JEE optics problems.",
+   "formula": "m < 0 \\text{ (Real)}, m > 0 \\text{ (Virtual)}",
+   "example": "A mirror produces a magnification of m = +0.5 for an object at u = -20 cm. Since m is positive, the image is virtual and erect. Using m = -v/u, +0.5 = -v/(-20), so v = +10 cm. The positive v confirms the image is behind the mirror. Check: v and u have opposite signs for virtual images in mirrors.",
+   "shortcut": "Real Inverted (RI) → Negative m; Virtual Erect (VE) → Positive m. Remember the mnemonic 'R-I-N' (Real-Inverted-Negative).",
+   "insight": "The sign of m tells you the 'nature' (real/virtual) and 'orientation' (erect/inverted), while the magnitude |m| tells you the 'size' (enlarged/diminished).",
+   "trap": "Dropping the minus in m = -v/u, or substituting unsigned distances, which flips the sign of m and misclassifies the image orientation.",
+   "ncert": "NCERT Physics XII, 9.2 Reflection of Light by Spherical Mirrors",
+   "figure": {
+    "key": "kit/952912e32209c3c9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "optics",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "optics",
+     "element": "concave_mirror",
+     "u": 0.5,
+     "h": 1,
+     "caption": "Virtual, erect, and magnified image (u < f)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s02",
+   "title": "Snell's Law: Refraction Constant n₂₁",
+   "gist": "For a pair of media, the ratio of sin i to sin r is a constant called the refractive index n₂₁ of medium 2 relative to medium 1.",
+   "core": "Refraction occurs when light enters a new transparent medium at an oblique angle. Snell's law states that the incident ray, refracted ray, and the normal at the interface all lie in one plane. The key property is that sin i / sin r = n₂₁, where n₂₁ is a characteristic of the media pair and the light's wavelength. This value represents how much the light slows down or speeds up in the second medium. Importantly, n₂₁ remains constant regardless of the angle of incidence. The law holds only for isotropic media where light speed is the same in all directions.",
+   "formula": "n_{21} = \\frac{\\sin i}{\\sin r}",
+   "example": "A ray of light enters a glass slab from air at an incident angle of 45°. If the refractive index of glass is 1.5, then sin r = sin 45° / 1.5 = 0.707 / 1.5 ≈ 0.471. Thus, r = arcsin(0.471) ≈ 28.1°. Check: n = 0.707 / 0.471 = 1.5.",
+   "shortcut": "Remember n₁ sin i = n₂ sin r. This product is constant across any number of parallel boundaries.",
+   "insight": "Refraction is the light's way of minimizing travel time between two points in different media, as it moves at different speeds in each.",
+   "trap": "Judging real versus virtual from the size of m instead of its sign; a concave mirror can give a virtual enlarged image with m > +1.",
+   "ncert": "NCERT Physics XII, 9.3 Refraction",
+   "figure": {
+    "key": "kit/61518012502aca59.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Snell's Law: Refraction Constant n₂₁",
+      "n₂₁ = (sin i)/(sin r)",
+      "Check: n = 0.707 / 0.471 = 1.5"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s02",
+   "title": "Refraction Direction: Bending Toward or Away",
+   "gist": "Light bends toward the normal in denser media (n₂ > n₁) and away from the normal in rarer media (n₂ < n₁).",
+   "core": "The relative refractive index n₂₁ determines the direction of bending. When n₂₁ > 1, the second medium is optically denser than the first, and r < i, causing the ray to bend toward the normal. Conversely, if light travels from a denser to a rarer medium (n₂₁ < 1), then r > i, and the ray bends away from the normal. Optical density relates to the speed of light: higher refractive index means lower speed. This principle is fundamental to how lenses focus light. The bending is zero for normal incidence, where i = 0 and r = 0.",
+   "formula": "n_{21} = \\frac{n_2}{n_1}",
+   "example": "Light goes from glass (n=1.5) to water (n=1.33). Since 1.33 < 1.5, it is going to a rarer medium. If i = 30°, then sin r = (1.5/1.33) × sin 30° = 1.127 × 0.5 = 0.5635. Thus r ≈ 34.3°, which is > 30°. Check: r > i as expected for rarer medium.",
+   "shortcut": "Denser to Rarer: Away from normal (DRA). Rarer to Denser: Towards normal (RDT).",
+   "insight": "Imagine a lawnmower crossing from pavement to grass at an angle; one wheel slows down first, pivoting the mower toward the normal.",
+   "trap": "Assuming light always bends; it doesn't bend if it hits the surface at exactly 90 degrees (normal incidence).",
+   "ncert": "NCERT Physics XII, 9.3 Refraction",
+   "figure": {
+    "key": "kit/14821de1daf6d504.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Refraction Direction",
+      "n₂₁ = n₂/n₁",
+      "The bending is zero for normal incidence"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s02",
+   "title": "Optical Density vs Mass Density",
+   "gist": "Optical density measures how much a medium slows light; it is not the same as mass per unit volume.",
+   "core": "Optical density is a measure of the refractive index of a medium, specifically how light speed is reduced within it. Mass density is simply mass divided by volume. These two are often correlated but can be fundamentally different. A medium with a higher refractive index is 'optically denser' even if its mass density is lower. For instance, turpentine has a higher refractive index than water but floats on it because its mass density is lower. This distinction is vital in wave optics and ray optics calculations. Always use refractive index, not mass density, to predict light behavior.",
+   "example": "Water has a mass density of 1000 kg/m³ and n = 1.33. Turpentine has a mass density of 870 kg/m³ and n = 1.47. In a mixture, turpentine floats on water, but light traveling from water into turpentine will bend towards the normal. Check: n(turp) > n(water) despite lower mass density.",
+   "shortcut": "Denser in optics means higher n, not necessarily higher kg/m³.",
+   "insight": "Mass density relates to gravitational pull and inertia of atoms, while optical density relates to how atoms' electrons interact with light waves.",
+   "trap": "Confusing 'denser' in a physics problem to mean 'heavier' or 'sinks' instead of 'higher refractive index'.",
+   "ncert": "NCERT Physics XII, 9.3 Refraction",
+   "figure": {
+    "key": "kit/24670c57f835bf13.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Optical Density vs Mass Density",
+      "Always use refractive index"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s02",
+   "title": "Lateral Shift in a Rectangular Glass Slab",
+   "gist": "An emergent ray from a parallel-sided slab is parallel to the incident ray but shifted sideways.",
+   "core": "When light passes through a rectangular glass slab, it undergoes refraction twice: at the air-glass and glass-air interfaces. Since the interfaces are parallel, the bending at the first surface is exactly reversed at the second. The angle of emergence equals the angle of incidence (e = i), so there is no net angular deviation. However, because the ray traveled at a different angle inside the slab, it emerges along a path displaced from the original incident line. This perpendicular distance is the lateral shift. The shift increases with slab thickness, incidence angle, and refractive index.",
+   "formula": "d = t \\frac{\\sin(i-r)}{\\cos r}",
+   "example": "A 5 cm thick slab (n=1.5) has a ray incident at 45°. Inside, r = 28.1° (from sin45°/1.5). Lateral shift d = 5 × sin(16.9°)/cos(28.1°) = 5 × 0.2906/0.8821 ≈ 1.65 cm. Check: d < t, as expected.",
+   "shortcut": "Emergent ray || Incident ray for parallel slabs. No deviation, only lateral displacement.",
+   "insight": "The slab acts like a 'lane changer' for light; it doesn't change the direction of the journey, just moves it to a parallel lane.",
+   "trap": "Thinking the emergent ray is deviated by an angle. Deviation is zero only if faces are parallel.",
+   "ncert": "NCERT Physics XII, 9.3 Refraction",
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s02",
+   "title": "Apparent Depth: Refraction from Denser to Rarer",
+   "gist": "Objects in a denser medium appear closer than they are when viewed from a rarer medium.",
+   "core": "When viewing an object submerged in water or glass from air, rays from the object bend away from the normal upon exiting the denser medium. To a near-normal observer, these rays appear to diverge from a point higher than the actual position. This creates a virtual image. The ratio of real depth (h) to apparent depth (h') equals the refractive index of the denser medium (n) relative to the rarer medium. This effect is why swimming pools look shallower than they are and why a spoon in water appears bent. The formula assumes small angles of incidence (near-normal viewing).",
+   "formula": "n = \\frac{\\text{Real Depth}}{\\text{Apparent Depth}}",
+   "example": "A needle lies at the bottom of a tank filled with water (n = 1.33) to a depth of 12.5 cm. Apparent depth h' = 12.5/1.33 ≈ 9.4 cm, so it appears raised by about 3.1 cm.\nCheck: 9.4 cm * 1.33 = 12.502 cm, which matches the real depth within rounding error.",
+   "shortcut": "Apparent depth h' = h / n. The 'shift' or how much it's raised is h(1 - 1/n).",
+   "insight": "Your brain assumes light travels in straight lines; since the ray bent away from the normal at the surface, the source 'must' be higher up.",
+   "trap": "Using n as apparent/real. For n > 1, the apparent depth must be smaller than the real depth.",
+   "ncert": "NCERT Physics XII, 9.3 Refraction",
+   "figure": {
+    "key": "kit/ca4eef174c7fbe67.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Apparent Depth",
+      "n = (Real Depth)/(Apparent Depth)",
+      "Check: 9.4 cm * 1.33 = 12.502 cm"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Internal Reflection at a Denser-Rarer Interface",
+   "gist": "When light hits the boundary of a less dense medium from a denser one, a portion reflects back into the original medium.",
+   "core": "When a light ray moves from an optically denser medium (higher refractive index) toward a rarer medium (lower refractive index), it encounters an interface. At this boundary, the light energy splits: some of it refracts into the rarer medium, bending away from the normal, while the rest reflects back into the denser medium. This specific reflection, occurring at the boundary of a second medium, is termed internal reflection. The reflected ray follows the law of reflection (angle of incidence equals angle of reflection). As the angle of incidence increases, the proportion of reflected light typically grows. This phenomenon is a precursor to total internal reflection and occurs for all angles of incidence less than the critical angle.",
+   "formula": "\\theta_i = \\theta_r",
+   "example": "A light ray in water (n=1.33) hits an air interface at 30°. Part of the light enters air at 41.7° (refraction), but a significant portion reflects back into the water at 30°. Check: Refraction angle r > i holds for denser to rarer transition.",
+   "shortcut": "In internal reflection, the reflected ray is always less intense than the incident ray because some energy is lost to refraction.",
+   "insight": "Unlike mirrors which use metallic coatings, this reflection happens purely due to the difference in optical density between two transparent materials.",
+   "trap": "Assuming all light refracts if the angle is small; actually, a faint reflected ray always exists alongside the refracted one.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/add14579a762cadf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Internal Reflection",
+      "θᵢ = θᵣ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Critical Angle (ic): The Boundary of Refraction",
+   "gist": "The specific incident angle in a denser medium that results in a 90° refraction angle, grazing the interface.",
+   "core": "In a denser-to-rarer transition, the refracted ray bends away from the normal, meaning the angle of refraction r is always greater than the angle of incidence i. As i increases, r increases faster. At a specific value i = ic, the refracted ray emerges at r = 90°, grazing the boundary between the two media. This limiting incident angle is the critical angle. Beyond this angle, the 'refracted' ray would theoretically attempt to exit at an angle > 90°, which is physically impossible as it would remain in the first medium. The critical angle is a property of the pair of media and depends on their relative refractive index.",
+   "formula": "\\sin i_c = n_{21} = n_{rarer}/n_{denser}",
+   "example": "For a water-air interface where n(water) = 1.33 and nair = 1.00, sin ic = 1/1.33 = 0.752. Thus ic = arcsin(0.752) ≈ 48.8°. Check: the critical angle is smaller for media with higher refractive index.",
+   "shortcut": "For air as the rarer medium, simply use sin ic = 1/n, where n is the index of the denser medium.",
+   "insight": "At the critical angle, the light ray effectively 'loses its way' between the two media, skimming the surface as a grazing ray.",
+   "trap": "Applying the critical angle formula when light travels from rarer to denser medium; it only exists for denser to rarer.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/edf7ae4dd828be94.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Critical Angle",
+      "sin ic = n₂₁ = nrarer/ndenser"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Conditions for Total Internal Reflection (TIR)",
+   "gist": "TIR occurs only when light moves from a denser to a rarer medium and the incidence angle exceeds the critical angle.",
+   "core": "Total Internal Reflection is not a universal property of light but requires two strict conditions to be satisfied simultaneously. First, the light must be traveling within an optically denser medium and be incident upon the interface of an optically rarer medium (e.g., from glass to air). Second, the angle of incidence at the interface must be strictly greater than the critical angle (i > ic) for that specific pair of media. If i < ic, partial refraction occurs. If i = ic, the ray grazes the surface. Only when i > ic does 100% of the light energy return to the denser medium, following the laws of reflection.",
+   "formula": "i > i_c \\text{ and } n_1 > n_2",
+   "example": "Light in crown glass (n=1.52, ic=41.14°) hits an air boundary. If i=40°, refraction occurs. If i=45°, TIR occurs because 45° > 41.14°. Check: 45° is greater than the critical angle, so no light escapes.",
+   "shortcut": "Check two things: Is it going to a 'thinner' medium? Is the angle 'large enough'? If both yes, it is TIR.",
+   "insight": "TIR acts like a perfect mirror, but it is 'internal' because it happens inside the material without any silvering or coating.",
+   "trap": "Forgetting that TIR needs light going from denser to rarer; for air-to-glass, no critical angle exists and TIR never occurs regardless of incidence angle.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/d17374bcf7bff159.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Conditions for Total Internal",
+      "i > ic and n₁ > n₂",
+      "following the laws of reflection"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Total Internal Reflection: 100% Energy Return",
+   "gist": "In TIR, no light is transmitted or absorbed by the interface; the entire incident energy is reflected.",
+   "core": "In ordinary reflection from a silvered mirror, some light is always absorbed by the reflecting surface or transmitted through the coating, meaning the reflected ray is never as intense as the incident ray. Total Internal Reflection is unique because there is zero transmission into the second medium once the incidence angle exceeds the critical angle. The boundary acts as a 'perfect' reflector. This 100% efficiency makes TIR invaluable for optical instruments and fiber optics where light must travel long distances through multiple reflections without significant loss of signal strength or brightness.",
+   "example": "Silica fibers transmit light with attenuation of about 0.2 dB/km at 1550 nm, so roughly 95% of the optical power survives 1 km. The per-bounce reflectivity of TIR is effectively 100%, which is why losses are so low.\nCheck: 10 * log10(1/0.95) is approximately 0.22 dB, consistent with the given attenuation rate.",
+   "shortcut": "TIR is the 'cleanest' reflection possible in nature; it beats any man-made mirror in terms of energy conservation.",
+   "insight": "In the 'grazing' state at i = ic, the refracted ray carries the last bit of energy that could have escaped; beyond this, it's all reflected.",
+   "trap": "Thinking TIR is just 'very strong' reflection. Ideally no power is transmitted, though an evanescent field penetrates a short distance into the rarer medium.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/49ff8357dccaf670.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Total Internal Reflection",
+      "In TIR"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "High Efficiency of TIR vs. Conventional Mirrors",
+   "gist": "TIR is superior to silvered mirrors for light transmission because it avoids the intensity losses associated with metallic surfaces.",
+   "core": "In practical optical devices like binoculars or periscopes, prisms using TIR are preferred over plane mirrors. A silvered mirror surface absorbs a small fraction of light and can tarnish over time, reducing its reflectivity. In contrast, TIR occurs at the interface of two transparent media (like glass and air) and is not subject to such degradation. Since no light is transmitted through the interface during TIR, the reflected beam retains almost its full initial intensity. This high efficiency is why silica glass fibers can transmit 95% of light over a distance of 1 km, whereas a 1 km thick block of window glass would absorb it almost entirely.",
+   "example": "A light signal enters a low-loss silica fiber; after 1 km roughly 95% of the power remains. Ordinary window glass would absorb far more light over the same distance.\nCheck: A 5% loss over 1 km is significantly lower than the nearly total absorption expected in ordinary glass.",
+   "shortcut": "For multiple reflections (like in fiber optics), TIR is the only way to prevent the light from fading away.",
+   "insight": "Think of TIR as a 'frictionless' bounce for light; it allows the ray to be piped around corners without losing its glow.",
+   "trap": "Assuming TIR fails when the outside is wet. Water (n≈1.33) is still rarer than typical glass, so TIR persists but the critical angle increases.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/c4114cef12a2660a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "High Efficiency of TIR vs.",
+      "TIR is superior to silvered mirrors for"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Mirage: Atmospheric Total Internal Reflection",
+   "gist": "An optical illusion where light from the sky reflects off hot air layers near the ground, appearing as a pool of water.",
+   "core": "On hot summer days, the air near the ground becomes much hotter than the air at higher altitudes. Hot air is less dense and has a lower refractive index than cooler air. Thus, the refractive index increases with height. As light from a tall object or the sky travels downward, it passes through layers of decreasing refractive index, bending progressively away from the normal. Eventually, for rays hitting the lower layers at a sufficiently flat angle, the angle of incidence exceeds the critical angle. The light undergoes TIR and bends upward. To an observer, the light appears to come from below the ground, creating an inverted image that looks like a reflection in water.",
+   "example": "Air at 40°C near the road has n ≈ 1.0002. Higher air at 20°C has n ≈ 1.0003. Light from the sky bends and undergoes TIR at the hot layer. Check: Light bends towards the denser (cooler) medium, i.e., upward.",
+   "shortcut": "Mirage is basically the sky reflecting off the hot ground because the air acts like a 'bent' mirror.",
+   "insight": "The 'shimmering' effect in a mirage is due to the turbulent mixing of hot and cold air layers, which constantly shifts the TIR point.",
+   "trap": "Thinking a mirage is just 'heat haze' or diffuse shimmer; it is a refraction-plus-TIR effect forming a virtual, inverted image of the sky.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "ray-optics-a/fda2f81e2750ab31.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Michael from Calgary, AB, Canada",
+    "licence": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:A_Highway_Mirage_%285994891327%29.jpg",
+    "family": "photo"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Brilliance of Diamond: High n and Small ic",
+   "gist": "Diamond's high refractive index (2.42) results in a very small critical angle (24.4°), trapping light for multiple reflections.",
+   "core": "The extraordinary sparkle or 'brilliance' of a diamond is primarily due to its exceptionally high refractive index of 2.42. Using the relation sin ic = 1/n, we find the critical angle for diamond in air is only 24.4°. This is much smaller than that of ordinary glass (about 41°). When light enters a faceted diamond, it is very likely to strike the internal surfaces at an angle greater than 24.4°. This causes the light to undergo multiple total internal reflections inside the stone before it finally escapes through a specific face. Skilled diamond cutters use these small critical angles to ensure light is 'trapped' and directed to the observer's eye.",
+   "example": "Compare glass (n=1.5, ic=41.8°) and diamond (n=2.42, ic=24.4°). Light hitting at 30° escapes glass but undergoes TIR in diamond. Check: Smaller ic means a wider range of angles (24.4° to 90°) result in TIR.",
+   "shortcut": "Diamond's sparkle = High n → Low ic → More TIR.",
+   "insight": "A diamond's brilliance isn't just about the material; the 'cut' ensures that incident light hits the back facets at angles larger than 24.4°.",
+   "trap": "Thinking diamond emits light; it only refracts and totally internally reflects light that enters from outside.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "ray-optics-a/641a837e206cf7c2.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "AmberLocket",
+    "licence": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Asscher_cut_diamond_7.png",
+    "family": "photo"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Ray deviation by 90° or 180° using TIR Prisms",
+   "gist": "Right-angled isosceles prisms use Total Internal Reflection to turn light by 90° or 180° without the intensity loss of mirrors.",
+   "core": "A right-angled isosceles glass prism can act as a perfect reflector if the incident angle at the hypotenuse exceeds the critical angle. For crown glass (n ≈ 1.52), the critical angle is 41.14°. When light enters a face normally, it hits the hypotenuse at 45°. Since 45° > 41.14°, TIR occurs. To turn light by 90°, light enters one leg and reflects off the hypotenuse. To turn by 180°, light enters the hypotenuse, reflects off both legs, and exits. Unlike mirrors, TIR reflects 100% of light energy. This mechanism fails if the prism is submerged in a liquid that raises the critical angle above 45°.",
+   "formula": "i > i_c \\implies \\sin i > \\frac{1}{n}",
+   "example": "A crown glass prism has n = 1.52, so ic = sin⁻¹(1/1.52) ≈ 41.14°. Light at 45° on the hypotenuse undergoes TIR. In water (n=1.33), ic = sin⁻¹(1.33/1.52) ≈ 61°; since 45° < 61°, TIR fails.\nCheck: Since 45 is less than the critical angle 61, the light refracts into the water instead of reflecting.",
+   "shortcut": "For a 45°-90°-45° prism in air, TIR always occurs if n > √2 ≈ 1.414. Crown and flint glass both satisfy this.",
+   "insight": "Unlike silvered mirrors which absorb some light and degrade over time, TIR prisms are 'perfect' reflectors that provide high-contrast images in binoculars.",
+   "trap": "Assuming TIR occurs for any prism angle. The internal incidence angle must strictly exceed the critical angle of the material.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/147bbb8bbb5a2f00.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Ray deviation by 90° or 180° using",
+      "i > ic ⇒ sin i > 1/n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Inverting images using Total Internal Reflection",
+   "gist": "Prisms can invert an image vertically without changing its size, using internal reflection that redirects the light path.",
+   "core": "A right-angled prism can be oriented such that light enters and exits through the hypotenuse face (or legs) to flip an image. In the inverting configuration, rays from the top and bottom of an object strike the internal surface at angles greater than the critical angle. They undergo total internal reflection, crossing each other's paths to emerge inverted. This is functionally equivalent to a plane mirror but avoids the ghosting effects of multiple reflections in glass-fronted mirrors. The size of the image remains identical to the object (magnification = 1). This is common in optical instruments where uprighting a flipped image is necessary.",
+   "formula": "m = -1",
+   "example": "An object of height 2 cm is placed before an inverting prism. Light enters the first face, reflects off the hypotenuse, and exits the second face. If the prism material is flint glass (n = 1.62, ic = 38.1°), and the internal incidence angle is 45°, TIR is guaranteed. The emerging image is 2 cm high but inverted. Check: Height in cm.",
+   "shortcut": "Use an inverting prism (Dove prism style) to flip an image without changing the line of sight.",
+   "insight": "Think of the prism as a 'geometric folder' that swaps the top and bottom rays while keeping the light path relatively straight.",
+   "trap": "Mistaking image inversion for a change in image size. TIR prisms only change the orientation, not the magnification.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/4cef422eeecb86a8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Inverting images using Total",
+      "m = -1",
+      "Check: Height in cm"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Anatomy of an Optical Fiber: Core and Cladding",
+   "gist": "An optical fiber consists of a high-refractive index inner core surrounded by a lower-refractive index outer cladding.",
+   "core": "Optical fibers are thin strands of high-quality composite glass or quartz. The structure is concentric: the innermost part is the 'core' where light travels, and the outer layer is the 'cladding'. For Total Internal Reflection to occur, light must travel from a denser to a rarer medium. Therefore, the refractive index of the core (n₁) must be strictly greater than that of the cladding (n₂). This index difference ensures that light hitting the core-cladding interface at a shallow angle is reflected back into the core. Special purification of silica allows 95% light transmission over 1 km. The interface must be extremely smooth to prevent scattering.",
+   "formula": "n_{core} > n_{cladding}",
+   "example": "Core n₁=1.50, cladding n₂=1.47: ic = sin⁻¹(1.47/1.50) ≈ 78.5°. Rays striking the core-cladding interface at angles of incidence greater than 78.5° (measured from the normal to the interface) are totally internally reflected and stay in the core.\nCheck: sin(78.5) is approximately 0.98, which equals the ratio 1.47/1.50, verifying the critical angle formula.",
+   "shortcut": "Core is 'dense', cladding is 'rare'. Light stays trapped in the 'dense' core if it hits the boundary obliquely.",
+   "insight": "The cladding isn't just a protective cover; it is optically active. Without it, dust or oil on the core surface would allow light to leak out.",
+   "trap": "Thinking the cladding has a higher refractive index than the core. This would cause light to refract out rather than reflect in.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/c29dbcfa4d40228e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Anatomy of an Optical Fiber",
+      "ncore > ncladding",
+      "Check: sin(78.5) is approximately 0.98"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Signal transmission via repeated TIR",
+   "gist": "Light signals travel through optical fibers by undergoing thousands of total internal reflections with negligible intensity loss.",
+   "core": "When a light signal (audio or video converted to pulses) enters the fiber at one end, it hits the core-cladding boundary at a large angle of incidence. Because this angle is designed to be larger than the critical angle, the light undergoes Total Internal Reflection. This process repeats thousands of times per meter as the ray zig-zags down the fiber. Since TIR involves zero transmission into the cladding, the signal intensity remains nearly constant over long distances. This is far superior to metal wires which suffer from resistive heating or mirrors that absorb light at every bounce. The signal emerges at the exit end with high fidelity.",
+   "formula": "\\text{Power Loss} \\approx 0",
+   "example": "In a 1 km silica glass fiber, more than 95% of light intensity is retained. If the initial power is 100 mW, the output power Pout = 0.95 × 100 = 95 mW. In contrast, 1 km of ordinary window glass would absorb almost all light, leaving virtually zero output. Check: Power in mW.",
+   "shortcut": "TIR means 100% reflection. This allows 'light pipes' to work even over several kilometers.",
+   "insight": "Imagine a perfectly silvered pipe where light never dims; that is how an optical fiber behaves for digital data.",
+   "trap": "Assuming light travels in a straight line inside the fiber. It actually follows a zig-zag path due to repeated reflections.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/b8434332ba28330f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Signal transmission via repeated TIR",
+      "Power Loss ≈ 0",
+      "Check: Power in mW"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "The Optical Pipe: Flexibility in Transmission",
+   "gist": "Bundles of optical fibers can transmit light and images along curved paths, acting as flexible 'light pipes'.",
+   "core": "A single optical fiber is extremely thin, but a bundle of thousands of such fibers forms a robust 'light pipe'. Because TIR occurs at the internal core-cladding boundary, the light is trapped regardless of the fiber's external shape. Even if the bundle is bent, twisted, or coiled, the light continues to strike the internal walls at angles greater than the critical angle and stays confined. This flexibility allows for the transmission of optical signals around corners and through complex mechanical paths. To transmit a coherent image, the relative positions of the individual fibers must be maintained at both ends of the bundle.",
+   "formula": "i > i_c \\text{ (always maintained)}",
+   "example": "Light travels 2 m down the illumination bundle and 2 m back up the imaging bundle, total 4 m. With 95% transmission per km, the fractional intensity retained over 4 m is (0.95)^(0.004) ≈ 0.9998, i.e. about 99.98%.\nCheck: Power loss is negligible over 4 meters because 0.004 km is a tiny fraction of the fiber's range.",
+   "shortcut": "Bending doesn't stop TIR as long as the bend isn't so sharp that the internal angle falls below the critical angle.",
+   "insight": "Decorative lamps with 'fountain' fibers demonstrate this; light enters the base and travels the curved plastic to appear as dots at the tips.",
+   "trap": "Thinking light leaks out if the fiber is bent. Only an extremely sharp 'kink' could potentially cause the angle to drop below ic.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "ray-optics-a/ff1d4e510e3934ff.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "BigRiz",
+    "licence": "CC BY-SA 3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fibreoptic.jpg",
+    "family": "photo"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s03",
+   "title": "Medical Endoscopy and Optical Fibers",
+   "gist": "Endoscopes use optical fiber bundles to illuminate and visualize the interior of human organs like the stomach and intestines.",
+   "core": "In medical diagnostics, optical fibers are used in a device called an endoscope. One bundle of fibers carries light from an external source into the body to illuminate the internal organ (like the esophagus or stomach). A second 'imaging' bundle carries the reflected light back out to a camera or the doctor's eye. Because the fibers are thin and flexible, the endoscope can be inserted through natural openings without major surgery. This 'light pipe' effect allows for real-time visual examination of tissues. The high transparency of purified quartz ensures the colors and details of the internal organs are seen clearly without distortion.",
+   "example": "An endoscope is used to examine the stomach. Light travels 2 meters down the illumination bundle via TIR. The reflected light travels 2 meters back up. Total path = 4 m. With 95% transmission per km, loss over 4 m is negligible: (0.95)^(0.004) ≈ 0.9998 or 99.98% intensity. Check: Percentage > 99%.",
+   "shortcut": "Endoscopy = Light In (via fibers) + Image Out (via fibers).",
+   "insight": "Doctors can 'see' inside a patient through a tiny hole, almost as if they had a flexible periscope made of glass threads.",
+   "trap": "Confusing the two bundles; one is for 'seeing' (imaging) and one is for 'shining' (illumination). Both are required for a clear view.",
+   "ncert": "NCERT Physics XII, 9.4 Total Internal Reflection",
+   "figure": {
+    "key": "kit/f8fee7cdef1418b7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Medical Endoscopy and Optical Fibers",
+      "Check: Percentage > 99%"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Spherical surface refraction: n₂/v - n₁/u = (n₂ - n₁)/R",
+   "gist": "Relates object distance, image distance, and radius for a single spherical boundary between two media using small angle approximations.",
+   "core": "When light travels from a medium of refractive index n₁ to another n₂ across a spherical interface of radius R, it bends according to Snell's law. For paraxial rays, where angles of incidence and refraction are small, we assume the aperture is much smaller than the distances involved. Using the Cartesian sign convention, distances measured in the direction of incident light are positive. This formula allows us to find the position of the image formed by a single curved surface, such as a glass rod or a liquid drop. It is the fundamental building block for deriving lens equations. The formula assumes the interface is part of a perfect sphere.",
+   "formula": "\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R}",
+   "example": "A point source in air (n₁=1) is 100 cm from a convex glass surface (n₂=1.5, R=20 cm). Here u = -100, R = +20. Substituting: 1.5/v - 1/(-100) = (1.5 - 1)/20. Then 1.5/v + 0.01 = 0.025. 1.5/v = 0.015, so v = 100 cm. Check: v is positive, meaning the image is inside the glass.",
+   "shortcut": "Memorize the order: n₂ (image medium) over v minus n₁ (object medium) over u. The denominator of the RHS is the radius of the surface.",
+   "insight": "Refraction at a curved surface changes the wavefront's curvature, either converging or diverging the rays depending on the relative refractive indices and the sign of R.",
+   "trap": "Assigning the wrong sign to R: with light incident from the left, a surface whose centre lies on the far side (convex toward the object) has R positive; a surface curving away",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/19ba5ea0255fdbc6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Spherical surface refraction",
+      "n₂/v - n₁/u = (n₂ - n₁)/R",
+      "Check: v is positive"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Normal at spherical interface: Passes through C",
+   "gist": "At any point on a spherical boundary, the normal to the surface always passes through its center of curvature C.",
+   "core": "In spherical optics, the geometry of light rays is defined relative to the normal at the point of incidence. For a sphere, the radius is always perpendicular to the tangent at any point on the surface. Therefore, the normal line for any ray striking a spherical refracting or reflecting surface must pass through the center of curvature C. This fact is essential for applying Snell's law (n₁ sin i = n₂ sin r), as the angle of incidence i is the angle between the incident ray and this radial line. All paraxial calculations and ray diagrams rely on this geometrical property. This rule holds regardless of whether the surface is convex or concave.",
+   "example": "A ray strikes a glass sphere of radius 10 cm at a point 6 cm above the principal axis. The normal at this point is the line connecting the point of incidence to the center of the sphere. The length of this normal segment within the sphere is exactly the radius, R = 10 cm. Check: All radii of a sphere are equal.",
+   "shortcut": "Always draw the normal as a straight dashed line passing through the center of curvature C to find the angle of incidence i.",
+   "insight": "Because the normal is a radius, the center of curvature C acts as the 'geometric anchor' for all angular measurements at the interface.",
+   "trap": "Drawing the normal perpendicular to the principal axis instead of perpendicular to the curved surface at the point of contact.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/94e583f6f4a7e6a6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Normal at spherical interface",
+      "Check: All radii of a sphere are equal"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Virtual object: Image of surface 1 acts as object for 2",
+   "gist": "In a multi-surface system, the image produced by the first refracting surface serves as the object for the subsequent surface.",
+   "core": "A thin lens consists of two refracting surfaces. To find the final image, we apply the refraction formula twice. The first surface takes the real object O and creates an intermediate image I₁. This I₁ then serves as the object for the second surface. If I₁ is formed on the side of the second surface where light is already traveling, it is termed a 'virtual object' for that surface. The final image I is the result of surface 2 refracting light that appears to come from (or head toward) I₁. This sequential logic allows us to derive the Lens Maker's formula by combining the effects of both boundaries. This approach ignores the lens thickness for thin lenses.",
+   "example": "Light from O forms I₁ at v₁ = 15 cm past surface 1. With surfaces 5 cm apart, I₁ lies 10 cm beyond surface 2, so u₂ = -10 cm (virtual object, since rays converge toward it). Check: the sign flips because the object lies on the outgoing side.",
+   "shortcut": "Treat each surface as a separate problem: the output distance of the first becomes the input distance of the second.",
+   "insight": "This is a 'chain reaction' of light: the second surface doesn't know about the original object; it only 'sees' the rays as they exit the first surface.",
+   "trap": "Forgetting to subtract the lens thickness from v₁ and failing to recognise that when I₁ lies beyond surface 2, u₂ is negative (a virtual object).",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/b944704ff2c2b14a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Virtual object",
+      "Check: the sign flips"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Lens Maker's Formula: 1/f = (n₂/n₁ - 1)(1/R₁ - 1/R₂)",
+   "gist": "Relates the focal length of a thin lens to the refractive indices of the lens and medium, and the radii of its two surfaces.",
+   "core": "The focal length f of a lens depends on its material (n₂) and the surrounding medium (n₁). The formula is derived by applying the single-surface refraction equation to both faces of a thin lens and adding them. R₁ is the radius of the first surface encountered by light, and R₂ is the radius of the second. Following the sign convention, for a double convex lens, R₁ is positive and R₂ is negative. This formula is crucial for optical engineers to calculate the exact curvature needed to achieve a specific power. It assumes the lens is 'thin', meaning its thickness is much smaller than its radii of curvature. The focal length is intrinsic to the lens and the surrounding medium.",
+   "formula": "\\frac{1}{f} = \\left(\\frac{n_2}{n_1} - 1\\right) \\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)",
+   "example": "A glass lens (n=1.5) has R₁ = +10 cm and R₂ = -15 cm in air (n=1). 1/f = (1.5/1 - 1) * (1/10 - 1/(-15)) = 0.5 * (1/10 + 1/15) = 0.5 * (5/30) = 0.5 * (1/6) = 1/12. So f = +12 cm. Check: f is positive for a convex lens, which is correct.",
+   "shortcut": "If the lens is in air, use (n - 1). For a symmetric lens, R₁ = -R₂ = R, so 1/f = (n-1)(2/R).",
+   "insight": "Focal length isn't just about the glass; if you submerge a glass lens in water, the term (n₂/n₁ - 1) decreases, causing the focal length to increase.",
+   "trap": "Mistaking R₁ and R₂. R₁ is the first surface the light hits, and R₂ is the second. Check signs carefully!",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/eec2df2511d83c13.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Lens Maker's Formula: 1/f =",
+      "1/f = (n₂/n₁ - 1) (1/R₁ - 1/R₂)",
+      "Check: f is positive for a convex lens"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Focal length sign: +ve for convex, -ve for concave",
+   "gist": "By convention, converging lenses (convex) have a positive focal length, while diverging lenses (concave) have a negative focal length.",
+   "core": "The sign of the focal length f indicates the nature of the lens. A convex lens is thicker at the center than at the edges and causes parallel rays to converge at a real focus on the opposite side; hence, f is positive. Conversely, a concave lens is thinner at the center and causes parallel rays to diverge, appearing to originate from a virtual focus on the same side as the incident light; thus, f is negative. This sign is essential when using the lens formula to determine if an image is real or virtual. Power (P = 1/f) also follows this sign convention. This rule is universal for thin lenses in a vacuum or air.",
+   "formula": "P = \\frac{1}{f}",
+   "example": "A lens has a power of -4.0 D. Since P is negative, it is a concave (diverging) lens. The focal length f = 1/P = 1/(-4) = -0.25 m = -25 cm. Check: Negative f correctly identifies a diverging lens.",
+   "shortcut": "Convex = Converging = Positive f. Concave = Cave-in/Diverging = Negative f.",
+   "insight": "The sign tells you the 'bending direction': positive bends toward the axis, negative bends away from it.",
+   "trap": "Assuming a convex lens always has a positive focal length; if submerged in a denser medium, its behavior (and sign) can flip.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/6ea7d08493440ec6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "optics",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "optics",
+     "element": "concave_lens",
+     "u": 2,
+     "h": 1,
+     "caption": "Negative focal length of a diverging concave lens"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Thin lens formula: 1/v - 1/u = 1/f",
+   "gist": "A fundamental equation relating object distance u, image distance v, and focal length f for any thin lens.",
+   "core": "The thin lens formula is the primary tool for finding the position of an image formed by a lens. It is valid for both convex and concave lenses and for both real and virtual images, provided the lens is thin and rays are paraxial. All distances are measured from the optical center. Using the Cartesian sign convention, the object distance u is typically negative. If the resulting v is positive, the image is real and formed on the side opposite the object; if v is negative, the image is virtual and on the same side as the object. This formula is only accurate when the lens thickness is negligible compared to f.",
+   "formula": "\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}",
+   "example": "An object is placed 30 cm in front of a convex lens with f = 20 cm. Here u = -30, f = +20. 1/v - 1/(-30) = 1/20. 1/v + 1/30 = 1/20. 1/v = 1/20 - 1/30 = 1/60. So v = +60 cm. Check: A real image is formed 60 cm on the other side.",
+   "shortcut": "Calculate v = (uf) / (u + f). Always substitute u with its negative sign for real objects in front of the lens.",
+   "insight": "This formula is the lens equivalent of the mirror formula, but with a minus sign (1/v - 1/u vs 1/v + 1/u), reflecting the nature of refraction.",
+   "trap": "Mixing up the lens and mirror formulas. Lenses have a minus sign: 1/v - 1/u. Mirrors have a plus: 1/v + 1/u.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/a26315ddb13907d3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Thin lens formula: 1/v - 1/u = 1/f",
+      "1/v - 1/u = 1/f",
+      "formula is only accurate"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Equidistant foci: F and F' in thin lenses",
+   "gist": "The two principal foci of a thin lens are located at the same distance f on either side of the optical center.",
+   "core": "Every lens has two principal foci, F and F'. The first focal point F is the position where an object must be placed so that rays emerge parallel to the axis. The second focal point F' is the point where rays incident parallel to the axis converge after refraction. For a thin lens, the distances from the optical center to F and F' are identical, known as the focal length f. This symmetry exists even if the radii of curvature of the two surfaces (R₁ and R₂) are different. This property simplifies ray tracing and lens calculations. This equidistant nature holds true as long as the medium on both sides of the lens is the same.",
+   "example": "A lens has surfaces with R₁=10cm and R₂=20cm. Despite the asymmetry in surface curves, if the lens is in air, the focal point on the left is exactly the same distance from the center as the focal point on the right. Check: Focal length is a single property of the lens-medium system.",
+   "shortcut": "Regardless of which way you turn the lens, its focal length f remains exactly the same.",
+   "insight": "Light is reversible; if you flip the lens, light follows the same path in reverse, which is why the focal length must be symmetric.",
+   "trap": "Thinking that if R₁ ≠ R₂, the focal lengths on both sides must be different. They are equal for thin lenses in one medium.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/abd037cc2e779dfe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Equidistant foci",
+      "The two principal foci of a thin lens"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Lens ray 1: Parallel ray passes through focus",
+   "gist": "A ray incident parallel to the principal axis passes through (convex) or appears to diverge from (concave) the focal point.",
+   "core": "Ray tracing is a graphical method to locate images. The first standard ray is one that travels from the object parallel to the principal axis. For a converging (convex) lens, this ray is refracted such that it passes through the second principal focus F' on the opposite side. For a diverging (concave) lens, the ray is refracted away from the axis such that, when traced backward, it appears to originate from the first principal focus F on the same side as the incident light. By combining this with a ray through the optical center, the image point is uniquely determined. This rule assumes the paraxial approximation for thin lenses.",
+   "example": "An object is placed in front of a convex lens (f=10cm). A ray leaves the object top at height h=2cm, parallel to the axis. After the lens, it crosses the axis exactly 10 cm from the optical center. Check: Parallel rays converge at the focus by definition.",
+   "shortcut": "In a convex lens, 'parallel goes through focus'. In a concave lens, 'parallel comes from focus'.",
+   "insight": "The focus is defined by this ray; it is the point where the lens concentrates all 'infinite distance' energy.",
+   "trap": "In a concave lens, drawing the parallel ray passing through the focus on the far side instead of diverging from the near focus.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/eb57d2a8e976b840.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Lens ray 1",
+      "A ray incident parallel to the"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "The Undeviated Ray through the Optical Centre",
+   "gist": "A ray passing through the optical centre of a thin lens emerges without any change in its path or direction.",
+   "core": "The optical centre is a special point on the principal axis of a lens. For a thin lens, any light ray directed toward this point passes through the lens undeviated. Physically, the two surfaces at the centre are effectively parallel, like a thin glass slab. Since the lens is thin, the lateral displacement of the ray is negligible. This rule is a fundamental tool for constructing ray diagrams to locate images. It applies to both convex and concave lenses regardless of the object position. In thick lenses, however, a small lateral shift does occur, though the emergence remains parallel to the incidence.",
+   "example": "A ray from an object at u = -20 cm passes through the optical centre of a lens. The ray maintains a straight line through the point (0,0). If the ray enters at an angle of 30° to the axis, it exits at exactly 30°. Check: Deviation δ = 0.",
+   "shortcut": "Always draw the straight line from the object tip through the origin (0,0) to find the image position.",
+   "insight": "At the very centre, the lens acts like a transparent window with parallel faces; hence, no net bending occurs.",
+   "trap": "Assuming the ray bends at the lens plane; for a thin lens it passes straight through the optical centre with negligible lateral shift.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/36836a0bdffe5643.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Undeviated Ray through",
+      "In thick lenses",
+      "Check: Deviation δ = 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Real Image Formation by Lenses",
+   "gist": "Real images are formed by the actual intersection of refracted rays on the side opposite to the object (v is positive).",
+   "core": "When an object is placed beyond the focal point of a converging lens, the refracted rays physically converge at a point. According to the Cartesian sign convention, the direction of incident light is positive. Since real images form on the side where light emerges, the image distance v is positive. Real images are always inverted relative to the object and can be caught on a screen. This occurs for a convex lens when the object distance u is greater than the focal length f. Concave lenses cannot form real images of real objects because they are diverging systems.",
+   "formula": "v > 0 \\text{ for real images}",
+   "example": "A convex lens with f = 10 cm has an object at u = -15 cm. Using 1/v - 1/(-15) = 1/10, we get 1/v = 1/10 - 1/15 = 1/30. So v = +30 cm. Since v is positive, the image is real and formed on the opposite side. Check: v > f holds.",
+   "shortcut": "Real objects produce real images only in converging systems when u > f; v will always be positive.",
+   "insight": "A real image is where the energy of the light actually concentrates; you can touch the spot where the light meets.",
+   "trap": "Assuming all convex lens images are real; if the object is inside the focus (u < f), the image is virtual.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/ffab57735adf894b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Real Image Formation by Lenses",
+      "v > 0 for real images",
+      "Check: v > f holds"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Virtual Image Formation by Lenses",
+   "gist": "Virtual images form where rays appear to diverge from, located on the same side as the object (v is negative).",
+   "core": "A virtual image is formed when refracted rays diverge and never actually meet. To an observer, these rays appear to originate from a point behind the lens. In the Cartesian sign convention, distances measured against the incident light are negative; thus, v is negative for virtual images. For a convex lens, this happens when the object is placed between the focus and the optical centre (u < f). For a concave lens, a real object always produces a virtual, erect, and diminished image. Virtual images cannot be projected onto a screen but can be seen by the eye.",
+   "formula": "v < 0 \\text{ for virtual images}",
+   "example": "An object is at u = -5 cm from a convex lens of f = 10 cm. Using 1/v - 1/(-5) = 1/10, 1/v = 1/10 - 1/5 = -1/10. Thus, v = -10 cm. The negative sign indicates a virtual image on the object side. Check: |v| > |u| for convex.",
+   "shortcut": "If the image is on the same side as the object, v is negative and the image is virtual.",
+   "insight": "A magnifying glass creates a virtual image; the light doesn't actually exist at the image position, it just looks like it does.",
+   "trap": "Thinking a virtual image cannot be photographed; the camera lens treats the virtual image as a real object.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/066319e1d4691fe1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Virtual Image Formation by Lenses",
+      "v < 0 for virtual images",
+      "Check: |v| > |u| for convex"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Power of a Lens (P) and Dioptre",
+   "gist": "Power is the measure of a lens's ability to converge or diverge light, defined as the reciprocal of focal length in meters.",
+   "core": "The power P of a lens quantifies how strongly it bends light. It is mathematically defined as the tangent of the angle of deviation for a ray incident at a unit distance from the optical centre. For small angles, P = 1/f. The SI unit of power is the dioptre (D), where 1 D = 1 m⁻¹. A shorter focal length means the lens is more 'powerful' because it bends rays more sharply over a shorter distance. This definition requires focal length to be in meters. If f is in cm, use P = 100/f. This property is fundamental in optometry for corrective lenses.",
+   "example": "A lens has a focal length of -25 cm. To find power, convert to meters: f = -0.25 m. P = 1 / (-0.25) = -4.0 D. The negative sign indicates a diverging (concave) lens. Check: 1/-0.25 = -4.",
+   "shortcut": "Always convert cm to m before using P = 1/f, or simply use P = 100 / f(in cm).",
+   "insight": "Power is like the 'strength' of a lens; a thick, highly curved lens has a short focal length and high power.",
+   "trap": "Calculating power using focal length in cm without converting (e.g., saying P = 1/20 = 0.05 D instead of 5 D).",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/3ccaa2daca9cdcd8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Power of a Lens and Dioptre",
+      "Check: 1/-0.25 = -4"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Combination of Thin Lenses in Contact",
+   "gist": "The total power of a system of thin lenses in contact is the algebraic sum of the individual powers.",
+   "core": "When multiple thin lenses are placed in contact, the image formed by the first lens acts as a virtual object for the second, and so on. The effective focal length F of the combination is given by 1/F = 1/f₁ + 1/f₂ + ... Summing these reciprocals is equivalent to adding their powers: P = P₁ + P₂ + ... This is an algebraic sum, so signs must be included. Total magnification is the product of individual magnifications (m = m₁ × m₂ ...). This principle is used in complex camera lenses to correct aberrations and achieve desired focal lengths. It assumes the lenses are thin and the separation is zero.",
+   "formula": "P = P_1 + P_2 + P_3 + \\dots",
+   "example": "A convex lens of f₁ = 20 cm and a concave lens of f₂ = -25 cm are in contact. P₁ = 100/20 = +5 D. P₂ = 100/(-25) = -4 D. Total power P = 5 + (-4) = +1 D. Effective focal length F = 100/1 = 100 cm. Check: 1/20 - 1/25 = (5-4)/100 = 1/100.",
+   "shortcut": "Just add powers with signs. A +5 D and -5 D lens together act like a plain glass sheet (P = 0).",
+   "insight": "Adding a concave lens to a convex one 'weakens' the convergence, increasing the effective focal length.",
+   "trap": "Adding focal lengths directly (f = f₁ + f₂) instead of adding their reciprocals (powers).",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/9ef35d51afb871a5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Combination of Thin Lenses",
+      "Check: 1/20 - 1/25 = (5-4)/100 = 1/100"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Total Magnification in Lens Combinations",
+   "gist": "The net magnification of a lens system is the product of the magnifications of the individual lenses.",
+   "core": "In a multi-lens system, such as a microscope or telescope, the image produced by the first lens serves as the object for the second, and so on. The total linear magnification m is therefore the product of the individual magnifications (m1, m2, etc.) of each lens in the series. This multiplicative property explains how high magnification is achieved in optical instruments. For thin lenses in contact, m = v/u where v is the final image distance and u is the initial object distance. This rule applies to both real and virtual images produced by any combination of converging and diverging lenses. It assumes the light passes sequentially through each element.",
+   "formula": "m = m_1 \\times m_2 \\times m_3 \\dots",
+   "example": "A telescope objective produces a magnification of 10, and the eyepiece produces a magnification of 5. The total magnification of the system is m = 10 × 5 = 50. If the object height is 2 mm, the final image height is 50 × 2 = 100 mm. Check: m is dimensionless.",
+   "shortcut": "For a two-lens system, m(total) = (v1/u1) × (v2/u2).",
+   "insight": "Magnification multiplies because each successive lens takes the already-enlarged (or reduced) image and scales it further by its own factor.",
+   "trap": "Adding magnifications (m1 + m2) instead of multiplying them.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/f9c352aad1c973e3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Total Magnification in Lens",
+      "Check: m is dimensionless"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Convex Lens: Object Between Focus and Optical Centre",
+   "gist": "Placing an object within the focal length of a convex lens produces a virtual, erect, and magnified image.",
+   "core": "When an object is placed between the first principal focus (F) and the optical centre of a convex lens, the refracted rays diverge on the other side. To an observer, these rays appear to originate from a point behind the object. Consequently, the image formed is virtual (cannot be caught on a screen), erect (upright), and magnified. This is the operating principle of a simple magnifier or reading glass. As the object moves closer to the focus, the magnification increases. If the object is exactly at the focus, the image forms at infinity. This specific case produces a negative value for v in the lens formula.",
+   "formula": "\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}",
+   "example": "An object is 5 cm from a convex lens of focal length 10 cm. u = -5 cm, f = +10 cm. 1/v = 1/10 + 1/(-5) = -1/10, so v = -10 cm. m = v/u = (-10)/(-5) = +2. Check: m is positive, so the image is erect and magnified.",
+   "shortcut": "For virtual images in a convex lens, |u| < f and the image is always larger than the object.",
+   "insight": "This is the only configuration where a single convex lens acts as a magnifying glass for a real object.",
+   "trap": "Assuming the image is real because the lens is convex; it is virtual when u < f.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/166040d91062aa5d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Convex Lens",
+      "1/v - 1/u = 1/f",
+      "Check: m is positive"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Convex Lens: Object Between F and 2F",
+   "gist": "An object placed between F and 2F results in a real, inverted, and magnified image beyond 2F.",
+   "core": "When an object is positioned between the focus (F) and twice the focal length (2F) of a convex lens, the refracted rays converge on the opposite side at a distance greater than 2F. The resulting image is real, meaning it can be projected onto a screen. The image is also inverted and larger than the object (magnified). This configuration is commonly used in film projectors where a small slide or film is projected as a large image on a distant screen. As the object moves from 2F towards F, the image moves from 2F towards infinity and its size increases significantly.",
+   "formula": "m = \\frac{v}{u} < -1",
+   "example": "A 2 cm tall object is 15 cm from a lens with f = 10 cm. u = -15 cm, f = 10 cm. 1/v = 1/10 + 1/(-15) = 1/30. v = +30 cm. m = 30/(-15) = -2. Image height = -2 × 2 = -4 cm. Check: Negative height means inverted.",
+   "shortcut": "When f < |u| < 2f, the image is real, inverted, and magnified (|m| > 1).",
+   "insight": "The lens 'stretches' the image more as the object approaches the focus from the 2F position.",
+   "trap": "Forgetting that real images are always inverted for a single lens system.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/b17478c4d56204d3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Convex Lens: Object Between F and 2F",
+      "m = v/u < -1",
+      "As the object moves from 2F towards F",
+      "Check: Negative height means inverted"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Convex Lens: Object at 2F",
+   "gist": "When the object is at 2F, the lens forms a real, inverted image at 2F on the other side with a magnification of -1.",
+   "core": "Placing an object at a distance of exactly 2f from a convex lens results in an image formed at 2f on the opposite side of the lens. The image is real and inverted. Mathematically, substituting u = -2f into the thin lens formula yields v = 2f. The magnification m = v/u = 2f/(-2f) = -1, indicating that the image is exactly the same size as the object. This point represents the transition where the image size changes from being diminished (when u > 2f) to being magnified (when u < 2f). It is a standard reference point for testing lenses.",
+   "formula": "v = 2f, m = -1",
+   "example": "An object is at 40 cm from a convex lens of f = 20 cm. u = -40, f = 20. 1/v = 1/20 + 1/(-40) = 1/40. v = +40 cm. Magnification m = 40/(-40) = -1. Image size equals object size. Check: v = |u| when u = -2f.",
+   "shortcut": "At u = 2f, image distance v = 2f and size is identical. Total distance between object and real image is 4f.",
+   "insight": "This is the point of perfect symmetry in ray tracing for a thin convex lens.",
+   "trap": "Thinking the image is erect because it is at the same distance; real images are inverted.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/c6540353afd41895.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Convex Lens: Object at 2F",
+      "v = 2f, m = -1",
+      "Check: v = |u| when u = -2f"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Concave Lens Image Properties",
+   "gist": "A concave lens always forms a virtual, erect, and diminished image of a real object, regardless of distance.",
+   "core": "A concave lens, also known as a diverging lens, causes parallel rays to diverge as if they are coming from the first principal focus. For any real object placed at any distance from the lens, the rays always appear to meet between the focus and the optical centre on the same side as the object. Thus, the image is always virtual, erect, and smaller than the object (diminished). Because v and u are both negative and |v| < |u|, the magnification m = v/u is always a positive fraction less than 1. This lens cannot form a real image of a real object.",
+   "formula": "0 < m < 1",
+   "example": "An object is 20 cm from a concave lens with f = -20 cm. u = -20, f = -20. 1/v = 1/(-20) + 1/(-20) = -2/20. v = -10 cm. m = (-10)/(-20) = +0.5. The image is half the size. Check: m is positive and less than 1.",
+   "shortcut": "Concave lens = Always Virtual, Erect, Diminished (VED). Focal length is always negative.",
+   "insight": "A concave lens 'pushes' the image closer to the lens and shrinks it, which is why it is used to correct nearsightedness.",
+   "trap": "Trying to find a 'real image' case for a concave lens with a real object; it doesn't exist.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/9fe65503cdab1090.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "optics",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "optics",
+     "element": "concave_lens",
+     "u": 2,
+     "h": 1,
+     "i": 0,
+     "n": 1.5,
+     "caption": "Concave lens: Always virtual, erect, and diminished"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Lateral vs. Angular Magnification",
+   "gist": "Lateral magnification refers to the ratio of linear heights, while angular magnification relates to the angles subtended at the eye.",
+   "core": "Lateral (or linear) magnification, m, is the ratio of the image height to the object height (h'/h). For a lens, this equals v/u. It describes how much larger the physical image is compared to the object. Angular magnification (or magnifying power), M, is the ratio of the angle subtended by the image to the angle subtended by the object when placed at the near point. In optical instruments like telescopes, the object is often at infinity, making linear height comparison meaningless; hence, angular magnification is used to describe how much 'larger' the object appears to the eye.",
+   "formula": "m = \\frac{h'}{h} = \\frac{v}{u}",
+   "example": "A lens forms a 4 cm tall image of a 2 cm object. Lateral magnification m = 4/2 = 2. If the object subtends 1° at the naked eye and the image subtends 5° through a lens, the angular magnification is 5. Check: Both are ratios and unitless.",
+   "shortcut": "Use m = v/u for lenses and mirrors; use M = β/α for instruments like microscopes.",
+   "insight": "A telescope doesn't make a star physically larger; it increases the angle it occupies in your field of view.",
+   "trap": "Using the formula m = v/u to calculate the magnifying power of a telescope.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/7ca423941bf3927c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Lateral vs. Angular Magnification",
+      "m = (h')/h = v/u",
+      "In optical instruments like telescopes",
+      "Check: Both are ratios and unitless"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s04",
+   "title": "Small Angle Approximation in Ray Optics",
+   "gist": "For paraxial rays, angles are small enough that sinθ ≈ tanθ ≈ θ, simplifying refraction and reflection laws.",
+   "core": "Ray optics derivations for spherical mirrors and lenses rely on the paraxial ray assumption. These are rays that make very small angles with the principal axis and strike close to the pole or optical centre. For an angle θ in radians, when θ is small, the arc length, the sine, and the tangent are nearly equal. This approximation allows us to replace sin(i) with i in Snell's Law (n1*i = n2*r) and relate distances using simple geometry. Without this, the lens and mirror formulas would not be simple algebraic equations. The derivation fails for large apertures where 'spherical aberration' occurs because marginal rays do not meet at the same focus.",
+   "formula": "\\sin\\theta \\approx \\tan\\theta \\approx \\theta",
+   "example": "For an angle of 5°, θ in radians is 5 × (π/180) ≈ 0.08727. sin(5°) ≈ 0.08716 and tan(5°) ≈ 0.08749. The difference is about 0.38%. Check: sin and tan values are nearly identical for θ < 10°.",
+   "shortcut": "Small angle approximation is the reason we can use n1/u + n2/v = (n2-n1)/R for spherical surfaces.",
+   "insight": "This approximation turns complex trigonometric relations into linear ones, making basic optical design possible.",
+   "trap": "Applying standard lens formulas to 'marginal rays' (rays far from the axis) where the approximation fails.",
+   "ncert": "NCERT Physics XII, 9.5 Refraction at Spherical Surfaces and by Lenses",
+   "figure": {
+    "key": "kit/03c5d5c721d9c922.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Small Angle Approximation in Ray",
+      "sinθ ≈ tanθ ≈ θ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s05",
+   "title": "Minimum deviation (Dₘ): i = e and r₁ = r₂",
+   "gist": "At minimum deviation, the light path is symmetric and the internal refracted ray is parallel to the prism base.",
+   "core": "As the angle of incidence i increases, the deviation δ first decreases to a minimum value Dₘ and then increases again. This unique state occurs when the path of light through the prism is perfectly symmetric, meaning the angle of incidence i equals the angle of emergence e. Consequently, the internal refraction angles are also equal (r₁ = r₂ = r). From geometry, 2r = A, so r = A/2. In this specific configuration, the ray passing through the interior of the prism is parallel to the base if the prism is isosceles. Since the path is reversible, any other value of deviation δ (greater than Dₘ) corresponds to two possible angles of incidence. The graph of δ vs i is a characteristic parabola-like curve.",
+   "example": "A ray undergoes minimum deviation in a 60° prism with internal refraction angle r = 30° and incidence angle i = 48.6°. Then Dₘ = 2i - A = 2(48.6°) - 60° = 37.2°. Check: r = A/2 = 30°.",
+   "shortcut": "At Dₘ, the ray inside the prism is always parallel to the base for an equilateral or isosceles prism.",
+   "insight": "The symmetry of the δ-i graph arises because light rays are reversible; switching i and e gives the same path in reverse.",
+   "trap": "Assuming i = r at minimum deviation. Only i = e and r₁ = r₂ = A/2 hold true.",
+   "ncert": "NCERT Physics XII, 9.6 Refraction Through a Prism",
+   "figure": {
+    "key": "kit/5d000428c80bdb71.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Minimum deviation",
+      "Check: r = A/2 = 30°"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Simple Microscope: Single Convex Lens Magnifier",
+   "gist": "A single converging lens of short focal length used to form an erect, magnified, and virtual image of a nearby object.",
+   "core": "A simple microscope consists of a single convex lens. To act as a magnifier, the object must be placed within the focal length (u < f). The eye is positioned close to the lens on the opposite side to view the resulting virtual, erect, and enlarged image. This setup allows the object to be brought closer than the near point D, thereby increasing the visual angle subtended at the eye. The maximum magnification is limited by the practical constraints of making very small focal length lenses. It is typically used for reading small print or observing jewelry. The image is formed on the same side as the object.",
+   "formula": "m = \\frac{v}{u}",
+   "example": "A lens has a focal length f = 5 cm. To see an object with a magnification of 5, the object distance u is found from m = f/(f+u) in magnitude. If the image is at infinity, u = f = 5 cm. If m = 6 and image is at D = 25 cm, u = 4.17 cm.\nCheck: m = D/f = 25/5 = 5 (at infinity).",
+   "shortcut": "To act as a magnifier, the object must be placed between the optical center and the principal focus.",
+   "insight": "The lens doesn't just 'enlarge' the object; it allows you to bring the object much closer to your eye than the 25 cm limit while keeping the image sharp.",
+   "trap": "Placing the object beyond the focal length; this produces a real, inverted image which cannot act as a simple magnifier for the eye.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/b5364f83fc4958d0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Simple Microscope",
+      "m = v/u",
+      "Check: m = D/f = 25/5 = 5 (at infinity)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "The Near Point (D) for Comfortable Viewing",
+   "gist": "The minimum distance at which the human eye can focus on an object clearly without undue strain, standardly taken as 25 cm.",
+   "core": "The human eye has a limit to its accommodation. While it can see objects at infinity with a relaxed lens, viewing objects very close requires the ciliary muscles to strain and thicken the lens. The closest distance for clear, comfortable vision is the near point, denoted by D. For a normal adult eye, D is approximately 25 cm. If an object is placed closer than D, the image on the retina becomes blurred. Optical instruments are often designed to form the final image at D for maximum angular size, or at infinity for maximum comfort. This distance D varies with age but is treated as a constant 25 cm in standard optics problems.",
+   "formula": "D \\approx 25\\text{ cm}",
+   "example": "An object of height 1 mm is placed at the near point D = 25 cm. The angle subtended at the eye is θ ≈ h/D = 1/250 = 0.004 radians. If moved to 10 cm, the angle increases to 0.01 rad, but the eye cannot focus properly.\nCheck: 0.004 rad ≈ 0.23 degrees.",
+   "shortcut": "Always use D = 25 cm in magnification formulas unless a different near-point distance is specifically provided.",
+   "insight": "Think of D as the 'sweet spot' where the object appears largest while remaining perfectly sharp and comfortable to look at for long periods.",
+   "trap": "Assuming D is the focal length of the eye; D is actually the least distance of distinct vision, a property of the eye's muscle range.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/5fa043b945a53e04.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Near Point for Comfortable",
+      "D ≈ 25 cm",
+      "distance D varies with age",
+      "Check: 0.004 rad ≈ 0.23 degrees"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Magnification at Near Point: m = 1 + D/f",
+   "gist": "The linear magnification of a simple microscope when the final image is formed at the least distance of distinct vision (D).",
+   "core": "When the object is adjusted such that the virtual image is formed at the near point (v = -D), the simple microscope provides its maximum possible magnification. Using the lens formula 1/v - 1/u = 1/f, and substituting v = -D, we derive the magnification m = v/u = 1 + D/f. This represents the ratio of the height of the image to the height of the object. While this provides a larger image than the infinity case, it causes more strain on the eye because the ciliary muscles must fully contract to focus at D. This formula is the standard for 'maximum magnifying power'.",
+   "formula": "m = 1 + \\frac{D}{f}",
+   "example": "A magnifying glass has a focal length of 5 cm. For the image to form at the near point D = 25 cm, the magnification m = 1 + 25/5 = 1 + 5 = 6. The object must be placed at u = v/m = -25/6 = -4.17 cm.\nCheck: m is unitless; 1 + 5 = 6.",
+   "shortcut": "Magnification at D is always exactly 1 greater than magnification at infinity (mD = m_∞ + 1).",
+   "insight": "The '+1' in the formula comes from the fact that we are comparing the image size at D to the object size if it were placed at D without a lens.",
+   "trap": "Using this formula when the problem states the 'eye is relaxed' or 'image is at infinity'.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/80801bf17a626312.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Magnification at Near Point",
+      "m = 1 + D/f",
+      "Check: m is unitless; 1 + 5 = 6"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Magnification for Relaxed Eye: m = D/f",
+   "gist": "Angular magnification when the object is at the focus, resulting in an image at infinity for comfortable, strain-free viewing.",
+   "core": "When the object is placed exactly at the focal point (u = f), the rays emerge parallel, and the virtual image is formed at infinity. In this state, the eye is 'relaxed' or 'unaccommodated'. Since the image distance is infinite, we use angular magnification: the ratio of the angle subtended by the image (θᵢ = h/f) to the angle subtended by the object if it were at D (θₒ = h/D). This yields m = D/f. Although the magnification is slightly less than the near-point case (m = 1 + D/f), it is preferred for prolonged observation to avoid eye fatigue.",
+   "formula": "m = \\frac{D}{f}",
+   "example": "A student uses a convex lens of focal length f = 10 cm to read a map with a relaxed eye. Taking D = 25 cm, the angular magnification is m = D/f = 25/10 = 2.5. The image appears at infinity.\nCheck: m = 25/10 = 2.5 (no units).",
+   "shortcut": "Relaxed eye = Image at infinity = u = f. Always use m = D/f in this condition.",
+   "insight": "At infinity, the rays entering the eye are parallel, which is the natural resting state for the eye's refractive system.",
+   "trap": "Confusing linear magnification (v/u) with angular magnification for images at infinity.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/21552924f73509bd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Magnification for Relaxed Eye",
+      "m = D/f",
+      "Check: m = 25/10 = 2.5 (no units)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Compound Microscope: Objective and Eyepiece",
+   "gist": "A two-lens system where the objective lens creates a real magnified image, which the eyepiece then further magnifies as a simple tool.",
+   "core": "To achieve magnifications beyond the limit of a single lens (≤ 9x), a compound microscope uses two converging lenses. The 'objective' lens (short fₒ) is placed near the object and forms a real, inverted, magnified image. This first image acts as the object for the 'eyepiece' lens (short fₑ), which acts like a simple magnifier to produce a final, highly enlarged, virtual, and inverted image. The objective's magnification is linear (h'/h), while the eyepiece's is angular. Both lenses should have small focal lengths to maximize total power. The final image is always inverted relative to the original object.",
+   "formula": "m = m_o \\times m_e",
+   "example": "A microscope has an objective magnification of 10 and an eyepiece magnification of 20. The total magnification is m = 10 × 20 = 200. If the object height is 0.1 mm, the final virtual image appears to be 20 mm tall.\nCheck: Total m is the product of individual magnifications.",
+   "shortcut": "The first image must fall within the focal length of the eyepiece to produce the final virtual image.",
+   "insight": "The objective does the 'heavy lifting' of creating a real image in space, while the eyepiece allows your eye to look at that image from very close range.",
+   "trap": "Thinking the final image is erect; it is inverted because the first image was already inverted by the objective.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/b23b4a788838cc81.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Compound Microscope",
+      "m = mₒ × mₑ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Objective Magnification Approximation: L / fₒ",
+   "gist": "The linear magnification produced by the objective lens is approximately the ratio of the tube length L to its focal length fₒ.",
+   "core": "The objective lens of a microscope forms a real image of height h'. From the geometry of the ray diagram, tan β = h/fₒ = h'/L. This gives the linear magnification mₒ = h'/h = L/fₒ. This approximation holds when the object is placed just outside the focal point of the objective (u ≈ fₒ), causing the image to form far away near the eyepiece. Because fₒ is very small, even a small L results in significant magnification. This real image serves as the 'object' for the eyepiece. In modern microscopes, this value is often engraved on the objective casing (e.g., 10x, 40x).",
+   "formula": "m_o = \\frac{L}{f_o}",
+   "example": "An objective has fₒ = 0.5 cm. If the tube length L is 18 cm, its magnification is mₒ = 18 / 0.5 = 36. If an eyepiece with fₑ = 2 cm is used, total m = 36 × (25/2) = 36 × 12.5 = 450.\nCheck: 18 / 0.5 = 36 (dimensionless).",
+   "shortcut": "L is the distance between the two lenses minus their focal lengths (approx).",
+   "insight": "The smaller the fₒ, the more 'divergent' the rays become after passing through the object, leading to a much larger image at distance L.",
+   "trap": "Using fₑ instead of fₒ in the objective magnification formula.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Compound Microscope: Final Image Inversion",
+   "gist": "The final image in a compound microscope is virtual, enlarged, and inverted relative to the original object.",
+   "core": "A compound microscope uses two lenses: an objective and an eyepiece. The objective (shorter focal length) forms a real, inverted, and magnified first image of the object. This first image acts as the object for the eyepiece. The eyepiece then acts as a simple magnifier, creating a final virtual image. Because the first image was already inverted and the eyepiece (magnifier) does not re-invert it, the final image remains inverted compared to the original specimen. This is standard for biological microscopy where orientation is less critical than high magnification.",
+   "example": "In a microscope, the objective produces a magnification of -10 (inverted). The eyepiece then magnifies this by 5. The total magnification is m = mₒ × mₑ = -10 × 5 = -50. The negative sign indicates the final image is inverted. Check: Total m is the product of individual magnifications.",
+   "shortcut": "Remember: Objective = Real & Inverted image; Eyepiece = Virtual image of that inverted image. Net result = Inverted.",
+   "insight": "Think of it as a two-stage relay: the objective does the heavy lifting of 'flipping' and 'growing', and the eyepiece just blows up that result.",
+   "trap": "Assuming the eyepiece makes the image erect. Only a third 'inverting lens' or prism can do that.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/9003644ae66cc2e9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Compound Microscope",
+      "The final image in a compound"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Telescope: Angular Magnification of Distant Objects",
+   "gist": "Telescopes increase the visual angle subtended by distant objects, making them appear larger and more detailed.",
+   "core": "Unlike microscopes that enlarge tiny nearby objects, telescopes are designed for objects at vast distances (effectively infinity). The purpose is not linear magnification (which would be near zero) but angular magnification. The objective lens or mirror collects light and forms an image at its focal plane. The eyepiece then magnifies this image. This increases the angle the object subtends at the eye, allowing the retina to resolve fine details of stars or planets that otherwise appear as mere points. The magnification is the ratio of the angle subtended by the final image to the angle subtended by the object at the unaided eye.",
+   "formula": "m = \\beta / \\alpha",
+   "example": "A telescope observes the moon, which subtends 0.5° at the naked eye. If the telescope has a magnifying power of 40, the angle subtended by the image is 40 × 0.5° = 20°. Check: 20/0.5 = 40 (unitless).",
+   "shortcut": "Telescope magnification is about 'visual angle' increase, not 'size' increase in centimeters.",
+   "insight": "Stars are so far that even the best telescope cannot show their 'surface'; it only makes them brighter and increases their separation from other stars.",
+   "trap": "Thinking a telescope makes a star look like a 'disk' due to magnification; for stars, it mostly helps resolving power.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/246141f0bdd6fa4d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Telescope: Angular Magnification",
+      "m = β / α",
+      "Check: 20/0.5 = 40 (unitless)"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Refracting Telescope: Objective Design",
+   "gist": "The objective has a large focal length and a large aperture to gather maximum light from faint distant sources.",
+   "core": "In a refracting telescope, the objective lens is the primary light-gathering element. It must have a large focal length (fₒ) to achieve high magnification and a large aperture (diameter) to capture as much light as possible from faint celestial objects. A larger aperture also increases the resolving power, which is the ability to distinguish two closely spaced stars. High-quality objectives are made of achromatic doublets to minimize color distortion (chromatic aberration). However, very large lenses are difficult to support as they can only be held by their edges and tend to sag under their own weight.",
+   "example": "The Yerkes telescope has a 1.02 m diameter objective lens. Compared to a 5 cm hobbyist telescope, it has (1.02/0.05)² ≈ 416 times the light-gathering area. Check: Light gathering ∝ Diameter squared.",
+   "shortcut": "Large fₒ = High Magnification; Large Diameter = Bright Image and Sharp Detail.",
+   "insight": "The objective is like a bucket for light; the wider the bucket, the more 'faint rain' (photons) it can catch from the night sky.",
+   "trap": "Confusing large aperture with large magnification. Aperture is for brightness/resolution; fₒ is for magnification.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/33bbdd241283ea02.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Refracting Telescope",
+      "The objective has a large focal length"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Telescope Magnifying Power: m = fₒ / fₑ",
+   "gist": "Magnification is the ratio of objective focal length to eyepiece focal length for a final image at infinity.",
+   "core": "For an astronomical telescope in 'normal adjustment' (final image at infinity), the magnifying power is the ratio of the focal length of the objective (fₒ) to that of the eyepiece (fₑ). This derived from the ratio of angles β/α. To get high magnification, fₒ should be as large as possible while fₑ should be as small as possible. Since the image formed by the objective is at its focus, and this image must also lie at the focus of the eyepiece for the final rays to be parallel, the focal lengths directly determine the angular spread. This formula applies only to distant objects.",
+   "formula": "m = f_o / f_e",
+   "example": "Subtracting focal lengths, or using tube length L = vₒ + uₑ when the final image is not at infinity (object not at infinity, or eye not relaxed).\nCheck: For an image at infinity, the distance between lenses equals the sum of their focal lengths fo + fe.",
+   "shortcut": "Remember 'o over e' (fₒ / fₑ). The bigger lens on top (numerator) gives more zoom.",
+   "insight": "To change the magnification of a telescope, you don't change the whole tube; you simply swap out the eyepiece for one with a different fₑ.",
+   "trap": "Using the microscope magnification formula for a telescope. They are based on different object positions.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/a27754b29662d435.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Telescope Magnifying Power",
+      "m = fₒ / fₑ",
+      "formula applies only to distant objects",
+      "Check: For an image at infinity"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-063",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Telescope Tube Length: L = fₒ + fₑ",
+   "gist": "In normal adjustment, the distance between the objective and the eyepiece is the sum of their focal lengths.",
+   "core": "When a telescope is focused for a relaxed eye (normal adjustment), the final image is formed at infinity. For this to happen, the real image produced by the objective must fall exactly at the principal focus of the eyepiece. Since the object is at infinity, the objective forms its image at its own focal point, fₒ. Therefore, the distance from the objective to the intermediate image is fₒ, and the distance from that image to the eyepiece is fₑ. The total separation, or tube length L, is the sum fₒ + fₑ. Any deviation from this length will move the final image to a finite distance.",
+   "formula": "L = f_o + f_e",
+   "example": "A telescope has a magnifying power of 20 and a tube length of 105 cm in normal adjustment. Using m = fₒ/fₑ = 20, we get fₒ = 20fₑ. Substituting into L = fₒ + fₑ: 21fₑ = 105, so fₑ = 5 cm and fₒ = 100 cm. Check: 100 + 5 = 105 cm.",
+   "shortcut": "Normal adjustment = Relaxed eye = Image at infinity = L is maximum (fₒ + fₑ).",
+   "insight": "The tube must be at least as long as the focal length of the objective; this is why powerful refracting telescopes are often very long.",
+   "trap": "Subtracting focal lengths or using the tube length L = vₒ + uₑ for cases where the object is not at infinity.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/8ccf7191a5728d40.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Telescope Tube Length: L = fₒ + fₑ",
+      "L = fₒ + fₑ",
+      "Check: 100 + 5 = 105 cm"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-064",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Reflecting Telescope: The Cassegrain Design",
+   "gist": "Uses a large concave primary mirror and a secondary convex mirror to fold the light path and focus it.",
+   "core": "Reflecting telescopes use a curved mirror as the objective instead of a lens. In the Cassegrain design, light from a distant source hits a large primary concave mirror. Before the light reaches the focus, it is intercepted by a smaller secondary convex mirror. This secondary mirror reflects the light back through a hole in the center of the primary mirror, where the eyepiece is located. This 'folding' of light makes the telescope much shorter and more compact than a refractor of the same focal length. Most modern research telescopes, including the Hubble Space Telescope, use variations of this reflecting design.",
+   "example": "In a reflecting telescope, the primary mirror has a radius of curvature of 2 m (fₒ = 1 m). If an eyepiece of fₑ = 2 cm is used, m = fₒ/fₑ = 100/2 = 50. The mirror is supported from the back, preventing sagging. Check: Mirror focal length f = R/2.",
+   "shortcut": "Reflecting = Mirror. Cassegrain = Primary concave + Secondary convex + Hole in primary.",
+   "insight": "Mirrors are 'one-sided' optics; you can support the entire back of a 10-meter mirror, but you can't support the center of a 1-meter lens.",
+   "trap": "Thinking reflecting telescopes use only flat mirrors. The primary must be concave to converge light.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/a3d264cf3f4fdbb0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Reflecting Telescope",
+      "Most modern research telescopes",
+      "Check: Mirror focal length f = R/2"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-roaoi-v3-065",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-ray-optics-and-optical-instruments",
+   "subtopic_id": "jee-phy-12-ray-optics-and-optical-instruments-s06",
+   "title": "Advantages of Mirrors: No Chromatic Aberration",
+   "gist": "Mirrors reflect all wavelengths identically, eliminating color blurring and allowing for massive apertures.",
+   "core": "Lenses suffer from chromatic aberration because different colors (wavelengths) of light refract by different amounts, focusing at slightly different points. Mirrors, however, obey the law of reflection (θᵢ = θᵣ) identically for all wavelengths, so they have zero chromatic aberration. Additionally, parabolic mirrors eliminate spherical aberration. Structurally, mirrors are superior for large telescopes because they are lighter than lenses of the same size and can be supported across their entire back surface. Lenses must be transparent and defect-free throughout their volume, whereas only the surface of a mirror needs to be perfect.",
+   "example": "A 1-meter lens is heavy and shows 'rainbow' edges around stars. A 1-meter mirror is lighter, has no rainbow edges (no chromatic aberration), and can be made much cheaper with better support. Check: Reflection is wavelength independent.",
+   "shortcut": "No refraction = No dispersion = No chromatic aberration. This is why all 'Big Eyes' are mirrors.",
+   "insight": "Since light doesn't pass 'through' a mirror, the glass doesn't even need to be perfectly clear inside; it just needs to hold a perfect shape.",
+   "trap": "Stating that mirrors have no aberrations at all. They still have spherical aberration unless they are parabolic.",
+   "ncert": "NCERT Physics XII, 9.7 Optical Instruments",
+   "figure": {
+    "key": "kit/f1b3b8c8b2c0da13.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Advantages of Mirrors",
+      "Mirrors reflect all wavelengths"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy12-roaoi-v3-001": {
+   "family": "flow",
+   "steps": [
+    "The Laws of Reflection: θᵢ = θᵣ",
+    "θᵢ = θᵣ"
+   ]
+  },
+  "wc-phy12-roaoi-v3-002": {
+   "family": "flow",
+   "steps": [
+    "The Pole P of a Spherical Mirror",
+    "Check: Distance is a length unit (cm)"
+   ]
+  },
+  "wc-phy12-roaoi-v3-003": {
+   "family": "flow",
+   "steps": [
+    "Cartesian Sign Convention",
+    "x > 0 (along incident light)",
+    "Check: u is negative for real objects"
+   ]
+  },
+  "wc-phy12-roaoi-v3-004": {
+   "family": "optics",
+   "element": "concave_mirror",
+   "u": 1.5,
+   "h": 1,
+   "caption": "Negative u and f for a concave mirror"
+  },
+  "wc-phy12-roaoi-v3-005": {
+   "family": "flow",
+   "steps": [
+    "Principal Focus of a Concave Mirror",
+    "Check: Unit is cm and f is negative"
+   ]
+  },
+  "wc-phy12-roaoi-v3-006": {
+   "family": "mirrorrays",
+   "mirror": "convex",
+   "kind": "parallel",
+   "f": 20
+  },
+  "wc-phy12-roaoi-v3-007": {
+   "family": "mirrorrays",
+   "mirror": "concave",
+   "kind": "parallel",
+   "f": 15,
+   "note": "f = R/2"
+  },
+  "wc-phy12-roaoi-v3-008": {
+   "family": "flow",
+   "steps": [
+    "The Focal Plane",
+    "such as stars in a telescope",
+    "Check: Distance from pole = f"
+   ]
+  },
+  "wc-phy12-roaoi-v3-009": {
+   "family": "optics",
+   "element": "concave_mirror",
+   "u": 1.333,
+   "h": 1,
+   "caption": "Concave mirror: Real, magnified, and inverted image."
+  },
+  "wc-phy12-roaoi-v3-010": {
+   "family": "optics",
+   "element": "concave_mirror",
+   "u": 1.5,
+   "h": 1,
+   "caption": "Ray through F reflecting parallel to the principal axis"
+  },
+  "wc-phy12-roaoi-v3-011": {
+   "family": "flow",
+   "steps": [
+    "Ray through the Center of Curvature",
+    "i = r = 0^°"
+   ]
+  },
+  "wc-phy12-roaoi-v3-012": {
+   "family": "optics",
+   "element": "concave_mirror",
+   "u": 1.33,
+   "h": 1,
+   "caption": "Real, inverted, and magnified image (u between C and F)"
+  },
+  "wc-phy12-roaoi-v3-013": {
+   "family": "optics",
+   "element": "concave_mirror",
+   "u": 0.5,
+   "h": 1,
+   "caption": "Virtual, erect, and magnified image (u < f)"
+  },
+  "wc-phy12-roaoi-v3-014": {
+   "family": "refraction",
+   "kind": "snell",
+   "n1": 1.0,
+   "n2": 1.5,
+   "i": 45
+  },
+  "wc-phy12-roaoi-v3-015": {
+   "family": "refraction",
+   "kind": "snell",
+   "n1": 1.5,
+   "n2": 1.33,
+   "i": 30
+  },
+  "wc-phy12-roaoi-v3-016": {
+   "family": "refraction",
+   "kind": "snell",
+   "n1": 1.33,
+   "n2": 1.47,
+   "i": 30,
+   "note": "Turpentine (n=1.47) floats on Water (n=1.33)"
+  },
+  "wc-phy12-roaoi-v3-017": {
+   "family": "optics",
+   "element": "plane_mirror",
+   "i": 45,
+   "n": 1.5,
+   "caption": "Lateral displacement through a parallel-sided glass slab"
+  },
+  "wc-phy12-roaoi-v3-018": {
+   "family": "refraction",
+   "kind": "depth",
+   "n1": 1.33,
+   "n2": 1.0,
+   "depth": 12.5,
+   "note": "h' = 9.4 cm"
+  },
+  "wc-phy12-roaoi-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Internal Reflection",
+    "θᵢ = θᵣ"
+   ]
+  },
+  "wc-phy12-roaoi-v3-020": {
+   "family": "flow",
+   "steps": [
+    "Critical Angle",
+    "sin ic = n₂₁ = nrarer/ndenser"
+   ]
+  },
+  "wc-phy12-roaoi-v3-021": {
+   "family": "flow",
+   "steps": [
+    "Conditions for Total Internal",
+    "i > ic and n₁ > n₂",
+    "following the laws of reflection"
+   ]
+  },
+  "wc-phy12-roaoi-v3-022": {
+   "family": "flow",
+   "steps": [
+    "Total Internal Reflection",
+    "In TIR"
+   ]
+  },
+  "wc-phy12-roaoi-v3-023": {
+   "family": "flow",
+   "steps": [
+    "High Efficiency of TIR vs.",
+    "TIR is superior to silvered mirrors for"
+   ]
+  },
+  "wc-phy12-roaoi-v3-024": {
+   "family": "photo"
+  },
+  "wc-phy12-roaoi-v3-025": {
+   "family": "photo"
+  },
+  "wc-phy12-roaoi-v3-026": {
+   "family": "flow",
+   "steps": [
+    "Ray deviation by 90° or 180° using",
+    "i > ic ⇒ sin i > 1/n"
+   ]
+  },
+  "wc-phy12-roaoi-v3-027": {
+   "family": "flow",
+   "steps": [
+    "Inverting images using Total",
+    "m = -1",
+    "Check: Height in cm"
+   ]
+  },
+  "wc-phy12-roaoi-v3-028": {
+   "family": "refraction",
+   "kind": "tir",
+   "n1": 1.5,
+   "n2": 1.47,
+   "i": 80,
+   "note": "Core (1.50) to Cladding (1.47)"
+  },
+  "wc-phy12-roaoi-v3-029": {
+   "family": "flow",
+   "steps": [
+    "Signal transmission via repeated TIR",
+    "Power Loss ≈ 0",
+    "Check: Power in mW"
+   ]
+  },
+  "wc-phy12-roaoi-v3-030": {
+   "family": "photo"
+  },
+  "wc-phy12-roaoi-v3-031": {
+   "family": "flow",
+   "steps": [
+    "Medical Endoscopy and Optical Fibers",
+    "Check: Percentage > 99%"
+   ]
+  },
+  "wc-phy12-roaoi-v3-032": {
+   "family": "flow",
+   "steps": [
+    "Spherical surface refraction",
+    "n₂/v - n₁/u = (n₂ - n₁)/R",
+    "Check: v is positive"
+   ]
+  },
+  "wc-phy12-roaoi-v3-033": {
+   "family": "flow",
+   "steps": [
+    "Normal at spherical interface",
+    "Check: All radii of a sphere are equal"
+   ]
+  },
+  "wc-phy12-roaoi-v3-034": {
+   "family": "flow",
+   "steps": [
+    "Virtual object",
+    "Check: the sign flips"
+   ]
+  },
+  "wc-phy12-roaoi-v3-035": {
+   "family": "flow",
+   "steps": [
+    "Lens Maker's Formula: 1/f =",
+    "1/f = (n₂/n₁ - 1) (1/R₁ - 1/R₂)",
+    "Check: f is positive for a convex lens"
+   ]
+  },
+  "wc-phy12-roaoi-v3-036": {
+   "family": "optics",
+   "element": "concave_lens",
+   "u": 2,
+   "h": 1,
+   "caption": "Negative focal length of a diverging concave lens"
+  },
+  "wc-phy12-roaoi-v3-037": {
+   "family": "flow",
+   "steps": [
+    "Thin lens formula: 1/v - 1/u = 1/f",
+    "1/v - 1/u = 1/f",
+    "formula is only accurate"
+   ]
+  },
+  "wc-phy12-roaoi-v3-038": {
+   "family": "flow",
+   "steps": [
+    "Equidistant foci",
+    "The two principal foci of a thin lens"
+   ]
+  },
+  "wc-phy12-roaoi-v3-039": {
+   "family": "flow",
+   "steps": [
+    "Lens ray 1",
+    "A ray incident parallel to the"
+   ]
+  },
+  "wc-phy12-roaoi-v3-040": {
+   "family": "flow",
+   "steps": [
+    "The Undeviated Ray through",
+    "In thick lenses",
+    "Check: Deviation δ = 0"
+   ]
+  },
+  "wc-phy12-roaoi-v3-041": {
+   "family": "flow",
+   "steps": [
+    "Real Image Formation by Lenses",
+    "v > 0 for real images",
+    "Check: v > f holds"
+   ]
+  },
+  "wc-phy12-roaoi-v3-042": {
+   "family": "flow",
+   "steps": [
+    "Virtual Image Formation by Lenses",
+    "v < 0 for virtual images",
+    "Check: |v| > |u| for convex"
+   ]
+  },
+  "wc-phy12-roaoi-v3-043": {
+   "family": "flow",
+   "steps": [
+    "Power of a Lens and Dioptre",
+    "Check: 1/-0.25 = -4"
+   ]
+  },
+  "wc-phy12-roaoi-v3-044": {
+   "family": "flow",
+   "steps": [
+    "Combination of Thin Lenses",
+    "Check: 1/20 - 1/25 = (5-4)/100 = 1/100"
+   ]
+  },
+  "wc-phy12-roaoi-v3-045": {
+   "family": "flow",
+   "steps": [
+    "Total Magnification in Lens",
+    "Check: m is dimensionless"
+   ]
+  },
+  "wc-phy12-roaoi-v3-046": {
+   "family": "flow",
+   "steps": [
+    "Convex Lens",
+    "1/v - 1/u = 1/f",
+    "Check: m is positive"
+   ]
+  },
+  "wc-phy12-roaoi-v3-047": {
+   "family": "flow",
+   "steps": [
+    "Convex Lens: Object Between F and 2F",
+    "m = v/u < -1",
+    "As the object moves from 2F towards F",
+    "Check: Negative height means inverted"
+   ]
+  },
+  "wc-phy12-roaoi-v3-048": {
+   "family": "flow",
+   "steps": [
+    "Convex Lens: Object at 2F",
+    "v = 2f, m = -1",
+    "Check: v = |u| when u = -2f"
+   ]
+  },
+  "wc-phy12-roaoi-v3-049": {
+   "family": "optics",
+   "element": "concave_lens",
+   "u": 2,
+   "h": 1,
+   "i": 0,
+   "n": 1.5,
+   "caption": "Concave lens: Always virtual, erect, and diminished"
+  },
+  "wc-phy12-roaoi-v3-050": {
+   "family": "flow",
+   "steps": [
+    "Lateral vs. Angular Magnification",
+    "m = (h')/h = v/u",
+    "In optical instruments like telescopes",
+    "Check: Both are ratios and unitless"
+   ]
+  },
+  "wc-phy12-roaoi-v3-051": {
+   "family": "graph",
+   "x": {
+    "label": "θ (rad)",
+    "min": 0,
+    "max": 0.4
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 0.4
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "θ"
+    },
+    {
+     "fn": "sin(x)",
+     "label": "sin θ"
+    },
+    {
+     "fn": "tan(x)",
+     "label": "tan θ"
+    }
+   ]
+  },
+  "wc-phy12-roaoi-v3-052": {
+   "family": "optics",
+   "element": "prism",
+   "i": 48.6,
+   "n": 1.53,
+   "A": 60
+  },
+  "wc-phy12-roaoi-v3-053": {
+   "family": "flow",
+   "steps": [
+    "Simple Microscope",
+    "m = v/u",
+    "Check: m = D/f = 25/5 = 5 (at infinity)"
+   ]
+  },
+  "wc-phy12-roaoi-v3-054": {
+   "family": "flow",
+   "steps": [
+    "The Near Point for Comfortable",
+    "D ≈ 25 cm",
+    "distance D varies with age",
+    "Check: 0.004 rad ≈ 0.23 degrees"
+   ]
+  },
+  "wc-phy12-roaoi-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Magnification at Near Point",
+    "m = 1 + D/f",
+    "Check: m is unitless; 1 + 5 = 6"
+   ]
+  },
+  "wc-phy12-roaoi-v3-056": {
+   "family": "flow",
+   "steps": [
+    "Magnification for Relaxed Eye",
+    "m = D/f",
+    "Check: m = 25/10 = 2.5 (no units)"
+   ]
+  },
+  "wc-phy12-roaoi-v3-057": {
+   "family": "flow",
+   "steps": [
+    "Compound Microscope",
+    "m = mₒ × mₑ"
+   ]
+  },
+  "wc-phy12-roaoi-v3-058": {
+   "family": "optics",
+   "element": "convex_lens",
+   "u": 1.05,
+   "h": 1,
+   "caption": "Objective magnification: h' is proportional to L"
+  },
+  "wc-phy12-roaoi-v3-059": {
+   "family": "flow",
+   "steps": [
+    "Compound Microscope",
+    "The final image in a compound"
+   ]
+  },
+  "wc-phy12-roaoi-v3-060": {
+   "family": "flow",
+   "steps": [
+    "Telescope: Angular Magnification",
+    "m = β / α",
+    "Check: 20/0.5 = 40 (unitless)"
+   ]
+  },
+  "wc-phy12-roaoi-v3-061": {
+   "family": "flow",
+   "steps": [
+    "Refracting Telescope",
+    "The objective has a large focal length"
+   ]
+  },
+  "wc-phy12-roaoi-v3-062": {
+   "family": "flow",
+   "steps": [
+    "Telescope Magnifying Power",
+    "m = fₒ / fₑ",
+    "formula applies only to distant objects",
+    "Check: For an image at infinity"
+   ]
+  },
+  "wc-phy12-roaoi-v3-063": {
+   "family": "flow",
+   "steps": [
+    "Telescope Tube Length: L = fₒ + fₑ",
+    "L = fₒ + fₑ",
+    "Check: 100 + 5 = 105 cm"
+   ]
+  },
+  "wc-phy12-roaoi-v3-064": {
+   "family": "flow",
+   "steps": [
+    "Reflecting Telescope",
+    "Most modern research telescopes",
+    "Check: Mirror focal length f = R/2"
+   ]
+  },
+  "wc-phy12-roaoi-v3-065": {
+   "family": "flow",
+   "steps": [
+    "Advantages of Mirrors",
+    "Mirrors reflect all wavelengths"
+   ]
+  }
+ },
+ "regeom": {
+  "replaced": [
+   "wc-phy12-roaoi-v3-006",
+   "wc-phy12-roaoi-v3-007",
+   "wc-phy12-roaoi-v3-014",
+   "wc-phy12-roaoi-v3-015",
+   "wc-phy12-roaoi-v3-016",
+   "wc-phy12-roaoi-v3-018",
+   "wc-phy12-roaoi-v3-051",
+   "wc-phy12-roaoi-v3-052",
+   "wc-phy12-roaoi-v3-028"
+  ],
+  "unresolved": {
+   "wc-phy12-roaoi-v3-001": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-002": [
+    "label (184, 176, 196, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-003": [
+    "label (184, 176, 196, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-005": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-008": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-011": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-019": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-020": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-021": [
+    "figure shows 41.1 ('TIR as 45° > 41.1°') - not in the card's text"
+   ],
+   "wc-phy12-roaoi-v3-022": [
+    "label (68, 139, 139, 153) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-023": [
+    "text family again"
+   ],
+   "wc-phy12-roaoi-v3-026": [
+    "judge: Diagram shows refraction in water instead of the required 90 or 180 degree TIR prism."
+   ],
+   "wc-phy12-roaoi-v3-027": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-029": [
+    "text family again"
+   ],
+   "wc-phy12-roaoi-v3-032": [
+    "judge: Diagram shows flat surface refraction instead of spherical surface refraction."
+   ],
+   "wc-phy12-roaoi-v3-033": [
+    "judge: Diagram shows a flat interface instead of a spherical boundary with center C."
+   ],
+   "wc-phy12-roaoi-v3-034": [
+    "text family again"
+   ],
+   "wc-phy12-roaoi-v3-035": [
+    "label (300, 176, 320, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-037": [
+    "label (300, 176, 320, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-038": [
+    "label (300, 176, 320, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-039": [
+    "label (300, 176, 320, 192) touches a line",
+    "label (366, 176, 394, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-040": [
+    "label (300, 176, 320, 192) touches a line",
+    "label (366, 176, 394, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-041": [
+    "label (300, 176, 320, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-042": [
+    "label (300, 176, 320, 192) touches a line",
+    "label (199, 99, 211, 117) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-043": [
+    "text family again"
+   ],
+   "wc-phy12-roaoi-v3-044": [
+    "text family again"
+   ],
+   "wc-phy12-roaoi-v3-045": [
+    "text family again"
+   ],
+   "wc-phy12-roaoi-v3-046": [
+    "label (300, 176, 320, 192) touches a line",
+    "label (199, 99, 211, 117) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-047": [
+    "label (300, 176, 320, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-048": [
+    "label (300, 176, 320, 192) touches a line",
+    "label (366, 176, 394, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-050": [
+    "label (300, 176, 320, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-053": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-054": [
+    "judge: Diagram shows refraction through a boundary, completely unrelated to the human eye near point."
+   ],
+   "wc-phy12-roaoi-v3-055": [
+    "label (300, 176, 320, 192) touches a line"
+   ],
+   "wc-phy12-roaoi-v3-056": [
+    "duplicate figure"
+   ],
+   "wc-phy12-roaoi-v3-057": [
+    "text family again"
+   ],
+   "wc-phy12-roaoi-v3-059": [
+    "text family again"
+   ]
+  },
+  "stopped": null
+ }
+}

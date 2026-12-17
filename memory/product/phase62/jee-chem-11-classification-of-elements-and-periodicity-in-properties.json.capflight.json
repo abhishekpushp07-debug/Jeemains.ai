@@ -1,0 +1,827 @@
+{
+"specs": {
+"Dobereiner's Triads: Middle element's atomic weight is roughly the average of the outer two.": {
+"family": "graph",
+"x": {
+"label": "Element",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Atomic Weight",
+"min": 0,
+"max": 50
+},
+"bars": [
+{
+"x": 1,
+"y": 6.9,
+"label": "Li"
+},
+{
+"x": 2,
+"y": 23.0,
+"label": "Na"
+},
+{
+"x": 3,
+"y": 39.1,
+"label": "K"
+}
+],
+"caption": "Dobereiner's Triad: Atomic Weights of Li, Na, and K"
+},
+"Newlands' Law was found to be valid only for elements up to Calcium.": {
+"family": "trend",
+"elements": [
+"Li",
+"Be",
+"B",
+"C",
+"N",
+"O",
+"F",
+"Na",
+"Mg",
+"Al",
+"Si",
+"P",
+"S",
+"Cl",
+"K",
+"Ca"
+],
+"values": [
+7,
+9,
+11,
+12,
+14,
+16,
+19,
+23,
+24,
+27,
+28,
+31,
+32,
+35.5,
+39,
+40
+],
+"property": "Atomic Weight",
+"caption": "Newlands' Law: Elements up to Calcium"
+},
+"Mendeleev predicted properties for undiscovered elements like Eka-aluminium (Gallium) and Eka-silicon (Germanium).": {
+"family": "mendeleev",
+"element": "eka-aluminium",
+"caption": "Mendeleev's Prediction for Eka-aluminium (Gallium)"
+},
+"Moseley showed atomic number is more fundamental than atomic mass via X-ray frequency plots.": {
+"family": "graph",
+"x": {
+"label": "Z",
+"min": 10,
+"max": 30
+},
+"y": {
+"label": "sqrt(v)",
+"min": 10,
+"max": 30
+},
+"curves": [
+{
+"fn": "x - 1",
+"label": "sqrt(v) ∝ Z"
+}
+],
+"caption": "Moseley's Law: Square Root of X-ray Frequency vs Z"
+},
+"Modern Periodic Law: Physical and chemical properties are periodic functions of atomic numbers.": {
+"family": "ptable",
+"highlight": "period:2",
+"caption": "Modern Periodic Table: Properties as Functions of Z"
+},
+"IUPAC 1984 recommendations replaced older group notations (IA-VIIB) with numbers 1 to 18.": {
+"family": "ptable",
+"highlight": "group:18",
+"caption": "IUPAC Group Notation: 1 to 18"
+},
+"Electronic configuration: The distribution of electrons into orbitals (s, p, d, f) of an atom.": {
+"family": "boxes",
+"Z": 24,
+"caption": "Electronic Configuration of Chromium (Cr, Z=24)"
+},
+"Sixth period (n=6) contains 32 elements, including the 4f-inner transition (lanthanoid) series.": {
+"family": "aufbau",
+"Z": 71,
+"caption": "Sixth Period: Including the 4f Lanthanoid Series"
+},
+"Seventh period (n=7) contains the 5f-inner transition (actinoid) series, mostly man-made radioactive elements.": {
+"family": "aufbau",
+"Z": 103,
+"caption": "Seventh Period: Including the 5f Actinoid Series"
+},
+"s-Block (Groups 1-2): Reactive metals with ns1 or ns2 configurations and low ionization enthalpies.": {
+"family": "ptable",
+"highlight": "s",
+"caption": "The s-Block: Reactive Metals (Groups 1 and 2)"
+},
+"p-Block (Groups 13-18): Configurations from ns2np1 to ns2np6; includes metals, non-metals, and metalloids.": {
+"family": "ptable",
+"highlight": "p",
+"caption": "The p-Block: Groups 13 to 18"
+},
+"Representative Elements: Collective name for s-block and p-block elements, excluding noble gases.": {
+"family": "ptable",
+"elements": [
+"Li",
+"Be",
+"B",
+"C",
+"N",
+"O",
+"F",
+"Na",
+"Mg",
+"Al",
+"Si",
+"P",
+"S",
+"Cl"
+],
+"caption": "Representative Elements: s-block and p-block"
+},
+"Noble Gases (Group 18): Completely filled valence shells (ns2np6); exhibit very low chemical reactivity.": {
+"family": "boxes",
+"Z": 18,
+"caption": "Group 18 Noble Gas Configuration (Argon)"
+},
+"Halogens (Group 17) and Chalcogens (Group 16) have highly negative electron gain enthalpies.": {
+"family": "trend",
+"elements": [
+"F",
+"Cl",
+"O",
+"S"
+],
+"values": [
+-328,
+-349,
+-141,
+-200
+],
+"property": "EA (kJ/mol)",
+"caption": "Electron Gain Enthalpies of Halogens and Chalcogens"
+},
+"d-Block (Groups 3-12): Transition elements with general outer configuration (n-1)d1-10 ns0-2.": {
+"family": "ptable",
+"highlight": "d",
+"caption": "The d-Block: Transition Elements (Groups 3-12)"
+},
+"Zn, Cd, and Hg are d-block but not typical transition metals (full d-orbitals).": {
+"family": "boxes",
+"Z": 30,
+"caption": "Zinc (Z=30): Non-typical Transition Metal (Full d)"
+},
+"f-Block (Inner-Transition): Lanthanoids and Actinoids with electrons filling (n-2)f orbitals; all are metals.": {
+"family": "ptable",
+"highlight": "f",
+"caption": "The f-Block: Lanthanoids and Actinoids"
+},
+"Metals comprise >78% of elements; non-metals are at the top-right of the table.": {
+"family": "ptable",
+"highlight": "metals",
+"caption": "Metals (>78% of Elements) vs Non-metals"
+},
+"Across a period, atomic radius decreases as effective nuclear charge increases in the same shell.": {
+"family": "ptrend",
+"property": "radius",
+"series": "period2",
+"caption": "Atomic Radius Decrease Across Period 2"
+},
+"Down a group, atomic radius increases as the principal quantum number (n) increases.": {
+"family": "ptrend",
+"property": "radius",
+"series": "group1",
+"caption": "Atomic Radius Increase Down Group 1"
+},
+"Noble gas radii (van der Waals) are larger than covalent radii of preceding elements.": {
+"family": "trend",
+"elements": [
+"F",
+"Ne"
+],
+"values": [
+64,
+160
+],
+"property": "Atomic Radius (pm)",
+"caption": "Covalent vs Van der Waals Radii: F and Ne"
+},
+"Cations are smaller than parent atoms due to fewer electrons and same nuclear charge.": {
+"family": "trend",
+"elements": [
+"Na",
+"Na+"
+],
+"values": [
+186,
+102
+],
+"property": "Radius (pm)",
+"caption": "Size Comparison: Sodium Atom vs Sodium Cation"
+},
+"Anions are larger than parent atoms due to increased electron repulsion and lower Z-effective.": {
+"family": "trend",
+"elements": [
+"F",
+"F-"
+],
+"values": [
+64,
+133
+],
+"property": "Radius (pm)",
+"caption": "Size Comparison: Fluorine Atom vs Fluoride Anion"
+},
+"Isoelectronic species: Atoms and ions with the same total number of electrons.": {
+"family": "isoelectronic",
+"species": [
+"N³⁻",
+"O²⁻",
+"F⁻",
+"Na⁺",
+"Mg²⁺",
+"Al³⁺"
+],
+"caption": "Isoelectronic Species with 10 Electrons"
+},
+"Ionization Enthalpy: Energy needed to remove an electron from an isolated gaseous ground-state atom.": {
+"family": "graph",
+"x": {
+"label": "Reaction Coordinate",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Potential Energy",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "5/(1+exp(-2*(x-2.5)))",
+"label": "A → A+ + e-"
+}
+],
+"caption": "Energy Required for Ionization (Enthalpy ΔH)"
+},
+"Ionization enthalpy generally increases across a period due to decreasing size and increasing Z-effective.": {
+"family": "ptrend",
+"property": "IE1",
+"series": "period2",
+"caption": "Ionization Enthalpy Increase Across Period 2"
+},
+"Ionization enthalpy decreases down a group as shielding and atomic size increase.": {
+"family": "ptrend",
+"property": "IE1",
+"series": "group1",
+"caption": "Ionization Enthalpy Decrease Down Group 1"
+},
+"Be has higher IE1 than B because 2s electrons are more penetrating than 2p.": {
+"family": "boxes",
+"Z": 4,
+"caption": "Stable 2s2 Configuration of Beryllium"
+},
+"N has higher IE1 than O due to the stability of half-filled p-orbitals (2p3).": {
+"family": "boxes",
+"Z": 7,
+"caption": "Half-filled 2p3 Stability of Nitrogen"
+},
+"Noble gases have the highest IE in their periods due to closed-shell stability.": {
+"family": "ptrend",
+"property": "IE1",
+"series": "period2",
+"caption": "High IE1 of Neon due to Closed Shell Stability"
+},
+"Group 1 metals have the lowest IE in their periods, making them highly reactive.": {
+"family": "ptrend",
+"property": "IE1",
+"series": "period3",
+"caption": "Low IE1 of Group 1 (Sodium) in Period 3"
+},
+"Metallic character correlates with low ionization enthalpy (increases down a group).": {
+"family": "trend",
+"elements": [
+"Li",
+"Na",
+"K",
+"Rb",
+"Cs"
+],
+"values": [
+520,
+496,
+419,
+403,
+376
+],
+"property": "IE1 (kJ/mol)",
+"caption": "Metallic Character: IE Decrease Down Group 1"
+},
+"Across a period, electron gain enthalpy generally becomes more negative towards Group 17.": {
+"family": "ptrend",
+"property": "EA",
+"series": "period2",
+"caption": "EA Trend Across Period 2 (Excluding Noble Gases)"
+},
+"Down a group, electron gain enthalpy typically becomes less negative as size increases.": {
+"family": "ptrend",
+"property": "EA",
+"series": "group17",
+"caption": "EA Trend Down Group 17: F to I"
+},
+"Oxygen's electron gain enthalpy is less negative than Sulfur due to inter-electronic repulsions.": {
+"family": "trend",
+"elements": [
+"O",
+"S"
+],
+"values": [
+-141,
+-200
+],
+"property": "EA (kJ/mol)",
+"caption": "EA Comparison: Oxygen vs Sulfur"
+},
+"Fluorine has less negative electron gain enthalpy than Chlorine due to small size repulsions.": {
+"family": "trend",
+"elements": [
+"F",
+"Cl"
+],
+"values": [
+-328,
+-349
+],
+"property": "EA (kJ/mol)",
+"caption": "EA Comparison: Fluorine vs Chlorine"
+},
+"Group 2 and Group 15 show less negative values due to stable subshells.": {
+"family": "trend",
+"elements": [
+"Mg",
+"P"
+],
+"values": [
+67,
+-72
+],
+"property": "EA (kJ/mol)",
+"caption": "EA of Group 2 and 15 (Mg and P)"
+},
+"Non-metallic character correlates with highly negative electron gain enthalpy values.": {
+"family": "trend",
+"elements": [
+"F",
+"Cl",
+"Br",
+"I"
+],
+"values": [
+-328,
+-349,
+-325,
+-295
+],
+"property": "EA (kJ/mol)",
+"caption": "Non-metallic Character and Electron Gain Enthalpy"
+},
+"Pauling Scale: Assigns Fluorine a value of 4.0 as the most electronegative element.": {
+"family": "ptable",
+"elements": [
+"F"
+],
+"caption": "Fluorine: Most Electronegative Element (EN = 4.0)"
+},
+"Non-metals have high electronegativities; metals have very low electronegativities (electropositive).": {
+"family": "ptable",
+"highlight": "nonmetals",
+"caption": "High Electronegativity of Non-metals"
+},
+"Fluorine is the most electronegative (4.0), while Caesium is the least (~0.7).": {
+"family": "ptable",
+"elements": [
+"F",
+"Cs"
+],
+"caption": "EN Extremes: Fluorine (4.0) vs Caesium (0.7)"
+},
+"Diagonal relationship: Similarities between Li-Mg, Be-Al, and B-Si due to similar charge/size ratios.": {
+"family": "ptable",
+"elements": [
+"Li",
+"Mg",
+"Be",
+"Al",
+"B",
+"Si"
+],
+"caption": "Diagonal Relationships in the Periodic Table"
+},
+"Metallic character decreases and non-metallic character increases from left to right across a period.": {
+"family": "ptable",
+"highlight": "metals",
+"caption": "Decrease of Metallic Character Across a Period"
+},
+"Chemical reactivity is highest at the ends (Groups 1 and 17) and lowest in the middle.": {
+"family": "trend",
+"elements": [
+"Li",
+"C",
+"F"
+],
+"values": [
+9,
+2,
+10
+],
+"property": "Relative Reactivity",
+"caption": "Reactivity Pattern Across a Period"
+},
+"Oxide nature: Metallic oxides are generally basic; non-metallic oxides are generally acidic.": {
+"family": "oxides",
+"oxide": "Al2O3",
+"caption": "Nature of Period 3 Oxides: Na2O to Cl2O7"
+},
+"Reducing power of metals increases down a group; oxidizing power of non-metals decreases.": {
+"family": "trend",
+"elements": [
+"Li",
+"Na",
+"K",
+"Rb",
+"Cs"
+],
+"values": [
+3.04,
+2.71,
+2.93,
+2.93,
+2.92
+],
+"property": "Std Oxidation Potential (V)",
+"caption": "Reducing Power Trend of Alkali Metals"
+},
+"Properties of the middle element in a triad are intermediate between the other two members.": {
+"family": "trend",
+"elements": [
+"Li",
+"Na",
+"K"
+],
+"values": [
+6.94,
+22.99,
+39.1
+],
+"property": "Atomic Weight (u)"
+},
+"Lothar Meyer plotted atomic volume against atomic weight, revealing a periodically repeated pattern.": {
+"family": "graph",
+"x": {
+"label": "Atomic Weight",
+"min": 0,
+"max": 140
+},
+"y": {
+"label": "Atomic Volume",
+"min": 0,
+"max": 80
+},
+"curves": [
+{
+"fn": "20*sin(x/5)**2 + x/3 + 10",
+"label": "Lothar Meyer Plot"
+}
+]
+},
+"The number of elements in a period equals twice the number of available atomic orbitals.": {
+"family": "ptable",
+"highlight": "period:4"
+},
+"First period (n=1) fills the 1s orbital, containing only Hydrogen and Helium.": {
+"family": "ptable",
+"elements": [
+"H",
+"He"
+]
+},
+"Second (n=2) and Third (n=3) periods fill s and p orbitals, each containing 8 elements.": {
+"family": "ptable",
+"highlight": "period:2"
+},
+"Fourth period (n=4) includes the 3d transition series, totaling 18 elements.": {
+"family": "ptable",
+"highlight": "period:4"
+},
+"Groupwise similarity: Elements in a vertical column share the same valence shell electronic configuration.": {
+"family": "ptable",
+"highlight": "group:1"
+},
+"Inner shell electrons shield outer electrons from the nucleus, facilitating larger sizes down groups.": {
+"family": "ptrend",
+"property": "radius",
+"series": "group1"
+},
+"In isoelectronic species, radius decreases as nuclear charge (Z) increases.": {
+"family": "isoelectronic",
+"species": [
+"N³⁻",
+"O²⁻",
+"F⁻",
+"Na⁺",
+"Mg²⁺",
+"Al³⁺"
+]
+},
+"Comparison: Radius of O2- > F- > Na+ > Mg2+ despite all having 10 electrons.": {
+"family": "isoelectronic",
+"species": [
+"O²⁻",
+"F⁻",
+"Na⁺",
+"Mg²⁺"
+]
+},
+"Successive ionization enthalpies always increase (IE1 < IE2 < IE3) as charge increases.": {
+"family": "trend",
+"elements": [
+"IE1",
+"IE2",
+"IE3"
+],
+"values": [
+577,
+1816,
+2744
+],
+"property": "Al IE (kJ/mol)"
+},
+"Electron Gain Enthalpy: Enthalpy change when adding an electron to a gaseous atom.": {
+"family": "ptrend",
+"property": "EA",
+"series": "group17"
+},
+"Halogens have the most negative electron gain enthalpies to achieve noble gas configurations.": {
+"family": "ptrend",
+"property": "EA",
+"series": "group17"
+},
+"Noble gases have large positive electron gain enthalpies; electrons enter new higher energy levels.": {
+"family": "trend",
+"elements": [
+"He",
+"Ne",
+"Ar"
+],
+"values": [
+48,
+116,
+96
+],
+"property": "ΔegH (kJ/mol)"
+},
+"Electronegativity: Qualitative measure of an atom's ability to attract shared electrons in a bond.": {
+"family": "ptrend",
+"property": "EN",
+"series": "period2"
+},
+"Electronegativity increases across a period due to decreasing size and increasing nuclear charge.": {
+"family": "ptrend",
+"property": "EN",
+"series": "period2"
+},
+"Electronegativity decreases down a group due to increasing atomic size and shielding.": {
+"family": "ptrend",
+"property": "EN",
+"series": "group1"
+},
+"Second-period elements (Li-F) show anomalous properties compared to their respective groups.": {
+"family": "ptable",
+"highlight": "period:2"
+},
+"Amphoteric oxides (like Al2O3) and neutral oxides (like CO, NO) show intermediate properties.": {
+"family": "oxides",
+"oxide": "Al2O3"
+},
+"Period number corresponds to the highest principal quantum number (n) of the elements.": {
+"family": "ptable",
+"Z": 11,
+"caption": "Z=11 (Na): Period 3 corresponds to n=3"
+},
+"Elements with Z > 100 use systematic names derived from numerical roots of digits.": {
+"family": "ptable",
+"Z": 104,
+"caption": "Z=104: Systematic name Unnilquadium (Unq)"
+},
+"Covalent radius: Half the distance between two atoms bound by a single covalent bond.": {
+"family": "ptrend",
+"property": "radius",
+"series": "period2",
+"caption": "Covalent radius decrease across Period 2"
+},
+"Metallic radius: Half the internuclear distance between adjacent metal cores in a crystal.": {
+"family": "ptrend",
+"property": "radius",
+"series": "group1",
+"caption": "Metallic radius increase down Group 1"
+},
+"The penetration effect of s-electrons is greater than p, d, and f electrons.": {
+"family": "aufbau",
+"Z": 19,
+"caption": "K (Z=19): 4s filled before 3d due to penetration"
+},
+"Negative electron gain enthalpy indicates energy release; positive indicates energy is required.": {
+"family": "ptrend",
+"property": "EA",
+"series": "period3",
+"caption": "Electron gain enthalpy (EA) across Period 3"
+},
+"Energy is released when an electron is added to atoms with high Z-effective.": {
+"family": "ptrend",
+"property": "EA",
+"series": "period2",
+"caption": "EA values for high Z-effective atoms in Period 2"
+},
+"Electronegativity is not a measurable property of isolated atoms, unlike ionization enthalpy.": {
+"family": "ptrend",
+"property": "EN",
+"series": "period2",
+"caption": "Electronegativity (EN) trend across Period 2"
+},
+"Valence or oxidation state: Usually equal to valence electrons or 8 minus valence electrons.": {
+"family": "trend",
+"elements": [
+"Li",
+"Be",
+"B",
+"C",
+"N",
+"O",
+"F"
+],
+"values": [
+1,
+2,
+3,
+4,
+3,
+2,
+1
+],
+"property": "Valence",
+"caption": "Common valence (8 - valence e-) across Period 2"
+},
+"Across a period, valence with oxygen increases from 1 to 7 (Groups 1-17).": {
+"family": "trend",
+"elements": [
+"Na",
+"Mg",
+"Al",
+"Si",
+"P",
+"S",
+"Cl"
+],
+"values": [
+1,
+2,
+3,
+4,
+5,
+6,
+7
+],
+"property": "Valence (with O)",
+"caption": "Valence with oxygen increases 1 to 7 in Period 3"
+},
+"All elements in a group generally exhibit the same common valence.": {
+"family": "ptable",
+"highlight": "group:1",
+"caption": "Elements in a group share a common valence"
+}
+},
+"report": {
+"template_planned": 63,
+"spec_written": 62,
+"code_ok": 59,
+"judged_ok": 76,
+"ideas": 92,
+"template_coverage_after": 0.826,
+"second_pass_added": 30
+},
+"why": {
+"In isoelectronic species, radius decreases as nuclear charge (Z) increases.": "Duplicate of tile 32; should focus on general trend.",
+"Comparison: Radius of O2- > F- > Na+ > Mg2+ despite all having 10 electrons.": "Includes Al3+, which is not in the specified idea list.",
+"Halogens have the most negative electron gain enthalpies to achieve noble gas configurations.": "Incorrect halogen order on x-axis (Cl is more negative than F).",
+"Noble gases have large positive electron gain enthalpies; electrons enter new higher energy levels.": "Confused elements and signs; Ne has positive electron gain enthalpy.",
+"A systematic name ends with 'ium' (e.g., Z=120 is unbinilium, symbol Ubn).": "Z=120 is s-block (group 2), not p-block group 20",
+"Anomalies in second-period elements arise from small size, high electronegativity, and no d-orbitals.": "Periodic table highlights s and p blocks wrongly for period 2"
+},
+"figplan": {
+"In 1800, 31 elements were known; by 1865, 63; currently 114+ elements are identified.": "photo:periodic table evolution",
+"Classification organizes chemical facts and allows prediction of new elements for further study.": "concept",
+"Systematic grouping simplifies the study of innumerable elements and their various chemical compounds.": "concept",
+"Dobereiner's Triads: Middle element's atomic weight is roughly the average of the outer two.": "graph",
+"Properties of the middle element in a triad are intermediate between the other two members.": "trend",
+"De Chancourtois (1862) plotted elements on a cylinder by atomic weight to show periodicity.": "photo:telluric screw",
+"Newlands’ Law of Octaves: Every eighth element shows similar properties to the first.": "photo:musical notes",
+"Newlands' Law was found to be valid only for elements up to Calcium.": "trend",
+"Lothar Meyer plotted atomic volume against atomic weight, revealing a periodically repeated pattern.": "graph",
+"Mendeleev’s Periodic Law: Properties of elements are a periodic function of their atomic weights.": "photo:Dmitri Mendeleev",
+"Mendeleev predicted properties for undiscovered elements like Eka-aluminium (Gallium) and Eka-silicon (Germanium).": "mendeleev",
+"Moseley showed atomic number is more fundamental than atomic mass via X-ray frequency plots.": "graph",
+"Modern Periodic Law: Physical and chemical properties are periodic functions of atomic numbers.": "ptable",
+"Period number corresponds to the highest principal quantum number (n) of the elements.": "ptable",
+"IUPAC 1984 recommendations replaced older group notations (IA-VIIB) with numbers 1 to 18.": "ptable",
+"Elements with Z > 100 use systematic names derived from numerical roots of digits.": "ptable",
+"Numerical roots: 0=nil, 1=un, 2=bi, 3=tri, 4=quad, 5=pent, 6=hex, 7=sept, 8=oct, 9=enn.": "concept",
+"The element symbol consists of the first letters of the three numerical roots.": "concept",
+"A systematic name ends with 'ium' (e.g., Z=120 is unbinilium, symbol Ubn).": "concept",
+"Temporary systematic names prevent priority controversies before official IUPAC ratification of permanent names.": "concept",
+"Electronic configuration: The distribution of electrons into orbitals (s, p, d, f) of an atom.": "boxes",
+"The number of elements in a period equals twice the number of available atomic orbitals.": "ptable",
+"First period (n=1) fills the 1s orbital, containing only Hydrogen and Helium.": "ptable",
+"Second (n=2) and Third (n=3) periods fill s and p orbitals, each containing 8 elements.": "ptable",
+"Fourth period (n=4) includes the 3d transition series, totaling 18 elements.": "ptable",
+"Sixth period (n=6) contains 32 elements, including the 4f-inner transition (lanthanoid) series.": "aufbau",
+"Seventh period (n=7) contains the 5f-inner transition (actinoid) series, mostly man-made radioactive elements.": "aufbau",
+"Groupwise similarity: Elements in a vertical column share the same valence shell electronic configuration.": "ptable",
+"s-Block (Groups 1-2): Reactive metals with ns1 or ns2 configurations and low ionization enthalpies.": "ptable",
+"p-Block (Groups 13-18): Configurations from ns2np1 to ns2np6; includes metals, non-metals, and metalloids.": "ptable",
+"Representative Elements: Collective name for s-block and p-block elements, excluding noble gases.": "ptable",
+"Noble Gases (Group 18): Completely filled valence shells (ns2np6); exhibit very low chemical reactivity.": "boxes",
+"Halogens (Group 17) and Chalcogens (Group 16) have highly negative electron gain enthalpies.": "trend",
+"d-Block (Groups 3-12): Transition elements with general outer configuration (n-1)d1-10 ns0-2.": "ptable",
+"Transition metals typically form coloured ions, exhibit variable oxidation states, and show paramagnetism.": "photo:coloured transition salts",
+"Zn, Cd, and Hg are d-block but not typical transition metals (full d-orbitals).": "boxes",
+"f-Block (Inner-Transition): Lanthanoids and Actinoids with electrons filling (n-2)f orbitals; all are metals.": "ptable",
+"Metals comprise >78% of elements; non-metals are at the top-right of the table.": "ptable",
+"Covalent radius: Half the distance between two atoms bound by a single covalent bond.": "ptrend",
+"Metallic radius: Half the internuclear distance between adjacent metal cores in a crystal.": "ptrend",
+"Across a period, atomic radius decreases as effective nuclear charge increases in the same shell.": "ptrend",
+"Down a group, atomic radius increases as the principal quantum number (n) increases.": "ptrend",
+"Noble gas radii (van der Waals) are larger than covalent radii of preceding elements.": "trend",
+"Inner shell electrons shield outer electrons from the nucleus, facilitating larger sizes down groups.": "ptrend",
+"Cations are smaller than parent atoms due to fewer electrons and same nuclear charge.": "trend",
+"Anions are larger than parent atoms due to increased electron repulsion and lower Z-effective.": "trend",
+"Isoelectronic species: Atoms and ions with the same total number of electrons.": "isoelectronic",
+"In isoelectronic species, radius decreases as nuclear charge (Z) increases.": "isoelectronic",
+"Comparison: Radius of O2- > F- > Na+ > Mg2+ despite all having 10 electrons.": "isoelectronic",
+"Ionization Enthalpy: Energy needed to remove an electron from an isolated gaseous ground-state atom.": "graph",
+"Successive ionization enthalpies always increase (IE1 < IE2 < IE3) as charge increases.": "trend",
+"Ionization enthalpy generally increases across a period due to decreasing size and increasing Z-effective.": "ptrend",
+"Ionization enthalpy decreases down a group as shielding and atomic size increase.": "ptrend",
+"Shielding effect: Inner electrons reduce the nuclear attraction felt by outer valence electrons.": "concept",
+"Be has higher IE1 than B because 2s electrons are more penetrating than 2p.": "boxes",
+"N has higher IE1 than O due to the stability of half-filled p-orbitals (2p3).": "boxes",
+"Noble gases have the highest IE in their periods due to closed-shell stability.": "ptrend",
+"Group 1 metals have the lowest IE in their periods, making them highly reactive.": "ptrend",
+"The penetration effect of s-electrons is greater than p, d, and f electrons.": "aufbau",
+"Ionization enthalpy units are usually expressed in kJ/mol or eV per atom.": "concept",
+"Metallic character correlates with low ionization enthalpy (increases down a group).": "trend",
+"Electron Gain Enthalpy: Enthalpy change when adding an electron to a gaseous atom.": "ptrend",
+"Negative electron gain enthalpy indicates energy release; positive indicates energy is required.": "ptrend",
+"Halogens have the most negative electron gain enthalpies to achieve noble gas configurations.": "ptrend",
+"Noble gases have large positive electron gain enthalpies; electrons enter new higher energy levels.": "trend",
+"Across a period, electron gain enthalpy generally becomes more negative towards Group 17.": "ptrend",
+"Down a group, electron gain enthalpy typically becomes less negative as size increases.": "ptrend",
+"Oxygen's electron gain enthalpy is less negative than Sulfur due to inter-electronic repulsions.": "trend",
+"Fluorine has less negative electron gain enthalpy than Chlorine due to small size repulsions.": "trend",
+"Group 2 and Group 15 show less negative values due to stable subshells.": "trend",
+"Energy is released when an electron is added to atoms with high Z-effective.": "ptrend",
+"Non-metallic character correlates with highly negative electron gain enthalpy values.": "trend",
+"Electronegativity: Qualitative measure of an atom's ability to attract shared electrons in a bond.": "ptrend",
+"Pauling Scale: Assigns Fluorine a value of 4.0 as the most electronegative element.": "ptable",
+"Electronegativity increases across a period due to decreasing size and increasing nuclear charge.": "ptrend",
+"Electronegativity decreases down a group due to increasing atomic size and shielding.": "ptrend",
+"Non-metals have high electronegativities; metals have very low electronegativities (electropositive).": "ptable",
+"Electronegativity is not a measurable property of isolated atoms, unlike ionization enthalpy.": "ptrend",
+"The difference in electronegativity determines the ionic or covalent character of a bond.": "concept",
+"Fluorine is the most electronegative (4.0), while Caesium is the least (~0.7).": "ptable",
+"Electronegativity values relate to the oxidation state of the element in a compound.": "concept",
+"Valence or oxidation state: Usually equal to valence electrons or 8 minus valence electrons.": "trend",
+"Across a period, valence with oxygen increases from 1 to 7 (Groups 1-17).": "trend",
+"All elements in a group generally exhibit the same common valence.": "ptable",
+"Second-period elements (Li-F) show anomalous properties compared to their respective groups.": "ptable",
+"Anomalies in second-period elements arise from small size, high electronegativity, and no d-orbitals.": "concept",
+"Diagonal relationship: Similarities between Li-Mg, Be-Al, and B-Si due to similar charge/size ratios.": "ptable",
+"Metallic character decreases and non-metallic character increases from left to right across a period.": "ptable",
+"Chemical reactivity is highest at the ends (Groups 1 and 17) and lowest in the middle.": "trend",
+"Oxide nature: Metallic oxides are generally basic; non-metallic oxides are generally acidic.": "oxides",
+"Amphoteric oxides (like Al2O3) and neutral oxides (like CO, NO) show intermediate properties.": "oxides",
+"Reducing power of metals increases down a group; oxidizing power of non-metals decreases.": "trend"
+}
+}

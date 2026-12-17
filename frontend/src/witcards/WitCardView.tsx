@@ -1,5 +1,6 @@
 // Wit Card drawing (pockets h–j): the vector diagram on a glass plate, the pre-rendered formula (tinted at draw
 // time) and the card itself. Light, crisp, theme-aware; no raster pictures.
+import { Image } from "expo-image";
 import { type ComponentProps, memo } from "react";
 import { Platform, StyleSheet, View, type ViewStyle } from "react-native";
 import Svg, { Circle, Defs, G, Line, Marker, Path, Rect, SvgXml, Text as SvgText } from "react-native-svg";
@@ -165,7 +166,9 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
       </View>
       <T testID="witcard-title" variant="title" style={styles.title}>{card.title}</T>
       {card.formula_svg ? <Formula svg={card.formula_svg} glyphs={glyphs} maxWidth={inner} /> : null}
-      {card.diagram && bare ? (
+      {card.figure?.url && bare ? ( // Phase 61 (REQ-1269): the card's own figure in the same pearl plate
+        <View testID="witcard-figure" style={[styles.plate, { borderColor: story.plateRim, backgroundColor: story.plate }]}><StoryFigure key={`${card.id}:${card.figure.url}`} fig={card.figure} title={card.title} width={inner - 20} /></View>
+      ) : card.diagram && bare ? (
         <ThemeContext.Provider value={LIGHT}>
           <View testID="witcard-diagram" style={[styles.plate, { borderColor: story.plateRim, backgroundColor: story.plate }]}><Diagram spec={card.diagram} width={inner - 20} /></View>
         </ThemeContext.Provider>
@@ -176,12 +179,25 @@ export function WitCardView({ card, glyphs, subtopic, width, starred, onStar, in
         </View>
       ) : null}
       <T testID="witcard-core" variant="body" style={{ color: colors.textSecondary }}>{card.core}</T>
+      {card.example ? <Labelled testID="witcard-example" icon="formula" label="WORKED EXAMPLE" text={card.example} hue={h.sky} water={onWater} /> : null}
       <Labelled testID="witcard-shortcut" icon="bolt" label="EXAM SHORTCUT" text={card.shortcut} hue={h.green} water={onWater} />
       <Labelled testID="witcard-insight" icon="target" label="EXAM INSIGHT" text={card.insight} hue={h.amber} water={onWater} />
       {card.trap ? <Labelled testID="witcard-trap" icon="info" label="COMMON TRAP" text={card.trap} hue={h.coral} water={onWater} /> : null}
       <T testID="witcard-ncert" variant="caption" tone="tertiary">{card.ncert}</T>
     </Shell>
   );
+}
+
+/** Phase 61: a stored figure (Figure Kit / Commons / AI) at its own aspect, with its credit; AI figures get the code-drawn labels. */
+function StoryFigure({ fig, title, width }: { fig: NonNullable<WitCard["figure"]>; title: string; width: number }) {
+  const ar = fig.w && fig.h ? fig.h / fig.w : 0.75;
+  const credit = fig.kind === "kit" ? "" : fig.kind === "ai" ? "AI figure" : [fig.source, fig.licence].filter(Boolean).join(" · ");
+  return <View style={{ width, gap: 6 }}>
+    {/* keyed by the figure itself: a new card never shows the previous card's figure while its own loads (no recycled view) */}
+    <Image key={fig.url} recyclingKey={fig.url} source={{ uri: fig.url }} placeholder={null} style={{ width, height: Math.round(width * ar), borderRadius: 12 }} contentFit="contain" transition={0} cachePolicy="memory-disk" accessibilityLabel={`Figure: ${title}`} />
+    {fig.kind === "ai" && fig.labels?.length ? <T testID="witcard-figure-labels" variant="caption" style={{ color: palettes.light.textSecondary }}>{fig.labels.join("   ")}</T> : null}
+    {credit ? <T testID="witcard-figure-credit" variant="caption" numberOfLines={1} style={{ color: palettes.light.textTertiary }}>{credit}</T> : null}
+  </View>;
 }
 
 const LIGHT = { scheme: "light" as const, colors: palettes.light };

@@ -1,0 +1,728 @@
+{
+ "plan": {
+  "s02": [
+   "Velocity of the CM: The weighted average of particle velocities, V = (Σ mi vi) / M.",
+   "Acceleration of the CM: The weighted average of particle accelerations, A = (Σ mi ai) / M.",
+   "Newton’s Second Law for Systems: MA = F_ext; the CM moves as if total mass concentrated there.",
+   "Internal Force Cancellation: Internal forces occur in equal-opposite pairs and never affect the CM's acceleration.",
+   "Projectile Explosion Case: Internal forces don't change CM trajectory; CM continues along the original parabolic path."
+  ],
+  "s07": [
+   "Rotational Kinetic Energy Formula: K = ½ Iω², where I is the rotational analogue of mass.",
+   "Defining I for Discrete Masses: I = Σ mi ri², where ri is the perpendicular distance to axis.",
+   "I as Rotational Inertia: It measures resistance to rotational acceleration, analogous to mass in linear motion.",
+   "Factors Affecting I: Depends on mass, distribution relative to axis, and axis position and orientation.",
+   "Radius of Gyration (k): Defined by I = Mk²; represents effective distance of mass from axis.",
+   "The Flywheel Concept: High I components used in engines to resist sudden speed changes via inertia.",
+   "Dimensions and Units of I: SI unit is kg m²; dimensions are [ML²], independent of angular velocity."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s02",
+   "ideas": 5,
+   "cards": 4
+  },
+  {
+   "sub": "s07",
+   "ideas": 7,
+   "cards": 6
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Projectile Explosion Case",
+   "why": [
+    "point (8, 5.5) is not on its curve",
+    "point (6, 2.9) is not on its curve"
+   ]
+  },
+  {
+   "title": "Dimensions and Units of I",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Factors Affecting I",
+   "why": [
+    "verify: no arbitration verdict"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "point (8, 5.5) is not on its curve",
+  "point (6, 2.9) is not on its curve",
+  "free-body: body A has forces but no weight mg (add it, or say the card has no gravity)",
+  "free-body: body B has forces but no weight mg (add it, or say the card has no gravity)",
+  "core 131 words",
+  "core 131 words (90-120)"
+ ],
+ "verify": {
+  "checked": 10,
+  "agreed": 9,
+  "disputed": 1,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Factors Affecting I",
+    "issues": [
+     "physics: formula for a rod about its end is ML²/3, not ML³/3"
+    ],
+    "verdict": "no arbitration verdict: dropped"
+   }
+  ],
+  "unresolved": 1
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [],
+ "vision": [
+  {
+   "title": "Velocity of the Centre of Mass",
+   "key": "kit/c05ac33455f13c8e.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, missing the 'After' section and values from the worked example.",
+   "round": 1
+  },
+  {
+   "title": "Acceleration of the Centre of Mass",
+   "key": "kit/1f48094339adc23f.webp",
+   "pass": false,
+   "why": "Diagram shows internal tension forces incorrectly; doesn't match the card's numerical example.",
+   "round": 1
+  },
+  {
+   "title": "Newton’s Second Law for Systems: MA = F_ext",
+   "key": "kit/5dfa86ff54b4fa3c.webp",
+   "pass": true,
+   "why": "Accurately represents system mass M with net external force F_ext and acceleration vector A.",
+   "round": 1
+  },
+  {
+   "title": "Internal Force Cancellation",
+   "key": "kit/0ef5bdf08354511e.webp",
+   "pass": true,
+   "why": "Valid text-box flow correctly outlining internal force cancellation and CM formula.",
+   "round": 1
+  },
+  {
+   "title": "Rotational Kinetic Energy Formula: K = ½ Iω²",
+   "key": "kit/cbc54aced42f59d5.webp",
+   "pass": true,
+   "why": "Accurately illustrates particle velocity and radius for rotational kinetic energy derivation.",
+   "round": 1
+  },
+  {
+   "title": "Defining I for Discrete Masses: I = Σ mᵢ rᵢ²",
+   "key": "kit/55d88b480bcbeed0.webp",
+   "pass": false,
+   "why": "The text boxes contain broken fragment sentences and fail to clearly present the calculation steps.",
+   "round": 1
+  },
+  {
+   "title": "I as Rotational Inertia",
+   "key": "kit/35981ff029590978.webp",
+   "pass": true,
+   "why": "Clear comparison table showing linear and rotational motion analogies matching the card.",
+   "round": 1
+  },
+  {
+   "title": "Radius of Gyration (k)",
+   "key": "kit/8926d5a24bc8195f.webp",
+   "pass": true,
+   "why": "Accurately depicts radius of gyration concept with mass M concentrated at effective distance k.",
+   "round": 1
+  },
+  {
+   "title": "The Flywheel Concept",
+   "key": "kit/61ec5946ed3fd82a.webp",
+   "pass": false,
+   "why": "The text-box flow is cut off mid-sentence (\\",
+   "round": 1
+  },
+  {
+   "title": "Velocity of the Centre of Mass",
+   "key": "kit/853dbb7bd431fae6.webp",
+   "pass": false,
+   "why": "Example uses 2D vector velocities (East/North), but diagram shows 1D opposing velocities incorrectly.",
+   "round": 2
+  },
+  {
+   "title": "Acceleration of the Centre of Mass",
+   "key": "kit/0938f9fdc54976a1.webp",
+   "pass": false,
+   "why": "Diagram does not depict the card's specific numerical example of 4 kg and 6 kg masses.",
+   "round": 2
+  },
+  {
+   "title": "Defining I for Discrete Masses: I = Σ mᵢ rᵢ²",
+   "key": "kit/142e878e9b4ca263.webp",
+   "pass": false,
+   "why": "Diagram does not show the rod and masses from the card's specific example.",
+   "round": 2
+  },
+  {
+   "title": "The Flywheel Concept",
+   "key": "kit/68edebefa4f9053c.webp",
+   "pass": false,
+   "why": "The diagram lacks a flywheel illustration and shows incorrect vector relationships for rotational motion.",
+   "round": 2
+  },
+  {
+   "title": "Internal Force Cancellation",
+   "key": "kit/b1950a0bff561d48.webp",
+   "pass": false,
+   "why": "Internal action-reaction force arrows point away from each other incorrectly.",
+   "round": 2
+  },
+  {
+   "title": "I as Rotational Inertia",
+   "key": "kit/53961aef9f33bea9.webp",
+   "pass": true,
+   "why": "Clear translational-rotational analogy comparison table correctly matching card concepts.",
+   "round": 2
+  },
+  {
+   "title": "Velocity of the Centre of Mass",
+   "key": "kit/fa2381420c0937bb.webp",
+   "pass": true,
+   "why": "Accurately represents momentum addition for centre of mass velocity in 2D.",
+   "round": 3
+  },
+  {
+   "title": "Acceleration of the Centre of Mass",
+   "key": "kit/b29e152c6b9ee2ee.webp",
+   "pass": true,
+   "why": "Accurate diagram matches worked example with correct masses, external force, and CM acceleration.",
+   "round": 3
+  },
+  {
+   "title": "The Flywheel Concept",
+   "key": "kit/2402429a8bb7d178.webp",
+   "pass": true,
+   "why": "Accurately represents the flywheel concept with moment of inertia, torque, and angular acceleration.",
+   "round": 3
+  },
+  {
+   "title": "Internal Force Cancellation",
+   "key": "kit/7308e139c365f98a.webp",
+   "pass": false,
+   "why": "Internal force pair vectors point in wrong directions; they should be equal and opposite action-reaction.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 2,
+  "sent_to_respec": 4
+ },
+ "figure_unresolved": [
+  "Defining I for Discrete Masses: I = Σ mᵢ rᵢ²",
+  "Internal Force Cancellation"
+ ],
+ "concept_figures": 3,
+ "import": {
+  "checked": 9,
+  "imported": 9,
+  "added": 9,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-soparm-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s02",
+   "title": "Velocity of the Centre of Mass",
+   "gist": "The CM velocity is the mass-weighted average of individual particle velocities: V = (Σ mᵢ vᵢ) / M.",
+   "core": "The centre of mass (CM) serves as a single point representing the translational state of a system. To find its velocity, we differentiate the CM position vector with respect to time. Since mass is assumed constant in this context, the total mass M multiplied by the CM velocity V equals the sum of the individual momenta of all particles in the system. This implies that the total momentum of a complex system is identical to the momentum of a single particle with mass M moving at velocity V. It applies to any collection of particles, whether they form a rigid body or a gas. This result is valid regardless of the internal motions or interactions within the system.",
+   "formula": "\\vec{V} = \\frac{\\sum m_i \\vec{v}_i}{M}",
+   "example": "A 2 kg particle moves at 3 m/s east (î) and a 3 kg particle moves at 4 m/s north (ĵ). Total mass M = 5 kg. Sum of momenta = (2 × 3)î + (3 × 4)ĵ = 6î + 12ĵ kg·m/s. CM velocity V = (6î + 12ĵ) / 5 = 1.2î + 2.4ĵ m/s. Magnitude |V| = √(1.2² + 2.4²) ≈ 2.68 m/s.\nCheck: unit is m/s.",
+   "shortcut": "For two masses, V = (m₁v₁ + m₂v₂)/(m₁ + m₂). If masses are equal, V is the simple arithmetic mean of velocities.",
+   "insight": "Even if particles fly in different directions, the CM moves steadily when no net external force acts, representing the system's average mass flow.",
+   "trap": "Using speed instead of velocity vectors; always use components or vector notation to account for direction.",
+   "ncert": "NCERT Physics XI, 6.3 Motion of centre of mass",
+   "figure": {
+    "key": "kit/fa2381420c0937bb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s02",
+   "title": "Acceleration of the Centre of Mass",
+   "gist": "CM acceleration is the weighted average of particle accelerations, A = (Σ mᵢ aᵢ) / M, determined solely by external forces.",
+   "core": "By differentiating the CM velocity equation with respect to time, we obtain the acceleration of the centre of mass. The product of the total mass and the CM acceleration equals the vector sum of the products of each particle's mass and its own acceleration. Since mᵢaᵢ represents the net force on the i-th particle, MA equals the vector sum of all forces (internal and external) acting on all particles. However, internal forces always cancel in pairs according to Newton's Third Law. Thus, the CM acceleration depends only on the net external force. This holds even if the body is deforming or rotating. The CM moves as a point mass under the external field.",
+   "formula": "\\vec{A} = \\frac{\\sum m_i \\vec{a}_i}{M}",
+   "example": "Two masses, 4 kg and 6 kg, have accelerations 5 m/s² and 2 m/s² in the same direction. Total mass M = 10 kg. MA = (4 × 5) + (6 × 2) = 20 + 12 = 32 N. Acceleration of CM, A = 32 / 10 = 3.2 m/s² in that direction.\nCheck: unit is m/s².",
+   "shortcut": "Net external force F_ext = M_total × A_cm. Ignore all internal tensions, spring forces, or collisions between parts.",
+   "insight": "Think of the CM as the 'captain' of the system; while individual particles might jitter, the captain only responds to external 'orders'.",
+   "trap": "Including internal forces (like tension in a string connecting two blocks) when calculating the CM acceleration.",
+   "ncert": "NCERT Physics XI, 6.3 Motion of centre of mass",
+   "figure": {
+    "key": "kit/b29e152c6b9ee2ee.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s02",
+   "title": "Newton’s Second Law for Systems: MA = F_ext",
+   "gist": "The CM moves as if the total mass were concentrated there and all external forces were applied at that point.",
+   "core": "This principle bridges the gap between point-mass dynamics and extended body dynamics. It states that the net external force F_ext acting on a system equals the total mass M times the acceleration A of the centre of mass. This allows us to treat a complex system—like a galaxy, a rotating planet, or a human jumper—as a single particle located at the CM for translational calculations. We do not need to know the specific point of application of the external forces to find the CM's acceleration, though the point of application does matter for rotation. This law is the foundation for analyzing translational motion in rigid and non-rigid bodies alike. It applies as long as the mass M of the system remains constant.",
+   "formula": "M\\vec{A} = \\vec{F}_{ext}",
+   "example": "A 10 kg system is acted upon by two external forces: 30 N North and 40 N East. Net force F = √(30² + 40²) = 50 N. The acceleration of the centre of mass is A = F / M = 50 / 10 = 5.0 m/s² at an angle of tan⁻¹(3/4) = 37° North of East.\nCheck: 50 N / 10 kg = 5 m/s².",
+   "shortcut": "Regardless of how a body rotates or vibrates, its CM's path is determined only by the total external force and total mass.",
+   "insight": "This is why we can treat a car as a single dot in a physics problem, even though it has thousands of moving parts.",
+   "trap": "Assuming the CM acceleration is zero just because internal forces are large. Only external forces matter.",
+   "ncert": "NCERT Physics XI, 6.3 Motion of centre of mass",
+   "figure": {
+    "key": "kit/5dfa86ff54b4fa3c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-063",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s02",
+   "title": "Internal Force Cancellation",
+   "gist": "Internal forces between particles occur in equal and opposite pairs, so they sum to zero and cannot accelerate the CM.",
+   "core": "Within any system, particles exert forces on each other, such as gravitational attraction, electrostatic forces, or contact pressures. According to Newton's Third Law, if particle 1 exerts a force F₁₂ on particle 2, then particle 2 exerts an equal and opposite force F₂₁ on particle 1. When we sum all forces acting on all particles to find the total force (Σ F_i), these internal pairs (F₁₂ + F₂₁ = 0) cancel out completely. Consequently, the motion of the centre of mass is entirely independent of these internal interactions. This explains why you cannot lift yourself up by your own bootstraps or move a car by pushing from the inside. This cancellation is universal for all classical systems.",
+   "formula": "\\sum \\vec{F}_{int} = 0",
+   "example": "A man of 70 kg stands in a 30 kg boat on still water (no friction). He walks 2 m relative to the boat. The internal forces between his feet and the boat move both, but the CM of the (man + boat) system stays at exactly the same position because F_ext = 0.\nCheck: ΔR_cm = (70Δx₁ + 30Δx₂)/100 = 0.",
+   "shortcut": "If the net external force is zero, the acceleration of the centre of mass is zero, no matter what happens internally.",
+   "insight": "Internal forces can change the relative positions of parts and the kinetic energy of the system, but never the total momentum.",
+   "trap": "Thinking that internal forces do no work. They can change the system's internal energy, but not the CM momentum.",
+   "ncert": "NCERT Physics XI, 6.3 Motion of centre of mass",
+   "figure": {
+    "key": "kit/7308e139c365f98a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-064",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s07",
+   "title": "Rotational Kinetic Energy Formula: K = ½ Iω²",
+   "gist": "The kinetic energy of a rigid body rotating about a fixed axis is half the product of its moment of inertia and the square of its angular velocity.",
+   "core": "In a rotating rigid body, every particle moves in a circle with a linear speed proportional to its distance from the axis, v = rω. Summing the individual kinetic energies of all particles, ½ m v², we factor out the common angular velocity ω. This leads to the definition of a rotational analogue for mass, called the moment of inertia I. The resulting expression K = ½ Iω² is mathematically identical in form to the translational kinetic energy K = ½ mv². This formula is valid for any rigid body rotating about a fixed axis where ω is uniform for all points. It assumes the body does not deform during rotation.",
+   "formula": "K = \\frac{1}{2} I \\omega^2",
+   "example": "A flywheel with a moment of inertia of 5 kg m² rotates at a constant angular velocity of 10 rad/s. Its rotational kinetic energy is K = ½ × 5 × 10² = ½ × 5 × 100 = 250 J. Check: Unit is kg m² (s⁻¹)² = kg m²/s² = Joules.",
+   "shortcut": "If you know the translational energy formula ½mv², just replace m with I and v with ω to get the rotational version.",
+   "insight": "Energy is a scalar; rotational kinetic energy is simply the sum of the translational kinetic energies of all the constituent particles of the body.",
+   "trap": "Using linear velocity v instead of angular velocity ω in the formula K = ½ Iω².",
+   "ncert": "NCERT Physics XI, 6.9 Moment of Inertia",
+   "figure": {
+    "key": "kit/cbc54aced42f59d5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-065",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s07",
+   "title": "Defining I for Discrete Masses: I = Σ mᵢ rᵢ²",
+   "gist": "The moment of inertia of a system of particles is the sum of the products of each mass and the square of its perpendicular distance from the axis.",
+   "core": "The moment of inertia I characterizes how mass is distributed relative to a specific axis of rotation. For a system composed of discrete particles, it is calculated by taking each mass m and multiplying it by the square of its perpendicular distance r from the axis, then summing these values. Unlike total mass, which is a scalar sum of parts, I depends heavily on the distance r. A mass further from the axis contributes significantly more to the moment of inertia than the same mass closer to the axis. This definition forms the basis for calculating I for complex rigid bodies using integration. It is strictly defined with respect to a chosen axis.",
+   "example": "Two masses of 2 kg and 3 kg are fixed at the ends of a light rod of length 2 m. The axis passes through the center of the rod, perpendicular to it. Distance r for each is 1 m. I = (2 × 1²) + (3 × 1²) = 2 + 3 = 5 kg m². Check: 5 kg m² is the sum of m r².",
+   "shortcut": "For a ring of mass M and radius R, all mass is at distance R, so I = MR².",
+   "insight": "The square dependence on r means that moving a mass twice as far from the axis increases its contribution to inertia fourfold.",
+   "trap": "Using the distance from the origin or another point instead of the perpendicular distance from the axis of rotation.",
+   "ncert": "NCERT Physics XI, 6.9 Moment of Inertia",
+   "figure": {
+    "key": "kit/142e878e9b4ca263.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-066",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s07",
+   "title": "I as Rotational Inertia",
+   "gist": "Moment of inertia is the rotational analogue of mass; it measures a body's resistance to changes in its rotational motion.",
+   "core": "In linear mechanics, mass is the measure of inertia, representing a body's resistance to acceleration. In rotational mechanics, the moment of inertia I plays the exact same role. It quantifies how difficult it is to change the angular velocity of a rigid body about a specific axis. A body with a larger moment of inertia requires more torque to achieve the same angular acceleration than a body with a smaller I. This analogy extends to all rotational dynamics equations, where I replaces m. It is important to note that while mass is intrinsic, rotational inertia depends on the axis of rotation. This property is fundamental to the stability of spinning objects.",
+   "formula": "\\tau = I \\alpha",
+   "example": "A torque of 10 N m is applied to two wheels. Wheel A has I = 2 kg m² and Wheel B has I = 5 kg m². The angular acceleration of A is α = 10/2 = 5 rad/s², while for B it is α = 10/5 = 2 rad/s². Wheel B resists change more. Check: N m / (kg m²) = (kg m²/s²) / (kg m²) = s⁻² = rad/s².",
+   "shortcut": "Think of I as 'angular mass'. Large I means the object is 'heavy' to spin up or stop.",
+   "insight": "Tightrope walkers carry long poles to increase their moment of inertia, making it harder for small torques to tip them over quickly.",
+   "trap": "Assuming a body has only one moment of inertia; it changes if you change the axis.",
+   "ncert": "NCERT Physics XI, 6.9 Moment of Inertia",
+   "figure": {
+    "key": "kit/53961aef9f33bea9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-067",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s07",
+   "title": "Radius of Gyration (k)",
+   "gist": "The radius of gyration is the effective distance from the axis at which the entire mass of a body could be concentrated to have the same moment of inertia.",
+   "core": "The radius of gyration, denoted by k, is a geometric property that relates the moment of inertia I to the total mass M of a body. It is defined by the relation I = Mk², which implies k = √(I/M). Physically, if you were to squeeze the entire mass of a rigid body into a single point or a thin ring of radius k, its rotational inertia about the given axis would remain unchanged. It represents the root-mean-square distance of the body's particles from the axis. The value of k depends on the shape of the body and the axis of rotation, having dimensions of length [L]. It is a useful parameter for comparing the mass distribution of different objects.",
+   "formula": "I = M k^2 \\Rightarrow k = \\sqrt{I/M}",
+   "example": "A solid disc has I = ½MR² about its central axis. Its radius of gyration is k = √(½MR²/M) = R/√2. If R = 1.414 m, then k ≈ 1 m. Check: I = M(1)² = M, which matches ½M(√2)² = M.",
+   "shortcut": "k is always between the minimum and maximum distance of the body's points from the axis.",
+   "insight": "Radius of gyration tells you 'on average' how far the mass is from the axis, accounting for the squaring effect in inertia.",
+   "trap": "Confusing the radius of gyration with the actual radius or center of mass of the object.",
+   "ncert": "NCERT Physics XI, 6.9 Moment of Inertia",
+   "figure": {
+    "key": "kit/8926d5a24bc8195f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-068",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s07",
+   "title": "The Flywheel Concept",
+   "gist": "Flywheels are heavy discs with large moments of inertia used in engines to maintain steady rotation by resisting sudden speed changes.",
+   "core": "A flywheel is a mechanical device specifically designed to store rotational energy. By having a large moment of inertia, typically achieved by concentrating mass at the rim, it exhibits high rotational inertia. According to the principle of inertia, it resists any sudden increase or decrease in angular speed. In engines, where power strokes are intermittent, the flywheel absorbs energy during the power phase and releases it during the non-power phases. This smooths out jerky motions and ensures a constant rotation speed for the vehicle or machine. The effectiveness of a flywheel depends on its I value, and it is a practical application of Newton's first law for rotation.",
+   "example": "An engine produces a jerky torque. By adding a flywheel of I = 20 kg m², a torque spike of 100 N m causes an angular acceleration of only α = 100/20 = 5 rad/s². Without it, a smaller wheel of I = 1 kg m² would jerk at 100 rad/s². Check: Units are rad/s².",
+   "shortcut": "Large I = Steady rotation. High mass at the edge makes the best flywheel.",
+   "insight": "The smooth ride in an automobile is largely due to the flywheel preventing the engine's piston pulses from reaching the wheels as jerks.",
+   "trap": "Thinking flywheels create energy; they only store and regulate it via inertia.",
+   "ncert": "NCERT Physics XI, 6.9 Moment of Inertia",
+   "figure": {
+    "key": "kit/2402429a8bb7d178.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-soparm-v3-060": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "len": 2,
+     "label": "m₁v₁"
+    },
+    {
+     "deg": 90,
+     "len": 1.5,
+     "label": "m₂v₂"
+    }
+   ],
+   "resultant": "MV_cm",
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.4,
+     "text": "V_cm = (m₁v₁ + m₂v₂)/M"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-061": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "block",
+     "label": "4 kg",
+     "on": "surface",
+     "t": 0.3
+    },
+    {
+     "id": "B",
+     "shape": "block",
+     "label": "6 kg",
+     "on": "surface",
+     "t": 0.7
+    }
+   ],
+   "strings": [
+    {
+     "from": "A",
+     "to": "B"
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": "right",
+     "label": "F_ext",
+     "kind": "force"
+    },
+    {
+     "on": "A",
+     "dir": "right",
+     "label": "a_cm",
+     "kind": "accel",
+     "len": 0.8
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": "A_cm = F_ext / (m₁+m₂)"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-062": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "CM",
+     "shape": "ball",
+     "label": "M",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "CM",
+     "dir": "45",
+     "label": "F_ext",
+     "kind": "force"
+    },
+    {
+     "on": "CM",
+     "dir": "45",
+     "label": "A",
+     "kind": "accel",
+     "len": 0.7
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-063": {
+   "family": "pair",
+   "kind": "push",
+   "a": "m₁",
+   "b": "m₂",
+   "label_a": "F₁₂",
+   "label_b": "F₂₁",
+   "note": "ΣF_int = 0"
+  },
+  "wc-phy11-soparm-v3-064": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 45,
+     "label": "m_i"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "v_i",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "r_i"
+  },
+  "wc-phy11-soparm-v3-065": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "len": 2,
+     "label": "r₁"
+    },
+    {
+     "deg": 60,
+     "len": 1.5,
+     "label": "r₂"
+    }
+   ],
+   "resultant": null,
+   "notes": [
+    {
+     "x": 0.8,
+     "y": 0.2,
+     "text": "m₁"
+    },
+    {
+     "x": 0.5,
+     "y": 0.7,
+     "text": "m₂"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-066": {
+   "family": "compare",
+   "cols": [
+    "Translational",
+    "Rotational"
+   ],
+   "rows": [
+    [
+     "Mass (m)",
+     "Inertia (I)"
+    ],
+    [
+     "Force (F)",
+     "Torque (τ)"
+    ],
+    [
+     "p = mv",
+     "L = Iω"
+    ]
+   ]
+  },
+  "wc-phy11-soparm-v3-067": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "C",
+     "at_deg": 0,
+     "label": "M"
+    }
+   ],
+   "forces": [
+    {
+     "on": "C",
+     "dir": "centre",
+     "label": "k",
+     "kind": "force"
+    }
+   ],
+   "radius_label": "k"
+  },
+  "wc-phy11-soparm-v3-068": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "F",
+     "shape": "ball",
+     "label": "I",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "F",
+     "dir": 45,
+     "label": "τ",
+     "kind": "force",
+     "at": "contact"
+    },
+    {
+     "on": "F",
+     "dir": 135,
+     "label": "α",
+     "kind": "accel"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "Heavy Rim (Large I)"
+    },
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "text": "↺"
+    }
+   ]
+  }
+ }
+}

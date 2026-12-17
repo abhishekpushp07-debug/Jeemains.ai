@@ -1,0 +1,899 @@
+{
+ "plan": {
+  "s02": [
+   "Free charges exist in the ionosphere; in bulk matter, they are either bound or free.",
+   "Metallic conductors: some electrons are practically free to move within the bulk material.",
+   "Carriers: electrons in solid conductors vs. both positive and negative ions in electrolytes.",
+   "Random thermal motion: no net current because electron flow in opposite directions cancels out.",
+   "Transient current: moving charges toward dielectric discs stop once end charges are neutralized.",
+   "Steady current: requires a mechanism like cells to continuously replenish charges and fields."
+  ],
+  "s03": [
+   "Ohm’s analogy: Electric field and current are analogous to temperature gradient and heat flow.",
+   "Resistance derivation: Doubling length doubles potential for same current, proving R proportional to l.",
+   "Resistance derivation: Halving cross-section halves current for same potential, proving R proportional to 1/A.",
+   "Resistivity: The material-specific proportionality constant, independent of the conductor's geometric dimensions.",
+   "Potential difference V = El: Relates uniform electric field magnitude to conductor length and voltage.",
+   "Isotropic conductors: Current density vector j is always directed along the electric field E."
+  ],
+  "s09": [
+   "Cell interface potentials: V+ and V- are potential differences between electrodes and adjacent electrolyte.",
+   "EMF definition: Emf equals V+ plus V-, the open-circuit potential difference between electrodes.",
+   "Internal current direction: Inside the cell, charge flows from the negative to positive electrode.",
+   "Potential drop Ir: The negative sign in V = emf - Ir occurs because current flows B to A.",
+   "Internal resistance neglect: Valid only when the emf is much greater than the Ir drop.",
+   "Cell types: Dry cells possess significantly higher internal resistance compared to common liquid electrolytic cells.",
+   "Short-circuit limit: Maximum theoretical current I = emf/r occurs when external resistance R is zero."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s02",
+   "ideas": 6,
+   "cards": 4
+  },
+  {
+   "sub": "s03",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s09",
+   "ideas": 7,
+   "cards": 7
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Free Charge Carriers in Nature and Matter",
+   "why": [
+    "gist 163 chars"
+   ]
+  },
+  {
+   "title": "Zero Net Current in Thermal Equilibrium",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "gist 163 chars",
+  "core 126 words",
+  "core 126 words (90-120)",
+  "formula is not an equation"
+ ],
+ "verify": {
+  "checked": 17,
+  "agreed": 17,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 3,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [
+  "Charge Carriers: Solids vs. Electrolytes",
+  "Current Density and Vector Ohm's Law"
+ ],
+ "vision": [
+  {
+   "title": "Electronic Motion in Metallic Conductors",
+   "key": "kit/c966dfca2d0c9a75.webp",
+   "pass": true,
+   "why": "Accurately shows ionic lattice, free electrons, drift velocity, electric field, and current direction.",
+   "round": 1
+  },
+  {
+   "title": "Transient Current and Charge Neutralization",
+   "key": "kit/be17b952d6bb8c59.webp",
+   "pass": false,
+   "why": "Incorrectly depicts a closed circuit with resistor and capacitor instead of charged discs on ends.",
+   "round": 1
+  },
+  {
+   "title": "Maintaining a Steady Current via Cells",
+   "key": "kit/7a7bcb5a04415707.webp",
+   "pass": true,
+   "why": "Clearly shows a cell maintaining a steady current in a circuit with a resistor.",
+   "round": 1
+  },
+  {
+   "title": "Ohm’s Analogy: Electrical and Thermal Flow",
+   "key": "kit/538ba773873ed9c2.webp",
+   "pass": true,
+   "why": "The diagram clearly contrasts thermal and electrical conduction analogies with correct corresponding quantities.",
+   "round": 1
+  },
+  {
+   "title": "Resistance and Length: R ∝ l",
+   "key": "kit/d864e228bb0ccdd7.webp",
+   "pass": true,
+   "why": "Graph correctly shows linear relationship R proportional to l with clean labels.",
+   "round": 1
+  },
+  {
+   "title": "Resistance and Cross-Sectional Area: R ∝ 1/A",
+   "key": "kit/f11b71bcc2ee8cc6.webp",
+   "pass": true,
+   "why": "Graph correctly shows inverse proportionality between resistance and cross-sectional area.",
+   "round": 1
+  },
+  {
+   "title": "Resistivity: Material Characteristic ρ",
+   "key": "kit/7b69b52be14bd90e.webp",
+   "pass": true,
+   "why": "Clear comparison table effectively distinguishes resistance and resistivity properties.",
+   "round": 1
+  },
+  {
+   "title": "Uniform Field and Potential: V = El",
+   "key": "kit/122bf03f86a56f5b.webp",
+   "pass": false,
+   "why": "Confusing conflicting electric field arrows and cluttered electron drift paths obscure V = El concept.",
+   "round": 1
+  },
+  {
+   "title": "Electrode Interface Potentials V₊ and V₋",
+   "key": "kit/2f4683c720a8c377.webp",
+   "pass": false,
+   "why": "Fails to show electrolyte container and specific electrode interface potentials V+ and V-.",
+   "round": 1
+  },
+  {
+   "title": "Electromotive Force (EMF) of a Cell",
+   "key": "kit/06a5096c7cdb9146.webp",
+   "pass": false,
+   "why": "EMF is open circuit condition, but diagram shows current I flowing through a voltmeter.",
+   "round": 1
+  },
+  {
+   "title": "Internal Current Direction: Negative to Positive",
+   "key": "kit/a578579d854757a3.webp",
+   "pass": true,
+   "why": "Clearly shows internal current flow from negative to positive inside the cell electrolyte.",
+   "round": 1
+  },
+  {
+   "title": "Terminal Voltage and the Potential Drop Ir",
+   "key": "kit/7332db5b840d5c30.webp",
+   "pass": true,
+   "why": "Correct V-I graph showing terminal voltage equation V = \\u03b5 - Ir.",
+   "round": 1
+  },
+  {
+   "title": "When to Neglect Internal Resistance",
+   "key": "kit/2e17a115adca5380.webp",
+   "pass": true,
+   "why": "Clear comparison table effectively illustrates ideal vs real cell conditions and terminal voltage relations.",
+   "round": 1
+  },
+  {
+   "title": "Resistivities of Dry Cells vs. Electrolytic Cells",
+   "key": "kit/91cca4213c88d470.webp",
+   "pass": true,
+   "why": "Clear flowchart correctly showing factors determining internal resistance of cells.",
+   "round": 1
+  },
+  {
+   "title": "Short-Circuit Limit and Maximum Current",
+   "key": "kit/1e26a45ad1b00bc8.webp",
+   "pass": true,
+   "why": "Accurately represents short-circuit condition with cell emf, internal resistance, and maximum current loop.",
+   "round": 1
+  },
+  {
+   "title": "Transient Current and Charge Neutralization",
+   "key": "kit/5bfd348cd63c4ad7.webp",
+   "pass": false,
+   "why": "Confusing electric field vectors and missing charge discs (+Q and -Q) at ends.",
+   "round": 2
+  },
+  {
+   "title": "Uniform Field and Potential: V = El",
+   "key": "kit/2318d27b603c0cb0.webp",
+   "pass": true,
+   "why": "Graph correctly shows V vs L relationship V = El for uniform field.",
+   "round": 2
+  },
+  {
+   "title": "Electrode Interface Potentials V₊ and V₋",
+   "key": "kit/2134f0cc56fb2dc0.webp",
+   "pass": false,
+   "why": "Generic circuit diagram does not show electrode-electrolyte interface potentials or ionic solution boundaries.",
+   "round": 2
+  },
+  {
+   "title": "Electromotive Force (EMF) of a Cell",
+   "key": "kit/597da4eb5da2bfed.webp",
+   "pass": false,
+   "why": "The diagram shows current I arrows in an open circuit where current is zero.",
+   "round": 2
+  },
+  {
+   "title": "Ohm’s Analogy: Electrical and Thermal Flow",
+   "key": "kit/b44fa4d30b1c0119.webp",
+   "pass": true,
+   "why": "Accurately represents the linear analogy between electrical and thermal flow.",
+   "round": 2
+  },
+  {
+   "title": "Resistivity: Material Characteristic ρ",
+   "key": "kit/a80a826f35067089.webp",
+   "pass": false,
+   "why": "Diagram lacks clear wire geometry, length l, and area A representation for resistivity.",
+   "round": 2
+  },
+  {
+   "title": "When to Neglect Internal Resistance",
+   "key": "kit/9effde37f305f4be.webp",
+   "pass": true,
+   "why": "Clearly shows cell with emf and internal resistance connected to large load R >> r.",
+   "round": 2
+  },
+  {
+   "title": "Resistivities of Dry Cells vs. Electrolytic Cells",
+   "key": "kit/d9ce915efe3bc038.webp",
+   "pass": true,
+   "why": "Clearly compares internal resistance and electrolyte nature of liquid and dry cells.",
+   "round": 2
+  },
+  {
+   "title": "Transient Current and Charge Neutralization",
+   "key": "kit/0fea99db18e25f21.webp",
+   "pass": false,
+   "why": "Confusing electric field arrows with conflicting directions, missing dielectric discs and proper charge labels.",
+   "round": 3
+  },
+  {
+   "title": "Electrode Interface Potentials V₊ and V₋",
+   "key": "kit/dc7e0c51d3bff45b.webp",
+   "pass": false,
+   "why": "Incorrectly modeled as standard circuit cells instead of electrode-electrolyte interface potentials.",
+   "round": 3
+  },
+  {
+   "title": "Resistivity: Material Characteristic ρ",
+   "key": "kit/107ba99ebfc3ebf5.webp",
+   "pass": false,
+   "why": "Generic box with floating formula does not effectively illustrate resistivity concept.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 4,
+  "sent_to_respec": 4
+ },
+ "figure_unresolved": [
+  "Transient Current and Charge Neutralization",
+  "Electrode Interface Potentials V₊ and V₋",
+  "Electromotive Force (EMF) of a Cell",
+  "Resistivity: Material Characteristic ρ"
+ ],
+ "concept_figures": 5,
+ "import": {
+  "checked": 15,
+  "imported": 15,
+  "added": 15,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy12-ce-v3-068",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s02",
+   "title": "Electronic Motion in Metallic Conductors",
+   "gist": "In metals, atoms are fixed in a lattice while valence electrons are free to move throughout the bulk material, acting as the primary charge carriers.",
+   "core": "Solid conductors, such as copper or aluminum, consist of a lattice of positively charged ions fixed in space. The atoms are packed so closely that their outer electrons are no longer tied to a specific nucleus. These electrons are practically free to migrate anywhere within the metal's boundaries. When we apply an external electric field, these free electrons experience a force and move, generating an electric current. The positive ions, being massive and locked in the crystal structure, do not move to transport charge. Thus, in the study of metallic conduction, we treat the system as a 'gas' of negative electrons moving through a stationary background of positive charge. This model assumes the ions stay perfectly still during the process.",
+   "example": "In a silver wire, each atom contributes roughly one free electron. If the wire has $5 \\times 10^{22}$ atoms, there are approximately $5 \\times 10^{22}$ free electrons available for conduction. Check: $n \\approx 10^{28}$ to $10^{29}$ per $m^3$ is a standard density for metals.",
+   "shortcut": "In solids, only electrons move. The 'positive' flow we often talk about is just a convention; the physical reality is negative electron flow.",
+   "insight": "A metal is like a sponge where the structure is the fixed ions and the water inside is the sea of mobile electrons.",
+   "trap": "Thinking that both protons and electrons move in a copper wire. Only electrons are mobile in solid metals.",
+   "ncert": "NCERT Physics XII, 3.3 Electric Currents in Conductors",
+   "figure": {
+    "key": "kit/c966dfca2d0c9a75.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-069",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s02",
+   "title": "Transient Current and Charge Neutralization",
+   "gist": "Placing charged dielectric discs at the ends of a conductor creates a temporary field and current that vanish once the charges are neutralized.",
+   "core": "Imagine a cylindrical conductor with two dielectric discs at its ends, one carrying $+Q$ and the other $-Q$. These discs establish an internal electric field directed from the positive to the negative end. Free electrons inside the conductor immediately accelerate toward the $+Q$ disc. This flow constitutes an electric current. However, as electrons reach the positive end, they begin to neutralize the $+Q$ charge. Similarly, the deficiency of electrons at the other end effectively neutralizes the $-Q$ charge. This process continues only until the charges on the discs are exhausted. Once the potential difference disappears, the internal field becomes zero and the current stops. This is known as a transient current because it exists only for a very brief duration.",
+   "example": "A conductor has $10^{-6}$ C of charge at its ends. A transient current of $1$ mA flows. The time the current lasts is roughly $t = Q/I = 10^{-6} / 10^{-3} = 10^{-3}$ seconds. Check: $1$ millisecond is a typical transient scale.",
+   "shortcut": "Transient current = Temporary flow. It stops when the 'driving' charges are neutralized.",
+   "insight": "It is like water flowing through a pipe between two small tanks; the flow stops as soon as the water levels equalize.",
+   "trap": "Assuming current flows forever in a static configuration. Without a battery, charges always redistribute to kill the internal field.",
+   "ncert": "NCERT Physics XII, 3.3 Electric Currents in Conductors",
+   "figure": {
+    "key": "kit/86011fc342e0e143.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-070",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s02",
+   "title": "Maintaining a Steady Current via Cells",
+   "gist": "A continuous current requires a steady electric field, maintained by a mechanism like a cell or battery that replenishes neutralized charges.",
+   "core": "To transform a short-lived transient current into a steady, continuous flow, the charges at the ends of the conductor must be constantly replenished. If the electrons reaching the positive terminal are 'pumped' back to the negative terminal by an external device, a constant potential difference is maintained. This ensures a steady electric field throughout the body of the conductor, resulting in a steady current. Devices that perform this function are called cells or batteries. They use chemical energy to maintain the field against the flow of electrons. In our study of Ohm’s law and circuits, we assume such a steady state exists where the field and current do not vary with time. This condition fails if the source is disconnected or the battery is depleted.",
+   "formula": "I = \\frac{dQ}{dt} = \\text{constant}",
+   "example": "A battery maintains a 1.5 V potential across a wire. If $3$ C of charge flows through a cross-section every $2$ seconds, the steady current is $I = 3/2 = 1.5$ A. Check: Unit is Ampere (C/s).",
+   "shortcut": "Steady current requires a 'pump' (cell) to maintain the 'pressure' (electric field).",
+   "insight": "A cell acts like a water pump in a fountain, lifting water back to the top so it can flow down continuously.",
+   "trap": "Thinking a wire or conductor produces current on its own. A conductor only carries charge; a cell or battery must supply the EMF and maintain the potential difference.",
+   "ncert": "NCERT Physics XII, 3.3 Electric Currents in Conductors",
+   "figure": {
+    "key": "kit/7a7bcb5a04415707.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-071",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s03",
+   "title": "Ohm’s Analogy: Electrical and Thermal Flow",
+   "gist": "Electric current and potential difference are analogous to heat flow and temperature gradient respectively.",
+   "core": "In 1828, Georg Simon Ohm formulated his law by drawing a direct parallel between the conduction of heat and the flow of electricity. In this analogy, the electric field ($E$) acting within a conductor corresponds to the temperature gradient in a thermal conductor, and the resulting electric current ($I$) is analogous to the rate of heat flow. This conceptual bridge helped Ohm quantify how a driving force (potential difference) moves a quantity (charge) through a resisting medium. This comparison is particularly useful because both processes follow similar linear transport laws under steady-state conditions. However, the analogy is purely mathematical as heat transfer involves atomic vibrations and phonons while electric current involves charge carriers.",
+   "example": "In a metal rod, heat flows from $100^{\\circ}\\text{C}$ to $20^{\\circ}\\text{C}$ due to a temperature difference. Similarly, if the ends of a wire are at $100\\text{ V}$ and $20\\text{ V}$, a current flows. The 'thermal resistance' of the rod limits heat, just as 'electrical resistance' $R$ limits charge flow. Check: Both follow linear flux laws.",
+   "shortcut": "Think of Voltage as Temperature and Current as Heat Flow to intuitively understand potential gradients.",
+   "insight": "Just as heat naturally moves from high to low temperature to reach equilibrium, charges move from high to low potential to minimize energy.",
+   "trap": "Confusing the mechanism: heat can move via lattice vibrations, but electric current requires mobile charge carriers.",
+   "ncert": "NCERT Physics XII, 3.4 Ohm’s Law",
+   "figure": {
+    "key": "kit/b44fa4d30b1c0119.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-072",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s03",
+   "title": "Resistance and Length: R ∝ l",
+   "gist": "Doubling the length of a conductor doubles its resistance because the required potential difference for the same current doubles.",
+   "core": "Consider a rectangular slab of length $l$ through which a current $I$ flows under a potential difference $V$. If we place an identical slab side-by-side in series, the total length becomes $2l$. Since the slabs are identical and the same current $I$ must pass through both, the potential difference across each slab remains $V$. Thus, the total potential across the combination is $2V$. According to Ohm's law ($R = V/I$), the new resistance is $2V/I = 2R$. This linear relationship holds because the electrons must work against the internal lattice for twice the distance. The proportionality $R \\propto l$ assumes the material and cross-sectional area remain constant.",
+   "formula": "R \\propto l",
+   "example": "A $5\\text{ m}$ long wire has a resistance of $2\\text{ }Ω$. If it is replaced by a $15\\text{ m}$ wire of the same material and thickness, the new length is $3$ times the original. So, $R_{\\text{new}} = 2 \\times 3 = 6\\text{ }Ω$. Check: Unit is Ω.",
+   "shortcut": "For a constant area, if the length increases by factor $k$, the resistance also increases by factor $k$.",
+   "insight": "Imagine a hallway filled with people; if the hallway is twice as long, it takes twice the effort to push a crowd through it at the same speed.",
+   "trap": "Applying $R \\propto l$ when a wire is stretched; stretching also decreases area, making $R$ proportional to $l^2$.",
+   "ncert": "NCERT Physics XII, 3.4 Ohm’s Law",
+   "figure": {
+    "key": "kit/d864e228bb0ccdd7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-073",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s03",
+   "title": "Resistance and Cross-Sectional Area: R ∝ 1/A",
+   "gist": "Halving the cross-sectional area of a conductor doubles its resistance because only half the current can flow for a given potential.",
+   "core": "Imagine a slab of area $A$ and length $l$ carrying current $I$ at potential $V$. If we cut the slab lengthwise into two equal halves, each new slab has an area $A/2$. For the same potential $V$ across the ends, each half-slab now carries only half the original current ($I/2$) because the available 'pathway' for charge carriers is halved. Calculating the new resistance $R'$ using $V / (I/2)$ gives $2V/I = 2R$. This demonstrates that resistance is inversely proportional to the cross-sectional area. Wider conductors provide more parallel paths for electrons, thereby reducing the total opposition to flow. This relation is strictly for uniform cross-sections.",
+   "formula": "R \\propto \\frac{1}{A}",
+   "example": "A wire with area $4 \\times 10^{-6}\\text{ m}^2$ has $10\\text{ }Ω$ resistance. If the area is reduced to $1 \\times 10^{-6}\\text{ m}^2$ (length constant), the area is $1/4$th. New resistance $R = 10 \\times 4 = 40\\text{ }Ω$. Check: $R$ increases as $A$ decreases.",
+   "shortcut": "Thicker wires have less resistance. If radius doubles, area quadruples, and resistance becomes one-fourth.",
+   "insight": "Think of a multi-lane highway: more lanes (area) allow more cars (current) to pass through simultaneously for the same pressure.",
+   "trap": "Mistaking radius for area. Since $A = \\pi r^2$, resistance is inversely proportional to the square of the radius.",
+   "ncert": "NCERT Physics XII, 3.4 Ohm’s Law",
+   "figure": {
+    "key": "kit/f11b71bcc2ee8cc6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-074",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s03",
+   "title": "Resistivity: Material Characteristic ρ",
+   "gist": "Resistivity is an intrinsic property of a material that determines resistance independent of the object's shape or size.",
+   "core": "By combining $R \\propto l$ and $R \\propto 1/A$, we get the relation $R = \\rho(l/A)$. The constant $\\rho$ is the resistivity of the material. Unlike resistance, resistivity does not change if you cut the wire or stretch it; it depends only on the nature of the material and its temperature. It is numerically equal to the resistance of a conductor with unit length and unit cross-sectional area. Metals have very low resistivity, while insulators have very high values. In the microscopic version of Ohm's law, resistivity relates the electric field to the current density. This property is fundamental for choosing materials for specific applications like heating elements or low-loss power lines.",
+   "formula": "R = \\rho \\frac{l}{A}",
+   "example": "A silver wire ($l=2\\text{ m}$, $A=10^{-6}\\text{ m}^2$) has $R = 0.032\\text{ }Ω$. To find $\\rho$: $\\rho = R A / l = (0.032 \\times 10^{-6}) / 2 = 1.6 \\times 10^{-8}\\text{ }Ω\\text{m}$. Check: Unit is $Ω\\text{m}$.",
+   "shortcut": "Resistivity ($ρ$) depends on the 'Nature' of material and 'Temperature', NOT on length or area.",
+   "insight": "Resistivity is like the 'density' of a substance—it stays the same whether you have a gram or a kilogram of the material.",
+   "trap": "Saying resistivity changes when a wire is stretched. Resistance $R$ changes, but the material property $\\rho$ remains constant.",
+   "ncert": "NCERT Physics XII, 3.4 Ohm’s Law",
+   "figure": {
+    "key": "kit/7e0a63f37b7a2ff2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-075",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s03",
+   "title": "Uniform Field and Potential: V = El",
+   "gist": "For a uniform electric field in a conductor, the potential difference across its ends is the product of field strength and length.",
+   "core": "When a steady current flows through a uniform conductor of length $l$, a constant electric field $E$ is established within it. The potential difference $V$ between the two ends is given by the integral of the electric field over the length. For a uniform field, this simplifies to $V = El$. This relationship allows us to transition from macroscopic variables (Voltage, Resistance) to microscopic ones (Field, Resistivity). By substituting $V=El$ and $R=\\rho l/A$ into Ohm's law ($V=IR$), we can derive the vector form of the law. This equation assumes the electric field is perfectly uniform and the conductor has a constant cross-section throughout its length.",
+   "formula": "V = E l",
+   "example": "A $2\\text{ m}$ long wire has a uniform electric field of $5\\text{ V/m}$ applied across it. The potential difference $V$ between the ends is $V = 5 \\times 2 = 10\\text{ V}$. Check: $\\text{V/m} \\times \\text{m} = \\text{V}$.",
+   "shortcut": "$E = V/l$. The electric field is essentially the 'voltage per meter' along the wire.",
+   "insight": "Voltage is the 'push' over the total distance; the electric field is the intensity of that 'push' at any single point.",
+   "trap": "Using this for non-uniform conductors where $E$ varies; in such cases, $V$ is the integral of $E \\cdot dl$.",
+   "ncert": "NCERT Physics XII, 3.4 Ohm’s Law",
+   "figure": {
+    "key": "kit/2318d27b603c0cb0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-076",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s09",
+   "title": "Electrode Interface Potentials V₊ and V₋",
+   "gist": "Potentials develop at electrode-electrolyte boundaries due to charge exchange, denoted as V₊ (> 0) and V₋ (≥ 0).",
+   "core": "In an electrolytic cell, two electrodes (Positive P and Negative N) are dipped in an ionic solution. Chemical reactions cause an exchange of charges between the metal and the electrolyte. This creates a potential difference between the electrode and the liquid immediately next to it. For the positive electrode, this jump is V₊. For the negative electrode, it is -V₋. These potentials are local to the interfaces. In an open circuit, the electrolyte itself remains at a uniform potential throughout. This interface chemistry is the fundamental source of electrical energy in the cell.",
+   "formula": "V_P - V_A = V_+ \\text{ and } V_N - V_B = -V_-",
+   "example": "If a copper electrode in an acid develops a potential of 0.34 V relative to the solution (V₊ = 0.34 V) and a zinc electrode develops a negative potential of 0.76 V relative to the solution (-V₋ = -0.76 V), the total potential difference is 0.34 - (-0.76) = 1.10 V. Check: Unit is Volts.",
+   "shortcut": "V₊ and V₋ are magnitude differences between the metal and the liquid right next to it.",
+   "insight": "Think of these as chemical 'pumps' at the surfaces that push charges across the boundary, creating a potential step.",
+   "trap": "Confusing the electrode-electrolyte potential with the total terminal voltage of the cell.",
+   "ncert": "NCERT Physics XII, 3.10 Cells, EMF, Internal Resistance",
+   "figure": {
+    "key": "kit/f0dd4c81bce3affc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-077",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s09",
+   "title": "Electromotive Force (EMF) of a Cell",
+   "gist": "EMF is the potential difference between cell terminals when no current is drawn (open circuit).",
+   "core": "The term Electromotive Force (ε) is a historical misnomer; it is a potential difference, not a force. When the cell is in an open circuit (R = ∞, I = 0), the electrolyte has a constant potential. The total potential difference between the positive terminal P and negative terminal N is the sum of the interface jumps: ε = V₊ + V₋. It represents the maximum work the cell can do per unit charge. Because no current flows, there is no internal 'Ohmic' drop. This value is characteristic of the chemical composition of the electrodes and electrolyte, independent of the cell's physical size.",
+   "formula": "\\varepsilon = V_+ + V_- > 0",
+   "example": "A cell has interface potentials V₊ = 1.2 V and V₋ = 0.3 V. In an open circuit, a voltmeter across its terminals reads V = 1.2 + 0.3 = 1.5 V. This 1.5 V is the EMF. Check: ε is always greater than terminal voltage V during discharge.",
+   "shortcut": "EMF = Open Circuit Voltage. No current means no internal drop, so V = ε.",
+   "insight": "EMF is like the height of a waterfall provided by nature; how much water actually flows depends on the pipes (resistance).",
+   "trap": "Thinking EMF depends on the size of the electrodes. It only depends on the nature of materials.",
+   "ncert": "NCERT Physics XII, 3.10 Cells, EMF, Internal Resistance",
+   "figure": {
+    "key": "kit/7fc052ba402746d4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-078",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s09",
+   "title": "Internal Current Direction: Negative to Positive",
+   "gist": "Inside the cell, charge flows from the negative electrode to the positive electrode to complete the loop.",
+   "core": "In a closed circuit, current flows from the positive terminal P to the negative terminal N through the external resistor R. To maintain a steady flow, the charge must return from N to P inside the electrolyte. This movement against the internal electric field is driven by the cell's chemical energy. The electrolyte acts as a conductor but with its own internal resistance 'r'. This completes the circuit loop. Without this internal transport, charge would simply accumulate on the electrodes and the current would stop immediately. Thus, the internal flow is the essential 'return' path of the circuit.",
+   "formula": "I = \\frac{\\varepsilon}{R + r}",
+   "example": "A 2V cell is connected to a 3Ω resistor. If the internal resistance is 1Ω, the current I = 2/(3+1) = 0.5 A. This 0.5 A flows P to N outside and N to P inside the cell. Check: Current is same at all points in a single loop.",
+   "shortcut": "External: P → N. Internal: N → P. It's a continuous circle.",
+   "insight": "The cell is like a conveyor belt that picks up charges at the low-potential end (N) and lifts them to the high-potential end (P).",
+   "trap": "Assuming current always flows from higher to lower potential; inside a source, it is pumped 'uphill'.",
+   "ncert": "NCERT Physics XII, 3.10 Cells, EMF, Internal Resistance",
+   "figure": {
+    "key": "kit/a578579d854757a3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-079",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s09",
+   "title": "Terminal Voltage and the Potential Drop Ir",
+   "gist": "The terminal voltage V is less than the EMF by the amount Ir due to internal resistance r.",
+   "core": "When a current I flows, the potential difference V across the terminals is V = (Potential at P w.r.t A) + (Potential at A w.r.t B) + (Potential at B w.r.t N). While the interface jumps sum to ε, the electrolyte itself has resistance r. As current flows from B to A inside the liquid, there is an Ohmic drop of -Ir. Consequently, V = V₊ + V₋ - Ir, which simplifies to V = ε - Ir. The negative sign appears because we move against the current direction within the electrolyte to go from N to P. This terminal voltage V is what the external circuit actually 'sees'.",
+   "formula": "V = \\varepsilon - Ir",
+   "example": "A cell of ε = 10 V and r = 2 Ω sends a current of 1 A through a circuit. The terminal voltage V = 10 - (1)(2) = 8 V. The 2 V is 'lost' internally. Check: V + Ir = ε (8 + 2 = 10 V).",
+   "shortcut": "V < ε during discharge; V = ε - Ir. The 'lost volts' is simply Ir.",
+   "insight": "Internal resistance is like friction in a pump; you never get the full theoretical pressure at the outlet if fluid is moving.",
+   "trap": "Using V = ε + Ir for a discharging cell. The + sign is only for a cell being charged.",
+   "ncert": "NCERT Physics XII, 3.10 Cells, EMF, Internal Resistance",
+   "figure": {
+    "key": "kit/7332db5b840d5c30.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-080",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s09",
+   "title": "When to Neglect Internal Resistance",
+   "gist": "Internal resistance r can be ignored only if the voltage drop Ir is negligible compared to the EMF.",
+   "core": "In many practical circuit problems, we treat cells as ideal (r = 0). This approximation is valid only if the current drawn is small enough that ε ≫ Ir. This occurs when the external load resistance R is much larger than the internal resistance r (R ≫ r). In such cases, the terminal voltage V is approximately equal to the EMF ε. However, for high-current applications or when using old cells where r has increased, this neglect leads to significant errors. Standard JEE problems usually specify if r should be included; if not mentioned and no data provided, the cell is assumed ideal.",
+   "formula": "\\varepsilon \\gg Ir \\implies V \\approx \\varepsilon",
+   "example": "A 1.5V cell has r = 0.1 Ω. If R = 1000 Ω, I = 1.5/1000.1 ≈ 0.0015 A. Ir = 0.00015 V. Since 1.5 ≫ 0.00015, we can say V ≈ 1.5 V. Check: (Ir/ε) * 100 = 0.01% error.",
+   "shortcut": "Neglect r if R ≫ r. Assume r = 0 unless the problem gives a value for it.",
+   "insight": "Even a 'perfect' battery has some resistance; 'neglecting' it is just saying the internal 'tax' is too small to count.",
+   "trap": "Neglecting r when the external resistance R is small (like a short circuit).",
+   "ncert": "NCERT Physics XII, 3.10 Cells, EMF, Internal Resistance",
+   "figure": {
+    "key": "kit/9effde37f305f4be.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-081",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s09",
+   "title": "Resistivities of Dry Cells vs. Electrolytic Cells",
+   "gist": "Dry cells typically have much higher internal resistance than common liquid electrolytic cells.",
+   "core": "The internal resistance of a cell depends on the surface area of electrodes, the distance between them, and the concentration/nature of the electrolyte. Liquid cells (like lead-acid batteries) allow ions to move relatively freely, resulting in low internal resistance. In contrast, 'dry' cells use a moist paste instead of a free-flowing liquid. This medium offers higher resistance to ionic motion. Consequently, dry cells are better suited for low-current devices like remotes, while liquid electrolytic cells can provide the massive surge currents needed to start a car engine. Internal resistance also increases as a cell ages.",
+   "example": "A fresh alkaline dry cell might have r ≈ 0.15 Ω, while a lead-acid car battery has r ≈ 0.01 Ω. This allows the car battery to deliver hundreds of amperes. Check: Lower r means higher I_max.",
+   "shortcut": "Dry = High r (low current). Wet/Liquid = Low r (high current).",
+   "insight": "Imagine running through a swimming pool (liquid) versus running through a pit of thick mud (dry cell paste).",
+   "trap": "Assuming all 1.5V batteries can power the same motor; high r will cause the voltage to drop too much.",
+   "ncert": "NCERT Physics XII, 3.10 Cells, EMF, Internal Resistance",
+   "figure": {
+    "key": "kit/d9ce915efe3bc038.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ce-v3-082",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-current-electricity",
+   "subtopic_id": "jee-phy-12-current-electricity-s09",
+   "title": "Short-Circuit Limit and Maximum Current",
+   "gist": "The maximum theoretical current from a cell is ε/r, occurring when external resistance R is zero.",
+   "core": "When the terminals of a cell are connected by a wire of negligible resistance (R ≈ 0), the cell is 'short-circuited'. According to the loop rule I = ε / (R + r), the current reaches its upper limit I_max = ε/r. In this state, the terminal voltage V = IR drops to zero because all the EMF is 'consumed' by the internal resistance r. For most cells, drawing this maximum current is dangerous as the high power dissipation (I²r) inside the cell generates excessive heat, which can lead to chemical leakage, swelling, or permanent damage to the cell structure.",
+   "formula": "I_{max} = \\frac{\\varepsilon}{r}",
+   "example": "A 12V lead-acid battery has an internal resistance of 0.02 Ω. The short-circuit current I_max = 12 / 0.02 = 600 A. This is why shorting a car battery with a wrench is extremely dangerous. Check: Unit is Amperes.",
+   "shortcut": "Short circuit means R = 0 and V = 0. All potential drops internally.",
+   "insight": "A short circuit is like a dam breaking; the only thing slowing the water is the friction of the source itself.",
+   "trap": "Thinking V = ε during a short circuit. Actually, V = 0 because R = 0.",
+   "ncert": "NCERT Physics XII, 3.10 Cells, EMF, Internal Resistance",
+   "figure": {
+    "key": "kit/1e26a45ad1b00bc8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy12-ce-v3-068": {
+   "family": "drift",
+   "field": "right",
+   "electrons": 8,
+   "ions": true,
+   "label": "v_d",
+   "current": true
+  },
+  "wc-phy12-ce-v3-069": {
+   "family": "flow",
+   "steps": [
+    "Transient Current and Charge",
+    "is known as a transient current because",
+    "Check: 1 millisecond is a typical"
+   ]
+  },
+  "wc-phy12-ce-v3-070": {
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "cell",
+     "label": "E",
+     "side": "bottom"
+    },
+    {
+     "type": "resistor",
+     "label": "R",
+     "side": "top"
+    }
+   ]
+  },
+  "wc-phy12-ce-v3-071": {
+   "family": "graph",
+   "x": {
+    "label": "Electrical (V) / Thermal (T)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "I / dQ/dt",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "Flow ∝ Gradient"
+    }
+   ]
+  },
+  "wc-phy12-ce-v3-072": {
+   "family": "graph",
+   "x": {
+    "label": "Length l (m)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Resistance R (Ω)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "R ∝ l"
+    }
+   ]
+  },
+  "wc-phy12-ce-v3-073": {
+   "family": "graph",
+   "x": {
+    "label": "Area A (m²)",
+    "min": 0.1,
+    "max": 5
+   },
+   "y": {
+    "label": "Resistance R (Ω)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "1/x",
+     "label": "R ∝ 1/A"
+    }
+   ]
+  },
+  "wc-phy12-ce-v3-074": {
+   "family": "flow",
+   "steps": [
+    "Resistivity: Material",
+    "R = ρ fraclA",
+    "property is fundamental for choosing",
+    "Check: Unit is Ωtextm"
+   ]
+  },
+  "wc-phy12-ce-v3-075": {
+   "family": "graph",
+   "x": {
+    "label": "L (m)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "V (V)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x",
+     "label": "V = EL"
+    }
+   ]
+  },
+  "wc-phy12-ce-v3-076": {
+   "family": "flow",
+   "steps": [
+    "Electrode Interface Potentials V₊",
+    "VP - VA = V_+ and VN - VB = -V_-",
+    "interface chemistry is the fundamental",
+    "Check: Unit is Volts"
+   ]
+  },
+  "wc-phy12-ce-v3-077": {
+   "family": "flow",
+   "steps": [
+    "Electromotive Force of a Cell",
+    "varepsilon = V_+ + V_- > 0",
+    "value is characteristic of the chemical",
+    "Check: ε is always greater than"
+   ]
+  },
+  "wc-phy12-ce-v3-078": {
+   "family": "drift",
+   "field": "left",
+   "electrons": 4,
+   "ions": true,
+   "label": "Internal Flow",
+   "current": true
+  },
+  "wc-phy12-ce-v3-079": {
+   "family": "graph",
+   "x": {
+    "label": "I (A)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "V (V)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10-2*x",
+     "label": "V = ε - Ir"
+    }
+   ]
+  },
+  "wc-phy12-ce-v3-080": {
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "cell",
+     "label": "ε, r",
+     "side": "bottom"
+    },
+    {
+     "type": "resistor",
+     "label": "R >> r",
+     "side": "top"
+    }
+   ]
+  },
+  "wc-phy12-ce-v3-081": {
+   "family": "compare",
+   "cols": [
+    "Liquid Cell",
+    "Dry Cell"
+   ],
+   "rows": [
+    [
+     "Dilute ions",
+     "Paste/Solid"
+    ],
+    [
+     "Low r",
+     "High r"
+    ]
+   ]
+  },
+  "wc-phy12-ce-v3-082": {
+   "family": "circuit",
+   "layout": "loop",
+   "elements": [
+    {
+     "type": "cell",
+     "label": "ε, r",
+     "side": "bottom"
+    },
+    {
+     "type": "switch",
+     "label": "Short",
+     "side": "top",
+     "closed": true
+    }
+   ]
+  }
+ }
+}

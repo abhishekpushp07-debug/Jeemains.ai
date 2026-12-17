@@ -1,0 +1,3834 @@
+{
+ "plan": {
+  "s01": [
+   "Electrostatics deals with forces, fields, and potentials arising from static (non-moving) charges.",
+   "Two types of charges exist: positive and negative; like charges repel, unlike attract.",
+   "Polarity is the specific property that differentiates the two kinds of electric charges.",
+   "Rubbing transfers electrons: glass rods become positive (lose electrons) while plastic rods become negative.",
+   "Gold-leaf electroscope detects charge presence and magnitude through the degree of leaf divergence."
+  ],
+  "s02": [
+   "Conductors allow easy electron flow; insulators offer high resistance to the passage of electricity.",
+   "Charge transferred to a conductor spreads over the entire surface; on insulators, it stays localized.",
+   "Earthing (Grounding) is the process of sharing excess charge with the Earth through a conductor."
+  ],
+  "s03": [
+   "Point charges are charged bodies whose sizes are negligible compared to their separation distance.",
+   "Additivity: The total charge of a system is the algebraic sum of all individual charges.",
+   "Conservation: The total charge of an isolated system remains constant during any physical process.",
+   "Quantisation: All free charges are integral multiples of the basic unit $e$ ($q=ne$).",
+   "Basic unit $e$: $1.602 \\times 10^{-19}$ C; electron is $-e$ and proton is $+e$.",
+   "Macroscopic scale: Quantisation is ignored because $e$ is tiny compared to typical measurable charges."
+  ],
+  "s04": [
+   "Coulomb's Law: Force between point charges varies as $1/r^2$ and product of charge magnitudes.",
+   "Mathematical Formula: $F = k |q_1 q_2| / r^2$ acting along the line joining charges.",
+   "Coulomb's Constant $k$: In vacuum, $k = 1/(4\\pi\\epsilon_0) \\approx 9 \\times 10^9 \\text{ Nm}^2\\text{C}^{-2}$.",
+   "Permittivity of free space $\\epsilon_0$: Value is approximately $8.854 \\times 10^{-12} \\text{ C}^2\\text{N}^{-1}\\text{m}^{-2}$.",
+   "Definition of 1 Coulomb: Charge experiencing $9 \\times 10^9$ N force at 1m from identical charge.",
+   "Vector notation: $\\vec{F}_{21} = \\frac{1}{4\\pi\\epsilon_0} \\frac{q_1 q_2}{r_{21}^2} \\hat{r}_{21}$ correctly handles charge signs.",
+   "Newton's Third Law: Electrostatic forces are mutual; $\\vec{F}_{12} = -\\vec{F}_{21}$ for all charge pairs.",
+   "Symmetry method: Identical metal spheres sharing contact divide total charge equally between them.",
+   "Validity: Law holds from subatomic distances ($10^{-10}$ m) up to macroscopic scales."
+  ],
+  "s05": [
+   "Principle of Superposition: Total force on a charge is the vector sum of individual forces.",
+   "Independence: Force between two charges is unaffected by the presence of additional surrounding charges.",
+   "Parallelogram Law: Use vector addition methods to find the resultant force from multiple charges.",
+   "Zero resultant: Force at the centroid of a symmetric charge distribution (e.g., triangle) is zero."
+  ],
+  "s06": [
+   "Electric Field: A charge $Q$ produces a field everywhere; it acts on other charges $q$.",
+   "Field Definition: Force experienced by a unit positive test charge ($E = F/q$).",
+   "Point Charge Field: $E = 1/(4\\pi\\epsilon_0) \\cdot Q/r^2$, following the inverse square law.",
+   "Test Charge constraint: $q$ must be vanishingly small to avoid disturbing the source charge.",
+   "Field Direction: Radially outward for positive source charges; radially inward for negative source charges.",
+   "Units: The SI unit of electric field is N/C or V/m.",
+   "Spherical Symmetry: Magnitude of field due to a point charge depends only on distance $r$.",
+   "Superposition: Net field at a point is the vector sum of fields from all charges.",
+   "System of charges: $\\vec{E}(\\vec{r}) = \\sum \\frac{1}{4\\pi\\epsilon_0} \\frac{q_i}{r_{iP}^2} \\hat{r}_{iP}$ for discrete distributions.",
+   "Field as reality: The field is a physical entity carrying energy and momentum through space."
+  ],
+  "s07": [
+   "Field Lines: Curves where the tangent at any point indicates the net field direction.",
+   "Field Magnitude: Indicated by the density (closeness) of field lines in a given region.",
+   "Direction property: Lines start at positive charges and end at negative charges.",
+   "Intersection rule: Field lines never cross; a point cannot have two net field directions.",
+   "Closed loops: Electrostatic field lines never form closed loops, reflecting the field's conservative nature."
+  ],
+  "s08": [
+   "Electric Flux ($\\Phi$): Proportional to the number of field lines crossing a surface area.",
+   "Area Vector ($\\vec{S}$): Vector magnitude is area; direction is along the outward surface normal.",
+   "Dot Product: $\\Phi = \\vec{E} \\cdot \\vec{S} = E S \\cos\\theta$; depends on surface orientation.",
+   "Total Flux: Calculated by summing (or integrating) $\\vec{E} \\cdot d\\vec{S}$ over the entire surface."
+  ],
+  "s09": [
+   "Electric Dipole: A pair of equal and opposite charges $\\pm q$ separated by $2a$.",
+   "Dipole Moment ($\\vec{p}$): Vector magnitude $q \\times 2a$, directed from $-q$ to $+q$.",
+   "Axial Field ($r \\gg a$): $E = 2p/(4\\pi\\epsilon_0 r^3)$ along the dipole axis direction.",
+   "Equatorial Field ($r \\gg a$): $E = -p/(4\\pi\\epsilon_0 r^3)$, opposite to the dipole moment.",
+   "Dipole vs Point Charge: Dipole field falls off as $1/r^3$, faster than $1/r^2$.",
+   "Polar Molecules: Molecules (like water) with permanent dipole moments due to non-coinciding charge centers."
+  ],
+  "s10": [
+   "Net Force: In a uniform electric field, the net force on a dipole is zero.",
+   "Torque ($\\vec{\\tau}$): $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$; magnitude $pE \\sin\\theta$, tends to align dipole.",
+   "Non-uniform Field: Dipole experiences both torque and a net force towards changing field strength."
+  ],
+  "s11": [
+   "Linear Density ($\\lambda$): Charge per unit length ($dq = \\lambda dl$), measured in C/m.",
+   "Surface Density ($\\sigma$): Charge per unit area ($dq = \\sigma dS$), measured in $C/m^2$.",
+   "Volume Density ($\\rho$): Charge per unit volume ($dq = \\rho dV$), measured in $C/m^3$."
+  ],
+  "s12": [
+   "Gauss's Law: Total flux through any closed surface is $1/\\epsilon_0$ times the net enclosed charge.",
+   "Mathematical Form: $\\oint \\vec{E} \\cdot d\\vec{S} = q_{encl} / \\epsilon_0$ for a closed surface.",
+   "Shape Independence: Flux depends only on enclosed charge, not on Gaussian surface size or shape.",
+   "Internal vs External: Flux involves net enclosed charge only, though field is from all charges.",
+   "Gaussian Surface: An imaginary closed surface chosen to simplify field calculations using symmetry.",
+   "Inverse Square link: Gauss’s Law is mathematically equivalent to Coulomb’s inverse square law."
+  ],
+  "s13": [
+   "Infinite Wire Symmetry: Field magnitude is constant at fixed $r$; direction is always radial.",
+   "Infinite Wire Formula: $E = \\lambda / (2\\pi\\epsilon_0 r)$ using a cylindrical Gaussian surface.",
+   "Infinite Plane Sheet Symmetry: Field is uniform, normal to the sheet, and distance-independent.",
+   "Infinite Plane Sheet Formula: $E = \\sigma / (2\\epsilon_0)$ using a parallelepiped Gaussian surface.",
+   "Spherical Shell (Outside): $E = q/(4\\pi\\epsilon_0 r^2)$; shell acts as a point charge at its center.",
+   "Spherical Shell (Inside): $E = 0$ because net charge enclosed by an internal Gaussian surface is zero.",
+   "Surface Field Direction: E points away if charge is positive; towards if charge is negative.",
+   "Finite vs Infinite: Sheet formulas are approximately valid for large finite sheets away from edges."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s02",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 6,
+   "cards": 5
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s05",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s06",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s07",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s08",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s09",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s10",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s11",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s12",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s13",
+   "ideas": 8,
+   "cards": 7
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Quantisation of Charge: q = ne",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Coulomb's Law: Distance Limits and Validity",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Spherical Shell (Inside): Zero Electric Field",
+   "why": [
+    "copied 12+ words from NCERT: at all points inside the shell this important result is a direct"
+   ]
+  },
+  {
+   "title": "Dipole in a Non-Uniform Field: Net Force and Torque",
+   "why": [
+    "after verify: ",
+    "formula is not an equation",
+    "formula contains words",
+    "formula too wide (66ex)"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "free-body figure: body A has no force drawn",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "formula is not an equation",
+  "figure: vector 'F₂₁': magnitude 15 is not a number of the card",
+  "third-law card: each force of the pair must point toward / away from the OTHER body (dir toward:X / away:X)",
+  "core 126 words",
+  "core 126 words (90-120)",
+  "figure shows 90 ('90°') - not in the card's text",
+  "figure: vector 'S': magnitude 5 is not a number of the card",
+  "copied 12+ words from NCERT: at all points inside the shell this important result is a direct"
+ ],
+ "verify": {
+  "checked": 69,
+  "agreed": 65,
+  "disputed": 4,
+  "card_wrong": 3,
+  "verifier_wrong": 1,
+  "changed": 3,
+  "dropped": 0,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "The Basic Unit of Charge: e = 1.602 × 10⁻⁹ C",
+    "issues": [
+     "numeric: the elementary charge e is 1.602e-19 C, not 1.602e-9 C",
+     "numeric: 1 divided by 1.602e-9 is 6.24e8, inconsistent with the stated 6.24e18"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Elementary charge is 1.602×10⁻¹⁹ C; the stated example and exponent were inconsistent.",
+    "changed": [
+     "core",
+     "example",
+     "gist",
+     "shortcut",
+     "title"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Macroscopic vs. Microscopic Charge Scale",
+    "issues": [
+     "numeric: formula text has exponents 10⁻⁻ and 10⁻⁹ instead of 10⁻⁶ and 10⁻¹⁹"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example used garbled exponents (10⁻⁻, 10⁻⁹) instead of 10⁻⁶ and 10⁻¹⁹.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Definition of One Coulomb",
+    "issues": [
+     "numeric: figure force 9×10⁹ N contradicts example force 90 N"
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Force for 1 C at 1 m is 9×10⁹ N, consistent with the example's method; no physics error.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Zero Resultant Force at Symmetric Centroids",
+    "issues": [
+     "physics: vector sum expression adds scalar 9 to vector components in 9 + 9(cos120°)i"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example's vector sum mixes scalar and vector terms; the sum must be written as component vectors at 0°, 120°, 240°.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 10,
+  "sample_flagged_cards": 6,
+  "full_check": true,
+  "flags": 60
+ },
+ "dupes": [
+  "Electric Field due to a Discrete System of Charges",
+  "Surface Field Direction: Sign Matters"
+ ],
+ "vision": [
+  {
+   "title": "Electrostatics: Physics of charges at rest",
+   "key": "kit/891b275c6c9f3be4.webp",
+   "pass": false,
+   "why": "Positive charge electric field lines must point outwards, not inwards.",
+   "round": 1
+  },
+  {
+   "title": "Two Types of Charges: Positive and Negative",
+   "key": "kit/bf85f151efd6a5fe.webp",
+   "pass": false,
+   "why": "Shows electric field lines of like charges instead of pith balls interaction setup.",
+   "round": 1
+  },
+  {
+   "title": "Polarity: Differentiating Electric Charges",
+   "key": "kit/40d54dbc7f8e9eba.webp",
+   "pass": true,
+   "why": "The diagram clearly and accurately tabulates charge polarities and examples from the card text.",
+   "round": 1
+  },
+  {
+   "title": "Charging by Friction: Electron Transfer",
+   "key": "kit/1e9a140b2a0be618.webp",
+   "pass": false,
+   "why": "Friction charging does not make objects repel and move apart with velocities v.",
+   "round": 1
+  },
+  {
+   "title": "Gold-Leaf Electroscope: Charge Detection",
+   "key": "kit/303062cd0512ed08.webp",
+   "pass": false,
+   "why": "The text boxes contain incomplete and truncated sentences.",
+   "round": 1
+  },
+  {
+   "title": "Electrical Nature of Conductors and Insulators",
+   "key": "kit/b72d1da75b92fbdb.webp",
+   "pass": true,
+   "why": "Clearly illustrates free electrons moving through a conductor lattice under electric field E.",
+   "round": 1
+  },
+  {
+   "title": "Charge Distribution: Surface vs Localized",
+   "key": "kit/f9ba3117e1336aad.webp",
+   "pass": false,
+   "why": "The text boxes are truncated and incomplete, failing the content and exact match criteria.",
+   "round": 1
+  },
+  {
+   "title": "Earthing: The Process of Grounding Excess Charge",
+   "key": "kit/1329813dec82947a.webp",
+   "pass": false,
+   "why": "Diagram shows a generic circuit with voltmeter/ground symbol instead of the metal sphere earthing example.",
+   "round": 1
+  },
+  {
+   "title": "Point charges: Idealized localized charge",
+   "key": "kit/af636a5bba17006d.webp",
+   "pass": false,
+   "why": "The middle text box contains incomplete and incorrect text cut off mid-sentence.",
+   "round": 1
+  },
+  {
+   "title": "Additivity of charges: Scalar algebraic summation",
+   "key": "kit/57fe34a7cf728669.webp",
+   "pass": false,
+   "why": "Example uses five specific charges (+2, +4, -3, -5, +1), but diagram shows four generic charges.",
+   "round": 1
+  },
+  {
+   "title": "Conservation of charge: Net charge is constant",
+   "key": "kit/b853c7d6f282df59.webp",
+   "pass": true,
+   "why": "Accurately depicts neutron decay into proton and electron with charge conservation example.",
+   "round": 1
+  },
+  {
+   "title": "The Basic Unit of Charge: e = 1.602 × 10⁻¹⁹ C",
+   "key": "kit/4781fac111535b3c.webp",
+   "pass": true,
+   "why": "The diagram clearly lists elementary charges for electron, proton, and neutron matching the card.",
+   "round": 1
+  },
+  {
+   "title": "Macroscopic vs. Microscopic Charge Scale",
+   "key": "kit/c3d87cbef37d9bf8.webp",
+   "pass": true,
+   "why": "Clearly illustrates microscopic granularity versus macroscopic continuity of charge scaling.",
+   "round": 1
+  },
+  {
+   "title": "Coulomb's Law: Inverse Square Dependence",
+   "key": "kit/a3d00cfea0c27574.webp",
+   "pass": false,
+   "why": "Diagram shows electric field lines of two like charges instead of two charges with forces.",
+   "round": 1
+  },
+  {
+   "title": "The Coulomb Force Formula",
+   "key": "kit/022de336023ab30e.webp",
+   "pass": false,
+   "why": "Charges q1 and q2 are missing; only force vectors are shown.",
+   "round": 1
+  },
+  {
+   "title": "Coulomb's Constant k",
+   "key": "kit/7e44e7fc652549d6.webp",
+   "pass": false,
+   "why": "Generic coordinate axes with 'k' do not represent Coulomb's constant or the worked example.",
+   "round": 1
+  },
+  {
+   "title": "Permittivity of Free Space ε₀",
+   "key": "kit/59b8eb9d7a594edd.webp",
+   "pass": true,
+   "why": "Graph correctly shows inverse square dependence of electrostatic force on distance involving permittivity.",
+   "round": 1
+  },
+  {
+   "title": "Definition of One Coulomb",
+   "key": "kit/3348231a18d61e82.webp",
+   "pass": true,
+   "why": "Accurately depicts the definition of one Coulomb with correct forces and values.",
+   "round": 1
+  },
+  {
+   "title": "Coulomb's Law in Vector Form",
+   "key": "kit/15e2c6a01c424a3a.webp",
+   "pass": false,
+   "why": "The text-box flow contains incomplete sentences and generic filler text instead of actual physics steps.",
+   "round": 1
+  },
+  {
+   "title": "Coulomb Force and Newton's Third Law",
+   "key": "kit/84502c60253ee4aa.webp",
+   "pass": false,
+   "why": "Middle box introduces irrelevant conservation concept instead of the worked example.",
+   "round": 1
+  },
+  {
+   "title": "Charge Sharing by Symmetry",
+   "key": "kit/bc71bf2c876ac61c.webp",
+   "pass": true,
+   "why": "Accurately depicts charge sharing between identical spheres before and after contact with correct final charges.",
+   "round": 1
+  },
+  {
+   "title": "Principle of Superposition for Electrostatic Forces",
+   "key": "kit/bd82b999337326bf.webp",
+   "pass": false,
+   "why": "F12 points right (5N) and F13 points left (3N), but Fnet points right incorrectly.",
+   "round": 1
+  },
+  {
+   "title": "Independence of Individual Electrostatic Forces",
+   "key": "kit/3bbaa85ba4abb2fa.webp",
+   "pass": false,
+   "why": "Diagram shows generic electric field lines with multiple charges, not the specific force vectors between charges.",
+   "round": 1
+  },
+  {
+   "title": "Vector Addition via Parallelogram Law",
+   "key": "kit/69da11f26be47b79.webp",
+   "pass": false,
+   "why": "Missing parallelogram construction lines and angle theta.",
+   "round": 1
+  },
+  {
+   "title": "Zero Resultant Force at Symmetric Centroids",
+   "key": "kit/00cd6d449770e3f8.webp",
+   "pass": false,
+   "why": "Shows electric field lines instead of force vectors on a central charge.",
+   "round": 1
+  },
+  {
+   "title": "Electric Field Concept: The Force Mediator",
+   "key": "kit/7803754d660979db.webp",
+   "pass": false,
+   "why": "Text inside the boxes is awkwardly cut off and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Field Definition: Force on a Unit Positive Test Charge",
+   "key": "kit/3333c14b619f78d5.webp",
+   "pass": false,
+   "why": "Diagram lacks source charge, test charge, and electric field vector representation.",
+   "round": 1
+  },
+  {
+   "title": "Point Charge Field: The Inverse Square Law",
+   "key": "kit/2c4052c0ca2abab8.webp",
+   "pass": true,
+   "why": "Accurately shows the inverse square law graph for electric field versus distance r.",
+   "round": 1
+  },
+  {
+   "title": "Test Charge Constraint: The Vanishing q",
+   "key": "kit/292de6f1075ee0fd.webp",
+   "pass": false,
+   "why": "The diagram is incomplete; the 'After' section is empty and fails card requirements.",
+   "round": 1
+  },
+  {
+   "title": "Field Direction: Radial Outward and Inward",
+   "key": "kit/74d9d980f5e68d88.webp",
+   "pass": true,
+   "why": "Radial inward electric field for negative charge correctly shown with proper arrow directions.",
+   "round": 1
+  },
+  {
+   "title": "Units and Dimensions of Electric Field",
+   "key": "kit/67a56ba95e1b040d.webp",
+   "pass": false,
+   "why": "The diagram includes irrelevant text about significant figures, violating card matching rules.",
+   "round": 1
+  },
+  {
+   "title": "Spherical Symmetry of Point Charge Fields",
+   "key": "kit/e15fa5af7ece8f53.webp",
+   "pass": false,
+   "why": "The text cuts off mid-sentence in the third box ('holds strictly for point charges in').",
+   "round": 1
+  },
+  {
+   "title": "Superposition Principle for Electric Fields",
+   "key": "kit/3fc4204f35a3fa0d.webp",
+   "pass": false,
+   "why": "First text box cuts off mid-sentence ('Superposition Principle for'). Flow cuts off.",
+   "round": 1
+  },
+  {
+   "title": "Physical Reality of the Electric Field",
+   "key": "kit/fd3da93978b5f4ff.webp",
+   "pass": true,
+   "why": "Accurately illustrates propagating electromagnetic ripples from an oscillating source charge with correct time-delay concept.",
+   "round": 1
+  },
+  {
+   "title": "Electric Field Lines: Mapping the Field",
+   "key": "kit/9cb73e090376e7ee.webp",
+   "pass": false,
+   "why": "Arrows point inward toward a positive charge instead of outward.",
+   "round": 1
+  },
+  {
+   "title": "Field Strength and Line Density",
+   "key": "kit/b0e6c247d030ae08.webp",
+   "pass": true,
+   "why": "Accurately shows electric field line density around a point charge illustrating field strength.",
+   "round": 1
+  },
+  {
+   "title": "Direction: Start and End Points",
+   "key": "kit/4452aacd610a3be8.webp",
+   "pass": false,
+   "why": "Unequal charges illustrated incorrectly with arrows pointing into negative charge from left incorrectly.",
+   "round": 1
+  },
+  {
+   "title": "The Intersection Rule: Lines Never Cross",
+   "key": "kit/4f9196813c9823f0.webp",
+   "pass": true,
+   "why": "Shows non-intersecting electric field lines between like charges, perfectly matching the rule.",
+   "round": 1
+  },
+  {
+   "title": "No Closed Loops in Electrostatics",
+   "key": "kit/881c2cadac188778.webp",
+   "pass": true,
+   "why": "Correctly shows electric field lines originating from positive and ending at negative without closed loops.",
+   "round": 1
+  },
+  {
+   "title": "Electric Flux (Φ): Field Lines through an Area",
+   "key": "kit/230529afb9fa1f03.webp",
+   "pass": false,
+   "why": "The text boxes contain cut-off sentences and incorrect phrases ('stationary').",
+   "round": 1
+  },
+  {
+   "title": "Area Vector (S⃗): Direction along the Normal",
+   "key": "kit/d4facbcaafd6eb97.webp",
+   "pass": false,
+   "why": "The text boxes contain fragmented and cut-off sentences which fail to properly explain the concept.",
+   "round": 1
+  },
+  {
+   "title": "Flux as a Dot Product: Φ = E⃗ · S⃗ = ES cosθ",
+   "key": "kit/05cff65bf86ae8db.webp",
+   "pass": false,
+   "why": "Diagram shows a vector component resolution instead of electric field and area vector.",
+   "round": 1
+  },
+  {
+   "title": "Total Flux: Integration over a Surface",
+   "key": "kit/c36572b7e0b6570d.webp",
+   "pass": false,
+   "why": "Point charge field lines point radially outward from a positive charge, but arrows point inward.",
+   "round": 1
+  },
+  {
+   "title": "Electric Dipole: Equal and Opposite Charges",
+   "key": "kit/71c55f4e3afb76bd.webp",
+   "pass": false,
+   "why": "The text-box flow is cut off awkwardly at the third box ('calculated using').",
+   "round": 1
+  },
+  {
+   "title": "Electric Dipole Moment: Vector p = q × 2a",
+   "key": "kit/2f14d59969f1ab00.webp",
+   "pass": false,
+   "why": "Charges -q and +q are missing from the diagram.",
+   "round": 1
+  },
+  {
+   "title": "Axial Field: Strength Along the Dipole Line",
+   "key": "kit/7ef69d35c537f267.webp",
+   "pass": false,
+   "why": "First text box has cut-off text 'Along the' and formula box is truncated.",
+   "round": 1
+  },
+  {
+   "title": "Equatorial Field: Perpendicular Plane Strength",
+   "key": "kit/ddf9227ba0c9b931.webp",
+   "pass": true,
+   "why": "Accurately shows dipole moment p and oppositely directed equatorial field Eeq vector.",
+   "round": 1
+  },
+  {
+   "title": "Dipole vs Point Charge: Field Decay Comparison",
+   "key": "kit/6a46a18a71e0fdaa.webp",
+   "pass": true,
+   "why": "Accurately compares 1/r^2 point charge and 1/r^3 dipole electric field decays.",
+   "round": 1
+  },
+  {
+   "title": "Polar Molecules: Permanent Dipole Moments",
+   "key": "kit/b9c863ab647c5448.webp",
+   "pass": false,
+   "why": "Inappropriate sequential flowchart for charge centers and dipole moments; should be molecular geometry illustration.",
+   "round": 1
+  },
+  {
+   "title": "Dipole in a Uniform Electric Field: Net Force is Zero",
+   "key": "kit/62d8b4d1ce2d4ee9.webp",
+   "pass": false,
+   "why": "Shows electric field lines instead of a uniform electric field with forces.",
+   "round": 1
+  },
+  {
+   "title": "Torque on a Dipole: τ = p × E",
+   "key": "kit/88c222fb1f545e19.webp",
+   "pass": false,
+   "why": "Diagram shows general vector cross product instead of torque on a dipole in electric field.",
+   "round": 1
+  },
+  {
+   "title": "Linear Charge Density λ = ΔQ/Δl",
+   "key": "kit/014c578182b5e335.webp",
+   "pass": false,
+   "why": "Diagram shows magnetic field lines of a current, but card is about linear charge density.",
+   "round": 1
+  },
+  {
+   "title": "Surface Charge Density σ = ΔQ/ΔS",
+   "key": "kit/d9426afca01e3565.webp",
+   "pass": false,
+   "why": "The text inside the third box is cut off and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Volume Charge Density ρ = ΔQ/ΔV",
+   "key": "kit/8c711cbd717dc125.webp",
+   "pass": false,
+   "why": "The text-box mentions conductor equilibrium which contradicts the card's focus on non-conducting materials.",
+   "round": 1
+  },
+  {
+   "title": "Gauss's Law: The Total Electric Flux",
+   "key": "kit/deb17b32fd80292c.webp",
+   "pass": false,
+   "why": "The text boxes contain clipped, garbled text unrelated to the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Mathematical Integral Form of Gauss's Law",
+   "key": "kit/677cfffb21d41317.webp",
+   "pass": true,
+   "why": "The text-box flow clearly lists key quantities and steps for Gauss's law.",
+   "round": 1
+  },
+  {
+   "title": "Independence of Surface Shape and Size",
+   "key": "kit/5f71d84e9c0f4719.webp",
+   "pass": true,
+   "why": "Shows concentric spheres enclosing charge with intersecting electric field lines, correctly depicting independent flux.",
+   "round": 1
+  },
+  {
+   "title": "Internal Charges vs. External Field Contributions",
+   "key": "kit/3f25c5e4af9c2482.webp",
+   "pass": false,
+   "why": "Missing Gaussian surface and specific charges from the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "The Gaussian Surface and Symmetry",
+   "key": "kit/2d4372755479d056.webp",
+   "pass": false,
+   "why": "Diagram shows magnetic field and solenoid, but card is about Gaussian surfaces and symmetry.",
+   "round": 1
+  },
+  {
+   "title": "Gauss's Law and the Inverse Square Link",
+   "key": "kit/243f17661f9f8e46.webp",
+   "pass": false,
+   "why": "The text boxes contain awkward line breaks and incomplete, broken sentences.",
+   "round": 1
+  },
+  {
+   "title": "Infinite Wire Symmetry: Radial Electric Field",
+   "key": "kit/761213a4483c1003.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly and flow contains incorrect non-card statements.",
+   "round": 1
+  },
+  {
+   "title": "Electric Field of an Infinite Wire: E = λ/(2πε₀r)",
+   "key": "kit/6ea821cafa05714a.webp",
+   "pass": false,
+   "why": "Text inside the boxes is broken mid-sentence and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Infinite Plane Sheet: Uniform and Normal Field",
+   "key": "kit/a3e29b5ccdb1b7de.webp",
+   "pass": false,
+   "why": "Shows point charges instead of an infinite plane sheet of charge.",
+   "round": 1
+  },
+  {
+   "title": "Electric Field of an Infinite Sheet: E = σ/(2ε₀)",
+   "key": "kit/e435cc3ec9385e23.webp",
+   "pass": false,
+   "why": "Diagram shows point charges or incorrect field lines instead of an infinite sheet and pillbox.",
+   "round": 1
+  },
+  {
+   "title": "Spherical Shell (Outside): Point Charge Equivalent",
+   "key": "kit/532f73b37253eea1.webp",
+   "pass": false,
+   "why": "Diagram shows gravitational shell theorem (mass M) instead of electrostatic spherical shell.",
+   "round": 1
+  },
+  {
+   "title": "Finite vs Infinite: The Approximation Limit",
+   "key": "kit/c879484e8d01ebfd.webp",
+   "pass": false,
+   "why": "Diagram shows point charges, not the finite wire or sheet required by the card.",
+   "round": 1
+  },
+  {
+   "title": "Two Types of Charges: Positive and Negative",
+   "key": "kit/89f4a70da6d10034.webp",
+   "pass": true,
+   "why": "Correctly shows like charges repelling with proper force directions and example values.",
+   "round": 2
+  },
+  {
+   "title": "Charging by Friction: Electron Transfer",
+   "key": "kit/611a2603c25331e3.webp",
+   "pass": true,
+   "why": "Accurately represents glass rod and silk cloth electron transfer with exact numbers from the example.",
+   "round": 2
+  },
+  {
+   "title": "Gold-Leaf Electroscope: Charge Detection",
+   "key": "kit/ed33185de95e2fc0.webp",
+   "pass": false,
+   "why": "The last text box overflows and cuts off text on the right.",
+   "round": 2
+  },
+  {
+   "title": "Charge Distribution: Surface vs Localized",
+   "key": "kit/1ebfe9295fc61d37.webp",
+   "pass": false,
+   "why": "Diagram shows electric field lines of point charges, not conductor vs insulator charge distribution.",
+   "round": 2
+  },
+  {
+   "title": "Earthing: The Process of Grounding Excess Charge",
+   "key": "kit/b0fc4b56b9e10764.webp",
+   "pass": true,
+   "why": "Clear text flow correctly illustrates the earthing process steps and neutralisation.",
+   "round": 2
+  },
+  {
+   "title": "Point charges: Idealized localized charge",
+   "key": "kit/592938f51ed6877c.webp",
+   "pass": false,
+   "why": "The diagram incorrectly represents radius and distance as overlapping arrows along the x-axis.",
+   "round": 2
+  },
+  {
+   "title": "Additivity of charges: Scalar algebraic summation",
+   "key": "kit/45d1fafd8de4defa.webp",
+   "pass": true,
+   "why": "Accurately represents the worked example of charge additivity using sequential boxes and proper scalar summation.",
+   "round": 2
+  },
+  {
+   "title": "Coulomb's Law: Inverse Square Dependence",
+   "key": "kit/5e3dfdef2f448058.webp",
+   "pass": false,
+   "why": "Diagram fails to illustrate charges and their separation, showing only an incorrect axis graph.",
+   "round": 2
+  },
+  {
+   "title": "The Coulomb Force Formula",
+   "key": "kit/5117b9065fbc5b14.webp",
+   "pass": true,
+   "why": "Accurately depicts the worked example with correct attractive forces, charges, and distance.",
+   "round": 2
+  },
+  {
+   "title": "Coulomb's Constant k",
+   "key": "kit/6956328f2c20e55d.webp",
+   "pass": false,
+   "why": "Fails to show two charges at 1 km distance exerting 9000 N.",
+   "round": 2
+  },
+  {
+   "title": "Coulomb's Law in Vector Form",
+   "key": "kit/7525415f109a73b4.webp",
+   "pass": true,
+   "why": "Accurately depicts the worked example with correct vector force direction and value.",
+   "round": 2
+  },
+  {
+   "title": "Coulomb Force and Newton's Third Law",
+   "key": "kit/c4647762e3a5f734.webp",
+   "pass": true,
+   "why": "Accurately depicts equal and opposite electrostatic action-reaction forces between two charges.",
+   "round": 2
+  },
+  {
+   "title": "Principle of Superposition for Electrostatic Forces",
+   "key": "kit/b8cb9d5c532a4fa0.webp",
+   "pass": true,
+   "why": "Accurately represents electrostatic superposition example with correct forces, vectors, and net force.",
+   "round": 2
+  },
+  {
+   "title": "Zero Resultant Force at Symmetric Centroids",
+   "key": "kit/ae0315e015335eb5.webp",
+   "pass": true,
+   "why": "Accurately depicts the three symmetric 120-degree 9N force vectors acting on the centroid charge.",
+   "round": 2
+  },
+  {
+   "title": "Electric Field Concept: The Force Mediator",
+   "key": "kit/31e3cc296c7b1935.webp",
+   "pass": true,
+   "why": "Accurately represents electric field E and force F from the worked example with correct values.",
+   "round": 2
+  },
+  {
+   "title": "Field Definition: Force on a Unit Positive Test Charge",
+   "key": "kit/342c7d90a1bddc24.webp",
+   "pass": true,
+   "why": "Correctly shows electric field vector E along the x-axis with proper coordinate axes.",
+   "round": 2
+  },
+  {
+   "title": "Test Charge Constraint: The Vanishing q",
+   "key": "kit/fa1c05e504c7577e.webp",
+   "pass": true,
+   "why": "Accurately illustrates test charge constraint, showing source charge Q unmoved when q -> 0.",
+   "round": 2
+  },
+  {
+   "title": "Units and Dimensions of Electric Field",
+   "key": "kit/3c2ac167b0ba95dc.webp",
+   "pass": false,
+   "why": "Missing current dimension 'A' (A^-1) required for electric field dimensions [MLT^-3A^-1].",
+   "round": 2
+  },
+  {
+   "title": "Spherical Symmetry of Point Charge Fields",
+   "key": "kit/240491d0eccf77e5.webp",
+   "pass": false,
+   "why": "Electric field lines for a positive charge must point radially outwards, not inwards.",
+   "round": 2
+  },
+  {
+   "title": "Direction: Start and End Points",
+   "key": "kit/a659b60c44e34b31.webp",
+   "pass": false,
+   "why": "Unequal charges (+2\\u03bcC and -1\\u03bcC) depicted with half lines going to infinity incorrectly.",
+   "round": 2
+  },
+  {
+   "title": "Electric Flux (Φ): Field Lines through an Area",
+   "key": "kit/2e484b7b64c7ed77.webp",
+   "pass": false,
+   "why": "Diagram lacks electric field lines and surface area representation required for electric flux.",
+   "round": 2
+  },
+  {
+   "title": "Axial Field: Strength Along the Dipole Line",
+   "key": "kit/26924a7c787e3e38.webp",
+   "pass": true,
+   "why": "Accurately shows axial electric field pointing along dipole moment p on the x-axis.",
+   "round": 2
+  },
+  {
+   "title": "Linear Charge Density λ = ΔQ/Δl",
+   "key": "kit/2f2c30c9146090bb.webp",
+   "pass": true,
+   "why": "Accurately depicts a 1D charged wire along the x-axis with linear charge density formula.",
+   "round": 2
+  },
+  {
+   "title": "Infinite Plane Sheet: Uniform and Normal Field",
+   "key": "kit/3250a04815ec7607.webp",
+   "pass": false,
+   "why": "Field lines curve incorrectly; infinite sheet should have parallel, straight, uniform normal field lines.",
+   "round": 2
+  },
+  {
+   "title": "Spherical Shell (Outside): Point Charge Equivalent",
+   "key": "kit/4253b3d802ab1cb9.webp",
+   "pass": false,
+   "why": "Incorrectly mentions 'mass M' instead of charge q, mixing up gravity and electrostatics.",
+   "round": 2
+  },
+  {
+   "title": "Finite vs Infinite: The Approximation Limit",
+   "key": "kit/46a2efc22864dc71.webp",
+   "pass": false,
+   "why": "Diagram shows point charges instead of finite wire or sheet approximation limits.",
+   "round": 2
+  },
+  {
+   "title": "Polarity: Differentiating Electric Charges",
+   "key": "kit/5c8e5d4dc8e287a3.webp",
+   "pass": false,
+   "why": "The diagram illustrates force/repulsion, but the card focuses specifically on charge polarity and glass/silk example.",
+   "round": 2
+  },
+  {
+   "title": "The Basic Unit of Charge: e = 1.602 × 10⁻¹⁹ C",
+   "key": "kit/f0a7c26ad1ce64b1.webp",
+   "pass": true,
+   "why": "The text-box flow correctly illustrates the calculation steps and fundamental unit of charge concept.",
+   "round": 2
+  },
+  {
+   "title": "Gold-Leaf Electroscope: Charge Detection",
+   "key": "kit/ff02c69188910bce.webp",
+   "pass": true,
+   "why": "The text-box flow correctly outlines the operational steps of the gold-leaf electroscope.",
+   "round": 3
+  },
+  {
+   "title": "Charge Distribution: Surface vs Localized",
+   "key": "kit/2ddb228e743eeb96.webp",
+   "pass": true,
+   "why": "Accurately compares conductor and insulator charge distribution with correct formula values and clean layout.",
+   "round": 3
+  },
+  {
+   "title": "Point charges: Idealized localized charge",
+   "key": "kit/4f200170d4974ce4.webp",
+   "pass": false,
+   "why": "The diagram fails to illustrate two charges and incorrectly uses arrows for radius values.",
+   "round": 3
+  },
+  {
+   "title": "Coulomb's Law: Inverse Square Dependence",
+   "key": "kit/9b47aced7a819f8d.webp",
+   "pass": true,
+   "why": "The text-box flow accurately depicts the card's worked example for inverse square dependence.",
+   "round": 3
+  },
+  {
+   "title": "Coulomb's Constant k",
+   "key": "kit/8d50608d26361135.webp",
+   "pass": false,
+   "why": "Generic coordinate axes with an arbitrary vector fail to show the two charges and distance setup.",
+   "round": 3
+  },
+  {
+   "title": "Independence of Individual Electrostatic Forces",
+   "key": "kit/ed80bbbec6b9de1e.webp",
+   "pass": false,
+   "why": "Shows electric field lines for three charges instead of force vectors and values.",
+   "round": 3
+  },
+  {
+   "title": "Units and Dimensions of Electric Field",
+   "key": "kit/569a2c7bc6b8349f.webp",
+   "pass": true,
+   "why": "The flowchart correctly illustrates the worked example and equivalence of electric field units.",
+   "round": 3
+  },
+  {
+   "title": "Electric Flux (Φ): Field Lines through an Area",
+   "key": "kit/67b5639b58cbd598.webp",
+   "pass": false,
+   "why": "The diagram lacks the surface area square and fails to clearly depict electric flux.",
+   "round": 3
+  },
+  {
+   "title": "Area Vector (S⃗): Direction along the Normal",
+   "key": "kit/81e8d0e809698a32.webp",
+   "pass": false,
+   "why": "The unit vector k-hat is missing and the y-axis is incorrectly labeled as the normal vector.",
+   "round": 3
+  },
+  {
+   "title": "Electric Dipole Moment: Vector p = q × 2a",
+   "key": "kit/3c87cde26e111398.webp",
+   "pass": false,
+   "why": "Diagram lacks charges -q and +q and separation distance 2a as required by card.",
+   "round": 3
+  },
+  {
+   "title": "Polar Molecules: Permanent Dipole Moments",
+   "key": "kit/58af3ee566d10e0c.webp",
+   "pass": true,
+   "why": "Accurately compares polar H2O and non-polar CO2 dipole moments using clear text boxes.",
+   "round": 3
+  },
+  {
+   "title": "Dipole in a Uniform Electric Field: Net Force is Zero",
+   "key": "kit/07f852904495c4b6.webp",
+   "pass": false,
+   "why": "Shows dipole field lines instead of a uniform electric field with opposite forces.",
+   "round": 3
+  },
+  {
+   "title": "Torque on a Dipole: τ = p × E",
+   "key": "kit/902d55a44f9ce674.webp",
+   "pass": false,
+   "why": "Missing dipole charges (+q, -q) and electric field vector lines representing the uniform field E.",
+   "round": 3
+  },
+  {
+   "title": "Surface Charge Density σ = ΔQ/ΔS",
+   "key": "kit/cf365403dcdb9496.webp",
+   "pass": false,
+   "why": "Diagram shows multiple point charges field lines, not surface charge density \\u03c3 on a sphere.",
+   "round": 3
+  },
+  {
+   "title": "Volume Charge Density ρ = ΔQ/ΔV",
+   "key": "kit/4b0ddee94e15f4a3.webp",
+   "pass": false,
+   "why": "Diagram shows point charges and electric field lines, not volume charge density of a cube.",
+   "round": 3
+  },
+  {
+   "title": "The Gaussian Surface and Symmetry",
+   "key": "kit/6447f93f8dce2a5e.webp",
+   "pass": true,
+   "why": "The text-box flow correctly lists key steps and formulas for Gauss's law and Coulomb's law.",
+   "round": 3
+  },
+  {
+   "title": "Gauss's Law and the Inverse Square Link",
+   "key": "kit/b2564d8645c356d0.webp",
+   "pass": false,
+   "why": "Diagram shows concentric circular magnetic field lines instead of radial electric field lines.",
+   "round": 3
+  },
+  {
+   "title": "Infinite Wire Symmetry: Radial Electric Field",
+   "key": "kit/8820e944bedc3029.webp",
+   "pass": false,
+   "why": "Diagram shows circular magnetic field lines instead of radial electric field for a charged wire.",
+   "round": 3
+  },
+  {
+   "title": "Infinite Plane Sheet: Uniform and Normal Field",
+   "key": "kit/94cd6990e02c83b0.webp",
+   "pass": false,
+   "why": "Shows circular magnetic field lines instead of uniform parallel electric field lines for a sheet.",
+   "round": 3
+  },
+  {
+   "title": "Electric Field of an Infinite Sheet: E = σ/(2ε₀)",
+   "key": "kit/c253c11ca5b0e045.webp",
+   "pass": true,
+   "why": "Clear text-box flow correctly outlining the derivation of the electric field of an infinite sheet.",
+   "round": 3
+  },
+  {
+   "title": "Spherical Shell (Outside): Point Charge Equivalent",
+   "key": "kit/08063410e49d4a16.webp",
+   "pass": false,
+   "why": "The card is about electric field of a spherical shell, but the diagram mentions mass M.",
+   "round": 3
+  },
+  {
+   "title": "Finite vs Infinite: The Approximation Limit",
+   "key": "kit/24176f18e0a4393c.webp",
+   "pass": true,
+   "why": "Clear comparison table showing region approximations for finite vs infinite objects correctly.",
+   "round": 3
+  },
+  {
+   "title": "Polarity: Differentiating Electric Charges",
+   "key": "kit/d7f87e1a9d6aa255.webp",
+   "pass": true,
+   "why": "Accurately illustrates positive glass rod and pith ball repelling each other with correct force directions.",
+   "round": 3
+  },
+  {
+   "title": "Mathematical Integral Form of Gauss's Law",
+   "key": "kit/6f5365e6b2abf4e9.webp",
+   "pass": true,
+   "why": "The flowchart correctly breaks down the cylinder worked example steps for Gauss's law calculation.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 3,
+  "sent_to_respec": 18
+ },
+ "figure_unresolved": [
+  "Electrostatics: Physics of charges at rest",
+  "Point charges: Idealized localized charge",
+  "Coulomb's Constant k",
+  "Independence of Individual Electrostatic Forces",
+  "Vector Addition via Parallelogram Law",
+  "Spherical Symmetry of Point Charge Fields",
+  "Superposition Principle for Electric Fields",
+  "Electric Field Lines: Mapping the Field",
+  "Direction: Start and End Points",
+  "Electric Flux (Φ): Field Lines through an Area",
+  "Area Vector (S⃗): Direction along the Normal",
+  "Flux as a Dot Product: Φ = E⃗ · S⃗ = ES cosθ",
+  "Total Flux: Integration over a Surface",
+  "Electric Dipole: Equal and Opposite Charges",
+  "Electric Dipole Moment: Vector p = q × 2a",
+  "Dipole in a Uniform Electric Field: Net Force is Zero",
+  "Torque on a Dipole: τ = p × E",
+  "Surface Charge Density σ = ΔQ/ΔS",
+  "Volume Charge Density ρ = ΔQ/ΔV",
+  "Gauss's Law: The Total Electric Flux",
+  "Internal Charges vs. External Field Contributions",
+  "Gauss's Law and the Inverse Square Link",
+  "Infinite Wire Symmetry: Radial Electric Field",
+  "Electric Field of an Infinite Wire: E = λ/(2πε₀r)",
+  "Infinite Plane Sheet: Uniform and Normal Field",
+  "Spherical Shell (Outside): Point Charge Equivalent"
+ ],
+ "concept_figures": 39,
+ "import": {
+  "checked": 66,
+  "imported": 65,
+  "added": 65,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-phy12-ecaf-v3-001",
+    "reasons": [
+     "trap too long"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy12-ecaf-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s01",
+   "title": "Electrostatics: Physics of charges at rest",
+   "gist": "Electrostatics is the study of forces, fields, and potentials produced by stationary electric charges.",
+   "core": "The branch of physics dealing with static electricity is known as electrostatics. Here, 'static' signifies that the charges do not move or change over time. It encompasses the analysis of the electric forces exerted between charges, the electric fields they establish in space, and the electrostatic potential energy they possess. Real-world examples include the crackle heard when removing synthetic clothes or the lightning discharge seen in the sky, both caused by charge accumulation. While moving charges lead to magnetism and currents, electrostatics focuses exclusively on the equilibrium state of charges. The theory assumes the charges are fixed in space relative to the observer.",
+   "example": "When a plastic comb is rubbed against dry hair, it acquires a static charge. If the comb is held near small bits of paper, it exerts an electrostatic force of attraction. This force is sufficient to lift the paper against its weight of approximately 0.0001 N. Check: Force is in Newtons.",
+   "shortcut": "Static means non-moving. If the charge flows (like in a wire), it is no longer electrostatics but current electricity.",
+   "insight": "Static charges accumulate on insulators because these materials do not allow the excess electrons to flow away easily, unlike metals.",
+   "trap": "Confusing electrostatics with current electricity; electrostatics assumes charges at rest, so any steady flow of charge through a conductor takes the problem outside electrostatics.",
+   "ncert": "NCERT Physics XII, 1.2 Electric Charge",
+   "figure": {
+    "key": "kit/48e55a740da052c8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s01",
+   "title": "Two Types of Charges: Positive and Negative",
+   "gist": "Matter possesses two kinds of charges; like charges repel each other, while unlike charges attract.",
+   "core": "Experimental observations with glass and plastic rods established that electric charge exists in two distinct forms. Benjamin Franklin named these 'positive' and 'negative'. The fundamental law of electrostatics states that 'like charges repel and unlike charges attract'. For instance, two glass rods rubbed with silk will repel each other because they carry the same type of charge. However, a charged glass rod will attract a charged plastic rod, indicating they carry opposite charges. When equal amounts of positive and negative charges are combined, they nullify each other, resulting in an electrically neutral state. This algebraic addition property justifies the naming convention of positive and negative.",
+   "example": "Two pith balls A and B are charged. If A has +2 μC and B has +3 μC, they repel. If A has +2 μC and B has -3 μC, they attract with a force depending on distance. The net charge of the system in the second case is 2 + (-3) = -1 μC. Check: Charges are in Coulombs.",
+   "shortcut": "Remember: Like Repels, Unlike Attracts. This is the simplest way to determine the sign of an unknown charge.",
+   "insight": "The naming 'positive' and 'negative' is a convention. We could have called them 'up' and 'down', but math works perfectly with signs since they nullify.",
+   "trap": "Assuming all charged objects must attract neutral objects; while they do (via induction), the definitive test for charge is repulsion.",
+   "ncert": "NCERT Physics XII, 1.2 Electric Charge",
+   "figure": {
+    "key": "kit/89f4a70da6d10034.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s01",
+   "title": "Polarity: Differentiating Electric Charges",
+   "gist": "Polarity is the physical property that distinguishes the two types of electric charges from one another.",
+   "core": "The term 'polarity' refers to the nature of the charge—whether it is positive or negative. Every charged object has a specific polarity determined by the type of excess charge it carries. In a neutral atom, the positive charge of the nucleus and the negative charge of the electrons are balanced, meaning there is no net polarity. When this balance is disturbed by gaining or losing electrons, the object acquires a polarity. This property is crucial because it dictates the direction of the electric force and the orientation of the electric field lines. Two objects with the same polarity will always experience a repulsive force. Polarity is binary in nature.",
+   "example": "A glass rod rubbed with silk becomes 'Positive' in polarity. A plastic rod rubbed with fur becomes 'Negative' in polarity. If a neutral pith ball is touched by the glass rod, it acquires 'Positive' polarity and is subsequently repelled by the rod. Check: Polarity is a qualitative label.",
+   "shortcut": "Polarity is just a fancy name for the 'sign' (+ or -) of the charge.",
+   "insight": "Think of polarity like the heads or tails of a coin; you can't have a third type of charge, just as you can't have a third side of a coin.",
+   "trap": "Mistaking polarity for 'dipole moment'. While related, polarity refers to the type of a single charge, not just a pair.",
+   "ncert": "NCERT Physics XII, 1.2 Electric Charge",
+   "figure": {
+    "key": "kit/d7f87e1a9d6aa255.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s01",
+   "title": "Charging by Friction: Electron Transfer",
+   "gist": "Rubbing two materials causes the transfer of electrons; the loser becomes positive and the gainer becomes negative.",
+   "core": "Electrification by rubbing, or friction, occurs due to the transfer of electrons between surfaces. Electrons are the mobile charge carriers in solids because they are less tightly bound to the nucleus than protons. When a glass rod is rubbed with silk, electrons move from the rod to the silk. Consequently, the rod becomes positively charged (deficit of electrons) and the silk becomes negatively charged (excess of electrons). Crucially, no new charge is created; the total charge of the system remains constant. Only a tiny fraction of the total electrons in the material is transferred during this process. The mass of the bodies changes very slightly due to this electron shift.",
+   "example": "If 10^10 electrons are transferred from a neutral glass rod to silk, the rod's charge becomes Q = + (10^10) * (1.6 * 10^-19) = +1.6 * 10^-9 C. The silk acquires Q = -1.6 * 10^-9 C. Check: Total charge (+1.6nC - 1.6nC) = 0, conserving charge.",
+   "shortcut": "Electron Loser = Positive (+). Electron Gainer = Negative (-). Mass of negative body increases slightly.",
+   "insight": "The 'work function' of the material determines which one loses electrons. The material with the lower work function becomes positive.",
+   "trap": "Thinking protons are transferred during rubbing. Protons are bound in the nucleus; only electrons move during charging.",
+   "ncert": "NCERT Physics XII, 1.2 Electric Charge",
+   "figure": {
+    "key": "kit/611a2603c25331e3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s01",
+   "title": "Gold-Leaf Electroscope: Charge Detection",
+   "gist": "A device used to detect the presence and approximate magnitude of electric charge using the divergence of gold leaves.",
+   "core": "The gold-leaf electroscope consists of a vertical metallic rod passing through an insulating stopper into a glass box. At the bottom of the rod are two extremely thin gold leaves. When a charged object touches the metal knob at the top, charge flows down the rod to the leaves. Since both leaves receive the same polarity of charge, they repel each other and diverge. The degree of this divergence provides a qualitative measure of the amount of charge transferred. A larger divergence indicates a higher magnitude of charge. The glass box protects the leaves from air currents. This device can also be used to identify the polarity of a charge if it is pre-charged.",
+   "example": "In copper, about 10^28 free electrons per m^3 are available; charge placed on copper spreads over the surface, while on nylon it stays localized. Copper resistivity is ~1.7 × 10^-8 Ω·m.\nCheck: The low resistivity and high electron density confirm copper is an excellent conductor with highly mobile charges.",
+   "shortcut": "Repulsion is the sure test: if leaves diverge further when a rod is brought near, the rod and electroscope have the same polarity.",
+   "insight": "Gold is used because it is highly malleable, allowing it to be beaten into extremely thin, lightweight leaves that respond to even tiny forces.",
+   "trap": "Assuming the electroscope measures the exact value of charge in Coulombs. It is an indicator, not a precision meter like a voltmeter.",
+   "ncert": "NCERT Physics XII, 1.2 Electric Charge",
+   "figure": {
+    "key": "kit/ff02c69188910bce.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s02",
+   "title": "Electrical Nature of Conductors and Insulators",
+   "gist": "Conductors allow charge to flow due to free electrons, while insulators restrict charge movement.",
+   "core": "Materials are classified by their ability to permit the passage of electric charge. Conductors, such as metals, human bodies, and the Earth, contain mobile charge carriers—typically electrons—that move freely through the lattice. In contrast, insulators like glass, plastic, and wood have electrons tightly bound to their parent atoms, offering high resistance to current flow. Semiconductors form a third category with intermediate conductivity. This distinction explains why a metal spoon cannot be charged by rubbing while held by hand, as the charge escapes through the body. The results fail in super-strong fields where even insulators can break down.",
+   "example": "A copper wire (conductor) and a nylon thread (insulator) are connected across a potential. In the copper, 10²⁸ free electrons per cubic meter are available to move. In the nylon, the bound electrons cannot migrate. If 10 C of charge is placed on the copper, it flows instantly; on nylon, it stays localized. Check: Conductors have low resistivity (10⁻⁸ Ω m).",
+   "shortcut": "Metals and Earth are conductors; non-metals are generally insulators. Human skin is a conductor due to moisture.",
+   "insight": "Think of a conductor as a pipe filled with water (free electrons) and an insulator as a solid block of ice where water molecules are stuck.",
+   "trap": "Thinking a metal rod cannot be charged by rubbing. It can, but only if held with an insulating handle to prevent leakage.",
+   "ncert": "NCERT Physics XII, 1.3 Conductors and Insulators",
+   "figure": {
+    "key": "kit/b72d1da75b92fbdb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "drift",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s02",
+   "title": "Charge Distribution: Surface vs Localized",
+   "gist": "Excess charge spreads over a conductor's entire surface but remains fixed at the point of contact on an insulator.",
+   "core": "When a net charge is given to a conductor, the mutual repulsion between like charges causes them to migrate as far as possible from one another. Consequently, they distribute themselves uniformly over the outer surface to reach electrostatic equilibrium. Inside the conductor, the net field becomes zero. Conversely, in insulators, the lack of mobile electrons prevents such redistribution. A charge placed on an insulator remains localized at the specific spot where the contact or rubbing occurred. This principle is fundamental for designing electrostatic shields and Van de Graaff generators. This behavior assumes the conductor is in a vacuum or dry air.",
+   "example": "A solid conducting sphere of radius 0.1 m is given a charge of 5 μC. The charge immediately spreads across the surface area A = 4π(0.1)² ≈ 0.126 m². The charge density is σ = 5 × 10⁻⁶ / 0.126 ≈ 3.97 × 10⁻⁵ C/m². Inside the sphere, the charge is zero. Check: Charge resides only on the surface.",
+   "shortcut": "Conductor = Surface Charge; Insulator = Spot Charge.",
+   "insight": "If you drop a drop of ink in water (conductor), it spreads; if you drop it on a dry sponge (insulator), it stays in one spot.",
+   "trap": "Assuming charge resides inside the volume of a conductor. In electrostatics, all excess charge is strictly on the surface.",
+   "ncert": "NCERT Physics XII, 1.3 Conductors and Insulators",
+   "figure": {
+    "key": "kit/2ddb228e743eeb96.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s02",
+   "title": "Earthing: The Process of Grounding Excess Charge",
+   "gist": "Connecting a charged body to the Earth via a conductor allows charge to flow into the ground, neutralizing the body.",
+   "core": "Earthing or grounding is the safety process of sharing excess electric charge with the Earth. Because the Earth is an enormous conductor, it can accept or supply a large number of electrons without significantly changing its own potential. A thick metal plate buried deep in the ground is connected to buildings via wires. When a live wire touches the metallic body of an appliance, the charge flows to Earth through the grounding wire rather than through a human user, preventing electric shocks. The circuit is completed through the Earth, which acts as a zero-potential sink. This protection fails if the ground connection is broken or the soil is too dry.",
+   "example": "A metal sphere has a surplus of 2 × 10¹⁰ electrons, giving it a negative charge Q = (2 × 10¹⁰) × (-1.6 × 10⁻¹⁹) = -3.2 × 10⁻⁹ C. When connected to the ground by a copper wire, all 2 × 10¹⁰ electrons flow into the Earth. The sphere becomes neutral (Q = 0). Check: Net charge on the sphere is now 0 C.",
+   "shortcut": "Earth acts as an infinite reservoir; it 'eats' any excess charge to make the body's potential zero.",
+   "insight": "Think of Earth as a massive ocean. Adding or removing a bucket of water (charge) doesn't change the ocean's water level.",
+   "trap": "Believing only negative charge can be earthed. Both positive and negative charges are neutralized by electron flow to/from Earth.",
+   "ncert": "NCERT Physics XII, 1.3 Conductors and Insulators",
+   "figure": {
+    "key": "kit/b0fc4b56b9e10764.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s03",
+   "title": "Point charges: Idealized localized charge",
+   "gist": "A charged body whose dimensions are much smaller than its distance from another body, allowing charge to be treated as concentrated at a single point.",
+   "core": "In electrostatics, the physical size of a charged object often complicates mathematical calculations. When the distance separating two charged bodies is significantly larger than their linear dimensions, we approximate them as point charges. This allows us to assume all the charge is concentrated at a central geometric point in space. This abstraction is fundamental for applying Coulomb’s law without considering the spatial distribution or shape of the object. It is an approximation analogous to treating a planet as a point mass in gravity. The result fails if the bodies are close enough that their shapes induce charge redistribution or when calculating the field very close to the surface.",
+   "example": "A sphere of radius 1 cm carries 5 µC. If we calculate the force on another charge 100 cm away, the 1 cm radius is negligible (1/100 of the distance). We treat the 5 µC as a single point. Check: 1 cm << 100 cm.",
+   "shortcut": "Always assume point charges unless the problem explicitly gives the body's radius or describes a continuous distribution.",
+   "insight": "Like stars appearing as points in the night sky due to vast distances, charged spheres behave like points when the gap between them is large.",
+   "trap": "Applying point-charge formulas to nearby large conductors where charge shifts due to induction.",
+   "ncert": "NCERT Physics XII, 1.4 Basic Properties of Electric Charge",
+   "figure": {
+    "key": "kit/4f200170d4974ce4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s03",
+   "title": "Additivity of charges: Scalar algebraic summation",
+   "gist": "The total charge of a system is the algebraic sum of its individual point charges, accounting for their positive or negative signs.",
+   "core": "Electric charge is a scalar quantity, much like mass, but unlike mass, it exists in two polarities: positive and negative. Because it is a scalar, charges add up like real numbers. If a system contains multiple point charges, the net charge is found by performing a simple algebraic sum. For example, a system with charges q₁, q₂, and -q₃ has a total charge of q₁ + q₂ - q₃. This additive property implies that opposite charges of equal magnitude cancel each other out perfectly. It is used whenever determining the net source of an electric field in a discrete system.",
+   "formula": "Q_{total} = \\sum_{i=1}^{n} q_i",
+   "example": "A system has five charges: +2 µC, +4 µC, -3 µC, -5 µC, and +1 µC. Total charge Q = (+2) + (+4) + (-3) + (-5) + (+1) = -1 µC. Check: (2+4+1) - (3+5) = 7 - 8 = -1 µC.",
+   "shortcut": "Treat charges like bank balances: positive is a deposit, negative is a withdrawal. The net sum is the balance.",
+   "insight": "Charge additivity is the reason neutral matter exists; the billions of protons and electrons simply sum up to zero net charge.",
+   "trap": "Adding charge magnitudes only and ignoring the negative signs.",
+   "ncert": "NCERT Physics XII, 1.4 Basic Properties of Electric Charge",
+   "figure": {
+    "key": "kit/45d1fafd8de4defa.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s03",
+   "title": "Conservation of charge: Net charge is constant",
+   "gist": "The total electric charge of an isolated system remains unchanged over time, though charge carriers may be created or destroyed in pairs.",
+   "core": "The law of conservation of charge states that charge cannot be created or destroyed in isolation. In any process, such as rubbing two insulators or a nuclear reaction, the sum of charges before and after must be identical. While particles like electrons or protons can be transferred or even created (as in beta decay where a neutron becomes a proton and an electron), they are always produced in sets that keep the net charge zero. This principle is universal and holds from subatomic interactions to macroscopic circuits. In an isolated system, the total charge is a constant of motion. The result applies strictly to the net charge, not the number of particles.",
+   "formula": "\\Delta Q_{isolated} = 0",
+   "example": "A neutron (charge 0) decays into a proton (+e) and an electron (-e). Initial charge = 0. Final charge = (+e) + (-e) = 0. Charge is conserved. Check: 0 = 0.",
+   "shortcut": "In any reaction equation, ensure the sum of charges on the left equals the sum of charges on the right.",
+   "insight": "Charging an object is never about creating charge; it is always about moving existing electrons from one place to another.",
+   "trap": "Thinking charge is not conserved because an object becomes 'charged'; it only gained charge while another lost it.",
+   "ncert": "NCERT Physics XII, 1.4 Basic Properties of Electric Charge",
+   "figure": {
+    "key": "kit/b853c7d6f282df59.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "collision",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s03",
+   "title": "The Basic Unit of Charge: e = 1.602 × 10⁻¹⁹ C",
+   "gist": "The magnitude of charge on an electron or proton is the fundamental unit e, measured in Coulombs (C) in the SI system.",
+   "core": "The SI unit for electric charge is the Coulomb (C), defined as the charge transported by a 1 Ampere current in 1 second. The fundamental constant e represents the magnitude of charge on a single electron or proton, which is approximately 1.602192 × 10⁻¹⁹ C. By convention, electrons are assigned a negative charge (-e) and protons a positive charge (+e). This value is extremely small, implying that even a charge of 1 micro-Coulomb involves an enormous number of elementary charges. Because ordinary matter contains equal numbers of protons and electrons, it is typically neutral. A net charge only arises when this balance is disturbed by gaining or losing electrons. This unit e is the smallest step by which a body's charge can change.",
+   "example": "To find the number of electrons in -1 C of charge: n = q/e = 1 / (1.602 × 10⁻¹⁹) ≈ 6.24 × 10¹⁸ electrons. This shows 1 C is a very large unit. Check: n is a dimensionless count.",
+   "shortcut": "Memorize 1/e ≈ 6.25 × 10¹⁸ to quickly calculate the number of electrons in a given charge q.",
+   "insight": "If 10⁹ electrons leave a body every second, it takes nearly 200 years to accumulate 1 Coulomb of charge.",
+   "trap": "Using the wrong sign for e in calculations; remember to use -1.6 × 10⁻¹⁹ C for electrons and +1.6 × 10⁻¹⁹ C for protons.",
+   "ncert": "NCERT Physics XII, 1.4 Basic Properties of Electric Charge",
+   "figure": {
+    "key": "kit/f0a7c26ad1ce64b1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s03",
+   "title": "Macroscopic vs. Microscopic Charge Scale",
+   "gist": "At the macroscopic level, the discrete nature of charge (e) is so small that it appears continuous and quantisation can be ignored.",
+   "core": "At the macroscopic scale, we typically deal with charges in the range of micro-Coulombs (μC). Since e is 10⁻⁹ C, a 1 μC charge contains roughly 10¹³ elementary charges. At this magnitude, adding or removing a few electrons is like adding a drop of water to a vast ocean; the change is so tiny that the charge appears to vary continuously. This is analogous to seeing a dotted line from a distance; it looks solid even though it is made of discrete points. Therefore, in practical circuit problems or electrostatics of large bodies, quantisation is ignored. However, in atomic and nuclear physics involving only a few hundred electrons, the 'grainy' nature of charge is significant and quantisation must be considered.",
+   "formula": "n = \\frac{q_{macro}}{e} \\gg 1",
+   "example": "A capacitor holds 1 μC. The number of electrons is n = 10⁻⁶ / (1.6 × 10⁻¹⁹) ≈ 6.25 × 10¹². Since n is huge, losing 1 electron changes the charge by a negligible fraction. Check: 6.25×10¹² × 1.6×10⁻¹⁹ C = 10⁻⁶ C.",
+   "shortcut": "If q ≫ e, treat charge as a continuous fluid. If q ≈ e (like in ions), use q = ne.",
+   "insight": "Quantisation is like the pixels on a screen; close up you see the dots (micro), but from afar you see a smooth image (macro).",
+   "trap": "Applying q = ne unnecessarily in macroscopic problems where a continuous charge distribution (λ, σ, ρ) is more efficient.",
+   "ncert": "NCERT Physics XII, 1.4 Basic Properties of Electric Charge",
+   "figure": {
+    "key": "kit/c3d87cbef37d9bf8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s04",
+   "title": "Coulomb's Law: Inverse Square Dependence",
+   "gist": "Electrostatic force between point charges is proportional to their product and inverse to the square of their separation.",
+   "core": "Coulomb's Law quantifies the interaction between two stationary point charges. A body is treated as a point charge when its linear dimensions are significantly smaller than the distance separating it from another body. Experimental evidence using a torsion balance shows that the force magnitude decreases rapidly with distance (1/r²) and increases with the magnitude of both charges (q₁ q₂). This fundamental law operates along the straight line connecting the two charge centers. While discovered macroscopically, it remains valid at subatomic scales down to 10⁻¹⁰ m. It fails when charge distributions are close enough that their finite sizes and inductions cannot be ignored.",
+   "formula": "F \\propto \\frac{q_1 q_2}{r^2}",
+   "example": "Two point charges are separated by distance r, experiencing force F. If the distance is doubled to 2r, the new force F' = k q₁q₂ / (2r)² = (1/4) F. If one charge is also tripled, F'' = 3 × (1/4) F = 0.75 F. \nCheck: F scales as 1/r², so doubling r must reduce F by 4.",
+   "shortcut": "If distance changes by factor x, force changes by 1/x². If charges change by factor y, force changes by y.",
+   "insight": "Just like gravity, this is an inverse-square law, but it can be both attractive and repulsive, and it is vastly stronger than gravitational forces.",
+   "trap": "Applying this formula to large, close-proximity spheres where charge redistribution (induction) makes them non-point-like.",
+   "ncert": "NCERT Physics XII, 1.5 Coulomb’s Law",
+   "figure": {
+    "key": "kit/9b47aced7a819f8d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s04",
+   "title": "The Coulomb Force Formula",
+   "gist": "The magnitude of force between two point charges q₁ and q₂ at distance r in vacuum is F = k|q₁q₂|/r².",
+   "core": "The mathematical expression for Coulomb's law incorporates a proportionality constant k. The force acts as a central force, meaning its direction is always along the vector r joining the two charges. If the charges have the same sign, the force is repulsive; if opposite, it is attractive. This formula assumes the charges are in a vacuum; the presence of a medium alters the force significantly due to the polarizability of matter. In SI units, the choice of k defines the unit of charge. The magnitude of the force depends only on the separation distance, not on the orientation in space. It is strictly valid for stationary point charges.",
+   "formula": "F = k \\frac{|q_1 q_2|}{r^2}",
+   "example": "Calculate the force between two charges of 2 μC and -3 μC separated by 0.3 m in vacuum. F = (9 × 10⁹) × (2 × 10⁻⁶) × (3 × 10⁻⁶) / (0.3)² = (9 × 6 × 10⁻³) / 0.09 = 0.6 N. Since they are opposite, the force is attractive.\nCheck: 0.054 / 0.09 = 0.6 N.",
+   "shortcut": "Always convert microCoulombs (μC) to 10⁻⁶ C and centimeters to meters before plugging into the formula.",
+   "insight": "The 'product of charges' indicates that the force is a mutual interaction; you cannot have a force on one without an equal and opposite force on the other.",
+   "trap": "Forgetting to square the distance r in the denominator during quick calculations.",
+   "ncert": "NCERT Physics XII, 1.5 Coulomb’s Law",
+   "figure": {
+    "key": "kit/5117b9065fbc5b14.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s04",
+   "title": "Coulomb's Constant k",
+   "gist": "In SI units, k = 1/(4πε₀) and is approximately 9 × 10⁹ N m² C⁻². It determines the scale of the electrostatic unit.",
+   "core": "The constant k in Coulomb's Law is not a fundamental universal constant like G, but its value depends on the system of units chosen. In the International System (SI), k is approximately 8.987 × 10⁹ N m²/C², often rounded to 9 × 10⁹ for JEE/NEET calculations. It is written as 1/(4πε₀) to simplify later formulas involving spherical symmetry and Gauss’s Law, where the 4π factor eventually cancels out. This constant is specific to vacuum conditions. If charges are immersed in a dielectric medium, the effective constant becomes smaller. It represents the enormous strength of the electric force compared to gravity.",
+   "formula": "k = \\frac{1}{4\\pi\\epsilon_0} \\approx 9 \\times 10^9 \\text{ Nm}^2\\text{C}^{-2}",
+   "example": "How much force do two 1 C charges exert at 1 km? F = (9 × 10⁹) × (1 × 1) / (1000)² = (9 × 10⁹) / 10⁶ = 9000 N. This shows that even at 1 km, a full Coulomb is a massive amount of charge.\nCheck: Unit is (N m²/C²) × C² / m² = N.",
+   "shortcut": "In 99% of vacuum problems, just use k = 9 × 10⁹. Don't calculate 1/(4πε₀) from scratch.",
+   "insight": "The large value of k explains why we usually deal with microCoulombs; a single Coulomb at one meter produces a force equal to the weight of nearly a million tons.",
+   "trap": "Confusing the units of k with the units of ε₀; they are reciprocals of each other.",
+   "ncert": "NCERT Physics XII, 1.5 Coulomb’s Law",
+   "figure": {
+    "key": "kit/f10f8732d6dc95c0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s04",
+   "title": "Permittivity of Free Space ε₀",
+   "gist": "ε₀ represents the ability of a vacuum to permit an electric field. Its value is 8.854 × 10⁻¹² C² N⁻¹ m⁻².",
+   "core": "The constant ε₀ is called the permittivity of free space. It characterizes the physical property of a vacuum regarding how it affects the electric field. Its units are the inverse of k: C²/(N m²). This constant is fundamentally linked to the speed of light in vacuum. In Coulomb's law, it appears in the denominator, meaning a higher permittivity in a medium would decrease the electrostatic force between charges. It is a scalar constant. For all practical purposes in this chapter, we assume the medium is vacuum or air (where ε ≈ ε₀). This value is used to define the electric flux and is central to Gauss's Law.",
+   "formula": "\\epsilon_0 = 8.854 \\times 10^{-12} \\text{ C}^2\\text{N}^{-1}\\text{m}^{-2}",
+   "example": "Find the force between two protons (q = 1.6 × 10⁻¹⁹ C) at 10⁻¹⁵ m. F = (1.6×10⁻¹⁹)² / [4π(8.854×10⁻¹²)(10⁻¹⁵)²] ≈ 230 N. Check: 9×10⁹ × 2.56×10⁻³⁸ / 10⁻³⁰ ≈ 230 N.",
+   "shortcut": "Remember 1/(4πε₀) = 9 × 10⁹. This is much easier to use than 8.854 × 10⁻¹² directly.",
+   "insight": "Think of permittivity as 'electrical capacitance of space'; it dictates how much 'effort' is needed to set up an electric field in a vacuum.",
+   "trap": "Writing (10⁻¹⁵)² as 10⁻¹⁵ instead of 10⁻³⁰, or using 8.854×10⁻¹² where 1/(4πε₀) is needed, giving a force off by orders of magnitude.",
+   "ncert": "NCERT Physics XII, 1.5 Coulomb’s Law",
+   "figure": {
+    "key": "kit/59b8eb9d7a594edd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s04",
+   "title": "Definition of One Coulomb",
+   "gist": "One Coulomb is the charge that repels an identical charge 1m away in vacuum with a force of 9 × 10⁹ N.",
+   "core": "The SI unit of charge, the Coulomb (C), is defined via Coulomb's Law. If two identical point charges q are placed 1 meter apart in a vacuum and the measured force of repulsion is exactly 8.987 × 10⁹ Newtons, then each charge is 1 Coulomb. In practice, 1 C is a very large unit; typical static electricity involves nanocoulombs (10⁻⁹ C) or microcoulombs (10⁻⁶ C). The definition relies on the fixed value of the speed of light and the permeability of free space. This definition ensures consistency between electrostatic and electromagnetic units. For calculations, we treat 1 C as a standard, though such a concentrated charge is hard to maintain.",
+   "formula": "F = (9 \\times 10^9) \\frac{q_1 q_2}{r^2}",
+   "example": "If two identical charges 10 cm apart repel with 90 N force, what is q? 90 = (9 × 10⁹) q² / (0.1)². So q² = 90 × 0.01 / (9 × 10⁹) = 10⁻¹⁰. Thus q = 10⁻⁵ C = 10 μC.\nCheck: (9 × 10⁹ × 10⁻¹⁰)/0.01 = 90 N. Correct.",
+   "shortcut": "1 C is roughly the charge flowing through a 1 A wire in 1 second (Q = It).",
+   "insight": "Two 1 C charges 1 m apart repel with about 9×10⁹ N, roughly the weight of a million tonnes, showing how enormous 1 C is.",
+   "trap": "Assuming 1 C is a small, everyday amount of charge. It is actually dangerously large for a static object.",
+   "ncert": "NCERT Physics XII, 1.5 Coulomb’s Law",
+   "figure": {
+    "key": "kit/3348231a18d61e82.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mechanics",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s04",
+   "title": "Coulomb's Law in Vector Form",
+   "gist": "Vector notation F⃗₂₁ = k (q₁ q₂)/r₂₁² r̂₂₁ automatically accounts for attraction and repulsion via charge signs.",
+   "core": "In vector form, F⃗₂₁ denotes the force exerted on charge q₂ by charge q₁. Here, r⃗₂₁ = r⃗₂ - r⃗₁ is the vector from 1 to 2, and r̂₂₁ is its unit vector. If the product q₁ q₂ > 0 (like charges), the force is along r̂₂₁ (repulsion). If q₁ q₂ < 0 (unlike charges), the force is along -r̂₂₁ (attraction). This notation is essential for multi-charge systems where forces must be added as vectors. It correctly represents the central nature of the force. The distance r₂₁ is the magnitude of the displacement vector. This notation is the standard starting point for finding net force in 2D/3D coordinate systems.",
+   "example": "Charge q₁=2μC at (0,0) and q₂=3μC at (3m, 0). Vector r₂₁ = 3î. |r₂₁|=3. F⃗₂₁ = (9×10⁹)(2×10⁻⁶)(3×10⁻⁶)/3² î = 6×10⁻³ î N. The force is in the +x direction (repulsive).\nCheck: Positive product q₁q₂, so force direction matches r̂₂₁.",
+   "shortcut": "F⃗₂₁ = k (q₁ q₂)/r³ r⃗₂₁ is often faster to compute than finding the unit vector separately.",
+   "insight": "The vector sign handles the 'attraction/repulsion' logic for you. Don't overthink the sign; just plug in the charges with their ± signs.",
+   "trap": "Using both the negative sign of a charge AND a manually assigned 'attractive' direction, which cancels out to the wrong answer.",
+   "ncert": "NCERT Physics XII, 1.5 Coulomb’s Law",
+   "figure": {
+    "key": "kit/7525415f109a73b4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s04",
+   "title": "Coulomb Force and Newton's Third Law",
+   "gist": "Electrostatic forces are action-reaction pairs: F⃗₁₂ = -F⃗₂₁. They are equal in magnitude and opposite in direction.",
+   "core": "The force exerted by charge 1 on charge 2 is always exactly equal in magnitude and opposite in direction to the force exerted by charge 2 on charge 1. This holds true regardless of the magnitude of the individual charges; for instance, a 1 mC charge exerts the same force on a 1 μC charge as the 1 μC charge exerts back on the 1 mC charge. These two forces act on different bodies, forming a valid Newton’s Third Law pair. In vector notation, interchanging the indices 1 and 2 reverses the unit vector r̂₁₂ = -r̂₂₁, confirming F⃗₁₂ = -F⃗₂₁. This symmetry is vital for the conservation of momentum in isolated systems.",
+   "example": "A +5 μC charge and a +1 μC charge are 10 cm apart. Force on the 1 μC charge is F = 9×10⁹ × 5×10⁻⁶ × 1×10⁻⁶ / 0.1² = 4.5 N (repulsive). The force on the 5 μC charge is also exactly 4.5 N in the opposite direction.\nCheck: Both feel 4.5 N.",
+   "shortcut": "Never calculate the force twice. Once you find F on one charge, you know the F on the other is the same.",
+   "insight": "Even if one charge is a million times larger than the other, the 'pull' or 'push' between them is shared equally.",
+   "trap": "Thinking that the larger charge exerts a larger force than the smaller charge exerts back.",
+   "ncert": "NCERT Physics XII, 1.5 Coulomb’s Law",
+   "figure": {
+    "key": "kit/c4647762e3a5f734.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s04",
+   "title": "Charge Sharing by Symmetry",
+   "gist": "When identical metallic spheres touch, the total charge is shared equally between them due to their identical capacitance.",
+   "core": "If a charged metallic sphere of charge q is brought into contact with an identical uncharged metallic sphere, the charge redistributes until both spheres are at the same potential. Due to their identical size and shape (symmetry), the total charge q must divide equally, resulting in q/2 on each sphere. This process can be repeated by touching one of these spheres with another identical uncharged sphere to get q/4, q/8, etc. This was the clever method used by Coulomb to vary the charge in his experiments without knowing the absolute value in Coulombs. It assumes the spheres are conductors and sufficiently far apart after contact so they act as point charges.",
+   "formula": "q_{final} = \\frac{q_1 + q_2}{2}",
+   "example": "Sphere A has charge +10e and identical sphere B has -2e. They are touched and then separated. Total charge = 10e + (-2e) = 8e. After contact, each sphere carries exactly 8e/2 = +4e. \nCheck: Total charge is conserved: 4e + 4e = 8e.",
+   "shortcut": "For N identical spheres touched together, each gets (Total Charge) / N.",
+   "insight": "This is like connected water tanks; the 'level' (potential) must equalize, and since the 'buckets' (spheres) are the same size, the 'water' (charge) splits equally.",
+   "trap": "Applying equal sharing to spheres of different sizes; larger spheres will actually take more charge.",
+   "ncert": "NCERT Physics XII, 1.5 Coulomb’s Law",
+   "figure": {
+    "key": "kit/bc71bf2c876ac61c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "collision",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s05",
+   "title": "Principle of Superposition for Electrostatic Forces",
+   "gist": "The net force on a charge is the vector sum of forces exerted by all other charges individually.",
+   "core": "When multiple point charges are present, the total force on any one charge is found by adding the individual Coulomb forces acting on it as vectors. This principle states that the force between any two charges depends only on their magnitudes and separation, behaving as if no other charges were present in the universe. We calculate each interaction pair-wise and then use vector addition (parallelogram or component method) to find the resultant. This allows us to break down a complex system of n charges into n-1 simple two-body problems. It is the fundamental building block for calculating fields and forces in electrostatics. This principle holds strictly for point charges in a vacuum.",
+   "formula": "\\vec{F}_1 = \\vec{F}_{12} + \\vec{F}_{13} + ... + \\vec{F}_{1n}",
+   "example": "Three charges q₁, q₂, q₃ are in a line. q₂ exerts 5 N to the right on q₁, and q₃ exerts 3 N to the left on q₁. The net force on q₁ is F = 5 - 3 = 2 N to the right. Check: Force is a vector sum, here 5i + (-3i) = 2i N.",
+   "shortcut": "For symmetric distributions, look for forces that cancel out to simplify the vector addition before calculating magnitudes.",
+   "insight": "Think of it like voices in a room: you hear the combined sound, but each person's voice reaches you exactly as it would if they were alone.",
+   "trap": "Adding force magnitudes algebraically (like scalars) instead of using vector addition.",
+   "ncert": "NCERT Physics XII, 1.6 Forces Between Multiple Charges",
+   "figure": {
+    "key": "kit/b8cb9d5c532a4fa0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s05",
+   "title": "Independence of Individual Electrostatic Forces",
+   "gist": "The force between two specific charges remains unchanged even if other charges are brought nearby.",
+   "core": "A crucial aspect of the superposition principle is that the interaction between any two charges is independent of the presence of a third charge. If charge q₁ and q₂ exert a force F₁₂ on each other at a distance r, this specific force vector does not change its magnitude or direction if q₃ is placed right next to them. While the *total* force on q₁ will change because a new force F₁₃ is now acting, the original 'link' F₁₂ remains exactly the same as defined by Coulomb's Law. This allows for the linear summation of forces in physics. This independence is a property of the electromagnetic field in linear media like vacuum.",
+   "formula": "\\vec{F}_{12} = \\frac{1}{4\\pi\\epsilon_0}\\frac{q_1 q_2}{r_{12}^2}\\hat{r}_{12}",
+   "example": "Two charges q₁ and q₂ have a mutual force of 10 N. If a third charge q₃ is placed near q₁, the force between q₁ and q₂ remains exactly 10 N. The total force on q₁ may now be different, but the specific contribution from q₂ is unaltered. Check: Force is 10 N.",
+   "shortcut": "In problems, never 'shield' or 'block' the force of one charge using another; every pair always interacts.",
+   "insight": "It is like gravity: the Sun's pull on the Earth isn't reduced just because the Moon is currently sitting between them.",
+   "trap": "Thinking that a charge placed between two others 'blocks' or 'screens' the original Coulomb force.",
+   "ncert": "NCERT Physics XII, 1.6 Forces Between Multiple Charges",
+   "figure": {
+    "key": "kit/01edeb9ca422f73d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s05",
+   "title": "Vector Addition via Parallelogram Law",
+   "gist": "Calculate the resultant force from two charges by using the diagonal of the parallelogram formed by their force vectors.",
+   "core": "Since electrostatic forces are vectors, the resultant force F of two forces F₁ and F₂ acting at an angle θ is given by the parallelogram law of vector addition. The magnitude is found using the square root of (F₁² + F₂² + 2F₁F₂ cosθ). The direction is the diagonal of the parallelogram formed by these two vectors. For more than two charges, we can apply this law repeatedly or resolve all forces into horizontal (x) and vertical (y) components, sum them separately, and then recombine them. This geometric approach is essential when charges are not collinear, such as at the vertices of a triangle or square. This method assumes the forces act on the same point charge.",
+   "formula": "F_{net} = \\sqrt{F_1^2 + F_2^2 + 2F_1 F_2 \\cos\\theta}",
+   "example": "Two equal forces of 10 N act on a charge at 60°. The resultant F = √(10² + 10² + 2(10)(10)cos60°) = √(100 + 100 + 100) = √300 ≈ 17.32 N. Check: For equal forces, F = 2F₁ cos(θ/2) = 2(10)cos30° = 20(√3/2) = 17.32 N.",
+   "shortcut": "If two equal forces F act at 60°, R = √3 F. If at 90°, R = √2 F. If at 120°, R = F.",
+   "insight": "The resultant force shows the actual direction the charge would begin to accelerate if released from rest.",
+   "trap": "Using the interior angle of a geometric shape (like 60° for a triangle) instead of the angle between the force vectors.",
+   "ncert": "NCERT Physics XII, 1.6 Forces Between Multiple Charges",
+   "figure": {
+    "key": "kit/56da5c8021b8c607.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s05",
+   "title": "Zero Resultant Force at Symmetric Centroids",
+   "gist": "At the center of a perfectly symmetric charge distribution, the net electrostatic force on any test charge is zero.",
+   "core": "In a system where identical charges are placed at the vertices of a regular polygon (like an equilateral triangle, square, or hexagon), the net force on a charge Q placed at the geometric centroid is zero. This happens because the individual force vectors are equal in magnitude and their directions are symmetrically distributed, causing them to cancel out completely when summed. For an equilateral triangle, the three force vectors from the vertices meet at the center at 120° to each other; their vector sum is zero. This principle is a direct consequence of the superposition principle and spatial symmetry. This holds only if the charges at all vertices are identical in magnitude and sign.",
+   "formula": "\\sum \\vec{F}_i = 0",
+   "example": "Three charges +2 μC are at the corners of an equilateral triangle. A charge of -5 μC is at the centroid. Each corner force has magnitude 9 N, directed at 0°, 120° and 240°. Summing components: x = 9 + 9cos120° + 9cos240° = 0 N, y = 9sin120° + 9sin240° = 0 N, so Fₙₑₜ = 0 N.\nCheck: By symmetry, the vector sum of three equal forces at 120 degree intervals must be zero.",
+   "shortcut": "For any regular n-sided polygon with equal charges q at vertices, the net force on any charge at the center is always zero.",
+   "insight": "It is like a multi-way tug-of-war where everyone pulls with equal strength in perfectly balanced directions.",
+   "trap": "Assuming the net force is zero when the vertex charges differ in magnitude or sign (e.g., two positive, one negative); symmetry is broken, so the forces no longer cancel.",
+   "ncert": "NCERT Physics XII, 1.6 Forces Between Multiple Charges",
+   "figure": {
+    "key": "kit/ae0315e015335eb5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "lami",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s06",
+   "title": "Electric Field Concept: The Force Mediator",
+   "gist": "A charge Q creates a field everywhere in space; this field exerts a force on any other charge q placed in it.",
+   "core": "In electrostatics, we ask how one charge feels another at a distance. The electric field E is a vector quantity that characterizes the electrical environment around a charge Q. Instead of seeing it as a direct action-at-a-distance, we say Q modifies the space around it by creating a field. When a test charge q enters this space, it interacts with the local field to experience a force. This transition from 'force between charges' to 'interaction with a field' is fundamental to understanding time-dependent phenomena and energy transport. The field exists even if no second charge is present. It varies with position and is determined entirely by the source charge.",
+   "formula": "\\vec{F} = q \\vec{E}",
+   "example": "A charge Q produces an electric field of 500 N/C at a point P. If a small charge q = 2 × 10⁻⁶ C is placed at P, the force it feels is F = qE = (2 × 10⁻⁶ C)(500 N/C) = 10⁻³ N. Check: Force unit is N.",
+   "shortcut": "Force is the 'effect' of the field on a charge. To find force, simply multiply the field at that point by the test charge magnitude.",
+   "insight": "Think of the field as a slope in a landscape; the source charge creates the hill, and the test charge is a ball that rolls down it.",
+   "trap": "Thinking the electric field requires a test charge to exist; it is a property of the source charge alone.",
+   "ncert": "NCERT Physics XII, 1.7 Electric Field",
+   "figure": {
+    "key": "kit/31e3cc296c7b1935.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s06",
+   "title": "Field Definition: Force on a Unit Positive Test Charge",
+   "gist": "Electric field at a point is the force experienced per unit positive test charge placed at that location.",
+   "core": "The electric field E is defined operationally as the ratio of the force F acting on a test charge q to the magnitude of that charge. By taking q to be a unit positive charge, E becomes numerically equal to the force. This definition ensures the field is a characteristic of the source charge only, as the magnitude of force is directly proportional to q, making the ratio F/q independent of q. It is a vector field, meaning it has a magnitude and a specific direction at every point in 3D space. The field is considered to exist at every coordinate where a force could potentially be exerted.",
+   "formula": "\\vec{E} = \\lim_{q \\to 0} \\frac{\\vec{F}}{q}",
+   "example": "No change required.\nCheck: The limit ensures the test charge does not disturb the source charge distribution being measured.",
+   "shortcut": "E is just the force normalized by charge. If q = 1 C, then E = F.",
+   "insight": "Using a unit charge 'standardizes' the description of the electrical influence at a point, similar to how 'price per kg' standardizes cost.",
+   "trap": "Assuming the field depends on the magnitude of the test charge; the ratio F/q remains constant for a given point.",
+   "ncert": "NCERT Physics XII, 1.7 Electric Field",
+   "figure": {
+    "key": "kit/342c7d90a1bddc24.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s06",
+   "title": "Point Charge Field: The Inverse Square Law",
+   "gist": "The electric field of a point charge Q decreases with the square of the distance and follows the radial direction.",
+   "core": "For a point charge Q at the origin, the field at distance r is calculated using Coulomb's law. The magnitude is 1/(4πε₀) multiplied by Q/r². This follows an inverse square law, meaning the field strength drops rapidly as you move away. The direction is along the unit vector r-hat, pointing from the source to the observation point. In vacuum, ε₀ is the permittivity of free space. The field is defined at every point in space except at the location of the charge itself (r=0), where it becomes mathematically infinite. This formula forms the basis for calculating fields of complex charge distributions.",
+   "formula": "\\vec{E} = \\frac{1}{4\\pi\\epsilon_0} \\frac{Q}{r^2} \\hat{r}",
+   "example": "Calculate E at 3 m from a point charge Q = 9 μC. E = (9 × 10⁹) × (9 × 10⁻⁶) / 3² = (81 × 10³) / 9 = 9 × 10³ N/C. Check: 1/r² dependence matches formula.",
+   "shortcut": "If distance doubles, the field becomes 1/4th. If distance triples, the field becomes 1/9th.",
+   "insight": "The field spreads out in 3D space; the surface area of a sphere grows as r², so the 'density' of the field must drop as 1/r².",
+   "trap": "Forgetting to square the distance r in the denominator or using the wrong power for 10 in the constant k.",
+   "ncert": "NCERT Physics XII, 1.7 Electric Field",
+   "figure": {
+    "key": "kit/2c4052c0ca2abab8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s06",
+   "title": "Test Charge Constraint: The Vanishing q",
+   "gist": "A test charge must be negligibly small (q → 0) to prevent its own field from shifting the source charges.",
+   "core": "When we measure the field of a source charge Q using a test charge q, q exerts an equal and opposite force on Q. If Q is not perfectly 'fixed' by external forces, it will move, changing the very field we are trying to measure. Mathematically, we define E as the limit of F/q as q approaches zero. This ensures that the test charge does not disturb the distribution of source charges. In practical physics problems, we often assume source charges are 'held' in place by unspecified internal forces, allowing us to use finite test charges for calculations without physical shifts. The limit is essential for theoretical rigor.",
+   "formula": "\\vec{E} = \\lim_{q \\to 0} \\frac{\\vec{F}}{q}",
+   "example": "If a test charge q = 1 C is placed near a small mobile ion Q, Q will fly away before we can measure the field. If q = 1 μC, the force is 10⁶ times smaller, leaving Q nearly stationary. Check: q must be small.",
+   "shortcut": "Treat the test charge as a 'ghost' particle that feels the field but doesn't push back on the sources.",
+   "insight": "It's like checking the temperature of a cup of coffee with a huge cold thermometer; the thermometer itself changes the temperature you're trying to measure.",
+   "trap": "Using a large test charge in a conceptual definition; this would violate the 'undisturbed source' condition.",
+   "ncert": "NCERT Physics XII, 1.7 Electric Field",
+   "figure": {
+    "key": "kit/fa1c05e504c7577e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "collision",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s06",
+   "title": "Field Direction: Radial Outward and Inward",
+   "gist": "The electric field vector points away from positive charges and toward negative charges.",
+   "core": "The direction of the electric field is determined by the sign of the source charge Q. For a positive charge (+Q), the field at any point P points radially outward, along the vector from the origin to P. This is because a positive test charge would be repelled. Conversely, for a negative charge (-Q), the field points radially inward toward the charge, as a positive test charge would be attracted. This convention is universal. Note that the direction depends only on the sign of the source, not the magnitude. These radial vectors form a pattern of spherical symmetry around a point charge.",
+   "formula": "\\text{dir}(\\vec{E}) = \\text{sign}(Q) \\hat{r}",
+   "example": "A -5 μC charge is at the origin. At a point (2,0,0), the field vector points in the -x direction (towards the origin). If the charge were +5 μC, it would point in the +x direction. Check: Negative attracts test charge.",
+   "shortcut": "Positive source = 'Pushing' field lines. Negative source = 'Pulling' field lines.",
+   "insight": "Think of a positive charge as a source of fluid and a negative charge as a sink; the flow lines represent the field direction.",
+   "trap": "Confusing the direction of force on a negative test charge with the direction of the field itself. Field direction is always based on a positive test.",
+   "ncert": "NCERT Physics XII, 1.7 Electric Field",
+   "figure": {
+    "key": "kit/74d9d980f5e68d88.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s06",
+   "title": "Units and Dimensions of Electric Field",
+   "gist": "The standard SI unit for electric field is Newton per Coulomb (N/C), which is equivalent to Volt per meter (V/m).",
+   "core": "The definition E = F/q gives the primary unit N/C. In terms of base SI units, since 1 N = 1 kg⋅m/s² and 1 C = 1 A⋅s, the unit is kg⋅m⋅s⁻³⋅A⁻¹. Later in the text, we find that E is also the negative gradient of potential, leading to the unit V/m. Both are identical in dimension: [M L T⁻³ A⁻¹]. In most electrostatic problems involving force, N/C is more intuitive, whereas V/m is preferred in circuit and potential problems. The magnitude is always a positive scalar; the vector nature is handled by coordinates.",
+   "formula": "1\\text{ N/C} = 1\\text{ V/m}",
+   "example": "If a potential difference of 10 V exists across a 0.01 m gap, E = 10 / 0.01 = 1000 V/m. This is exactly the same as 1000 N/C. Check: 10 / 0.01 = 10 × 100 = 1000.",
+   "shortcut": "N/C is Force/Charge. V/m is Potential/Distance. They are interchangeable in any exam.",
+   "insight": "The unit V/m tells you how much 'voltage' you gain or lose per step you take in the field direction.",
+   "trap": "Using C/N or m/V by mistake; always check the ratio of dimensions (Force/Charge).",
+   "ncert": "NCERT Physics XII, 1.7 Electric Field",
+   "figure": {
+    "key": "kit/569a2c7bc6b8349f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s06",
+   "title": "Spherical Symmetry of Point Charge Fields",
+   "gist": "At a constant distance r from a point charge, the magnitude of the electric field is identical in all directions.",
+   "core": "The magnitude of the electric field E = (1/4πε₀) Q/r² depends only on the scalar distance r, not on the angular coordinates θ or φ. Consequently, if you consider a spherical surface of radius R centered on the charge, every point on that surface experiences the same field magnitude. This property is known as spherical symmetry. While the direction of the field changes (it's always radial), the 'strength' is uniform over the shell. This symmetry is the crucial requirement for applying Gauss’s Law effectively to point charges and spheres. It holds strictly for point charges in isotropic media.",
+   "formula": "E(r, \\theta, \\phi) = E(r)",
+   "example": "A charge of 4 μC is at the center of a sphere. At r = 0.5 m, E = (9 × 10⁹ × 4 × 10⁻⁶) / (0.5)² = 36000 / 0.25 = 1.44 × 10⁵ N/C. This value is the same for every point on the shell. Check: 1/0.25 = 4.",
+   "shortcut": "For a point charge, E is a function of 'r' only. The shape of constant-E surfaces is always a sphere.",
+   "insight": "Like the brightness of a light bulb, the 'intensity' of the field depends only on how far you are, not whether you are above, below, or beside it.",
+   "trap": "Thinking the field vector is the same at all points on the sphere; the magnitude is the same, but the direction varies.",
+   "ncert": "NCERT Physics XII, 1.7 Electric Field",
+   "figure": {
+    "key": "kit/240491d0eccf77e5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s06",
+   "title": "Superposition Principle for Electric Fields",
+   "gist": "The total electric field at a point due to multiple charges is the vector sum of the individual fields.",
+   "core": "When multiple source charges q₁, q₂, ..., qₙ are present, the net electric field E at any position is the vector sum of the fields produced by each charge independently. This is the Superposition Principle. Each individual field Eᵢ is calculated as if the other charges do not exist. Since E is a vector, you must add components (Ex, Ey, Ez) rather than magnitudes. This principle allows us to solve for complex charge distributions by breaking them into point-charge elements. It applies only because the underlying governing equations of electrostatics are linear. The resulting field describes the total force per unit charge at that point.",
+   "formula": "\\vec{E}_{net} = \\sum_{i=1}^{n} \\vec{E}_i",
+   "example": "Two charges +q and -q are at x = -a and x = +a. At the origin (x=0), E₁ (from +q) points right and E₂ (from -q) also points right. Enet = E₁ + E₂ = 2kq/a² to the right. Check: Vectors in same direction add.",
+   "shortcut": "Always draw the individual field vectors at the target point first before doing any math.",
+   "insight": "Just like multiple waves in a pond pass through each other, electric fields from different charges simply add up without interfering with each other's existence.",
+   "trap": "Adding only the magnitudes of the fields. You must use vector addition (parallelogram law or components).",
+   "ncert": "NCERT Physics XII, 1.7 Electric Field",
+   "figure": {
+    "key": "kit/3fc4204f35a3fa0d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s06",
+   "title": "Physical Reality of the Electric Field",
+   "gist": "Beyond a mathematical tool, the field is a physical entity that carries energy and accounts for time delays in electromagnetic interactions.",
+   "core": "In electrostatics, the field is a useful way to map the force on a unit test charge. However, its true physical significance appears in electrodynamics. When a charge moves, the change in its effect on a distant charge is not instantaneous; it travels at the speed of light (c). The field accounts for this time delay as an electromagnetic wave. Faraday first proposed the field concept, which is now central to physics. Fields possess their own independent dynamics, meaning they can exist, evolve, and transport energy and momentum even after the source charge is removed or switched off. This distinguishes the field from a mere mathematical construct.",
+   "example": "A source charge q₁ oscillates briefly and stops. This motion creates an electromagnetic ripple. Even after q₁ is stationary, the field wave travels 3 × 10⁸ meters every second. If q₂ is 300 meters away, it feels the force exactly 10⁻⁶ s after q₁ moved. Check: distance/speed = 300 / (3 × 10⁸) = 10⁻⁶ s.",
+   "shortcut": "Think of the field as a 'messenger' that takes finite time to deliver the force from one charge to another.",
+   "insight": "The field is like the surface of a pond; if you throw a stone (charge), the ripples (field) keep moving even after the stone has sunk.",
+   "trap": "Assuming that the electrostatic force between two distant charges acts instantly regardless of the distance.",
+   "ncert": "NCERT Physics XII, 1.7 Electric Field",
+   "figure": {
+    "key": "kit/fd3da93978b5f4ff.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s07",
+   "title": "Electric Field Lines: Mapping the Field",
+   "gist": "Field lines are visual aids where the tangent at any point shows the net electric field direction at that location.",
+   "core": "Electric field lines provide a pictorial map of the field around charges. Invented by Faraday, they are curves such that a tangent drawn at any point points in the direction of the net electric field vector E at that point. Arrows are placed on these lines to indicate the field's sense. Since the field exists in three dimensions, these lines are space curves. They help visualize complex charge distributions without heavy mathematics. For a point charge, these lines are purely radial. In any region, the number of lines is arbitrary, but their geometry is fixed by the field. This representation fails to show the instantaneous change in field if charges move at relativistic speeds.",
+   "example": "Consider a line along the x-axis. If the electric field at x = 2 m is E = (300 i) V/m, the field line passing through this point must be a straight line directed along the positive x-axis. At this point, the tangent to the curve is parallel to the unit vector i. Check: Field direction is i.",
+   "shortcut": "Always draw arrows on field lines; a line without an arrow is just a path, not a vector representation.",
+   "insight": "Think of field lines like a map of a flowing stream; the 'current' at any point flows exactly along the direction of the line.",
+   "trap": "Confusing field lines with the path of a moving charge; a charge only follows the line if it starts from rest on a straight line.",
+   "ncert": "NCERT Physics XII, 1.8 Electric Field Lines",
+   "figure": {
+    "key": "kit/53ef8c1b9afad11c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s07",
+   "title": "Field Strength and Line Density",
+   "gist": "The relative closeness or density of field lines in a region represents the magnitude of the electric field there.",
+   "core": "The magnitude of the electric field E is reflected by the density of field lines. Specifically, E is proportional to the number of lines crossing a unit area perpendicular to the lines. Where lines are crowded (high density), the field is strong; where they are widely spaced (low density), the field is weak. For a point charge, E decreases as 1/r². Since the area of a sphere increases as r², the total number of lines passing through any sphere centered on the charge remains constant. This geometric property ensures the 1/r² dependence is perfectly represented by radial lines in 3D space. This density-strength relationship is purely relative.",
+   "formula": "E \\propto \\text{Line Density}",
+   "example": "At x = 2 m the field is E = (300 i) N/C. The field line through this point is directed along +x, so its tangent at that point is parallel to i. Check: field direction is i.",
+   "shortcut": "Closer lines = Stronger field. Parallel, equally spaced lines = Uniform field.",
+   "insight": "Solid angle ΔΩ = ΔS/r² explains why the number of lines per unit area drops as 1/r²; the same 'bundle' of lines spreads over a larger area.",
+   "trap": "Thinking the total number of lines has a physical limit; you can draw 10 or 10 million, only the relative spacing matters.",
+   "ncert": "NCERT Physics XII, 1.8 Electric Field Lines",
+   "figure": {
+    "key": "kit/b0e6c247d030ae08.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s07",
+   "title": "Direction: Start and End Points",
+   "gist": "Electric field lines emerge from positive charges and terminate on negative charges, or extend to infinity.",
+   "core": "Electric field lines follow a specific directional convention based on the force on a positive test charge. They originate from positive charges (sources) and end at negative charges (sinks). For an isolated positive charge, the lines start at the charge and end at infinity. For an isolated negative charge, they start at infinity and end at the charge. In a dipole (equal +q and -q), lines curve from the positive to the negative charge. This visualizes the 'flow' of the electrostatic influence. The number of lines starting or ending is proportional to the magnitude of the charge. This rule applies strictly to electrostatic fields.",
+   "example": "In a dipole with charges +2 μC and -2 μC, every field line that leaves the positive charge must eventually land on the negative charge. If the negative charge was only -1 μC, half the lines from the +2 μC charge would go to infinity. Check: Net charge +1 μC acts as source at infinity.",
+   "shortcut": "Field lines 'point away' from + and 'point toward' -.",
+   "insight": "Lines from a point charge spread over spheres; since the solid angle subtended is ΔΩ = ΔS/r², a fixed bundle of lines covers area ∝ r², so line density falls as 1/r².",
+   "trap": "Drawing lines that start and end on the same conductor in equilibrium; the entire surface is at the same potential.",
+   "ncert": "NCERT Physics XII, 1.8 Electric Field Lines",
+   "figure": {
+    "key": "kit/40ee3af4b238e5e0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s07",
+   "title": "The Intersection Rule: Lines Never Cross",
+   "gist": "Two electric field lines can never intersect because the net field at any point must have a unique direction.",
+   "core": "A fundamental property of electric field lines is that they never cross each other. At any point in space, there is a single, unique net electric field vector E, which is the vector sum of fields from all surrounding charges. Since the field line's tangent represents the direction of this net field, an intersection would imply two different tangents at the same point. This would mean the electric field has two different directions at one location, which is physically impossible. Even when multiple charges are present, we draw the lines of the resultant field, not the individual fields. This rule is absolute for any static or dynamic net field.",
+   "example": "If line A points North and line B points East at point P, a test charge at P would experience a single force toward the North-East. Thus, only one resultant field line passes through P in the NE direction. Check: Vector sum is always unique.",
+   "shortcut": "If you see lines crossing in a diagram, it is a wrong representation of a 'net' field.",
+   "insight": "Just like two different people cannot be in the exact same spot moving in two different directions at once, the field vector is unique.",
+   "trap": "Thinking lines can cross if they come from different charges; only the 'net' field lines are drawn, and they never intersect.",
+   "ncert": "NCERT Physics XII, 1.8 Electric Field Lines",
+   "figure": {
+    "key": "kit/4f9196813c9823f0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s07",
+   "title": "No Closed Loops in Electrostatics",
+   "gist": "Electrostatic field lines do not form closed loops because the electrostatic field is conservative.",
+   "core": "Electrostatic field lines always have a beginning (positive charge or infinity) and an end (negative charge or infinity). They never form closed loops. This is a direct consequence of the conservative nature of the electrostatic field. If a field line were a closed loop, the work done by the field on a charge moving around that loop would be non-zero (Work = ∫ qE·dl). However, for a conservative field, the work done over any closed path must be exactly zero. Therefore, lines must break at charges. Note that this property is specific to electrostatics; induced electric fields created by changing magnetic fields can and do form closed loops.",
+   "formula": "\\oint \\vec E \\cdot d\\vec l = 0",
+   "example": "If a field line formed a circle of radius 0.1 m with a constant field E = 100 V/m along the path, the work to move 1 C once around would be qE(2πr) = 1(100)(0.2π) ≈ 62.8 J. Since this must be 0 in electrostatics, such a loop cannot exist. Check: 62.8 ≠ 0.",
+   "shortcut": "Electrostatic lines: Open curves. Induced E-field lines: Closed loops.",
+   "insight": "A closed loop would be a 'perpetual motion' machine where a charge keeps gaining energy by just going in circles, which violates energy conservation.",
+   "trap": "Generalizing this to all electric fields; remember that 'Induced Electric Fields' in electromagnetism DO form closed loops.",
+   "ncert": "NCERT Physics XII, 1.8 Electric Field Lines",
+   "figure": {
+    "key": "kit/881c2cadac188778.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s08",
+   "title": "Electric Flux (Φ): Field Lines through an Area",
+   "gist": "Electric flux measures the relative number of electric field lines passing through a given surface area.",
+   "core": "Electric flux is a scalar quantity that represents the 'flow' of the electric field through a surface. While nothing physically flows, the concept is analogous to water flux in a pipe. The number of field lines passing through a unit area placed perpendicular to the field indicates the field's strength (E). Consequently, the total number of lines crossing a larger area is proportional to the product of the field magnitude and the area. It provides a macroscopic way to relate the field distribution to the charges enclosed. This proportionality is used to define flux mathematically, though the actual number of lines drawn is a convention. The result is valid for any stationary charge distribution.",
+   "formula": "\\Phi \\propto \\text{Number of field lines}",
+   "example": "A uniform electric field of 100 N/C passes through a square of side 0.1 m placed perpendicular to the field. The area S = 0.01 m². The flux Φ = E × S = 100 × 0.01 = 1 N m²/C. If the field strength doubles, the flux becomes 2 N m²/C, representing twice as many field lines. Check: N m² C⁻¹ is the correct unit.",
+   "shortcut": "Think of flux as the 'count' of field lines. If the area is parallel to the field, no lines cross it, so flux is zero.",
+   "insight": "Electric flux is like light passing through a window; the 'brightness' (field) times the 'window size' (area) determines the total light entering.",
+   "trap": "Using the angle between the field and the surface plane instead of the normal, giving cos and sin swapped.",
+   "ncert": "NCERT Physics XII, 1.9 Electric Flux",
+   "figure": {
+    "key": "kit/67b5639b58cbd598.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s08",
+   "title": "Area Vector (S⃗): Direction along the Normal",
+   "gist": "Area is treated as a vector where the magnitude is the surface area and the direction is perpendicular to the plane.",
+   "core": "In physics, the orientation of a surface matters as much as its size. For a flat surface, the area vector S⃗ is defined as S n̂, where S is the area and n̂ is the unit normal to the surface. For a curved surface, we divide it into infinitesimal area elements dS, each acting as a tiny flat plane. A key convention exists for closed surfaces: the area vector always points along the outward normal. This removes the ambiguity of which 'side' the normal should point toward. This vector treatment allows us to use dot products to calculate how much field 'pierces' the surface. This convention is fundamental to applying Gauss's Law correctly.",
+   "example": "A flat circular disc of radius 0.2 m lies in the xy-plane. Its area magnitude is S = π(0.2)² = 0.04π ≈ 0.1257 m². The unit vector normal to the xy-plane is k̂. Thus, the area vector is S⃗ = 0.1257 k̂ m². Check: m² is the standard SI unit for area.",
+   "shortcut": "For any closed volume, the area vector always points from the inside to the outside, never into the volume.",
+   "insight": "Just as a solar panel must face the sun to catch rays, the area vector's direction defines how effectively a surface 'catches' electric field lines.",
+   "trap": "Taking the area vector along the surface itself. It must always be perpendicular (normal) to the surface.",
+   "ncert": "NCERT Physics XII, 1.9 Electric Flux",
+   "figure": {
+    "key": "kit/81e8d0e809698a32.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s08",
+   "title": "Flux as a Dot Product: Φ = E⃗ · S⃗ = ES cosθ",
+   "gist": "Electric flux is the dot product of the electric field and the area vector, depending on their relative orientation.",
+   "core": "The electric flux ΔΦ through a small area ΔS depends on the angle θ between the electric field E⃗ and the area vector ΔS⃗. Mathematically, ΔΦ = E⃗ · ΔS⃗ = E ΔS cosθ. This formula shows that flux is maximum (E ΔS) when the field is perpendicular to the surface (θ = 0°) and zero when the field is parallel to the surface (θ = 90°). Physically, E cosθ is the component of the field along the normal to the area. Alternatively, ΔS cosθ is the projection of the area perpendicular to the field lines. This definition holds strictly for uniform fields over flat surfaces. If the field varies or the surface is curved, we must sum the flux over small elements.",
+   "formula": "\\Phi = \\vec{E} \\cdot \\vec{S} = E S \\cos\\theta",
+   "example": "A uniform field E = 50 N/C makes an angle of 60° with the normal to a surface of area 2 m². The flux Φ = E S cos(60°) = 50 × 2 × 0.5 = 50 N m²/C. If the angle were 90°, the flux would be 50 × 2 × 0 = 0. Check: Unit is N m² C⁻¹.",
+   "shortcut": "If the field is parallel to the surface, θ = 90° (angle with normal), so Φ = 0. Don't mistake the surface angle for θ.",
+   "insight": "The cosθ term acts as a 'filter', selecting only the part of the electric field that actually passes through the surface.",
+   "trap": "Using the angle between the field and the surface plane. θ must be the angle between the field and the normal to the surface.",
+   "ncert": "NCERT Physics XII, 1.9 Electric Flux",
+   "figure": {
+    "key": "kit/38808d93a42d7a2a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s08",
+   "title": "Total Flux: Integration over a Surface",
+   "gist": "The total electric flux through any surface is the integral of the dot product E⃗ · dS⃗ over the entire area.",
+   "core": "When the electric field E⃗ varies across a surface or the surface is curved, the simple product E S cosθ cannot be used directly. Instead, the surface is divided into infinitely many small area elements dS⃗. The flux through each element is dΦ = E⃗ · dS⃗. The total flux Φ is the sum of these contributions, which mathematically is the surface integral of E⃗ over the area S. For a closed surface, this is denoted by a circle on the integral sign. The approximation Φ ≈ Σ E⃗ · ΔS⃗ becomes exact as ΔS approaches zero. This calculation is the basis for Gauss's Law, relating net flux to enclosed charge. It is applicable to any geometry, though integration is easiest for symmetric surfaces.",
+   "formula": "\\Phi = \\int_S \\vec{E} \\cdot d\\vec{S}",
+   "example": "A point charge q is at the center of a sphere of radius r. At every point, E = q/(4πε₀r²) and E is parallel to dS (θ=0). Total flux Φ = ∫ E dS = E ∫ dS = [q/(4πε₀r²)] × 4πr² = q/ε₀. For q = 8.85 × 10⁻¹² C, Φ = (8.85 × 10⁻¹²)/(8.85 × 10⁻¹²) = 1 N m²/C. Check: N m² C⁻¹ is the unit for flux.",
+   "shortcut": "For symmetric cases where E is constant and normal to the surface, the integral simply becomes E × (Total Area).",
+   "insight": "Integration is just 'adding up' the field lines passing through every tiny patch of the total surface area.",
+   "trap": "Forgetting that E must be evaluated at the surface itself during the integration, not at the source point.",
+   "ncert": "NCERT Physics XII, 1.9 Electric Flux",
+   "figure": {
+    "key": "kit/6ed56f882bf6aa7f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s09",
+   "title": "Electric Dipole: Equal and Opposite Charges",
+   "gist": "A dipole consists of two point charges, +q and -q, separated by a fixed distance 2a, with a total net charge of zero.",
+   "core": "An electric dipole is a localized pair of equal and opposite point charges. The distance between the charges is denoted as 2a for mathematical convenience, making the distance from the center to either charge exactly a. The line passing through both charges is the dipole axis, and the perpendicular plane through the center is the equatorial plane. While the net charge is zero, the electric field is non-zero because the charges are at different locations. This configuration is essential for understanding the dielectric properties of matter and molecular behavior. The dipole field is calculated using the principle of superposition by adding the vectors of the individual fields.",
+   "formula": "q_{net} = +q + (-q) = 0",
+   "example": "Two charges of +5 μC and -5 μC are placed at x = -2 mm and x = +2 mm respectively. The separation 2a is 4 mm. The net charge is 0 C, but the field at the origin is the sum of fields from both, pointing toward the negative charge. Check: qₙₑₜ = 0.",
+   "shortcut": "Treat the dipole as a single unit with a center, rather than two isolated charges, when calculating far-field effects.",
+   "insight": "Even though the sum of charges is zero, their separation prevents their individual electric fields from perfectly cancelling out at nearby points.",
+   "trap": "Thinking that a net charge of zero implies the electric field is zero everywhere.",
+   "ncert": "NCERT Physics XII, 1.10 Electric Dipole",
+   "figure": {
+    "key": "kit/71c55f4e3afb76bd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s09",
+   "title": "Electric Dipole Moment: Vector p = q × 2a",
+   "gist": "Dipole moment is a vector of magnitude charge × separation, pointing from the negative charge to the positive charge.",
+   "core": "The dipole moment vector p characterizes the strength and orientation of a dipole. Its magnitude is the product of the magnitude of one charge q and the separation distance 2a. By convention in physics, the direction of the dipole moment vector is from the negative charge (-q) to the positive charge (+q). This is the opposite of the convention used in chemistry. The SI unit for dipole moment is the coulomb-meter (C m). For a collection of charges, the dipole moment depends on the relative positions of the centers of positive and negative charges. In the limit where 2a goes to zero and q goes to infinity such that p is constant, we get a point dipole.",
+   "formula": "\\vec{p} = q(2\\vec{a})",
+   "example": "A dipole has charges ±10 μC separated by 5 mm. The magnitude p = q × 2a = (10 × 10⁻⁶ C) × (5 × 10⁻³ m) = 5 × 10⁻⁸ C m. If -q is at the origin and +q is at x=5mm, the vector p points along the +x axis. Check: Unit is C m.",
+   "shortcut": "The distance in the formula is the total separation (2a), not just the distance from the center (a).",
+   "insight": "The dipole moment is a measure of the 'polarity' of the system; it tells us how strongly the dipole will interact with external electric fields.",
+   "trap": "Using the distance 'a' instead of the full separation '2a' when calculating the magnitude p.",
+   "ncert": "NCERT Physics XII, 1.10 Electric Dipole",
+   "figure": {
+    "key": "kit/2079b1a34fd40e04.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s09",
+   "title": "Axial Field: Strength Along the Dipole Line",
+   "gist": "At large distances (r ≫ a), the electric field on the dipole's axis is proportional to 2p/r³ and points along p.",
+   "core": "The axial field is calculated at a point on the line passing through the charges. For a point at distance r from the center, the field from the closer charge is stronger than the field from the farther one. When r is much larger than the separation a, the exact formula simplifies significantly. The resulting field is directly proportional to the dipole moment p and inversely proportional to the cube of the distance r. Crucially, the direction of the electric field at any point on the axial line is the same as the direction of the dipole moment vector p. This 1/r³ dependence is a signature of dipole fields.",
+   "formula": "E_{axial} = \\frac{2p}{4\\pi\\epsilon_0 r^3}",
+   "example": "For a dipole with p = 5 × 10⁻⁸ C m, find E at r = 15 cm on the axis. E = (9 × 10⁹ × 2 × 5 × 10⁻⁸) / (0.15)³ = 900 / 0.003375 = 2.67 × 10⁵ N/C. The direction is along p. Check: 1/r³ leads to N/C units.",
+   "shortcut": "On the axis, the field direction is always 'with' the dipole moment, never 'against' it.",
+   "insight": "The field on the axis is stronger than the field at the same distance on the equator because you are closer to one of the 'source' charges.",
+   "trap": "Forgetting the factor of 2 in the axial field formula compared to the equatorial field formula.",
+   "ncert": "NCERT Physics XII, 1.10 Electric Dipole",
+   "figure": {
+    "key": "kit/26924a7c787e3e38.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s09",
+   "title": "Equatorial Field: Perpendicular Plane Strength",
+   "gist": "At large distances (r ≫ a), the equatorial field is p/(4πε₀r³) and points in the direction opposite to p.",
+   "core": "The equatorial plane is the perpendicular bisector of the dipole. At any point in this plane, the distances to +q and -q are equal. Thus, the magnitudes of the individual fields are identical. When these vectors are added, their components perpendicular to the dipole axis cancel out, while components parallel to the axis add up. The net field points in the direction opposite to the dipole moment vector p. For large distances (r ≫ a), the magnitude is exactly half of the axial field at the same distance. This field also follows the inverse cube law, decreasing rapidly as 1/r³.",
+   "formula": "E_{eq} = -\\frac{p}{4\\pi\\epsilon_0 r^3}",
+   "example": "Using p = 5 × 10⁻⁸ C m at r = 15 cm on the equator: E = (9 × 10⁹ × 5 × 10⁻⁸) / (0.15)³ = 450 / 0.003375 = 1.33 × 10⁵ N/C. Direction is opposite to p. Check: Eaxial = 2 × Eeq.",
+   "shortcut": "The equatorial field is always antiparallel to the dipole moment vector p.",
+   "insight": "At the equator, you are equidistant from both charges, so their axial components cancel, leaving only the 'sideways' sum.",
+   "trap": "Forgetting the negative sign; the equatorial field is opposite to the dipole moment direction.",
+   "ncert": "NCERT Physics XII, 1.10 Electric Dipole",
+   "figure": {
+    "key": "kit/ddf9227ba0c9b931.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s09",
+   "title": "Dipole vs Point Charge: Field Decay Comparison",
+   "gist": "A dipole field falls off as 1/r³, which is much faster than the 1/r² decay of a single point charge.",
+   "core": "A single point charge creates a field that obeys the inverse square law (1/r²). In a dipole, the fields of the positive and negative charges largely cancel each other out at great distances. This cancellation is not perfect because the charges are not at the same point. Mathematical derivation shows that the residual field decreases as 1/r³ for a dipole. This means that if you double the distance, the field of a point charge drops to 1/4, but the field of a dipole drops to 1/8 of its original value. This rapid decay is a general property of neutral systems with separated charges.",
+   "formula": "E \\propto \\frac{1}{r^3} \\text{ (for r} \\gg \\text{a)}",
+   "example": "At 1 m, a dipole field is 80 N/C. At 2 m: 80/(2³) = 10 N/C, versus 80/(2²) = 20 N/C for a point charge, so the dipole field drops faster.\nCheck: Since 10 is 1/8th of 80, the inverse-cube scaling (1/2 cubed) is correctly applied.",
+   "shortcut": "If distance increases by factor k, point charge field becomes 1/k², dipole field becomes 1/k³.",
+   "insight": "The total charge of a dipole is zero, so its 'monopole' field is zero; the leading term is the 'dipole' term which decays faster.",
+   "trap": "Using 1/r² for dipole calculations at large distances; always check if the source is a dipole.",
+   "ncert": "NCERT Physics XII, 1.10 Electric Dipole",
+   "figure": {
+    "key": "kit/6a46a18a71e0fdaa.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s09",
+   "title": "Polar Molecules: Permanent Dipole Moments",
+   "gist": "Polar molecules like H₂O have non-coinciding centers of positive and negative charge, creating a permanent dipole moment.",
+   "core": "In most symmetric molecules like CO₂ or CH₄, the effective centers of positive (nuclei) and negative (electrons) charges coincide at the same point, resulting in zero permanent dipole moment. However, in polar molecules like water (H₂O), the centers do not coincide due to their bent geometry or atomic properties. This creates a permanent electric dipole moment even without an external field. When such molecules are placed in an external field, they tend to align with it. Non-polar molecules can also develop an induced dipole moment when an external electric field is applied, shifting the charge centers apart temporarily.",
+   "formula": "\\vec{p}_{total} = \\sum q_i \\vec{r}_i \\neq 0",
+   "example": "In a water molecule, the oxygen atom is more electronegative, pulling electrons away from hydrogens. This creates a net dipole moment of approx 6.1 × 10⁻³⁰ C m. In CO₂, the two C=O dipoles are equal and opposite, so they cancel. Check: H₂O is bent, CO₂ is linear.",
+   "shortcut": "Look for molecular symmetry; perfectly symmetric molecules are usually non-polar (p = 0).",
+   "insight": "The permanent dipole of water is why it is such an effective solvent for ionic compounds like salt.",
+   "trap": "Assuming all molecules with polar bonds are polar; CO₂ has polar bonds but zero net dipole moment.",
+   "ncert": "NCERT Physics XII, 1.10 Electric Dipole",
+   "figure": {
+    "key": "kit/58af3ee566d10e0c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s10",
+   "title": "Dipole in a Uniform Electric Field: Net Force is Zero",
+   "gist": "A dipole placed in a uniform electric field experiences no net translational force because the forces on the two charges cancel out.",
+   "core": "A dipole consists of two equal and opposite charges, +q and -q, separated by a distance 2a. In a uniform electric field E, the force on the positive charge is +qE, acting along the field direction, while the force on the negative charge is -qE, acting in the opposite direction. Since the field is uniform, the magnitudes of these two forces are identical. Adding these as vectors results in a total net force of zero. Consequently, a dipole in a uniform field does not undergo any net linear acceleration or translational motion. This holds true regardless of the dipole's orientation relative to the field lines.",
+   "formula": "\\vec{F}_{net} = q\\vec{E} + (-q\\vec{E}) = 0",
+   "example": "A dipole with charges ±2 μC is placed in a uniform electric field of 500 N/C. The force on +q is (2 × 10⁻⁶)(500) = 10⁻³ N. The force on -q is -(2 × 10⁻⁶)(500) = -10⁻³ N. Net force F = 10⁻³ - 10⁻³ = 0 N. Check: 0 N implies no translational acceleration.",
+   "shortcut": "In a uniform field, only torque exists; Fₙₑₜ is always 0 for any neutral system like a dipole.",
+   "insight": "Think of it like a tug-of-war where both sides pull with exactly the same strength in opposite directions; the rope stays in place but experiences tension.",
+   "trap": "Assuming net force is non-zero when the dipole is at an angle; the forces cancel regardless of the angle θ.",
+   "ncert": "NCERT Physics XII, 1.11 Dipole in a Uniform External Field",
+   "figure": {
+    "key": "kit/d19b23a92d7f8e72.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s10",
+   "title": "Torque on a Dipole: τ = p × E",
+   "gist": "While net force is zero, the separated forces create a couple that exerts a torque, tending to align the dipole with the field.",
+   "core": "Even though the net force is zero, the two forces +qE and -qE act at different points. This creates a couple, resulting in a torque. The magnitude is the product of one force, qE, and the perpendicular distance between them, 2a sinθ. In vector form, torque is the cross product of the dipole moment p and the electric field E. The direction is perpendicular to the plane containing p and E, determined by the right-hand screw rule. This torque works to rotate the dipole until p is parallel to E. When the dipole is perfectly aligned (θ = 0° or 180°), the torque becomes zero.",
+   "formula": "\\vec{\\tau} = \\vec{p} \\times \\vec{E}",
+   "example": "A dipole of moment p = 4 × 10⁻⁹ C m is at 30° to a uniform field E = 5 × 10⁴ N/C. Torque τ = pE sinθ = (4 × 10⁻⁹)(5 × 10⁴)(sin 30°) = 20 × 10⁻⁵ × 0.5 = 10⁻⁴ N m. Check: Unit is N m, which is force times distance.",
+   "shortcut": "Max torque occurs at θ = 90° (τ = pE); zero torque occurs at θ = 0° or 180°.",
+   "insight": "The dipole acts like a compass needle in a magnetic field; the electric field tries to 'straighten' it to point along the field lines.",
+   "trap": "Confusing the direction of torque with the direction of the field; τ is always perpendicular to both p and E.",
+   "ncert": "NCERT Physics XII, 1.11 Dipole in a Uniform External Field",
+   "figure": {
+    "key": "kit/296dabb31522859c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s11",
+   "title": "Linear Charge Density λ = ΔQ/Δl",
+   "gist": "Charge per unit length for thin wires or rods, ignoring microscopic discrete gaps to treat charge as a continuous fluid.",
+   "core": "When charge is spread along a one-dimensional line, like a thin straight wire or a ring, we define the linear charge density λ. It is calculated by taking a macroscopically small element of length Δl that still contains a vast number of electrons and measuring the total charge ΔQ within it. This macroscopic smoothing allows us to use calculus for finding electric fields instead of summing billions of individual point charges. The total charge on a line is the integral of λ dl. It assumes the wire's thickness is negligible compared to the distance to the observation point. This model fails if we probe distances comparable to the atomic spacing where the discrete nature of electrons becomes apparent.",
+   "formula": "\\lambda = \\frac{\\Delta Q}{\\Delta l}",
+   "example": "A uniform thin wire of length 2 m carries a total charge of 10 μC. The linear charge density is λ = Q/L = (10 × 10⁻⁶ C) / 2 m = 5 × 10⁻⁶ C/m. For a small segment of 1 cm, ΔQ = λ Δl = (5 × 10⁻⁶) × 0.01 = 0.05 μC.\nCheck: C/m is the unit.",
+   "shortcut": "For uniform distribution, λ = Total Charge / Total Length. Use it to find dq = λ dl for integration.",
+   "insight": "Think of it like the mass density of a string; we ignore the atoms and treat the string as a smooth, continuous line of matter.",
+   "trap": "Using λ for a thick cylinder where charge might be on the surface or throughout the volume.",
+   "ncert": "NCERT Physics XII, 1.12 Continuous Charge Distribution",
+   "figure": {
+    "key": "kit/2f2c30c9146090bb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s11",
+   "title": "Surface Charge Density σ = ΔQ/ΔS",
+   "gist": "Charge distributed over a two-dimensional surface, measured in Coulombs per square metre (C/m²).",
+   "core": "Surface charge density σ applies when charge resides on the boundary of a conductor or a thin sheet. We consider a small area element ΔS on the surface. While ΔS is small on our human scale, it is large enough to contain a very high number of discrete charges, allowing us to define σ as the ratio ΔQ/ΔS. This creates a 'smoothed out' average charge distribution that ignores the gaps between individual electrons. In electrostatics, any excess charge on a conductor resides entirely on its outer surface. The electric field just outside such a surface is directly proportional to σ. This approximation is valid as long as the surface curvature is not atomic in scale.",
+   "formula": "\\sigma = \\frac{\\Delta Q}{\\Delta S}",
+   "example": "A metallic sphere of radius 0.1 m has a charge of 4π μC. The surface area S = 4πr² = 4π(0.1)² = 0.04π m². Thus, σ = Q/S = (4π × 10⁻⁶) / (0.04π) = 10⁻⁴ C/m² = 100 μC/m².\nCheck: C/m² is the unit.",
+   "shortcut": "For a sphere, S = 4πr². For a flat sheet with two sides, be careful if charge is on one or both surfaces.",
+   "insight": "Like paint on a wall, surface density tells you how 'thick' the layer of charge is over the area, regardless of the bulk underneath.",
+   "trap": "Forgetting that for a thin metal plate, the total charge might be split between two surfaces (front and back).",
+   "ncert": "NCERT Physics XII, 1.12 Continuous Charge Distribution",
+   "figure": {
+    "key": "kit/cf365403dcdb9496.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s11",
+   "title": "Volume Charge Density ρ = ΔQ/ΔV",
+   "gist": "Charge distributed throughout a three-dimensional volume, measured in C/m³. Used primarily for non-conducting materials.",
+   "core": "Volume charge density ρ represents the charge per unit volume at a point within a 3D distribution. It is defined by taking a tiny volume element ΔV and finding the charge ΔQ inside it. Like λ and σ, this is a macroscopic average that treats charge as a continuous 'fluid' rather than discrete particles. This is the most general form of charge distribution, used for insulating solids where charge can be trapped inside the bulk. If the density ρ is a function of position, the total charge is found by integrating ρ dV over the entire volume. Inside a conductor in equilibrium, ρ is always zero because all excess charge moves to the surface.",
+   "formula": "\\rho = \\frac{\\Delta Q}{\\Delta V}",
+   "example": "A non-conducting cube of side 0.1 m has a uniform charge density of 2 × 10⁻³ C/m³. The volume V = (0.1)³ = 10⁻³ m³. Total charge Q = ρV = (2 × 10⁻³) × (10⁻³) = 2 × 10⁻⁶ C = 2 μC.\nCheck: (C/m³) * m³ = C.",
+   "shortcut": "Volume of a sphere is 4/3 πr³. Always check if the material is a conductor (ρ=0 inside) or insulator.",
+   "insight": "This is exactly analogous to mass density (mass/volume) in mechanics. It describes how 'packed' the charge is inside a solid.",
+   "trap": "Applying ρ to the interior of a charged copper sphere; the interior charge density of a conductor is zero.",
+   "ncert": "NCERT Physics XII, 1.12 Continuous Charge Distribution",
+   "figure": {
+    "key": "kit/4b0ddee94e15f4a3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s12",
+   "title": "Gauss's Law: The Total Electric Flux",
+   "gist": "The net electric flux through any closed surface is exactly equal to the total enclosed charge divided by the permittivity of free space.",
+   "core": "Gauss's law provides a powerful link between the geometry of an electric field and the charges that create it. It states that for any closed boundary, called a Gaussian surface, the total outward flux is determined solely by the net internal charge q. Charges located outside the surface do not contribute to the total flux, as their field lines enter and leave the surface, canceling out. This law is a fundamental principle of electrostatics and remains valid for any arbitrary shape. It is most frequently applied to find the electric field in systems with high symmetry, such as spheres, cylinders, or planes. The law fails if the inverse square dependence of Coulomb's law is not strictly followed.",
+   "formula": "\\Phi_E = \\oint \\vec{E} \\cdot d\\vec{S} = \\frac{q}{\\epsilon_0}",
+   "example": "A point charge of 8.854 × 10⁻¹² C is placed at the center of a cube. The total flux through the cube is Φ = q/ε₀ = (8.854 × 10⁻¹²)/(8.854 × 10⁻¹²) = 1 N m²/C. Since the cube is symmetric and the charge is central, the flux through one face is 1/6 N m²/C. Check: units are N m²/C (equivalently V m).",
+   "shortcut": "Total flux out of a closed surface depends only on what is inside. If net charge is zero, net flux is zero, regardless of the field strength on the surface.",
+   "insight": "Think of flux as the number of field lines. A charge inside acts as a source or sink; field lines from outside charges just pass through without being 'caught'.",
+   "trap": "Assuming flux depends on the size of the surface. Doubling the radius of a sphere enclosing a charge doesn't change the flux.",
+   "ncert": "NCERT Physics XII, 1.13 Gauss’s Law",
+   "figure": {
+    "key": "kit/deb17b32fd80292c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s12",
+   "title": "Mathematical Integral Form of Gauss's Law",
+   "gist": "The surface integral of the electric field over a closed boundary equals the enclosed charge divided by ε₀.",
+   "core": "The flux Φ is defined as the dot product of the electric field vector E and the area vector dS. For a closed surface, we use a contour integral symbol to show the sum over the entire boundary. The area vector always points outward by convention. When the field is perpendicular to the surface at all points (like a point charge in a sphere), the integral simplifies to E multiplied by the total area A. In cases where the field is parallel to the surface, the flux through that portion is zero. This mathematical formulation allows us to calculate E-fields without performing complex Coulomb's law summations for continuous charge distributions. It is strictly for closed surfaces.",
+   "formula": "\\oint_S \\vec{E} \\cdot \\hat{n} dS = \\frac{q_{encl}}{\\epsilon_0}",
+   "example": "A uniform field E = 300 i N/C passes through a cylinder of cross-section area 0.01 m² with its axis along x. Flux entering the left face = −300 × 0.01 = −3 N m²/C. Flux leaving the right face = +3 N m²/C. Net flux = 0, so enclosed charge q = ε₀ × 0 = 0 C. Check: units are N m²/C.",
+   "shortcut": "If E is uniform and perpendicular to area A, Φ = EA. If E is parallel to the surface, Φ = 0. Flux is negative for 'in' and positive for 'out'.",
+   "insight": "The dot product E · dS acts like a filter, only picking up the component of the electric field that actually 'pierces' through the surface boundary.",
+   "trap": "Forgetting the 'closed' requirement. You cannot apply Gauss's Law to a flat disk or an open bowl without 'capping' it to form a volume.",
+   "ncert": "NCERT Physics XII, 1.13 Gauss’s Law",
+   "figure": {
+    "key": "kit/6f5365e6b2abf4e9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s12",
+   "title": "Independence of Surface Shape and Size",
+   "gist": "Flux through a closed surface is independent of its geometry; only the quantity of enclosed charge matters.",
+   "core": "The total number of electric field lines originating from a charge is fixed. Whether these lines pass through a small sphere, a large sphere, or an irregular potato-shaped surface, the total count of lines exiting remains the same. Mathematically, while the electric field E decreases with the square of the distance (1/r²), the surface area of a sphere increases with the square of the radius (r²). These two factors exactly cancel out in the flux calculation. Consequently, flux is a topological property of the enclosed charge rather than a geometric property of the boundary itself. This allows us to choose the most mathematically convenient surface for any problem. The law holds even if the charge is not at the center.",
+   "formula": "\\Phi_{total} = \\text{constant for fixed } q",
+   "example": "Keep existing example; it is correct.\nCheck: Gauss's Law confirms the total flux depends only on the enclosed charge, not the surface shape.",
+   "shortcut": "Radius doesn't matter for flux. If a charge is enclosed, the flux is q/ε₀; if it is outside, the flux is 0, no matter how close it is.",
+   "insight": "Imagine a light bulb inside a balloon. No matter how you stretch or grow the balloon, it still catches all the light emitted by that bulb.",
+   "trap": "Confusing electric field with flux. The field E at the surface changes if you change the surface size, but the total flux Φ remains constant.",
+   "ncert": "NCERT Physics XII, 1.13 Gauss’s Law",
+   "figure": {
+    "key": "kit/5f71d84e9c0f4719.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s12",
+   "title": "Internal Charges vs. External Field Contributions",
+   "gist": "Enclosed charge determines the net flux, but the electric field at any point on the surface is the vector sum of all charges.",
+   "core": "In the expression ∮ E · dS = q/ε₀, the 'E' on the left side represents the total electric field produced by every charge in the universe, both inside and outside the Gaussian surface. However, the 'q' on the right side represents only the net algebraic sum of charges located strictly within the volume enclosed by the surface. External charges contribute zero to the net flux because every field line from an external charge that enters the volume must also exit it. This distinction is vital for understanding that while flux ignores external charges, the local field strength at a specific point on the surface does not. Gauss's law effectively 'filters out' the influence of external sources on the total flux.",
+   "formula": "\\vec{E} = \\vec{E}_{in} + \\vec{E}_{out}",
+   "example": "Charges +5 nC and -2 nC are inside a surface; +10 nC is outside. Total enclosed charge q = 5 - 2 = 3 nC. Net flux Φ = (3 × 10⁻⁹) / (8.854 × 10⁻¹²) ≈ 338.8 N m²/C. The +10 nC charge affects the local E-field but not this Φ. Check: Units are N m²/C.",
+   "shortcut": "Right side of Gauss's Law = (Sum of interior charges) / ε₀. Ignore anything outside when calculating net flux.",
+   "insight": "An external charge is like a person walking through a room: they enter one door and leave another. Their net 'presence' in the room over time is zero.",
+   "trap": "Ignoring the signs of charges. You must use the algebraic sum (positive plus negative) for the net enclosed charge.",
+   "ncert": "NCERT Physics XII, 1.13 Gauss’s Law",
+   "figure": {
+    "key": "kit/d0c4b88a2c6633ca.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s12",
+   "title": "The Gaussian Surface and Symmetry",
+   "gist": "A Gaussian surface is an imaginary boundary chosen so that the electric field is either constant or zero on its sections, simplifying the flux integral.",
+   "core": "To find the electric field E using Gauss's law, we must evaluate the integral ∮ E · dS. This is only easy if we choose a surface where E is uniform in magnitude and its direction is either parallel or perpendicular to the surface area vector at every point. For a point charge or spherical distribution, we use a concentric sphere. For a long charged wire, we use a coaxial cylinder. For a charged sheet, we use a 'pillbox' cylinder. We must never let the surface pass through a discrete point charge because the field there is undefined (infinite). However, it can pass through a continuous charge distribution. The choice of surface is purely for mathematical convenience and does not change the physical reality.",
+   "formula": "\\Phi = E \\oint dS = E A",
+   "example": "For a point charge q, choose a sphere of radius r. Since E is radial and constant at r, ∮ E · dS = E(4πr²). By Gauss's Law, E(4πr²) = q/ε₀. Thus, E = q / (4πε₀r²). Check: This recovers Coulomb's Law, confirming the symmetry choice.",
+   "shortcut": "Choose a surface where E is either constant (so it comes out of the integral) or where E is perpendicular to the area vector (so flux is zero).",
+   "insight": "A well-chosen Gaussian surface is like a tailored suit; it fits the symmetry of the charge perfectly, making the complex math disappear.",
+   "trap": "Thinking the Gaussian surface is a physical object, or placing a point charge exactly on the surface where the field is undefined; choose a surface that avoids point charges.",
+   "ncert": "NCERT Physics XII, 1.13 Gauss’s Law",
+   "figure": {
+    "key": "kit/6447f93f8dce2a5e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s12",
+   "title": "Gauss's Law and the Inverse Square Link",
+   "gist": "Gauss's Law is a direct consequence of the inverse square nature of Coulomb's Law; any deviation in one implies a failure of the other.",
+   "core": "The fact that flux is independent of distance relies entirely on the electric field of a point charge falling off exactly as 1/r². In three-dimensional space, the area of a sphere grows as r². If the field decayed at any other rate, such as 1/r²ᵁ, the product of E and Area would depend on r, and Gauss's Law would no longer be a simple constant for a given charge. Thus, experimental tests of Gauss's Law are essentially high-precision tests of the exponent in Coulomb's Law. This deep connection shows that Gauss's Law and Coulomb's Law are mathematically equivalent for static charges. It is one of the four Maxwell's equations that govern all of electromagnetism. It applies to any field following an inverse-square law, including gravity.",
+   "formula": "E \\propto 1/r^2 \\iff \\Phi = \\text{const}",
+   "example": "If the electric field followed E ∝ 1/r³, the flux through a sphere would be Φ = (k/r³)(4πr²) = 4πk/r. Here, the flux would decrease as the sphere gets larger, violating Gauss's Law. Check: Inverse square law is required for constant flux.",
+   "shortcut": "Gauss's Law = Coulomb's Law + 3D Space. It works because the 'thinning out' of field lines exactly matches the 'spreading out' of the surface area.",
+   "insight": "The inverse square law is a geometric necessity for a conserved 'something' (like field lines) spreading out from a point in 3D space.",
+   "trap": "Using Gauss's Law for 2D 'flatland' physics. In 2D, the 'area' (circumference) grows as r, so the field must follow 1/r for a Gauss-like law to hold.",
+   "ncert": "NCERT Physics XII, 1.13 Gauss’s Law",
+   "figure": {
+    "key": "kit/b2564d8645c356d0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s13",
+   "title": "Infinite Wire Symmetry: Radial Electric Field",
+   "gist": "For a long charged wire, the electric field is everywhere radial and its magnitude depends only on the distance r.",
+   "core": "In an infinitely long straight wire with uniform linear charge density λ, the charge distribution is symmetric about the wire axis. By rotating the radial vector around the wire, we find points with identical surroundings, implying the field magnitude E is constant at a fixed distance r. Due to symmetry, the longitudinal components of the field from any two equidistant elements cancel out, leaving only a net radial component. The field points outward for λ > 0 and inward for λ < 0. In a plane perpendicular to the wire, the field lines resemble spokes of a wheel. This symmetry fails near the ends of a finite wire where edge effects occur.",
+   "example": "A wire has λ = 5 µC/m. At a distance r = 0.1 m, the field is radial. If we move 2 cm along the wire's length at the same r, the field magnitude E remains identical due to translational symmetry. Check: V/m.",
+   "shortcut": "For infinite symmetry, E can only be a function of the perpendicular distance r.",
+   "insight": "Infinite length means there is no 'center' or 'end' to the wire, so the field cannot tilt toward one side.",
+   "trap": "Assuming the field has a component parallel to the wire. Symmetry forces it to be purely radial.",
+   "ncert": "NCERT Physics XII, 1.14 Applications of Gauss’s Law",
+   "figure": {
+    "key": "kit/8820e944bedc3029.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s13",
+   "title": "Electric Field of an Infinite Wire: E = λ/(2πε₀r)",
+   "gist": "The field of a long wire decreases as 1/r, derived using a cylindrical Gaussian surface of length l and radius r.",
+   "core": "To find the field, we choose a cylindrical Gaussian surface of radius r and length l co-axial with the wire. The electric flux through the two flat end-caps is zero because the radial field E is parallel to these surfaces (angle = 90°). On the curved surface, E is normal to every area element and has a constant magnitude. The total flux is thus E(2πrl). According to Gauss’s Law, this flux equals the enclosed charge (λl) divided by ε₀. Solving gives E = λ / (2πε₀r). This result is valid for the central regions of long wires where r is much smaller than the wire's total length.",
+   "formula": "E = \\frac{\\lambda}{2\\pi\\epsilon_0 r}",
+   "example": "A long wire has λ = 2 × 10⁻⁶ C/m. Find E at r = 0.5 m. Using ε₀ = 8.854 × 10⁻¹² C²/Nm², E = (2 × 10⁻⁶) / (2 × 3.1416 × 8.854 × 10⁻¹² × 0.5) = 2 / (2.78 × 10⁻¹¹) ≈ 7.19 × 10⁴ V/m. Check: N/C.",
+   "shortcut": "E is proportional to 1/r for a line, whereas for a point charge it is 1/r².",
+   "insight": "The cylindrical symmetry of the Gaussian surface perfectly matches the symmetry of the wire's field.",
+   "trap": "Forgetting the 2 in the denominator; it is 2πε₀r, not 4πε₀r² like a point charge.",
+   "ncert": "NCERT Physics XII, 1.14 Applications of Gauss’s Law",
+   "figure": {
+    "key": "kit/6ea821cafa05714a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-063",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s13",
+   "title": "Infinite Plane Sheet: Uniform and Normal Field",
+   "gist": "A large charged sheet produces a uniform electric field that is independent of the distance from the sheet.",
+   "core": "Consider an infinite plane sheet with uniform surface charge density σ. Symmetry dictates that the electric field E must be perpendicular to the plane at every point. Furthermore, since the sheet is infinite, the field cannot depend on the y or z coordinates (coordinates parallel to the sheet). Surprisingly, it also does not depend on the distance x from the sheet. The field lines are straight, parallel, and directed away from a positive sheet or toward a negative one. This idealized model holds true in the central region of large finite sheets. The uniform nature of the field is a key feature used in capacitor theory.",
+   "example": "A vertical infinite sheet has σ = +3.54 × 10⁻⁶ C/m². At 10 cm and 50 cm from the sheet, the field magnitude E remains constant and directed horizontally away. Check: V/m.",
+   "shortcut": "E is constant everywhere for an infinite sheet, regardless of distance r.",
+   "insight": "As you move away, you see 'more' of the infinite sheet at a smaller angle, which exactly compensates for the 1/r² drop of individual elements.",
+   "trap": "Thinking the field of an infinite sheet decreases with distance like a point charge's 1/r².",
+   "ncert": "NCERT Physics XII, 1.14 Applications of Gauss’s Law",
+   "figure": {
+    "key": "kit/8e3d45c05ee183e1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-064",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s13",
+   "title": "Electric Field of an Infinite Sheet: E = σ/(2ε₀)",
+   "gist": "The field of a charged sheet is half the density divided by ε₀, found using a Gaussian pillbox.",
+   "core": "We use a Gaussian surface shaped like a rectangular parallelepiped (pillbox) with cross-sectional area A, cutting through the sheet. The field E is parallel to the side walls, so flux through them is zero. Only the two end faces contribute. The field E is normal to both end faces and points outward, so the total flux is E A + E A = 2EA. The enclosed charge is σA. By Gauss’s Law, 2EA = σA / ε₀, which simplifies to E = σ / (2ε₀). This field is uniform and its magnitude is independent of the distance from the plane. The formula applies strictly to infinite sheets but works for large finite plates.",
+   "formula": "E = \\frac{\\sigma}{2\\epsilon_0}",
+   "example": "A sheet has σ = 17.7 × 10⁻¹² C/m². E = σ/(2ε₀) = 17.7 × 10⁻¹² / (2 × 8.85 × 10⁻¹²) = 1 N/C (= 1 V/m). The field is the same at any distance. Check: N/C.",
+   "shortcut": "For a single sheet E = σ/2ε₀. Between two oppositely charged plates, fields add to E = σ/ε₀.",
+   "insight": "The factor of 2 arises because the flux exits from both sides of the sheet.",
+   "trap": "Using E = σ/ε₀ for a single non-conducting sheet; that value is for the space between two plates.",
+   "ncert": "NCERT Physics XII, 1.14 Applications of Gauss’s Law",
+   "figure": {
+    "key": "kit/c253c11ca5b0e045.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-065",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s13",
+   "title": "Spherical Shell (Outside): Point Charge Equivalent",
+   "gist": "Outside a uniformly charged spherical shell, the field is identical to that of a point charge at the center.",
+   "core": "For a thin spherical shell of radius R and total charge q, we consider a point P at a distance r > R. We draw a spherical Gaussian surface of radius r. Due to spherical symmetry, the field E is radial and has the same magnitude at all points on this surface. The total flux is E(4πr²). The enclosed charge is the total charge q of the shell. Applying Gauss’s Law, E(4πr²) = q / ε₀, which gives E = q / (4πε₀r²). This demonstrates that for external points, the shell behaves as if its entire charge were concentrated at the center O. This result is valid only for r ≥ R.",
+   "formula": "E = \\frac{q}{4\\pi\\epsilon_0 r^2}",
+   "example": "A shell of radius R = 10 cm has q = 10⁻⁶ C. At r = 20 cm, E = (9×10⁹ × 10⁻⁶)/(0.2)² = 9000/0.04 = 2.25 × 10⁵ N/C. This equals a 1 µC point charge at the origin. Check: N/C.",
+   "shortcut": "For r > R, treat the shell as a point charge at its center.",
+   "insight": "The symmetry of the sphere 'hides' the distribution of charge from the outside observer.",
+   "trap": "Using the shell's radius R in the denominator instead of the distance r for external points.",
+   "ncert": "NCERT Physics XII, 1.14 Applications of Gauss’s Law",
+   "figure": {
+    "key": "kit/faa475b22f393e94.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-ecaf-v3-066",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-electric-charges-and-fields",
+   "subtopic_id": "jee-phy-12-electric-charges-and-fields-s13",
+   "title": "Finite vs Infinite: The Approximation Limit",
+   "gist": "Field formulas for infinite wires and sheets are approximately valid for finite objects in their middle regions.",
+   "core": "The derivation of E = λ/2πε₀r and E = σ/2ε₀ assumes infinite dimensions to ensure perfect symmetry and purely radial or normal field lines. For real, finite objects like a 1-meter wire or a square plate, these formulas are not strictly accurate. However, they serve as excellent approximations if the observation point is very close to the object and far from the edges. Near the edges, the field lines 'fringe' or curve, and the symmetry is lost. For a finite sheet of area A, the approximation E = σ/2ε₀ works well in the 'middle region' where distance x << √A. Beyond these limits, integration over the finite distribution is required.",
+   "example": "A square plate of side 2 m is charged. At a point 1 cm above the center, E ≈ σ/2ε₀ is very accurate. At 1 cm from the corner, this formula fails significantly due to edge effects. Check: Distance r vs Length L.",
+   "shortcut": "Use 'infinite' formulas only when the distance is much smaller than the dimensions of the object.",
+   "insight": "Fringing of field lines at the edges is why the 'infinite' assumption eventually fails for real objects.",
+   "trap": "Applying the sheet formula E = σ/2ε₀ at a distance comparable to the plate's own size.",
+   "ncert": "NCERT Physics XII, 1.14 Applications of Gauss’s Law",
+   "figure": {
+    "key": "kit/24176f18e0a4393c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy12-ecaf-v3-001": {
+   "family": "flow",
+   "steps": [
+    "Electrostatics: Physics of charges",
+    "The theory assumes the charges are",
+    "Check: Force is in Newtons"
+   ]
+  },
+  "wc-phy12-ecaf-v3-002": {
+   "family": "pair",
+   "kind": "push",
+   "a": "+2 μC",
+   "b": "+3 μC",
+   "label_a": "F_repulsive",
+   "label_b": "F_repulsive",
+   "note": "repulsion"
+  },
+  "wc-phy12-ecaf-v3-003": {
+   "family": "pair",
+   "kind": "push",
+   "a": "Glass Rod (+)",
+   "b": "Pith Ball (+)",
+   "label_a": "F_repulsion",
+   "label_b": "F_repulsion",
+   "note": "Like polarities repel"
+  },
+  "wc-phy12-ecaf-v3-004": {
+   "family": "compare",
+   "cols": [
+    "Glass Rod",
+    "Silk Cloth"
+   ],
+   "rows": [
+    [
+     "Initially: Neutral",
+     "Initially: Neutral"
+    ],
+    [
+     "Loses 10^10 e-",
+     "Gains 10^10 e-"
+    ],
+    [
+     "Q = +1.6 nC",
+     "Q = -1.6 nC"
+    ]
+   ]
+  },
+  "wc-phy12-ecaf-v3-005": {
+   "family": "flow",
+   "steps": [
+    "Rod nears disc",
+    "Charges to leaves",
+    "Leaves diverge",
+    "Detects Q"
+   ]
+  },
+  "wc-phy12-ecaf-v3-006": {
+   "family": "drift",
+   "field": "right",
+   "electrons": 6,
+   "ions": true,
+   "label": "v_d",
+   "current": true
+  },
+  "wc-phy12-ecaf-v3-007": {
+   "family": "compare",
+   "cols": [
+    "Conductor",
+    "Insulator"
+   ],
+   "rows": [
+    [
+     "Charge on surface",
+     "Charge localized"
+    ],
+    [
+     "σ = 3.97e-5 C/m²",
+     "Fixed at contact"
+    ]
+   ]
+  },
+  "wc-phy12-ecaf-v3-008": {
+   "family": "flow",
+   "steps": [
+    "Negatively charged sphere",
+    "Connect to ground via wire",
+    "Electrons flow to Earth",
+    "Sphere becomes neutral (Q=0)"
+   ]
+  },
+  "wc-phy12-ecaf-v3-009": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 1,
+     "label": "r_sphere = 1 cm"
+    },
+    {
+     "deg": 0,
+     "mag": 10,
+     "label": "r = 100 cm"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-ecaf-v3-010": {
+   "family": "flow",
+   "steps": [
+    "q1 = +2 μC, q2 = +4 μC",
+    "q3 = -3 μC, q4 = -5 μC",
+    "q5 = +1 μC",
+    "Q = sum(q) = -1 μC"
+   ]
+  },
+  "wc-phy12-ecaf-v3-011": {
+   "family": "collision",
+   "before": [
+    {
+     "label": "Neutron",
+     "v": "0",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "after": [
+    {
+     "label": "p+",
+     "v": "v",
+     "dir": "left",
+     "size": 1
+    },
+    {
+     "label": "e-",
+     "v": "v",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "stuck": false
+  },
+  "wc-phy12-ecaf-v3-012": {
+   "family": "flow",
+   "steps": [
+    "Total Charge Q",
+    "e = 1.602 x 10⁻¹⁹ C",
+    "n = Q / e",
+    "Quantization of Charge"
+   ]
+  },
+  "wc-phy12-ecaf-v3-013": {
+   "family": "graph",
+   "x": {
+    "label": "Scale (r)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Charge density",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "5",
+     "label": "Macroscopic (Smooth)"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 5,
+     "label": "Micro: Grainy"
+    }
+   ]
+  },
+  "wc-phy12-ecaf-v3-014": {
+   "family": "compare",
+   "cols": [
+    "Distance r",
+    "Distance 2r"
+   ],
+   "rows": [
+    [
+     "Force F",
+     "Force F/4"
+    ],
+    [
+     "Charge q",
+     "Charge 3q -> 0.75 F"
+    ]
+   ]
+  },
+  "wc-phy12-ecaf-v3-015": {
+   "family": "pair",
+   "kind": "gravity",
+   "a": "2 μC",
+   "b": "-3 μC",
+   "label_a": "0.6 N",
+   "label_b": "0.6 N",
+   "note": "r = 0.3 m"
+  },
+  "wc-phy12-ecaf-v3-016": {
+   "family": "flow",
+   "steps": [
+    "Coulomb's Constant k",
+    "k = 1/4πε₀ ≈ 9 × 10⁹ Nm²C⁻²",
+    "Check: Unit is (N m²/C²) × C² / m² = N"
+   ]
+  },
+  "wc-phy12-ecaf-v3-017": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "F",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10/x**2",
+     "label": "F vs r"
+    }
+   ]
+  },
+  "wc-phy12-ecaf-v3-018": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "ball",
+     "label": "1 C",
+     "x": 0.2,
+     "y": 0.5
+    },
+    {
+     "id": "B",
+     "shape": "ball",
+     "label": "1 C",
+     "x": 0.8,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "left",
+     "label": "9×10⁹ N"
+    },
+    {
+     "on": "B",
+     "dir": "right",
+     "label": "9×10⁹ N"
+    }
+   ]
+  },
+  "wc-phy12-ecaf-v3-019": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 6,
+     "label": "F_{21}=6×10^{-3}N",
+     "components": false
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-ecaf-v3-020": {
+   "family": "pair",
+   "kind": "push",
+   "a": "+5μC",
+   "b": "+1μC",
+   "label_a": "F_{12}=-4.5N",
+   "label_b": "F_{21}=4.5N",
+   "note": "repulsive"
+  },
+  "wc-phy12-ecaf-v3-021": {
+   "family": "collision",
+   "before": [
+    {
+     "label": "q",
+     "v": "0",
+     "dir": "right",
+     "size": 1
+    },
+    {
+     "label": "0",
+     "v": "0",
+     "dir": "left",
+     "size": 1
+    }
+   ],
+   "after": [
+    {
+     "label": "q/2",
+     "v": "v",
+     "dir": "left",
+     "size": 1
+    },
+    {
+     "label": "q/2",
+     "v": "v",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "stuck": false
+  },
+  "wc-phy12-ecaf-v3-022": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 5,
+     "label": "F_{12}=5N",
+     "components": false
+    },
+    {
+     "deg": 180,
+     "mag": 3,
+     "label": "F_{13}=3N",
+     "components": false
+    }
+   ],
+   "resultant": "F_{net}=2N"
+  },
+  "wc-phy12-ecaf-v3-023": {
+   "family": "flow",
+   "steps": [
+    "Independence of Individual",
+    "F⃗₁₂ = 1/4πε₀(q₁ q₂)/r₁₂²r̂₁₂",
+    "Check: Force is 10 N"
+   ]
+  },
+  "wc-phy12-ecaf-v3-024": {
+   "family": "flow",
+   "steps": [
+    "Vector Addition via Parallelogram",
+    "Fₙₑₜ = √(F₁² + F₂² + 2F₁ F₂ cosθ)",
+    "Check: For equal forces"
+   ]
+  },
+  "wc-phy12-ecaf-v3-025": {
+   "family": "lami",
+   "forces": [
+    {
+     "label": "F_1=9N",
+     "angle": 0
+    },
+    {
+     "label": "F_2=9N",
+     "angle": 120
+    },
+    {
+     "label": "F_3=9N",
+     "angle": 240
+    }
+   ]
+  },
+  "wc-phy12-ecaf-v3-026": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 5,
+     "label": "E=500N/C"
+    },
+    {
+     "deg": 0,
+     "mag": 2,
+     "label": "F=10^{-3}N"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-ecaf-v3-027": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 10,
+     "label": "E",
+     "components": false
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-ecaf-v3-028": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 0.1,
+    "max": 5
+   },
+   "y": {
+    "label": "E",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "1/(x**2)",
+     "label": "E ∝ 1/r²"
+    }
+   ]
+  },
+  "wc-phy12-ecaf-v3-029": {
+   "family": "collision",
+   "before": [
+    {
+     "label": "Q",
+     "v": "0",
+     "dir": "right",
+     "size": 1.5
+    },
+    {
+     "label": "q→0",
+     "v": "0",
+     "dir": "left",
+     "size": 0.2
+    }
+   ],
+   "after": [
+    {
+     "label": "Q",
+     "v": "0",
+     "dir": "right",
+     "size": 1.5
+    },
+    {
+     "label": "q",
+     "v": "v",
+     "dir": "right",
+     "size": 0.2
+    }
+   ],
+   "stuck": false
+  },
+  "wc-phy12-ecaf-v3-030": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": -1,
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "equipotentials": false
+  },
+  "wc-phy12-ecaf-v3-031": {
+   "family": "flow",
+   "steps": [
+    "E = V/d",
+    "10 V / 0.01 m",
+    "1000 V/m",
+    "1000 N/C"
+   ]
+  },
+  "wc-phy12-ecaf-v3-032": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": 4,
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "equipotentials": true
+  },
+  "wc-phy12-ecaf-v3-033": {
+   "family": "flow",
+   "steps": [
+    "Superposition Principle for",
+    "E⃗ₙₑₜ = Σᵢ₌₁ⁿ E⃗ᵢ",
+    "Check: Vectors in same direction add"
+   ]
+  },
+  "wc-phy12-ecaf-v3-034": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "spherical",
+   "travel": "right",
+   "cycles": 3
+  },
+  "wc-phy12-ecaf-v3-035": {
+   "family": "flow",
+   "steps": [
+    "Electric Field Lines",
+    "Check: Field direction is i"
+   ]
+  },
+  "wc-phy12-ecaf-v3-036": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": 5,
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "equipotentials": false
+  },
+  "wc-phy12-ecaf-v3-037": {
+   "family": "flow",
+   "steps": [
+    "Direction: Start and End Points",
+    "Electric field lines emerge from"
+   ]
+  },
+  "wc-phy12-ecaf-v3-038": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": 1,
+     "x": 0.3,
+     "y": 0.3
+    },
+    {
+     "q": 1,
+     "x": 0.7,
+     "y": 0.7
+    }
+   ],
+   "equipotentials": false
+  },
+  "wc-phy12-ecaf-v3-039": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": 1,
+     "x": 0.5,
+     "y": 0.2
+    },
+    {
+     "q": -1,
+     "x": 0.5,
+     "y": 0.8
+    }
+   ],
+   "equipotentials": false
+  },
+  "wc-phy12-ecaf-v3-040": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 4,
+     "label": "E = 100"
+    },
+    {
+     "deg": 0,
+     "mag": 2,
+     "label": "S = 0.01"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-ecaf-v3-041": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 90,
+     "mag": 4,
+     "label": "S = 0.1257 k"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-ecaf-v3-042": {
+   "family": "flow",
+   "steps": [
+    "Flux as a Dot Product",
+    "Φ = E⃗ · S⃗ = E S cosθ",
+    "we must sum the flux over small elements",
+    "Check: Unit is N m² C⁻¹"
+   ]
+  },
+  "wc-phy12-ecaf-v3-043": {
+   "family": "flow",
+   "steps": [
+    "Total Flux",
+    "Φ = ∫S E⃗ · dS⃗",
+    "is applicable to any geometry",
+    "Check: N m² C⁻¹ is the unit for flux"
+   ]
+  },
+  "wc-phy12-ecaf-v3-044": {
+   "family": "flow",
+   "steps": [
+    "Electric Dipole",
+    "qₙₑₜ = +q + (-q) = 0",
+    "Check: qₙₑₜ = 0"
+   ]
+  },
+  "wc-phy12-ecaf-v3-045": {
+   "family": "flow",
+   "steps": [
+    "Electric Dipole Moment",
+    "p⃗ = q(2a⃗)",
+    "we get a point dipole",
+    "Check: Unit is C m"
+   ]
+  },
+  "wc-phy12-ecaf-v3-046": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 2,
+     "label": "p"
+    },
+    {
+     "deg": 0,
+     "mag": 5,
+     "label": "E_axial"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-ecaf-v3-047": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 3,
+     "label": "p",
+     "components": false
+    },
+    {
+     "deg": 180,
+     "mag": 1.5,
+     "label": "E_{eq}",
+     "components": false
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-ecaf-v3-048": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 1,
+    "max": 5
+   },
+   "y": {
+    "label": "E",
+    "min": 0,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "1/x**2",
+     "label": "Point Charge (1/r²)"
+    },
+    {
+     "fn": "1/x**3",
+     "label": "Dipole (1/r³)"
+    }
+   ]
+  },
+  "wc-phy12-ecaf-v3-049": {
+   "family": "compare",
+   "cols": [
+    "H₂O Molecule",
+    "CO₂ Molecule"
+   ],
+   "rows": [
+    [
+     "Bent structure",
+     "Linear structure"
+    ],
+    [
+     "p_net = 6.1e-30 Cm",
+     "p_net = 0"
+    ]
+   ]
+  },
+  "wc-phy12-ecaf-v3-050": {
+   "family": "flow",
+   "steps": [
+    "Dipole in a Uniform Electric Field",
+    "F⃗ₙₑₜ = qE⃗ + (-qE⃗) = 0"
+   ]
+  },
+  "wc-phy12-ecaf-v3-051": {
+   "family": "flow",
+   "steps": [
+    "Torque on a Dipole: τ = p × E",
+    "τ⃗ = p⃗ × E⃗",
+    "the torque becomes zero",
+    "Check: Unit is N m"
+   ]
+  },
+  "wc-phy12-ecaf-v3-052": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 5,
+     "label": "λ=ΔQ/Δl"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-ecaf-v3-053": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": 1,
+     "x": 0.3,
+     "y": 0.3
+    },
+    {
+     "q": 1,
+     "x": 0.7,
+     "y": 0.3
+    },
+    {
+     "q": 1,
+     "x": 0.5,
+     "y": 0.7
+    }
+   ],
+   "note": "σ = ΔQ/ΔS on sphere"
+  },
+  "wc-phy12-ecaf-v3-054": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": 1,
+     "x": 0.4,
+     "y": 0.4
+    },
+    {
+     "q": 1,
+     "x": 0.6,
+     "y": 0.4
+    },
+    {
+     "q": 1,
+     "x": 0.5,
+     "y": 0.6
+    }
+   ],
+   "note": "ρ = ΔQ/ΔV in cube"
+  },
+  "wc-phy12-ecaf-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Gauss's Law: The Total Electric Flux",
+    "ΦE = ∮ E⃗ · dS⃗ = q/ε₀",
+    "fails if the inverse square dependence",
+    "Check: units are N m²/C (equivalently V"
+   ]
+  },
+  "wc-phy12-ecaf-v3-056": {
+   "family": "flow",
+   "steps": [
+    "Flux entering left: Φ = -EA",
+    "Flux leaving right: Φ = +EA",
+    "Net Flux Φ_total = 0",
+    "Enclosed charge q = ε₀Φ = 0"
+   ]
+  },
+  "wc-phy12-ecaf-v3-057": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": 1,
+     "x": 0.4,
+     "y": 0.4
+    }
+   ],
+   "equipotentials": true
+  },
+  "wc-phy12-ecaf-v3-058": {
+   "family": "flow",
+   "steps": [
+    "Internal Charges vs. External Field",
+    "E⃗ = E⃗ᵢₙ + E⃗ₒᵤₜ",
+    "Check: Units are N m²/C"
+   ]
+  },
+  "wc-phy12-ecaf-v3-059": {
+   "family": "flow",
+   "steps": [
+    "E ∝ 1/r² (Coulomb's Law)",
+    "Φ = ∮ E · dS = q/ε₀",
+    "Flux is independent of r",
+    "Inverse Square Link confirmed"
+   ]
+  },
+  "wc-phy12-ecaf-v3-060": {
+   "family": "field",
+   "kind": "wire",
+   "current": "out",
+   "note": "Radial E-field symmetry"
+  },
+  "wc-phy12-ecaf-v3-061": {
+   "family": "field",
+   "kind": "wire",
+   "current": "out",
+   "note": "Cylindrical Gaussian surface r, l"
+  },
+  "wc-phy12-ecaf-v3-062": {
+   "family": "flow",
+   "steps": [
+    "Electric Field of an Infinite Wire",
+    "E = λ/(2πε₀ r)",
+    "Check: N/C"
+   ]
+  },
+  "wc-phy12-ecaf-v3-063": {
+   "family": "flow",
+   "steps": [
+    "Infinite Plane Sheet",
+    "Check: V/m"
+   ]
+  },
+  "wc-phy12-ecaf-v3-064": {
+   "family": "flow",
+   "steps": [
+    "Gaussian Pillbox through sheet",
+    "Flux Φ = E(A) + E(A) = 2EA",
+    "Enclosed charge q = σA",
+    "Gauss: 2EA = σA/ε₀",
+    "Result: E = σ/(2ε₀)"
+   ]
+  },
+  "wc-phy12-ecaf-v3-065": {
+   "family": "flow",
+   "steps": [
+    "Spherical Shell",
+    "E = q/(4πε₀ r²)",
+    "result is valid only for r ≥ R",
+    "Check: N/C"
+   ]
+  },
+  "wc-phy12-ecaf-v3-066": {
+   "family": "compare",
+   "cols": [
+    "Region",
+    "E-Field Approximation"
+   ],
+   "rows": [
+    [
+     "Middle (r << L)",
+     "E ≈ σ / 2ε₀ (Infinite limit)"
+    ],
+    [
+     "Edges (r ≈ L)",
+     "Non-uniform (Edge effects)"
+    ],
+    [
+     "Far (r >> L)",
+     "E ≈ kq / r² (Point charge)"
+    ]
+   ]
+  }
+ }
+}

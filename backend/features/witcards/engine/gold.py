@@ -1,0 +1,777 @@
+"""Phase 61 Pocket C + E: Laws of Motion regenerated as the gold chapter (Gemini 3 Flash drafts, Claude Haiku 5.5 checks).
+plan (one call) -> per-section batches (<= 10 cards, that section's NCERT text) -> checker flags + field rewrites -> script rules
+(schema v3, depth, 12-word copy, LaTeX compiles, figure rules) -> one re-draft of failing cards, else dropped -> Figure Kit render
+(unique keys app-wide; a failing figure becomes a unique code-drawn concept figure) -> vision QA on a rendered sample, each card
+judged alone -> ids (10 originals kept, retired pilot ids aliased) -> import, then hide the retired cards (never deleted).
+Nothing is imported unless the whole run finished inside the p61 bucket.
+    cd /app/backend && python -m features.witcards.engine.gold [--dry]"""
+import argparse
+import json
+import random
+import re
+
+from . import figures as F
+from . import kit
+from .core import FIG_PREFIX, CapReached, Run, db, put_blob
+from . import verify as V
+from .text2 import DEPTH, KIT_DOC, _json, apply_flags, check, copied_run, draft, ncert_sections, ncert_tags, problems
+
+CH = "jee-phy-11-laws-of-motion"
+P = "wc-phy11-lom-"
+ALLOC = {"s01": 6, "s02": 6, "s03": 12, "s04": 16, "s05": 12, "s06": 10, "s07": 10, "s08": 20, "s09": 14, "s10": 14}  # = 120
+SEC = {f"s{i:02d}": f"4.{i + 1}" for i in range(1, 11)}  # subtopic sNN <-> NCERT section 4.(N+1)
+OUT = "/app/memory/product/phase61/gold.json"
+SRC = "NCERT Physics XI Part I, Chapter 4 Laws of Motion"
+# Phase 62: the rollout (rollout.py) sets these per chapter; the defaults are the gold chapter's
+BOOK = "NCERT Physics XI"
+EXAMS = ["JEE", "NEET"]
+PRE = "p61-gold"
+PLAN_HINT = ("Ideas a JEE student needs that sit in a section (pseudo force in an accelerating frame, constraint relations, spring "
+             "force, variable mass, wedge / lift / pulley set-ups, banking, vertical circle) belong to their section.")
+ID_PREFIX = None
+NAMES_EXTRA: dict = {}  # Phase 62 top-up: extra plan keys (e.g. "t21" = 2.1 Introduction) -> their names
+SUBTOPIC_OF: dict = {}  # a top-up key -> the real subtopic its cards join
+APPEND = False  # Phase 62 top-up: add cards to a live chapter (new ids after the highest, nothing retired, duplicates vs live dropped)
+TEMPLATE_FIRST = False  # root (template-first): the plan assigns each idea a Kit template / photo / concept; no re-spec rounds
+FIGPLAN: dict = {}  # idea -> "family" | "photo:<thing>" | "concept"
+FIGSPEC: dict = {}  # idea -> the capability-judged spec (figure-first: the card's example is written on its numbers)
+NO_FIX = False  # Phase 62 rollout: True  # None = the gold chapter's original-id / alias scheme; else new chapters get f"{ID_PREFIX}-v3-NNN"
+
+
+TF_DESC = {"field": "electric field lines of charges, or B of a straight wire / solenoid / a sample in B", "circuit": "a circuit: series loop, "
+           "parallel branches, Wheatstone, potentiometer, meter bridge, with cells, R, L, C, meters", "graph": "any relation y(x) plotted with "
+           "the card's own equation and numbers (also bars)", "vectors": "vectors drawn to scale at the card's angles", "optics": "ray diagram for a "
+           "lens / mirror / prism, image found by code", "wave": "sine / standing / superposition / wavefront", "modern": "photoelectric KE-ν "
+           "and I-V graphs, radioactive decay curve / chain", "circle": "circular motion (Bohr orbit, radius, v)", "mechanics": "free-body diagram",
+           "pendulum": "simple pendulum with forces and period"}
+
+
+def TF_PLAN(k: str = "s01") -> str:
+    """Template-first plan (root): every idea is assigned its picture at plan time - a Kit template whose parameters the card's own
+    example will fill, a real photo (named thing), or concept (no picture exists)."""
+    fams = tuple(dict.fromkeys(tuple(FIG_FAMILIES) + ("graph", "vectors")))
+    guide = []
+    for f in fams:  # the template NAME and what it draws - never its spec (the drafter fills the spec from the card's example)
+        ln = next((x for x in KIT_DOC.split("\n") if f'"family":"{f}"' in x), "")
+        what = re.split(r"\}\s*:?\s*", ln.split(f'"family":"{f}"', 1)[-1], maxsplit=1)[-1] if ln else ""
+        what = what.strip(" :|")
+        plain = what[:110] if what and not re.search(r'[{}"\[\]]', what) else f
+        guide.append(f"{f}: {TF_DESC.get(f) or plain}")
+    return (f"For EACH idea also choose its figure: the NAME of one Kit template ONLY when that template draws THIS idea's own set-up "
+            "(the template must show the idea itself, not a neighbouring one: an N-turn coil is not a magnet-and-coil picture, flux through "
+            "an area is not plain vectors), else \"photo:<the real object or apparatus, 2-4 words>\" when a photograph shows the idea, "
+            f"else \"concept\" (at most {int((TEXT_CAP or 0.1) * 100)} % of ideas). Templates:\n" + "\n".join(guide) + "\n"
+            f'Reply as minified JSON {{"{k}":[{{"idea":"idea in <= 16 words","fig":"<template name>|photo:<thing>|concept"}}, ...], ...}}.')
+
+
+def _ideas(lst) -> list[str]:
+    out = []
+    for x in lst or []:
+        if isinstance(x, dict) and x.get("idea"):
+            out.append(str(x["idea"]))
+            f = x.get("fig") or "concept"
+            if isinstance(f, dict):  # a planner that wrote a whole spec: its family is the assignment
+                f = f.get("family") or "concept"
+            m = re.search(r'"?family"?\s*:\s*"?(\w+)', str(f))
+            f = m.group(1) if m else str(f).strip()
+            FIGPLAN[str(x["idea"])] = f if f in kit.FAMILIES or f.startswith("photo:") else "concept"
+        elif isinstance(x, str):
+            out.append(x)
+    return out
+
+
+def plan(run, secs: dict, names: dict) -> dict:
+    run.tag = f"{PRE}-plan"
+    heads = "\n".join(f"{k} = NCERT {SEC[k]} {names[k]}: {n} cards" for k, n in ALLOC.items())
+    body = "\n\n".join(f"[{SEC[k]}] {secs.get(SEC[k], '')[:6000]}" for k in ALLOC)
+    prompt = (f"Plan the Wit Cards for {SRC} for JEE Main / Advanced and NEET students. Exactly this many cards per subtopic:\n{heads}\n\n"
+              "Each card is ONE distinct idea a top teacher would teach (law, derivation step, standard case, problem method, common "
+              "exam situation, limiting case); together they cover every idea of the section in the NCERT text; no two cards overlap; "
+              f"never padding. {PLAN_HINT}\n\n"
+              f"NCERT text:\n{body}\n\n"
+              + (TF_PLAN() if TEMPLATE_FIRST else 'Reply as minified JSON {"s01":["idea in <= 16 words", ...], ...}.'))
+    r = _json(run.ai("text", "gemini", "gemini-3-flash-preview", "You plan revision cards from the NCERT textbook. Reply with JSON only.",
+                     prompt, est=0.03, params={"max_tokens": 24000}))  # batch 3: 80 ideas overran 8000 tokens -> truncated JSON, empty plan
+    out = {k: _ideas((r or {}).get(k))[: ALLOC[k]] for k in ALLOC}
+    miss = [k for k in ALLOC if not out[k]]
+    if miss and len(miss) < len(ALLOC) or (miss and len(ALLOC) > 1):  # a truncated / partial reply: plan the missing subtopics alone
+        for k in miss:
+            sub = (f"Plan the Wit Cards for {SRC} for JEE Main / Advanced and NEET students. Exactly {ALLOC[k]} cards for "
+                   f"NCERT {SEC[k]} {names[k]}. Each card is ONE distinct idea; together they cover every idea of the section; no "
+                   f"overlap; never padding. {PLAN_HINT}\n\nNCERT text:\n[{SEC[k]}] {secs.get(SEC[k], '')[:6000]}\n\n"
+                   + (TF_PLAN(k) if TEMPLATE_FIRST else f'Reply as minified JSON {{"{k}":["idea in <= 16 words", ...]}}.'))
+            rr = _json(run.ai("text", "gemini", "gemini-3-flash-preview", "You plan revision cards from the NCERT textbook. Reply with JSON only.",
+                              sub, est=0.01, params={"max_tokens": 12000}))
+            out[k] = _ideas((rr or {}).get(k))[: ALLOC[k]]
+    if not any(out.values()):
+        raise RuntimeError("planner returned no ideas - stopped before drafting (no spend wasted on an empty plan)")
+    return out
+
+
+def _plain(t: str) -> str:
+    """Card text for a diagram box: $...$ / LaTeX become glyphs, no markup."""
+    t = re.sub(r"\$([^$]*)\$", r"\1", t or "")
+    return "".join(x for x, _ in kit.tidy(t)).replace("\\", "")
+
+
+def _short(t: str, n: int = 40) -> str:
+    """A phrase cut at a word boundary (never mid-word, never '…')."""
+    t = re.sub(r"\s+", " ", _plain(t)).strip().rstrip(".;,")
+    if len(t) <= n and "…" not in t:
+        return t
+    return t[: t.rfind(" ", 0, n)].rstrip(" ,;:-")
+
+
+def _fit(t: str, n: int = 40) -> str:
+    """Self-audit (iteration 89): a concept-figure step is a COMPLETE clause that fits, never a sentence cut mid-thought;
+    the first clause (split at , ; : — so because when which) of 3..n characters, else '' (the step is left out)."""
+    t = re.sub(r"\s+", " ", _plain(t)).strip().rstrip(".;,")
+    if len(t) <= n and "…" not in t:
+        return t
+    for part in re.split(r"\s*[,;:—]\s*|\s+(?=(?:so|because|when|which|while|but|since)\s)", t):
+        part = part.strip().rstrip(".;,")
+        if 3 <= len(part) <= n and "…" not in part and len(part.split()) >= 3 and not re.match(
+                r"(if|when|because|so|which|while|since|but|and|or|despite|however|although|though|thus|hence|therefore|this|these|that|it)\b", part, re.I):
+            return part  # a main clause, never a dangling "If the masses are moved"
+    return ""
+
+
+def concept_figure(c: dict) -> dict:
+    """The structured fallback (fix pocket rule 4): key quantities / steps of the card, never a copy of its core and never '…':
+    the idea, its equation, the condition it needs, and the check. Allowed for genuinely non-visual ideas only (<= 5 % of a chapter)."""
+    ttl = re.sub(r"\(.*?\)", "", c.get("title") or "")
+    steps = [_fit(ttl, 36) or re.sub(r"(\s+(and|the|of|for|in|a|an|to|with|on|at|by))+$", "", _short(ttl, 36), flags=re.I)]  # "The Simple Pendulum: Definition and Period" -> "The Simple Pendulum"
+    if c.get("formula"):
+        from .texfix import tex_to_unicode
+        f = re.sub(r"\s+", " ", tex_to_unicode("$" + c["formula"] + "$")).strip()  # Unicode, never raw LaTeX (root, iteration 88)
+        steps.append(f if len(f) <= 40 else "")  # a formula is shown whole or not at all (never cut mid-expression)
+    lim = re.split(r"(?<=[.!?])\s+", _plain(c.get("core") or "").strip())[-1]  # the core's limit / condition sentence, shortened
+    steps.append(_fit(re.sub(r"^(this|it|the rule|the law)\s+", "", lim, flags=re.I), 40))
+    chk = re.search(r"check:?\s*(.*)", c.get("example") or "", re.I)
+    if chk:
+        steps.append(("Check: " + _fit(chk.group(1), 33)) if _fit(chk.group(1), 33) else "")  # "Check: " + 33 <= 40
+    steps = [x for x in dict.fromkeys(steps) if 3 <= len(x) <= 40 and "…" not in x and "..." not in x][:5]  # the flow rule, by construction
+    return {"family": "flow", "steps": steps if len(steps) >= 2 else steps + [_fit(c.get("gist") or "", 40) or _short(c.get("gist") or "", 40)]}
+
+
+RESPEC_EXTRA: dict = {}  # Phase 62: the rollout sets a lower Gemini thinking level for re-specs
+RESPEC_SYS = "You write Figure Kit specs for physics revision cards. Reply with minified JSON only."
+
+
+PLUS = """Two more families drawn fully by code (use them when they fit; the code gets every direction right):
+- {"family":"pair","kind":"contact"|"push"|"gravity"|"magnet"|"tension","a":"Block A","b":"Block B","label_a":"F_AB","label_b":"F_BA","note":"short"}
+  Newton's third-law pair: label_a is the force ON a BY b, label_b the force ON b BY a.
+- {"family":"atwood","m1":"m₁","m2":"m₂","heavier":"m1"|"m2","tension":"T","show_a":true}: an Atwood machine (one pulley, a mass each side)."""
+
+
+TEMPLATES = """More families drawn fully by code (prefer them when they fit; the code gets every direction and label place right):
+- {"family":"walk","forward":"right","label_foot":"f","label_ground":"F_on ground"}: walking / friction on a foot (friction on the foot forward, the foot's push on the ground backward).
+- {"family":"conical","angle":30,"tension":"T","weight":"mg","show_a":true}: a conical pendulum (string at θ to the vertical, bob on a horizontal circle).
+- {"family":"spring","state":"stretched"|"compressed","mass":"m","label":"F = −kx"}: a block on a spring; the force points back to the natural length.
+- {"family":"fluid","kind":"buoyancy"|"drag","buoyant":"F_B","drag":"F_v","weight":"mg"}: a body in a fluid (buoyant force up / drag opposite v).
+- {"family":"lami","forces":[{"label":"F₁","angle":30},{"label":"F₂","angle":150},{"label":"F₃","angle":270}]}: three concurrent forces with the angles between them.
+- normal reaction: mechanics with a block on a floor or incline, "normal" and "down" forces only.
+A text-box flow is allowed ONLY for an idea that cannot be drawn: 2-5 steps, each a key quantity or step <= 40 chars, never a sentence from the card."""
+
+
+TF_RULE = ("TEMPLATE-FIRST: each idea names its figure. A template idea's \"figure\" is that family's spec, EVERY numeric parameter given and taken from the "
+           "card's own example (given values; the code computes the result and draws it; never leave a template default), plus "
+           "\"caption\": one line (<= 60 chars) naming this card's exact case (e.g. 'Pure resistor: v and i in phase'). An AC source in a "
+           "circuit is element type \"ac\". photo / concept ideas: \"figure\": null.")
+
+
+def _tf_line(idea: str) -> str:
+    f = FIGPLAN.get(idea, "concept")
+    if idea in FIGSPEC:
+        return ("  [figure: use EXACTLY this spec and write the worked example on its numbers: "
+                + json.dumps(FIGSPEC[idea], ensure_ascii=False) + "]")
+    return f"  [figure: the {f} template]" if f in kit.FAMILIES else "  [figure: null]"
+
+
+def kit_doc_for(fam: str | None) -> str:
+    """Lever 3 (shorter re-spec): the Kit header + the old spec's own family only, not the whole Kit documentation."""
+    lines = KIT_DOC.split("\n")
+    head = "\n".join(lines[:4])
+    fam_lines, on = [], False
+    for ln in lines[4:]:
+        if ln.startswith("- "):
+            on = f'"family":"{fam}"' in ln
+        if on:
+            fam_lines.append(ln)
+    return head + ("\n" + "\n".join(fam_lines) if fam_lines else "")
+
+
+FIG_FAMILIES: tuple = ()  # Phase 62: the chapter's own picture families (rollout), offered to every re-spec
+TEXT_FAMILIES = ("flow", "compare", "tree", "venn", "cycle", "timeline")
+TEXT_CAP = None  # Phase 62 (root): max share of text-structured figures in a chapter (0.05 visual, 0.25 non-visual)
+
+
+def doc_for(fams) -> str:
+    lines = KIT_DOC.split("\n")
+    out, on = [], False
+    for ln in lines[4:]:
+        if ln.startswith("- "):
+            on = any(f'"family":"{f}"' in ln for f in fams)
+        if on or any(f'"family":"{f}"' in ln for f in fams):  # a family on a continuation line ("  | {...}") is offered too
+            out.append(ln)
+    return "\n".join(lines[:4] + out)
+
+
+def respec(run, items: list[tuple[dict, str]], extra: str = "", lean: bool = False) -> list:
+    body = "\n".join(f"{i}) {c['title']}: {c.get('gist')}\n   worked example (the figure's numbers come from here): {str(c.get('example') or '')[:420]}\n   old figure: {json.dumps(c.get('figure'), ensure_ascii=False)[:300 if lean else 700]}\n   problem: {why}"
+                     for i, (c, why) in enumerate(items))
+    doc = (doc_for({(c.get("figure") or {}).get("family") for c, _ in items} | set(FIG_FAMILIES)) if FIG_FAMILIES else
+           "\n".join(dict.fromkeys(kit_doc_for((c.get("figure") or {}).get("family")) for c, _ in items))) if lean else KIT_DOC
+    r = _json(run.ai("text", "gemini", "gemini-3-flash-preview", RESPEC_SYS,
+                     f"Write a NEW figure spec for each card that fixes its problem and shows the card's own set-up (a real physics picture: bodies, "
+                     f"forces, motion, vectors or a graph; never text boxes unless the idea is a procedure). Check every arrow's direction "
+                     f"against the physics before you answer (pseudo force opposite to the frame's acceleration; a restoring spring force "
+                     f"points toward the natural length; a third-law pair: each force on its own body, toward / away from the other body). "
+                     f"Vectors family extra: \"chain\": true draws the vectors head-to-tail (triangle / polygon law).\n{body}\n\n{doc}{extra}\n\n"
+                     'Reply {"figures":[spec, ...]} in the same order.', est=0.02, params={"max_tokens": 12000, **RESPEC_EXTRA}))
+    return list((r or {}).get("figures") or []) if isinstance(r, dict) else []
+
+
+# Root's gold review (iteration_86): three wrong cards, corrected by hand and then put through the verify pass like every card
+OVERRIDES = {
+    "Three Concurrent Forces in Equilibrium": {
+        "example": "Rope A pulls a ring East with 30 N and rope B pulls North with 40 N. Their resultant is √(30² + 40²) = 50 N at "
+                   "tan⁻¹(40/30) = 53° north of east. For equilibrium rope C must pull with 50 N at 53° south of west. Check: C's "
+                   "components are 30 N west and 40 N south, cancelling A and B exactly.",
+        "core_last": "Three non-parallel forces can balance only if their lines of action meet at one point and lie in one plane, so "
+                     "first check that they are concurrent before you apply the vector sum."},
+    "Acceleration of Connected Masses (Atwood Machine)": {
+        "trap": "Writing T − m₂g = m₂a for the heavier block: it accelerates downward, so m₂g − T = m₂a. The tension T acts upward "
+                "on both blocks."},
+    "Banking: Using the Normal force for turning": {
+        "example": "A 1000 kg car takes a 100 m radius turn banked at 15° with no friction needed (g = 9.8 m/s²). Vertical: "
+                   "N cos 15° = mg, so N = 9800 / 0.966 ≈ 10,150 N. Horizontal: N sin 15° ≈ 10,150 × 0.259 ≈ 2,630 N = mv²/R, so "
+                   "v = √(2630 × 100 / 1000) ≈ 16.2 m/s. Check: v = √(Rg tan θ) = √(100 × 9.8 × 0.268) ≈ 16.2 m/s, the same speed."},
+}
+
+
+def apply_overrides(cards: list[dict], log: dict):
+    for c in cards:
+        o = OVERRIDES.get(c["title"])
+        if not o:
+            continue
+        o = dict(o)
+        if "core_last" in o:
+            parts = re.split(r"(?<=[.!?])\s+", c["core"].strip())
+            o["core"] = " ".join(parts[:-1] + [o.pop("core_last")])
+        c.setdefault("_was", {}).update({k: c.get(k) for k in o})
+        c.update(o)
+        log.setdefault("overrides", []).append({"title": c["title"], "fields": sorted(o)})
+
+
+def formula_errors(cards: list[dict]) -> dict:
+    from ..importer import tex_to_svg
+    svgs = tex_to_svg({str(i): c["formula"] for i, c in enumerate(cards) if c.get("formula")})
+    out = {}
+    for i, v in svgs.items():
+        if v.get("error"):
+            out[int(i)] = f"LaTeX does not compile: {v['error']}"
+        else:
+            wx = float((re.search(r'width="([\d.]+)ex"', v["svg"]) or [0, 0])[1])
+            if wx > 64:
+                out[int(i)] = f"formula too wide ({wx:.0f}ex)"
+    return out
+
+
+def rules(c: dict, notes: str) -> list[str]:
+    p = problems(c) + [e for e in kit.card_figure_problems(c) if e not in problems(c)]
+    # code gates (root, iteration_87): a real trap, a plain-text title
+    if not (c.get("trap") or "").strip() or (c.get("trap") or "").strip().lower() in ("none", "null", "n/a", "-"):
+        p.append("trap missing (a real common mistake is required)")
+    if re.search(r"[$\\]", c.get("title") or ""):
+        p.append("title has LaTeX (plain text with Unicode only, e.g. f_s ≤ μ_s N)")
+    w = len((c.get("core") or "").split())
+    if not 85 <= w <= 125:
+        p.append(f"core {w} words (90-120)")
+    if c.get("example") and not re.search(r"\bcheck\b", c["example"], re.I):
+        p.append("example has no Check: line")
+    if c.get("formula") and ("=" not in c["formula"] and not re.search(r"\\(le|ge|leq|geq|approx|propto)|[<>]", c["formula"])):
+        p.append("formula is not an equation")
+    bare = re.sub(r"\\(text|mathrm|rm|operatorname)\{[^}]*\}|_\{[^}]*\}|\\[A-Za-z]+", "", c.get("formula") or "")
+    if len(re.findall(r"[A-Za-z]{4,}", bare)) >= 2:  # a word formula ("Force = mass times acceleration"), not subscripts
+        p.append("formula contains words")
+    cp = copied_run(c, notes)
+    if cp:
+        p.append(f"copied 12+ words from NCERT: {cp}")
+    return p
+
+
+MEASURE = "/app/memory/product/phase61/measure.json"
+
+
+def main(dry: bool, lean: bool = False, measure: str | None = None, bucket: str = "p61", cap: float | None = None):
+    """lean = the three cost levers (text-only check, field-only fix, shorter re-spec); measure = one section, lean, salted (no
+    cached answer reused) and never imported: the clean $/card of the production pipeline."""
+    run = Run(CH + ("-measure" if measure else "-v3"), cap=cap or (0.45 if measure else 3.6), bucket=bucket)
+    run.tag = "p61-grounding"
+    secs = ncert_sections(run, CH)
+    assert secs, "NCERT text unavailable"
+    tags = ncert_tags(secs, BOOK)  # REQ fix 3: the tag is the parsed NCERT section's number + heading, set by code
+    from .contentgate import canon_names, retag
+    canon = canon_names(CH)  # root (iteration 90): a tag's heading is ITS number's NCERT heading (Waves ran one section low)
+    from .contentgate import _sim
+    tags = {k: (re.sub(r"\d{1,2}\.\d{1,2}\s+.*$", lambda _m, k=k: f"{k} {canon[k]}", v)
+                if k in canon and _sim(v.split(k, 1)[-1], canon[k]) < 0.6 else v) for k, v in tags.items()}  # a wrong heading only
+    from ..importer import chapter_index
+    names = {t["id"].rsplit("-", 1)[1]: t["name"] for t in chapter_index()[CH]["subtopics"]} | NAMES_EXTRA
+    r1 = json.load(open("/app/memory/product/phase61/bakeoff/bakeoff.json"))
+    exemplars = [r1["models"]["sonnet"]["cards"][i]["card"] for i in (1, 7, 9)]
+    ideas = plan(run, secs, names)
+    if TEMPLATE_FIRST:  # root (CTO): capability pre-flight - every template idea drawn for its own case and judged BEFORE drafting
+        from . import capflight
+        cpath = OUT + ".capflight.json"
+        try:
+            cres = json.load(open(cpath))
+        except (OSError, ValueError):
+            run.tag = f"{PRE}-capflight"
+            cres = capflight.capability(run, ideas, FIGPLAN, doc_for)
+            cres["figplan"] = dict(FIGPLAN)
+            capflight.save(cpath, cres)
+        FIGPLAN.update(cres.get("figplan") or {})
+        FIGSPEC.clear()
+        FIGSPEC.update(cres.get("specs") or {})
+        print("capflight:", json.dumps(cres.get("report")))
+    if measure:
+        lean, dry = True, False
+        ideas = {measure: ideas[measure]}
+        run.salt = "p61-measure-1"
+    pre = "p61-measure" if measure else PRE
+    log = {"plan": ideas, "batches": [], "dropped": [], "flags": 0, "rewrites": 0, "redrafted": 0, "field_fixes": 0, "lean": lean}
+    cards: list[dict] = []
+    import os
+    ck = {k: f"{OUT}.{k}.ckpt.json" for k in ("drafts", "verified")}  # WASTE GUARD (root): a restart never re-pays a finished stage
+    stage = "verified" if os.path.exists(ck["verified"]) else ("drafts" if os.path.exists(ck["drafts"]) else None)
+    if stage:
+        saved = json.load(open(ck[stage]))
+        cards, log = saved["cards"], {**log, **saved["log"]}
+        print("resumed from checkpoint:", stage, len(cards), "cards", flush=True)
+    try:
+        for sub, lst in ({} if stage else ideas).items():
+            notes = secs.get(SEC[sub], "")
+            half = (len(lst) + 1) // 2
+            for b, part in enumerate([lst[k:k + 8] for k in range(0, len(lst), 8)]):  # Phase 62: <= 8 ideas a call (17 overflowed the reply)
+                brief = [(SEC[sub], i + (_tf_line(i) if TEMPLATE_FIRST else "")) for i in part]
+                run.tag = f"{pre}-draft-{sub}-{b}"
+                fams = [f for f in (FIGPLAN.get(i, "") for i in part) if f in kit.FAMILIES]
+                got = draft(run, "gemini", brief, SRC, f"[{SEC[sub]}] {notes}", DEPTH, exemplars, 24000,
+                            kit_doc=(doc_for(tuple(dict.fromkeys(fams))) + "\n" + TF_RULE) if TEMPLATE_FIRST else None)
+                if TEMPLATE_FIRST:
+                    for k2, c2 in enumerate(got):
+                        n2 = c2.get("n") if isinstance(c2.get("n"), int) else k2 + 1
+                        if 1 <= n2 <= len(part):
+                            c2["_plan_fig"] = FIGPLAN.get(part[n2 - 1], "concept")
+                            sp = FIGSPEC.get(part[n2 - 1])
+                            if sp:  # the judged spec exactly (same family with other numbers = an unjudged figure: never)
+                                c2["figure"] = dict(sp)
+                run.tag = f"{pre}-check-{sub}-{b}"
+                fl = check(run, "haiku", got, SRC) if got and not lean else []  # lean: no separate check (root): verify + quality governor
+                log["flags"] += len(fl)
+                log["rewrites"] += apply_flags(got, fl)
+                fe = formula_errors(got)
+                bad = {i: rules(c, notes) + ([fe[i]] if i in fe else []) for i, c in enumerate(got)}
+                bad = {i: p for i, p in bad.items() if p}
+                log.setdefault("failed_rules", []).extend(x for p in bad.values() for x in p)
+                if lean and NO_FIX:  # root (Phase 62): no field fixes, no re-drafts - a failing card is dropped (the plan is +15 %)
+                    for i in list(bad):
+                        if all(x in ("formula is not an equation", "formula contains words") for x in bad[i]
+                               if V.failing_fields([x]) != {"figure"}):  # schema: the formula is optional - a non-equation is removed
+                            got[i]["formula"] = None
+                            bad[i] = [x for x in bad[i] if x not in ("formula is not an equation", "formula contains words")]
+                        if not bad[i]:
+                            pass
+                        elif V.failing_fields(bad[i]) == {"figure"}:
+                            got[i]["figure"] = None  # a figure-only failure is re-specified in the figure stage
+                        else:
+                            log["dropped"].append({"title": got[i].get("title"), "why": bad[i]})
+                            got[i] = None
+                        del bad[i]
+                if lean:  # lever 2: a card that failed only field-local rules gets just those fields rewritten
+                    for i in list(bad):
+                        ff = V.failing_fields(bad[i])
+                        if ff is None:
+                            continue
+                        if ff - {"figure"}:
+                            run.tag = f"{pre}-fieldfix-{sub}-{b}"
+                            V.fix_fields(run, got[i], bad[i], ff - {"figure"}, notes, DEPTH)
+                            log["field_fixes"] += 1
+                        if "figure" in ff:
+                            got[i]["figure"] = None  # drawn later: concept stand-in -> judged -> re-specified
+                        p2 = [x for x in rules(got[i], notes) + list(formula_errors([got[i]]).values()) if V.failing_fields([x]) != {"figure"}]
+                        if p2:
+                            log["dropped"].append({"title": got[i].get("title"), "why": p2})
+                            got[i] = None
+                        del bad[i]
+                # REQ-1274: fixed once (one re-draft of the failing cards, told what failed), else dropped
+                if bad:
+                    run.tag = f"{pre}-redraft-{sub}-{b}"
+                    fix = [(SEC[sub], f"{got[i].get('title')}: rewrite this card; fix: {'; '.join(p)[:300]}") for i, p in bad.items()]
+                    again = draft(run, "gemini", fix, SRC, f"[{SEC[sub]}] {notes}", DEPTH, exemplars, 16000)
+                    log["redrafted"] += len(again)
+                    run.tag = f"{pre}-recheck-{sub}-{b}"
+                    fl2 = check(run, "haiku", again, SRC) if again and not lean else []
+                    log["flags"] += len(fl2)
+                    log["rewrites"] += apply_flags(again, fl2)
+                    fe2 = formula_errors(again)
+                    for j, (i, _) in enumerate(bad.items()):
+                        c2 = again[j] if j < len(again) else None
+                        p2 = (rules(c2, notes) + ([fe2[j]] if j in fe2 else [])) if c2 else ["no re-draft"]
+                        only_fig = c2 and bool(p2) and V.failing_fields(p2) == {"figure"}  # every figure gate (incl. geometry) -> redraw, not drop
+                        if c2 and (not p2 or only_fig):
+                            if only_fig:
+                                c2["figure"] = concept_figure(c2)
+                                c2["_concept"] = True
+                            got[i] = c2
+                        else:
+                            log["dropped"].append({"title": got[i].get("title"), "why": p2})
+                            got[i] = None
+                for c in got:
+                    if c:
+                        c["_sub"], c["_pos"] = sub, f"{sub}-{sum(1 for x in cards if x['_sub'] == sub)}"
+                        c["_notes"] = notes
+                        cards.append(c)
+                log["batches"].append({"sub": sub, "ideas": len(part), "cards": sum(1 for c in got if c)})
+                print(sub, b, len(part), "->", sum(1 for c in got if c), "| spent", round(run.spent(), 4), flush=True)
+        if not stage:
+            json.dump({"cards": cards, "log": log}, open(ck["drafts"], "w"), ensure_ascii=False, default=str)
+        if stage == "verified":
+            publish(run, cards, log, dry, lean=lean, measure=bool(measure))
+            return
+        apply_overrides(cards, log)
+        for c in cards:
+            c["ncert"] = tags[SEC[c["_sub"]]]
+        # fix 2: the VERIFY pass on every card (re-solve, arbitrate, re-verify, else drop); then the script rules once more
+        cards = V.verify_all(run, cards, log, pre, batch=6 if lean else 8, single_retry=not lean)  # 6: no truncated replies
+        if lean:  # root's quality governor: Haiku spot-checks 15 %; > 1 real error -> full Haiku check of the chapter
+            cards = V.quality_governor(run, cards, log, pre, SRC)
+            # code gate: in-chapter near duplicates (code candidates, Haiku confirms; the weaker card is dropped)
+            if APPEND:  # a new card that teaches the same idea as a live card is dropped (the live card stays)
+                live = list(db()["witcards"].find({"chapter_id": CH, "hidden": {"$ne": True}}, {"_id": 0, "title": 1, "gist": 1, "example": 1}))
+                both = live + cards
+                pairs = [(i, j) for i, j in V.dupe_candidates(both) if (i < len(live)) != (j < len(live))]
+                gone = {max(i, j) - len(live) for i, j, _ in V.dupe_judge(run, both, pairs, pre)}
+                gone |= {d - len(live) for _, d, _ in V.dupe_judge(run, both, [(i, j) for i, j in V.dupe_candidates(both) if min(i, j) >= len(live)], pre)}
+            else:
+                gone = {d for _, d, _ in V.dupe_judge(run, cards, V.dupe_candidates(cards), pre)}
+            gone |= V.dupe_sure_vs(live, cards) if APPEND else V.dupe_sure(cards)
+            log["dupes"] = [cards[i]["title"] for i in sorted(gone)]
+            cards = [c for i, c in enumerate(cards) if i not in gone]
+        V.add_check_lines(run, [c for c in cards if "example has no Check: line" in rules(c, c["_notes"])], pre)
+        keep = []
+        for c in cards:
+            p2 = [x for x in rules(c, c["_notes"]) + list(formula_errors([c]).values()) if V.failing_fields([x]) != {"figure"}]
+            (keep.append(c) if not p2 else log["dropped"].append({"title": c["title"], "why": ["after verify: "] + p2}))
+        cards = keep
+        for c in cards:
+            c["ncert"] = tags[SEC[c["_sub"]]]
+        log["retagged"] = retag(run, cards, secs, tags)  # root (iteration 90): a tag whose section text lacks the idea is re-tagged
+        json.dump({"cards": cards, "log": log}, open(ck["verified"], "w"), ensure_ascii=False, default=str)
+        print("verify:", json.dumps({k: v for k, v in log["verify"].items() if k != "items"}), "| spent", round(run.spent(), 4), flush=True)
+        publish(run, cards, log, dry, lean=lean, measure=bool(measure))
+    except CapReached as e:
+        print("STOPPED:", e, "- nothing imported")
+        json.dump(log, open(MEASURE if measure else OUT, "w"), indent=1, ensure_ascii=False, default=str)
+
+
+def photo_pass(run, cards: list, bad: list, used: set, log: dict):
+    """Template-first fallback (root): planned-photo ideas and failed figures get a Commons photo (PD / CC0 / CC BY / CC BY-SA; the
+    file title must contain the thing; the vision judge on the top 2 only), unique per card; otherwise the concept figure."""
+    want = [(c, str(c.get("_plan_fig", ""))[6:] or None) for c, _ in bad]
+    want += [(c, str(c["_plan_fig"])[6:]) for c in cards if str(c.get("_plan_fig", "")).startswith("photo:") and all(c is not b for b, _ in bad)]
+    pages = {d["figure"].get("source_url") for d in db()["witcards"].find({"figure.source_url": {"$exists": True}}, {"figure.source_url": 1})}
+    log["photos"] = []
+    for c, thing in want:
+        got = False
+        if thing:
+            ks = [w for w in re.sub(r"[^A-Za-z ]", " ", thing).lower().split() if len(w) >= 4]
+            try:
+                cands = [x for x in F.commons_multi(run, thing, c["title"]) if x["page"] not in pages and any(k[:5] in x["title"].lower() for k in ks)][:2]
+                for x in cands:
+                    run.tag = f"{PRE}-photo-vision"
+                    ok, _ = F.judge(run, f"{c['title']}: {c.get('gist')}", x["small"])
+                    raw = ok and (run.fetch(x["big"], binary=True) or run.fetch(x["fallback"], binary=True) or run.fetch(x["small"], binary=True))
+                    if raw:
+                        k, _ = F.store(CH.split("-", 3)[-1][:12], raw)
+                        if FIG_PREFIX + k not in used and k not in used:
+                            c["_fig"] = {"key": k, "kind": "free", "source": x["source"], "credit": x["author"], "licence": x["licence"],
+                                         "source_url": x["page"], "family": "photo"}
+                            c["figure"], c["_concept"], got = {"family": "photo"}, False, True
+                            used.add(FIG_PREFIX + k)
+                            pages.add(x["page"])
+                            log["photos"].append([c["title"], x["title"][:60]])
+                            break
+            except CapReached:
+                raise
+            except Exception:  # noqa: BLE001 -- Commons unreachable: the concept figure
+                pass
+        if not got and ("_fig" not in c or not c.get("_fp")):
+            c["_concept"] = True
+            if c.get("_fig", {}).get("family") not in TEXT_FAMILIES:
+                c.pop("_fig", None)
+                _store_fig(c, concept_figure(c), used, False)
+
+
+def _store_fig(c: dict, spec: dict, used: set, dry: bool) -> bool:
+    try:
+        hits = kit.collisions(kit.layout(spec))  # code gate: no label touches another label, a line, an arrow or a body
+        if hits:
+            c["_collide"] = hits[:3]
+            return False
+        webp, w, h = kit.render(spec)
+    except Exception:  # noqa: BLE001 -- an undrawable spec falls back to the concept figure
+        return False
+    key = FIG_PREFIX + "kit/" + __import__("hashlib").sha256(webp).hexdigest()[:16] + ".webp"
+    if key in used:
+        return False
+    if not dry:
+        put_blob(key, webp, "image/webp")
+    used.add(key)
+    c["figure"] = spec
+    c["_fig"] = {"key": key.removeprefix(FIG_PREFIX), "kind": "kit", "w": w, "h": h, "family": spec.get("family"),  # family: the API shows it (text-share check)
+                 "credit": "Drawn by Wit Cards from the card's figure spec", "spec": spec}  # spec kept: every gate can be re-run on the live figure
+    return True
+
+
+STOP = set("a an the of in on to and for by is are its it as at with from that this when be or into vs".split())
+
+
+def _cwords(c: dict) -> set:
+    return {w for w in re.findall(r"[a-z]+", ((c.get("title") or "") + " " + (c.get("gist") or "")).lower()) if w not in STOP and len(w) > 2}
+
+
+TITLE_STOP = STOP | set("law laws force forces motion".split())
+
+
+def near_dupes(cards: list[dict]) -> list[tuple[int, int, float]]:
+    """Code gate: pairs of cards in one chapter about the same idea - their titles share >= 2 words that are rare in the
+    chapter (in <= 3 titles) and title + gist share >= 25 % of their content words, or title + gist share >= 50 %."""
+    import collections
+    tw = [{w for w in re.findall(r"[a-z]+", (c.get("title") or "").lower()) if w not in TITLE_STOP and len(w) > 2} for c in cards]
+    df = collections.Counter(w for t in tw for w in t)
+    ws = [_cwords(c) for c in cards]
+    out = []
+    for i in range(len(cards)):
+        for j in range(i + 1, len(cards)):
+            u = ws[i] | ws[j]
+            jac = len(ws[i] & ws[j]) / len(u) if u else 0
+            rare = len({w for w in tw[i] & tw[j] if df[w] <= 3})
+            if (rare >= 2 and jac >= 0.25) or jac >= 0.5:
+                out.append((i, j, round(jac, 2)))
+    return out
+
+
+def publish(run, cards, log, dry, lean: bool = False, measure: bool = False):
+    from .texfix import clean_card, fix_fake_subscripts, leaks
+    seen, keep = set(), []
+    for c in cards:  # inline LaTeX in prose -> Unicode by code; a card that still leaks is dropped (code gate, root iteration 88)
+        had = "chapter_id" in c
+        c.setdefault("chapter_id", CH)  # so clean_card applies the chemistry formula subscripts (root iteration 91)
+        clean_card(fix_fake_subscripts(c))
+        if not had:
+            c.pop("chapter_id", None)
+        if len(c.get("trap") or "") > 180:  # batch 3/4: a repaired trap over the importer's 180 lost the card -> whole sentences that fit
+            sents = re.split(r"(?<=[.!?])\s+", c["trap"])
+            fit = ""
+            for x in sents:
+                if len((fit + " " + x).strip()) > 180:
+                    break
+                fit = (fit + " " + x).strip()
+            c["trap"] = fit or _short(c["trap"], 178)
+        if leaks(c):
+            log.setdefault("dropped", []).append({"title": c["title"], "why": leaks(c)[:2]})
+            log["latex_dropped"] = log.get("latex_dropped", 0) + 1
+    cards[:] = [c for c in cards if not leaks(c)]
+    for c in cards:  # one idea, one card: a repeated title is a repeated idea
+        t = re.sub(r"[^a-z0-9]", "", c["title"].lower())
+        (log.setdefault("dropped_publish", []).append({"title": c["title"], "why": ["duplicate idea (same title)"]}) if t in seen else keep.append(c))
+        seen.add(t)
+    cards[:] = keep
+    from .contentgate import duplicate_fields  # root (iteration 90): a trap / example / insight repeated in the chapter is a repeat
+    live = list(db()["witcards"].find({"chapter_id": CH, "hidden": {"$ne": True}}, {"_id": 0, "id": 1, **{f: 1 for f in ("trap", "insight", "shortcut", "example", "gist")}})) if APPEND else []
+    dup = {d[0] for d in duplicate_fields(live + cards) if not str(d[0]).startswith("wc-")}
+    log.setdefault("dropped_publish", []).extend({"title": c["title"], "why": ["duplicate field of another card in the chapter"]} for c in cards if c["title"] in dup)
+    cards[:] = [c for c in cards if c["title"] not in dup]
+    # figures: Kit render, unique keys app-wide (REQ-1275), concept fallback (REQ-1277)
+    used = {d["figure"]["key"] for d in db()["witcards"].find({"hidden": {"$ne": True}, **({} if APPEND else {"chapter_id": {"$ne": CH}}),
+                                                                "figure.key": {"$exists": True}}, {"figure.key": 1})}
+    used = {FIG_PREFIX + k for k in used}
+    for c in cards:
+        ok = bool(c.get("figure")) and not kit.validate(c["figure"]) and _store_fig(c, c["figure"], used, dry)
+        if not ok:
+            c["_concept"] = True
+            _store_fig(c, concept_figure(c), used, dry) or _store_fig(c, dict(concept_figure(c), steps=concept_figure(c)["steps"] + [c["title"][:60]]), used, dry)
+            if "_fig" not in c:  # batch 3 (oscillations): even the concept figure collided / duplicated -> a unique seeded variant
+                _store_fig(c, dict(concept_figure(c), seed=sum(map(ord, c["title"])) % 97, note=_short(c["title"], 46)), used, dry)
+    if dry:
+        return
+    # REQ-1276: every figure judged ALONE with its own card; a rejected one is re-specified once, else the concept figure
+    log["vision"] = []
+    url = lambda c: f"http://localhost:8001/api/witcards/fig/{c['_fig']['key']}"
+    bad = []
+    for c in cards:
+        if "_fig" not in c:  # no drawable figure at all: judged as missing (re-specified below like a rejected one)
+            bad.append((c, "needs a diagram of the card's own set-up"))
+            continue
+        run.tag = ("p61-measure" if measure else "p61-gold") + "-vision"
+        ok, why = F.judge_kit(run, c, url(c))
+        log["vision"].append({"title": c["title"], "key": c["_fig"]["key"], "pass": ok, "why": why, "round": 1})
+        c["_fp"] = bool(ok and not c.get("_concept") and c.get("_plan_fig") in kit.FAMILIES and (c.get("figure") or {}).get("family") == c.get("_plan_fig"))
+        if not ok:  # a concept (text) figure is re-specified too: every card deserves its own picture
+            bad.append((c, why if not c.get("_concept") else "needs a diagram of the card's own set-up, not text boxes; " + why))
+    tf = [c for c in cards if c.get("_plan_fig") in kit.FAMILIES]
+    log["first_pass"] = {"cards": len(cards), "template_planned": len(tf), "first_pass_ok": sum(1 for c in tf if c.get("_fp")),
+                         "rate": round(sum(1 for c in tf if c.get("_fp")) / max(1, len(tf)), 3),
+                         "photo_planned": sum(1 for c in cards if str(c.get("_plan_fig", "")).startswith("photo:")),
+                         "concept_planned": sum(1 for c in cards if c.get("_plan_fig") == "concept")}
+    if TEMPLATE_FIRST:  # root: no re-spec rounds - a failed template / photo idea tries a licensed Commons photo, else the concept figure
+        photo_pass(run, cards, bad, used, log)
+        bad = []
+    if TEXT_CAP is not None and not TEMPLATE_FIRST:  # figure-mix gate (root): text-structured figures above the chapter's cap get a real diagram
+        txt = [c for c in cards if (c.get("_concept") or (c.get("figure") or {}).get("family") in TEXT_FAMILIES) and all(c is not b[0] for b in bad)]
+        over = len(txt) + sum(1 for c, _ in bad if c.get("_concept")) - int(TEXT_CAP * len(cards))
+        want = ", ".join(FIG_FAMILIES) or "a real diagram"
+        for c in txt[:max(0, over)]:
+            bad.append((c, f"this chapter needs a picture ({want}) of the card's own set-up; text boxes only when no picture exists"))
+        log["text_cap"] = {"cap": TEXT_CAP, "text_before": len(txt), "sent_to_respec": max(0, over)}
+    for rnd in (2, 3):  # lever: at most two re-specs (with the code-drawn templates), each judged alone again
+        if not bad:
+            break
+        nxt = []
+        for k in range(0, len(bad), 10):
+            run.tag = ("p61-measure" if measure else "p61-gold") + "-respec"
+            part = bad[k:k + 10]
+            specs = respec(run, part, "\n" + PLUS + "\n" + TEMPLATES, lean=lean)
+            for j, (c, why) in enumerate(part):
+                spec = specs[j] if j < len(specs) and isinstance(specs[j], dict) else None
+                probs = kit.card_figure_problems(dict(c, figure=spec)) if spec else ["no spec"]
+                if not probs and _store_fig(c, spec, used, dry):
+                    run.tag = ("p61-measure" if measure else "p61-gold") + "-vision"
+                    ok, why2 = F.judge_kit(run, c, url(c))
+                    log["vision"].append({"title": c["title"], "key": c["_fig"]["key"], "pass": ok, "why": why2, "round": rnd})
+                    if ok:
+                        c["_concept"] = spec.get("family") in TEXT_FAMILIES
+                        continue
+                    nxt.append((c, why2))
+                else:
+                    nxt.append((c, "; ".join(probs) or why))
+        bad = nxt
+    log["figure_unresolved"] = [c["title"] for c, _ in bad]
+    for c, _ in bad:
+        c["_concept"] = True
+        _store_fig(c, concept_figure(c), used, dry)
+    log["concept_figures"] = sum(1 for c in cards if c.get("_concept"))
+    if measure:
+        log["cards_out"] = len(cards)
+        json.dump(log, open(MEASURE, "w"), indent=1, ensure_ascii=False, default=str)
+        print("measure:", len(cards), "cards | spent", round(run.spent(), 4))
+        return
+    if ID_PREFIX:
+        top = max([int(m.group(1)) for d in db()["witcards"].find({"chapter_id": CH}, {"id": 1})
+                   for m in [re.search(r"-v3-(\d+)$", d["id"])] if m] or [0]) if APPEND else 0
+        for n, c in enumerate(cards, top + 1):
+            c["_id"], c["_aliases"] = f"{ID_PREFIX}-v3-{n:03d}", []
+    else:
+        ids_and_aliases(cards, log)
+    out, specs = [], {}
+    for c in cards:  # root (iteration 91): no card publishes without a figure - the concept figure, else the card is held back
+        if not c.get("_fig") and not dry:
+            _store_fig(c, concept_figure(c), used, False)
+        if not c.get("_fig") and not dry:
+            log.setdefault("dropped_publish", []).append({"title": c["title"], "why": ["no figure could be drawn"]})
+    cards[:] = [c for c in cards if c.get("_fig") or dry]
+    for c in cards:
+        doc = {"id": c["_id"], "exams": EXAMS, "chapter_id": CH, "subtopic_id": f"{CH}-{SUBTOPIC_OF.get(c['_sub'], c['_sub'])}",
+               **{k: c.get(k) for k in ("title", "gist", "core", "formula", "example", "shortcut", "insight", "trap", "ncert")},
+               "figure": c.get("_fig"), "aliases": c.get("_aliases", [])}
+        out.append({k: v for k, v in doc.items() if v not in (None, "")})
+        specs[c["_id"]] = c.get("figure")
+    json.dump({**log, "cards": out, "specs": specs}, open(OUT, "w"), indent=1, ensure_ascii=False, default=str)
+    if dry:
+        print("dry run: not imported", len(out))
+        return
+    from ..importer import import_cards
+    # this publish replaces the whole chapter: its current cards (pilot, earlier gold runs) never block a title as a duplicate
+    res = import_cards(db(), out, replacing=set() if APPEND else {d["id"] for d in db()["witcards"].find({"chapter_id": CH}, {"id": 1})})
+    live = {c["id"] for c in out} - {f["id"] for f in res["failures"]}
+    retired = [] if APPEND else [d["id"] for d in db()["witcards"].find({"chapter_id": CH, "id": {"$nin": list(live)}}, {"id": 1})]
+    db()["witcards"].update_many({"id": {"$in": retired}}, {"$set": {"hidden": True}})  # kept, never deleted
+    db()["witcards"].update_many({"id": {"$in": list(live)}}, {"$unset": {"hidden": ""}})  # a card live again is shown again
+    log.update({"import": res, "retired": len(retired)})
+    json.dump({**log, "cards": out, "specs": specs}, open(OUT, "w"), indent=1, ensure_ascii=False, default=str)
+    print(json.dumps({"imported": res["imported"], "failures": res["failures"], "retired": len(retired), "spent": round(run.spent(), 4)}))
+
+
+def _words(t: str) -> set:
+    return {w for w in re.findall(r"[a-z]{4,}", (t or "").lower())}
+
+
+MAP = "/app/memory/product/phase61/gold_map.json"
+
+
+def ids_and_aliases(cards: list[dict], log: dict):
+    """The 10 original ids go to their closest new cards; every other live pilot id becomes an alias of its closest new card.
+    Computed once against the pilot (gold_map.json); a re-run reuses it, and a dropped duplicate's aliases move to its twin."""
+    import os
+    if os.path.exists(MAP):
+        by = json.load(open(MAP))["by_pos"]
+        taken = {v["id"] for v in by.values()}
+        # each card takes the id + aliases of the first-publish card it matches best (same subtopic, title words); greedy
+        pairs = sorted(((len(_words(c["title"]) & _words(v["title"])) + 3 * (c["title"] == v["title"]), ci, pos)
+                        for ci, c in enumerate(cards) for pos, v in by.items() if pos.split("-")[0] == c["_sub"]), reverse=True)
+        got, used_pos = set(), set()
+        for score, ci, pos in pairs:
+            if score >= 2 and ci not in got and pos not in used_pos:
+                cards[ci]["_id"], cards[ci]["_aliases"], cards[ci]["_pos"] = by[pos]["id"], list(by[pos]["aliases"]), pos
+                got.add(ci)
+                used_pos.add(pos)
+        n = 0
+        for c in cards:
+            if "_id" not in c:
+                n += 1
+                while f"{P}v3-{n:03d}" in taken:
+                    n += 1
+                taken.add(f"{P}v3-{n:03d}")
+                c["_id"], c["_pos"] = f"{P}v3-{n:03d}", None
+        live = {c["_pos"] for c in cards}
+        for pos, v in by.items():  # a card dropped on a re-run: its aliases go to the closest card of its subtopic
+            if pos not in live and v["aliases"]:
+                sub = pos.split("-")[0]
+                best = max([c for c in cards if c["_sub"] == sub] or cards, key=lambda c: len(_words(c["title"]) & _words(v["title"])))
+                best.setdefault("_aliases", []).extend(v["aliases"])
+        log["original_ids"] = {c["_id"]: c["title"] for c in cards if re.fullmatch(P + r"\d{2}", c["_id"])}
+        log["aliases"] = {c["_id"]: c["_aliases"] for c in cards if c.get("_aliases")}
+        return
+    old = list(db()["witcards"].find({"chapter_id": CH, "hidden": {"$ne": True}}, {"_id": 0, "id": 1, "title": 1, "core": 1, "subtopic_id": 1}))
+    sim = lambda o, c: len(_words(o["title"] + " " + o["core"]) & _words(c["title"] + " " + (c.get("gist") or "") + " " + c["core"])) / (
+        1 + len(_words(o["title"] + " " + o["core"]) | _words(c["title"] + " " + c["core"])) ** 0.5) + (0.6 if o["subtopic_id"].endswith(c["_sub"]) else 0)
+    originals = [o for o in old if re.fullmatch(P + r"\d{2}", o["id"])]
+    free = set(range(len(cards)))
+    for o in sorted(originals, key=lambda o: o["id"]):
+        best = max(free, key=lambda i: sim(o, cards[i]))
+        cards[best]["_id"] = o["id"]
+        free.discard(best)
+    n = 0
+    for i, c in enumerate(cards):
+        if "_id" not in c:
+            n += 1
+            c["_id"] = f"{P}v3-{n:03d}"
+    log["original_ids"] = {c["_id"]: c["title"] for c in cards if re.fullmatch(P + r"\d{2}", c["_id"])}
+    for o in old:
+        if re.fullmatch(P + r"\d{2}", o["id"]):
+            continue
+        best = max(cards, key=lambda c: sim(o, c))
+        best.setdefault("_aliases", []).append(o["id"])
+    log["aliases"] = {c["_id"]: c["_aliases"] for c in cards if c.get("_aliases")}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--lean", action="store_true")
+    ap.add_argument("--measure", default=None, help="one subtopic (e.g. s05): lean, salted, not imported")
+    a = ap.parse_args()
+    main(a.dry, a.lean, a.measure)

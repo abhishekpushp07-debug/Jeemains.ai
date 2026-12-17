@@ -1,0 +1,611 @@
+{
+"specs": {
+"Cathode ray discharge tube: high voltage and low pressure generate a stream of particles.": {
+"family": "crt",
+"E": false,
+"kind": "cathode",
+"caption": "Cathode ray discharge tube at low pressure"
+},
+"Millikan’s oil drop experiment: determined electron charge e = 1.6×10⁻¹⁹ C via charge quantization q=ne.": {
+"family": "oildrop",
+"multiples": [
+1,
+2,
+5
+],
+"caption": "Millikan oil drop experiment: quantized charge q=ne"
+},
+"Canal rays: positively charged particles (ions); mass and e/m ratio depend on the gas used.": {
+"family": "crt",
+"E": true,
+"kind": "anode",
+"caption": "Canal rays: positive ions moving toward cathode"
+},
+"Scattering observations: most alpha particles pass straight; very few deflect more than 90 degrees.": {
+"family": "graph",
+"x": {
+"label": "θ (deg)",
+"min": 10,
+"max": 170
+},
+"y": {
+"label": "N",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "1/(sin(x*pi/360)**4)",
+"label": "N ∝ cosec⁴(θ/2)"
+}
+],
+"caption": "Alpha particle scattering count vs angle"
+},
+"Maxwell’s EM theory: accelerating charges produce oscillating electric and magnetic fields perpendicular to propagation.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 90,
+"mag": 10,
+"label": "F"
+},
+{
+"deg": 0,
+"mag": 10,
+"label": "F"
+}
+],
+"caption": "Oscillating perpendicular E and B fields"
+},
+"Black body radiation: ideal body that emits and absorbs all frequencies of radiation perfectly.": {
+"family": "blackbody",
+"T": [
+3000,
+4000,
+5000
+],
+"caption": "Black body radiation: intensity vs frequency"
+},
+"Planck’s Quantum Theory: energy is exchanged in discrete units called quanta, not continuously.": {
+"family": "photons",
+"lambda_nm": 500,
+"P_W": 1,
+"caption": "Planck's Theory: energy in discrete quanta"
+},
+"Planck’s Equation: E = hν; h is Planck's constant (6.626 × 10⁻³⁴ J s).": {
+"family": "photons",
+"lambda_nm": 650,
+"P_W": 2,
+"caption": "Planck's Equation: E = hν for red light"
+},
+"Threshold frequency (ν₀): minimum frequency below which no photoelectrons are ejected, regardless of intensity.": {
+"family": "kenu",
+"phi_eV": [
+2.3
+],
+"caption": "Threshold frequency (ν₀) for photoemission"
+},
+"Einstein’s photoelectric equation: Kinetic energy K_max = hν - hν₀ (where hν₀ is work function).": {
+"family": "kenu",
+"phi_eV": [
+2.3,
+4.5
+],
+"caption": "Einstein's equation: K_max = hν - hν₀"
+},
+"Photoelectric observations: electron count depends on intensity; electron speed depends on frequency of light.": {
+"family": "kenu",
+"phi_eV": [
+2.0
+],
+"caption": "Speed depends on frequency; count on intensity"
+},
+"Bohr Postulate 1: Electrons move in specific circular orbits called stationary states with fixed energy.": {
+"family": "bohr",
+"ni": 3,
+"nf": 1,
+"caption": "Bohr model: fixed circular stationary states"
+},
+"Bohr Postulate 2: Energy transition occurs by absorbing or emitting exactly ΔE = hν.": {
+"family": "bohr",
+"ni": 3,
+"nf": 2,
+"caption": "Transition between orbits by emission ΔE = hν"
+},
+"Bohr Postulate 3: Angular momentum is quantized: mvr = nh/2π, where n is an integer.": {
+"family": "bohr",
+"ni": 4,
+"nf": 1,
+"caption": "Quantized angular momentum: mvr = nh/2π"
+},
+"Bohr Radii: r_n = n²a₀ / Z; for hydrogen n=1, a₀ = 52.9 pm.": {
+"family": "bohr",
+"ni": 2,
+"nf": 1,
+"caption": "Bohr radii r_n = n²a₀ for hydrogen"
+},
+"Energy levels: E_n = -R_H (Z² / n²); negative sign indicates a bound electron state.": {
+"family": "hlevels",
+"transitions": [
+[
+2,
+1
+]
+],
+"caption": "Energy levels: E_n = -R_H (Z²/n²)"
+},
+"Hydrogen-like ions: Bohr model applies to He⁺, Li²⁺, Be³⁺ (single-electron systems).": {
+"family": "bohr",
+"ni": 2,
+"nf": 1,
+"caption": "Bohr model for hydrogen-like ions (He⁺, Li²⁺)"
+},
+"de Broglie relation: matter has dual nature; wavelength λ = h/mv = h/p.": {
+"family": "debroglie",
+"n": 4,
+"caption": "de Broglie matter wave in Bohr orbit (n=4)"
+},
+"Physical significance of ψ²: probability density of finding an electron at a specific point.": {
+"family": "radial",
+"orbitals": [
+"1s"
+],
+"caption": "Physical significance of ψ²: probability density"
+},
+"Principal Quantum Number (n): defines shell, size, and major energy level (1, 2, 3...).": {
+"family": "quantum",
+"n": 3,
+"l": 0,
+"ml": 0,
+"ms": "+",
+"caption": "Principal Quantum Number (n) defines shell size"
+},
+"Azimuthal Quantum Number (l): defines subshell shape (0 to n-1: s, p, d, f).": {
+"family": "quantum",
+"n": 2,
+"l": 1,
+"ml": 0,
+"ms": "+",
+"caption": "Azimuthal Quantum Number (l) defines subshell"
+},
+"Spin Quantum Number (mₛ): defines intrinsic spin orientation (+½ or -½).": {
+"family": "quantum",
+"n": 1,
+"l": 0,
+"ml": 0,
+"ms": "-",
+"caption": "Spin Quantum Number (m_s) defines electron spin"
+},
+"Shell capacity: a shell with principal quantum number n contains n² orbitals.": {
+"family": "boxes",
+"Z": 4,
+"caption": "Shell capacity: n=2 contains n²=4 orbitals"
+},
+"Electron capacity: a shell with principal quantum number n can hold 2n² electrons.": {
+"family": "boxes",
+"Z": 10,
+"caption": "Electron capacity: n=2 shell holds 2n²=8 electrons"
+},
+"s-orbital shape: spherically symmetrical; probability depends only on distance from nucleus.": {
+"family": "orbital",
+"orbital": "s",
+"n": 1,
+"caption": "Spherically symmetrical s-orbital shape"
+},
+"p-orbital shape: dumbbell-shaped with two lobes separated by a nodal plane.": {
+"family": "orbital",
+"orbital": "p_x",
+"n": 2,
+"caption": "Dumbbell-shaped p-orbital with nodal plane"
+},
+"d-orbital shape: five orientations; four are double-dumbbells, d_z² has a unique doughnut shape.": {
+"family": "orbital",
+"orbital": "d_z2",
+"n": 3,
+"caption": "d-orbital shape: d_z² unique doughnut shape"
+},
+"Angular Nodes: planes or cones where probability is zero; equal to l.": {
+"family": "orbital",
+"orbital": "d_xy",
+"n": 3,
+"caption": "Angular nodes in d-orbitals equal to l"
+},
+"Total Nodes: sum of radial and angular nodes equals n - 1.": {
+"family": "radial",
+"orbitals": [
+"3p"
+],
+"caption": "Total nodes (n-1) for a 3p orbital"
+},
+"Radial probability distribution: 4πr²ψ² gives probability of finding electron in a shell at radius r.": {
+"family": "radial",
+"orbitals": [
+"1s",
+"2s",
+"3s"
+],
+"caption": "Radial probability distribution: 4πr²ψ²"
+},
+"Boundary surface diagrams: regions enclosing a constant (usually 90%) probability of finding the electron.": {
+"family": "orbital",
+"orbital": "p_y",
+"n": 2,
+"caption": "90% probability boundary surface diagram"
+},
+"Orbital energy (Hydrogen): depends only on n; 2s and 2p are degenerate.": {
+"family": "hlevels",
+"transitions": [
+[
+2,
+1
+]
+],
+"caption": "Degeneracy in hydrogen: energy depends only on n"
+},
+"Orbital energy (Multi-electron): depends on both n and l due to electron-electron repulsions.": {
+"family": "aufbau",
+"Z": 11,
+"caption": "Multi-electron energy depends on n and l"
+},
+"Penetration: s-orbitals are closer to nucleus and shield better than p, d, or f.": {
+"family": "radial",
+"orbitals": [
+"3s",
+"3p",
+"3d"
+],
+"caption": "Penetration and shielding: s > p > d > f"
+},
+"Aufbau Principle: electrons fill orbitals in order of increasing energy (lowest first).": {
+"family": "aufbau",
+"Z": 20,
+"caption": "Aufbau Principle: filling by increasing energy"
+},
+"(n + l) Rule: orbital with lower n+l fills first; if same, lower n fills first.": {
+"family": "aufbau",
+"Z": 19,
+"caption": "The (n + l) rule for orbital filling order"
+},
+"Pauli Exclusion Principle: no two electrons in an atom have all four quantum numbers identical.": {
+"family": "boxes",
+"Z": 2,
+"caption": "Pauli Exclusion Principle: unique quantum numbers"
+},
+"Orbital limit: an orbital can hold maximum two electrons with opposite (antiparallel) spins.": {
+"family": "boxes",
+"Z": 2,
+"caption": "Maximum two electrons per orbital (opposite spins)"
+},
+"Hund’s Rule: for degenerate orbitals, electrons fill singly with parallel spins before pairing.": {
+"family": "boxes",
+"Z": 7,
+"caption": "Hund's Rule: single filling with parallel spins"
+},
+"Stability of Half-filled shells: d⁵ and f⁷ configurations are exceptionally stable due to symmetry.": {
+"family": "aufbau",
+"Z": 25,
+"caption": "Symmetry and stability of half-filled d⁵ shell"
+},
+"Stability of Full-filled shells: d¹⁰ and f¹⁴ configurations provide maximum exchange energy stability.": {
+"family": "aufbau",
+"Z": 30,
+"caption": "Maximum exchange energy of full-filled d¹⁰ shell"
+},
+"Chromium exception: [Ar] 3d⁵ 4s¹ instead of 3d⁴ 4s² to maximize stability.": {
+"family": "aufbau",
+"Z": 24,
+"caption": "Chromium exception: [Ar] 3d⁵ 4s¹ configuration"
+},
+"Copper exception: [Ar] 3d¹⁰ 4s¹ instead of 3d⁹ 4s² for full d-subshell stability.": {
+"family": "aufbau",
+"Z": 29,
+"caption": "Copper exception: [Ar] 3d¹⁰ 4s¹ configuration"
+},
+"Electronic configuration notation: represents shell, subshell, and electron count as nlˣ.": {
+"family": "aufbau",
+"Z": 6,
+"caption": "Electronic configuration notation (nlˣ)"
+},
+"Noble gas core: condensed notation using previous noble gas (e.g., [Ne] 3s¹).": {
+"family": "aufbau",
+"Z": 11,
+"caption": "Noble gas core notation: [Ne] 3s¹ for sodium"
+},
+"Ion configuration: electrons are removed first from the shell with the highest n.": {
+"family": "aufbau",
+"Z": 26,
+"caption": "Ionization: electrons removed from highest n shell"
+},
+"Paramagnetism: presence of one or more unpaired electrons causing attraction by magnetic fields.": {
+"family": "boxes",
+"Z": 8,
+"caption": "Paramagnetism: unpaired electrons in oxygen"
+},
+"Diamagnetism: all electrons are paired; substance is weakly repelled by magnetic fields.": {
+"family": "boxes",
+"Z": 10,
+"caption": "Diamagnetism: all electrons paired in neon"
+},
+"Degeneracy: existence of multiple orbitals with the same energy level (e.g., three 2p orbitals).": {
+"family": "boxes",
+"Z": 5,
+"caption": "Degeneracy: orbitals with identical energy levels"
+},
+"Cathode ray properties: travel in straight lines; hit phosphorescent screen (ZnS) to produce glow.": {
+"family": "crt",
+"E": false,
+"kind": "cathode",
+"caption": "Cathode rays traveling in straight lines"
+},
+"Thomson’s e/m ratio experiment: balancing perpendicular electric and magnetic fields to find 1.758820×10¹¹ C/kg.": {
+"family": "crt",
+"E": true,
+"kind": "cathode",
+"caption": "Cathode ray deflection in electric field"
+},
+"Failure of classical model: Rutherford’s model cannot explain the observed discrete line spectra of atoms.": {
+"family": "hlevels",
+"transitions": [
+[
+3,
+2
+],
+[
+4,
+2
+]
+],
+"caption": "Discrete transitions in the hydrogen spectrum"
+},
+"Electromagnetic spectrum: range from radio waves (low ν) to gamma rays (high ν).": {
+"family": "spectrum",
+"caption": "Range of the electromagnetic spectrum"
+},
+"Visible region: small portion of spectrum (~400nm to 750nm) detectable by human eye.": {
+"family": "spectrum",
+"highlight": "visible",
+"caption": "The visible region (400nm to 750nm)"
+},
+"Dual nature of EM radiation: exhibits wave-like properties (interference) and particle-like properties (photoelectric).": {
+"family": "photons",
+"lambda_nm": 500,
+"P_W": 1,
+"caption": "Light as a stream of discrete photons"
+},
+"Rydberg formula: calculates wavenumber of hydrogen lines using RH = 109,677 cm⁻¹.": {
+"family": "hlevels",
+"transitions": [
+[
+2,
+1
+],
+[
+3,
+1
+]
+],
+"caption": "Transitions calculated by the Rydberg formula"
+},
+"Hydrogen series: Lyman (UV), Balmer (Visible), Paschen, Brackett, Pfund (Infrared).": {
+"family": "hlevels",
+"transitions": [
+[
+2,
+1
+],
+[
+3,
+2
+],
+[
+4,
+3
+]
+],
+"caption": "Lyman, Balmer, and Paschen series transitions"
+},
+"Ionization energy: energy required to move electron from n=1 to n=∞ (E=0).": {
+"family": "hlevels",
+"transitions": [
+[
+99,
+1
+]
+],
+"caption": "Energy for ionization (n=1 to n=infinity)"
+},
+"Velocities in Bohr orbits: speed decreases as principal quantum number n increases.": {
+"family": "bohr",
+"ni": 3,
+"nf": 2,
+"caption": "Bohr orbits with radii proportional to n²"
+},
+"Matter waves: λ is detectable for subatomic particles but negligible for macroscopic objects.": {
+"family": "debroglie",
+"n": 4,
+"caption": "Bohr orbit as a circular standing wave"
+},
+"Heisenberg Uncertainty Principle: impossible to measure exact position and momentum simultaneously.": {
+"family": "wavepacket",
+"m_kg": 9.11e-31,
+"dx_m": 1e-10,
+"caption": "Uncertainty in position and momentum"
+},
+"Mathematical Uncertainty: Δx · Δp ≥ h/4π; implies high precision in one forces blur in other.": {
+"family": "wavepacket",
+"m_kg": 9.11e-31,
+"dx_m": 5e-11,
+"caption": "Inverse relation of Delta x and Delta p"
+},
+"Wave function (ψ): mathematical amplitude of electron wave; value depends on spatial coordinates.": {
+"family": "radial",
+"orbitals": [
+"1s"
+],
+"caption": "Wave function amplitude (psi) for 1s orbital"
+},
+"Atomic orbital: one-electron wave function representing a localized region of electron probability.": {
+"family": "orbital",
+"orbital": "p_z",
+"n": 2,
+"caption": "Spatial distribution of a 2pz atomic orbital"
+},
+"Radial Nodes: spherical surfaces where ψ² is zero; calculated as n - l - 1.": {
+"family": "radial",
+"orbitals": [
+"3s"
+],
+"caption": "Two radial nodes in a 3s orbital probability plot"
+},
+"Parallel spin stability: minimizes inter-electronic repulsion and maximizes exchange energy.": {
+"family": "boxes",
+"Z": 7,
+"caption": "Hund's rule: parallel spins in Nitrogen (Z=7)"
+},
+"Exchange energy: stabilization from electrons of same spin swapping positions in degenerate orbitals.": {
+"family": "boxes",
+"Z": 24,
+"caption": "Exchange energy stability in Chromium (Z=24)"
+},
+"Frequency (ν) and wavelength (λ) relation: speed of light c equals product νλ.": {
+"family": "spectrum",
+"highlight": "visible"
+},
+"Significance: rules out the existence of definite trajectories or orbits for electrons.": {
+"family": "wavepacket",
+"m_kg": 9.11e-31,
+"dx_m": 5e-11
+},
+"Quantum mechanics: treats microscopic objects as having both wave-like and particle-like properties.": {
+"family": "debroglie",
+"n": 4
+},
+"Magnetic Quantum Number (mₗ): defines orbital orientation in space (-l to +l).": {
+"family": "orbital",
+"orbital": "p_x",
+"n": 2
+},
+"Magnetic Moment (μ): calculated as √[n(n+2)] Bohr Magnetons, where n is unpaired electrons.": {
+"family": "boxes",
+"Z": 26
+}
+},
+"report": {
+"template_planned": 67,
+"spec_written": 67,
+"code_ok": 65,
+"judged_ok": 72,
+"ideas": 92,
+"template_coverage_after": 0.783,
+"second_pass_added": 23
+},
+"why": {
+"Electromagnetic radiation characteristics: all components travel at speed c = 3.00 × 10⁸ m/s.": "Reuses exact same spectrum chart, fails unique speed c concept.",
+"Frequency (ν) and wavelength (λ) relation: speed of light c equals product νλ.": "Reuses exact same spectrum chart, fails wave relation concept.",
+"Electromagnetic spectrum: range from radio waves (low ν) to gamma rays (high ν).": "Reuses exact same spectrum chart redundantly.",
+"Visible region: small portion of spectrum (~400nm to 750nm) detectable by human eye.": "Reuses exact same spectrum chart, fails visible region closeup concept.",
+"Hydrogen series: Lyman (UV), Balmer (Visible), Paschen, Brackett, Pfund (Infrared).": "All transition labels say 'Balmer (visible)', incorrect for multiple series.",
+"Velocities in Bohr orbits: speed decreases as principal quantum number n increases.": "Velocity decreases as n increases, but energy emission values are incorrect.",
+"Heisenberg Uncertainty Principle: impossible to measure exact position and momentum simultaneously.": "Duplicated diagram from #30; should show Heisenberg conceptual setup.",
+"Mathematical Uncertainty: Δx · Δp ≥ h/4π; implies high precision in one forces blur in other.": "Duplicated diagram from #29; should specifically focus on math relation.",
+"Observation effect: photons used to locate an electron change its momentum via collision.": "Duplicated diagram from #29; should show photon-electron collision process.",
+"Atomic orbital: one-electron wave function representing a localized region of electron probability.": "Shows pz orbital labeled n=2, l=1 instead of general atomic orbital concept.",
+"Magnetic Quantum Number (mₗ): defines orbital orientation in space (-l to +l).": "Shows n=2 orbital box diagram instead of magnetic quantum number space orientation.",
+"Radial Nodes: spherical surfaces where ψ² is zero; calculated as n - l - 1.": "Incorrect radial node count for 3s orbital (n-l-1 = 2).",
+"Magnetic Moment (μ): calculated as √[n(n+2)] Bohr Magnetons, where n is unpaired electrons.": "Fe electron configuration has 4 unpaired electrons, but magnetic moment formula omitted."
+},
+"figplan": {
+"Faraday’s electrolysis experiment: chemical reactions at electrodes suggest the particulate nature of electricity.": "concept",
+"Cathode ray discharge tube: high voltage and low pressure generate a stream of particles.": "crt",
+"Cathode ray properties: travel in straight lines; hit phosphorescent screen (ZnS) to produce glow.": "crt",
+"Thomson’s e/m ratio experiment: balancing perpendicular electric and magnetic fields to find 1.758820×10¹¹ C/kg.": "crt",
+"Millikan’s oil drop experiment: determined electron charge e = 1.6×10⁻¹⁹ C via charge quantization q=ne.": "oildrop",
+"Canal rays: positively charged particles (ions); mass and e/m ratio depend on the gas used.": "crt",
+"Chadwick’s discovery: neutrons are neutral particles with mass nearly equal to that of a proton.": "concept",
+"Thomson model (Plum Pudding): positive charge is uniformly distributed sphere with embedded electrons.": "concept",
+"Rutherford’s scattering experiment: high energy alpha particles directed at a thin (100nm) gold foil.": "photo:gold foil experiment",
+"Scattering observations: most alpha particles pass straight; very few deflect more than 90 degrees.": "graph",
+"Rutherford conclusion: most of the atom is empty space with a dense, positive nucleus.": "concept",
+"Size comparison: atomic radius is ~10⁻¹⁰m; nuclear radius is ~10⁻¹⁵m (stadium vs cricket ball).": "concept",
+"Atomic number (Z) is proton count; Mass number (A) is protons plus neutrons sum.": "concept",
+"Isotopes: same Z but different A; Isobars: same A but different Z.": "concept",
+"Rutherford instability: Maxwell’s theory predicts orbiting electrons must radiate energy and spiral into nucleus.": "concept",
+"Failure of classical model: Rutherford’s model cannot explain the observed discrete line spectra of atoms.": "hlevels",
+"Maxwell’s EM theory: accelerating charges produce oscillating electric and magnetic fields perpendicular to propagation.": "vectors",
+"Electromagnetic radiation characteristics: all components travel at speed c = 3.00 × 10⁸ m/s.": "concept",
+"Frequency (ν) and wavelength (λ) relation: speed of light c equals product νλ.": "spectrum",
+"Wavenumber (ῡ): number of wavelengths per unit length; SI unit m⁻¹, commonly cm⁻¹.": "concept",
+"Electromagnetic spectrum: range from radio waves (low ν) to gamma rays (high ν).": "spectrum",
+"Visible region: small portion of spectrum (~400nm to 750nm) detectable by human eye.": "spectrum",
+"Black body radiation: ideal body that emits and absorbs all frequencies of radiation perfectly.": "blackbody",
+"Planck’s Quantum Theory: energy is exchanged in discrete units called quanta, not continuously.": "photons",
+"Planck’s Equation: E = hν; h is Planck's constant (6.626 × 10⁻³⁴ J s).": "photons",
+"Photoelectric effect: electrons ejected from metal surface when light of sufficient frequency strikes it.": "concept",
+"Threshold frequency (ν₀): minimum frequency below which no photoelectrons are ejected, regardless of intensity.": "kenu",
+"Einstein’s photoelectric equation: Kinetic energy K_max = hν - hν₀ (where hν₀ is work function).": "kenu",
+"Photoelectric observations: electron count depends on intensity; electron speed depends on frequency of light.": "kenu",
+"Dual nature of EM radiation: exhibits wave-like properties (interference) and particle-like properties (photoelectric).": "photons",
+"Continuous spectrum: white light passed through prism shows all colors merging without gaps.": "photo:continuous spectrum",
+"Emission spectrum: light from excited atoms shows discrete bright lines on dark background.": "photo:emission spectrum",
+"Absorption spectrum: dark lines in a continuous spectrum where specific wavelengths were absorbed by gas.": "photo:absorption spectrum",
+"Rydberg formula: calculates wavenumber of hydrogen lines using RH = 109,677 cm⁻¹.": "hlevels",
+"Hydrogen series: Lyman (UV), Balmer (Visible), Paschen, Brackett, Pfund (Infrared).": "hlevels",
+"Bohr Postulate 1: Electrons move in specific circular orbits called stationary states with fixed energy.": "bohr",
+"Bohr Postulate 2: Energy transition occurs by absorbing or emitting exactly ΔE = hν.": "bohr",
+"Bohr Postulate 3: Angular momentum is quantized: mvr = nh/2π, where n is an integer.": "bohr",
+"Bohr Radii: r_n = n²a₀ / Z; for hydrogen n=1, a₀ = 52.9 pm.": "bohr",
+"Energy levels: E_n = -R_H (Z² / n²); negative sign indicates a bound electron state.": "hlevels",
+"Ionization energy: energy required to move electron from n=1 to n=∞ (E=0).": "hlevels",
+"Hydrogen-like ions: Bohr model applies to He⁺, Li²⁺, Be³⁺ (single-electron systems).": "bohr",
+"Velocities in Bohr orbits: speed decreases as principal quantum number n increases.": "bohr",
+"de Broglie relation: matter has dual nature; wavelength λ = h/mv = h/p.": "debroglie",
+"Matter waves: λ is detectable for subatomic particles but negligible for macroscopic objects.": "debroglie",
+"Experimental proof: electron beams undergo diffraction, confirming their wave-like character.": "photo:electron diffraction",
+"Heisenberg Uncertainty Principle: impossible to measure exact position and momentum simultaneously.": "wavepacket",
+"Mathematical Uncertainty: Δx · Δp ≥ h/4π; implies high precision in one forces blur in other.": "wavepacket",
+"Observation effect: photons used to locate an electron change its momentum via collision.": "concept",
+"Significance: rules out the existence of definite trajectories or orbits for electrons.": "wavepacket",
+"Quantum mechanics: treats microscopic objects as having both wave-like and particle-like properties.": "debroglie",
+"Schrödinger Equation: Ĥψ = Eψ; Ĥ is the Hamiltonian operator representing total energy.": "concept",
+"Wave function (ψ): mathematical amplitude of electron wave; value depends on spatial coordinates.": "radial",
+"Physical significance of ψ²: probability density of finding an electron at a specific point.": "radial",
+"Atomic orbital: one-electron wave function representing a localized region of electron probability.": "orbital",
+"Principal Quantum Number (n): defines shell, size, and major energy level (1, 2, 3...).": "quantum",
+"Azimuthal Quantum Number (l): defines subshell shape (0 to n-1: s, p, d, f).": "quantum",
+"Magnetic Quantum Number (mₗ): defines orbital orientation in space (-l to +l).": "orbital",
+"Spin Quantum Number (mₛ): defines intrinsic spin orientation (+½ or -½).": "quantum",
+"Shell capacity: a shell with principal quantum number n contains n² orbitals.": "boxes",
+"Electron capacity: a shell with principal quantum number n can hold 2n² electrons.": "boxes",
+"s-orbital shape: spherically symmetrical; probability depends only on distance from nucleus.": "orbital",
+"p-orbital shape: dumbbell-shaped with two lobes separated by a nodal plane.": "orbital",
+"d-orbital shape: five orientations; four are double-dumbbells, d_z² has a unique doughnut shape.": "orbital",
+"Radial Nodes: spherical surfaces where ψ² is zero; calculated as n - l - 1.": "radial",
+"Angular Nodes: planes or cones where probability is zero; equal to l.": "orbital",
+"Total Nodes: sum of radial and angular nodes equals n - 1.": "radial",
+"Radial probability distribution: 4πr²ψ² gives probability of finding electron in a shell at radius r.": "radial",
+"Boundary surface diagrams: regions enclosing a constant (usually 90%) probability of finding the electron.": "orbital",
+"Orbital energy (Hydrogen): depends only on n; 2s and 2p are degenerate.": "hlevels",
+"Orbital energy (Multi-electron): depends on both n and l due to electron-electron repulsions.": "aufbau",
+"Shielding effect: inner electrons reduce the net nuclear attraction felt by outer electrons.": "concept",
+"Effective Nuclear Charge (Z_eff): the actual positive charge felt by an electron after shielding.": "concept",
+"Penetration: s-orbitals are closer to nucleus and shield better than p, d, or f.": "radial",
+"Aufbau Principle: electrons fill orbitals in order of increasing energy (lowest first).": "aufbau",
+"(n + l) Rule: orbital with lower n+l fills first; if same, lower n fills first.": "aufbau",
+"Pauli Exclusion Principle: no two electrons in an atom have all four quantum numbers identical.": "boxes",
+"Orbital limit: an orbital can hold maximum two electrons with opposite (antiparallel) spins.": "boxes",
+"Hund’s Rule: for degenerate orbitals, electrons fill singly with parallel spins before pairing.": "boxes",
+"Parallel spin stability: minimizes inter-electronic repulsion and maximizes exchange energy.": "boxes",
+"Exchange energy: stabilization from electrons of same spin swapping positions in degenerate orbitals.": "boxes",
+"Stability of Half-filled shells: d⁵ and f⁷ configurations are exceptionally stable due to symmetry.": "aufbau",
+"Stability of Full-filled shells: d¹⁰ and f¹⁴ configurations provide maximum exchange energy stability.": "aufbau",
+"Chromium exception: [Ar] 3d⁵ 4s¹ instead of 3d⁴ 4s² to maximize stability.": "aufbau",
+"Copper exception: [Ar] 3d¹⁰ 4s¹ instead of 3d⁹ 4s² for full d-subshell stability.": "aufbau",
+"Electronic configuration notation: represents shell, subshell, and electron count as nlˣ.": "aufbau",
+"Noble gas core: condensed notation using previous noble gas (e.g., [Ne] 3s¹).": "aufbau",
+"Ion configuration: electrons are removed first from the shell with the highest n.": "aufbau",
+"Paramagnetism: presence of one or more unpaired electrons causing attraction by magnetic fields.": "boxes",
+"Diamagnetism: all electrons are paired; substance is weakly repelled by magnetic fields.": "boxes",
+"Magnetic Moment (μ): calculated as √[n(n+2)] Bohr Magnetons, where n is unpaired electrons.": "boxes",
+"Degeneracy: existence of multiple orbitals with the same energy level (e.g., three 2p orbitals).": "boxes"
+}
+}

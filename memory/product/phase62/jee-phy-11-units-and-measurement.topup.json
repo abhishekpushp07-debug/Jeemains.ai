@@ -1,0 +1,335 @@
+{
+ "plan": {
+  "s04": [
+   "Dimensional Formula: Expression showing how base quantities represent the dimensions of a physical quantity.",
+   "Dimensional Equation: The equality formed by matching a physical quantity with its dimensional formula.",
+   "Representing volume as [M⁰ L³ T⁰] explicitly denotes independence from mass and time dimensions.",
+   "Deriving dimensional formulae by substituting relations between quantities until only base dimensions remain.",
+   "Dimensional Formula of Force: Equating [F] to [M L T⁻²] derived from mass times acceleration.",
+   "Dimensional Formula of Mass Density: Representing mass per unit volume as [M L⁻³ T⁰]."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s04",
+   "ideas": 6,
+   "cards": 5
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Dimensional Formula of Force [F] = [M L T⁻²]",
+   "why": [
+    "missing gist"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "free-body figure: body cube has no force drawn",
+  "missing gist"
+ ],
+ "verify": {
+  "checked": 5,
+  "agreed": 4,
+  "disputed": 1,
+  "card_wrong": 0,
+  "verifier_wrong": 1,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Dimensional Formula of Mass Density",
+    "issues": [
+     "physics: dimensions are qualitative; the dimensional formula M L⁻³ cannot be equated to a numeric value like 4.",
+     "other: the figure 'meniscus' refers to liquid surfaces, which is inconsistent with the solid 'block' example."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Dimensional formula and example are correct; examiner's issues misread the card.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [],
+ "vision": [
+  {
+   "title": "The Dimensional Formula",
+   "key": "kit/e808b68e0c5f704a.webp",
+   "pass": true,
+   "why": "Accurately represents the dimensional formula of speed with base dimensions and exponents.",
+   "round": 1
+  },
+  {
+   "title": "The Dimensional Equation",
+   "key": "kit/1c75e9c42df49c2a.webp",
+   "pass": true,
+   "why": "Clear, correct layout illustrating dimensional equations for physical quantities.",
+   "round": 1
+  },
+  {
+   "title": "Explicit Representation: Volume as [M⁰ L³ T⁰]",
+   "key": "kit/d908a2bd59405a48.webp",
+   "pass": false,
+   "why": "The text boxes contain truncated sentences and incomplete thoughts.",
+   "round": 1
+  },
+  {
+   "title": "Deriving Formulae via Substitution",
+   "key": "kit/18f8994145ff5068.webp",
+   "pass": true,
+   "why": "Clear, correct step-by-step flowchart for deriving dimensions via substitution.",
+   "round": 1
+  },
+  {
+   "title": "Dimensional Formula of Mass Density",
+   "key": "kit/a6d58f57cde52963.webp",
+   "pass": false,
+   "why": "The diagram illustrates meniscus reading instead of the dimensional formula for mass density.",
+   "round": 1
+  },
+  {
+   "title": "Explicit Representation: Volume as [M⁰ L³ T⁰]",
+   "key": "kit/b6e10a7cb3b1aee1.webp",
+   "pass": true,
+   "why": "Clearly shows explicit dimensional representation [M^0 L^3 T^0] for volume with zero exponents.",
+   "round": 2
+  },
+  {
+   "title": "Dimensional Formula of Mass Density",
+   "key": "kit/f4599342842026c4.webp",
+   "pass": true,
+   "why": "Clearly illustrates density dimensional formula [M L^-3 T^0] with M, L, T components.",
+   "round": 2
+  },
+  {
+   "title": "The Dimensional Equation",
+   "key": "kit/64d6eac33245a01f.webp",
+   "pass": true,
+   "why": "Clearly shows dimensional equation components and powers for Force.",
+   "round": 2
+  },
+  {
+   "title": "Deriving Formulae via Substitution",
+   "key": "kit/1befa8ab6e010b84.webp",
+   "pass": false,
+   "why": "Card is about step-by-step substitution for dimensional formulae, but diagram shows Pressure formula and powers.",
+   "round": 2
+  }
+ ],
+ "text_cap": {
+  "cap": 0.25,
+  "text_before": 2,
+  "sent_to_respec": 2
+ },
+ "figure_unresolved": [
+  "Deriving Formulae via Substitution"
+ ],
+ "concept_figures": 1,
+ "import": {
+  "checked": 5,
+  "imported": 5,
+  "added": 5,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-uam-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s04",
+   "title": "The Dimensional Formula",
+   "gist": "An expression revealing which base quantities and what powers represent a specific physical quantity.",
+   "core": "A dimensional formula acts as a structural blueprint for a physical quantity, showing its dependence on fundamental base dimensions like mass [M], length [L], and time [T]. By enclosing base symbols in square brackets with appropriate exponents, we define how that quantity is constructed from the seven SI base units. For instance, speed is distance over time, so its formula is [L T⁻¹]. Even if a base quantity is absent, we often write it with a zero exponent, like [M⁰], to maintain a standard format. This formula describes the nature of the quantity, not its magnitude. It remains valid as long as the physical definition of the quantity does not change.",
+   "example": "For work, which is Force × Displacement: Force has dimensions [M L T⁻²] and Displacement has [L]. Multiplying them gives [M L¹⁺¹ T⁻²] = [M L² T⁻²]. \nCheck: Unit is kg m² s⁻², which is the Joule.",
+   "shortcut": "Write any basic formula for the quantity, replace each term with its M, L, T dimension, and simplify using laws of exponents.",
+   "insight": "Dimensional formulae are like the 'chemical formula' of physics, showing the 'atoms' (base units) that make up a 'molecule' (derived quantity).",
+   "trap": "Confusing the dimensional formula with the unit. Formulae use [M, L, T], not [kg, m, s].",
+   "ncert": "NCERT Physics XI, 1.5 Dimensional Formulae and Dimensional Equations",
+   "figure": {
+    "key": "kit/e808b68e0c5f704a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s04",
+   "title": "The Dimensional Equation",
+   "gist": "An equation created by setting a physical quantity equal to its dimensional formula.",
+   "core": "A dimensional equation is a formal statement of equality that links a physical quantity (represented by its symbol in square brackets) to its composition in terms of base dimensions. It is the mathematical tool used to check the consistency of physical laws. For example, writing [v] = [L T⁻¹] is a dimensional equation for velocity. These equations are essential in dimensional analysis to verify if an equation is 'dimensionally homogeneous.' If the left-hand side and right-hand side of a physics equation do not have identical dimensional equations, the physics equation is definitely wrong. It applies universally to all derived physical quantities in classical and modern physics.",
+   "formula": "[Q] = [M^a L^b T^c ...]",
+   "example": "For Pressure P = Force / Area. [F] = [M L T⁻²] and [A] = [L²]. \nSo, the dimensional equation is [P] = [M L T⁻²] [L⁻²] = [M L⁻¹ T⁻²].\nCheck: SI unit is N/m² = (kg m/s²)/m² = kg m⁻¹ s⁻².",
+   "shortcut": "Think of the square brackets [ ] as an operator that asks 'What are the dimensions of this thing?'",
+   "insight": "Just as you cannot add apples to oranges, a dimensional equation ensures that both sides of an equality represent the same physical 'kind'.",
+   "trap": "Forgetting the square brackets around the quantity symbol on the left side of the equation.",
+   "ncert": "NCERT Physics XI, 1.5 Dimensional Formulae and Dimensional Equations",
+   "figure": {
+    "key": "kit/64d6eac33245a01f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s04",
+   "title": "Explicit Representation: Volume as [M⁰ L³ T⁰]",
+   "gist": "Using zero exponents in dimensional formulae explicitly shows a quantity's independence from specific base dimensions.",
+   "core": "In dimensional analysis, we often represent volume as [M⁰ L³ T⁰] rather than just [L³]. This notation explicitly states that volume does not depend on mass or time. The zero power indicates that any change in mass or time scales will not affect the measurement of volume, provided the length scale remains constant. In the JEE, this rigorous format helps avoid errors during complex algebraic manipulations where multiple quantities are multiplied or divided. It ensures that every base dimension (M, L, T) is accounted for in the expression. This practice is standard when comparing quantities or performing dimensional derivation. This explicit notation is used until the final simplification of a problem.",
+   "example": "Calculate the dimensions of (Volume × Density). \nVolume = [M⁰ L³ T⁰], Density = [M¹ L⁻³ T⁰]. \nProduct = [M⁰⁺¹ L³⁻³ T⁰⁺⁰] = [M¹ L⁰ T⁰]. \nCheck: Volume (m³) × Density (kg/m³) = Mass (kg).",
+   "shortcut": "Anything raised to the power of 0 is 1; it's a placeholder to keep the M-L-T sequence intact.",
+   "insight": "It's like writing a check for 'Zero Dollars' in the cents column—it confirms you haven't forgotten that dimension exists.",
+   "trap": "Thinking [M⁰] means the quantity is zero or has zero mass. It means mass is absent from the quantity's dimensions, so it is independent of mass.",
+   "ncert": "NCERT Physics XI, 1.5 Dimensional Formulae and Dimensional Equations",
+   "figure": {
+    "key": "kit/b6e10a7cb3b1aee1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-063",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s04",
+   "title": "Deriving Formulae via Substitution",
+   "gist": "Finding complex dimensions by breaking them down into simpler relations until only base dimensions remain.",
+   "core": "To find the dimensional formula of any derived quantity, you start with its defining physical relation. You then substitute the dimensional formulae of the constituent quantities step-by-step. For instance, to find the dimensions of Power, you use Power = Work / Time. If you don't know Work, you break it into Force × Displacement. If you don't know Force, you use Mass × Acceleration. This reduction continues until you reach base quantities like [M], [L], and [T]. This method is the primary way to handle unfamiliar constants in exams. It assumes the physical relationship is known and the units are consistent. The process fails if the relationship involves non-algebraic functions like sin(x) or log(x).",
+   "formula": "[Q] = [f(q_1, q_2, ...)]",
+   "example": "Find dimensions of Kinetic Energy (K = ½mv²). \n[m] = [M], [v] = [L T⁻¹]. \nSo [K] = [M] [L T⁻¹]² = [M L² T⁻²]. \nNote: Constants like ½ are dimensionless [M⁰ L⁰ T⁰]. \nCheck: Energy and Work have the same dimensions.",
+   "shortcut": "Always reduce derived quantities to Force [M L T⁻²] or Energy [M L² T⁻²] as they are common building blocks.",
+   "insight": "Dimensional derivation is like tracing a family tree back to its original ancestors (the base units).",
+   "trap": "Including numerical constants (like π or 1/2) in the dimensional formula. Constants have no dimensions.",
+   "ncert": "NCERT Physics XI, 1.5 Dimensional Formulae and Dimensional Equations",
+   "figure": {
+    "key": "kit/376e08bd192ee846.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-uam-v3-064",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-units-and-measurement",
+   "subtopic_id": "jee-phy-11-units-and-measurement-s04",
+   "title": "Dimensional Formula of Mass Density",
+   "gist": "Mass density represents mass per unit volume, expressed dimensionally as [M L⁻³ T⁰].",
+   "core": "Density (ρ) is the measure of mass contained within a specific volume (ρ = m/V). In dimensional terms, mass is represented by [M] and volume—being the product of three lengths—is [L³]. When we divide mass by volume, the dimensional equation becomes [M] / [L³], which simplifies to [M L⁻³]. To follow the standard M-L-T format, we include time with a zero exponent: [M L⁻³ T⁰]. This formula tells us that density increases with mass but decreases cubically as the linear dimensions of the object increase. This formula applies to uniform substances and is the basis for calculating specific gravity. It ignores the atomic structure and treats the substance as a continuum.",
+   "formula": "[\\rho] = [M L^{-3} T^0]",
+   "example": "A block has mass 2 kg and volume 0.5 m³. \nDensity ρ = 2 / 0.5 = 4 kg/m³. \nIn dimensions: [M]/[L³] = [2 kg]/[0.5 m³] = 4 [M L⁻³]. \nCheck: Unit kg/m³ matches the formula M L⁻³.",
+   "shortcut": "Density is 'Mass over Length-cubed'. Just remember M over L³.",
+   "insight": "The L⁻³ shows that if you double the size (length) of a cube, its density stays the same but its volume increases by 2³=8 times.",
+   "trap": "Writing [M L⁻²] for density. That is surface density (mass/area), not volume density.",
+   "ncert": "NCERT Physics XI, 1.5 Dimensional Formulae and Dimensional Equations",
+   "figure": {
+    "key": "kit/f4599342842026c4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-uam-v3-060": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "Speed",
+     "L": 1,
+     "T": -1
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-061": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "F",
+     "M": 1,
+     "L": 1,
+     "T": -2
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-062": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "V",
+     "L": 3,
+     "M": 0,
+     "T": 0
+    }
+   ]
+  },
+  "wc-phy11-uam-v3-063": {
+   "family": "flow",
+   "steps": [
+    "Deriving Formulae via Substitution",
+    "[Q] = [f(q₁, q₂, ...)]",
+    "The process fails if the relationship",
+    "Check: Energy and Work have the same"
+   ]
+  },
+  "wc-phy11-uam-v3-064": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "ρ",
+     "M": 1,
+     "L": -3,
+     "T": 0
+    }
+   ]
+  }
+ }
+}

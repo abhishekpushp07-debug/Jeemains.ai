@@ -1,0 +1,31 @@
+{
+ "gemini3-minimal": {
+  "cards": 10,
+  "draft_usd_per_card": 0.00173,
+  "gate_pass": "9/10",
+  "core_median": 111.0,
+  "numeric_physics_flags": [
+   "physics: figure arrow 'left -kx' is incorrect; for a compressed spring, the restoring force points right (toward equilibrium)."
+  ],
+  "n_flags": 1
+ },
+ "gemini2.5-flash-nothink": {
+  "cards": 10,
+  "draft_usd_per_card": 0.00157,
+  "gate_pass": "4/10",
+  "core_median": 120.5,
+  "numeric_physics_flags": [
+   "physics: free-body figure on A lacks the weight arrow mg; NCERT requires mg unless gravity is explicitly absent.",
+   "fact: the dependence of k on length L belongs to NCERT Chapter 9 (Solids), not Section 4.9 (Laws of Motion).",
+   "physics: figure for body A lacks the restoring spring force and is irrelevant to the example.",
+   "physics: free-body figure on A lacks weight mg and normal force N; NCERT requires all forces in FBDs."
+  ],
+  "n_flags": 4
+ },
+ "default (Units measured)": {
+  "draft_usd_per_card": 0.0048,
+  "gate_pass": "gold ≈ 82 %",
+  "core_median": 96
+ },
+ "total_usd": 0.0894
+}

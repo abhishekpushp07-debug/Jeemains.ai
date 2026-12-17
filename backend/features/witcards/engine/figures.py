@@ -269,3 +269,36 @@ def store(chapter_short: str, raw: bytes) -> tuple[str, int]:
     key = f"{chapter_short}/{hashlib.sha256(w).hexdigest()[:16]}.webp"
     put_blob(FIG_PREFIX + key, w, "image/webp")
     return key, len(w)
+
+
+KIT_SYS = "You review code-drawn physics diagrams for JEE / NEET revision cards. Reply with JSON only."
+
+
+STRICT = True  # Phase 62 (root, iteration 88): the judge checks the card's specific claim and numbers
+
+
+def judge_kit(run, card: dict, small_url: str) -> tuple[bool, str]:
+    """Phase 61: one Figure Kit diagram judged ALONE with its own card. Short labels and notes are expected (the code draws
+    them); the questions are fit, physics and a clean layout."""
+    raw = run.fetch(small_url, binary=True)
+    b = _small_b64(raw) if raw else None
+    if not b:
+        return False, "image not readable"
+    from .texfix import tex_to_unicode as U
+    claim = (f"\nThe card's worked example: {U(card.get('example') or '')[:420]}\nFormula: {card.get('formula') or '-'}\n"
+             "(4) EXACT MATCH: every number, sign, direction, slope and curve shape in the diagram agrees with the card's own statement and "
+             "example (e.g. a v-t line said to go from 2 m/s to 10 m/s in 4 s must be a straight rising line, not a curve; a reading shown "
+             "must be the card's reading); any mismatch, or a different / neighbouring idea, fails. ") if STRICT else ""
+    prompt = (f"Card: {U(card['title'])}. {U(card.get('gist') or '')}\n{U(card['core'])[:500]}{claim}\n\nThis diagram was drawn by code for this card. "
+              "PASS only if all hold: (1) it shows THIS card's own idea or set-up (not a generic picture); (2) the physics is right "
+              "(force arrows point the right way and act on the right body; a force pair acts on two different bodies, each pointing "
+              "toward / away from the other body as the law says; weight points down; normal is perpendicular to the surface); (3) it is "
+              "clean: no label sits on or touches another label, an arrow, a line or hatching; no label spans two bodies; no text is cut; "
+              "an angle mark (θ) sits inside the angle it names; notation is standard with real subscripts (N, f, mg, T, F_air; never a "
+              "visible '_' or a stray word after the symbol). A text-box flow passes only if the idea is genuinely non-visual and it lists "
+              "key quantities / steps. "
+              'Reply {"pass": true|false, "why": "<= 16 words"}')
+    r = run.ai("vision", *VISION, KIT_SYS, prompt, images=[b], est=0.001)
+    t = (r or "").replace("True", "true")
+    why = re.search(r'"why"\s*:\s*"([^"]*)"', t)
+    return bool(re.search(r'"pass"\s*:\s*true', t)), why.group(1) if why else ""

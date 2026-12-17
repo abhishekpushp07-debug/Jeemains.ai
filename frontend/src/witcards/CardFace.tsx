@@ -11,6 +11,7 @@ import { Icon } from "@/src/icons/Icon";
 import { fonts, type Hue, radius, useTheme } from "@/src/theme";
 import { T } from "@/src/type/Text";
 import type { WitCard } from "./data";
+import { BloodGloss, bloodInk } from "./Balloon";
 import { type Fit, PAD } from "./fit";
 import { Diagram, Formula } from "./WitCardView";
 
@@ -21,12 +22,14 @@ const DPAD = 30; // diagram units of room each side, for labels drawn near the p
 export const CardFace = memo(function CardFace({ card, glyphs, subtopic, w, h, hue, index, total, fit, active }: {
   card: WitCard; glyphs: Record<string, string>; subtopic?: string; w: number; h: number; hue: Hue; index: number; total: number; fit: Fit; active: boolean;
 }) {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   const fh = Math.round(h * FIG);
   const inner = w - PAD * 2;
   const d = card.diagram;
   const on = (id: string) => (active ? id : undefined);
-  return <View testID={active ? "witcard-face" : "witcard-face-behind"} accessible={false} style={[styles.card, { width: w, height: h, backgroundColor: colors.surface, borderColor: hue.stroke }]}>
+  // Phase 62-UI (REQ-1294): a fine blood-red hairline frame, a glossy blood-red left ribbon and a blood-red title
+  const frame = scheme === "light" ? "rgba(138,11,18,0.45)" : "rgba(224,48,59,0.55)";
+  return <View testID={active ? "witcard-face" : "witcard-face-behind"} accessible={false} style={[styles.card, { width: w, height: h, backgroundColor: colors.surface, borderColor: frame }]}>
     <View testID={on(card.figure?.url || d || card.formula_svg ? "witcard-figure" : "witcard-figure-placeholder")} style={[styles.fig, { height: fh }]}>
       <FigureArt card={card} glyphs={glyphs} fh={fh} inner={inner} hue={hue} />
     </View>
@@ -39,10 +42,11 @@ export const CardFace = memo(function CardFace({ card, glyphs, subtopic, w, h, h
       </View>
       <View style={styles.words}>
       <T testID={on("witcard-title")} accessibilityRole="header" numberOfLines={2}
-        style={{ fontFamily: fonts.semibold, fontSize: fit.title.size, lineHeight: fit.title.line, letterSpacing: -0.4, color: colors.text }}>{card.title}</T>
-      <T testID={on("witcard-core")} numberOfLines={4} style={{ fontFamily: fonts.regular, fontSize: fit.core.size, lineHeight: fit.core.line, color: colors.textSecondary }}>{fit.shown}</T>
+        style={{ fontFamily: fonts.semibold, fontSize: fit.title.size, lineHeight: fit.title.line, letterSpacing: -0.4, color: bloodInk(scheme) }}>{card.title}</T>
+      <T testID={on("witcard-core")} numberOfLines={fit.lines ?? 4} style={{ fontFamily: fonts.regular, fontSize: fit.core.size, lineHeight: fit.core.line, color: colors.textSecondary }}>{fit.shown}</T>
       </View>
     </View>
+    <BloodGloss style={styles.ribbon} testID={on("important-card-border")} />
   </View>;
 });
 
@@ -88,6 +92,8 @@ function Placeholder({ hue }: { hue: Hue }) {
 
 const styles = StyleSheet.create({
   card: { borderRadius: radius.xl, borderWidth: 1, overflow: "hidden" },
+  // the left ribbon: ~5 px, rounded, clear of the 26 pt corners so its ends keep their round
+  ribbon: { position: "absolute", left: 0, top: 22, bottom: 22, width: 5, borderTopRightRadius: 3, borderBottomRightRadius: 3, overflow: "hidden" },
   fig: { alignItems: "center", justifyContent: "center", overflow: "hidden", paddingHorizontal: PAD, gap: 8 },
   formula: { alignItems: "center", height: FORMULA_H, justifyContent: "center" },
   ph: { width: 168, height: 168, alignItems: "center", justifyContent: "center" },

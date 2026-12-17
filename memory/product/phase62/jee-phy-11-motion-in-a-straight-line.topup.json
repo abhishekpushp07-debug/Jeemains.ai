@@ -1,0 +1,768 @@
+{
+ "plan": {
+  "t21": [
+   "Frame of Reference: Coordinate system and clock used to specify an object's position and time.",
+   "Path Length vs Displacement: Path length is total distance; displacement is net change in position.",
+   "Path Length Inequality: Path length is always greater than or equal to the magnitude of displacement.",
+   "Origin Independence: Displacement between two positions is independent of the choice of coordinate origin.",
+   "Distance Monotonicity: Path length never decreases with time, regardless of the direction of motion.",
+   "Average Speed Calculation: Total path length divided by total time interval; it is always non-negative.",
+   "Equal Time Intervals: Average speed is the arithmetic mean of speeds during each interval.",
+   "Equal Distance Intervals: Average speed is the harmonic mean of speeds for each segment.",
+   "Average Speed vs Velocity: Average speed can exceed the magnitude of average velocity during U-turns.",
+   "Instantaneous Speed: Defined as the magnitude of instantaneous velocity at any specific moment."
+  ],
+  "trv": [
+   "Relative Velocity Definition: Velocity of A relative to B is the vector difference vA minus vB.",
+   "Observer's Frame: In B's frame, B is stationary while A moves with relative velocity vAB.",
+   "Opposite Direction Rule: When objects move toward each other, relative speed is the sum of speeds.",
+   "Same Direction Rule: When one follows another, relative speed is the difference of their speeds.",
+   "Relative Acceleration: The rate of change of relative velocity, calculated as aA minus aB.",
+   "Kinematics in Relative Frame: Standard equations apply using relative displacement, initial velocity, and acceleration.",
+   "Time to Meet: Initial separation divided by the constant relative speed of approach.",
+   "Train Overtaking Distance: Total relative distance to clear is the sum of both trains' lengths.",
+   "Relative Displacement Rate: The slope of a relative position-time graph represents the relative velocity.",
+   "Zero Relative Velocity: If vA equals vB, the objects maintain a constant separation distance."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "t21",
+   "ideas": 10,
+   "cards": 9
+  },
+  {
+   "sub": "trv",
+   "ideas": 10,
+   "cards": 10
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Distance Monotonicity: Path Length Never Decreases",
+   "why": [
+    "figure: bad curve 'x < 2 ? 2*x : 4 + 0*x': bad function: x < 2 ? 2*x : 4 + 0*x",
+    "bad curve 'x < 2 ? 2*x : 4 + 0*x': bad function: x < 2 ? 2*x : 4 + 0*x"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: bad curve 'x < 2 ? 2*x : 4 + 0*x': bad function: x < 2 ? 2*x : 4 + 0*x",
+  "bad curve 'x < 2 ? 2*x : 4 + 0*x': bad function: x < 2 ? 2*x : 4 + 0*x"
+ ],
+ "verify": {
+  "checked": 10,
+  "agreed": 10,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 2,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [],
+ "vision": [
+  {
+   "title": "Relative Velocity Definition: v_AB = v_A - v_B",
+   "key": "kit/c87de3ffa8bf0be2.webp",
+   "pass": false,
+   "why": "Incomplete diagram showing only 'Before' section with missing content in 'After'.",
+   "round": 1
+  },
+  {
+   "title": "Observer's Frame: B is at Rest",
+   "key": "kit/f9f36b4ac5f18bfc.webp",
+   "pass": true,
+   "why": "Clearly illustrates relative motion concept with objects A and B and their velocities.",
+   "round": 1
+  },
+  {
+   "title": "Opposite Direction Rule: Adding Speeds",
+   "key": "kit/478d60942bc1c1a6.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, missing the 'After' section and velocity vectors.",
+   "round": 1
+  },
+  {
+   "title": "Same Direction Rule: Subtracting Speeds",
+   "key": "kit/79abacaa77298b44.webp",
+   "pass": false,
+   "why": "The 'After' section is completely empty and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Relative Acceleration: a_AB = a_A - a_B",
+   "key": "kit/da16643abb43956d.webp",
+   "pass": false,
+   "why": "The acceleration labels are swapped; a_A label is above B and vice versa.",
+   "round": 1
+  },
+  {
+   "title": "Kinematics in Relative Frame",
+   "key": "kit/05abf62a56cea313.webp",
+   "pass": true,
+   "why": "Graph correctly shows relative motion collision/catching problem using position-time curves for two bodies.",
+   "round": 1
+  },
+  {
+   "title": "Time to Meet: t = Separation / Relative Speed",
+   "key": "kit/5fcb851ef4e81f3c.webp",
+   "pass": true,
+   "why": "Clear table summarizing relative speed scenarios and formulas for meeting time.",
+   "round": 1
+  },
+  {
+   "title": "Train Overtaking Distance: L1 + L2",
+   "key": "kit/dd829975482a933e.webp",
+   "pass": false,
+   "why": "The 'After' state of the diagram is completely missing and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Relative Displacement Rate: dx_rel / dt",
+   "key": "kit/d63b48186d274176.webp",
+   "pass": true,
+   "why": "Correctly shows parallel x-t graphs representing relative displacement and velocity concepts.",
+   "round": 1
+  },
+  {
+   "title": "Zero Relative Velocity: v_A = v_B",
+   "key": "kit/211a5011065d223c.webp",
+   "pass": true,
+   "why": "Shows parallel position-time graphs for objects with zero relative velocity.",
+   "round": 1
+  },
+  {
+   "title": "Opposite Direction Rule: Adding Speeds",
+   "key": "kit/e452935f5a3b1735.webp",
+   "pass": false,
+   "why": "Labels overlap or touch the arrow lines directly above the objects.",
+   "round": 2
+  },
+  {
+   "title": "Same Direction Rule: Subtracting Speeds",
+   "key": "kit/ac5b189e4015c1bb.webp",
+   "pass": true,
+   "why": "Accurately depicts relative velocity subtraction for two objects moving in the same direction.",
+   "round": 2
+  },
+  {
+   "title": "Relative Acceleration: a_AB = a_A - a_B",
+   "key": "kit/ebff73db917ab4bb.webp",
+   "pass": true,
+   "why": "Accurate representation of relative acceleration with cars A and B and clear acceleration vectors.",
+   "round": 2
+  },
+  {
+   "title": "Train Overtaking Distance: L1 + L2",
+   "key": "kit/ef36e8bd8c8b1636.webp",
+   "pass": false,
+   "why": "Labels mismatch between before and after (L1/L2 vs B/A), and velocity labels swapped incorrectly.",
+   "round": 2
+  },
+  {
+   "title": "Time to Meet: t = Separation / Relative Speed",
+   "key": "kit/5fe1ddbb05194488.webp",
+   "pass": false,
+   "why": "Velocity arrows point away from each other instead of toward each other for meeting.",
+   "round": 2
+  },
+  {
+   "title": "Relative Velocity Definition: v_AB = v_A - v_B",
+   "key": "kit/868b8be6d65c823d.webp",
+   "pass": true,
+   "why": "Accurately represents relative velocity vector subtraction v_AB = v_A - v_B cleanly.",
+   "round": 3
+  },
+  {
+   "title": "Opposite Direction Rule: Adding Speeds",
+   "key": "kit/3c5a65a68c8bebb2.webp",
+   "pass": false,
+   "why": "The after-collision state incorrectly shows swapped mass labels and confusing motion representation.",
+   "round": 3
+  },
+  {
+   "title": "Train Overtaking Distance: L1 + L2",
+   "key": "kit/9cbc02d2629ca1ad.webp",
+   "pass": true,
+   "why": "Clearly shows before and after states for train overtaking with correct lengths and velocities.",
+   "round": 3
+  },
+  {
+   "title": "Time to Meet: t = Separation / Relative Speed",
+   "key": "kit/26a8f7ab524dd0c5.webp",
+   "pass": true,
+   "why": "Accurately depicts relative motion meeting time with clear separation distance and opposing velocities.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 1,
+  "sent_to_respec": 1
+ },
+ "figure_unresolved": [
+  "Opposite Direction Rule: Adding Speeds"
+ ],
+ "concept_figures": 1,
+ "import": {
+  "checked": 10,
+  "imported": 10,
+  "added": 10,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-miasl-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Relative Velocity Definition: v_AB = v_A - v_B",
+   "gist": "The velocity of object A as seen from object B is the vector difference of their individual velocities.",
+   "core": "In a one-dimensional coordinate system, every object's motion is measured relative to a fixed frame, usually the ground. Relative velocity defines how one moving object perceives another. If body A has velocity v_A and body B has velocity v_B, the velocity of A relative to B, denoted v_AB, is the subtraction v_A - v_B. This mathematical difference accounts for the fact that the observer B 'sees' A moving differently than a ground observer would. It is a signed quantity where the direction depends on which velocity is greater and their respective orientations. The formula holds for all inertial frames of reference in classical mechanics.",
+   "formula": "v_{AB} = v_A - v_B",
+   "example": "Car A moves at +20 m/s and Car B moves at +15 m/s. The velocity of A relative to B is v_AB = 20 - 15 = +5 m/s. This means B sees A moving forward at 5 m/s. Check: 5 m/s has correct velocity units.",
+   "shortcut": "Always subtract the 'observer's velocity' from the 'object's velocity'.",
+   "insight": "Imagine you are running at the same speed as a train; the train appears to be standing still because your relative velocity is zero.",
+   "trap": "Confusing v_AB with v_BA; remember v_BA is the negative of v_AB.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/868b8be6d65c823d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Observer's Frame: B is at Rest",
+   "gist": "When observing from B's frame, we mathematically subtract B's velocity from every object, making B stationary.",
+   "core": "Physics problems are often simplified by switching to the frame of one of the moving objects. In the frame of observer B, B is treated as the origin and is considered to be at rest (v_B = 0). To transform all other velocities into this frame, we subtract B's ground velocity from them. This change of perspective is useful for calculating meeting times or overtaking distances. The laws of physics remain identical in all such inertial frames. However, if B is accelerating, this frame becomes non-inertial and requires pseudo-forces. In this chapter, we focus on constant velocity frames where B remains the fixed reference point.",
+   "formula": "v_{B,rel} = v_B - v_B = 0",
+   "example": "A passenger B is in a train moving at 30 m/s. A bird A flies at 30 m/s in the same direction. In B's frame, the bird's velocity is 30 - 30 = 0 m/s. The bird appears stationary to B. Check: 0 m/s indicates no relative motion.",
+   "shortcut": "To see the world through B's eyes, 'give' B's velocity in the opposite direction to everyone else.",
+   "insight": "Ground is just another frame; relative velocity is the only velocity that truly 'exists' for interaction between bodies.",
+   "trap": "Forgetting that the ground itself is just one specific reference frame, not an absolute one.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/f9f36b4ac5f18bfc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Opposite Direction Rule: Adding Speeds",
+   "gist": "When two objects move toward or away from each other, their relative speed is the sum of their individual speeds.",
+   "core": "If object A moves right (+v_A) and object B moves left (-v_B), the velocity of A relative to B is v_A - (-v_B) = v_A + v_B. Even though we are still subtracting the vectors, the opposing signs result in an additive magnitude. This explains why a head-on collision is far more destructive than a rear-end collision; the impact speed is the sum of both speeds. This rule applies whenever the velocity vectors point in exactly opposite directions along the same line. The relative distance between them closes (or grows) at this combined rate. It is the standard case for two trains approaching from opposite ends of a track.",
+   "formula": "v_{rel} = |v_A| + |v_B|",
+   "example": "Two trucks approach each other at 10 m/s and 15 m/s. The relative speed of approach is 10 + 15 = 25 m/s. They close the gap much faster than if one were stationary. Check: 25 m/s is greater than either individual speed.",
+   "shortcut": "Opposite directions? Add the speeds. Same direction? Subtract the speeds.",
+   "insight": "When you pass a car coming from the opposite direction, it seems to flash by instantly because your relative speed is very high.",
+   "trap": "Subtracting the speeds when the objects move in opposite directions, e.g. writing 10 - 15 instead of 10 + 15 for a head-on approach.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/b9bad4d728e11d98.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Same Direction Rule: Subtracting Speeds",
+   "gist": "For objects moving in the same direction, the relative speed is the difference between their individual speeds.",
+   "core": "When two objects move in the same direction, say both along the positive x-axis, the observer B sees A moving with a speed equal to the difference v_A - v_B. If A is faster, it appears to move forward slowly; if B is faster, A appears to recede backward. This relative speed determines how quickly A can overtake B. In this case, the 'gap' between them changes slowly compared to the head-on case. This is why highway overtakes take significant time; the relative velocity is often only a few km/h despite both cars traveling at high speeds. This calculation assumes both velocities are measured relative to the same stationary ground.",
+   "formula": "v_{rel} = |v_A - v_B|",
+   "example": "A police car at 30 m/s chases a thief at 25 m/s. The relative velocity of the police car relative to the thief is 30 - 25 = 5 m/s. The police car gains 5 meters every second. Check: 5 m/s is the rate of closing the gap.",
+   "shortcut": "Think of it as how much faster one is compared to the other.",
+   "insight": "If two cars travel at 100 km/h side-by-side, they are effectively at rest relative to each other.",
+   "trap": "Subtracting in the wrong order when asked for 'velocity of B relative to A' versus 'A relative to B'.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/ac5b189e4015c1bb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Relative Acceleration: a_AB = a_A - a_B",
+   "gist": "Relative acceleration is the rate at which the relative velocity of two objects changes over time.",
+   "core": "Just as relative velocity is the difference in velocities, relative acceleration is the vector difference between the accelerations of two bodies. If body A accelerates at a_A and body B at a_B, the acceleration of A as observed from B is a_AB = a_A - a_B. This concept is vital when both objects are speeding up or slowing down simultaneously. For example, if two cars start from rest and accelerate in the same direction, their relative separation depends on this difference. If their accelerations are equal, their relative velocity remains constant. This holds as long as both accelerations are measured in the same inertial frame.",
+   "formula": "a_{AB} = a_A - a_B",
+   "example": "Car A accelerates at 5 m/s² and Car B at 2 m/s² in the same direction. The acceleration of A relative to B is 5 - 2 = 3 m/s². To B, Car A appears to be pulling away with 3 m/s². Check: m/s² are the units for acceleration.",
+   "shortcut": "Treat acceleration exactly like velocity: subtract the observer's value from the object's.",
+   "insight": "If two falling objects are in a vacuum, their relative acceleration is g - g = 0; they stay at the same relative speed.",
+   "trap": "Using relative acceleration when one frame is non-inertial without accounting for pseudo-forces.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/ebff73db917ab4bb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Kinematics in Relative Frame",
+   "gist": "The standard equations of motion apply perfectly using relative displacement, velocity, and acceleration.",
+   "core": "The three kinematic equations for uniform acceleration (v = u + at, s = ut + 0.5at², v² = u² + 2as) can be written entirely in terms of relative quantities. By substituting relative displacement s_rel, relative initial velocity u_rel, and relative acceleration a_rel, we can solve complex two-body problems as if one body were fixed. This 'Relative Frame' approach reduces the problem to a single-body motion scenario. It is particularly effective for 'catching' or 'collision' problems where the final relative displacement is zero. The method is valid only if the relative acceleration remains constant throughout the interval being studied.",
+   "formula": "s_{rel} = u_{rel}t + \\frac{1}{2}a_{rel}t^2",
+   "example": "A ball A is dropped (u=0, a=g) while B is thrown up at 20 m/s (u=20, a=g). u_rel = 20 m/s, a_rel = g - g = 0. If gap is 40m, 40 = 20t + 0; t = 2s. Check: In 2s, A falls 20m, B rises 40-20=20m. Total 40m.",
+   "shortcut": "If both objects have the same acceleration (like gravity), the relative motion is just uniform velocity (a_rel = 0).",
+   "insight": "Relative kinematics effectively 'freezes' one object, making the math much cleaner by focusing only on the gap between them.",
+   "trap": "Mixing ground-frame quantities with relative-frame quantities in the same equation.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/05abf62a56cea313.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Time to Meet: t = Separation / Relative Speed",
+   "gist": "The time required for two objects to meet is the initial distance divided by their constant relative speed of approach.",
+   "core": "When two objects move toward each other (or one overtakes another) at constant velocities, the time until they meet depends on the initial separation distance and the rate at which that distance is closing. The 'rate of closing' is simply the relative speed. If the initial gap is 'd' and the relative velocity is v_rel, the time is calculated as t = d / v_rel. This is a direct application of the formula for uniform motion. If both are moving toward each other, v_rel is the sum of speeds; if one is chasing another, it is the difference. This assumes acceleration is zero for both.",
+   "formula": "t = \\frac{x_{initial}}{v_{rel}}",
+   "example": "Two trains are 100 km apart, moving toward each other at 60 km/h and 40 km/h. Relative speed = 60 + 40 = 100 km/h. Time to meet = 100 km / 100 km/h = 1 hour. Check: In 1 hour, they cover 60km and 40km, total 100km.",
+   "shortcut": "Always use relative speed to find meeting time; it turns a two-body problem into one.",
+   "insight": "The ground speed of the objects doesn't matter for the time to meet, only how fast the gap between them shrinks.",
+   "trap": "Using ground speed instead of relative speed when one object is moving away from the other.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/26a8f7ab524dd0c5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Train Overtaking Distance: L1 + L2",
+   "gist": "To completely overtake or pass each other, the total relative distance covered must equal the sum of the lengths of both trains.",
+   "core": "In problems involving 'long' objects like trains, a 'pass' or 'overtake' isn't just about the front ends meeting. To completely clear each other, the relative displacement must be the sum of their lengths (L1 + L2). If they are moving in the same direction (overtaking), the faster train must cover its own length plus the slower train's length relative to the slower one. If they move in opposite directions (crossing), they must still cover the same total distance L1 + L2 but at a higher relative speed. This logic applies to any extended objects moving along a straight line. The time taken is always (L1 + L2) / v_rel.",
+   "formula": "s_{rel} = L_1 + L_2",
+   "example": "Train A (100m) at 20 m/s overtakes Train B (150m) at 15 m/s. Relative speed = 20 - 15 = 5 m/s. Distance to clear = 100 + 150 = 250m. Time = 250 / 5 = 50 seconds. Check: 50s is a reasonable time for a train overtake.",
+   "shortcut": "Total relative distance for crossing/overtaking is always L1 + L2.",
+   "insight": "Think of the front of one train moving from the back of the other train all the way to a position where its own back clears the other's front.",
+   "trap": "Using only one train's length as the distance to be covered.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/9cbc02d2629ca1ad.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Relative Displacement Rate: dx_rel / dt",
+   "gist": "The slope of a graph showing the difference in positions of two objects over time represents their relative velocity.",
+   "core": "If we plot the relative position x_AB = x_A - x_B against time, the slope of this graph at any point gives the instantaneous relative velocity v_AB. For objects moving at constant velocities, the relative x-t graph is a straight line. If the two objects are moving at the same velocity, their individual x-t graphs are parallel, and the relative displacement remains constant (slope = 0). If one is faster, the lines diverge or converge. The intercept on the y-axis (at t=0) represents the initial separation. A meeting point on a standard x-t graph corresponds to the point where the two individual curves intersect, meaning x_A = x_B.",
+   "formula": "v_{AB} = \\frac{d(x_A - x_B)}{dt}",
+   "example": "At t=0, A is at 0m and B is at 10m. Both move at 5 m/s. The relative position x_B - x_A = 10m at all times. The slope is (10-10)/(t2-t1) = 0. Check: Relative velocity is 5 - 5 = 0.",
+   "shortcut": "The rate at which the 'gap' opens or closes is the slope of the relative position-time graph.",
+   "insight": "Graphs turn algebraic subtractions into visual separations; parallel lines mean no relative motion.",
+   "trap": "Mistaking the intersection of two curves for the point of maximum relative velocity; intersection is where relative displacement is zero.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/d63b48186d274176.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-063",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Zero Relative Velocity: v_A = v_B",
+   "gist": "When two objects move with identical velocities, they maintain a constant distance from each other and appear stationary to one another.",
+   "core": "Zero relative velocity occurs when both the magnitude (speed) and direction of two moving objects are exactly the same. In this state, v_AB = v_A - v_B = 0. Physically, this means that an observer on A would see B at a fixed distance and a fixed orientation, as if B were not moving at all. Their position-time graphs are parallel lines with identical slopes. This condition is crucial for 'safe following distance' in traffic or for two aircraft flying in formation. If the velocities are equal but the accelerations differ, the relative velocity will only be zero for a single instant before one begins to pull away.",
+   "formula": "v_A = v_B \\Rightarrow v_{AB} = 0",
+   "example": "Two cars are traveling at 60 km/h in the same lane. The distance between them is 20m. Since v_rel = 0, the 20m gap remains constant over time. Check: Relative speed 60-60 = 0 km/h.",
+   "shortcut": "Equal velocities mean 'Relative Rest'.",
+   "insight": "In a perfectly moving elevator, you feel at rest because you and the elevator have the same velocity.",
+   "trap": "Thinking relative velocity is zero just because speeds are equal; direction must also be the same.",
+   "ncert": "JEE syllabus (beyond NCERT), Relative Velocity in One Dimension",
+   "figure": {
+    "key": "kit/211a5011065d223c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-miasl-v3-054": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "len": 1.5,
+     "label": "v_A"
+    },
+    {
+     "deg": 180,
+     "len": 0.8,
+     "label": "-v_B"
+    }
+   ],
+   "resultant": "v_AB",
+   "chain": true
+  },
+  "wc-phy11-miasl-v3-055": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "B",
+     "shape": "car",
+     "label": "B",
+     "on": "surface",
+     "t": 0.3
+    },
+    {
+     "id": "A",
+     "shape": "car",
+     "label": "A",
+     "on": "surface",
+     "t": 0.7
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": "right",
+     "label": "v_B",
+     "kind": "velocity"
+    },
+    {
+     "on": "A",
+     "dir": "right",
+     "label": "v_A",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-056": {
+   "family": "flow",
+   "steps": [
+    "Opposite Direction Rule: Adding",
+    "vrel = |vA| + |vB|",
+    "is the standard case for two trains",
+    "Check: 25 m/s is greater than either"
+   ]
+  },
+  "wc-phy11-miasl-v3-057": {
+   "family": "collision",
+   "before": [
+    {
+     "label": "v_A",
+     "v": "v_A",
+     "dir": "right",
+     "size": 1
+    },
+    {
+     "label": "v_B",
+     "v": "v_B",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "after": [
+    {
+     "label": "v_rel",
+     "v": "v_A - v_B",
+     "dir": "right",
+     "size": 1
+    },
+    {
+     "label": "B",
+     "v": "0",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "stuck": false
+  },
+  "wc-phy11-miasl-v3-058": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "car",
+     "label": "A",
+     "on": "surface",
+     "t": 0.2
+    },
+    {
+     "id": "B",
+     "shape": "car",
+     "label": "B",
+     "on": "surface",
+     "t": 0.6
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "right",
+     "label": "a_A",
+     "kind": "accel",
+     "len": 1.2
+    },
+    {
+     "on": "B",
+     "dir": "right",
+     "label": "a_B",
+     "kind": "accel",
+     "len": 0.7
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-059": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "x_A"
+    },
+    {
+     "fn": "0.5*x**2",
+     "label": "x_B"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-060": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "ball",
+     "label": "m_1",
+     "on": "surface",
+     "t": 0.2
+    },
+    {
+     "id": "B",
+     "shape": "ball",
+     "label": "m_2",
+     "on": "surface",
+     "t": 0.8
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "right",
+     "label": "v_1",
+     "kind": "velocity"
+    },
+    {
+     "on": "B",
+     "dir": "left",
+     "label": "v_2",
+     "kind": "velocity"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": "separation d"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-061": {
+   "family": "collision",
+   "before": [
+    {
+     "label": "L_1",
+     "v": "v_1",
+     "dir": "right",
+     "size": 1
+    },
+    {
+     "label": "L_2",
+     "v": "v_2",
+     "dir": "right",
+     "size": 2
+    }
+   ],
+   "after": [
+    {
+     "label": "L_2",
+     "v": "v_2",
+     "dir": "right",
+     "size": 2
+    },
+    {
+     "label": "L_1",
+     "v": "v_1",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "stuck": false
+  },
+  "wc-phy11-miasl-v3-062": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "2*x+2",
+     "label": "Body A"
+    },
+    {
+     "fn": "2*x+8",
+     "label": "Body B"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-063": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x+2",
+     "label": "A"
+    },
+    {
+     "fn": "x+5",
+     "label": "B"
+    }
+   ]
+  }
+ }
+}

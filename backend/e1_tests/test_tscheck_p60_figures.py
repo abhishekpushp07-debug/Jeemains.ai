@@ -13,20 +13,11 @@ def cards():
     return r.json()["cards"]
 
 
-def test_deck_120_all_figures_ncert(cards):
-    assert len(cards) == 120
+def test_deck_all_figures_ncert(cards):
+    # p60's 120-card/38-key deck superseded by phase 61 (118 v3, unique keys) - see test_tscheck_p61_gold
+    assert len(cards) == 118
     assert all(c.get("figure", {}).get("url", "").startswith("/api/witcards/fig/") for c in cards)
     assert all(c.get("ncert") for c in cards)
-    for i in range(1, 11):
-        pass
-    figs = {c["figure"]["key"]: c["figure"] for c in cards}
-    free = [f for f in figs.values() if f["kind"] == "free"]
-    assert len(figs) == 38 and len(free) == 5
-    assert sum(1 for c in cards if c["figure"]["kind"] == "free") == 23
-    byid = {c["id"]: c for c in cards}
-    OLD = ("Rectangular_object_with_horizontal_force","Freebodydiagram.jpg","Torque_at_angle","Rownia","Friction_relative_to_normal_force","Free_body_diagram.png","Inclined_plane_with_forces","Free_body_diagram.svg","Friction_diagram","Free_body_diagram_mod","Atwood_23")
-    for f in figs.values():
-        assert not any(o in (f.get("source_url") or "") for o in OLD), f
 
 
 def test_free_licences_hosts(cards):

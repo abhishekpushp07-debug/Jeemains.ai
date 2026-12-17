@@ -1,0 +1,4461 @@
+{
+ "plan": {
+  "s01": [
+   "Instantaneous velocity is the limit of average velocity as the time interval approaches zero.",
+   "Formula for instantaneous velocity: v = limit of delta x over delta t as delta t goes to zero.",
+   "In calculus, velocity is the first derivative of position with respect to time (dx/dt).",
+   "Graphically, instantaneous velocity at time t is the slope of the tangent to the x-t curve.",
+   "Numerical method: calculate average velocity for progressively smaller intervals centered at the target time.",
+   "Instantaneous speed is defined simply as the magnitude of the instantaneous velocity.",
+   "In uniform motion, instantaneous velocity equals average velocity at every point in time.",
+   "A positive velocity indicates motion in the positive x-direction of the chosen coordinate system.",
+   "A negative velocity indicates the object is moving in the negative x-direction.",
+   "Point object approximation: valid when object size is much smaller than the distance traveled.",
+   "Kinematics describes motion through parameters like position and velocity without considering causes of motion.",
+   "Rectilinear motion refers specifically to motion of an object along a straight line path.",
+   "The slope of the x-t graph secant line represents average velocity over that interval.",
+   "As delta t decreases, the secant line segment P1P2 approaches the tangent line at point P.",
+   "Derivative dx/dt represents the rate of change of position with respect to time.",
+   "Example: for x = 0.08t cubed, velocity at t=4s is found via 0.24t squared.",
+   "Differential calculus provides a more convenient way to find velocity than manual graphical plotting.",
+   "Position is a function of time; velocity is the rate of change of this function.",
+   "Speed and velocity share the SI unit: meters per second (m/s).",
+   "In one-dimensional motion, direction is uniquely specified by the plus or minus sign.",
+   "If position x is constant over time, the derivative dx/dt and velocity are zero.",
+   "Table 2.1 shows average velocity values converging to the instantaneous value as delta t shrinks.",
+   "The term 'velocity' usually refers to 'instantaneous velocity' unless 'average' is explicitly specified.",
+   "The term 'speed' usually refers to 'instantaneous speed' unless 'average' is explicitly specified.",
+   "Dimensional formula for velocity and speed is [L T^-1].",
+   "Average velocity depends only on endpoints; instantaneous velocity describes motion at every single moment.",
+   "A smooth x-t graph implies velocity is continuous and defined at every point.",
+   "Calculus allows finding velocity at any instant if position is given as a time-based expression."
+  ],
+  "s02": [
+   "Average acceleration is the change in velocity divided by the time interval taken.",
+   "Formula for average acceleration: a_avg = (v2 - v1) / (t2 - t1).",
+   "Instantaneous acceleration is the limit of average acceleration as the time interval delta t vanishes.",
+   "Mathematically, instantaneous acceleration is the derivative of velocity with respect to time (dv/dt).",
+   "SI unit for acceleration is meters per second squared (m/s^2).",
+   "On a v-t graph, average acceleration is the slope of the secant line between two points.",
+   "On a v-t graph, instantaneous acceleration is the slope of the tangent at that instant.",
+   "Acceleration can result from changes in speed, changes in direction, or both simultaneously.",
+   "Position-time graphs for positive acceleration curve upwards (concave up).",
+   "Position-time graphs for negative acceleration curve downwards (concave down).",
+   "A straight-line position-time graph indicates zero acceleration and constant velocity.",
+   "Acceleration is a vector; its sign depends on the chosen positive direction of the axis.",
+   "In motion with constant acceleration, average acceleration equals the constant instantaneous acceleration.",
+   "The area under a velocity-time curve represents the displacement over the given time interval.",
+   "For constant velocity u, displacement is the area of the rectangle (u times T).",
+   "Dimensions of area under v-t graph: [L/T] times [T] equals [L] (displacement).",
+   "Velocity and acceleration cannot change abruptly; physical changes in motion are always continuous.",
+   "Kinks in v-t or x-t graphs represent non-differentiable points, rare in realistic smooth motion.",
+   "Galileo concluded that free-fall acceleration is a constant of motion for all objects.",
+   "Negative acceleration does not always mean slowing down; it depends on the velocity's sign.",
+   "Retardation occurs when the velocity and acceleration of an object have opposite signs.",
+   "Acceleration is the second derivative of position with respect to time (d^2x/dt^2)."
+  ],
+  "s03": [
+   "Uniformly accelerated motion occurs when the acceleration vector remains constant in magnitude and direction.",
+   "First kinematic equation: v = v0 + at relates final velocity to initial velocity and time.",
+   "Second kinematic equation: x = v0t + 0.5at^2 relates displacement to initial velocity and time.",
+   "Third kinematic equation: v^2 = v0^2 + 2ax relates final velocity to displacement and acceleration.",
+   "Kinematic equations assume at t=0, the initial position x is zero.",
+   "General position equation: x = x0 + v0t + 0.5at^2 for non-zero starting positions.",
+   "General velocity-position equation: v^2 = v0^2 + 2a(x - x0) accounts for initial displacement.",
+   "Derivation by area: displacement equals the area of the trapezium under the v-t graph.",
+   "Area of v-t trapezium is the sum of rectangle (v0t) and triangle (0.5 times at^2).",
+   "Average velocity for constant acceleration is the arithmetic mean: (v0 + v) / 2.",
+   "Displacement equals average velocity multiplied by time: x = [(v0 + v)/2] * t.",
+   "Calculus derivation: integrate dv = a dt to obtain v = v0 + at.",
+   "Calculus derivation: integrate dx = (v0 + at) dt to obtain position equations.",
+   "Alternate acceleration form: a = v(dv/dx) allows relating velocity directly to position.",
+   "The calculus method is versatile and applies to non-uniform acceleration by integrating variable a(t).",
+   "Free fall is motion under gravity where air resistance is neglected, assuming constant g.",
+   "Acceleration due to gravity g is approximately 9.8 m/s^2 near Earth's surface.",
+   "In free fall (upward positive): acceleration a = -g.",
+   "Equation for free fall velocity from rest: v = -gt.",
+   "Equation for free fall distance from rest: y = -0.5gt^2.",
+   "Velocity-distance relation for free fall: v^2 = -2gy.",
+   "At maximum height in a vertical throw, the instantaneous velocity is zero.",
+   "Time of ascent in free fall equals the time of descent to the same level.",
+   "Total time of flight for a projectile returning to launch height: 2v0 / g.",
+   "Maximum height reached by a vertical projectile: H = v0^2 / 2g.",
+   "Solving for time in quadratic position equations may yield two valid physical instances.",
+   "Displacement in the nth second: S_n = v0 + (a/2)(2n - 1).",
+   "Galileo’s Law of Odd Numbers: distances in successive equal time intervals follow 1:3:5 ratio.",
+   "Stopping distance of a vehicle is proportional to the square of initial velocity.",
+   "Reaction time is the delay between a stimulus and the physical response.",
+   "During reaction time, the object continues moving at its initial constant velocity.",
+   "Total displacement in multi-stage motion is the vector sum of individual displacements.",
+   "Sign convention: always stay consistent with the chosen positive axis throughout a problem.",
+   "Displacement is path-independent; only initial and final positions matter for the equations.",
+   "The v-t graph for uniform acceleration is a straight line with non-zero slope.",
+   "The x-t graph for uniform acceleration is a parabola.",
+   "The a-t graph for uniform acceleration is a horizontal line.",
+   "Jerk is the rate of change of acceleration, which is zero in these cases.",
+   "If air resistance is significant, acceleration is no longer constant and terminal velocity occurs.",
+   "Kinematic equations only apply when the acceleration remains constant throughout the motion.",
+   "For vertical motion, the origin can be set at ground or launch point.",
+   "Final impact velocity magnitude equals launch velocity magnitude if landing at the same height."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 14,
+   "cards": 10
+  },
+  {
+   "sub": "s01",
+   "ideas": 14,
+   "cards": 9
+  },
+  {
+   "sub": "s02",
+   "ideas": 11,
+   "cards": 5
+  },
+  {
+   "sub": "s02",
+   "ideas": 11,
+   "cards": 11
+  },
+  {
+   "sub": "s03",
+   "ideas": 21,
+   "cards": 21
+  },
+  {
+   "sub": "s03",
+   "ideas": 21,
+   "cards": 11
+  }
+ ],
+ "dropped": [
+  {
+   "title": "From Secant to Tangent: The Limiting Process",
+   "why": [
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "SI Units of Velocity and Speed: m/s",
+   "why": [
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "The Definition of 'Velocity'",
+   "why": [
+    "missing figure",
+    "unknown family None",
+    "core 84 words (90-120)"
+   ]
+  },
+  {
+   "title": "The Definition of 'Speed'",
+   "why": [
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Dimensions of Velocity and Speed: [L T⁻¹]",
+   "why": [
+    "missing figure",
+    "unknown family None",
+    "core 83 words (90-120)"
+   ]
+  },
+  {
+   "title": "Finding Velocity from Time-Based Expressions",
+   "why": [
+    "missing figure",
+    "unknown family None",
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Displacement in the nth Second: Sₙ = v₀ + a/2(2n - 1)",
+   "why": [
+    "core 82 words (90-120)"
+   ]
+  },
+  {
+   "title": "Motion During Reaction Time",
+   "why": [
+    "core 82 words (90-120)"
+   ]
+  },
+  {
+   "title": "Total Displacement in Multi-Stage Motion",
+   "why": [
+    "core 84 words (90-120)"
+   ]
+  },
+  {
+   "title": "Consistency in Sign Conventions",
+   "why": [
+    "core 75 words (90-120)",
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Displacement is Path-Independent",
+   "why": [
+    "free-body figure: body A, B has no force drawn",
+    "core 83 words (90-120)"
+   ]
+  },
+  {
+   "title": "The x-t Graph for Uniform Acceleration",
+   "why": [
+    "core 80 words (90-120)"
+   ]
+  },
+  {
+   "title": "The a-t Graph for Uniform Acceleration",
+   "why": [
+    "core 82 words (90-120)"
+   ]
+  },
+  {
+   "title": "Jerk: The Rate of Change of Acceleration",
+   "why": [
+    "core 80 words (90-120)"
+   ]
+  },
+  {
+   "title": "Limits of Kinematics: Air Resistance",
+   "why": [
+    "core 81 words (90-120)"
+   ]
+  },
+  {
+   "title": "Validity Condition for Kinematic Equations",
+   "why": [
+    "core 83 words (90-120)"
+   ]
+  },
+  {
+   "title": "Instantaneous Velocity: The Limit of Average Velocity",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+   ]
+  },
+  {
+   "title": "Velocity as the Time Derivative of Position",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+   ]
+  },
+  {
+   "title": "Graphical Meaning: Slope of the Tangent",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+   ]
+  },
+  {
+   "title": "Instantaneous Speed vs. Velocity",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+   ]
+  },
+  {
+   "title": "Uniform Motion Characteristics",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section '2.2 Introduction' is incorrect; this content belongs in Section 2.4."
+   ]
+  },
+  {
+   "title": "Velocity Direction and Sign Convention",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section '2.2 Introduction' is incorrect; sign conventions are in Section 2.4."
+   ]
+  },
+  {
+   "title": "Calculus vs. Graphical Methods in Kinematics",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+   ]
+  },
+  {
+   "title": "Velocity: The Rate of Change of Position",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+   ]
+  },
+  {
+   "title": "Geometry of the v-t Trapezium",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "physics: Triangle height represents a change in velocity (v - v0), so its unit must be m/s, not m."
+   ]
+  },
+  {
+   "title": "Differential Form of Acceleration: a = v(dv/dx)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: variable acceleration 'a = 3x' does not belong in Section 2.4 'Kinematic Equations for Uniformly Accelerated Motion'"
+   ]
+  },
+  {
+   "title": "Versatility of Calculus for Variable Acceleration",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "section: variable acceleration 'a = 6t' does not belong in Section 2.4 'Kinematic Equations for Uniformly Accelerated Motion'"
+   ]
+  },
+  {
+   "title": "Stopping Distance of a Vehicle dₛ ∝ v₀²",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: free-body figure without the weight mg (since force 'f' identifies it as a force diagram)."
+   ]
+  },
+  {
+   "title": "Origin Convention at t = 0",
+   "why": [
+    "after verify: ",
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "General Position Equation for x₀ ≠ 0",
+   "why": [
+    "after verify: ",
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "General Velocity-Position Equation",
+   "why": [
+    "after verify: ",
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Velocity-Distance Relation for Free Fall",
+   "why": [
+    "after verify: ",
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Galileo’s Law of Odd Numbers",
+   "why": [
+    "after verify: ",
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Reaction Time: The Delay in Human Action",
+   "why": [
+    "after verify: ",
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Choosing the Origin in Vertical Motion",
+   "why": [
+    "after verify: ",
+    "missing figure",
+    "unknown family None"
+   ]
+  },
+  {
+   "title": "Symmetry of Impact Velocity",
+   "why": [
+    "after verify: ",
+    "missing figure",
+    "unknown family None"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "core 84 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "missing figure",
+  "unknown family None",
+  "core 83 words (90-120)",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "free-body figure: body A has no force drawn",
+  "free-body figure: body A has no force drawn",
+  "free-body figure: body A, B has no force drawn",
+  "free-body figure: body A has no force drawn",
+  "core 82 words (90-120)",
+  "free-body figure: body B1, B2, B3 has no force drawn",
+  "third-law card: the figure must show the force pair acting on two different bodies",
+  "core 82 words (90-120)",
+  "core 84 words (90-120)",
+  "core 75 words (90-120)",
+  "formula is not an equation",
+  "free-body figure: body A, B has no force drawn",
+  "core 83 words (90-120)",
+  "core 80 words (90-120)",
+  "core 82 words (90-120)",
+  "core 80 words (90-120)",
+  "core 81 words (90-120)",
+  "core 83 words (90-120)",
+  "free-body figure: body B has no force drawn",
+  "free-body figure: body A, B has no force drawn"
+ ],
+ "verify": {
+  "checked": 67,
+  "agreed": 27,
+  "disputed": 40,
+  "card_wrong": 10,
+  "verifier_wrong": 30,
+  "changed": 9,
+  "dropped": 12,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Instantaneous Velocity: The Limit of Average Velocity",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed'; 'Introduction' is section 2.1."
+    ],
+    "mine": "The limit of the average velocity sequence 5.01, 5.001, 5.0001 as Δt approaches 0 is 5 m/s.",
+    "card_wrong": false,
+    "why": "Limit of 5.01, 5.001, 5.0001 is 5 m/s, correct. The NCERT section claim is unsupported because the card cites no section number.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Velocity as the Time Derivative of Position",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed'; 'Introduction' is section 2.1."
+    ],
+    "mine": "For x = 5t² + 2, v = dx/dt = 10t. At t = 3 s, v = 30 m/s.",
+    "card_wrong": false,
+    "why": "Power rule gives v = 10t, so v = 30 m/s at t = 3 s, correct. The section-number issue does not apply; the card cites none.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Graphical Meaning: Slope of the Tangent",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed'; 'Introduction' is section 2.1."
+    ],
+    "mine": "The instantaneous velocity is the slope of the tangent: 10 m / 2 s = 5 m/s.",
+    "card_wrong": false,
+    "why": "Tangent slope of 10 m over 2 s gives 5 m/s, consistent with the graph. The section-number issue does not apply.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Instantaneous Speed vs. Velocity",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed'; 'Introduction' is section 2.1."
+    ],
+    "mine": "Instantaneous speed is the magnitude of velocity: |-20 m/s| = 20 m/s.",
+    "card_wrong": false,
+    "why": "Speed equals |v|, so |-20 m/s| = 20 m/s, correct. The section-number issue does not apply.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Uniform Motion Characteristics",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed'; 'Introduction' is section 2.1."
+    ],
+    "mine": "In uniform motion, v_inst = v_avg. 100 m / 5 s = 20 m/s at all times.",
+    "card_wrong": true,
+    "why": "Calculation 100 m / 5 s = 20 m/s is correct, but the core ends with a non-limit sentence instead of a limit or condition sentence.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section '2.2 Introduction' is incorrect; this content belongs in Section 2.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Velocity Direction and Sign Convention",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed'; 'Introduction' is section 2.1."
+    ],
+    "mine": "Velocity is +9.8 m/s upward and -9.8 m/s downward, consistent with standard sign conventions.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section '2.2 Introduction' is incorrect; sign conventions are in Section 2.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Calculus vs. Graphical Methods in Kinematics",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed', not 'Introduction'."
+    ],
+    "mine": "v=4 m/s",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Velocity: The Rate of Change of Position",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed', not 'Introduction'."
+    ],
+    "mine": "v=10.0 m/s",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Section '2.2 Introduction' is incorrect; Instantaneous Velocity is in Section 2.4."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Direction in 1D Motion: The ± Sign",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed', not 'Introduction'."
+    ],
+    "mine": "v=+20 m/s (up), v=-20 m/s (down)",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Zero Velocity of a Stationary Object",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed', not 'Introduction'."
+    ],
+    "mine": "v=0 m/s",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Convergence of Average to Instantaneous Velocity",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed', not 'Introduction'."
+    ],
+    "mine": "v=4.0 m/s",
+    "card_wrong": true,
+    "why": "Core cites 'NCERT Table 2.1', an unverified table number. Examiner's section-label issue doesn't apply, but the citation is unsafe. Reworded without a number.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Average vs. Instantaneous Velocity",
+    "issues": [
+     "fact: NCERT section 2.2 is 'Instantaneous Velocity and Speed', not 'Introduction'."
+    ],
+    "mine": "v_avg=2 m/s, v(1)=2 m/s",
+    "card_wrong": false,
+    "why": "Values (2 m/s, 2 m/s), the (u+v)/2 condition and the trap are correct. The examiner's issue concerns a section label not on the card.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Continuity in Smooth Position-Time Graphs",
+    "issues": [
+     "fact: NCERT section 2.1 is Introduction; 2.2 is Position. Continuity belongs in section 2.4 (Velocity)."
+    ],
+    "mine": "x(2)=4, v(2)=4 for both functions. Velocity is continuous at 4 m/s.",
+    "card_wrong": true,
+    "why": "Example values are correct, but core ends without a limit, failure, or exam-condition sentence as required. Core rewritten to end with the failure condition at kinks.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Average Acceleration: The Velocity Change Rate",
+    "issues": [
+     "fact: NCERT section 2.3 is Average Velocity and Average Speed, not Acceleration (which is 2.5)."
+    ],
+    "mine": "v1=10, v2=25, t=5. a = (25-10)/5 = 3 m/s² North.",
+    "card_wrong": false,
+    "why": "Example (3 m/s² north) and core are correct; the failure sentence and trap are valid. The examiner's issue concerns a section label not on the card.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Instantaneous Acceleration: Motion at an Instant",
+    "issues": [
+     "physics: Dimension check wrongly states acceleration 6t is [L/T]. fact: NCERT section 2.3 is not Acceleration. ",
+     "other: The unit check logic is circular and mathematically incorrect as written."
+    ],
+    "mine": "a = dv/dt = 6t = 12 m/s² at t=2. Dimension check in card is incoherent.",
+    "card_wrong": true,
+    "why": "The dimension check is wrong: 6t is not [L/T]. The unit check is circular, so the check line was rewritten with correct units.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Acceleration Units and Vector Nature",
+    "issues": [
+     "fact: NCERT section 2.3 is Average Velocity and Average Speed, not Acceleration (which is 2.5)."
+    ],
+    "mine": "v1=5, v2=-5, dt=0.1. a = -10/0.1 = -100 m/s².",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Slopes on Velocity-Time (v-t) Graphs",
+    "issues": [
+     "fact: NCERT section 2.3 is Average Velocity and Average Speed, not Acceleration (which is 2.5)."
+    ],
+    "mine": "a = (10-2)/4 = 2 m/s². Slope of v-t graph matches card calculation.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Interpreting Position-Time (x-t) Graphs",
+    "issues": [
+     "fact: NCERT section 2.3 is Average Velocity and Average Speed, not Acceleration (which is 2.5)."
+    ],
+    "mine": "x=5t², v=10t, a=10 m/s². Positive acceleration implies upward parabolic curvature.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Displacement as Area Under v-t Graph",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed', not 'Kinematic Equations for'.",
+     "other: truncated section title 'Kinematic Equations for'."
+    ],
+    "mine": "x = 20 m.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Geometry of the v-t Trapezium",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed', not 'Kinematic Equations for'.",
+     "other: truncated section title 'Kinematic Equations for'."
+    ],
+    "mine": "x = 20 m.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "physics: Triangle height represents a change in velocity (v - v0), so its unit must be m/s, not m."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Average Velocity for Constant Acceleration",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed', not 'Kinematic Equations for'.",
+     "other: truncated section title 'Kinematic Equations for'."
+    ],
+    "mine": "v_avg = 15 m/s, x = 60 m.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Displacement from Average Velocity",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed', not 'Kinematic Equations for'.",
+     "other: truncated section title 'Kinematic Equations for'."
+    ],
+    "mine": "t = 5 s.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Calculus Derivation: v = v₀ + at",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed', not 'Kinematic Equations for'.",
+     "other: truncated section title 'Kinematic Equations for'."
+    ],
+    "mine": "v = 11 m/s.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Calculus Derivation: x = x₀ + v₀t + ½at²",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed', not 'Kinematic Equations for'.",
+     "other: truncated section title 'Kinematic Equations for'."
+    ],
+    "mine": "x = 24 m.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Differential Form of Acceleration: a = v(dv/dx)",
+    "issues": [
+     "fact: Section 2.4 is for Uniformly Accelerated Motion; variable acceleration a=3x belongs in section 2.3 (Acceleration)."
+    ],
+    "mine": "At x=2, v=2√3 m/s. Calculations are correct, but the variable acceleration example contradicts the section's 'Uniform' title.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: variable acceleration 'a = 3x' does not belong in Section 2.4 'Kinematic Equations for Uniformly Accelerated Motion'"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Versatility of Calculus for Variable Acceleration",
+    "issues": [
+     "fact: Section 2.4 is for Uniformly Accelerated Motion; variable acceleration a=6t belongs in section 2.3 (Acceleration)."
+    ],
+    "mine": "At t=2s, x=8m. Numerical results are correct, but variable acceleration is the antithesis of the 'Uniform' section title.",
+    "card_wrong": false,
+    "why": "Numbers check out (x=8 m at t=2 s). The section-number issue concerns document placement, not the card's content.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "section: variable acceleration 'a = 6t' does not belong in Section 2.4 'Kinematic Equations for Uniformly Accelerated Motion'"
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Free Fall as Uniformly Accelerated Motion",
+    "issues": [
+     "fact: the force mg and free-body diagram concepts belong in NCERT Chapter 5 (Laws of Motion), not Chapter 2 Kinematics."
+    ],
+    "mine": "At t=3s, v=-29.4 m/s. The numerical work is correct, but force vectors like mg belong in Chapter 5.",
+    "card_wrong": true,
+    "why": "Core ends on the mass-independence point rather than a limit. The Chapter 5 force point is scope, not an error.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Free Fall Velocity from Rest: v = -gt",
+    "issues": [
+     "physics: speed is a scalar magnitude and cannot have a direction like 'downward'; that phrase describes the velocity vector."
+    ],
+    "mine": "At t=2.5s, v=-24.5 m/s. The calculation is correct, but the speed/direction terminology is physically incorrect.",
+    "card_wrong": true,
+    "why": "The example calls speed 'downward', which is a direction word for a scalar. Numbers are otherwise correct.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Free Fall Position from Rest: y = -½gt²",
+    "issues": [
+     "fact: the NCERT section title '2.4 Kinematic Equations for' is incomplete/truncated."
+    ],
+    "mine": "The vertical displacement y is -11.025 m; the tree is approximately 11 m tall.",
+    "card_wrong": true,
+    "why": "Core ends on a speed explanation rather than a limit or exam-condition sentence. The section-title issue is not in this card.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Velocity-Distance Relation for Free Fall",
+    "issues": [
+     "fact: the NCERT section title '2.4 Kinematic Equations for' is incomplete/truncated."
+    ],
+    "mine": "For a 20 m drop (y = -20 m), v² = 392, so v ≈ 19.8 m/s.",
+    "card_wrong": true,
+    "why": "Core ends on a path-independence claim rather than a limit. The section-title issue is not in this card. Numbers are correct.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Velocity is Zero at Maximum Height",
+    "issues": [
+     "fact: the NCERT section title '2.4 Kinematic Equations for' is incomplete/truncated.",
+     "other: figure arrow 'down a=-g' is a self-contradiction as a downward vector of -g is upward."
+    ],
+    "mine": "With v₀ = 30 m/s and g = 10, t = 3 s and H = 45 m.",
+    "card_wrong": true,
+    "why": "Core uses g = 9.8 m/s² but the example uses g = 10 m/s². The NCERT title note does not apply to this card.",
+    "changed": [
+     "core"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Symmetry in Free Fall: Time of Ascent and Descent",
+    "issues": [
+     "fact: the NCERT section title '2.4 Kinematic Equations for' is incomplete/truncated."
+    ],
+    "mine": "With v₀ = 15 m/s, t_up ≈ 1.53 s and total time ≈ 3.06 s.",
+    "card_wrong": false,
+    "why": "Symmetry statement, numbers (1.53 s, 3.06 s) and limit are correct. The NCERT title note does not apply to this card.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Total Time of Flight for Vertical Projectiles",
+    "issues": [
+     "fact: the NCERT section title '2.4 Kinematic Equations for' is incomplete/truncated.",
+     "other: figure 'on A' is a free-body figure but lacks the weight mg."
+    ],
+    "mine": "For v₀ = 40 m/s and g = 10, the total time T = 8 s.",
+    "card_wrong": false,
+    "why": "T = 2v₀/g, the 8 s example and the velocity check are correct. The figure note refers to content not present in this card.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Maximum Height of a Vertical Projectile",
+    "issues": [
+     "fact: the NCERT section title '2.4 Kinematic Equations for' is incomplete/truncated.",
+     "other: figure 'on A' is a free-body figure but lacks the weight mg."
+    ],
+    "mine": "For v₀ = 20 m/s and g = 10, the maximum height H = 20 m.",
+    "card_wrong": true,
+    "why": "Insight wrongly says gravity kills speed faster at high speeds; it removes speed at a constant rate. The figure note does not apply.",
+    "changed": [
+     "insight"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Dual Physical Solutions in Quadratic Time Equations",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed'; Kinematic Equations are in 2.6."
+    ],
+    "mine": "t=1s and t=3s. Correct.",
+    "card_wrong": false,
+    "why": "Quadratic, roots 1 s and 3 s, and the averaging shortcut giving 2 s are all correct. The NCERT note does not apply to this card.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Galileo’s Law of Odd Numbers",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed'; Kinematic Equations are in 2.6."
+    ],
+    "mine": "d1=5, d2=15, d3=25; Total=45m. Correct.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Stopping Distance of a Vehicle dₛ ∝ v₀²",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed'; Kinematic Equations are in 2.6.",
+     "other: figure describes forces (f) but omits weight mg."
+    ],
+    "mine": "d = 20 m. Correct.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: free-body figure without the weight mg (since force 'f' identifies it as a force diagram)."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Reaction Time: The Delay in Human Action",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed'; Kinematic Equations are in 2.6."
+    ],
+    "mine": "tr = 0.202 s. Correct.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "The v-t Graph for Uniform Acceleration",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed'; Kinematic Equations are in 2.6."
+    ],
+    "mine": "a = 5 m/s², x = 20 m. Correct.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Choosing the Origin in Vertical Motion",
+    "issues": [
+     "fact: NCERT section 2.4 is 'Instantaneous Velocity and Speed'; Kinematic Equations are in 2.6."
+    ],
+    "mine": "Equations and Δy match. Correct.",
+    "card_wrong": null,
+    "why": "no arbitration reply",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 8,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 2
+ },
+ "dupes": [
+  "Displacement as Area Under v-t Graph",
+  "The v-t Graph for Uniform Acceleration"
+ ],
+ "vision": [
+  {
+   "title": "The Point Object Approximation",
+   "key": "kit/0978da832c97b191.webp",
+   "pass": false,
+   "why": "The middle text box is incomplete and cuts off mid-sentence.",
+   "round": 1
+  },
+  {
+   "title": "Kinematics: Describing Motion Without Causes",
+   "key": "kit/092214946aff3eb3.webp",
+   "pass": true,
+   "why": "Clear concept map accurately distinguishing kinematics from dynamics with proper labels and layout.",
+   "round": 1
+  },
+  {
+   "title": "Rectilinear Motion: Movement in a Straight Line",
+   "key": "kit/6e3087f6716231fd.webp",
+   "pass": true,
+   "why": "Clearly illustrates rectilinear motion along a single straight-line coordinate axis in one dimension.",
+   "round": 1
+  },
+  {
+   "title": "Slope of the Secant: Average Velocity",
+   "key": "kit/0d2b97dbbf866afd.webp",
+   "pass": false,
+   "why": "Missing secant line connecting P1 and P2 on the graph.",
+   "round": 1
+  },
+  {
+   "title": "Velocity as a Derivative: v = dx/dt",
+   "key": "kit/850494374fff1faf.webp",
+   "pass": true,
+   "why": "Accurately shows an x-t graph with a tangent slope representing instantaneous velocity.",
+   "round": 1
+  },
+  {
+   "title": "Numerical Velocity: Slope of the x-t Graph",
+   "key": "kit/e194cec242868637.webp",
+   "pass": true,
+   "why": "Accurately represents the position-time curve, equation, and instantaneous velocity calculation.",
+   "round": 1
+  },
+  {
+   "title": "Direction in 1D Motion: The ± Sign",
+   "key": "kit/d7dd6c8bfc643ae2.webp",
+   "pass": true,
+   "why": "Clearly illustrates positive and negative velocity directions along a 1D axis.",
+   "round": 1
+  },
+  {
+   "title": "Zero Velocity of a Stationary Object",
+   "key": "kit/21ab622e7f878c4c.webp",
+   "pass": true,
+   "why": "Accurate position-time graph showing a horizontal line representing a stationary object at rest.",
+   "round": 1
+  },
+  {
+   "title": "Convergence of Average to Instantaneous Velocity",
+   "key": "kit/dc79b4cf54ced81b.webp",
+   "pass": false,
+   "why": "Fails to show shrinking secant lines converging to a tangent on the x-t graph.",
+   "round": 1
+  },
+  {
+   "title": "Average vs. Instantaneous Velocity",
+   "key": "kit/e04c05474e5f8eb6.webp",
+   "pass": false,
+   "why": "The diagram shows a single point for v_avg instead of a chord between two points.",
+   "round": 1
+  },
+  {
+   "title": "Continuity in Smooth Position-Time Graphs",
+   "key": "kit/054d1dba3c8f6308.webp",
+   "pass": true,
+   "why": "Clean smooth x-t graph correctly illustrates continuous position and velocity concepts.",
+   "round": 1
+  },
+  {
+   "title": "Average Acceleration: The Velocity Change Rate",
+   "key": "kit/7b6e6b49ab7ac96e.webp",
+   "pass": true,
+   "why": "Accurately illustrates average acceleration as velocity change over time interval on a v-t graph.",
+   "round": 1
+  },
+  {
+   "title": "Instantaneous Acceleration: Motion at an Instant",
+   "key": "kit/ca223acd982bb454.webp",
+   "pass": true,
+   "why": "Accurate v-t graph showing instantaneous acceleration at point P via slope.",
+   "round": 1
+  },
+  {
+   "title": "Acceleration Units and Vector Nature",
+   "key": "kit/6698bab8a1846c1b.webp",
+   "pass": true,
+   "why": "Accurate vector subtraction diagram illustrating change in velocity and acceleration direction.",
+   "round": 1
+  },
+  {
+   "title": "Slopes on Velocity-Time (v-t) Graphs",
+   "key": "kit/00de59a32f5d1dd8.webp",
+   "pass": true,
+   "why": "Accurate v-t graph showing tangent for instantaneous acceleration.",
+   "round": 1
+  },
+  {
+   "title": "Interpreting Position-Time (x-t) Graphs",
+   "key": "kit/26febf5594f05c69.webp",
+   "pass": false,
+   "why": "The blue curve is concave down (-a), but labeled as 'Down' incorrectly for acceleration sign vs card definition.",
+   "round": 1
+  },
+  {
+   "title": "Acceleration as a Vector: Direction and Signs",
+   "key": "kit/0e98841cd9cca2d2.webp",
+   "pass": false,
+   "why": "Equation formatting is broken (\\",
+   "round": 1
+  },
+  {
+   "title": "Constant Acceleration: Average vs Instantaneous",
+   "key": "kit/c700e6a9cc1f0532.webp",
+   "pass": true,
+   "why": "Clear v-t graph showing constant acceleration as a straight line.",
+   "round": 1
+  },
+  {
+   "title": "Displacement from Velocity-Time Area",
+   "key": "kit/0dc6ae22fa530ccf.webp",
+   "pass": true,
+   "why": "Accurately represents displacement as the area under the velocity-time graph with clean labels.",
+   "round": 1
+  },
+  {
+   "title": "Constant Velocity: The Rectangular Displacement",
+   "key": "kit/84d4548a047f5892.webp",
+   "pass": true,
+   "why": "Accurate v-t graph showing rectangular displacement for constant velocity u over time T.",
+   "round": 1
+  },
+  {
+   "title": "Dimensional Consistency of v-t Area",
+   "key": "kit/3758d62d22dda669.webp",
+   "pass": true,
+   "why": "Clearly shows dimensional consistency of velocity-time graph area with correct dimensions and units.",
+   "round": 1
+  },
+  {
+   "title": "Continuity of Motion: No Abrupt Changes",
+   "key": "kit/cedb96823e28e586.webp",
+   "pass": true,
+   "why": "Graph accurately depicts smooth, continuous velocity-time curve illustrating continuity of motion.",
+   "round": 1
+  },
+  {
+   "title": "Kinks in Graphs and Differentiability",
+   "key": "kit/30a3ed4ba15c617d.webp",
+   "pass": true,
+   "why": "Graph correctly shows a kink representing non-differentiability at the sharp corner.",
+   "round": 1
+  },
+  {
+   "title": "Galileo’s Conclusion on Free Fall",
+   "key": "kit/6191056a816ef5ae.webp",
+   "pass": true,
+   "why": "Accurately depicts equal acceleration g for different masses in free fall.",
+   "round": 1
+  },
+  {
+   "title": "Negative Acceleration vs. Speeding Down",
+   "key": "kit/2ca78130cefbd207.webp",
+   "pass": true,
+   "why": "Graph correctly shows negative velocity and negative slope, representing speeding up in negative direction.",
+   "round": 1
+  },
+  {
+   "title": "Retardation: Opposing Velocity and Acceleration",
+   "key": "kit/6ba8be3d72774bd2.webp",
+   "pass": true,
+   "why": "Velocity and acceleration vectors point in opposite directions, clearly showing retardation.",
+   "round": 1
+  },
+  {
+   "title": "Acceleration as the Second Derivative of Position",
+   "key": "kit/a22401ad7b1cd33f.webp",
+   "pass": true,
+   "why": "Graph correctly shows upward-curving position-time relationship demonstrating acceleration as second derivative.",
+   "round": 1
+  },
+  {
+   "title": "Uniformly Accelerated Motion defined by Constant a",
+   "key": "kit/94454bc9f7befe31.webp",
+   "pass": true,
+   "why": "Accurate v-t graph showing constant acceleration with correct straight line and labels.",
+   "round": 1
+  },
+  {
+   "title": "First Kinematic Equation: v = v₀ + at",
+   "key": "kit/ac4840bcad9ca7ed.webp",
+   "pass": true,
+   "why": "Accurate v-t graph representing the first kinematic equation with correct slope and intercept.",
+   "round": 1
+  },
+  {
+   "title": "Second Kinematic Equation: x = v₀t + ½at²",
+   "key": "kit/fad1cd25fd8adc1f.webp",
+   "pass": true,
+   "why": "Accurately shows the parabolic position-time graph for the second kinematic equation.",
+   "round": 1
+  },
+  {
+   "title": "Third Kinematic Equation: v² = v₀² + 2ax",
+   "key": "kit/025b24fd48f05612.webp",
+   "pass": true,
+   "why": "Clearly shows displacement x and velocities v_0 and v relating to the third kinematic equation.",
+   "round": 1
+  },
+  {
+   "title": "Average Velocity for Constant Acceleration",
+   "key": "kit/78ee6b17da4c3610.webp",
+   "pass": true,
+   "why": "Accurate v-t graph showing constant acceleration and average velocity at the midpoint.",
+   "round": 1
+  },
+  {
+   "title": "Displacement from Average Velocity",
+   "key": "kit/84e4d954934f6e24.webp",
+   "pass": true,
+   "why": "Accurate v-t graph showing trapezium area representing displacement from average velocity.",
+   "round": 1
+  },
+  {
+   "title": "Calculus Derivation: v = v₀ + at",
+   "key": "kit/7127f7fb268c8d69.webp",
+   "pass": true,
+   "why": "Clear, correct step-by-step calculus derivation flow for v = v0 + at.",
+   "round": 1
+  },
+  {
+   "title": "Calculus Derivation: x = x₀ + v₀t + ½at²",
+   "key": "kit/233f53d5191ad2e2.webp",
+   "pass": true,
+   "why": "The text-box flow clearly outlines the calculus steps to derive the position equation.",
+   "round": 1
+  },
+  {
+   "title": "Free Fall as Uniformly Accelerated Motion",
+   "key": "kit/e8c2947dc82f815f.webp",
+   "pass": true,
+   "why": "Accurately depicts an object in free fall with downward gravitational force mg and constant acceleration.",
+   "round": 1
+  },
+  {
+   "title": "Acceleration Due to Gravity: g ≈ 9.8 m/s²",
+   "key": "kit/5757efe8841e5b75.webp",
+   "pass": true,
+   "why": "Accurate a-t graph showing constant negative acceleration due to gravity for free fall.",
+   "round": 1
+  },
+  {
+   "title": "Free Fall Sign Convention: a = -g",
+   "key": "kit/a80d71f9fd570e68.webp",
+   "pass": true,
+   "why": "Clearly shows upward positive y-axis convention with downward acceleration a = -g.",
+   "round": 1
+  },
+  {
+   "title": "Free Fall Velocity from Rest: v = -gt",
+   "key": "kit/a3791a7a9dfd85a8.webp",
+   "pass": true,
+   "why": "Accurate v-t graph showing linear negative velocity for free fall from rest.",
+   "round": 1
+  },
+  {
+   "title": "Free Fall Position from Rest: y = -½gt²",
+   "key": "kit/545ec241f5ad0833.webp",
+   "pass": true,
+   "why": "Accurate y-t parabola graph for free fall from rest with correct equation and labels.",
+   "round": 1
+  },
+  {
+   "title": "Velocity is Zero at Maximum Height",
+   "key": "kit/70003fddfca47843.webp",
+   "pass": false,
+   "why": "The object is shown resting on the ground instead of at maximum height in the air.",
+   "round": 1
+  },
+  {
+   "title": "Symmetry in Free Fall: Time of Ascent and Descent",
+   "key": "kit/ee86dad37e8f474a.webp",
+   "pass": false,
+   "why": "The diagram plots y versus t, which is a parabola, but misrepresents free fall trajectory.",
+   "round": 1
+  },
+  {
+   "title": "Total Time of Flight for Vertical Projectiles",
+   "key": "kit/fcdd6e95dbe1a82c.webp",
+   "pass": true,
+   "why": "Accurately depicts vertical projectile motion, initial velocity, and zero net displacement condition.",
+   "round": 1
+  },
+  {
+   "title": "Maximum Height of a Vertical Projectile",
+   "key": "kit/123bed3a705c0e19.webp",
+   "pass": false,
+   "why": "The projectile is shown on the ground instead of at peak height H.",
+   "round": 1
+  },
+  {
+   "title": "Dual Physical Solutions in Quadratic Time Equations",
+   "key": "kit/47d3c8ca0434d3b9.webp",
+   "pass": true,
+   "why": "Accurately shows two distinct time roots t1 and t2 for the same height y.",
+   "round": 1
+  },
+  {
+   "title": "Slope of the Secant: Average Velocity",
+   "key": "kit/bc986cc709feeb5f.webp",
+   "pass": true,
+   "why": "Accurately depicts position-time graph with secant line showing average velocity between P1 and P2.",
+   "round": 2
+  },
+  {
+   "title": "Convergence of Average to Instantaneous Velocity",
+   "key": "kit/12a7adbe380a8663.webp",
+   "pass": true,
+   "why": "Accurately illustrates secant lines converging to a tangent on an x-t graph as Delta t shrinks.",
+   "round": 2
+  },
+  {
+   "title": "Interpreting Position-Time (x-t) Graphs",
+   "key": "kit/ff96f171d6868dfe.webp",
+   "pass": true,
+   "why": "Accurately shows position-time graph curvatures illustrating positive, negative, and zero acceleration.",
+   "round": 2
+  },
+  {
+   "title": "Velocity is Zero at Maximum Height",
+   "key": "kit/0eae74481f1db185.webp",
+   "pass": false,
+   "why": "The diagram shows a ball resting on a surface, completely failing to represent vertical projectile motion.",
+   "round": 2
+  },
+  {
+   "title": "Symmetry in Free Fall: Time of Ascent and Descent",
+   "key": "kit/d761a40190e1cb08.webp",
+   "pass": true,
+   "why": "Accurately shows the symmetric parabola of vertical free fall motion with time-height coordinates.",
+   "round": 2
+  },
+  {
+   "title": "Maximum Height of a Vertical Projectile",
+   "key": "kit/d0d4fbf4b8bd9072.webp",
+   "pass": false,
+   "why": "The projectile is resting on the ground instead of showing vertical motion and maximum height.",
+   "round": 2
+  },
+  {
+   "title": "The Point Object Approximation",
+   "key": "kit/5dba29892c4c621c.webp",
+   "pass": true,
+   "why": "Clearly illustrates the point object approximation with a mass point, normal force, and weight.",
+   "round": 3
+  },
+  {
+   "title": "Average vs. Instantaneous Velocity",
+   "key": "kit/b9e163d5a8f48023.webp",
+   "pass": true,
+   "why": "Accurately illustrates average velocity via secant and instantaneous velocity via tangent on an x-t graph.",
+   "round": 3
+  },
+  {
+   "title": "Acceleration as a Vector: Direction and Signs",
+   "key": "kit/e45719c12c396979.webp",
+   "pass": true,
+   "why": "Clearly illustrates velocity and acceleration vector directions for sign conventions.",
+   "round": 3
+  },
+  {
+   "title": "Velocity is Zero at Maximum Height",
+   "key": "kit/6faf64fa067fd7bd.webp",
+   "pass": true,
+   "why": "Accurate representation of zero velocity and constant downward acceleration at maximum height.",
+   "round": 3
+  }
+ ],
+ "figure_unresolved": [
+  "Maximum Height of a Vertical Projectile"
+ ],
+ "concept_figures": 1,
+ "import": {
+  "checked": 45,
+  "imported": 45,
+  "added": 45,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-miasl-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "The Point Object Approximation",
+   "gist": "Objects are treated as mathematical points if their size is negligible compared to the distances they travel during the motion.",
+   "core": "In mechanics, real objects have complex shapes and internal motions (like a car's wheels spinning). However, if a car travels 100 km, its 4-meter length is insignificant. We simplify the object to a single point to track its overall translation. This 'point object' approximation allows us to ignore rotation and internal vibrations, focusing strictly on the path of the center. It is a standard simplification in kinematics and dynamics unless the problem specifically involves the object's dimensions or rotation. If the distance moved is comparable to the object's size, the approximation fails.",
+   "example": "Earth's diameter is ~12,700 km, but it travels ~940 million km in its orbit. For orbital calculations, Earth is a point. For local weather, it is not.\nCheck: 10⁴ / 10⁸ is very small.",
+   "shortcut": "If the object size is not given or is very small vs. the path, treat it as a point.",
+   "insight": "From a plane at 30,000 feet, a massive ship in the ocean looks like a tiny dot. That dot is the point object.",
+   "trap": "Treating a train as a point object when calculating the time it takes to completely cross a short bridge.",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/5dba29892c4c621c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Kinematics: Describing Motion Without Causes",
+   "gist": "Kinematics focuses on 'how' an object moves (position, velocity, acceleration) without investigating 'why' (forces, mass).",
+   "core": "Kinematics is the branch of mechanics that provides a language to describe motion. It uses parameters like displacement, time, velocity, and acceleration to map out an object's trajectory. Crucially, kinematics does not concern itself with the forces (like gravity or friction) or the properties of the object (like mass) that cause the motion. Those 'causes' are the subject of Dynamics (Newton's Laws). In this chapter, we treat acceleration as a given value and calculate its effects. Kinematics provides the 'geometry of motion' and is valid regardless of what force is driving the system.",
+   "example": "Stating that a car accelerates at 2 m/s² from rest and reaches 20 m/s is Kinematics. Asking how much fuel or engine force was needed is Dynamics.\nCheck: Units are purely spatial and temporal (m, s).",
+   "shortcut": "Kinematics = Path & Timing. Dynamics = Forces & Mass.",
+   "insight": "Kinematics is like describing the movie you are watching; Dynamics is like explaining how the projector and actors made it happen.",
+   "trap": "Trying to include mass (m) in pure kinematic equations like v = u + at. Mass only appears when forces are involved.",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/092214946aff3eb3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Rectilinear Motion: Movement in a Straight Line",
+   "gist": "Rectilinear motion is the simplest form of motion, where an object moves along a single straight-line path.",
+   "core": "When an object's trajectory is a straight line, we call it rectilinear motion. This reduces the problem to one dimension, requiring only a single coordinate (usually x) to describe the position. Even if the object moves back and forth, as long as it stays on that line, it is rectilinear. In such cases, vectors are simplified to scalars with positive or negative signs indicating direction. Many complex motions can be broken down into rectilinear components. This chapter focuses on rectilinear motion with constant acceleration, which leads to the famous three equations of motion.",
+   "example": "An elevator moving up and down its shaft or a sprinter running a 100m straight dash are examples of rectilinear motion.\nCheck: Path is 1D.",
+   "shortcut": "In 1D motion, vector arrows are replaced by + and - signs.",
+   "insight": "A bead sliding on a straight, tight wire is constrained to rectilinear motion.",
+   "trap": "Assuming rectilinear motion means constant velocity. It only means the path is straight; the speed can change.",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/6e3087f6716231fd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Slope of the Secant: Average Velocity",
+   "gist": "The slope of a line segment (secant) connecting two points on a position-time graph represents the average velocity over that interval.",
+   "core": "To find the average velocity between two times t1 and t2, we look at the corresponding positions x1 and x2 on an x-t graph. By drawing a straight line (a secant) through these two points (P1 and P2), the slope of this line is calculated as (x2 - x1) / (t2 - t1). This ratio is precisely the definition of average velocity. While the object's actual path between P1 and P2 might be curved (indicating changing speed), the secant slope averages out these variations. This is the geometric precursor to finding instantaneous velocity.",
+   "formula": "v_{avg} = \\frac{x_2 - x_1}{t_2 - t_1}",
+   "example": "At t=1s, x=2m. At t=4s, x=14m. Slope of secant = (14-2)/(4-1) = 12/3 = 4 m/s. The average velocity is 4 m/s.\nCheck: (m)/(s) = m/s.",
+   "shortcut": "Secant slope = Average Velocity. Tangent slope = Instantaneous Velocity.",
+   "insight": "A secant line 'cuts' the curve, representing a 'summary' of the motion between two separate events.",
+   "trap": "Using the average of the initial and final velocities instead of the slope of the secant, unless acceleration is constant.",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/bc986cc709feeb5f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Velocity as a Derivative: v = dx/dt",
+   "gist": "Instantaneous velocity is the first-order derivative of position with respect to time, representing the rate of change of position.",
+   "core": "In kinematics, average velocity often fails to capture the details of motion over a duration. To find the velocity at a specific moment, we take the limit of average velocity as the time interval approaches zero. Mathematically, this is the derivative of position $x$ with respect to time $t$. Geometrically, this represents the slope of the tangent to the $x$-$t$ graph at that specific instant. This definition is essential for non-uniform motion where velocity is constantly changing. It applies to any smooth position-time function in an inertial frame. The derivative exists only if the function is continuous and differentiable at that point.",
+   "formula": "v = \\lim_{\\Delta t \\to 0} \\frac{\\Delta x}{\\Delta t} = \\frac{dx}{dt}",
+   "example": "A particle moves such that $x(t) = 5t^2 + 2$ meters. To find velocity at $t = 3$ s: $v = dx/dt = d(5t^2+2)/dt = 10t$. Substituting $t=3$, $v = 10(3) = 30$ m/s.\nCheck: $x(3)=47$ m, $x(3.01)=47.3005$ m, $\\Delta x/\\Delta t = 0.3005/0.01 = 30.05$ m/s, which is close to 30.",
+   "shortcut": "For a power function $x = kt^n$, the velocity is always $v = nkt^{n-1}$. Just pull the power down and reduce the exponent by one.",
+   "insight": "Think of the speedometer in a car; it doesn't show your average for the trip, but the 'dx/dt' of your position at that very heartbeat.",
+   "trap": "Confusing $\\Delta x/\\Delta t$ (average) with $dx/dt$ (instantaneous) over large time intervals in non-uniform motion.",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/850494374fff1faf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Numerical Velocity: Slope of the x-t Graph",
+   "gist": "Velocity at any point on a position-time curve is the slope of the tangent line drawn at that specific time.",
+   "core": "When position $x$ is expressed as $0.08t^3$, the velocity is not constant. By applying the rules of differential calculus, specifically the power rule, we find the velocity function $v(t) = d(0.08t^3)/dt = 0.24t^2$. For a specific time like $t = 4$ s, we substitute the value into the derived expression to get the instantaneous rate of change. This numerical approach replaces the need for drawing infinitely many secant lines or measuring tangents manually. This method is valid for any algebraic or transcendental function of time provided it is differentiable. It is the standard way to solve JEE problems involving variable motion.",
+   "formula": "v = \\frac{d}{dt}(0.08t^3) = 0.24t^2",
+   "example": "Given $x = 0.08t^3$, find $v$ at $t=4$ s. \nStep 1: Differentiate $x$ w.r.t $t$: $v = 0.08 \\times 3 \\times t^2 = 0.24t^2$. \nStep 2: Plug in $t=4$: $v = 0.24 \\times (4)^2 = 0.24 \\times 16 = 3.84$ m/s.\nCheck: The unit is meters/seconds which matches velocity.",
+   "shortcut": "If $x \\propto t^3$, then $v \\propto t^2$. The degree of the time variable in velocity is always one less than in position.",
+   "insight": "The '3' in the exponent 'shifts' to become a multiplier, showing how the rate of change itself grows as time increases.",
+   "trap": "Substituting the time $t$ into the position formula first and then trying to differentiate a constant value (which gives zero).",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/e194cec242868637.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Direction in 1D Motion: The ± Sign",
+   "gist": "In straight-line motion, the algebraic sign (plus or minus) completely describes the direction of the velocity vector.",
+   "core": "Since motion is restricted to a single axis (rectilinear), a vector's full direction can be simplified to a choice between two opposite ways. By convention, motion to the right or upward is usually positive ($+$), and motion to the left or downward is negative ($-$). A velocity of $-10$ m/s does not mean 'less than zero' speed; it means a speed of $10$ m/s in the negative coordinate direction. This simplification allows us to treat vector equations as scalar equations with signed values. This convention is used throughout mechanics for displacement, velocity, and acceleration. The choice of which direction is positive is arbitrary but must be consistent.",
+   "formula": "\\vec{v} = \\pm |v| \\hat{i}",
+   "example": "A ball is thrown up at $20$ m/s. Taking 'up' as positive, $v = +20$ m/s. \nWhen it falls back down at the same speed, $v = -20$ m/s. \nIts speed in both cases is $|v| = 20$ m/s. \nCheck: Sign indicates direction, magnitude indicates speed.",
+   "shortcut": "Always define your positive axis before starting a problem. Usually, right/up is $+$ and left/down is $-$.",
+   "insight": "In 1D, the '+' and '-' signs act as the 'heads' and 'tails' of the direction arrow.",
+   "trap": "Assuming a negative velocity always means the object is slowing down (decelerating); it just means it is moving 'backward'.",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/d7dd6c8bfc643ae2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Zero Velocity of a Stationary Object",
+   "gist": "If an object's position remains constant over time, its derivative and consequently its velocity are zero.",
+   "core": "Mathematically, the derivative of any constant is zero. Physically, if an object is at rest, its position $x(t) = C$ (where $C$ is a constant). Since there is no change in position ($\\Delta x = 0$) for any time interval $\\Delta t$, the ratio $\\Delta x / \\Delta t$ is always zero. This holds true for both average and instantaneous velocity. On a position-time graph, this state is represented by a horizontal line (zero slope). This is the simplest state of motion described by Newton's First Law (when net force is zero). It applies to all stationary frames.",
+   "formula": "x = \\text{const} \\implies v = \\frac{dx}{dt} = 0",
+   "example": "A book is at $x = 2$ m from a wall. After $10$ s, it is still at $x = 2$ m. \n$v = [x(10) - x(0)] / 10 = (2 - 2) / 10 = 0$ m/s. \nCheck: Slope of a horizontal line $x=2$ is indeed $0$.",
+   "shortcut": "Look at the $x$-$t$ graph. If it's a flat horizontal line, $v = 0$ instantly.",
+   "insight": "Zero velocity is just a special case of motion where the 'change' happens to be nothing at all.",
+   "trap": "Confusing 'constant position' (where $v=0$) with 'constant velocity' (where $a=0$ but $v$ can be non-zero).",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/21ab622e7f878c4c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Convergence of Average to Instantaneous Velocity",
+   "gist": "As the time interval $\\Delta t$ shrinks toward zero, the average velocity calculated over that interval converges to the instantaneous velocity.",
+   "core": "Instantaneous velocity is conceptually the 'limit' of average velocity. NCERT's worked table of average velocities demonstrates this by taking smaller and smaller intervals (e.g., $2.0$ s, $1.0$ s, $0.1$ s, $0.01$ s) centered at a point. As $\\Delta t \\to 0$, the ratio $\\Delta x / \\Delta t$ stabilizes at a specific value. This limit is the derivative. This process turns a chord (secant) on an $x$-$t$ graph into a tangent at a single point. This numerical convergence is the foundation of calculus in physics. It applies whenever the motion is continuous and the function has no 'breaks'.",
+   "formula": "v = \\lim_{\\Delta t \\to 0} \\frac{\\Delta x}{\\Delta t}",
+   "example": "For $x = t^2$, at $t=2$ s: \nIf $\\Delta t = 1$ s (interval $1.5$ to $2.5$): $v_{avg} = (2.5^2 - 1.5^2)/1 = 4.0$ m/s. \nIf $\\Delta t = 0.1$ s (interval $1.95$ to $2.05$): $v_{avg} = (2.05^2 - 1.95^2)/0.1 = 4.0$ m/s. \nThe values converge to exactly $4$ m/s. \nCheck: $dx/dt$ of $t^2$ is $2t$; at $t=2$, $v=4$.",
+   "shortcut": "The smaller the $\\Delta t$ used in the calculation, the closer your 'average' result is to the 'true' instantaneous velocity.",
+   "insight": "Zooming into a curve makes it look like a straight line; the slope of that 'straight' tiny segment is the instantaneous velocity.",
+   "trap": "Thinking that $\\Delta t = 0$ is allowed in the denominator; it must 'approach' zero, not 'be' zero (which is undefined).",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/12a7adbe380a8663.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Average vs. Instantaneous Velocity",
+   "gist": "Average velocity ignores the path's details between two points, while instantaneous velocity describes the state of motion at every single moment.",
+   "core": "Average velocity is a 'macro' view, defined as the net displacement divided by the total time taken: $v_{avg} = (x_2 - x_1) / (t_2 - t_1)$. It only cares about where you started and where you ended. Instantaneous velocity is the 'micro' view, given by the derivative $dx/dt$. For a trip where a car stops at traffic lights, the average velocity might be $30$ km/h, but the instantaneous velocity varies from $0$ to $60$ km/h. Only in uniform motion (zero acceleration) are the two values always equal. In JEE problems, check if the interval is 'finite' (average) or 'at an instant' (instantaneous).",
+   "formula": "v_{avg} = \\frac{\\Delta x}{\\Delta t}, \\quad v = \\frac{dx}{dt}",
+   "example": "$x = t^2$. For $t=0$ to $2$ s: \n$v_{avg} = (2^2 - 0^2)/(2 - 0) = 4/2 = 2$ m/s. \nAt $t=1$ s (the midpoint): $v = 2t = 2(1) = 2$ m/s. \nAt $t=2$ s: $v = 2(2) = 4$ m/s. \nCheck: In this specific case ($a=const$), average $v$ equals the instantaneous $v$ at the time midpoint.",
+   "shortcut": "If acceleration is constant, $v_{avg}$ over an interval $[t_1, t_2]$ is simply the arithmetic mean: $(v_1 + v_2) / 2$.",
+   "insight": "Average velocity is like the final score of a game; instantaneous velocity is the play-by-play commentary.",
+   "trap": "Using the formula $(u+v)/2$ for average velocity when acceleration is NOT constant.",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/b9e163d5a8f48023.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s01",
+   "title": "Continuity in Smooth Position-Time Graphs",
+   "gist": "A smooth, unbroken x-t graph implies that the velocity is continuous and well-defined at every point in time.",
+   "core": "Real objects cannot teleport or change velocity infinitely fast, since that needs infinite force. So the position-time graph $x(t)$ is generally smooth, with no jumps and no sharp corners where the derivative is undefined. A corner would imply an instantaneous, infinite change in velocity, hence infinite acceleration. Calculus then gives velocity at every point of such a curve. A straight line gives constant velocity, and a smooth curve gives continuously changing velocity. Velocity fails to exist where the left-hand and right-hand slopes disagree at a kink or jump, because the difference quotient has no single limit.",
+   "formula": "v(t) = \\lim_{h \\to 0} \\frac{x(t+h) - x(t)}{h}",
+   "example": "A graph shows a parabolic $x = t^2$ for $t < 2$ and a straight line $x = 4t - 4$ for $t \\ge 2$. \nAt $t=2$, $x = 4$ for both. \nSlope for $t < 2$ is $2t = 4$. \nSlope for $t > 2$ is $4$. \nSince the slopes match at $t=2$, the velocity is continuous at $4$ m/s. \nCheck: No sharp corner at $t=2$.",
+   "shortcut": "Look for 'kinks' or sharp points in the graph. At a kink, the instantaneous velocity is not uniquely defined.",
+   "insight": "Nature hates jumps; an object's position must flow smoothly from one point to the next.",
+   "trap": "Assuming velocity exists at a 'jump' in the position graph (teleportation), which is physically impossible.",
+   "ncert": "NCERT Physics XI, 2.2 Introduction",
+   "figure": {
+    "key": "kit/054d1dba3c8f6308.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Average Acceleration: The Velocity Change Rate",
+   "gist": "Average acceleration is defined as the total change in velocity divided by the time interval over which the change occurs.",
+   "core": "In physics, we quantify the change in motion as the time rate of velocity change. Average acceleration measures the 'average' rate at which an object's velocity vector evolves. Since velocity is a vector, even if the speed stays constant but the direction changes (like in circular motion), there is an acceleration. This calculation gives the uniform acceleration that would produce the same net velocity change in the same time. The direction of average acceleration is the same as the direction of the change in velocity vector, not necessarily the direction of motion. It is used when comparing two distinct snapshots of motion. The result fails to describe motion details within the interval if the acceleration is not constant.",
+   "formula": "\\bar{a} = \\frac{v_2 - v_1}{t_2 - t_1} = \\frac{\\Delta v}{\\Delta t}",
+   "example": "A car moving north at 10 m/s speeds up to 25 m/s in 5 s. Here v1 = 10, v2 = 25, Δt = 5. Average acceleration a = (25 - 10) / 5 = 15 / 5 = 3 m/s² North. Check: Unit is m/s per s which is m/s².",
+   "shortcut": "Average acceleration depends only on the initial and final velocities, regardless of the path taken between them.",
+   "insight": "Galileo discovered that for free-falling bodies, velocity change is proportional to time, not distance, establishing time-based acceleration as a fundamental constant.",
+   "trap": "Confusing speed change with velocity change; in a U-turn, speed might be constant but acceleration is massive.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/7b6e6b49ab7ac96e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Instantaneous Acceleration: Motion at an Instant",
+   "gist": "Instantaneous acceleration is the limit of average acceleration as the time interval becomes infinitesimally small.",
+   "core": "When the rate of velocity change varies, we need the acceleration at a specific moment. This is 'instantaneous acceleration', found by shrinking the time interval Δt toward zero. In this limit, the ratio Δv/Δt becomes the derivative dv/dt. This value tells us how fast and in what direction the velocity is changing right now. In JEE problems, if a formula for velocity as a function of time v(t) is given, you must differentiate it to find the acceleration. For constant acceleration, the instantaneous and average values are identical. This concept allows us to track non-uniform motion precisely. The definition assumes velocity is a differentiable function of time.",
+   "formula": "a = \\lim_{\\Delta t \\to 0} \\frac{\\Delta v}{\\Delta t} = \\frac{dv}{dt}",
+   "example": "A particle's velocity is v = (3t² + 2) m/s. At t = 2 s, acceleration a = dv/dt = d/dt(3t² + 2) = 6t. So, a = 6(2) = 12 m/s². Check: the coefficient 6 in 6t has units m/s³, so 6t has units m/s³ × s = m/s².",
+   "shortcut": "If you have a v-t equation, just differentiate once. If you have an x-t equation, differentiate twice (d²x/dt²).",
+   "insight": "Just as a speedometer shows instantaneous speed, an 'accelerometer' (like in a smartphone) measures instantaneous acceleration.",
+   "trap": "Mistaking 'v/t' for acceleration; acceleration is the change in velocity over time, not the ratio of velocity to time.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/ca223acd982bb454.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Acceleration Units and Vector Nature",
+   "gist": "The SI unit of acceleration is m/s², and it can arise from changes in speed, direction, or both.",
+   "core": "Acceleration is a vector quantity, meaning it has both magnitude and direction. Its SI unit is meters per second squared (m/s²). Because velocity is speed with direction, acceleration occurs if the object speeds up, slows down, or simply turns. For example, a car moving at a constant speed on a circular track is accelerating because its direction changes continuously. In 1D motion, a positive acceleration means velocity is increasing in the positive direction, while negative acceleration (retardation) means it is decreasing. In 3D, acceleration is the vector sum of its components. The unit m/s² represents how many 'meters per second' the velocity changes every 'second'.",
+   "formula": "[a] = L T^{-2} \\text{ (SI: m/s}^2)",
+   "example": "A ball hits a wall at 5 m/s and bounces back at 5 m/s in 0.1 s. Taking right as positive: v1 = 5, v2 = -5. a = (-5 - 5) / 0.1 = -10 / 0.1 = -100 m/s². The magnitude is 100 m/s². Check: (m/s)/s = m/s².",
+   "shortcut": "In 1D, if velocity and acceleration have the same sign, the object speeds up. If they have opposite signs, it slows down.",
+   "insight": "Think of m/s² as (m/s) / s. It tells you the 'gain in speed' per unit of time.",
+   "trap": "Thinking acceleration is zero if speed is constant; it is only zero if velocity (speed AND direction) is constant.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/6698bab8a1846c1b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Slopes on Velocity-Time (v-t) Graphs",
+   "gist": "The slope of a v-t graph represents acceleration: secant slope for average, tangent slope for instantaneous.",
+   "core": "Graphical analysis is a powerful tool in mechanics. On a velocity-time (v-t) plot, acceleration is represented by the slope. If you pick two points on the curve and draw a straight line (secant) between them, the slope of that line is the average acceleration for that interval. If you look at a single point and draw a tangent line, the slope of that tangent is the instantaneous acceleration. A constant slope indicates uniform acceleration (a straight line). A zero slope means constant velocity (zero acceleration). A positive slope means the object is accelerating in the positive direction. The area under this same curve gives the displacement. This holds for any continuous motion.",
+   "formula": "a = \\tan \\theta = \\frac{dv}{dt}",
+   "example": "On a v-t graph, velocity increases from 2 m/s to 10 m/s over 4 seconds as a straight line. Slope = (10 - 2) / 4 = 8 / 4 = 2. Thus, acceleration is 2 m/s². Check: Slope is (y2-y1)/(x2-x1) with units (m/s)/s.",
+   "shortcut": "Steeper slope = higher acceleration. Horizontal line = zero acceleration. Vertical line = infinite acceleration (impossible).",
+   "insight": "The slope at a point on a v-t graph is like the 'tilt' of the motion—how aggressively the velocity is being pushed up or down.",
+   "trap": "Finding the slope of a position-time graph and calling it acceleration. Slope of x-t is velocity, not acceleration.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/00de59a32f5d1dd8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Interpreting Position-Time (x-t) Graphs",
+   "gist": "The curvature of an x-t graph reveals acceleration: upward curve is positive, downward is negative.",
+   "core": "While the slope of an x-t graph gives velocity, its curvature (concavity) tells us about acceleration. If the graph curves upward (concave up, like a 'smile'), the velocity is increasing, indicating positive acceleration. If it curves downward (concave down, like a 'frown'), the velocity is decreasing, indicating negative acceleration. A straight line on an x-t graph has a constant slope, meaning constant velocity and therefore zero acceleration. These shapes come from the kinematic equation x = ut + ½at². For a fixed 'a', the x-t relation is quadratic (parabolic). In JEE, a sharp 'kink' in the graph implies an abrupt, unrealistic change in velocity.",
+   "formula": "a = \\frac{d^2x}{dt^2}",
+   "example": "An object's position is x = 5t². Velocity v = dx/dt = 10t. Acceleration a = dv/dt = 10 m/s². Since a > 0, the x-t graph is a parabola opening upwards. Check: x is proportional to t², which is the standard form for constant 'a'.",
+   "shortcut": "Smile = Positive Acceleration (+a); Frown = Negative Acceleration (-a); Straight Line = No Acceleration (a=0).",
+   "insight": "Acceleration is the 'bending' of the path in time. The more it bends away from a straight line, the greater the acceleration.",
+   "trap": "Thinking a negative slope on an x-t graph means negative acceleration. Slope is velocity; only the curve shape tells you acceleration.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/ff96f171d6868dfe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Acceleration as a Vector: Direction and Signs",
+   "gist": "Acceleration is a vector whose sign is determined by the coordinate system's positive axis, representing the time-rate of change of velocity.",
+   "core": "Acceleration results whenever velocity changes in magnitude, direction, or both. It is defined as the change in velocity divided by the time interval. Because it is a vector, we must first define a positive x-direction. If velocity changes toward the positive direction, acceleration is positive; if it changes toward the negative direction, it is negative. A positive acceleration can mean an object is speeding up in the positive direction or slowing down in the negative direction. The SI unit is m/s². This vector nature is essential for describing motion in one or more dimensions. It is always zero if velocity is constant in both speed and direction.",
+   "formula": "\\vec{a}_{avg} = \\frac{\\vec{v}_2 - \\vec{v}_1}{t_2 - t_1}",
+   "example": "A car moving at +20 m/s brakes to +5 m/s in 3 s. a = (5 - 20) / 3 = -15 / 3 = -5 m/s². The negative sign indicates acceleration is directed opposite to the positive velocity. Check: (m/s)/s = m/s².",
+   "shortcut": "The sign of 'a' depends solely on the direction of change in 'v', not necessarily the direction of motion.",
+   "insight": "Think of acceleration as a 'push' or 'pull' on the velocity vector. A pull against the motion reduces speed; a pull with the motion increases it.",
+   "trap": "Assuming negative acceleration always means 'slowing down'. It actually means acceleration points in the negative axis direction.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/e45719c12c396979.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Constant Acceleration: Average vs Instantaneous",
+   "gist": "For motion with a fixed acceleration, the average acceleration over any time interval is identical to the instantaneous acceleration at any moment.",
+   "core": "When an object's velocity changes by equal amounts in equal time intervals, its acceleration is constant (uniform). In this specific case, the velocity-time graph is a straight line. Because the rate of change is steady, the slope of the line connecting any two points (average acceleration) is the same as the slope of the tangent at any specific point (instantaneous acceleration). Most introductory mechanics problems assume this condition to simplify calculations. Under constant acceleration, the kinematic equations like v = u + at are strictly valid. This condition fails if the net force acting on the object varies with time or position.",
+   "formula": "a_{avg} = a_{inst} = \\text{constant}",
+   "example": "An object starts from rest (u=0) and reaches 20 m/s in 4 s with uniform acceleration. a = (20 - 0)/4 = 5 m/s². At t=2 s, v = u + at = 0 + 5(2) = 10 m/s. The instantaneous acceleration at t=2 s remains 5 m/s². Check: 20 m/s / 4 s = 5 m/s².",
+   "shortcut": "If the v-t graph is a straight line, acceleration is constant and equals the slope.",
+   "insight": "Constant acceleration is like a steady gravity field near Earth; every second, the speed of a falling object increases by exactly the same amount.",
+   "trap": "Using v = u + at when acceleration is a function of time, such as a = 3t².",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/c700e6a9cc1f0532.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Displacement from Velocity-Time Area",
+   "gist": "The area enclosed between the velocity-time curve and the time axis represents the total displacement of the object over that interval.",
+   "core": "The geometric area under a v-t curve equals the integral of velocity with respect to time, which is the definition of displacement. For any interval from t₁ to t₂, the area is the sum of infinitesimal rectangles (v dt). Areas above the time axis (positive v) represent positive displacement, while areas below the axis (negative v) represent negative displacement. To find total distance, take the magnitude of these areas; for displacement, preserve their signs. This principle applies to all types of motion, whether the acceleration is constant or variable. It is a visual representation of the fundamental theorem of calculus.",
+   "formula": "\\Delta x = \\int_{t_1}^{t_2} v(t) \\, dt",
+   "example": "A particle moves with v = 10 m/s for 5 s, then v = -5 m/s for 2 s. Displacement = (10 × 5) + (-5 × 2) = 50 - 10 = 40 m. Total distance = |50| + |-10| = 60 m. Check: Velocity × time = [L/T] × [T] = [L].",
+   "shortcut": "Area above t-axis is '+', area below is '-'. Add them algebraically for displacement.",
+   "insight": "Even if velocity changes erratically, the total 'footprint' on the graph tells you exactly how far you ended up from the start.",
+   "trap": "Confusing the area for distance when the velocity crosses the time axis (becomes negative).",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/0dc6ae22fa530ccf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Constant Velocity: The Rectangular Displacement",
+   "gist": "For an object moving at a constant velocity u, the displacement is simply the area of a rectangle with height u and width T.",
+   "core": "When velocity is constant, there is no acceleration, and the v-t graph is a horizontal straight line parallel to the time axis. Over a time interval T, the region under this line forms a rectangle. The height of this rectangle is the constant velocity u, and its base is the duration T. The area, calculated as length times breadth (u × T), gives the displacement. This is the simplest case of the area-displacement rule. It serves as the baseline for understanding more complex motions where velocity changes. If u is negative, the rectangle is below the axis, indicating displacement in the negative direction.",
+   "formula": "\\Delta x = u \\times T",
+   "example": "A cyclist moves at a steady 8 m/s for 15 s. The v-t graph is a horizontal line at v=8. Area = 8 m/s × 15 s = 120 m. Thus, the displacement is 120 m. Check: m/s × s = m.",
+   "shortcut": "For constant speed, just multiply: Distance = Speed × Time.",
+   "insight": "A rectangle on a v-t graph represents the most 'boring' motion: no speeding up, no slowing down, just steady progress.",
+   "trap": "Using this simple product when velocity is changing (i.e., when acceleration is present).",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/84d4548a047f5892.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Dimensional Consistency of v-t Area",
+   "gist": "The product of the units on the v and t axes yields the unit of displacement, proving that the 'area' physically represents a length.",
+   "core": "In a velocity-time graph, the y-axis represents velocity with dimensions [LT⁻¹] and the x-axis represents time with dimension [T]. When we calculate the 'area' under the curve, we are effectively multiplying these two quantities. Dimensionally, [LT⁻¹] × [T] = [L], which is the dimension of length or displacement. This explains why a geometric area, which usually has units of m², can represent a physical distance in meters. This principle of dimensional analysis ensures that the area under any rate-versus-time graph gives the total change in the quantity being measured. This holds for any functional form of velocity.",
+   "formula": "[v] \\times [t] = [L T^{-1}] \\times [T] = [L]",
+   "example": "Consider a v-t rectangle with height 10 m/s and base 5 s. Area = 10 × 5 = 50. Units = (m/s) × (s) = m. The result is 50 meters. Check: The seconds cancel out perfectly, leaving meters.",
+   "shortcut": "Always check the product of axis units to identify what the area under a graph represents.",
+   "insight": "Graphs in physics aren't just shapes; their slopes and areas are new physical quantities defined by the product or ratio of the axes.",
+   "trap": "Thinking the area must have units of m² just because it is called 'area'.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/3758d62d22dda669.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Continuity of Motion: No Abrupt Changes",
+   "gist": "Physical quantities like velocity and acceleration cannot change instantly; they must evolve continuously in any realistic scenario.",
+   "core": "In ideal mathematical models, we might see 'kinks' or sharp corners in graphs, but real physical processes are smooth. An abrupt change in velocity would imply an infinite acceleration, which requires an infinite force—something impossible in nature. Similarly, acceleration itself changes continuously as forces are applied or removed. When you kick a ball, the force increases from zero to a peak and back to zero over a finite (though small) time interval. Therefore, v(t) and a(t) are differentiable functions in reality. This continuity is a fundamental aspect of classical mechanics. We only use 'sharp' graphs as approximations for very rapid changes.",
+   "formula": "a = \\lim_{\\Delta t \\to 0} \\frac{\\Delta v}{\\Delta t} \\neq \\infty",
+   "example": "A car hitting a wall doesn't stop in 0 s. If it goes from 20 m/s to 0 in 0.1 s, a = -200 m/s². If it stopped in 0 s, 'a' would be infinite, requiring infinite force. Check: F = ma; if a → ∞, F → ∞.",
+   "shortcut": "Real-world v-t and x-t graphs never have perfectly sharp corners; they are always rounded.",
+   "insight": "Nature 'hates' infinite rates of change. Everything takes at least a tiny sliver of time to happen.",
+   "trap": "Believing a velocity can change from 5 m/s to 10 m/s at exactly t = 2 s without passing through 7 m/s.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/cedb96823e28e586.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Kinks in Graphs and Differentiability",
+   "gist": "Sharp corners (kinks) in x-t or v-t graphs indicate points where the derivative (velocity or acceleration) is not defined, representing idealized motion.",
+   "core": "A 'kink' in a position-time graph means the slope (velocity) changes instantly, while a kink in a velocity-time graph means the acceleration changes instantly. Mathematically, the function is not differentiable at these sharp points. In NCERT diagrams, these kinks are often used to simplify problems, such as a ball bouncing off a wall. However, in reality, such points are always 'rounded' because the interaction occurs over a finite time. When analyzing a graph with kinks, be aware that the acceleration is technically undefined at the vertex. Such models are used when the duration of change is negligible compared to the total time of motion.",
+   "formula": "v = \\frac{dx}{dt} \\text{ (undefined at kinks)}",
+   "example": "An x-t graph consists of two straight lines meeting at t=2s. For t<2, slope=2 m/s. For t>2, slope= -2 m/s. At t=2, the velocity jumps from 2 to -2. The 'kink' at t=2 is where 'v' is non-differentiable. Check: Slope jump indicates impulsive force.",
+   "shortcut": "A sharp corner in x-t graph = instant velocity change. A sharp corner in v-t graph = instant acceleration change.",
+   "insight": "Kinks are the 'cartoon version' of physics—they skip the messy details of what happens during a collision.",
+   "trap": "Trying to calculate a single, finite acceleration at the exact moment of a sharp kink in a v-t graph.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/30a3ed4ba15c617d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Galileo’s Conclusion on Free Fall",
+   "gist": "Galileo discovered that for all objects in free fall, the rate of change of velocity with time (acceleration) is constant, regardless of mass.",
+   "core": "Before Galileo, it was debated whether velocity changes with distance or time. Galileo's experiments with inclined planes and falling bodies proved that velocity increases linearly with time. He concluded that the change in velocity per unit distance actually decreases as the object falls further. Crucially, he found that in the absence of air resistance, all objects accelerate toward Earth at the same constant rate. This 'constant of motion' is known as the acceleration due to gravity (g). This defied the Aristotelian view that heavier objects fall faster. It laid the groundwork for Newton's laws of motion.",
+   "formula": "a = g \\approx 9.8 \\text{ m/s}^2",
+   "example": "A 1 kg stone and a 10 kg boulder are dropped from a tower. Neglecting air, both gain velocity at a rate of 9.8 m/s every second. After 2 s, both have v = 19.6 m/s. Check: 9.8 × 2 = 19.6 m/s.",
+   "shortcut": "In a vacuum, 'g' is the same for a feather and a hammer.",
+   "insight": "Galileo used inclined planes to 'slow down' gravity, making it easier to measure time with the primitive clocks of his era.",
+   "trap": "Thinking that heavy objects have more acceleration because they have more weight.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/6191056a816ef5ae.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Negative Acceleration vs. Speeding Down",
+   "gist": "Negative acceleration indicates the direction of the acceleration vector; it only means 'slowing down' if the velocity is currently positive.",
+   "core": "The sign of acceleration (+ or -) depends entirely on the chosen coordinate system. If an object is moving in the negative direction (v is negative) and its acceleration is also negative, the object is actually speeding up in that negative direction. Conversely, if an object moves in the positive direction (v is positive) but has negative acceleration, it slows down. Therefore, 'negative acceleration' and 'deceleration' are not synonymous. Deceleration only happens when the acceleration vector points opposite to the velocity vector. In JEE problems, always track the signs of both v and a to determine if speed is increasing.",
+   "formula": "\\text{Speeding up if } \\text{sign}(v) = \\text{sign}(a)",
+   "example": "An object moves at v = -10 m/s. It has a = -2 m/s². After 1 s, v = -10 + (-2)(1) = -12 m/s. The speed increased from 10 to 12 m/s despite negative acceleration. Check: |-12| > |-10|.",
+   "shortcut": "Same signs for v and a? Speeding up. Opposite signs? Slowing down.",
+   "insight": "Imagine a car in reverse: if you floor the gas (negative acceleration), you speed up backwards!",
+   "trap": "Automatically assuming 'a = -9.8 m/s²' means the object must be slowing down.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/2ca78130cefbd207.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Retardation: Opposing Velocity and Acceleration",
+   "gist": "Retardation (or deceleration) occurs specifically when the acceleration vector is directed opposite to the velocity vector, reducing the speed.",
+   "core": "Retardation is the term for a decrease in the magnitude of velocity (speed). It is not a separate vector but a specific condition where \\vec{v} and \\vec{a} have a relative angle of 180°. For one-dimensional motion, this means their signs are opposite. For example, if a ball is thrown upward (positive v), gravity acts downward (negative a), causing retardation. Once the ball reaches the peak and starts falling (negative v), gravity (negative a) now causes acceleration (speeding up). Retardation is always a scalar quantity representing the rate of decrease in speed, usually expressed as a positive value (e.g., 'retardation of 2 m/s²').",
+   "formula": "a_{retardation} = -\\frac{d|v|}{dt} \\text{ (when } v, a  \\text{opp.)}",
+   "example": "A train at 30 m/s applies brakes and stops in 10 s. a = (0 - 30)/10 = -3 m/s². The acceleration is -3 m/s², which means the retardation is 3 m/s². Check: Speed decreases by 3 m/s every second.",
+   "shortcut": "Retardation = |a| when v and a are in opposite directions.",
+   "insight": "Retardation is just acceleration viewed from the perspective of 'losing speed'.",
+   "trap": "Using a negative value for retardation in a formula that already has a minus sign for it.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/6ba8be3d72774bd2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s02",
+   "title": "Acceleration as the Second Derivative of Position",
+   "gist": "Acceleration is the rate of change of velocity, which makes it the second time-derivative of the position function x(t).",
+   "core": "In calculus, velocity is the first derivative of position with respect to time: v = dx/dt. Since acceleration is the derivative of velocity (a = dv/dt), it follows that acceleration is the second derivative of position: a = d²x/dt². This relationship is fundamental for solving mechanics problems where position is given as a power series or trigonometric function of time. On a position-time (x-t) graph, acceleration relates to curvature: if the graph curves upward (convex), acceleration is positive; if it curves downward (concave), acceleration is negative. A straight x-t line implies zero acceleration (constant velocity).",
+   "formula": "a = \\frac{dv}{dt} = \\frac{d^2x}{dt^2}",
+   "example": "The position of a particle is given by x(t) = 2t³ - 4t. Velocity v = dx/dt = 6t² - 4. Acceleration a = dv/dt = 12t. At t = 2 s, a = 12(2) = 24 m/s². Check: Units are [L]/[T]² = m/s².",
+   "shortcut": "Look at the x-t graph: 'U' shape is positive 'a', 'n' shape is negative 'a'.",
+   "insight": "The first derivative (v) tells you where you are going; the second derivative (a) tells you how your 'going' is changing.",
+   "trap": "Mistaking the slope of the x-t graph for acceleration. The slope is velocity; the rate of change of slope is acceleration.",
+   "ncert": "NCERT Physics XI, 2.3 Acceleration",
+   "figure": {
+    "key": "kit/a22401ad7b1cd33f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Uniformly Accelerated Motion defined by Constant a",
+   "gist": "Motion where the acceleration vector (both magnitude and direction) does not change over time.",
+   "core": "Uniformly accelerated motion occurs when a particle experiences a constant rate of change of velocity. In such a case, the average acceleration over any time interval equals the instantaneous acceleration at any moment. This condition allows us to derive simple algebraic relations between displacement, time, and velocity. Graphically, the velocity-time (v-t) graph is a straight line with a constant slope equal to the acceleration 'a'. This model is widely used for objects in free fall (near Earth's surface) or vehicles braking under steady force. The equations fail if the direction of motion changes such that 'a' is no longer constant.",
+   "formula": "\\vec{a} = \\text{constant}",
+   "example": "A car's velocity increases from 10 m/s to 30 m/s in 5 s. The acceleration a = (v - v₀)/t = (30 - 10)/5 = 20/5 = 4 m/s². Since the acceleration is constant, this is uniform acceleration. Check: 4 m/s² has SI units [L T⁻²].",
+   "shortcut": "If the v-t graph is a straight line, acceleration is constant and kinematic equations apply.",
+   "insight": "Constant acceleration means velocity changes by equal amounts in equal intervals of time, regardless of how small the intervals are.",
+   "trap": "Applying kinematic equations to circular motion where speed is constant but the acceleration direction changes.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/94454bc9f7befe31.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "First Kinematic Equation: v = v₀ + at",
+   "gist": "Relates final velocity to initial velocity, constant acceleration, and elapsed time.",
+   "core": "This linear equation describes how velocity evolves over time. It is derived directly from the definition of acceleration, a = dv/dt. For a constant 'a', the change in velocity is simply the product of acceleration and time. This relation is represented by a straight line on a v-t plot, where the y-intercept is the initial velocity v₀ and the gradient is the acceleration. It is the go-to tool when displacement is unknown or not required. Note that all quantities are vectors; signs must be consistent with the chosen coordinate system. It assumes acceleration does not vary with time.",
+   "formula": "v = v_0 + at",
+   "example": "A train starts from rest (v₀ = 0) and accelerates at 2 m/s² for 10 s. Final velocity v = 0 + (2)(10) = 20 m/s. If it then brakes at -5 m/s², it takes t = (0 - 20)/(-5) = 4 s to stop. Check: Final v is in m/s.",
+   "shortcut": "Velocity increases by 'a' units every second. In 5 seconds, it changes by 5a.",
+   "insight": "The equation represents the definition of acceleration rearranged: change in velocity per unit time.",
+   "trap": "Using speed instead of velocity in 1D motion where the object reverses direction.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/ac4840bcad9ca7ed.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Second Kinematic Equation: x = v₀t + ½at²",
+   "gist": "Relates displacement to initial velocity, time, and constant acceleration.",
+   "core": "This equation provides the position (or displacement) of an object as a quadratic function of time. It is derived by integrating the velocity function or by calculating the area under the v-t graph. The first term, v₀t, represents the displacement if the object had moved at a constant velocity. The second term, ½at², accounts for the additional displacement due to acceleration. It is particularly useful when the final velocity is unknown. The equation assumes acceleration is constant throughout the interval 't'. If a = 0, it reduces to the formula for uniform motion.",
+   "formula": "x = v_0 t + \\frac{1}{2}at^2",
+   "example": "A ball is dropped from a height. Taking down as positive, v₀ = 0 and a = 9.8 m/s². In 2 s, displacement x = 0 + 0.5(9.8)(2)² = 4.9(4) = 19.6 m. Check: x is in meters.",
+   "shortcut": "From rest (v₀=0), displacement is proportional to the square of time (x ∝ t²).",
+   "insight": "The ½ factor comes from the average velocity being the midpoint between v₀ and v₀+at for a linear change.",
+   "trap": "Squaring only the 't' is correct, but forgetting the ½ is a frequent calculation error.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/fad1cd25fd8adc1f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Third Kinematic Equation: v² = v₀² + 2ax",
+   "gist": "Relates final and initial velocities to displacement and acceleration, independent of time.",
+   "core": "This equation is derived by eliminating the time variable 't' from the first two kinematic equations. It expresses the square of the final velocity in terms of the initial velocity, acceleration, and displacement. It is the most efficient tool when the duration of motion is not given. Because it involves the square of velocities, it does not directly provide the direction of 'v' (the square root can be positive or negative). This equation holds strictly for constant acceleration in a straight line. It is frequently used to find stopping distances or peak heights in projectile motion.",
+   "formula": "v^2 = v_0^2 + 2ax",
+   "example": "A bullet enters a plank at 100 m/s and penetrates 0.05 m before stopping (v=0). 0 = (100)² + 2(a)(0.05) ⇒ -10000 = 0.1a ⇒ a = -100,000 m/s². Check: Acceleration is negative (deceleration).",
+   "shortcut": "Use this when 'time' is missing from the problem statement.",
+   "insight": "This is a statement of the Work-Energy Theorem in disguise: change in kinetic energy equals work done.",
+   "trap": "Using 'x' as position instead of displacement (x - x₀) when the starting point is not the origin.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/025b24fd48f05612.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Average Velocity for Constant Acceleration",
+   "gist": "The average velocity is the simple arithmetic mean of the initial and final velocities.",
+   "core": "If acceleration is constant, the velocity changes at a steady rate. Consequently, the average velocity over any time interval is exactly halfway between the starting velocity v₀ and the ending velocity v. This property is unique to uniform acceleration; for non-uniform acceleration, the average velocity must be calculated via the total displacement divided by total time. Mathematically, v_avg = (v₀ + v) / 2. This allows us to treat the motion as if the object moved at this constant average speed for the entire duration 't' to find the displacement.",
+   "formula": "v_{avg} = \\frac{v_0 + v}{2}",
+   "example": "A car accelerates from 10 m/s to 20 m/s. Its average velocity is (10 + 20) / 2 = 15 m/s. If this took 4 s, displacement x = 15 × 4 = 60 m. Check: Using x = v₀t + 0.5at², a = 2.5, x = 40 + 0.5(2.5)(16) = 60 m.",
+   "shortcut": "Whenever 'a' is constant, Displacement = [(Initial v + Final v)/2] × Time.",
+   "insight": "On a v-t graph, the area of the trapezium is equal to the area of a rectangle with height v_avg.",
+   "trap": "Using this formula when acceleration is not constant (e.g., v ∝ t²).",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/78ee6b17da4c3610.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Displacement from Average Velocity",
+   "gist": "Displacement equals the product of the arithmetic mean velocity and the time interval.",
+   "core": "This relation, x = [(v₀ + v)/2] * t, is a powerful alternative to the standard kinematic equations. It effectively bypasses the need to know the acceleration 'a' explicitly, provided we know that 'a' is constant. It stems from the geometric property that the area of a trapezium equals its median height times its base. In exams, this is often the fastest way to find displacement when initial velocity, final velocity, and time are provided. It is only valid for motion with a constant rate of change of velocity.",
+   "formula": "x = \\left( \\frac{v_0 + v}{2} \\right) t",
+   "example": "A sprinter crosses the 50m mark at 8 m/s and the 100m mark at 12 m/s. If acceleration is constant, time taken t = 2x / (v₀ + v) = 2(50) / (8 + 12) = 100 / 20 = 5 s. Check: a = (12-8)/5 = 0.8 m/s². x = 8(5)+0.5(0.8)(25) = 50 m.",
+   "shortcut": "Use this formula when you know v₀, v, and t, but don't want to calculate 'a'.",
+   "insight": "It represents the distance covered by an imaginary particle moving at a constant speed equal to the average of the real particle.",
+   "trap": "Forgetting that this requires acceleration to be constant; it fails for varying 'a'.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/84e4d954934f6e24.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Calculus Derivation: v = v₀ + at",
+   "gist": "Integrating constant acceleration with respect to time yields the velocity-time relation.",
+   "core": "Calculus provides a rigorous way to derive kinematic equations. By definition, acceleration a = dv/dt. Rearranging gives dv = a dt. Integrating both sides from t=0 (where velocity is v₀) to time 't' (where velocity is 'v') yields ∫dv = ∫a dt. Since 'a' is constant, it comes out of the integral, resulting in [v] = a[t], which simplifies to v - v₀ = at. This method is superior because it highlights that the equations are only valid when 'a' is a constant. If 'a' were a function of time, the integral would produce a different functional form for velocity.",
+   "formula": "v = v_0 + \\int_{0}^{t} a \\, dt",
+   "example": "Given a = 3 m/s² and v₀ = 5 m/s. v = 5 + ∫(0 to t) 3 dt = 5 + 3t. At t = 2s, v = 5 + 6 = 11 m/s. Check: v - v₀ = 6 m/s, which is a*t.",
+   "shortcut": "Integration is the 'reverse' of finding the slope; it accumulates the change in velocity.",
+   "insight": "The constant of integration in this derivation corresponds to the initial velocity v₀.",
+   "trap": "Forgetting to include the initial velocity v₀ as the lower limit of the velocity integral.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/7127f7fb268c8d69.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Calculus Derivation: x = x₀ + v₀t + ½at²",
+   "gist": "Integrating the velocity function v(t) = v₀ + at with respect to time yields the position.",
+   "core": "Starting with the definition of velocity, v = dx/dt, we can substitute the first kinematic equation: dx/dt = v₀ + at. Multiplying by dt gives dx = (v₀ + at)dt. Integrating both sides from t=0 (position x₀) to time 't' (position 'x') gives ∫dx = ∫(v₀ + at)dt. Evaluating the integrals results in x - x₀ = v₀t + ½at². This confirms that the ½ factor in the second term arises naturally from the power rule of integration (∫t dt = ½t²). This derivation is valid only for constant acceleration 'a'.",
+   "formula": "x = x_0 + \\int_{0}^{t} (v_0 + at) \\, dt",
+   "example": "v₀ = 2 m/s, a = 4 m/s², x₀ = 0. x = ∫(2 + 4t) dt = [2t + 2t²] from 0 to 3. x = 2(3) + 2(9) = 6 + 18 = 24 m. Check: Using x = v₀t + 0.5at², 2(3) + 0.5(4)(9) = 6 + 18 = 24 m.",
+   "shortcut": "The integral of a linear velocity function is always a quadratic position function.",
+   "insight": "Position is the 'area' under the velocity curve, which calculus calculates exactly.",
+   "trap": "Integrating 'at' as 'at' instead of '½at²'.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/233f53d5191ad2e2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Free Fall as Uniformly Accelerated Motion",
+   "gist": "Motion under gravity alone, neglecting air resistance, is a case of constant acceleration.",
+   "core": "When an object is released near the Earth's surface, it is pulled downward by gravity. If we ignore air friction (air resistance), the only force acting is weight. According to Newton's laws, this results in a constant downward acceleration 'g'. Free fall is the idealization of this motion. Whether an object is dropped, thrown upward, or thrown downward, it is in 'free fall' as long as gravity is the sole influence. All kinematic equations apply here with a = -g (if upward is positive). The mass of the object does not affect its free-fall acceleration. Air drag makes this idealization fail for feathers, parachutes, and fast-moving objects, so constant-acceleration equations are invalid there.",
+   "formula": "a = -g",
+   "example": "A rock is dropped (v₀=0). After 3 s, its velocity is v = -gt = -9.8 × 3 = -29.4 m/s. The negative sign indicates it is moving downward. Check: Velocity unit is m/s.",
+   "shortcut": "In free fall, velocity changes by approximately 9.8 m/s every single second.",
+   "insight": "In a vacuum, a feather and a hammer fall at the same rate because 'g' is independent of mass.",
+   "trap": "Thinking an object thrown 'up' is not in free fall. It is in free fall from the moment it leaves the hand.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/e8c2947dc82f815f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Acceleration Due to Gravity: g ≈ 9.8 m/s²",
+   "gist": "The magnitude of the constant downward acceleration for objects in free fall near Earth.",
+   "core": "The value of 'g' represents the strength of Earth's gravitational field at its surface. While it varies slightly with latitude and altitude, for most physics problems, it is taken as a constant 9.8 m/s² or 10 m/s² for simplicity. This acceleration always points toward the center of the Earth (downward). It is important to distinguish between 'g' (the magnitude, always positive) and 'a' (the acceleration, which can be -g depending on the chosen coordinate system). At the peak of a projectile's path, even though velocity is zero, the acceleration remains 'g'.",
+   "formula": "g \\approx 9.8 \\, \\text{m/s}^2",
+   "example": "At the highest point of a ball's flight, v = 0. But a is still 9.8 m/s² downwards. If it weren't, the ball would hover at the top forever. Check: g is an acceleration, [L T⁻²].",
+   "shortcut": "Use g = 10 m/s² only if the question specifies it, to save time on arithmetic.",
+   "insight": "'g' is the link between the mass of an object and the gravitational force (weight) it feels: W = mg.",
+   "trap": "Setting g = 0 at the maximum height of a vertical throw. Velocity is zero, but acceleration is not.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/5757efe8841e5b75.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Free Fall Sign Convention: a = -g",
+   "gist": "Taking the upward direction as positive requires the acceleration 'a' to be written as -g.",
+   "core": "To solve free-fall problems, one must first define a coordinate system. The standard choice is to take the vertically upward direction as the positive y-axis. Since gravity acts downward, the acceleration 'a' is -9.8 m/s². Consequently, an object moving up has a positive velocity that decreases, while an object falling down has a negative velocity that becomes more negative. This convention must be applied consistently to displacement as well: falling below the starting point results in a negative 'y'. Failure to stick to one convention leads to incorrect signs in the kinematic equations.",
+   "formula": "a = -g = -9.8 \\, \\text{m/s}^2",
+   "example": "A ball is thrown up at 20 m/s. v = v₀ - gt. At t=1s, v = 20 - 9.8(1) = 10.2 m/s. At t=3s, v = 20 - 9.8(3) = -9.4 m/s (moving down). Check: Signs match the direction of motion.",
+   "shortcut": "Up is (+), Down is (-). Therefore, g is always negative in your equations.",
+   "insight": "The sign of acceleration depends on the coordinate axis, not on whether the object is moving up or down.",
+   "trap": "Changing the sign of 'g' midway through a problem when the object starts falling back down.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/a80d71f9fd570e68.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Free Fall Velocity from Rest: v = -gt",
+   "gist": "For an object dropped from rest, velocity at time 't' is the product of gravity and time.",
+   "core": "When an object is released from rest (v₀ = 0) in a coordinate system where up is positive, the first kinematic equation v = v₀ + at simplifies to v = -gt. This shows that the velocity is proportional to the time elapsed and is always negative (downward). The speed, which is the magnitude |v|, increases linearly at a rate of 9.8 m/s every second. This equation allows for quick calculations of how fast an object is hitting the ground or its speed at any moment during the fall, provided air resistance is negligible.",
+   "formula": "v = -gt",
+   "example": "A stone is dropped from a bridge. After 2.5 s, its velocity v = -9.8 × 2.5 = -24.5 m/s. Its speed is 24.5 m/s, and the minus sign shows the velocity points downward. Check: Units are m/s.",
+   "shortcut": "Speed after 't' seconds of drop is roughly 10t.",
+   "insight": "Since there is no initial velocity to overcome, the entire velocity is generated by gravity.",
+   "trap": "Forgetting the negative sign; in a vector-based question, the sign indicates direction.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/a3791a7a9dfd85a8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Free Fall Position from Rest: y = -½gt²",
+   "gist": "The vertical displacement of a dropped object increases with the square of the fall time.",
+   "core": "Starting from rest (v₀ = 0) at an initial height y₀ = 0, the second kinematic equation y = v₀t + ½at² reduces to y = -½gt². This describes a downward-opening parabola on a y-t graph. The displacement 'y' is always negative, indicating the object is below the release point. This equation is fundamental for calculating the time of flight or the height of a fall. It highlights that fallen distance is not linear with time because each successive second covers more distance as speed grows. The formula applies only to release from rest without air resistance; objects thrown downward need an initial-velocity term.",
+   "formula": "y = -\\frac{1}{2}gt^2",
+   "example": "A nut falls from a tree and hits the ground in 1.5 s. The height of fall y = -0.5(9.8)(1.5)² = -4.9(2.25) = -11.025 m. The tree is approx 11 m tall. Check: y is negative as it moved down.",
+   "shortcut": "Distance fallen in 't' seconds is roughly 5t². (e.g., 1s → 5m, 2s → 20m).",
+   "insight": "The displacement grows quadratically because both the time of travel and the average speed are increasing.",
+   "trap": "Using 'g' as positive in the formula without adjusting the displacement sign.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/545ec241f5ad0833.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Velocity is Zero at Maximum Height",
+   "gist": "A vertically projected object stops momentarily at its peak before reversing direction.",
+   "core": "In a vertical throw under gravity, the object experiences a constant downward acceleration a = -g. As it rises, its upward velocity decreases linearly. At the highest point, the velocity must pass through zero to change its sign from positive (upward) to negative (downward). While the instantaneous velocity is 0 m/s at the peak, the acceleration remains -10 m/s² throughout the flight. This point marks the transition from the phase of ascent to the phase of descent. This condition fails if there is a horizontal component of motion, as in general projectile motion.",
+   "formula": "v_{peak} = 0",
+   "example": "A ball is thrown up at 30 m/s. Using v = v₀ + at, 0 = 30 - 10t, giving t = 3 s to reach the top. The height H = v₀t + 0.5at² = 30(3) - 5(3)² = 90 - 45 = 45 m. Check: v² = v₀² + 2as => 0 = 900 - 20(45), which is 0.",
+   "shortcut": "At the highest point of any 1D vertical motion, always set the final velocity v = 0 to find time or height.",
+   "insight": "Think of the peak as a 'turning point'; you cannot change direction without coming to a momentary standstill.",
+   "trap": "Assuming acceleration is zero at the highest point because the velocity is zero. Gravity never turns off.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/6faf64fa067fd7bd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Symmetry in Free Fall: Time of Ascent and Descent",
+   "gist": "Under constant gravity and no air resistance, the time to rise to a height equals the time to fall back to the same level.",
+   "core": "For an object thrown upward with v₀, the time to reach maximum height (v=0) is t = v₀/g. To fall back to the launch point, it travels the same distance with initial velocity 0 and acceleration g. Solving y = 0.5gt² for the same displacement shows the descent time is also v₀/g. This symmetry arises because the equations of motion are quadratic in time and gravity is conservative. The speed at any specific height is identical during both phases, only the direction of velocity is reversed. This holds only when air resistance is negligible.",
+   "formula": "t_{up} = t_{down} = \\frac{v_0}{g}",
+   "example": "A stone is thrown up at 15 m/s. Time to reach top t = 15/9.8 ≈ 1.53 s. Total time to return to hand is 1.53 + 1.53 = 3.06 s. Check: Units are s.",
+   "shortcut": "Total time to return to the same level is exactly double the time taken to reach the peak.",
+   "insight": "A video of the motion played backward looks identical to the motion played forward because the force is constant and symmetric.",
+   "trap": "Applying this symmetry when the object lands at a different height (e.g., thrown from a cliff to the ground).",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/d761a40190e1cb08.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Total Time of Flight for Vertical Projectiles",
+   "gist": "The total time an object stays in the air before returning to its original launch height is 2v₀/g.",
+   "core": "When a projectile returns to its starting height, its net displacement is zero. Using the displacement equation y = v₀t + 0.5at² and setting y = 0, we get 0 = t(v₀ - 0.5gt). This quadratic has two solutions: t = 0 (the moment of launch) and t = 2v₀/g (the moment of return). This formula assumes the only force is constant gravity and the landing point is at the same vertical level as the launch. If the object is thrown from a height H and lands on the ground, the displacement is -H.",
+   "formula": "T = \\frac{2v_0}{g}",
+   "example": "An arrow is shot straight up at 40 m/s. Total time in air T = 2(40)/10 = 8 s. It reaches the peak at 4 s and hits the ground at 8 s. Check: v at 8 s = 40 - 10(8) = -40 m/s (same speed, opposite direction).",
+   "shortcut": "Time of flight is simply twice the time taken to reach the maximum height.",
+   "insight": "The '2' in the numerator represents the two equal legs of the journey: going up and coming down.",
+   "trap": "Using this formula when the object is thrown from a balcony and lands on the street below.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/fcdd6e95dbe1a82c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Maximum Height of a Vertical Projectile",
+   "gist": "The peak height reached by a projectile depends only on the square of its launch velocity and the local gravity.",
+   "core": "At the maximum height H, the vertical velocity v is 0. Using the kinematic relation v² = v₀² + 2as, where s = H and a = -g, we obtain 0 = v₀² - 2gH. Rearranging gives H = v₀² / 2g. This shows that the height attained is proportional to the kinetic energy at launch. Doubling the launch speed quadruples the maximum height. This derivation assumes a constant gravitational field and no energy loss to air friction. It applies strictly to 1D vertical motion or the vertical component of 2D motion.",
+   "formula": "H = \\frac{v_0^2}{2g}",
+   "example": "A ball is kicked straight up at 20 m/s. H = (20)² / (2 × 10) = 400 / 20 = 20 m. Check: Time to top is 20/10 = 2 s. Dist = v_avg * t = (20+0)/2 * 2 = 20 m.",
+   "shortcut": "Height is v₀² / 20 if g is approx 10. For 20 m/s, it is 400/20 = 20 m.",
+   "insight": "Gravity removes the same speed every second, so a faster launch just takes longer to run out. Height grows with v² because the distance covered while slowing grows with v².",
+   "trap": "Forgetting to square the initial velocity v₀ when calculating the height.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/fba3c572fed425b0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miasl-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-straight-line",
+   "subtopic_id": "jee-phy-11-motion-in-a-straight-line-s03",
+   "title": "Dual Physical Solutions in Quadratic Time Equations",
+   "gist": "Solving for time in position equations often gives two roots, representing two different instants at the same position.",
+   "core": "The equation x = v₀t + 0.5at² is a quadratic in 't'. For a given displacement 'x', there are usually two values of 't'. For example, if an object is thrown up, it passes a specific height once while going up (t₁) and once while coming down (t₂). Both are physically valid unless one is negative (which represents a time before the motion started). In cases like landing on a floor from a height, one root might represent the ground hit and the other a theoretical past intersection. Always check the physical context.",
+   "formula": "t = \\frac{-v_0 \\pm \\sqrt{v_0^2 + 2ax}}{a}",
+   "example": "Throw a ball up at 20 m/s; find time to reach 15 m height. 15 = 20t - 5t² => t² - 4t + 3 = 0. Roots are t = 1 s (upward) and t = 3 s (downward). Check: 1s < peak time (2s), 3s > peak time. Both valid.",
+   "shortcut": "The average of the two time roots (t₁ + t₂)/2 gives the time to reach the maximum height.",
+   "insight": "Parabolas are symmetric; a horizontal line (constant height) typically intersects a parabola at two distinct points.",
+   "trap": "Discarding the larger time value as 'wrong' when both might be required by the problem.",
+   "ncert": "NCERT Physics XI, 2.4 Kinematic Equations for",
+   "figure": {
+    "key": "kit/47d3c8ca0434d3b9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-miasl-v3-001": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "p",
+     "shape": "ball",
+     "x": 0.5,
+     "y": 0.1,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "p",
+     "dir": "down",
+     "label": "mg",
+     "kind": "force"
+    },
+    {
+     "on": "p",
+     "dir": "up",
+     "label": "N",
+     "kind": "force"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.3,
+     "text": "Size negligible"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-002": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "car",
+     "label": "m",
+     "on": "surface",
+     "t": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "right",
+     "label": "v",
+     "kind": "velocity",
+     "len": 1.0
+    },
+    {
+     "on": "A",
+     "dir": "right",
+     "label": "a",
+     "kind": "accel",
+     "len": 0.6,
+     "at": "centre"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "Kinematics: x, v, a, t"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-003": {
+   "family": "graph",
+   "x": {
+    "label": "x-axis",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "",
+    "min": 0,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "0.5",
+     "label": ""
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 0.5,
+     "label": "m"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-004": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "0.4*x**2"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 0.4,
+     "label": "(t₁, x₁)"
+    },
+    {
+     "x": 4,
+     "y": 6.4,
+     "label": "(t₂, x₂)"
+    }
+   ],
+   "notes": [
+    {
+     "x": 2.5,
+     "y": 5,
+     "text": "slope = Δx/Δt"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-005": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "x = kt²"
+    }
+   ],
+   "points": [
+    {
+     "x": 3,
+     "y": 9,
+     "label": "P (slope=v)"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-006": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 15
+   },
+   "curves": [
+    {
+     "fn": "0.08*x**3",
+     "label": "x=0.08t³"
+    }
+   ],
+   "points": [
+    {
+     "x": 4,
+     "y": 5.12,
+     "label": "v=3.84 m/s"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-007": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 90,
+     "mag": 20,
+     "label": "v_up = +20 m/s"
+    },
+    {
+     "deg": 270,
+     "mag": 20,
+     "label": "v_down = -20 m/s"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-008": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "2",
+     "label": "x = const"
+    }
+   ],
+   "points": [
+    {
+     "x": 2.5,
+     "y": 2,
+     "label": "v = dx/dt = 0"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-009": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "x(t)"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "A"
+    },
+    {
+     "x": 3,
+     "y": 9,
+     "label": "B"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "Slope of secant AB → slope of tangent at t"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-010": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 16
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "x(t)"
+    },
+    {
+     "fn": "4*x-3",
+     "label": "v_avg (secant)"
+    },
+    {
+     "fn": "2*x-1",
+     "label": "v_inst (tangent)"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "P1"
+    },
+    {
+     "x": 3,
+     "y": 9,
+     "label": "P2"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-011": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "from": 0,
+     "to": 2,
+     "label": "parabolic"
+    },
+    {
+     "fn": "4*x-4",
+     "from": 2,
+     "to": 4,
+     "label": "linear"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 4,
+     "label": "t=2 (smooth)"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-012": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v",
+    "min": 0,
+    "max": 25
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "v(t)"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "(t₁, v₁)"
+    },
+    {
+     "x": 4,
+     "y": 16,
+     "label": "(t₂, v₂)"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-013": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v",
+    "min": 0,
+    "max": 25
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "v(t)"
+    }
+   ],
+   "points": [
+    {
+     "x": 3,
+     "y": 9,
+     "label": "P (slope=a)"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-014": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 5,
+     "label": "v₁ = 5 m/s"
+    },
+    {
+     "deg": 180,
+     "mag": 5,
+     "label": "v₂ = -5 m/s",
+     "x": 5,
+     "y": 0
+    }
+   ],
+   "notes": [
+    {
+     "x": 0,
+     "y": 1,
+     "text": "a = -100 m/s²"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-015": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "2*x+2",
+     "label": "v = 2t + 2"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 2,
+     "label": "(0, 2)"
+    },
+    {
+     "x": 4,
+     "y": 10,
+     "label": "(4, 10)"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-016": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "0.2*x**2",
+     "label": "a > 0"
+    },
+    {
+     "fn": "-0.2*x**2+2*x+4",
+     "label": "a < 0"
+    },
+    {
+     "fn": "x+1",
+     "label": "a = 0"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-017": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "C",
+     "shape": "car",
+     "x": 0.5,
+     "y": 0.1
+    }
+   ],
+   "forces": [
+    {
+     "on": "C",
+     "dir": "right",
+     "label": "v",
+     "kind": "velocity"
+    },
+    {
+     "on": "C",
+     "dir": "left",
+     "label": "a",
+     "kind": "accel"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.3,
+     "text": "a = Δv/Δt"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-018": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "v = at"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-019": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 6
+   },
+   "curves": [
+    {
+     "fn": "x+1",
+     "label": "v(t)"
+    }
+   ],
+   "shade": {
+    "fn": "x+1",
+    "from": 1,
+    "to": 4,
+    "label": "Δx"
+   }
+  },
+  "wc-phy11-miasl-v3-020": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 20
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "8",
+     "label": "v = 8 m/s"
+    }
+   ],
+   "shade": {
+    "fn": "8",
+    "from": 0,
+    "to": 15,
+    "label": "Δx = 120 m"
+   }
+  },
+  "wc-phy11-miasl-v3-021": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 6
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "10+0*x",
+     "label": "v = 10 m/s"
+    }
+   ],
+   "shade": {
+    "fn": "10+0*x",
+    "from": 0,
+    "to": 5,
+    "label": "area = 50 m"
+   }
+  },
+  "wc-phy11-miasl-v3-022": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 0.15
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 25
+   },
+   "curves": [
+    {
+     "fn": "20-200*x",
+     "label": "v(t)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 20,
+     "label": "v=20"
+    },
+    {
+     "x": 0.1,
+     "y": 0,
+     "label": "v=0"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-023": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 4
+   },
+   "curves": [
+    {
+     "fn": "2-abs(x-2)",
+     "label": "Kink at t=2"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-024": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "ball",
+     "label": "m₁",
+     "x": 0.3,
+     "y": 0.8
+    },
+    {
+     "id": "B",
+     "shape": "ball",
+     "label": "m₂",
+     "x": 0.7,
+     "y": 0.8
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "down",
+     "label": "g",
+     "kind": "accel"
+    },
+    {
+     "on": "B",
+     "dir": "down",
+     "label": "g",
+     "kind": "accel"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-025": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v",
+    "min": -10,
+    "max": 0
+   },
+   "curves": [
+    {
+     "fn": "-2*x",
+     "label": "Speeding up (neg dir)"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-026": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "C",
+     "shape": "car",
+     "label": "m",
+     "on": "surface",
+     "t": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "C",
+     "dir": "right",
+     "label": "v",
+     "kind": "velocity"
+    },
+    {
+     "on": "C",
+     "dir": "left",
+     "label": "a",
+     "kind": "accel"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-027": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "0.4*x**2",
+     "label": "x(t)"
+    }
+   ],
+   "notes": [
+    {
+     "x": 3,
+     "y": 8,
+     "text": "a = d²x/dt²"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-028": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 6
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 35
+   },
+   "curves": [
+    {
+     "fn": "4*x+10",
+     "label": "v = 10 + 4t"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 10,
+     "label": "v₀=10"
+    },
+    {
+     "x": 5,
+     "y": 30,
+     "label": "v=30"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-029": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 8
+   },
+   "curves": [
+    {
+     "fn": "2*x+1",
+     "label": "slope = a"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-030": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "Parabolic x-t"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-031": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "car",
+     "on": "surface",
+     "t": 0.1
+    },
+    {
+     "id": "B",
+     "shape": "car",
+     "on": "surface",
+     "t": 0.9
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "right",
+     "kind": "velocity",
+     "label": "v₀"
+    },
+    {
+     "on": "B",
+     "dir": "right",
+     "kind": "velocity",
+     "label": "v"
+    },
+    {
+     "on": "A",
+     "dir": "right",
+     "kind": "accel",
+     "label": "a"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": "x"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-032": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "v",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*x+2",
+     "label": ""
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 6,
+     "label": "v_avg"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-033": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "v(t)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "v=0"
+    },
+    {
+     "x": 4,
+     "y": 8,
+     "label": "v"
+    }
+   ],
+   "shade": {
+    "fn": "2*x",
+    "from": 0,
+    "to": 4,
+    "label": "x = v_avg * t"
+   }
+  },
+  "wc-phy11-miasl-v3-034": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 16
+   },
+   "curves": [
+    {
+     "fn": "5+3*x",
+     "label": "v = 5 + 3t"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 11,
+     "label": "v = 11 m/s at 2 s"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-035": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 28
+   },
+   "curves": [
+    {
+     "fn": "2*x+2*x**2",
+     "label": "x = 2t + 2t²"
+    }
+   ],
+   "points": [
+    {
+     "x": 3,
+     "y": 24,
+     "label": "x = 24 m"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-036": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "ball",
+     "label": "m",
+     "x": 0.5,
+     "y": 0.8
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "down",
+     "label": "mg",
+     "kind": "force"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-037": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "a",
+    "min": -12,
+    "max": 0
+   },
+   "curves": [
+    {
+     "fn": "-9.8",
+     "label": "a = -g"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-038": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 90,
+     "mag": 20,
+     "label": "v₀"
+    },
+    {
+     "deg": 270,
+     "mag": 9.8,
+     "label": "a = -g"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-039": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": -50,
+    "max": 0
+   },
+   "curves": [
+    {
+     "fn": "-9.8*x",
+     "label": "v = -gt"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-040": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "y (m)",
+    "min": -45,
+    "max": 0
+   },
+   "curves": [
+    {
+     "fn": "-4.9*x**2",
+     "label": "y = -½gt²"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-041": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "B",
+     "shape": "ball",
+     "x": 0.5,
+     "y": 0.8
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": "down",
+     "label": "g",
+     "kind": "accel"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.9,
+     "text": "v = 0 at peak"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-042": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "b",
+     "shape": "ball",
+     "x": 0.5,
+     "y": 0.8,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "b",
+     "dir": 90,
+     "kind": "velocity",
+     "label": "v₀",
+     "len": 0.8
+    },
+    {
+     "on": "b",
+     "dir": "down",
+     "kind": "accel",
+     "label": "g",
+     "len": 0.5
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.2,
+     "y": 0.5,
+     "text": "t_up = v₀/g"
+    },
+    {
+     "x": 0.8,
+     "y": 0.5,
+     "text": "t_down = v₀/g"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-043": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "ball",
+     "on": "surface",
+     "t": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "up",
+     "label": "v₀",
+     "kind": "velocity"
+    },
+    {
+     "on": "A",
+     "dir": "down",
+     "label": "g",
+     "kind": "accel"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.9,
+     "text": "Δy = 0"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-044": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 2.4
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 22
+   },
+   "curves": [
+    {
+     "fn": "20-10*x",
+     "label": "v = 20 − 10t"
+    }
+   ],
+   "shade": {
+    "fn": "20-10*x",
+    "from": 0,
+    "to": 2,
+    "label": "area = H = 20 m"
+   }
+  },
+  "wc-phy11-miasl-v3-045": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "-2.5*(x-2)**2+10"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.8,
+     "y": 6.4,
+     "label": "t₁"
+    },
+    {
+     "x": 3.2,
+     "y": 6.4,
+     "label": "t₂"
+    }
+   ],
+   "notes": [
+    {
+     "x": 2,
+     "y": 6.4,
+     "text": "y₁ = y₂"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-054": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Motion_Blur_and_Relative_Velocity_in_a_Moving_Train.jpg",
+   "title": "Motion_Blur_and_Relative_Velocity_in_a_Moving_Train.jpg"
+  },
+  "wc-phy11-miasl-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Observer's Frame: B is at Rest",
+    "vB,rel = vB - vB = 0",
+    "In this chapter, we focus on constant",
+    "Check: 0 m/s indicates no relative"
+   ]
+  },
+  "wc-phy11-miasl-v3-056": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "car",
+     "label": "A",
+     "on": "surface",
+     "t": 0.22
+    },
+    {
+     "id": "B",
+     "shape": "car",
+     "label": "B",
+     "on": "surface",
+     "t": 0.78
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "right",
+     "label": "",
+     "kind": "velocity",
+     "len": 0.45
+    },
+    {
+     "on": "B",
+     "dir": "left",
+     "label": "",
+     "kind": "velocity",
+     "len": 0.45
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "closing speed 10 + 15 = 25 m/s"
+    },
+    {
+     "x": 0.3,
+     "y": 0.55,
+     "text": "v_A = 10 m/s →"
+    },
+    {
+     "x": 0.7,
+     "y": 0.55,
+     "text": "← v_B = 15 m/s"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-057": {
+   "family": "collision",
+   "before": [
+    {
+     "label": "v_A",
+     "v": "v_A",
+     "dir": "right",
+     "size": 1
+    },
+    {
+     "label": "v_B",
+     "v": "v_B",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "after": [
+    {
+     "label": "v_rel",
+     "v": "v_A - v_B",
+     "dir": "right",
+     "size": 1
+    },
+    {
+     "label": "B",
+     "v": "0",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "stuck": false
+  },
+  "wc-phy11-miasl-v3-058": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "block",
+     "on": "surface",
+     "t": 0.3,
+     "label": "A"
+    },
+    {
+     "id": "B",
+     "shape": "block",
+     "on": "surface",
+     "t": 0.7,
+     "label": "B"
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "right",
+     "kind": "accel",
+     "label": "a_A",
+     "len": 0.8
+    },
+    {
+     "on": "B",
+     "dir": "right",
+     "kind": "accel",
+     "label": "a_B",
+     "len": 0.4
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "a_AB = a_A - a_B"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-059": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "x_A"
+    },
+    {
+     "fn": "0.5*x**2",
+     "label": "x_B"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-060": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "ball",
+     "label": "m_1",
+     "on": "surface",
+     "t": 0.2
+    },
+    {
+     "id": "B",
+     "shape": "ball",
+     "label": "m_2",
+     "on": "surface",
+     "t": 0.8
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "right",
+     "label": "v_1",
+     "kind": "velocity"
+    },
+    {
+     "on": "B",
+     "dir": "left",
+     "label": "v_2",
+     "kind": "velocity"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": "separation d"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-061": {
+   "family": "collision",
+   "before": [
+    {
+     "label": "L_1",
+     "v": "v_1",
+     "dir": "right",
+     "size": 1
+    },
+    {
+     "label": "L_2",
+     "v": "v_2",
+     "dir": "right",
+     "size": 2
+    }
+   ],
+   "after": [
+    {
+     "label": "L_2",
+     "v": "v_2",
+     "dir": "right",
+     "size": 2
+    },
+    {
+     "label": "L_1",
+     "v": "v_1",
+     "dir": "right",
+     "size": 1
+    }
+   ],
+   "stuck": false
+  },
+  "wc-phy11-miasl-v3-062": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x_A - x_B",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "slope = v_rel"
+    }
+   ],
+   "notes": [
+    {
+     "x": 3,
+     "y": 6,
+     "text": "dx_rel/dt"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-063": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x+2",
+     "label": "A: x=t+2"
+    },
+    {
+     "fn": "x+6",
+     "label": "B: x=t+6"
+    }
+   ],
+   "notes": [
+    {
+     "x": 2.5,
+     "y": 4.5,
+     "text": "v_rel = 0"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-046": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 40,
+     "label": "40 km E"
+    },
+    {
+     "deg": 180,
+     "mag": 30,
+     "label": "30 km W",
+     "chain": true
+    }
+   ],
+   "resultant": "Δx = 10 km E"
+  },
+  "wc-phy11-miasl-v3-047": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 90,
+     "mag": 5,
+     "label": "5m (up)"
+    },
+    {
+     "deg": 270,
+     "mag": 5,
+     "label": "5m (down)"
+    }
+   ],
+   "chain": true,
+   "resultant": null,
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "Path = 10m, |Δx| = 0m"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-048": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 2,
+     "label": "r₁",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "deg": 0,
+     "mag": 5,
+     "label": "r₂",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "deg": 0,
+     "mag": 3,
+     "label": "Δr",
+     "x": 2,
+     "y": 0.5
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-051": {
+   "family": "flow",
+   "steps": [
+    "Average Speed for Equal Distance",
+    "vavg = (2v₁ v₂)/(v₁ + v₂)",
+    "result generalizes for 'n' equal",
+    "Check: 24 is less than the arithmetic"
+   ]
+  },
+  "wc-phy11-miasl-v3-052": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": -2,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "2*x - 0.8*x**2",
+     "label": "Motion with turn"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "A"
+    },
+    {
+     "x": 2.5,
+     "y": 0,
+     "label": "B"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "v_avg > |v_avg| if direction changes"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-053": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "x(t)"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 4,
+     "label": "v = dx/dt"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-050": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 20
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 70
+   },
+   "curves": [
+    {
+     "fn": "50+0*x",
+     "label": "average 50 m/s"
+    }
+   ],
+   "bars": [
+    {
+     "x": 5,
+     "y": 40,
+     "label": "40 m/s"
+    },
+    {
+     "x": 15,
+     "y": 60,
+     "label": "60 m/s"
+    }
+   ]
+  },
+  "wc-phy11-miasl-v3-049": {
+   "family": "flow",
+   "steps": [
+    "Average Speed",
+    "vavg = (Total Path Length)/(Δ t)",
+    "is used for overall trip planning",
+    "Check: Unit is km/h"
+   ]
+  }
+ },
+ "figpass": {
+  "021": {
+   "pass": true,
+   "why": "Accurately illustrates v-t graph area representing displacement dimensionally and numerica"
+  },
+  "034": {
+   "pass": true,
+   "why": "Graph correctly illustrates the linear velocity-time relation for constant acceleration."
+  },
+  "035": {
+   "pass": true,
+   "why": "Graph correctly illustrates the parabolic position-time relation from kinematic calculus d"
+  },
+  "044": {
+   "pass": true,
+   "why": "Correct v-t graph illustrating vertical projectile motion and maximum height calculation."
+  },
+  "050": {
+   "pass": true,
+   "why": "Graph correctly shows arithmetic mean of speeds for equal time intervals."
+  },
+  "056": {
+   "pass": true,
+   "why": "Accurately depicts relative speed with objects moving in opposite directions."
+  },
+  "047": {
+   "pass": false,
+   "why": "Bar chart does not visually illustrate path length vs displacement inequality concept effe"
+  },
+  "051": "gate: ['label (256.27666666666664, 277.94, 365.0566666666666, 294.06) overlaps label (316.5, 282.7, 460.0, 301.3)']",
+  "048": {
+   "pass": true,
+   "why": "Clearly illustrates that displacement remains invariant under coordinate origin shifts."
+  },
+  "049": {
+   "pass": true,
+   "why": "Clear bar chart correctly illustrating total distance and total time for average speed cal"
+  }
+ },
+ "fix88": {
+  "gate_fail": 0,
+  "judge_fail": 11,
+  "text_over_cap": 1,
+  "replaced": 7,
+  "fallback_text": 1,
+  "stopped": null,
+  "unresolved": {
+   "wc-phy11-miasl-v3-020": [
+    "curve '6' uses 6 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy11-miasl-v3-047": [
+    "point (4, 8) is not on its curve",
+    "curve '2*x + sin(3*x)' uses 3 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy11-miasl-v3-049": [
+    "bad curve 'x < 3 ? 2*x : (x < 6 ? 6 : 6 + 1.33*(x-6))': bad function: x < 3 ? 2*x : (x < 6 ? 6 : 6 + 1.33*(x-6))",
+    "curve 'x < 3 ? 2*x : (x < 6 ? 6 : 6 + 1.33*(x-6))' uses 1.33 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy11-miasl-v3-051": [
+    "text family again"
+   ],
+   "wc-phy11-miasl-v3-055": [
+    "free-body figure: body T has no force drawn"
+   ]
+  }
+ },
+ "refigure": {
+  "replaced": [],
+  "unresolved": {
+   "wc-phy11-miasl-v3-020": [
+    "curve '3' uses 3 - not in the card's text (plot the card's own equation)"
+   ],
+   "wc-phy11-miasl-v3-047": [
+    "label (391, 203, 404, 222) touches a line"
+   ]
+  },
+  "stopped": null
+ },
+ "regeom": {
+  "replaced": [],
+  "unresolved": {
+   "wc-phy11-miasl-v3-054": [
+    "judge: The labels overlap and clutter the x-axis, violating cleanliness rules."
+   ],
+   "wc-phy11-miasl-v3-015": [
+    "duplicate figure"
+   ]
+  },
+  "stopped": null
+ },
+ "geom_fallback": {
+  "concept": [
+   "wc-phy11-miasl-v3-054"
+  ],
+  "no_figure": []
+ }
+}

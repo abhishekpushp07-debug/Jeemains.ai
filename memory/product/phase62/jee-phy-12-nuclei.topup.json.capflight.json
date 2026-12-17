@@ -1,0 +1,61 @@
+{
+"specs": {
+"Fractional Decay Rule: After n half-lives, remaining nuclei N = N₀(1/2)ⁿ and activity R = R₀(1/2)ⁿ.": {
+"family": "graph",
+"x": {
+"label": "n",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "N/N₀",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "0.5**x",
+"label": "N = N₀(1/2)ⁿ"
+}
+],
+"points": [
+{
+"x": 1,
+"y": 0.5,
+"label": "1/2"
+},
+{
+"x": 2,
+"y": 0.25,
+"label": "1/4"
+},
+{
+"x": 3,
+"y": 0.125,
+"label": "1/8"
+}
+],
+"caption": "Fraction of nuclei remaining N/N₀ after n half-lives"
+}
+},
+"report": {
+"template_planned": 6,
+"spec_written": 6,
+"code_ok": 1,
+"judged_ok": 1,
+"ideas": 10,
+"template_coverage_after": 0.1
+},
+"figplan": {
+"Becquerel's discovery: Spontaneous emission from uranium salts penetrating black paper and silver foils.": "photo:Becquerel photographic plate",
+"Radioactive Decay Law: Disintegration rate -dN/dt is proportional to total number of active nuclei N.": "concept",
+"Decay Equation: N(t) = N₀ exp(-λt), where λ is the characteristic decay constant.": "concept",
+"Decay Constant (λ): The probability of decay per unit time per nucleus.": "concept",
+"Activity (R): Total decay rate -dN/dt = λN, following the law R = R₀ exp(-λt).": "concept",
+"Activity Units: SI unit is Becquerel (1 Bq = 1 decay/s); traditional unit Curie (Ci).": "concept",
+"Half-life (T₁/₂): Time for N₀ to reduce to N₀/2, calculated as ln(2)/λ ≈ 0.693/λ.": "concept",
+"Mean Life (τ): Average lifetime of all nuclei; τ = 1/λ = T₁/₂ / 0.693.": "concept",
+"Fractional Decay Rule: After n half-lives, remaining nuclei N = N₀(1/2)ⁿ and activity R = R₀(1/2)ⁿ.": "graph",
+"Decay Modes: Alpha (Helium nucleus), Beta (electron/positron), and Gamma (high-energy photon) emissions.": "concept"
+}
+}

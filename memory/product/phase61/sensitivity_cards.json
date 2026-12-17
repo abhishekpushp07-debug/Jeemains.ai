@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Three Concurrent Forces in Equilibrium",
+  "gist": "Three forces acting at a single point are in equilibrium if their vector sum is exactly zero.",
+  "core": "For a particle subjected to three concurrent forces, equilibrium is achieved only if the vector sum of these forces is zero. Geometrically, this implies that the resultant of any two forces must be equal in magnitude and opposite in direction to the third force. Concurrency ensures that all forces act through the same point, eliminating any tendency for the particle to rotate. In most JEE problems, if a point is at rest under three pulls, you immediately apply the vector sum condition. This fails if the forces are not coplanar.",
+  "formula": "\\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3 = 0",
+  "example": "Three ropes pull a central ring. Rope A pulls East with 30 N. Rope B pulls North with 40 N. The resultant of A and B is 50 N (North-East). For equilibrium, Rope C must pull South-West with exactly 50 N. Check: Resultant of (30, 40) is 50, which cancels the third 50 N force.",
+  "shortcut": "In three-force equilibrium, the resultant of any two forces is equal in magnitude and opposite in direction to the third force.",
+  "insight": "Concurrent forces meet at a single point; for a point particle, all forces are naturally concurrent.",
+  "trap": "Adding only the magnitudes of the forces; equilibrium requires the vector sum, including directions, to be zero."
+ },
+ {
+  "title": "Acceleration of Connected Masses (Atwood Machine)",
+  "gist": "For two masses connected over a light pulley, acceleration equals the difference in their weights divided by the total system mass.",
+  "core": "In a vertical Atwood machine, two masses $m_1$ and $m_2$ ($m_2 > m_1$) are connected by a massless, inextensible string over a frictionless pulley. The tension $T$ is uniform. For $m_2$ (moving down): $m_2 g - T = m_2 a$. For $m_1$ (moving up): $T - m_1 g = m_1 a$. Summing these eliminates $T$, giving $(m_2 - m_1)g = (m_1 + m_2)a$. Thus, $a = g(m_2 - m_1)/(m_1 + m_2)$. This assumes a massless, frictionless pulley. If $m_1 = m_2$, acceleration is zero. The tension $T$ is always between $m_1 g$ and $m_2 g$. It is a basic application of Newton's second law to a multi-body system.",
+  "formula": "a = \\frac{m_2 - m_1}{m_1 + m_2} g",
+  "example": "If $m_1 = 2$ kg and $m_2 = 3$ kg with $g = 10$ m/s², then $a = 10(3-2)/(3+2) = 10(1/5) = 2$ m/s². The tension $T = m_1(g+a) = 2(10+2) = 24$ N. Check: For $m_2$, $m_2(g-a) = 3(10-2) = 24$ N.",
+  "shortcut": "$a = (\\text{Net Pulling Force}) / (\\text{Total Mass})$. Here, net pulling force is simply the difference in weights.",
+  "insight": "The heavier mass \"wins\" the tug-of-war, but it must pull the lighter mass along with it, slowing down its own free fall.",
+  "trap": "Forgetting that the tension $T$ is the same for both blocks but acts in opposite directions (upward for both)."
+ },
+ {
+  "title": "Banking: Using the Normal force for turning",
+  "gist": "Tilting the road inward allows a component of the Normal force to provide centripetal acceleration, reducing friction dependence.",
+  "core": "On a flat road, only friction helps a car turn. By banking the road at an angle θ, the Normal force N is tilted toward the center. The horizontal component N sinθ now contributes to the required centripetal force mv²/R. Vertically, N cosθ balances mg and the vertical component of friction. This reduces the \"load\" on friction, allowing for safer turns even on slippery or high-speed tracks. In the presence of friction, both N and f work together to provide the necessary inward pull. This geometry is essential for highways and race tracks to prevent skidding at high velocities.",
+  "formula": "N \\sin\\theta + f \\cos\\theta = \\frac{mv^2}{R}",
+  "example": "A road of radius 100 m is banked at 15°. If the Normal force is 10,000 N, its horizontal component is N sin 15° ≈ 10000 × 0.259 = 2590 N. This component alone supports a speed of v = sqrt(2590 × 100 / 1000) ≈ 16.1 m/s for a 1000 kg car. Check: N sinθ provides centripetal force.",
+  "shortcut": "Banking helps the car \"lean\" into the turn naturally, similar to how a cyclist leans into a curve.",
+  "insight": "Without banking, high-speed highway turns would require unrealistically high friction, which would quickly destroy tires.",
+  "trap": "Resolving mg instead of N. For centripetal problems, always resolve forces into horizontal (radial) and vertical directions."
+ }
+]

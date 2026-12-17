@@ -1,0 +1,644 @@
+{
+"specs": {
+"Lewis Symbols: Dots representing only the outer shell (valence) electrons of an atom.": {
+"family": "lewisdot",
+"elements": [
+"C"
+],
+"caption": "Lewis symbol for Carbon (4 valence electrons)"
+},
+"Group Valence: Calculated as either the number of dots or eight minus the number of dots.": {
+"family": "lewisdot",
+"elements": [
+"O"
+],
+"caption": "Group valence calculation for Oxygen"
+},
+"Ion Formation: Halogens gain an electron (anion); alkali metals lose an electron (cation).": {
+"family": "kossel",
+"metal": "Na",
+"nonmetal": "Cl",
+"caption": "Formation of Na+ cation and Cl- anion"
+},
+"Electrovalent Bond: The bond formed specifically by electrostatic attraction between oppositely charged ions.": {
+"family": "kossel",
+"metal": "Mg",
+"nonmetal": "Cl",
+"caption": "Electrovalent bond in Magnesium Chloride"
+},
+"Electrovalence Definition: Number of unit charges on an ion, representing electrons lost or gained.": {
+"family": "kossel",
+"metal": "Mg",
+"nonmetal": "Cl",
+"caption": "Electrovalence of Magnesium (+2)"
+},
+"Octet Rule: Atoms combine via electron transfer or sharing to achieve eight valence electrons.": {
+"family": "lewis",
+"molecule": "CH4",
+"caption": "Octet rule in Methane (CH4)"
+},
+"Lewis-Langmuir Theory: Redefined bonding as sharing electron pairs, abandoning the stationary cubical model.": {
+"family": "lewis",
+"molecule": "H2",
+"caption": "Lewis-Langmuir model: Shared electron pair in H2"
+},
+"Single Covalent Bond: Formed when two atoms share exactly one pair of electrons.": {
+"family": "lewis",
+"molecule": "Cl2",
+"caption": "Single covalent bond in Cl2"
+},
+"Double Covalent Bond: Formed when two atoms share two pairs of electrons (e.g., O2).": {
+"family": "lewis",
+"molecule": "O2",
+"caption": "Double covalent bond in O2"
+},
+"Triple Covalent Bond: Formed when two atoms share three pairs of electrons (e.g., N2).": {
+"family": "lewis",
+"molecule": "N2",
+"caption": "Triple covalent bond in N2"
+},
+"Water Lewis Structure: Oxygen shares two pairs with two Hydrogens; contains two lone pairs.": {
+"family": "lewis",
+"molecule": "H2O",
+"caption": "Lewis structure of Water with lone pairs"
+},
+"CCl4 Lewis Structure: Carbon shares four pairs with four Chlorines; all atoms achieve octets.": {
+"family": "lewis",
+"molecule": "CCl4",
+"caption": "Lewis structure of Carbon Tetrachloride"
+},
+"Lattice Compensation: Net positive enthalpy of ion formation is compensated by energy released during lattice formation.": {
+"family": "bornhaber",
+"salt": "NaCl",
+"steps": {
+"sublimation": 108,
+"ionization": 496,
+"½ dissociation": 121,
+"electron gain": -349,
+"lattice": -788
+},
+"caption": "Born-Haber cycle for NaCl energy balance"
+},
+"Bond Angle: Angle between orbitals containing bonding electron pairs around the central atom.": {
+"family": "vsepr",
+"bp": 4,
+"lp": 0,
+"A": "C",
+"X": "H",
+"formula": "CH₄",
+"caption": "Tetrahedral bond angle in Methane"
+},
+"Bond Order: Given by the number of shared electron pairs between two atoms.": {
+"family": "lewis",
+"molecule": "N2",
+"caption": "Bond order 3 for Nitrogen molecule"
+},
+"Bond Correlation: Increasing bond order increases bond enthalpy and decreases bond length.": {
+"family": "graph",
+"x": {
+"label": "Bond Order",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "Enthalpy (kJ/mol)",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "300*x",
+"label": "ΔH vs Order"
+}
+],
+"caption": "Bond enthalpy correlation with bond order"
+},
+"Molecular Dipole: Vector sum of all individual bond dipoles; zero for symmetrical molecules like BF3.": {
+"family": "dipole",
+"molecule": "BF3",
+"caption": "Zero net dipole moment in symmetrical BF3"
+},
+"Valence Shell Pairs: Molecular shape depends on the total count of bonded and non-bonded electron pairs.": {
+"family": "vsepr",
+"bp": 3,
+"lp": 1,
+"A": "N",
+"X": "H",
+"formula": "NH₃",
+"caption": "Shape determined by 4 valence shell electron pairs"
+},
+"Repulsion Minimization: Electron pairs occupy spatial positions that maximize distance and minimize mutual repulsion.": {
+"family": "vsepr",
+"bp": 2,
+"lp": 0,
+"A": "Be",
+"X": "Cl",
+"formula": "BeCl₂",
+"caption": "Linear geometry to minimize electron repulsion"
+},
+"Multiple Bond VSEPR: Double or triple bonds are treated as a single 'super pair' for geometry.": {
+"family": "vsepr",
+"bp": 2,
+"lp": 0,
+"A": "C",
+"X": "O",
+"formula": "CO₂",
+"caption": "Double bonds as single super-pairs in VSEPR"
+},
+"Axial vs Equatorial: In trigonal bipyramidal geometry, lone pairs prefer equatorial positions to minimize repulsion.": {
+"family": "vsepr",
+"bp": 5,
+"lp": 0,
+"A": "P",
+"X": "Cl",
+"formula": "PCl₅",
+"caption": "Trigonal bipyramidal axial and equatorial sites"
+},
+"H2O Distortion: Two lone pairs compress the H-O-H angle from 109.5° to 104.5°.": {
+"family": "vsepr",
+"bp": 2,
+"lp": 2,
+"A": "O",
+"X": "H",
+"formula": "H₂O",
+"caption": "H-O-H angle compression to 104.5°"
+},
+"NH3 Distortion: One lone pair reduces the H-N-H bond angle to 107° from ideal tetrahedral.": {
+"family": "vsepr",
+"bp": 3,
+"lp": 1,
+"A": "N",
+"X": "H",
+"formula": "NH₃",
+"caption": "H-N-H angle reduction to 107°"
+},
+"Bond Enthalpy (VBT): Energy released at the potential energy minimum during the formation of a bond.": {
+"family": "graph",
+"x": {
+"label": "r",
+"min": 0.8,
+"max": 3
+},
+"y": {
+"label": "E",
+"min": -1.5,
+"max": 2
+},
+"curves": [
+{
+"fn": "4*((1/x)**12 - (1/x)**6)",
+"label": "E"
+}
+],
+"points": [
+{
+"x": 1.12,
+"y": -1,
+"label": "Bond Enthalpy"
+}
+],
+"caption": "Bond enthalpy at the potential energy minimum"
+},
+"Orbital Overlap Concept: Bond formation results from the partial interpenetration of valence shell atomic orbitals.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "Atomic orbital overlap forming a covalent bond"
+},
+"Overlap Strength: The strength of a covalent bond is directly proportional to the extent of overlap.": {
+"family": "overlap",
+"kind": "s-p",
+"caption": "Bond strength proportional to extent of overlap"
+},
+"Positive Overlap: Occurs when combining orbital lobes have the same phase/sign and orientation.": {
+"family": "overlap",
+"kind": "p-p",
+"caption": "Positive overlap with matching orbital phases"
+},
+"Negative/Zero Overlap: Mismatched phases or orthogonal orientations result in no bond formation.": {
+"family": "overlap",
+"kind": "negative",
+"caption": "Negative overlap (mismatched phases)"
+},
+"Sigma (σ) Bond: Formed by end-to-end (axial) overlap of orbitals along the internuclear axis.": {
+"family": "overlap",
+"kind": "s-s",
+"caption": "Sigma (σ) bond: Axial end-to-end overlap"
+},
+"Pi (π) Bond: Formed by lateral (sideways) overlap oriented perpendicular to the internuclear axis.": {
+"family": "overlap",
+"kind": "pi",
+"caption": "Pi (π) bond: Lateral sideways overlap"
+},
+"Directionality: Bonds are directed in space according to the orientation of the overlapping atomic orbitals.": {
+"family": "overlap",
+"kind": "p-p",
+"caption": "Directionality defined by atomic orbital orientation"
+},
+"Hybridisation Definition: Intermixing of orbitals with slightly different energies to form equivalent hybrid orbitals.": {
+"family": "hybrid",
+"kind": "sp3",
+"caption": "Intermixing orbitals to form equivalent hybrids"
+},
+"Orbital Equivalence: Hybrid orbitals are always equivalent in energy, shape, and spatial distribution.": {
+"family": "hybrid",
+"kind": "sp2",
+"caption": "Equivalent energy and shape of hybrid orbitals"
+},
+"Hybrid Number: Number of hybrid orbitals produced equals the number of atomic orbitals mixed.": {
+"family": "hybrid",
+"kind": "sp",
+"caption": "Two sp hybrids from mixing two atomic orbitals"
+},
+"SP3 Hybridisation: Mixing one s and three p orbitals results in tetrahedral 109.5° geometry.": {
+"family": "hybrid",
+"kind": "sp3",
+"caption": "sp3 Hybridisation: Tetrahedral 109.5° geometry"
+},
+"Ammonia (NH3): Nitrogen undergoes sp³ hybridisation; lone pair distorts geometry to trigonal pyramidal.": {
+"family": "vsepr",
+"bp": 3,
+"lp": 1,
+"A": "N",
+"X": "H",
+"formula": "NH₃",
+"caption": "Trigonal pyramidal geometry of Ammonia"
+},
+"Water (H2O): Oxygen undergoes sp³ hybridisation; two lone pairs result in a bent/V-shape.": {
+"family": "vsepr",
+"bp": 2,
+"lp": 2,
+"A": "O",
+"X": "H",
+"formula": "H₂O",
+"caption": "Bent/V-shape geometry of Water"
+},
+"PCl5 Structure: sp³d hybridisation results in trigonal bipyramidal geometry with unequal bond lengths.": {
+"family": "vsepr",
+"bp": 5,
+"lp": 0,
+"A": "P",
+"X": "Cl",
+"formula": "PCl₅",
+"caption": "Trigonal bipyramidal structure of PCl5"
+},
+"SF6 Structure: sp³d² hybridisation results in symmetrical octahedral geometry with 90° bond angles.": {
+"family": "vsepr",
+"bp": 6,
+"lp": 0,
+"A": "S",
+"X": "F",
+"formula": "SF₆",
+"caption": "Octahedral geometry of SF6"
+},
+"Promotion Rule: Excited state promotion is not a strictly necessary precursor for hybridisation.": {
+"family": "boxes",
+"Z": 6,
+"caption": "Orbital boxes for Carbon valence state"
+},
+"Stable Bond Formation: Hybrid orbitals overlap more effectively than pure atomic orbitals.": {
+"family": "hybrid",
+"kind": "sp3",
+"caption": "Stable bonds via hybrid orbital overlap"
+},
+"Molecular Orbitals (MO): Electrons in molecules inhabit MOs, similar to AOs in atoms; are polycentric.": {
+"family": "mo",
+"Z": 7,
+"caption": "Polycentric molecular orbitals in N2"
+},
+"MO Filling: Follows Aufbau, Pauli exclusion, and Hund's rule of maximum multiplicity.": {
+"family": "mo",
+"Z": 8,
+"caption": "MO filling following Aufbau and Hund's rules"
+},
+"Bond Order Calculation: Half the difference between bonding (Nb) and antibonding (Na) electrons.": {
+"family": "mo",
+"Z": 7,
+"caption": "Bond order calculation from MO diagram"
+},
+"Stability Criteria: Molecule is stable if Nb > Na; unstable if Nb <= Na.": {
+"family": "mo",
+"Z": 1,
+"caption": "Stability criteria (Nb > Na) in H2"
+},
+"Paramagnetism in MO: Existence of one or more unpaired electrons in the MO diagram.": {
+"family": "mo",
+"Z": 8,
+"caption": "Paramagnetism from unpaired electrons in MO"
+},
+"Energy Sequence (Z > 7): σ2pz is lower in energy than the π2px, π2py pair.": {
+"family": "mo",
+"Z": 8,
+"caption": "Energy sequence for Z > 7 (Oxygen)"
+},
+"Energy Sequence (Z <= 7): π2px and π2py are lower in energy than σ2pz due to s-p mixing.": {
+"family": "mo",
+"Z": 7,
+"caption": "Energy sequence for Z <= 7 (Nitrogen)"
+},
+"H2 vs He2: H2 has bond order 1; He2 has bond order 0 and cannot exist.": {
+"family": "mo",
+"Z": 2,
+"caption": "He2 MO diagram showing zero bond order"
+},
+"Li2 Bonding: Bond order 1; diamagnetic; found stable in the vapor phase.": {
+"family": "mo",
+"Z": 3,
+"caption": "Li2 MO diagram (Bond order 1)"
+},
+"C2 Unique Case: Bond order 2; the double bond consists of two pi bonds.": {
+"family": "mo",
+"Z": 6,
+"caption": "C2 MO diagram: Two pi bonds"
+},
+"N2 Bonding: Bond order 3; involves one sigma and two pi bonds; very stable.": {
+"family": "mo",
+"Z": 7,
+"caption": "N2 MO diagram: One sigma and two pi bonds"
+},
+"O2 Paramagnetism: Bond order 2; contains two unpaired electrons in antibonding π* orbitals.": {
+"family": "mo",
+"Z": 8,
+"caption": "Paramagnetic O2 with unpaired electrons in π*"
+},
+"Inter vs Intra: Intermolecular bonds form between separate molecules; intramolecular bond forms within one molecule.": {
+"family": "skeletal",
+"smiles": "Oc1ccccc1[N+](=O)[O-]",
+"name": "o-nitrophenol",
+"caption": "Intramolecular H-bonding in o-nitrophenol"
+},
+"Lewis Kernel: The nucleus plus inner electrons, with valence electrons occupying corners of a cube.": {
+"family": "lewisdot",
+"elements": [
+"Li",
+"C",
+"N",
+"O"
+]
+},
+"Stable Octet: Atoms achieve stability by sharing or transferring electrons to mimic noble gas configurations.": {
+"family": "lewis",
+"molecule": "Cl2"
+},
+"Noble Gas Configuration: Ions attain stable ns²np⁶ configurations (or duplet for Helium).": {
+"family": "kossel",
+"metal": "Mg",
+"nonmetal": "Cl"
+},
+"Lattice Enthalpy: Energy required to separate one mole of solid ionic compound into gaseous constituent ions.": {
+"family": "bornhaber",
+"salt": "NaCl",
+"steps": {
+"sublimation": 108,
+"ionization": 496,
+"½ dissociation": 121,
+"electron gain": -349,
+"lattice": -788
+}
+},
+"Bond Length: Equilibrium distance between nuclei of two bonded atoms in a molecule.": {
+"family": "bondorder"
+},
+"Covalent Radius: Half the distance between nuclei of two identical atoms joined by a single covalent bond.": {
+"family": "radii",
+"r_cov": 99,
+"r_vdw": 180
+},
+"van der Waals Radius: Half the distance between nuclei of two similar non-bonded atoms in separate molecules.": {
+"family": "radii",
+"r_cov": 99,
+"r_vdw": 180
+},
+"Radius Comparison: The van der Waals radius is always larger than the covalent radius for any element.": {
+"family": "radii",
+"r_cov": 99,
+"r_vdw": 180
+},
+"Bond Enthalpy: Energy required to break one mole of bonds of a particular type in gaseous state.": {
+"family": "bondenth",
+"broken": {
+"H-H": 1,
+"Cl-Cl": 1
+},
+"formed": {
+"H-Cl": 2
+}
+},
+"Multiple Bond Enthalpy: Triple bonds require more energy to break than double or single bonds.": {
+"family": "bondorder"
+},
+"Dipole Moment (µ): Vector product of magnitude of charge and distance of separation.": {
+"family": "dipole",
+"molecule": "H2O"
+},
+"Fajans' Covalent Character: Higher for small cations, large anions, and high ion charges.": {
+"family": "fajans"
+},
+"Polarity in HCl: Electrons shift toward Cl, creating fractional charges and a non-zero dipole moment.": {
+"family": "dipole",
+"molecule": "HCl"
+},
+"Repulsion Hierarchy: Order of repulsion is lp-lp > lp-bp > bp-bp due to lone pair localization.": {
+"family": "vseprrep"
+},
+"Approach Potentials: Net attractive forces lower potential energy as atoms approach until a stable minimum.": {
+"family": "graph",
+"x": {
+"label": "r (pm)",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "PE",
+"min": -5,
+"max": 5
+},
+"curves": [
+{
+"fn": "4 * ((1/x)**12 - (1/x)**6)",
+"label": "Approach Potential"
+}
+]
+},
+"SP Hybridisation: Mixing one s and one p orbital results in linear 180° geometry.": {
+"family": "hybrid",
+"kind": "sp"
+},
+"SP2 Hybridisation: Mixing one s and two p orbitals results in trigonal planar 120° geometry.": {
+"family": "hybrid",
+"kind": "sp2"
+},
+"Axial Bond Length (PCl5): Longer than equatorial bonds due to greater repulsion from equatorial pairs.": {
+"family": "vsepr",
+"bp": 5,
+"lp": 0,
+"A": "P",
+"X": "Cl",
+"formula": "PCl₅"
+},
+"Symmetry Rule: Only AOs with same symmetry about the molecular axis (e.g., 2pz-2pz) can combine.": {
+"family": "overlap",
+"kind": "zero"
+},
+"Bond Strength in MO: Higher bond order implies a stronger bond and higher dissociation energy.": {
+"family": "mo",
+"Z": 7
+},
+"Hydrogen Bond: Attractive force between H bonded to F, O, or N and another electronegative atom.": {
+"family": "hbond",
+"kind": "HF"
+},
+"Ionic Favorability: Favored by elements with low ionization enthalpy and high negative electron gain enthalpy.": {
+"family": "bornhaber",
+"salt": "NaCl",
+"steps": {
+"sublimation": 108,
+"ionization": 496,
+"½ dissociation": 121,
+"electron gain": -349,
+"lattice": -788
+},
+"caption": "IE and EGE values favoring ionic bond formation."
+},
+"Average Bond Enthalpy: Total bond dissociation enthalpy divided by bond count for polyatomic molecules.": {
+"family": "bondenth",
+"broken": {
+"C-H": 4
+},
+"formed": {},
+"caption": "Total enthalpy for breaking 4 C-H bonds in CH4."
+},
+"Lone Pair Space: Lone pairs occupy more space because they are attracted to only one nucleus.": {
+"family": "vseprrep",
+"caption": "Repulsion magnitude: lp–lp > lp–bp > bp–bp."
+},
+"Bond Strength Comparison: Sigma bonds are stronger than pi bonds due to greater overlap area.": {
+"family": "bondorder",
+"caption": "Enthalpy comparison showing Sigma is stronger than Pi."
+},
+"Energy Condition (MO): Combining AOs must have equal or nearly equal energies for effective combination.": {
+"family": "mo",
+"Z": 7,
+"caption": "MO formation from atomic orbitals of equal energy."
+}
+},
+"report": {
+"template_planned": 75,
+"spec_written": 73,
+"code_ok": 71,
+"judged_ok": 80,
+"ideas": 92,
+"template_coverage_after": 0.87,
+"second_pass_added": 26
+},
+"why": {
+"Noble Gas Configuration: Ions attain stable ns²np⁶ configurations (or duplet for Helium).": "Shows electron transfer instead of noble gas outer shell configurations.",
+"Electrostatic Stabilization: Positive and negative ions are stabilized by coulombic attraction forces in crystals.": "Shows electron transfer instead of crystal electrostatic attraction forces.",
+"Dipole Moment (µ): Vector product of magnitude of charge and distance of separation.": "Incorrect vector representation along axes for dipole moment.",
+"Polarity in HCl: Electrons shift toward Cl, creating fractional charges and a non-zero dipole moment.": "Text says mu = 0 for polar HCl.",
+"Spin Pairing: Covalent bond formation involves pairing electrons of opposite spins in overlapping orbitals.": "Missing electron spin arrows inside the overlapping orbitals.",
+"Bond Strength Comparison: Sigma bonds are stronger than pi bonds due to greater overlap area.": "Duplicate of tile #40 diagram; needs distinct strength comparison graphic.",
+"Axial Bond Length (PCl5): Longer than equatorial bonds due to greater repulsion from equatorial pairs.": "Duplicate diagram of PCl5 without specific axial bond length focus.",
+"LCAO Method: Mathematical approximation forming MOs by adding or subtracting atomic wave functions (ψ).": "Shows bonding and antibonding instead of general LCAO method.",
+"Bonding MO: Result of constructive interference (ψA + ψB); lowers system energy and adds stability.": "Shows both bonding and antibonding instead of bonding only.",
+"Antibonding MO: Result of destructive interference (ψA - ψB); possesses a nodal plane between nuclei.": "Shows both bonding and antibonding instead of antibonding only.",
+"Symmetry Rule: Only AOs with same symmetry about the molecular axis (e.g., 2pz-2pz) can combine.": "Incorrect text and diagram showing wrong combination for symmetry rule.",
+"Bond Strength in MO: Higher bond order implies a stronger bond and higher dissociation energy.": "Bond strength diagram duplicates N2 instead of showing relationship.",
+"Resonance Necessity: When a single Lewis structure fails to describe experimental bond lengths and properties.": "Identical to tile 11, shows resonance forms rather than necessity.",
+"Resonance Hybrid: The actual molecular structure is an intermediate of all contributing canonical forms.": "Identical to tile 10, does not show resonance hybrid.",
+"Dipole-Dipole Nature: Highly polar covalent bonds (H-X) lead to electrostatic attraction between molecules.": "Caption and content describe hydrogen bonding, not dipole-dipole nature."
+},
+"figplan": {
+"Lewis Kernel: The nucleus plus inner electrons, with valence electrons occupying corners of a cube.": "lewisdot",
+"Stable Octet: Atoms achieve stability by sharing or transferring electrons to mimic noble gas configurations.": "lewis",
+"Lewis Symbols: Dots representing only the outer shell (valence) electrons of an atom.": "lewisdot",
+"Group Valence: Calculated as either the number of dots or eight minus the number of dots.": "lewisdot",
+"Kössel's Fact: Highly electronegative halogens and electropositive alkali metals are separated by noble gases.": "concept",
+"Ion Formation: Halogens gain an electron (anion); alkali metals lose an electron (cation).": "kossel",
+"Noble Gas Configuration: Ions attain stable ns²np⁶ configurations (or duplet for Helium).": "kossel",
+"Electrostatic Stabilization: Positive and negative ions are stabilized by coulombic attraction forces in crystals.": "concept",
+"Electrovalent Bond: The bond formed specifically by electrostatic attraction between oppositely charged ions.": "kossel",
+"Electrovalence Definition: Number of unit charges on an ion, representing electrons lost or gained.": "kossel",
+"Octet Rule: Atoms combine via electron transfer or sharing to achieve eight valence electrons.": "lewis",
+"Lewis-Langmuir Theory: Redefined bonding as sharing electron pairs, abandoning the stationary cubical model.": "lewis",
+"Single Covalent Bond: Formed when two atoms share exactly one pair of electrons.": "lewis",
+"Double Covalent Bond: Formed when two atoms share two pairs of electrons (e.g., O2).": "lewis",
+"Triple Covalent Bond: Formed when two atoms share three pairs of electrons (e.g., N2).": "lewis",
+"Water Lewis Structure: Oxygen shares two pairs with two Hydrogens; contains two lone pairs.": "lewis",
+"CCl4 Lewis Structure: Carbon shares four pairs with four Chlorines; all atoms achieve octets.": "lewis",
+"Ionic Favorability: Favored by elements with low ionization enthalpy and high negative electron gain enthalpy.": "bornhaber",
+"Lattice Compensation: Net positive enthalpy of ion formation is compensated by energy released during lattice formation.": "bornhaber",
+"NaCl Crystal Structure: Orderly 3D arrangement of ions held by coulombic interaction energies.": "photo:NaCl crystal structure",
+"Lattice Enthalpy: Energy required to separate one mole of solid ionic compound into gaseous constituent ions.": "bornhaber",
+"Bond Length: Equilibrium distance between nuclei of two bonded atoms in a molecule.": "bondorder",
+"Covalent Radius: Half the distance between nuclei of two identical atoms joined by a single covalent bond.": "radii",
+"van der Waals Radius: Half the distance between nuclei of two similar non-bonded atoms in separate molecules.": "radii",
+"Radius Comparison: The van der Waals radius is always larger than the covalent radius for any element.": "radii",
+"Bond Angle: Angle between orbitals containing bonding electron pairs around the central atom.": "vsepr",
+"Bond Enthalpy: Energy required to break one mole of bonds of a particular type in gaseous state.": "bondenth",
+"Multiple Bond Enthalpy: Triple bonds require more energy to break than double or single bonds.": "bondorder",
+"Average Bond Enthalpy: Total bond dissociation enthalpy divided by bond count for polyatomic molecules.": "bondenth",
+"Bond Order: Given by the number of shared electron pairs between two atoms.": "lewis",
+"Isoelectronic Bond Order: Molecules or ions with the same number of electrons have identical bond orders.": "concept",
+"Bond Correlation: Increasing bond order increases bond enthalpy and decreases bond length.": "graph",
+"Resonance Necessity: When a single Lewis structure fails to describe experimental bond lengths and properties.": "concept",
+"Resonance Hybrid: The actual molecular structure is an intermediate of all contributing canonical forms.": "concept",
+"Dipole Moment (µ): Vector product of magnitude of charge and distance of separation.": "dipole",
+"Molecular Dipole: Vector sum of all individual bond dipoles; zero for symmetrical molecules like BF3.": "dipole",
+"Fajans' Covalent Character: Higher for small cations, large anions, and high ion charges.": "fajans",
+"Polarity in HCl: Electrons shift toward Cl, creating fractional charges and a non-zero dipole moment.": "dipole",
+"Valence Shell Pairs: Molecular shape depends on the total count of bonded and non-bonded electron pairs.": "vsepr",
+"Repulsion Minimization: Electron pairs occupy spatial positions that maximize distance and minimize mutual repulsion.": "vsepr",
+"Multiple Bond VSEPR: Double or triple bonds are treated as a single 'super pair' for geometry.": "vsepr",
+"Repulsion Hierarchy: Order of repulsion is lp-lp > lp-bp > bp-bp due to lone pair localization.": "vseprrep",
+"Lone Pair Space: Lone pairs occupy more space because they are attracted to only one nucleus.": "vseprrep",
+"Axial vs Equatorial: In trigonal bipyramidal geometry, lone pairs prefer equatorial positions to minimize repulsion.": "vsepr",
+"H2O Distortion: Two lone pairs compress the H-O-H angle from 109.5° to 104.5°.": "vsepr",
+"NH3 Distortion: One lone pair reduces the H-N-H bond angle to 107° from ideal tetrahedral.": "vsepr",
+"Approach Potentials: Net attractive forces lower potential energy as atoms approach until a stable minimum.": "graph",
+"Bond Enthalpy (VBT): Energy released at the potential energy minimum during the formation of a bond.": "graph",
+"Orbital Overlap Concept: Bond formation results from the partial interpenetration of valence shell atomic orbitals.": "overlap",
+"Overlap Strength: The strength of a covalent bond is directly proportional to the extent of overlap.": "overlap",
+"Spin Pairing: Covalent bond formation involves pairing electrons of opposite spins in overlapping orbitals.": "concept",
+"Positive Overlap: Occurs when combining orbital lobes have the same phase/sign and orientation.": "overlap",
+"Negative/Zero Overlap: Mismatched phases or orthogonal orientations result in no bond formation.": "overlap",
+"Sigma (σ) Bond: Formed by end-to-end (axial) overlap of orbitals along the internuclear axis.": "overlap",
+"Pi (π) Bond: Formed by lateral (sideways) overlap oriented perpendicular to the internuclear axis.": "overlap",
+"Bond Strength Comparison: Sigma bonds are stronger than pi bonds due to greater overlap area.": "bondorder",
+"Directionality: Bonds are directed in space according to the orientation of the overlapping atomic orbitals.": "overlap",
+"Hybridisation Definition: Intermixing of orbitals with slightly different energies to form equivalent hybrid orbitals.": "hybrid",
+"Orbital Equivalence: Hybrid orbitals are always equivalent in energy, shape, and spatial distribution.": "hybrid",
+"Hybrid Number: Number of hybrid orbitals produced equals the number of atomic orbitals mixed.": "hybrid",
+"SP Hybridisation: Mixing one s and one p orbital results in linear 180° geometry.": "hybrid",
+"SP2 Hybridisation: Mixing one s and two p orbitals results in trigonal planar 120° geometry.": "hybrid",
+"SP3 Hybridisation: Mixing one s and three p orbitals results in tetrahedral 109.5° geometry.": "hybrid",
+"Ammonia (NH3): Nitrogen undergoes sp³ hybridisation; lone pair distorts geometry to trigonal pyramidal.": "vsepr",
+"Water (H2O): Oxygen undergoes sp³ hybridisation; two lone pairs result in a bent/V-shape.": "vsepr",
+"PCl5 Structure: sp³d hybridisation results in trigonal bipyramidal geometry with unequal bond lengths.": "vsepr",
+"SF6 Structure: sp³d² hybridisation results in symmetrical octahedral geometry with 90° bond angles.": "vsepr",
+"Axial Bond Length (PCl5): Longer than equatorial bonds due to greater repulsion from equatorial pairs.": "vsepr",
+"Hybridization Conditions: Orbitals must have nearly equal energy and belong to the valence shell.": "concept",
+"Promotion Rule: Excited state promotion is not a strictly necessary precursor for hybridisation.": "boxes",
+"Stable Bond Formation: Hybrid orbitals overlap more effectively than pure atomic orbitals.": "hybrid",
+"Molecular Orbitals (MO): Electrons in molecules inhabit MOs, similar to AOs in atoms; are polycentric.": "mo",
+"LCAO Method: Mathematical approximation forming MOs by adding or subtracting atomic wave functions (ψ).": "concept",
+"Bonding MO: Result of constructive interference (ψA + ψB); lowers system energy and adds stability.": "concept",
+"Antibonding MO: Result of destructive interference (ψA - ψB); possesses a nodal plane between nuclei.": "concept",
+"Symmetry Rule: Only AOs with same symmetry about the molecular axis (e.g., 2pz-2pz) can combine.": "overlap",
+"Energy Condition (MO): Combining AOs must have equal or nearly equal energies for effective combination.": "mo",
+"MO Filling: Follows Aufbau, Pauli exclusion, and Hund's rule of maximum multiplicity.": "mo",
+"Bond Order Calculation: Half the difference between bonding (Nb) and antibonding (Na) electrons.": "mo",
+"Stability Criteria: Molecule is stable if Nb > Na; unstable if Nb <= Na.": "mo",
+"Paramagnetism in MO: Existence of one or more unpaired electrons in the MO diagram.": "mo",
+"Energy Sequence (Z > 7): σ2pz is lower in energy than the π2px, π2py pair.": "mo",
+"Energy Sequence (Z <= 7): π2px and π2py are lower in energy than σ2pz due to s-p mixing.": "mo",
+"Bond Strength in MO: Higher bond order implies a stronger bond and higher dissociation energy.": "mo",
+"H2 vs He2: H2 has bond order 1; He2 has bond order 0 and cannot exist.": "mo",
+"Li2 Bonding: Bond order 1; diamagnetic; found stable in the vapor phase.": "mo",
+"C2 Unique Case: Bond order 2; the double bond consists of two pi bonds.": "mo",
+"N2 Bonding: Bond order 3; involves one sigma and two pi bonds; very stable.": "mo",
+"O2 Paramagnetism: Bond order 2; contains two unpaired electrons in antibonding π* orbitals.": "mo",
+"Hydrogen Bond: Attractive force between H bonded to F, O, or N and another electronegative atom.": "hbond",
+"Dipole-Dipole Nature: Highly polar covalent bonds (H-X) lead to electrostatic attraction between molecules.": "concept",
+"Inter vs Intra: Intermolecular bonds form between separate molecules; intramolecular bond forms within one molecule.": "skeletal"
+}
+}

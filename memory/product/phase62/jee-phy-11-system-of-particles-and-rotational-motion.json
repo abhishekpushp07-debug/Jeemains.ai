@@ -1,0 +1,3892 @@
+{
+ "plan": {
+  "s01": [
+   "Rigid body: Perfectly definite shape where distances between all particle pairs remain constant despite external forces.",
+   "Pure translation: Every particle of the body moves with the same velocity at any given instant.",
+   "Pure rotation: Every particle moves in a circle perpendicular to a fixed axis with centers on axis.",
+   "General motion: Combination of translation and rotation, where particles exhibit different velocities at any instant.",
+   "Centre of Mass (CM) of two particles: Point dividing joining line in inverse ratio of masses.",
+   "CM Position Vector: Weighted average of position vectors of particles, R = (sum of m_i r_i)/M.",
+   "CM coordinates: Calculated independently for X, Y, and Z axes using mass-weighted average of coordinates.",
+   "CM for continuous bodies: Replaces summation with integration of position over the total mass distribution.",
+   "Homogeneous symmetry: CM of a uniform body coincides with its geometric center (e.g., sphere, cylinder).",
+   "CM location: CM can lie where no mass exists, such as the center of a ring.",
+   "Origin dependence: Position vector of CM depends on the coordinate origin, but physical location is fixed.",
+   "CM of thin rod: Located at the geometric midpoint due to uniform mass distribution and symmetry.",
+   "CM of composite bodies: Treat each part as a point mass at its own centre of mass.",
+   "Symmetry principle: If a body has a point/axis/plane of symmetry, CM lies on it.",
+   "Mass removal: Removing mass m from M shifts CM by vector -mr/(M-m) from original CM.",
+   "CM and density: Non-uniform density shifts CM towards regions with higher mass concentration."
+  ],
+  "s02": [
+   "Velocity of CM: Total momentum divided by total mass, V = (sum of m_i v_i)/M.",
+   "Newton's Second Law for System: External force sum equals total mass times acceleration of CM.",
+   "Internal forces: Occur in equal and opposite pairs; they contribute zero to CM acceleration.",
+   "Projectile explosion: CM follows the original parabolic path because explosion involves internal forces only."
+  ],
+  "s03": [
+   "Vector product definition: Result is a vector perpendicular to the plane of both multiplying vectors.",
+   "Magnitude: |a x b| = ab sin(theta), representing the area of a parallelogram formed by vectors.",
+   "Direction: Determined by right-hand screw rule; rotating from vector a to b advances the screw.",
+   "Anti-commutativity: Order matters; a x b equals the negative of b x a.",
+   "Distributive property: Vector product is distributive over addition, unlike the scalar product.",
+   "Component form: Computed using the determinant of unit vectors and the components of both vectors.",
+   "Collinear vectors: Cross product is zero if vectors are parallel or anti-parallel (sin 0 or 180).",
+   "Unit vector cycles: i x j = k, j x k = i, k x i = j; reversing order negates result."
+  ],
+  "s04": [
+   "Angular Velocity (omega): Rate of change of angular displacement; same for all particles in rotation.",
+   "Linear-Angular relation: Magnitude v = omega times r, where r is the perpendicular distance to axis.",
+   "Vector relation: Linear velocity v equals the cross product of angular velocity and position vector r.",
+   "Direction of omega: Vector lies along the axis of rotation following the right-hand thumb rule.",
+   "Stationary particles: Particles on the axis of rotation have zero linear velocity as r equals zero.",
+   "Angular Acceleration (alpha): Rate of change of the angular velocity vector with respect to time."
+  ],
+  "s05": [
+   "Torque (tau): Rotational analogue of force; defined as the cross product r x F.",
+   "Torque magnitude: Force times the perpendicular distance from the origin to the force's line of action.",
+   "Vanishing torque: Occurs if force is zero, at origin, or line of action passes through origin.",
+   "Angular momentum (l): Moment of linear momentum; defined as the cross product r x p.",
+   "Angular momentum magnitude: Product mvr sin(theta) or momentum times perpendicular distance from origin.",
+   "Fundamental relation: The time rate of change of angular momentum equals the acting torque.",
+   "System relation: External torque sum equals the rate of change of total system angular momentum.",
+   "Newton's Second Law Analogue: tau = dL/dt is the rotational equivalent of F = dp/dt.",
+   "Conservation Law: If total external torque is zero, total angular momentum of the system is constant.",
+   "Directionality: Torque and angular momentum directions depend on the chosen reference origin."
+  ],
+  "s06": [
+   "Mechanical Equilibrium: Requires zero net external force (translational) and zero net external torque (rotational).",
+   "Translational Equilibrium: Sum of forces is zero; linear momentum of the system remains constant.",
+   "Rotational Equilibrium: Sum of torques about any point is zero; angular momentum remains constant.",
+   "Origin Independence: If net force is zero, net torque is the same about any choice of origin.",
+   "Concurrent Forces: If all forces act at one point, rotational equilibrium is automatically satisfied.",
+   "Couple: Two equal and opposite forces with different lines of action; produces pure rotation.",
+   "Couple Moment: Magnitude is force times perpendicular distance between lines; independent of reference origin.",
+   "Partial Equilibrium: A body can have zero net force but non-zero torque (or vice versa).",
+   "Principle of Moments: For a lever, load times load-arm equals effort times effort-arm.",
+   "Mechanical Advantage (MA): Ratio of load to effort; MA > 1 if effort arm > load arm.",
+   "Center of Gravity (CG): Point where the total gravitational torque on the body vanishes.",
+   "CG vs CM: CG coincides with CM in uniform gravity; they differ in non-uniform fields.",
+   "Equilibrium condition: A body suspended from a point is in equilibrium when CG is below pivot."
+  ],
+  "s07": [
+   "Moment of Inertia (I): Rotational analogue of mass; sum of m_i times r_i squared.",
+   "Rotational Kinetic Energy: K = 1/2 I (omega squared); energy due to rotation about a fixed axis.",
+   "Factors affecting I: Depends on mass distribution, shape, size, and the axis orientation and position.",
+   "Radius of Gyration (k): Distance from axis where total mass M gives I = M (k squared).",
+   "Flywheel: Large moment of inertia disc used to resist speed fluctuations and ensure smooth motion."
+  ],
+  "s08": [
+   "Fixed Axis Kinematics: Only one degree of freedom; analogous to 1D linear motion.",
+   "First Equation: Final angular velocity equals initial angular velocity plus angular acceleration times time.",
+   "Second Equation: Angular displacement equals initial velocity times time plus half acceleration times time squared.",
+   "Third Equation: Square of final angular velocity equals initial square plus twice acceleration times displacement."
+  ],
+  "s09": [
+   "Work done by torque: Equals torque times angular displacement, analogous to force times displacement.",
+   "Instantaneous Power: Power equals torque times angular velocity, analogous to force times velocity.",
+   "Fixed Axis Torque: Only the torque component along the axis contributes to rotational dynamics.",
+   "Constraint Forces: Pivot forces cancel torque components perpendicular to the fixed axis, maintaining axis stability.",
+   "Rotational Dynamics Equation: Net torque along axis equals moment of inertia times angular acceleration.",
+   "Kinetic Energy Rate: Rate of work done equals rate of increase of rotational kinetic energy.",
+   "Mass-Inertia Analogy: Moment of inertia is treated as a constant for perfectly rigid body dynamics."
+  ],
+  "s10": [
+   "Angular Momentum (L_z): Component along fixed axis equals moment of inertia times angular velocity.",
+   "L vs Omega: Angular momentum vector is not always parallel to the angular velocity vector.",
+   "Symmetry axis: If axis is a symmetry axis, L is parallel to omega and L = I*omega.",
+   "Conservation of L_z: If external axial torque is zero, I*omega remains constant during mass redistribution.",
+   "Redistribution Example: Stretching arms on a swivel chair increases I and decreases omega to conserve L."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 4,
+   "cards": 0
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 6
+  },
+  {
+   "sub": "s04",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s05",
+   "ideas": 10,
+   "cards": 10
+  },
+  {
+   "sub": "s06",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s06",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s07",
+   "ideas": 5,
+   "cards": 0
+  },
+  {
+   "sub": "s08",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s09",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s10",
+   "ideas": 5,
+   "cards": 4
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Velocity of the Centre of Mass: V = Σmᵢvᵢ/M",
+   "why": [
+    "core 142 words",
+    "core 142 words (90-120)"
+   ]
+  },
+  {
+   "title": "Newton's Second Law for a System: Fext = MA",
+   "why": [
+    "core 137 words",
+    "core 137 words (90-120)"
+   ]
+  },
+  {
+   "title": "Internal Forces and the Centre of Mass",
+   "why": [
+    "core 149 words",
+    "core 149 words (90-120)"
+   ]
+  },
+  {
+   "title": "Projectile Explosion and CM Trajectory",
+   "why": [
+    "core 141 words",
+    "point (3, 6.8) is not on its curve",
+    "core 141 words (90-120)"
+   ]
+  },
+  {
+   "title": "Distributive Property of Vector Products",
+   "why": [
+    "core 127 words",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Unit Vector Cycles: i, j, k Relations",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Non-Parallelism of L and ω",
+   "why": [
+    "core 126 words",
+    "core 126 words (90-120)"
+   ]
+  },
+  {
+   "title": "Center of Gravity (CG) and Gravitational Torque",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "physics: figure missing weight mg for the 100g mass; both Mg and mg must be shown."
+   ]
+  },
+  {
+   "title": "Third Rotational Equation: ω² = ω₀² + 2α(θ - θ₀)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: figure arrow value 30 disagrees with calculation; alpha should be -10 rad/s²."
+   ]
+  },
+  {
+   "title": "Instantaneous Power in Rotation: P = τω",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "physics: figure label 'tangent' for torque is incorrect; torque is an axial vector."
+   ]
+  },
+  {
+   "title": "Rotational Newton's Second Law: τ = Iα",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "physics: figure label 'tangent' for torque is incorrect; torque is an axial vector."
+   ]
+  },
+  {
+   "title": "Centre of Mass (CM) of a Two-Particle System",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Vector Product in Component Form",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Cross Product of Collinear Vectors",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Angular Velocity ω: The Rotation Rate",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Torque (τ): The Rotational Analogue of Force",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  },
+  {
+   "title": "Vanishing Torque: When Rotation Does Not Occur",
+   "why": [
+    "after verify: ",
+    "example has no Check: line"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "free-body: body R has forces but no weight mg (add it, or say the card has no gravity)",
+  "formula is not an equation",
+  "core 142 words",
+  "core 142 words (90-120)",
+  "core 137 words",
+  "core 137 words (90-120)",
+  "core 149 words",
+  "core 149 words (90-120)",
+  "core 141 words",
+  "point (3, 6.8) is not on its curve",
+  "core 141 words (90-120)",
+  "core 127 words",
+  "core 127 words (90-120)",
+  "formula contains words",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "formula is not an equation",
+  "free-body: body rod has forces but no weight mg (add it, or say the card has no gravity)",
+  "free-body: body disc has forces but no weight mg (add it, or say the card has no gravity)",
+  "free-body: body rod has forces but no weight mg (add it, or say the card has no gravity)",
+  "free-body figure: body fulcrum has no force drawn",
+  "free-body: body L has forces but no weight mg (add it, or say the card has no gravity)",
+  "figure shows 0.4 ('0.4') - not in the card's text",
+  "core 126 words",
+  "core 126 words (90-120)",
+  "free-body: body S has forces but no weight mg (add it, or say the card has no gravity)"
+ ],
+ "verify": {
+  "checked": 66,
+  "agreed": 60,
+  "disputed": 6,
+  "card_wrong": 3,
+  "verifier_wrong": 3,
+  "changed": 2,
+  "dropped": 4,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Torque (τ): The Rotational Analogue of Force",
+    "issues": [
+     "numeric: i-component of torque calculation is wrong; ((-1)*(-5) - 1*3) = 2, not -8."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "The i-component of the torque in the example is wrong; it should be 2, not −8.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Equilibrium Under Concurrent Forces",
+    "issues": [
+     "numeric: check ΣFx calculation is 10, not 0; should use 50 cos(37°) or 50 sin(53°)"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "The sample ΣFx check uses an incorrect expression that does not equal zero; it should use the −40 N component.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Center of Gravity (CG) and Gravitational Torque",
+    "issues": [
+     "physics: figure missing the downward force/weight of the 100g mass"
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Numbers and physics are correct; the missing figure concerns presentation, not a factual error.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "physics: figure missing weight mg for the 100g mass; both Mg and mg must be shown."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Third Rotational Equation: ω² = ω₀² + 2α(θ - θ₀)",
+    "issues": [
+     "numeric: figure shows 30 for α, but example calculates -10 rad/s²."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner's numeric objection is valid: the card's stated α value conflicts with its own example.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: figure arrow value 30 disagrees with calculation; alpha should be -10 rad/s²."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Instantaneous Power in Rotation: P = τω",
+    "issues": [
+     "physics: figure labels torque as tangent to point P, but torque is an axial vector."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Formula, example and units are correct; the issue concerns a figure label not present in the card.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "physics: figure label 'tangent' for torque is incorrect; torque is an axial vector."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Rotational Newton's Second Law: τ = Iα",
+    "issues": [
+     "physics: figure labels torque as a tangent vector, but torque is an axial vector."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Law, example and units are correct; the objection concerns a figure label, not the card.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "physics: figure label 'tangent' for torque is incorrect; torque is an axial vector."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 9,
+  "sample_flagged_cards": 5,
+  "full_check": true,
+  "flags": 46
+ },
+ "dupes": [
+  "CM of a thin rod: the geometric midpoint",
+  "Direction of ω: Right-Hand Screw Rule",
+  "Conservation of Axial Angular Momentum"
+ ],
+ "vision": [
+  {
+   "title": "The Ideal Rigid Body",
+   "key": "kit/ccf7da8412ed2052.webp",
+   "pass": false,
+   "why": "The middle text box cuts off mid-sentence ('fails if the').",
+   "round": 1
+  },
+  {
+   "title": "Pure Translational Motion",
+   "key": "kit/1fe63452ddddab58.webp",
+   "pass": true,
+   "why": "Accurately depicts pure translational motion of a block on an incline with equal velocities v1 and v2.",
+   "round": 1
+  },
+  {
+   "title": "Pure Rotational Motion About a Fixed Axis",
+   "key": "kit/39cbfd2955388031.webp",
+   "pass": false,
+   "why": "Labels overlap and collide near the particle (v1, v2, r2 intersect poorly).",
+   "round": 1
+  },
+  {
+   "title": "General Motion: Translation plus Rotation",
+   "key": "kit/74eb8b6c8d882bb0.webp",
+   "pass": false,
+   "why": "The velocity labels and arrows for top and contact points are incorrectly positioned.",
+   "round": 1
+  },
+  {
+   "title": "Position Vector of the Centre of Mass",
+   "key": "kit/eb990de1bb52e9cf.webp",
+   "pass": true,
+   "why": "Accurately depicts position vectors r1, r2 and CM position vector R on a 2D coordinate system.",
+   "round": 1
+  },
+  {
+   "title": "Coordinates of the Centre of Mass",
+   "key": "kit/be2d119c0c7c9fcb.webp",
+   "pass": true,
+   "why": "Accurately represents the 3-mass system coordinates and center of mass from the example.",
+   "round": 1
+  },
+  {
+   "title": "CM for Continuous Mass Distributions",
+   "key": "kit/35506e83293ffa5a.webp",
+   "pass": false,
+   "why": "The middle box text is incomplete ('essential for').",
+   "round": 1
+  },
+  {
+   "title": "Homogeneous symmetry: CM at geometric center",
+   "key": "kit/1b8f56418be68290.webp",
+   "pass": false,
+   "why": "Shows a generic point mass with weight, not the uniform solid cylinder or symmetry principle.",
+   "round": 1
+  },
+  {
+   "title": "CM location: mass is not required at the CM",
+   "key": "kit/bd2a9abed9b512bc.webp",
+   "pass": true,
+   "why": "Accurately shows circular ring with center of mass in empty space at origin.",
+   "round": 1
+  },
+  {
+   "title": "Origin dependence: coordinates change, location stays",
+   "key": "kit/e9a7f2c6ee756aa2.webp",
+   "pass": false,
+   "why": "Generic coordinate vectors shown instead of the specific two-mass CM example.",
+   "round": 1
+  },
+  {
+   "title": "CM of composite bodies: point mass substitution",
+   "key": "kit/cf92d5526143b483.webp",
+   "pass": false,
+   "why": "Diagram shows weights instead of the composite body center of mass example with coordinates.",
+   "round": 1
+  },
+  {
+   "title": "Symmetry principle: CM lies on lines of symmetry",
+   "key": "kit/1709f79d197a9ef8.webp",
+   "pass": true,
+   "why": "Clear concept flow diagram illustrating center of mass symmetry principles accurately.",
+   "round": 1
+  },
+  {
+   "title": "Mass removal: the negative mass method",
+   "key": "kit/68103c15e6aaac7b.webp",
+   "pass": false,
+   "why": "The negative mass label is overlapping and garbled with messy text.",
+   "round": 1
+  },
+  {
+   "title": "CM and density: shift towards higher concentration",
+   "key": "kit/0154d6c8701b92bc.webp",
+   "pass": true,
+   "why": "Graph correctly shows linear density increase lambda = kx matching the example.",
+   "round": 1
+  },
+  {
+   "title": "The Vector Product: c = a × b",
+   "key": "kit/9ed7eea3f995028b.webp",
+   "pass": true,
+   "why": "Accurately depicts vectors a along x-axis and b along y-plane.",
+   "round": 1
+  },
+  {
+   "title": "Magnitude of Vector Product and Area",
+   "key": "kit/02749c320a2fd8a9.webp",
+   "pass": false,
+   "why": "Missing parallelogram completion and angle theta indicator for cross product area representation.",
+   "round": 1
+  },
+  {
+   "title": "The Right-Hand Screw Rule for Direction",
+   "key": "kit/b9454dc1055bd343.webp",
+   "pass": false,
+   "why": "Incorrect cross product direction: a x b (x cross y) should point along +z (out of page).",
+   "round": 1
+  },
+  {
+   "title": "Anti-Commutativity: a × b = −(b × a)",
+   "key": "kit/086e9a6a61b2ecd1.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly demonstrating anti-commutativity of cross product using right-hand rule.",
+   "round": 1
+  },
+  {
+   "title": "Linear-Angular Relation: v = ωr",
+   "key": "kit/355bf50eb58373cf.webp",
+   "pass": false,
+   "why": "Duplicate label 'r' overlapping with particle at right.",
+   "round": 1
+  },
+  {
+   "title": "Vector Relation: v = ω × r",
+   "key": "kit/846b1898600f3d3e.webp",
+   "pass": false,
+   "why": "Example uses z-axis for omega and y-axis for r, but diagram shows omega on y-axis.",
+   "round": 1
+  },
+  {
+   "title": "Stationary Particles on the Axis",
+   "key": "kit/d370de3ef2e7159f.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly represents stationary particles on the axis derivation steps.",
+   "round": 1
+  },
+  {
+   "title": "Angular Acceleration α = dω/dt",
+   "key": "kit/0379146b5a1c98f7.webp",
+   "pass": true,
+   "why": "Clean omega-t graph correctly illustrating angular acceleration as slope.",
+   "round": 1
+  },
+  {
+   "title": "Torque Magnitude: Force and Lever Arm",
+   "key": "kit/f5f1a5ed18e7bb47.webp",
+   "pass": false,
+   "why": "The wrench is represented as a generic box and lacks proper lever arm geometry.",
+   "round": 1
+  },
+  {
+   "title": "Angular Momentum (l): Moment of Linear Momentum",
+   "key": "kit/b9fafc8e4a67050f.webp",
+   "pass": false,
+   "why": "The position vector r is shown along x-axis instead of r = 3i + 4j.",
+   "round": 1
+  },
+  {
+   "title": "Magnitude of Angular Momentum: l = mvr sinθ",
+   "key": "kit/4a6c534eaf7f814f.webp",
+   "pass": true,
+   "why": "Accurately represents the worked example with particle m moving along the line y = 3.",
+   "round": 1
+  },
+  {
+   "title": "Fundamental Relation: Torque and Angular Momentum",
+   "key": "kit/b1c2e3492a2d7881.webp",
+   "pass": true,
+   "why": "The flowchart correctly outlines the derivation steps of torque and angular momentum relation.",
+   "round": 1
+  },
+  {
+   "title": "System Relation: External Torque and Total L",
+   "key": "kit/fbb2ed3c690a3fb9.webp",
+   "pass": false,
+   "why": "Notation error: Fext and Fint lack proper subscripts and formatting.",
+   "round": 1
+  },
+  {
+   "title": "Newton's Second Law Analogue for Rotation",
+   "key": "kit/4c7a7a7e20b1c24f.webp",
+   "pass": true,
+   "why": "Clear, accurate comparison table showing the translational and rotational dynamics analogy.",
+   "round": 1
+  },
+  {
+   "title": "Conservation of Angular Momentum",
+   "key": "kit/435fc473f5692091.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly inside the flowchart boxes, failing readability and exact match criteria.",
+   "round": 1
+  },
+  {
+   "title": "Directionality: Dependence on the Chosen Origin",
+   "key": "kit/9133cfbecf2e1431.webp",
+   "pass": false,
+   "why": "Diagram does not depict the specific position vector and velocity vectors from the worked example.",
+   "round": 1
+  },
+  {
+   "title": "Mechanical Equilibrium of a Rigid Body",
+   "key": "kit/6d6586266f1d0003.webp",
+   "pass": false,
+   "why": "Diagram shows a block, not a beam supported by two pillars as required.",
+   "round": 1
+  },
+  {
+   "title": "Translational Equilibrium: ΣF = 0",
+   "key": "kit/452c8d9d55ce21c8.webp",
+   "pass": true,
+   "why": "Correctly shows two equal and opposite forces acting on a crate for translational equilibrium.",
+   "round": 1
+  },
+  {
+   "title": "Rotational Equilibrium: Στ = 0",
+   "key": "kit/747021612e5cfe2a.webp",
+   "pass": false,
+   "why": "The middle text box contains incomplete, awkward text breaking the concept flow.",
+   "round": 1
+  },
+  {
+   "title": "Independence of Origin for Torque",
+   "key": "kit/95a42ca4e94a0d98.webp",
+   "pass": false,
+   "why": "Example requires two forces at x=0 and x=2m forming a couple.",
+   "round": 1
+  },
+  {
+   "title": "Equilibrium Under Concurrent Forces",
+   "key": "kit/10c58988fae6e046.webp",
+   "pass": true,
+   "why": "Accurately depicts concurrent forces in equilibrium intersecting at the origin.",
+   "round": 1
+  },
+  {
+   "title": "Concept of a Couple",
+   "key": "kit/a11df2018d5d84bb.webp",
+   "pass": false,
+   "why": "The text cuts off mid-sentence at 'turning a'.",
+   "round": 1
+  },
+  {
+   "title": "Moment of a Couple",
+   "key": "kit/3c4d3f96c2b74817.webp",
+   "pass": false,
+   "why": "Text boxes have clipped/incomplete sentences and do not properly follow the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Partial Equilibrium: Translation vs Rotation",
+   "key": "kit/ac6e229dbc5ced81.webp",
+   "pass": false,
+   "why": "Text boxes have clipped sentences and incomplete equations, failing text-flow requirements.",
+   "round": 1
+  },
+  {
+   "title": "The Principle of Moments: Lever Balance",
+   "key": "kit/6842992853115ecd.webp",
+   "pass": false,
+   "why": "Text cuts off mid-sentence ('law holds even if forces are not') and lacks visual lever diagram.",
+   "round": 1
+  },
+  {
+   "title": "Mechanical Advantage (MA) of a Lever",
+   "key": "kit/dcc15d59e1ab7cab.webp",
+   "pass": true,
+   "why": "Clear summary table correctly relating lever arm conditions, MA values, and results.",
+   "round": 1
+  },
+  {
+   "title": "Relationship Between Center of Gravity and Center of Mass",
+   "key": "kit/a87f9d9152a04cca.webp",
+   "pass": true,
+   "why": "Clear comparison table correctly summarizing center of mass and center of gravity differences.",
+   "round": 1
+  },
+  {
+   "title": "Equilibrium of a Suspended Rigid Body",
+   "key": "kit/24c8610d49420cb1.webp",
+   "pass": false,
+   "why": "Diagram shows suspended body with tension, but misses rigid body pivot equilibrium and CG setup.",
+   "round": 1
+  },
+  {
+   "title": "Fixed Axis Kinematics: 1D Rotational Analogy",
+   "key": "kit/85d0e7d788a96c6e.webp",
+   "pass": true,
+   "why": "Diagram accurately depicts circular motion of a particle with radius r and linear velocity v.",
+   "round": 1
+  },
+  {
+   "title": "First Rotational Equation: ω = ω₀ + αt",
+   "key": "kit/89043411c8c05fbe.webp",
+   "pass": true,
+   "why": "Accurate omega-t graph representing the first rotational equation with correct labels and axes.",
+   "round": 1
+  },
+  {
+   "title": "Second Rotational Equation: θ = θ₀ + ω₀t + ½αt²",
+   "key": "kit/ba0e0650c2f0794e.webp",
+   "pass": true,
+   "why": "Accurate parabola showing angular displacement vs time for constant angular acceleration.",
+   "round": 1
+  },
+  {
+   "title": "Work Done by Torque: W = ∫τ dθ",
+   "key": "kit/4d1a7072e436201e.webp",
+   "pass": true,
+   "why": "Accurately illustrates rotational work with radius r, force F, and particle P on circular path.",
+   "round": 1
+  },
+  {
+   "title": "Fixed Axis Torque Components",
+   "key": "kit/01d74b4723485a63.webp",
+   "pass": true,
+   "why": "Accurately represents fixed axis torque components, showing perpendicular radius and force relative to the axis.",
+   "round": 1
+  },
+  {
+   "title": "Constraint Forces at the Pivot",
+   "key": "kit/317a00cd97d0a6a6.webp",
+   "pass": true,
+   "why": "Diagram clearly shows balancing constraint and external forces on the rotation axis.",
+   "round": 1
+  },
+  {
+   "title": "Work-Energy Theorem for Rotation",
+   "key": "kit/f607262f7d1f3767.webp",
+   "pass": true,
+   "why": "Correctly shows torque versus angular displacement graph representing rotational work and kinetic energy change.",
+   "round": 1
+  },
+  {
+   "title": "Moment of Inertia as a Constant",
+   "key": "kit/bdb1afc1ff2c40e2.webp",
+   "pass": false,
+   "why": "The text inside the final box is cut off awkwardly ('...mass and').",
+   "round": 1
+  },
+  {
+   "title": "Axial Angular Momentum: L_z = Iω",
+   "key": "kit/dca0b886e558bc18.webp",
+   "pass": true,
+   "why": "Accurately illustrates axial angular momentum with circular motion, velocity vector, and axial component L_z.",
+   "round": 1
+  },
+  {
+   "title": "Rotation About a Symmetry Axis",
+   "key": "kit/263cad8b9fafdb05.webp",
+   "pass": false,
+   "why": "The text boxes contain broken or cut-off sentences ('simplification allows us to treat the').",
+   "round": 1
+  },
+  {
+   "title": "The Swivel Chair Experiment",
+   "key": "kit/1abcad31e1012f07.webp",
+   "pass": false,
+   "why": "Generic box on floor instead of a swivel chair showing angular momentum conservation.",
+   "round": 1
+  },
+  {
+   "title": "The Ideal Rigid Body",
+   "key": "kit/7541f1b0c207f93e.webp",
+   "pass": true,
+   "why": "Accurately represents the rigid body definition showing constant particle separation under external forces.",
+   "round": 2
+  },
+  {
+   "title": "Pure Rotational Motion About a Fixed Axis",
+   "key": "kit/963b3537fe20fb9e.webp",
+   "pass": false,
+   "why": "Labels v1 and v2 overlap and touch the velocity vectors incorrectly.",
+   "round": 2
+  },
+  {
+   "title": "General Motion: Translation plus Rotation",
+   "key": "kit/e7b13da67ee1f65a.webp",
+   "pass": false,
+   "why": "Top point velocity vector is mislabeled as 2v_cm at the bottom line.",
+   "round": 2
+  },
+  {
+   "title": "Homogeneous symmetry: CM at geometric center",
+   "key": "kit/0b5cb43f45ba62b4.webp",
+   "pass": false,
+   "why": "Fails to show the specified cylinder and coordinate system from the worked example.",
+   "round": 2
+  },
+  {
+   "title": "Origin dependence: coordinates change, location stays",
+   "key": "kit/fc4afc53e74f8f05.webp",
+   "pass": false,
+   "why": "Generic vector diagram fails to show the specific two-mass system and origin shift example.",
+   "round": 2
+  },
+  {
+   "title": "Mass removal: the negative mass method",
+   "key": "kit/6ee049b0e15ebe5d.webp",
+   "pass": false,
+   "why": "Incorrect representation; shows two separate masses on a circle instead of a disc with a hole.",
+   "round": 2
+  },
+  {
+   "title": "Magnitude of Vector Product and Area",
+   "key": "kit/d9984f8ac0a96e63.webp",
+   "pass": false,
+   "why": "Fails to show the parallelogram formed by vectors a and b as area representation.",
+   "round": 2
+  },
+  {
+   "title": "The Right-Hand Screw Rule for Direction",
+   "key": "kit/bf6bd55a1d2f0e43.webp",
+   "pass": false,
+   "why": "Cross product direction is incorrect; a along x and b in xy-plane gives z-direction.",
+   "round": 2
+  },
+  {
+   "title": "Linear-Angular Relation: v = ωr",
+   "key": "kit/e42b3f09eae220fc.webp",
+   "pass": true,
+   "why": "Accurately depicts circular motion showing radius r, particle m, and tangential velocity v.",
+   "round": 2
+  },
+  {
+   "title": "Vector Relation: v = ω × r",
+   "key": "kit/e2e347637dc9d663.webp",
+   "pass": false,
+   "why": "Example uses z-axis for omega and y-axis for r, but diagram shows y and x.",
+   "round": 2
+  },
+  {
+   "title": "Torque Magnitude: Force and Lever Arm",
+   "key": "kit/3950e5646deabd60.webp",
+   "pass": false,
+   "why": "Missing position vector r, lever arm, angle theta, and correct wrench/lever setup.",
+   "round": 2
+  },
+  {
+   "title": "Angular Momentum (l): Moment of Linear Momentum",
+   "key": "kit/66d8786abc424104.webp",
+   "pass": false,
+   "why": "The momentum vector p is shown in the xy-plane instead of along the z-axis (k).",
+   "round": 2
+  },
+  {
+   "title": "System Relation: External Torque and Total L",
+   "key": "kit/cd4416a4e2cc6c9d.webp",
+   "pass": true,
+   "why": "Accurately shows internal and external forces on a system of particles for torque relation.",
+   "round": 2
+  },
+  {
+   "title": "Conservation of Angular Momentum",
+   "key": "kit/369c4d3c33fcfab7.webp",
+   "pass": false,
+   "why": "Diagram shows central force and velocity, but card example is a spinning skater changing moment of inertia.",
+   "round": 2
+  },
+  {
+   "title": "Directionality: Dependence on the Chosen Origin",
+   "key": "kit/34ffda638aad3b41.webp",
+   "pass": true,
+   "why": "Clearly shows angular momentum dependence on chosen origin with position vectors and velocity.",
+   "round": 2
+  },
+  {
+   "title": "Partial Equilibrium: Translation vs Rotation",
+   "key": "kit/b858cad6c58c05d5.webp",
+   "pass": true,
+   "why": "Clearly illustrates translational acceleration only with net force and zero torque.",
+   "round": 2
+  },
+  {
+   "title": "The Swivel Chair Experiment",
+   "key": "kit/963edb4a6229174b.webp",
+   "pass": false,
+   "why": "Generic box with random arrows fails to depict swivel chair and angular momentum conservation.",
+   "round": 2
+  },
+  {
+   "title": "Anti-Commutativity: a × b = −(b × a)",
+   "key": "kit/bfde42e3b046f962.webp",
+   "pass": true,
+   "why": "Accurately depicts vectors a, b, and their cross product a x b showing anti-commutativity.",
+   "round": 2
+  },
+  {
+   "title": "Fundamental Relation: Torque and Angular Momentum",
+   "key": "kit/10f813d83e35a792.webp",
+   "pass": true,
+   "why": "Accurately represents torque as the time rate of change of angular momentum with position and momentum vectors.",
+   "round": 2
+  },
+  {
+   "title": "Newton's Second Law Analogue for Rotation",
+   "key": "kit/9b31537c27983e37.webp",
+   "pass": true,
+   "why": "Clear comparison table showing translational and rotational analogues correctly.",
+   "round": 2
+  },
+  {
+   "title": "Pure Rotational Motion About a Fixed Axis",
+   "key": "kit/b0cac90f21327903.webp",
+   "pass": false,
+   "why": "Labels v1 and v2 overlap and touch the velocity vectors.",
+   "round": 3
+  },
+  {
+   "title": "General Motion: Translation plus Rotation",
+   "key": "kit/66efcc8bebe06ef4.webp",
+   "pass": false,
+   "why": "Velocity vectors for top and contact points are misplaced and incorrect.",
+   "round": 3
+  },
+  {
+   "title": "Homogeneous symmetry: CM at geometric center",
+   "key": "kit/fff097d088a0d92f.webp",
+   "pass": false,
+   "why": "Fails to show the uniform solid cylinder or its specified dimensions and CM position.",
+   "round": 3
+  },
+  {
+   "title": "CM of composite bodies: point mass substitution",
+   "key": "kit/31e17e810d062b99.webp",
+   "pass": false,
+   "why": "Diagram shows weights instead of point masses and coordinates for composite body CM calculation.",
+   "round": 3
+  },
+  {
+   "title": "Magnitude of Vector Product and Area",
+   "key": "kit/b9453b1a4ff6db47.webp",
+   "pass": false,
+   "why": "Missing parallelogram sides, angle theta, and clear area representation.",
+   "round": 3
+  },
+  {
+   "title": "The Right-Hand Screw Rule for Direction",
+   "key": "kit/71828f29b151d198.webp",
+   "pass": false,
+   "why": "a x b points along z-axis, not y-axis. Incorrect vector cross product direction.",
+   "round": 3
+  },
+  {
+   "title": "Vector Relation: v = ω × r",
+   "key": "kit/f50ffd1e191df682.webp",
+   "pass": false,
+   "why": "Example uses \\u03c9 along z, r along y; diagram incorrectly maps them to y and x axes.",
+   "round": 3
+  },
+  {
+   "title": "Torque Magnitude: Force and Lever Arm",
+   "key": "kit/395282dad2dd35b3.webp",
+   "pass": false,
+   "why": "The lever arm d and position vector r are incorrectly drawn and labeled.",
+   "round": 3
+  },
+  {
+   "title": "Angular Momentum (l): Moment of Linear Momentum",
+   "key": "kit/619e621d4c8fb08b.webp",
+   "pass": false,
+   "why": "The diagram does not correctly reflect the 3D vectors from the card's worked example.",
+   "round": 3
+  },
+  {
+   "title": "Rotational Equilibrium: Στ = 0",
+   "key": "kit/0a265212c8088757.webp",
+   "pass": false,
+   "why": "Diagram shows linear equilibrium forces instead of the see-saw rotational equilibrium example.",
+   "round": 3
+  },
+  {
+   "title": "Independence of Origin for Torque",
+   "key": "kit/5a16401c5ee4798c.webp",
+   "pass": false,
+   "why": "Diagram shows a single block with vertical forces, failing to show the couple and origin independence example.",
+   "round": 3
+  },
+  {
+   "title": "Concept of a Couple",
+   "key": "kit/4919ca3ec128a1a1.webp",
+   "pass": false,
+   "why": "Forces act along the same line, failing the different lines of action requirement for a couple.",
+   "round": 3
+  },
+  {
+   "title": "Moment of a Couple",
+   "key": "kit/153842b16fc04aed.webp",
+   "pass": false,
+   "why": "Forces acting on same body through same line of action give zero torque, incorrect couple representation.",
+   "round": 3
+  },
+  {
+   "title": "Equilibrium of a Suspended Rigid Body",
+   "key": "kit/58e42b4045e7eb4e.webp",
+   "pass": false,
+   "why": "Rigid body shape is missing; shows a generic point mass instead of an extended body.",
+   "round": 3
+  },
+  {
+   "title": "The Swivel Chair Experiment",
+   "key": "kit/76944363da7dc626.webp",
+   "pass": true,
+   "why": "Clearly lists key quantities and steps for angular momentum conservation in swivel chair experiment.",
+   "round": 3
+  },
+  {
+   "title": "Symmetry principle: CM lies on lines of symmetry",
+   "key": "kit/c45d20a7a983c343.webp",
+   "pass": false,
+   "why": "Generic diagram does not show the card's specific triangular lamina symmetry example.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 7,
+  "sent_to_respec": 15
+ },
+ "figure_unresolved": [
+  "Pure Rotational Motion About a Fixed Axis",
+  "General Motion: Translation plus Rotation",
+  "CM for Continuous Mass Distributions",
+  "Homogeneous symmetry: CM at geometric center",
+  "Origin dependence: coordinates change, location stays",
+  "CM of composite bodies: point mass substitution",
+  "Mass removal: the negative mass method",
+  "Magnitude of Vector Product and Area",
+  "The Right-Hand Screw Rule for Direction",
+  "Vector Relation: v = ω × r",
+  "Torque Magnitude: Force and Lever Arm",
+  "Angular Momentum (l): Moment of Linear Momentum",
+  "Conservation of Angular Momentum",
+  "Mechanical Equilibrium of a Rigid Body",
+  "Rotational Equilibrium: Στ = 0",
+  "Independence of Origin for Torque",
+  "Concept of a Couple",
+  "Moment of a Couple",
+  "The Principle of Moments: Lever Balance",
+  "Equilibrium of a Suspended Rigid Body",
+  "Moment of Inertia as a Constant",
+  "Rotation About a Symmetry Axis",
+  "Symmetry principle: CM lies on lines of symmetry",
+  "Stationary Particles on the Axis",
+  "Mechanical Advantage (MA) of a Lever",
+  "Relationship Between Center of Gravity and Center of Mass"
+ ],
+ "concept_figures": 28,
+ "import": {
+  "checked": 53,
+  "imported": 53,
+  "added": 53,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-soparm-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "The Ideal Rigid Body",
+   "gist": "A body with a fixed shape where the distance between any two internal points remains constant under all external forces.",
+   "core": "In mechanics, a rigid body is an idealization where deformations like bending, twisting, or vibrating are ignored. For any pair of particles within the body, the spatial separation remains invariant regardless of the forces applied or the body's motion. While real objects like steel beams or planets are slightly elastic, they are treated as rigid when such deformations are negligible for the problem. This model simplifies complex multi-particle motion into predictable patterns of translation and rotation. It allows us to represent the entire body's mass at a single point for specific translational analyses. However, this model fails if the external stresses cause significant strain or structural failure.",
+   "example": "A 2 m steel rod is pushed with 50 N. The atoms at 0.5 m and 1.5 m stay exactly 1.0 m apart. Check: |r₂ − r₁| = 1.5 − 0.5 = 1.0 m before and after the push.",
+   "shortcut": "Assume rigidity for wheels, beams, and planets unless the problem mentions 'elasticity' or 'Young's modulus'.",
+   "insight": "Imagine a rigid body as a collection of particles locked in a perfectly stiff, invisible cage; they move, but never relative to each other.",
+   "trap": "Applying the rigid body model to fluids or highly flexible strings where internal distances change.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/7541f1b0c207f93e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "Pure Translational Motion",
+   "gist": "Motion where every particle of a rigid body has the identical velocity vector at any specific moment in time.",
+   "core": "In pure translation, the body moves as a single unit without any change in its orientation relative to a fixed frame. Because the body is rigid, if one particle moves by a displacement vector, every other particle must undergo the same displacement. Consequently, at any instant 't', all particles share the same instantaneous velocity and acceleration. For example, a block sliding down a straight incline without tipping is in pure translation. This simplifies the dynamics to that of a single point mass located at the center of mass. The orientation of any line segment within the body remains parallel to its initial position. It fails if the body starts to pivot or roll.",
+   "formula": "\\vec{v}_1 = \\vec{v}_2 = ... = \\vec{v}_n",
+   "example": "A block slides down a 30° incline. If the top-left corner moves at 5 m/s down the slope, the bottom-right corner also moves at 5 m/s down the slope. Check: both velocity vectors are identical.",
+   "shortcut": "Check the orientation: if a line drawn on the body stays parallel to itself during motion, it is pure translation.",
+   "insight": "Think of a lift moving up or down; every passenger and every bolt moves with the exact same speed and direction.",
+   "trap": "Assuming all points have the same velocity during rolling; in rolling, different points have different velocities.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/1fe63452ddddab58.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "Pure Rotational Motion About a Fixed Axis",
+   "gist": "Motion where every particle moves in a circular path centered on a fixed line, in planes perpendicular to that line.",
+   "core": "When a rigid body rotates about a fixed axis, its particles do not have the same linear velocity. Instead, each particle (except those on the axis) describes a circle. The radius of each circle is the perpendicular distance from the particle to the axis. All these circles lie in planes perpendicular to the axis of rotation. Particles located exactly on the axis have zero radius and remain stationary. While linear velocities differ based on distance 'r', all particles share the same angular velocity at any instant. Common examples include a ceiling fan or a potter's wheel. This description assumes the axis is spatially fixed and does not wobble or precess.",
+   "formula": "v_i = r_i \\omega",
+   "example": "A wheel rotates at 10 rad/s. A particle A at r = 0.2 m has v = 0.2 × 10 = 2 m/s. A particle B at r = 0.5 m has v = 0.5 × 10 = 5 m/s. Check: Velocity increases linearly with distance from the axis.",
+   "shortcut": "All points on a rotating rigid body have the same angular velocity ω, regardless of their distance from the axis.",
+   "insight": "On a merry-go-round, the horses on the outside move faster through space than the ones on the inside, but they all complete one lap together.",
+   "trap": "Stating that all particles have the same velocity; they have the same angular velocity, but linear velocities differ.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/ccfa20076389aa50.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "General Motion: Translation plus Rotation",
+   "gist": "A complex motion where a rigid body shifts its position while simultaneously changing its orientation.",
+   "core": "Most real-world motions, like a cylinder rolling down a ramp or a thrown baton, are combinations of translation and rotation. Unlike pure translation, different particles have different velocities at the same instant. For a rolling cylinder without slipping, the point of contact with the ground is momentarily at rest (v = 0), while the top point moves at twice the velocity of the center. We typically analyze this by tracking the translational motion of the Center of Mass (CM) and the rotation of the body about an axis passing through the CM. The total kinetic energy is the sum of translational and rotational parts. This analysis is valid even if the axis of rotation is moving.",
+   "formula": "\\vec{v}_p = \\vec{v}_{cm} + \\vec{\\omega} \\times \\vec{r}",
+   "example": "A ball rolls without slipping at v_cm = 4 m/s. Top point: v = 4 + 4 = 8 m/s. Contact point: v = 4 − 4 = 0 m/s. Check: v_top = 2v_cm, valid only for pure rolling.",
+   "shortcut": "Rolling is the most common 'general motion'. Remember v = ωR for the center of mass in pure rolling.",
+   "insight": "Watch a football spiraling through the air; it travels toward the goal (translation) while spinning (rotation).",
+   "trap": "Forgetting that velocity is a vector; you must add the translational and rotational velocity components vectorially.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/ea84d749a1c0d1a2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "Position Vector of the Centre of Mass",
+   "gist": "The mass-weighted mean of the position vectors of all particles in a system, defining the system's 'average' location.",
+   "core": "For a system of 'n' particles with masses m₁, m₂, ... mₙ and position vectors r₁, r₂, ... rₙ, the CM position vector R is the sum of (mᵢrᵢ) divided by the total mass M. This vector definition is independent of the choice of origin, although the coordinates themselves will change. If the origin is placed at the CM itself, the sum of mᵢrᵢ becomes zero. This vector notation compactly represents the three scalar equations for X, Y, and Z coordinates. It is the fundamental starting point for deriving the laws of motion for extended systems, as the velocity and acceleration of R relate directly to the system's total momentum and external force.",
+   "formula": "\\vec{R} = \\frac{\\sum m_i \\vec{r}_i}{M}",
+   "example": "Two masses 1 kg at (1,0) and 1 kg at (0,1). Total M = 2 kg. R = [(1î + 0ĵ) + (0î + 1ĵ)] / 2 = 0.5î + 0.5ĵ. Check: The CM is at (0.5, 0.5), which is the midpoint.",
+   "shortcut": "If a system has a point of symmetry, the CM must lie on that point, provided the mass distribution is uniform.",
+   "insight": "R is like the 'balance point' of the entire constellation of particles in 3D space.",
+   "trap": "Forgetting to divide by the total mass M; the sum of m_i r_i alone is not a position.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/eb990de1bb52e9cf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "Coordinates of the Centre of Mass",
+   "gist": "The CM location found by calculating the mass-weighted average of coordinates along the X, Y, and Z axes independently.",
+   "core": "The position of the centre of mass (X, Y, Z) is calculated by treating each dimension separately. X is the sum of (mᵢxᵢ)/M, Y is the sum of (mᵢyᵢ)/M, and Z is the sum of (mᵢzᵢ)/M. This separation is possible because the mass distribution in one direction does not affect the 'balance point' in a perpendicular direction. For a uniform triangular lamina, the CM coincides with its centroid. For an L-shaped object, we can treat each rectangular section as a point mass at its own geometric center and then find the CM of those few points. This method works for any discrete distribution of masses in space.",
+   "formula": "X_{cm} = \\frac{\\sum m_i x_i}{\\sum m_i}",
+   "example": "Masses 1 kg at (0,0), 2 kg at (3,0), 3 kg at (0,4). X = (0+6+0)/6 = 1 m, Y = (0+0+12)/6 = 2 m. Check: the CM lies within the triangle formed by the three masses.",
+   "shortcut": "For discrete points, use a table of m, x, and y values to avoid missing terms in the summation.",
+   "insight": "The CM calculation is identical to finding your weighted grade average, where 'mass' is the 'credit hours' of the course.",
+   "trap": "Using the geometric center instead of the mass-weighted center for objects with non-uniform mass.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/be2d119c0c7c9fcb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "CM for Continuous Mass Distributions",
+   "gist": "For extended objects, the CM is found by integrating the position over the infinitesimal mass elements dm across the whole body.",
+   "core": "In a rigid body where particles are packed closely, we treat mass as a continuous distribution. We divide the body into small elements 'dm'. The summation from discrete particles is replaced by an integral: X = (1/M) ∫x dm, and similarly for Y and Z. For homogeneous (uniform density) bodies with regular shapes, symmetry often dictates the result. For instance, in a uniform rod, ring, disc, or sphere, the CM coincides with the geometric center because for every mass element at (x, y, z), there is an identical element at (-x, -y, -z) relative to the center. This integral approach is essential for non-uniform objects where density varies with position.",
+   "example": "A uniform rod of length L lies from x=0 to x=L. dm = (M/L)dx. X = (1/M) ∫ x (M/L) dx from 0 to L = (1/L) [x²/2] from 0 to L = L/2. Check: L/2 is the geometric midpoint.",
+   "shortcut": "For uniform bodies, look for axes of symmetry. The CM always lies on the intersection of all symmetry axes/planes.",
+   "insight": "Integration is just a fancy way of summing up millions of tiny atoms to find where the 'average atom' would be.",
+   "trap": "Using the total length or area in the integral instead of the mass element dm when the density is non-uniform.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/35506e83293ffa5a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "Homogeneous symmetry: CM at geometric center",
+   "gist": "For bodies with uniform mass density and regular shapes, the center of mass coincides exactly with their geometric center.",
+   "core": "In a homogeneous body, mass is distributed uniformly throughout its volume. Symmetry allows us to pair every mass element dm at position (x, y, z) with an identical element at (-x, -y, -z) relative to the geometric center. Consequently, the mass-weighted position integrals for X, Y, and Z vanish at this point. This principle applies to rings, discs, spheres, and cylinders. For example, in a uniform sphere, every shell contributes equally around the center, making the geometric center the unique point where the system's mass effectively balances. This result assumes the body has uniform density.",
+   "formula": "\\vec{R}_{CM} = \\vec{R}_{geometric}",
+   "example": "A uniform solid cylinder of mass 2 kg has a length of 20 cm and a radius of 5 cm. If its base center is at the origin (0,0,0) and its axis lies along the z-axis, the CM is at (0, 0, 10 cm). Check: 10 cm is exactly half of the 20 cm height.",
+   "shortcut": "If you can flip or rotate a uniform body and it looks identical, the CM must lie on the point, line, or plane that stays fixed.",
+   "insight": "Think of the CM as the 'balance point'. On a uniform ruler, you instinctively place your finger at the 50 cm mark because the mass is same on both sides.",
+   "trap": "Assuming the CM stays at the geometric center of a non-uniform body, such as a bat or hammer with one heavier end.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/5c220d1d9f58ea04.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "CM location: mass is not required at the CM",
+   "gist": "The center of mass is a mathematical point and can exist in empty space where no physical mass of the system is present.",
+   "core": "The center of mass is defined by the distribution of mass, not by the presence of mass at that specific coordinate. For a system of discrete particles, the CM is often in the space between them. In rigid bodies with holes or specific geometries, such as a hollow ring or a horseshoe, the CM lies at the geometric center of the symmetry, which is outside the material of the body. Mathematically, the integral of r dm results in a position vector that does not need to terminate on a point where density is non-zero. It remains the point where the total mass Mg effectively acts for translational dynamics.",
+   "formula": "\\vec{R} = \\frac{1}{M} \\int \\vec{r} \\, dm",
+   "example": "A uniform thin wire is bent into a circle of radius 10 cm. The origin is at the center of the circle. Since for every dm at +r there is a dm at -r, the CM coordinates (X,Y) are (0,0). No part of the wire exists at (0,0). Check: Symmetry requires the center of the ring.",
+   "shortcut": "Common examples of CM in empty space: ring, hollow sphere, hollow pipe, and an L-shaped wire.",
+   "insight": "A high jumper uses the 'Fosbury Flop' to arch their body so that their center of mass actually passes *under* the bar while their body goes over it.",
+   "trap": "Thinking the CM must be a 'particle' or part of the solid material of the body.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/bd2a9abed9b512bc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "Origin dependence: coordinates change, location stays",
+   "gist": "The coordinates of the CM depend on the chosen origin, but its physical location relative to the particles is absolute.",
+   "core": "The position vector R of the center of mass is calculated relative to a coordinate origin. If you shift the origin, the value of R changes. However, the physical point in space that represents the center of mass remains the same relative to the particles of the system. For instance, if the CM of two masses is 2 cm from the larger mass, it stays 2 cm from that mass regardless of whether your origin is at the first mass, the second mass, or the moon. Choosing the CM itself as the origin simplifies many equations because the sum of mass-moments becomes zero.",
+   "formula": "\\sum m_i \\vec{r}'_i = 0 \\text{ (at CM)}",
+   "example": "Two masses 1 kg and 3 kg are 4 m apart. Origin at 1 kg: X = (1*0 + 3*4)/(1+3) = 3 m. Origin at 3 kg: X = (3*0 + 1*(-4))/(1+3) = -1 m. Check: the CM is 3 m from the 1 kg mass and 1 m from the 3 kg mass, totalling 4 m.",
+   "shortcut": "Choose the origin at one of the masses (especially the largest or leftmost one) to make one 'mx' term zero and simplify math.",
+   "insight": "Coordinates are like a map's grid; moving the grid doesn't move the actual city on the ground.",
+   "trap": "Mistaking a change in coordinate value for a change in the physical balance point of the system.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/dbf746a99b8fb24c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "CM of composite bodies: point mass substitution",
+   "gist": "A complex body can be treated as a collection of point masses, each located at the center of mass of its respective part.",
+   "core": "To find the CM of a system made of several standard parts (like a sphere attached to a rod), we do not need to integrate the whole shape. Instead, we find the CM of each individual part (m1, m2...) and their coordinates (r1, r2...). We then treat each part as a single point mass concentrated at its own CM. The CM of the entire assembly is the weighted average of these point positions. This 'discrete-from-continuous' simplification is valid because the integral of the whole is the sum of the integrals of the parts. It is the standard method for L-shapes or T-shapes.",
+   "formula": "\\vec{R} = \\frac{\\sum m_i \\vec{r}_i}{\\sum m_i}",
+   "example": "A square plate of side 2 m (mass 4 kg) is joined to another identical square plate side-by-side. CM of plate 1 is at (1,1). CM of plate 2 is at (3,1). Total X = (4*1 + 4*3)/(4+4) = 16/8 = 2 m. Check: The total length is 4 m, so midpoint is 2 m.",
+   "shortcut": "If two parts have equal mass, the total CM is simply the midpoint of the line joining their individual CMs.",
+   "insight": "Imagine replacing a whole team of people with a single giant at their average position; for total balance, the effect is identical.",
+   "trap": "Using the edge coordinates of the parts instead of the coordinates of their individual centers of mass.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/32997eb5ab7a14ee.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "Symmetry principle: CM lies on lines of symmetry",
+   "gist": "If a rigid body possesses a point, axis, or plane of symmetry, the center of mass must lie on that point, axis, or plane.",
+   "core": "Symmetry simplifies CM calculation by restricting the possible locations of the balance point. If a body is symmetric about a plane, the CM must lie within that plane because the mass distribution is identical on both sides. If it has two such planes, the CM lies on their line of intersection (the axis of symmetry). If it has a point of symmetry (like a sphere's center), the CM is at that point. For a triangular lamina, the CM lies on the intersection of medians (the centroid) because each median divides the triangle into areas that balance each other. This assumes uniform mass distribution.",
+   "example": "Check: G lies on all three medians, each median dividing the triangle into two equal-area halves.",
+   "shortcut": "Intersection of two or more axes of symmetry is automatically the Center of Mass.",
+   "insight": "A butterfly is symmetric left-to-right; its CM must lie on its central body axis, not in one of its wings.",
+   "trap": "Forgetting that this only applies if the density is also symmetric, not just the shape.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/38495e52a5cad774.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "Mass removal: the negative mass method",
+   "gist": "Removing mass m from a body M shifts the CM away from the removed part by a vector -m r / (M-m) relative to the original CM.",
+   "core": "When a portion of a body is removed (like a hole in a disc), we treat the remaining body as the original full mass (M) plus a 'negative mass' (-m) located at the center of the hole. The original CM is usually taken as the origin (0,0). The new CM coordinate X is calculated by the standard formula: X = [M(0) + (-m)(x)] / (M - m), where x is the coordinate of the hole's center. This shows the CM shifts in the opposite direction of the removed mass. This method is highly effective for problems involving cavities in spheres or discs.",
+   "formula": "\\vec{R}_{new} = \\frac{M \\vec{R}_{orig} - m \\vec{r}_{hole}}{M - m}",
+   "example": "A circular disc of radius R has a smaller circular hole of radius R/2 cut out, with the hole's center at x = R/2. Mass is proportional to area. M = kπR², m = kπ(R/2)² = M/4. X_new = [M(0) - (M/4)(R/2)] / (M - M/4) = (-MR/8) / (3M/4) = -R/6. Check: Negative sign shows shift away from hole.",
+   "shortcut": "Shift magnitude = (Removed Mass / Remaining Mass) × distance of hole center from original CM.",
+   "insight": "Removing mass from the right is like adding mass to the left; the 'balance' point must move left to compensate.",
+   "trap": "Using the total mass M in the denominator instead of the remaining mass (M - m).",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/db90ae44a8396066.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s01",
+   "title": "CM and density: shift towards higher concentration",
+   "gist": "In non-uniform bodies, the center of mass shifts towards the region where the mass density is higher.",
+   "core": "When the density of a body is not constant, the mass is not distributed evenly around the geometric center. The CM is the mass-weighted average position; thus, regions with higher density (greater dm for the same dV) contribute more to the integral ∫ r dm. For example, in a rod where density increases linearly from left to right, the CM will be located to the right of the L/2 midpoint. This principle is vital in engineering; for instance, a ship's CM is kept low by placing heavy engines at the bottom to ensure stability against tipping.",
+   "formula": "X = \\frac{\\int x \\, \\rho(x) A \\, dx}{\\int \\rho(x) A \\, dx}",
+   "example": "A 1m rod has density λ = kx (x is distance from x=0). M = ∫ kx dx from 0 to 1 = k/2. X_num = ∫ x(kx) dx = ∫ kx² dx = k/3. CM = (k/3) / (k/2) = 2/3 m. Check: 2/3 m = 0.67 m, which is > 0.5 m (midpoint), as expected since density increases with x.",
+   "shortcut": "The CM 'follows the heavy side'. If density increases in a certain direction, the CM is beyond the geometric center in that direction.",
+   "insight": "A loaded die has a weight on one side; its CM is shifted toward that face, making it land with that face down more often.",
+   "trap": "Assuming the CM is at the geometric center for objects like a hammer or a baseball bat.",
+   "ncert": "NCERT Physics XI, 6.2 Centre of mass",
+   "figure": {
+    "key": "kit/0154d6c8701b92bc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s03",
+   "title": "The Vector Product: c = a × b",
+   "gist": "The cross product of two vectors yields a third vector perpendicular to the plane containing the initial pair.",
+   "core": "The vector product, or cross product, is a binary operation on two vectors in three-dimensional space. Unlike the scalar product which results in a number, the cross product results in a vector. This resultant vector c is always perpendicular to both vector a and vector b. Consequently, it is perpendicular to the entire plane formed by a and b. This operation is fundamental in rotational mechanics for defining quantities like torque and angular momentum. It is defined specifically for vectors and does not apply to scalars. The cross product of any vector with itself is always a null vector because the vectors are parallel.",
+   "formula": "\\vec{c} = \\vec{a} \\times \\vec{b}",
+   "example": "Consider vectors a along the x-axis and b along the y-axis. Their cross product c will point along the z-axis. If a = 3i and b = 4j, then c = 12k. Check: k is perpendicular to both i and j.",
+   "shortcut": "A cross product always points 'out' of the plane of the page or 'into' it if the vectors lie on the paper.",
+   "insight": "Think of the cross product as a generator of a new dimension: it takes two directions and finds the unique third direction orthogonal to both.",
+   "trap": "Assuming the result is a scalar. The cross product must always be written with a direction or as a vector.",
+   "ncert": "NCERT Physics XI, 6.5 Vector Product of Two Vectors",
+   "figure": {
+    "key": "kit/9ed7eea3f995028b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s03",
+   "title": "Magnitude of Vector Product and Area",
+   "gist": "The magnitude |a × b| equals ab sinθ, representing the area of a parallelogram with sides a and b.",
+   "core": "The magnitude of a cross product depends on the magnitudes of the individual vectors and the sine of the smaller angle θ between them. Mathematically, |a × b| = ab sinθ. Geometrically, this magnitude represents the area of the parallelogram formed by vectors a and b as adjacent sides. If θ = 90°, the sine is maximum (1), and the magnitude is simply the product of the lengths. If the vectors are parallel (θ = 0°), the sine is zero, and the area vanishes. This property is used to calculate the 'moment' or 'turning effect' in physics. The formula always uses the smaller angle between the vectors, 0 ≤ θ ≤ π.",
+   "formula": "|\\vec{a} \\times \\vec{b}| = ab \\sin\\theta",
+   "example": "Vector a has magnitude 5 units, b has 10 units, and the angle between them is 30°. The magnitude of the cross product is 5 × 10 × sin(30°) = 50 × 0.5 = 25 square units. Check: 25 < 50, which is correct as sin(30°) < 1.",
+   "shortcut": "Magnitude is max when vectors are perpendicular and zero when they are parallel.",
+   "insight": "The sinθ term picks out the 'perpendicular component' of one vector relative to the other, which is what drives rotation.",
+   "trap": "Using cosθ instead of sinθ. Remember: dot product uses cosine, cross product uses sine.",
+   "ncert": "NCERT Physics XI, 6.5 Vector Product of Two Vectors",
+   "figure": {
+    "key": "kit/f3cfc77c00214ad8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s03",
+   "title": "The Right-Hand Screw Rule for Direction",
+   "gist": "Rotate the first vector toward the second through the smaller angle; the thumb (or screw tip) points in the product's direction.",
+   "core": "The direction of c = a × b is determined by a right-handed convention. If you curl the fingers of your right hand from the first vector (a) toward the second vector (b) through the smaller angle θ, your extended thumb points in the direction of the product c. Alternatively, imagine a right-handed screw placed perpendicular to the plane of a and b. If the screw is turned from a to b, the direction in which the tip of the screw advances is the direction of a × b. This rule ensures a consistent coordinate system (right-handed system). It is vital to use the right hand only; using the left hand will give the exactly opposite direction.",
+   "example": "If vector a points North and vector b points East on a horizontal table, rotating a to b is a clockwise turn. A right-handed screw turned clockwise moves downward. Thus, a × b points vertically into the table. Check: North x East = Down.",
+   "shortcut": "Right hand thumb rule: Fingers a → b, Thumb points to c.",
+   "insight": "This convention is arbitrary but universal; it's how we distinguish 'up' from 'down' in a rotational sense.",
+   "trap": "Rotating through the larger angle (>180°). Always turn through the shortest path between the vectors.",
+   "ncert": "NCERT Physics XI, 6.5 Vector Product of Two Vectors",
+   "figure": {
+    "key": "kit/82cdf0aa341f7cfe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s03",
+   "title": "Anti-Commutativity: a × b = −(b × a)",
+   "gist": "Reversing the order of vectors in a cross product flips the direction of the resultant vector.",
+   "core": "The vector product is not commutative. Swapping the order of the vectors a and b changes the direction of rotation in the right-hand rule. While a × b and b × a have the same magnitude (ab sinθ) and are both perpendicular to the same plane, they point in opposite directions. Therefore, a × b = −(b × a). This is a crucial distinction from the scalar product (a·b = b·a), where order does not matter. In physics, this means that the direction of torque or angular momentum depends strictly on the order of the position and force/momentum vectors. This property is also known as anti-commutativity.",
+   "formula": "\\vec{a} \\times \\vec{b} = -\\vec{b} \\times \\vec{a}",
+   "example": "Let i and j be unit vectors. i × j = k. If we reverse the order, j × i = −(i × j) = −k. The magnitude remains 1 in both cases. Check: Magnitude |k| = |-k| = 1.",
+   "shortcut": "Swap the vectors, swap the sign.",
+   "insight": "Since the direction depends on the 'sense' of rotation (clockwise vs anticlockwise), reversing the vectors reverses the rotation sense.",
+   "trap": "Treating a × b the same as b × a. Swapping the order flips the sign, which reverses the torque or angular momentum direction.",
+   "ncert": "NCERT Physics XI, 6.5 Vector Product of Two Vectors",
+   "figure": {
+    "key": "kit/bfde42e3b046f962.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s04",
+   "title": "Linear-Angular Relation: v = ωr",
+   "gist": "The linear speed of a rotating particle is the product of the body's angular velocity and the particle's perpendicular distance from the axis.",
+   "core": "While ω is uniform for a rigid body, the linear speed v is not. For a particle at a point P, the linear velocity is always tangential to its circular path. The magnitude of this velocity is proportional to how far the particle is from the rotation axis. This perpendicular distance is denoted as r. As the particle moves along the arc s = rθ, differentiating with respect to time gives ds/dt = r(dθ/dt), which leads to v = ωr. Points further from the center must travel a larger circumference in the same time period.",
+   "formula": "v = \\omega r",
+   "example": "A centrifuge rotates at ω = 100 rad/s. A test tube is placed such that its bottom is 0.1 m from the axis. The linear speed of a particle at the bottom is v = 100 × 0.1 = 10 m/s. A particle near the top at 0.02 m only moves at v = 100 × 0.02 = 2 m/s. Check: m/s = (rad/s) × m.",
+   "shortcut": "Double the distance from the center at a constant RPM means double the linear speed.",
+   "insight": "On a merry-go-round, you feel like you are moving much faster at the outer edge than near the center pole, even though the ride's rotation rate is the same.",
+   "trap": "Using the straight-line distance from the origin instead of the perpendicular distance from the axis for r.",
+   "ncert": "NCERT Physics XI, 6.6 Angular Velocity and its Relation with Linear Velocity",
+   "figure": {
+    "key": "kit/e42b3f09eae220fc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s04",
+   "title": "Vector Relation: v = ω × r",
+   "gist": "Linear velocity is the cross product of the angular velocity vector and the position vector of the particle.",
+   "core": "To fully describe rotation in 3D, we use the vector cross product. If we place the origin O on the fixed axis of rotation, the position vector of a particle at P is r. The angular velocity vector ω points along the axis. The linear velocity v is then given by ω × r. By the definition of a cross product, v is perpendicular to both ω (the axis) and r (the position). This ensures v is always tangential to the circle of rotation. The magnitude is ωr sinφ, where φ is the angle between ω and r. Since r sinφ is the perpendicular distance to the axis, this matches v=ωr.",
+   "formula": "\\vec{v} = \\vec{\\omega} \\times \\vec{r}",
+   "example": "A particle is at r = (0, 2, 0) m and the body rotates about the z-axis with ω = (0, 0, 5) rad/s. Then v = ω × r = (5k) × (2j). Using unit vector rules, k × j = -i. So v = -10 i m/s. The magnitude is 10 m/s directed along the negative x-axis. Check: v = ωr = 5 × 2 = 10 m/s.",
+   "shortcut": "The order of the cross product matters. v = ω × r is correct; r × ω would give the opposite direction.",
+   "insight": "The cross product naturally captures the three essential features: magnitude v=ωr, axis-based direction, and tangency to the path.",
+   "trap": "Assuming v is parallel to ω. v is always perpendicular to the angular velocity vector and tangential to the circle.",
+   "ncert": "NCERT Physics XI, 6.6 Angular Velocity and its Relation with Linear Velocity",
+   "figure": {
+    "key": "kit/1b85423de717fef4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s04",
+   "title": "Stationary Particles on the Axis",
+   "gist": "In pure rotation about a fixed axis, particles located exactly on the axis have zero linear velocity.",
+   "core": "A rigid body is defined as a system where distances between all pairs of particles remain constant. In rotation about a fixed axis, every particle describes a circle. The radius of this circle r is the perpendicular distance from the particle to the axis. For any particle located exactly on the axis of rotation, this distance r is zero. Substituting r = 0 into the relation v = ωr, we find that the linear velocity v is zero. This confirms the physical requirement that the axis itself must remain stationary for the motion to be considered pure rotation about a fixed axis.",
+   "formula": "v = \\omega \\times 0 = 0",
+   "example": "A globe rotates about its polar axis. A city on the equator (max r) has the highest linear speed. A city at the North Pole is on the axis of rotation (r = 0). Therefore, its linear speed due to rotation is 0 m/s, even though it has the same angular velocity as the equator. Check: v = ω(0) = 0.",
+   "shortcut": "Points on the axis of rotation are the only points in a rotating rigid body with zero instantaneous linear velocity.",
+   "insight": "The axis is like the hinge of a door; the door moves, but the line of the hinge stays in place.",
+   "trap": "Thinking that axis points stop rotating. Every point, including those on the axis, shares the same angular velocity ω; only linear speed is zero.",
+   "ncert": "NCERT Physics XI, 6.6 Angular Velocity and its Relation with Linear Velocity",
+   "figure": {
+    "key": "kit/d370de3ef2e7159f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s04",
+   "title": "Angular Acceleration α = dω/dt",
+   "gist": "Angular acceleration is the rate of change of the angular velocity vector over time, analogous to linear acceleration.",
+   "core": "When a body speeds up or slows down its rotation, its angular velocity changes. We define angular acceleration α as the time derivative of the angular velocity vector. For rotation about a fixed axis, the direction of ω is constant (along the axis), so α also lies along this same axis. In such cases, the vector relationship simplifies to a scalar one: α = dω/dt. If the rotation is speeding up, α is in the same direction as ω; if slowing down, they are opposite. In more complex motions where the axis itself moves, α can have a different direction than ω.",
+   "formula": "\\vec{\\alpha} = \\frac{d\\vec{\\omega}}{dt}",
+   "example": "A motor starts from rest (ω₁ = 0) and reaches 120 rad/s in 4 seconds. The average angular acceleration is α = (120 - 0) / 4 = 30 rad/s². If it then brakes to a stop in 2 seconds, the deceleration is α = (0 - 120) / 2 = -60 rad/s². Check: Unit is rad/s².",
+   "shortcut": "α is to ω exactly what 'a' is to 'v'. All linear kinematic equations have rotational counterparts (e.g., v=u+at becomes ω=ω₀+αt).",
+   "insight": "Just as a force causes linear acceleration, a torque is required to produce this angular acceleration and change how fast something spins.",
+   "trap": "Forgetting that α is a vector. It can change because the magnitude of ω changes OR because the axis direction changes.",
+   "ncert": "NCERT Physics XI, 6.6 Angular Velocity and its Relation with Linear Velocity",
+   "figure": {
+    "key": "kit/0379146b5a1c98f7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s05",
+   "title": "Torque Magnitude: Force and Lever Arm",
+   "gist": "The magnitude of torque equals the product of force and the perpendicular distance from the origin to the force's line of action.",
+   "core": "The magnitude of torque is τ = rF sinθ, where θ is the angle between the position vector r and the force F. This can be viewed in two ways. First, as the product of the force magnitude and the lever arm (r sinθ), which is the shortest distance from the origin to the line along which the force acts. Second, as the product of the position vector magnitude and the component of force perpendicular to r (F sinθ). If the force is applied perpendicular to the position vector (θ = 90°), torque is maximized. If the force is parallel to r (θ = 0° or 180°), no rotation is produced.",
+   "formula": "\\tau = r F \\sin\\theta = r_\\perp F = r F_\\perp",
+   "example": "A 20 N force is applied to a wrench at an angle of 30° to the handle, which is 0.25 m long. The torque is τ = 0.25 × 20 × sin(30°) = 0.25 × 20 × 0.5 = 2.5 N m. Check: N m.",
+   "shortcut": "Use τ = Force × (Perpendicular distance from pivot to line of action) for quick calculations.",
+   "insight": "A long lever arm allows a small force to generate a large torque, which is why long-handled tools are used to loosen tight bolts.",
+   "trap": "Using the total distance r instead of the perpendicular distance r sinθ when the force is not at 90°.",
+   "ncert": "NCERT Physics XI, 6.7 Torque and Angular Momentum",
+   "figure": {
+    "key": "kit/6eef8bacbf900266.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s05",
+   "title": "Angular Momentum (l): Moment of Linear Momentum",
+   "gist": "Angular momentum is the rotational analogue of linear momentum, defined as the cross product of position and linear momentum.",
+   "core": "Angular momentum l for a single particle is defined as the moment of its linear momentum p. Mathematically, it is the vector product l = r × p, where r is the position vector from the origin. Just like torque, angular momentum depends on the choice of origin. Its direction follows the right-hand screw rule and is perpendicular to the plane formed by r and p. For a system of particles, the total angular momentum L is the vector sum of the individual angular momenta of all particles in the system. The SI unit is kg m²/s or J s.",
+   "formula": "\\vec{l} = \\vec{r} \\times \\vec{p}",
+   "example": "A 2 kg particle at r = (3i + 4j) m has a velocity v = 5k m/s. Its momentum p = mv = 10k kg m/s. Angular momentum l = (3i + 4j) × 10k = 30(i × k) + 40(j × k) = -30j + 40i kg m²/s. Check: kg m²/s.",
+   "shortcut": "l = r × p is analogous to τ = r × F; just replace Force with Momentum.",
+   "insight": "Angular momentum characterizes the 'quantity of rotation' a body has, just as linear momentum characterizes its 'quantity of motion'.",
+   "trap": "Forgetting that angular momentum, like torque, is meaningless without specifying the reference point (origin).",
+   "ncert": "NCERT Physics XI, 6.7 Torque and Angular Momentum",
+   "figure": {
+    "key": "kit/fb1fc1179ee7318e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s05",
+   "title": "Magnitude of Angular Momentum: l = mvr sinθ",
+   "gist": "The magnitude of angular momentum is the product of linear momentum and its perpendicular distance from the origin.",
+   "core": "The magnitude of angular momentum is l = rp sinθ, where θ is the angle between the position vector r and the linear momentum p. Since p = mv, we can write l = mvr sinθ. This can be rearranged as l = p(r sinθ) = p r_⊥, where r_⊥ is the perpendicular distance (lever arm) of the momentum's line of action from the origin. Alternatively, l = r(p sinθ) = r p_⊥, representing the product of the distance and the component of momentum perpendicular to the radius. Angular momentum is zero if the particle moves directly towards or away from the origin, or if it is at rest.",
+   "formula": "l = r p \\sin\\theta = m v r \\sin\\theta",
+   "example": "A 0.5 kg ball moves at 4 m/s along the line y = 3 m. When it passes x = 4 m, r = √(3²+4²) = 5 m. The angle sinθ = y/r = 3/5. Thus l = 0.5 × 4 × 5 × (3/5) = 6 kg m²/s. Check: kg m²/s.",
+   "shortcut": "For a particle in straight-line motion, l = m × v × (perpendicular distance to the path).",
+   "insight": "Even a particle moving in a straight line has angular momentum about any point not on its path.",
+   "trap": "Thinking a straight-moving particle has zero angular momentum; it has l = m v × (perpendicular distance from origin to its path) about any off-path origin.",
+   "ncert": "NCERT Physics XI, 6.7 Torque and Angular Momentum",
+   "figure": {
+    "key": "kit/4a6c534eaf7f814f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s05",
+   "title": "Fundamental Relation: Torque and Angular Momentum",
+   "gist": "The time rate of change of a particle's angular momentum is equal to the net torque acting on it.",
+   "core": "By differentiating the definition l = r × p with respect to time and applying the product rule, we find dl/dt = (dr/dt × p) + (r × dp/dt). Since dr/dt is velocity v and p is mv, their cross product is zero because they are parallel. The second term r × dp/dt is r × F, which is the torque τ. Therefore, dl/dt = τ. This relation shows that a torque is necessary to change the angular momentum of a particle. It is the rotational counterpart to Newton's Second Law (F = dp/dt) and holds as long as torque and angular momentum are measured about the same origin.",
+   "formula": "\\vec{\\tau} = \\frac{d\\vec{l}}{dt}",
+   "example": "A torque of 10 N m acts on a particle. The rate of change of its angular momentum is exactly 10 kg m²/s². Over 5 seconds, the total change in angular momentum is Δl = τ Δt = 10 × 5 = 50 kg m²/s. Check: kg m²/s.",
+   "shortcut": "τ = dl/dt is the angular version of F = dp/dt.",
+   "insight": "If you want to stop a spinning wheel faster, you must apply a larger opposing torque, causing a rapid decrease in angular momentum.",
+   "trap": "Using this relation with torque and angular momentum calculated about two different points.",
+   "ncert": "NCERT Physics XI, 6.7 Torque and Angular Momentum",
+   "figure": {
+    "key": "kit/10f813d83e35a792.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s05",
+   "title": "System Relation: External Torque and Total L",
+   "gist": "For a system of particles, the rate of change of total angular momentum is equal to the sum of all external torques.",
+   "core": "The total angular momentum L of a system is the vector sum of individual angular momenta. Differentiating L with respect to time gives dL/dt = Στ_i, where τ_i is the total torque on the i-th particle. Total torque consists of external torques (from outside forces) and internal torques (from forces between particles). Assuming Newton's Third Law and that internal forces act along the line joining the particles, all internal torques cancel out in pairs. Thus, the rate of change of total angular momentum depends solely on the net external torque. This principle applies to any system, including non-rigid ones.",
+   "formula": "\\vec{\\tau}_{ext} = \\frac{d\\vec{L}}{dt}",
+   "example": "A system has an external torque of 15 N m. In 2 seconds, its total angular momentum changes from 20 kg m²/s to L_final. ΔL = 15 × 2 = 30 kg m²/s. So L_final = 20 + 30 = 50 kg m²/s. Check: kg m²/s.",
+   "shortcut": "Internal forces never change the total angular momentum of a closed system.",
+   "insight": "A figure skater can change their individual parts' speeds via internal forces, but their total L only changes if the ice exerts an external torque.",
+   "trap": "Including internal forces when calculating the net torque responsible for changing the system's total L.",
+   "ncert": "NCERT Physics XI, 6.7 Torque and Angular Momentum",
+   "figure": {
+    "key": "kit/cd4416a4e2cc6c9d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s05",
+   "title": "Newton's Second Law Analogue for Rotation",
+   "gist": "The equation τ = dL/dt is the rotational equivalent of F = dp/dt, valid for any system of particles or rigid bodies.",
+   "core": "In translational dynamics, F = dp/dt describes how force changes linear momentum. In rotational dynamics, τ = dL/dt describes how torque changes angular momentum. This is a fundamental analogy in physics. The mass m in translational motion is replaced by the moment of inertia I in rotation, and linear velocity v is replaced by angular velocity ω. Just as F = ma for constant mass, τ = Iα for a rigid body with a constant moment of inertia about a fixed axis. This law is universal and holds even if the system is undergoing complex internal motions, provided the torque is external.",
+   "formula": "\\vec{\\tau}_{ext} = \\frac{d\\vec{L}}{dt}",
+   "example": "A wheel's angular momentum changes by 40 kg m²/s in 4 s. The net external torque acting on it must be τ = ΔL/Δt = 40/4 = 10 N m. Check: N m.",
+   "shortcut": "Translate linear equations to rotational ones: F → τ, p → L, m → I, v → ω, a → α.",
+   "insight": "Just as a net force causes linear acceleration, a net torque causes angular acceleration.",
+   "trap": "Forgetting that this equation only relates external torque to the change in total angular momentum.",
+   "ncert": "NCERT Physics XI, 6.7 Torque and Angular Momentum",
+   "figure": {
+    "key": "kit/9b31537c27983e37.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s05",
+   "title": "Conservation of Angular Momentum",
+   "gist": "If the net external torque on a system is zero, its total angular momentum remains constant in both magnitude and direction.",
+   "core": "When the total external torque τ_ext acting on a system is zero, the equation dL/dt = 0 implies that L is constant. This is the Law of Conservation of Angular Momentum. Since L is a vector, its conservation means each of its components (Lx, Ly, Lz) along the coordinate axes remains constant individually. This principle is extremely powerful in solving problems involving rotating systems where internal parts move, such as a diver tucking their body or a planet orbiting a star. In such cases, the moment of inertia I and angular velocity ω may change, but their product L = Iω stays the same.",
+   "formula": "\\vec{L} = \\text{constant if } \\vec{\\tau}_{ext} = 0",
+   "example": "A skater spins at 2 rad/s with I = 4 kg m². She pulls her arms in, reducing I to 2 kg m². Since τ_ext = 0, L_initial = L_final. 4 × 2 = 2 × ω_final. So ω_final = 8/2 = 4 rad/s. Check: rad/s.",
+   "shortcut": "If I decreases, ω must increase to keep L = Iω constant.",
+   "insight": "This conservation law explains why planets sweep out equal areas in equal times (Kepler's Second Law) as the gravitational force is central (zero torque).",
+   "trap": "Assuming L is conserved when there is a net external torque, even if the net external force is zero.",
+   "ncert": "NCERT Physics XI, 6.7 Torque and Angular Momentum",
+   "figure": {
+    "key": "kit/369c4d3c33fcfab7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s05",
+   "title": "Directionality: Dependence on the Chosen Origin",
+   "gist": "Torque and angular momentum are not absolute; their values and directions depend entirely on the choice of the reference origin.",
+   "core": "Both torque (τ = r × F) and angular momentum (l = r × p) are defined using the position vector r. Because r changes if the origin is moved, the values of τ and l also change. A force that produces zero torque about one point (on its line of action) will produce a non-zero torque about a different point. Similarly, a particle moving in a straight line has zero angular momentum about any point on its path, but non-zero angular momentum about any point elsewhere. In any calculation, it is crucial to remain consistent and compute all moments about the same fixed origin in an inertial frame.",
+   "example": "A 2 kg mass at (1,0,0) moves with v = 5j. About origin O(0,0,0), l = (1i) × (10j) = 10k. About point A(1,1,0), r = -1j, so l = (-1j) × (10j) = 0. Check: kg m²/s.",
+   "shortcut": "Always check the 'about which point' phrase in a problem before starting your cross product.",
+   "insight": "Think of a seesaw; the torque depends on how far you sit from the central pivot (the origin), not just your weight.",
+   "trap": "Comparing torques or angular momenta calculated about different origins in the same equation.",
+   "ncert": "NCERT Physics XI, 6.7 Torque and Angular Momentum",
+   "figure": {
+    "key": "kit/34ffda638aad3b41.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Mechanical Equilibrium of a Rigid Body",
+   "gist": "A rigid body is in mechanical equilibrium if its total linear momentum and total angular momentum remain constant over time.",
+   "core": "For a rigid body to be in mechanical equilibrium, two vector conditions must be satisfied. First, the vector sum of all external forces must be zero, ensuring no linear acceleration. Second, the vector sum of all external torques must be zero, ensuring no angular acceleration. This defines a state where the body is either at rest or moving with constant translational and rotational velocities. In three dimensions, this leads to six independent scalar equations: three for force components and three for torque components. For coplanar forces, only three equations are needed. These conditions apply specifically to rigid bodies where internal distances between particles do not change. Mechanical equilibrium does not necessarily imply the body is at rest.",
+   "formula": "\\sum \\vec{F}_i = 0, \\quad \\sum \\vec{\\tau}_i = 0",
+   "example": "A uniform beam of weight 100 N is supported by two vertical pillars. If the beam is at rest, the sum of the upward reaction forces from the pillars must equal 100 N (translational equilibrium), and the net torque about any point on the beam must be zero (rotational equilibrium). Check: Net Force = 0 N.",
+   "shortcut": "Always check both ΣF = 0 and Στ = 0. A body can be in translational equilibrium while rotating faster and faster.",
+   "insight": "Think of a ceiling fan spinning at a constant speed; it is in mechanical equilibrium because its motion state isn't changing, even though it's moving.",
+   "trap": "Assuming ΣF = 0 is enough for equilibrium. A couple has ΣF = 0 but causes rotation.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/f7fd2b8a498480aa.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Translational Equilibrium: ΣF = 0",
+   "gist": "Translational equilibrium occurs when the vector sum of all external forces is zero, leading to constant linear momentum.",
+   "core": "A system is in translational equilibrium if the net external force acting on it vanishes. According to Newton's Second Law for a system of particles, the rate of change of total linear momentum is equal to the net external force. Thus, when ΣF = 0, the total linear momentum P remains constant. This means the centre of mass of the body either remains at rest or moves with a constant velocity vector. This condition is a vector sum, meaning the components of the forces along any three mutually perpendicular axes (x, y, z) must independently sum to zero. It is the only condition required for the equilibrium of a point particle. It does not prevent the body from rotating.",
+   "formula": "\\sum_{i=1}^n \\vec{F}_i = 0 \\implies \\vec{P} = \\text{const}",
+   "example": "Two people pull a 50 kg crate in opposite directions with forces of 120 N each. The net force is 120 - 120 = 0 N. If the crate was initially at rest, it remains at rest. If it was moving at 2 m/s, it continues at 2 m/s. Check: a = F/m = 0/50 = 0 m/s².",
+   "shortcut": "For translational equilibrium, the polygon formed by the force vectors must be closed.",
+   "insight": "Translational equilibrium is like a tug-of-war where neither side is winning; the center of the rope doesn't shift its velocity.",
+   "trap": "Confusing 'at rest' with equilibrium. Constant velocity is also translational equilibrium.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/452c8d9d55ce21c8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Rotational Equilibrium: Στ = 0",
+   "gist": "Rotational equilibrium requires the net external torque about any point to be zero, resulting in constant angular momentum.",
+   "core": "A rigid body is in rotational equilibrium when the vector sum of all external torques acting on it is zero. This ensures that the total angular momentum L of the body remains constant over time, meaning there is no angular acceleration. For a body in rotational equilibrium, the sum of clockwise moments must exactly balance the sum of anticlockwise moments about any chosen axis. In a 3D coordinate system, the torque components along the x, y, and z axes must each sum to zero. This condition is independent of the choice of origin provided the body is also in translational equilibrium. It describes a state of steady rotation or no rotation at all.",
+   "example": "A 4 m see-saw is balanced at its center. A 30 kg child sits 2 m from the center. To balance, a 60 kg child must sit at distance d where: 30 × 9.8 × 2 = 60 × 9.8 × d. Solving, d = 1 m. Check: Torque = 588 - 588 = 0 Nm.",
+   "shortcut": "Σ (Force × Perpendicular distance) = 0. Use anticlockwise as positive and clockwise as negative.",
+   "insight": "The 'Principle of Moments' used in a common balance scale is simply the condition for rotational equilibrium.",
+   "trap": "Calculating torque without a specified pivot point. Torque is always relative to an origin.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/0a265212c8088757.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Independence of Origin for Torque",
+   "gist": "If the net force on a body is zero, the net torque is identical regardless of which point is chosen as the origin.",
+   "core": "Torque depends on the position vector from the origin to the point of force application. However, if a rigid body is in translational equilibrium (ΣF = 0), the total torque calculated about one origin is exactly the same as the total torque calculated about any other origin. This is a crucial theorem because it allows us to pick the most convenient point (like a point where an unknown force acts) to sum torques when solving equilibrium problems. If the net force is NOT zero, the torque value changes as the origin shifts. Thus, rotational equilibrium is a well-defined state only when the reference point doesn't change the outcome of the zero-sum condition. This holds for any system of n forces.",
+   "formula": "\\vec{\\tau}_{O} = \\vec{\\tau}_{O'} \\text{ if } \\sum \\vec{F} = 0",
+   "example": "Two forces, 10 N up at x=0 and 10 N down at x=2 m, form a couple. Torque about x=0 is (2m × 10N) = 20 Nm. Torque about x=1m is (1m × 10N) + (1m × 10N) = 20 Nm. Check: Both origins give 20 Nm.",
+   "shortcut": "When ΣF=0, pick the pivot at the location of an unknown force to eliminate it from the torque equation.",
+   "insight": "Since the forces 'cancel out' in translation, their 'turning effect' becomes an intrinsic property of the force arrangement itself.",
+   "trap": "Attempting to use origin-independence for a body that is accelerating linearly.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/50fd29c8363c8303.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Equilibrium Under Concurrent Forces",
+   "gist": "For forces acting at a single point, translational equilibrium automatically guarantees rotational equilibrium.",
+   "core": "Concurrent forces are those whose lines of action all intersect at a single point. When we treat a body as a particle, we assume all forces are concurrent at that point. Because the distance (lever arm) from the point of intersection to any of the force lines is zero, the torque produced by each force about that point is zero. Consequently, the net torque is automatically zero. For such systems, only the translational equilibrium condition (ΣF = 0) needs to be satisfied for total mechanical equilibrium. This is why rotational motion is not considered for single particles. In rigid bodies, forces are often non-concurrent, requiring both force and torque analysis.",
+   "formula": "\\sum \\vec{F}_i = 0 \\text{ (only condition)}",
+   "example": "Three ropes pull a ring. T1=30N North, T2=40N East. For equilibrium, T3 must be (−40i − 30j) N, magnitude 50 N, directed about 217° from the +x axis (36.87° below the −x axis). Since all act on the ring center, net torque is zero. Check: ΣF_x = 40 − 40 = 0 and ΣF_y = 30 − 30 = 0.",
+   "shortcut": "If a body is in equilibrium under only three non-parallel forces, they must be concurrent.",
+   "insight": "A single particle cannot 'spin' about its own center in the way a rigid body does, as it has no extension.",
+   "trap": "Applying rotational equations to a particle. It's redundant and mathematically leads to 0=0.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/10c58988fae6e046.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Concept of a Couple",
+   "gist": "A couple consists of two equal and opposite forces with different lines of action, producing rotation without translation.",
+   "core": "A couple is a specific arrangement of forces where two forces of equal magnitude F act in exactly opposite directions but are separated by a perpendicular distance d. Because the forces are equal and opposite, the net external force ΣF is zero, meaning the body is in translational equilibrium. However, the torques produced by these forces do not cancel; instead, they add up to produce a non-zero net torque. This results in pure rotation about the center of mass without any linear acceleration of the center of mass. Common examples include turning a bottle cap with two fingers or the forces on a compass needle in the Earth's magnetic field.",
+   "example": "Fingers apply two 5 N forces in opposite directions to a jar lid of diameter 0.04 m. Net force is 5 - 5 = 0 N. Net torque is 5 N × 0.04 m = 0.2 Nm. The lid rotates but doesn't slide. Check: ΣF = 0, so no translation.",
+   "shortcut": "A couple cannot be balanced by a single force. It can only be balanced by another couple.",
+   "insight": "A couple is the purest way to cause rotation, as it doesn't 'waste' any effort trying to move the object's center.",
+   "trap": "Thinking a couple has a net force. The 'net' refers to the vector sum, which is always zero for a couple.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/4919ca3ec128a1a1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Moment of a Couple",
+   "gist": "The moment of a couple is the product of the force magnitude and the perpendicular distance between the forces; it is origin-independent.",
+   "core": "The moment of a couple (or torque of a couple) characterizes its rotational effect. Mathematically, if forces F and -F act at points with position vectors r1 and r2, the total torque is τ = r1 × (-F) + r2 × F = (r2 - r1) × F. The vector (r2 - r1) represents the displacement between the two points of application. The magnitude of this moment is simply F multiplied by the perpendicular distance 'd' between the lines of action of the two forces. Crucially, this value is the same regardless of which point in space is chosen as the origin. This unique property makes the couple's moment a 'free vector' in mechanics.",
+   "formula": "\\tau = F \\times d",
+   "example": "A light rod of length 2 m has a force of 10 N acting UP at one end and 10 N acting DOWN at the other. ΣF = 10 − 10 = 0 N (translational equilibrium). Net torque about the center is τ = (10 × 1) + (10 × 1) = 20 N m (not in rotational equilibrium). Check: net force is 0 N, while net torque is 20 N m.",
+   "shortcut": "Moment of couple = Force × Arm of the couple. Don't multiply by distance to the center; use total distance between forces.",
+   "insight": "Since a couple has no net force, its 'turning tendency' doesn't depend on where you stand to look at it.",
+   "trap": "Using the distance from the pivot to one force instead of the total distance between the two forces.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/153842b16fc04aed.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Partial Equilibrium: Translation vs Rotation",
+   "gist": "A body is in partial equilibrium if only the net force or only the net torque is zero, leading to acceleration in just one mode of motion.",
+   "core": "Mechanical equilibrium requires both total force and total torque to be zero. However, these are independent conditions. A body can be in translational equilibrium (ΣF = 0) but not rotational (Στ ≠ 0); an example is a couple, where equal and opposite forces at different points cause pure rotation without shifting the center of mass. Conversely, a body can be in rotational equilibrium (Στ = 0) but not translational (ΣF ≠ 0), such as a rod pushed by two parallel forces in the same direction. In the latter, the body accelerates linearly but does not spin. True mechanical equilibrium exists only when both linear and angular accelerations are zero.",
+   "example": "A 50 kg load is placed 0.5 m from the fulcrum of a lever. Load F₁ = 50g N. An effort is applied 2.0 m from the fulcrum. By the principle of moments: 50g × 0.5 = F₂ × 2.0, so F₂ = 12.5g N ≈ 122.5 N (taking g = 9.8 m/s²). Check: 50g × 0.5 = 25g; 12.5g × 2.0 = 25g.",
+   "shortcut": "If a system of forces reduces to a 'couple', the body has zero linear acceleration but non-zero angular acceleration.",
+   "insight": "A couple is like turning a bottle cap with two fingers: you provide no net force to move the bottle, only the torque to spin the lid.",
+   "trap": "Assuming that if net force is zero, the body must be at rest; it can still be rotating with increasing angular speed.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/b858cad6c58c05d5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "The Principle of Moments: Lever Balance",
+   "gist": "For a lever in rotational equilibrium, the sum of anticlockwise moments equals the sum of clockwise moments about the fulcrum.",
+   "core": "An ideal lever is a light rod balanced on a pivot called the fulcrum. When a load (F₁) is placed at distance d₁ (load arm) and an effort (F₂) is applied at distance d₂ (effort arm), the lever stays in equilibrium if the torques cancel out. Taking the fulcrum as the origin, the reaction force R produces zero torque. For rotational equilibrium, d₁F₁ - d₂F₂ = 0. This principle allows a small force to move a heavy weight if the effort arm is sufficiently long. This law holds even if forces are not perpendicular, provided we use the perpendicular component.",
+   "example": "A 50 kg load is placed 0.5 m from the fulcrum of a lever. To balance it, an effort is applied 2.0 m from the fulcrum. Load F₁ = 50g N. By principle of moments: 50g × 0.5 = F₂ × 2.0. Thus F₂ = 25g / 2 = 12.5g N (approx 122.5 N). Check: 50 × 0.5 = 25; 12.5 × 2 = 25.",
+   "shortcut": "Load × Load Arm = Effort × Effort Arm. Distance is always measured from the fulcrum.",
+   "insight": "The lever is a force multiplier; you trade distance (moving the effort arm more) to gain force (lifting the heavy load).",
+   "trap": "Measuring load and effort arms from the end of the rod instead of from the fulcrum, or inverting MA as load arm over effort arm.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/6842992853115ecd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Mechanical Advantage (MA) of a Lever",
+   "gist": "Mechanical Advantage is the ratio of load to effort. If the effort arm is longer than the load arm, MA > 1, and less force is needed.",
+   "core": "Mechanical Advantage (MA) is defined as the ratio of the output force (load F₁) to the input force (effort F₂). From the principle of moments (F₁d₁ = F₂d₂), we find that MA = F₁/F₂ = d₂/d₁. This means the MA is simply the ratio of the effort arm to the load arm. If d₂ > d₁, a small effort can lift a heavy load, which is why long-handled wrenches or crowbars are effective. If the pivot is closer to the effort, MA < 1, and the lever is used to gain speed or range of motion instead of force. This applies to ideal, massless levers.",
+   "formula": "MA = \\frac{F_1}{F_2} = \\frac{d_2}{d_1}",
+   "example": "A nutcracker has its fulcrum at one end. The nut (load) is 2 cm from the pivot, and the hand (effort) is 10 cm from the pivot. MA = 10 / 2 = 5. To crush a nut needing 100 N, the required effort F₂ = 100 / 5 = 20 N. Check: 100 × 2 = 20 × 10.",
+   "shortcut": "MA > 1 means force is multiplied; MA < 1 means distance/speed is multiplied.",
+   "insight": "A common balance scale has MA = 1 because the arms are equal; it is designed for precision in mass comparison, not force multiplication.",
+   "trap": "Inverting the ratio and calculating load-arm divided by effort-arm for MA.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/9cbba16f868ae335.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Relationship Between Center of Gravity and Center of Mass",
+   "gist": "CG and CM coincide when the gravitational field is uniform across the body. They differ if the field strength varies with position.",
+   "core": "The Center of Mass (CM) depends only on the mass distribution: Σmᵢrᵢ = 0. The Center of Gravity (CG) is where gravitational torque vanishes: Σrᵢ × mᵢg = 0. If the acceleration due to gravity 'g' is constant for all parts of the body, it can be taken out of the summation, making the two conditions identical. Thus, for most human-scale objects, CG and CM are the same point. However, for massive structures like a space elevator or a mountain where 'g' changes with height, the CG will be slightly lower than the CM. CM is an intrinsic property, while CG depends on the external field.",
+   "formula": "\\text{Uniform } \\vec{g} \\implies \\text{CG} = \\text{CM}",
+   "example": "Consider a vertical rod of length 10 km with g varying with height. Mass is weighted toward the lower (stronger-g) end, so the CG lies below the midpoint: h < 5 km. Check: Σ r_i m_i g_i = 0 locates the CG below the CM.",
+   "shortcut": "For any object small enough to fit in a laboratory, always assume CG and CM are at the same location.",
+   "insight": "In a gravity-free environment (deep space), a body has a Center of Mass but no Center of Gravity, as there is no gravitational torque.",
+   "trap": "Using the terms CM and CG interchangeably for very large celestial bodies where gravity is non-uniform.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/b39f393eff3326eb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s06",
+   "title": "Equilibrium of a Suspended Rigid Body",
+   "gist": "A body suspended from a pivot is in stable equilibrium when its Center of Gravity lies on the vertical line directly below the pivot.",
+   "core": "When a body is suspended from a point P, two forces act: the reaction at the pivot and the weight Mg acting at the CG. For translational equilibrium, the reaction force must equal Mg and be directed upward. For rotational equilibrium, the torque about the pivot must be zero. This only happens when the line of action of the weight passes through the pivot. Thus, the CG must lie on the vertical line passing through P. If the CG is displaced, the weight creates a restoring torque that brings it back. This property is used to find the CG of irregular objects.",
+   "formula": "\\vec{\\tau}_{pivot} = \\vec{r}_{CG} \\times M\\vec{g} = 0",
+   "example": "A triangular board is hung from a vertex and settles with the median from that vertex vertical. The CG (centroid) lies on this median, so it is directly below the pivot. Check: the weight's lever arm about the pivot is zero.",
+   "shortcut": "A suspended body is like a pendulum; it always settles with its 'heavy' part (CG) as low as possible.",
+   "insight": "If you suspend a body from two different points and draw vertical lines, the intersection must be the CG because the CG must lie on both lines.",
+   "trap": "Assuming the body is in equilibrium when the pivot is to the side of the CG; the resulting torque will cause rotation.",
+   "ncert": "NCERT Physics XI, 6.8 Equilibrium of a Rigid Body",
+   "figure": {
+    "key": "kit/8319ae5632cfc86d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s08",
+   "title": "Fixed Axis Kinematics: 1D Rotational Analogy",
+   "gist": "Rotation about a fixed axis is a single-degree-of-freedom motion directly analogous to 1D linear translation.",
+   "core": "When a rigid body rotates around a stationary axis, every particle moves in a circle whose center lies on that axis. Because the axis is fixed, we only need one independent variable, the angular position θ, to describe the state of the entire body. This reduces the problem to one degree of freedom, exactly like a particle moving along a straight line. The angular variables θ, ω, and α serve as the rotational counterparts to the linear variables x, v, and a. We choose a reference direction (usually the x-axis) in the plane of motion to measure θ. This analogy holds perfectly as long as the axis of rotation does not change its orientation or position.",
+   "example": "A flywheel rotates such that its angular position is θ = 2t³ - 4t. At t = 2 s, θ = 2(8) - 4(2) = 8 rad. The angular velocity is ω = dθ/dt = 6t² - 4. At t = 2 s, ω = 6(4) - 4 = 20 rad/s. Check: Units are rad and rad/s.",
+   "shortcut": "Treat θ as x, ω as v, and α as a; all linear 1D kinematic shortcuts (like area under v-t graph) apply to the corresponding rotational graphs.",
+   "insight": "In fixed-axis rotation, every particle moves on its own circle, yet all share one angle θ, reducing a 3D body's motion to a single scalar coordinate.",
+   "trap": "Confusing the linear velocity of a specific particle (v = rω) with the angular velocity of the whole body (ω), which is the same for all particles.",
+   "ncert": "NCERT Physics XI, 6.10 Kinematics of Rotational Motion About a Fixed Axis",
+   "figure": {
+    "key": "kit/85d0e7d788a96c6e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s08",
+   "title": "First Rotational Equation: ω = ω₀ + αt",
+   "gist": "The final angular velocity is the sum of the initial angular velocity and the product of constant angular acceleration and time.",
+   "core": "This equation describes the rate of change of angular velocity under constant angular acceleration. It is derived by integrating dω = α dt from t = 0 to t. Since the axis is fixed, we treat ω and α as scalars where the sign indicates the sense of rotation (clockwise or counter-clockwise). If α is positive, the body speeds up in the positive direction; if α is opposite to ω₀, the body slows down. This relationship is the exact rotational equivalent of the linear equation v = v₀ + at. It applies strictly to rigid bodies where the relative positions of particles remain unchanged during the motion. The equation is valid only when α remains constant over the time interval.",
+   "formula": "\\omega = \\omega_0 + \\alpha t",
+   "example": "A ceiling fan spinning at 20 rad/s is switched off and comes to rest in 10 s. Final ω = 0. Using 0 = 20 + α(10), we get 10α = -20, so α = -2 rad/s². The negative sign indicates retardation. Check: -2 rad/s² × 10 s = -20 rad/s change.",
+   "shortcut": "For a body starting from rest, the angular velocity after time t is simply the product of acceleration and time: ω = αt.",
+   "insight": "Just as linear acceleration adds meters-per-second every second, angular acceleration adds radians-per-second to the spin rate every second.",
+   "trap": "Using this equation when the angular acceleration is a function of time, θ, or ω. It only works for uniform α.",
+   "ncert": "NCERT Physics XI, 6.10 Kinematics of Rotational Motion About a Fixed Axis",
+   "figure": {
+    "key": "kit/89043411c8c05fbe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s08",
+   "title": "Second Rotational Equation: θ = θ₀ + ω₀t + ½αt²",
+   "gist": "Angular displacement is determined by the initial angular velocity, time, and constant angular acceleration.",
+   "core": "This equation relates the total angular position to time. It is found by integrating the velocity equation ω = dθ/dt. The term ω₀t represents the displacement due to initial rotation, while ½αt² accounts for the change caused by constant acceleration. In many problems, we set the initial displacement θ₀ to zero to find the net change in angle Δθ. This is the rotational analog of x = x₀ + v₀t + ½at². It is particularly useful for calculating the number of revolutions a body makes, as one revolution equals 2π radians. The derivation assumes a rigid body rotating around a fixed axis with a non-varying angular acceleration.",
+   "formula": "\\theta = \\theta_0 + \\omega_0 t + \\frac{1}{2}\\alpha t^2",
+   "example": "A wheel starts from rest (ω₀ = 0) and accelerates at 4 rad/s² for 5 s. The angle turned is θ = 0 + 0 + ½(4)(5²) = 2 × 25 = 50 rad. To find revolutions, divide by 2π: 50/(2π) ≈ 7.96 revs. Check: Average ω = (0+20)/2 = 10 rad/s; θ = 10 × 5 = 50 rad.",
+   "shortcut": "If a body starts from rest with constant α, angular displacements in successive equal intervals follow the ratio 1:3:5:... just like linear motion.",
+   "insight": "The quadratic dependence on time (t²) means that even a small constant acceleration leads to very large angular displacements over longer durations.",
+   "trap": "Forgetting to convert 'revolutions per minute' (rpm) to 'radians per second' (rad/s) before plugging values into the formula.",
+   "ncert": "NCERT Physics XI, 6.10 Kinematics of Rotational Motion About a Fixed Axis",
+   "figure": {
+    "key": "kit/ba0e0650c2f0794e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s09",
+   "title": "Work Done by Torque: W = ∫τ dθ",
+   "gist": "The work done by a torque rotating a rigid body equals the product of the torque and the angular displacement.",
+   "core": "For a rigid body rotating about a fixed axis, work is done when an external force produces a displacement along a circular arc. Only the force component tangential to the particle's path contributes to the work. Since the tangential displacement ds equals r dθ, the work dW = F_tan (r dθ) can be rewritten as dW = τ dθ, where τ is the torque magnitude about the axis. This is the rotational analogue of dW = F dx. In a system with multiple forces, the total work is the integral of the net torque over the angular displacement. The angular displacement θ must be measured in radians for the calculation to be valid. This relation assumes the body remains perfectly rigid during rotation.",
+   "formula": "dW = \\tau d\\theta",
+   "example": "A torque of 10 N m is applied to a wheel, causing it to rotate through 3 complete revolutions. Total angular displacement θ = 3 × 2π = 6π rad. Work done W = τ θ = 10 × 6π ≈ 188.5 J. \nCheck: Work (J) = Torque (N m) × Angle (rad).",
+   "shortcut": "To find work done in 'n' rotations, use W = τ (2πn). Always convert degrees or revolutions to radians first.",
+   "insight": "Just as a force must move through a distance to do work, a torque must 'twist' through an angle to transfer energy to a rotating system.",
+   "trap": "Using the angle in degrees instead of radians. This leads to a result that is wrong by a factor of π/180.",
+   "ncert": "NCERT Physics XI, 6.11 Dynamics of Rotational Motion About a Fixed Axis",
+   "figure": {
+    "key": "kit/4d1a7072e436201e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s09",
+   "title": "Fixed Axis Torque Components",
+   "gist": "Only the torque component directed along the fixed axis of rotation contributes to the body's angular acceleration.",
+   "core": "In fixed-axis rotation, we only consider the torque component parallel to the axis of rotation. Any force parallel to the axis produces a torque perpendicular to it, which cannot cause rotation about that axis. Similarly, the component of a particle's position vector along the axis contributes to a perpendicular torque. These perpendicular components tend to tilt the axis rather than rotate the body around it. In our dynamical model, we assume the axis is physically constrained (e.g., by bearings) to remain fixed. Thus, only forces acting in planes perpendicular to the axis and position vectors measured from the axis in those planes are relevant. We ignore all axial forces for rotation calculations.",
+   "formula": "\\tau_{axis} = r_{\\perp} F_{\\perp}",
+   "example": "A 10 N force acts parallel to the z-axis at a distance of 0.5 m from it. The torque vector is perpendicular to the z-axis. Therefore, the torque component along the z-axis is 0 N m. \nCheck: Forces parallel to an axis do not cause rotation about that axis.",
+   "shortcut": "Ignore any force that is parallel to the rotation axis; it provides zero useful torque for rotation.",
+   "insight": "Think of a door hinge: pulling the door 'up' (parallel to the hinges) won't make it swing open; only a horizontal push works.",
+   "trap": "Including forces that are parallel to the axis in the net torque calculation for α.",
+   "ncert": "NCERT Physics XI, 6.11 Dynamics of Rotational Motion About a Fixed Axis",
+   "figure": {
+    "key": "kit/01d74b4723485a63.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s09",
+   "title": "Constraint Forces at the Pivot",
+   "gist": "Forces at the bearings or hinges cancel out torque components perpendicular to the fixed axis to keep it stable.",
+   "core": "When a rigid body rotates, external forces may produce torque components that are not aligned with the rotation axis. These perpendicular components would naturally cause the axis to wobble or change its orientation. However, for 'rotation about a fixed axis', we assume the existence of constraint forces exerted by the supports (like bearings or axles). These supports provide equal and opposite torques that exactly cancel the perpendicular components of the external torque. Consequently, the axis remains perfectly stationary in space. Only the net torque component along the axis remains to change the state of rotation. This simplification allows us to treat the system using a single scalar equation for the axial direction.",
+   "example": "A heavy unbalanced ceiling fan is switched on. The bearings exert horizontal forces to prevent the rod from shaking. If these constraint forces were absent, the fan's axis would precess or break. \nCheck: Net perpendicular torque = 0 due to constraints.",
+   "shortcut": "Assume the pivot is 'strong enough' to nullify any torque trying to tilt the axis.",
+   "insight": "Bearings in a machine are designed specifically to provide these constraint forces, allowing only one degree of freedom: rotation.",
+   "trap": "Assuming the net torque on the body is only the axial one; the bearings provide hidden forces you must ignore in the α equation.",
+   "ncert": "NCERT Physics XI, 6.11 Dynamics of Rotational Motion About a Fixed Axis",
+   "figure": {
+    "key": "kit/317a00cd97d0a6a6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s09",
+   "title": "Work-Energy Theorem for Rotation",
+   "gist": "The work done by the net external torque on a rigid body equals the change in its rotational kinetic energy.",
+   "core": "For a rigid body rotating about a fixed axis, the work done by the net external torque is not dissipated into internal heat or deformation. Instead, this energy transfer increases the body's kinetic energy of rotation. Mathematically, the rate of work P = τω is exactly equal to d(½Iω²)/dt. Integrating this over an angular displacement shows that the total work done W = ∫τ dθ equals K_final - K_initial. This theorem is an essential tool for solving problems where velocity is needed as a function of displacement rather than time. It holds as long as the body is perfectly rigid and the axis of rotation is fixed.",
+   "formula": "P = \\frac{dK}{dt} = I \\omega \\alpha",
+   "example": "A wheel starts from rest (K_i = 0). A torque does 50 J of work, so the final kinetic energy is 50 J. If I = 0.4 kg m², then ½(0.4)ω² = 50, so ω² = 250 and ω ≈ 15.8 rad/s. Check: the work-energy result matches ΔK = 50 J.",
+   "shortcut": "When a problem mentions 'distance' (angle) and 'speed' (ω), use Work = ΔK. Avoid using time-based equations if possible.",
+   "insight": "Just like pushing a block increases its speed, twisting a wheel increases its spin; the energy you 'spend' is stored in the rotation.",
+   "trap": "Forgetting that this energy is only 'rotational' if the axis is fixed; for rolling, you must add translational kinetic energy.",
+   "ncert": "NCERT Physics XI, 6.11 Dynamics of Rotational Motion About a Fixed Axis",
+   "figure": {
+    "key": "kit/f607262f7d1f3767.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s09",
+   "title": "Moment of Inertia as a Constant",
+   "gist": "In the dynamics of a perfectly rigid body about a fixed axis, the moment of inertia I is treated as a time-independent constant.",
+   "core": "The derivation of τ = Iα assumes that dI/dt = 0. This condition is satisfied if the body is 'perfectly rigid', meaning the distances between all constituent particles remain unchanged. Additionally, the mass of the body must stay constant, and the orientation and position of the rotation axis relative to the body must be fixed. If the mass distribution relative to the axis changes (e.g., a person on a spinning chair pulling their arms in), I becomes a variable, and the simple τ = Iα form must be replaced by the more general τ = dL/dt. For standard NCERT rigid body problems, I is calculated once based on geometry and mass.",
+   "formula": "I = \\sum m_i r_i^2 = \\text{constant}",
+   "example": "A 20 kg flywheel of radius 0.2 m is a solid disc. I = ½MR² = 0.5 × 20 × (0.2)² = 0.4 kg m². This value remains 0.4 regardless of how fast it spins. \nCheck: I depends only on mass and its distribution relative to the axis.",
+   "shortcut": "Always check if the body's shape or axis changes. If not, I is a constant number in your τ = Iα calculations.",
+   "insight": "Mass is an intrinsic property, but Moment of Inertia depends on 'where' the mass is. For a rigid object, 'where' is fixed.",
+   "trap": "Using τ = Iα with a constant I when the mass distribution changes (e.g. a diver tucking or a person pulling in their arms); use τ = dL/dt instead.",
+   "ncert": "NCERT Physics XI, 6.11 Dynamics of Rotational Motion About a Fixed Axis",
+   "figure": {
+    "key": "kit/bdb1afc1ff2c40e2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s10",
+   "title": "Axial Angular Momentum: L_z = Iω",
+   "gist": "The component of angular momentum along a fixed axis of rotation is the product of the body's moment of inertia and its angular velocity.",
+   "core": "For a rigid body rotating about a fixed z-axis, each particle moves in a circle. The total angular momentum L is the vector sum of individual momenta l_i = r_i × p_i. While the total vector L might point elsewhere, its component along the axis of rotation, L_z, is always directed along the axis. Since linear velocity v = ωr_perp, the axial component for one particle is m(r_perp)²ω. Summing over all particles gives L_z = (Σ m_i r_i²)ω, where the term in brackets is the moment of inertia I. This relation is the rotational analogue of linear momentum p = mv. It holds strictly for any rigid body rotating about a fixed axis.",
+   "formula": "L_z = I\\omega",
+   "example": "A uniform disc of mass 2 kg and radius 0.5 m rotates at 10 rad/s about its central axis. The moment of inertia I = ½mr² = 0.5 × 2 × (0.5)² = 0.25 kg m². The axial angular momentum L_z = Iω = 0.25 × 10 = 2.5 kg m²/s. \nCheck: Unit is (kg m²) × (s⁻¹) = kg m²/s.",
+   "shortcut": "In most textbook problems, 'angular momentum' refers specifically to this axial component L_z unless the vector nature is emphasized.",
+   "insight": "L_z depends only on the distribution of mass relative to the axis (I) and the spin rate (ω), mirroring how p depends on mass and velocity.",
+   "trap": "Confusing total angular momentum L with its axial component L_z; they are equal only for symmetric bodies.",
+   "ncert": "NCERT Physics XI, 6.12 Angular Momentum in Case of Rotation About a Fixed Axis",
+   "figure": {
+    "key": "kit/dca0b886e558bc18.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s10",
+   "title": "Rotation About a Symmetry Axis",
+   "gist": "For a body symmetric about its rotation axis, the perpendicular components of L cancel out, making L parallel to ω.",
+   "core": "If a rigid body is symmetric about its axis of rotation (like a cylinder or sphere rotating about its diameter), for every particle with a certain velocity, there is a diametrically opposite particle with the opposite velocity. When calculating the total angular momentum L = Σ r × p, the components of L perpendicular to the axis (L_perp) from these pairs cancel each other out. Consequently, the net angular momentum L lies exactly along the axis of rotation. In such highly symmetric cases, the vector L is directly proportional to the vector ω. This simplification allows us to treat the body as a single entity where L = Iω, greatly simplifying the dynamics of systems like flywheels and planets.",
+   "example": "A solid sphere of mass 5 kg and radius 0.2 m rotates about its diameter at 4 rad/s. Since the diameter is a symmetry axis, L_perp = 0. I = (2/5)mr² = 0.4 × 5 × 0.04 = 0.08 kg m². The total L = Iω = 0.08 × 4 = 0.32 kg m²/s, directed along the axis. \nCheck: L is parallel to ω for a sphere.",
+   "shortcut": "For any 'standard' geometric shape rotating about its geometric center/axis, just use L = Iω as a vector.",
+   "insight": "Symmetry balances the 'wobble'. Every 'left-leaning' momentum contribution is killed by a 'right-leaning' one from the other side.",
+   "trap": "Applying L_perp = 0 to a body rotating about an off-center or non-symmetric axis, such as a rectangular plate rotated about its diagonal.",
+   "ncert": "NCERT Physics XI, 6.12 Angular Momentum in Case of Rotation About a Fixed Axis",
+   "figure": {
+    "key": "kit/263cad8b9fafdb05.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-soparm-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-system-of-particles-and-rotational-motion",
+   "subtopic_id": "jee-phy-11-system-of-particles-and-rotational-motion-s10",
+   "title": "The Swivel Chair Experiment",
+   "gist": "Stretching or folding arms on a rotating chair demonstrates L conservation: increasing I decreases ω and vice versa.",
+   "core": "Consider a person sitting on a frictionless swivel chair, rotating with angular speed ω. When the person stretches their arms horizontally, mass is moved further from the axis of rotation, which increases the moment of inertia I of the system. Since there is no external torque, the total angular momentum L = Iω must remain constant. To compensate for the increase in I, the angular velocity ω decreases, and the chair slows down. Conversely, pulling the arms inward reduces I and causes ω to increase sharply. This effect is used by ballet dancers and divers to control their spin rate. The change in speed is purely a result of mass redistribution under zero external torque.",
+   "formula": "L = I\\omega = \\text{constant}",
+   "example": "A student on a chair rotates at 2 rad/s with I = 4 kg m². Pulling arms in reduces I to 2 kg m², so ω = (4 × 2)/2 = 4 rad/s; the angular speed doubles. Check: L = 8 kg m²/s before and after.",
+   "shortcut": "Mass moves away from axis → I up → ω down. \nMass moves toward axis → I down → ω up.",
+   "insight": "This is why stars spin faster when they collapse into pulsars—their massive radii shrink to a few kilometers, making I tiny and ω huge.",
+   "trap": "Thinking that the person's 'pushing' of arms is an external torque. It's an internal force; it cannot change the system's L.",
+   "ncert": "NCERT Physics XI, 6.12 Angular Momentum in Case of Rotation About a Fixed Axis",
+   "figure": {
+    "key": "kit/76944363da7dc626.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-soparm-v3-001": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "P1",
+     "shape": "ball",
+     "x": 0.3,
+     "y": 0.5,
+     "label": "r₁"
+    },
+    {
+     "id": "P2",
+     "shape": "ball",
+     "x": 0.7,
+     "y": 0.5,
+     "label": "r₂"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P1",
+     "dir": "away:P2",
+     "label": "F₁",
+     "kind": "force"
+    },
+    {
+     "on": "P2",
+     "dir": "away:P1",
+     "label": "F₂",
+     "kind": "force"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.3,
+     "text": "|r₂ - r₁| = constant"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-002": {
+   "family": "mechanics",
+   "surface": {
+    "type": "incline",
+    "angle": 30,
+    "rises": "left"
+   },
+   "bodies": [
+    {
+     "id": "B",
+     "shape": "block",
+     "on": "surface",
+     "t": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": "down_slope",
+     "label": "v₁",
+     "kind": "velocity",
+     "at": "centre"
+    },
+    {
+     "on": "B",
+     "dir": "down_slope",
+     "label": "v₂",
+     "kind": "velocity",
+     "at": "contact"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-003": {
+   "family": "angmom",
+   "spin": "ccw",
+   "label": "ω"
+  },
+  "wc-phy11-soparm-v3-004": {
+   "family": "rolling",
+   "dir": "right",
+   "v": "v_cm"
+  },
+  "wc-phy11-soparm-v3-005": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Balancing_Eagle.jpg",
+   "title": "Balancing_Eagle.jpg"
+  },
+  "wc-phy11-soparm-v3-006": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 5
+   },
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "m₁"
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "label": "m₂"
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "label": "m₃"
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "label": "CM"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-007": {
+   "family": "flow",
+   "steps": [
+    "CM for Continuous Mass Distributions",
+    "Check: L/2 is the geometric midpoint"
+   ]
+  },
+  "wc-phy11-soparm-v3-008": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "S",
+     "shape": "ball",
+     "x": 0.5,
+     "y": 0.5,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "S",
+     "dir": "down",
+     "label": "mg",
+     "kind": "force",
+     "len": 0.8
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.5,
+     "text": "CM = G"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-009": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "P1",
+     "at_deg": 0,
+     "label": "dm"
+    },
+    {
+     "id": "P2",
+     "at_deg": 180,
+     "label": "dm"
+    }
+   ],
+   "radius_label": "R"
+  },
+  "wc-phy11-soparm-v3-010": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 10
+   },
+   "points": [
+    {
+     "x": 2,
+     "y": 2,
+     "label": "O₁"
+    },
+    {
+     "x": 8,
+     "y": 8,
+     "label": "O₂"
+    },
+    {
+     "x": 5,
+     "y": 5,
+     "label": "CM"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "Relative location is absolute"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-011": {
+   "family": "com",
+   "masses": [
+    {
+     "m": 4,
+     "x": 1
+    },
+    {
+     "m": 4,
+     "x": 3
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-012": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Quadrilateral_symmetries.svg",
+   "title": "Quadrilateral_symmetries.svg"
+  },
+  "wc-phy11-soparm-v3-013": {
+   "family": "flow",
+   "steps": [
+    "Mass removal: the negative mass",
+    "R⃗new = (M R⃗orig - m r⃗ₕₒₗₑ)/(M - m)",
+    "method is highly effective for problems",
+    "Check: Negative sign shows shift away"
+   ]
+  },
+  "wc-phy11-soparm-v3-014": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "Density λ",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "5*x",
+     "label": "λ = kx"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-015": {
+   "family": "cross",
+   "angle": 90,
+   "order": "a×b"
+  },
+  "wc-phy11-soparm-v3-016": {
+   "family": "cross",
+   "angle": 60,
+   "order": "a×b"
+  },
+  "wc-phy11-soparm-v3-017": {
+   "family": "flow",
+   "steps": [
+    "The Right-Hand Screw Rule for",
+    "is vital to use the right hand only",
+    "Check: North x East = Down"
+   ]
+  },
+  "wc-phy11-soparm-v3-018": {
+   "family": "cross",
+   "angle": 90,
+   "order": "b×a"
+  },
+  "wc-phy11-soparm-v3-019": {
+   "family": "circle",
+   "plane": "horizontal",
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 45,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "r"
+  },
+  "wc-phy11-soparm-v3-020": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "P",
+     "shape": "ball",
+     "label": "m",
+     "x": 0,
+     "y": 0.8
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "into",
+     "label": "v",
+     "kind": "velocity",
+     "len": 1.2
+    },
+    {
+     "on": "P",
+     "dir": 90,
+     "label": "r",
+     "kind": "force",
+     "len": 0.8
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.9,
+     "text": "ω along +z (out)"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-021": {
+   "family": "angmom",
+   "spin": "cw",
+   "label": "v = 0 at r = 0"
+  },
+  "wc-phy11-soparm-v3-022": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "ω (rad/s)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "slope = α"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-023": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Wrench_2d_col.png",
+   "title": "Wrench_2d_col.png"
+  },
+  "wc-phy11-soparm-v3-024": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 53,
+     "mag": 5,
+     "label": "r"
+    },
+    {
+     "deg": 90,
+     "mag": 10,
+     "label": "p"
+    }
+   ],
+   "resultant": "l"
+  },
+  "wc-phy11-soparm-v3-025": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "3",
+     "label": "path"
+    }
+   ],
+   "points": [
+    {
+     "x": 4,
+     "y": 3,
+     "label": "m"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-026": {
+   "family": "angmom",
+   "spin": "ccw",
+   "label": "τ = dl/dt"
+  },
+  "wc-phy11-soparm-v3-027": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "1",
+     "shape": "ball",
+     "label": "m₁",
+     "x": 0.3,
+     "y": 0.4
+    },
+    {
+     "id": "2",
+     "shape": "ball",
+     "label": "m₂",
+     "x": 0.7,
+     "y": 0.6
+    }
+   ],
+   "forces": [
+    {
+     "on": "1",
+     "dir": "toward:2",
+     "label": "F₂₁",
+     "kind": "force",
+     "len": 0.4
+    },
+    {
+     "on": "2",
+     "dir": "toward:1",
+     "label": "F₁₂",
+     "kind": "force",
+     "len": 0.4
+    },
+    {
+     "on": "1",
+     "dir": 120,
+     "label": "F_ext1",
+     "kind": "force",
+     "len": 0.6
+    },
+    {
+     "on": "2",
+     "dir": 45,
+     "label": "F_ext2",
+     "kind": "force",
+     "len": 0.6
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-028": {
+   "family": "angmom",
+   "spin": "ccw",
+   "label": "τ = ΔL/Δt = 10 N m"
+  },
+  "wc-phy11-soparm-v3-029": {
+   "family": "angmom",
+   "spin": "ccw",
+   "label": "L = Iω"
+  },
+  "wc-phy11-soparm-v3-030": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 1,
+     "label": "r_O"
+    },
+    {
+     "deg": 90,
+     "mag": 10,
+     "label": "p"
+    },
+    {
+     "deg": 270,
+     "mag": 1,
+     "label": "r_A",
+     "x": 1,
+     "y": 1
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-031": {
+   "family": "beam",
+   "length": 1,
+   "supports": [
+    0,
+    1
+   ],
+   "forces": [
+    {
+     "x": 0.5,
+     "F": -100,
+     "label": "100 N"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-032": {
+   "family": "mechanics",
+   "bodies": [
+    {
+     "id": "B",
+     "shape": "block",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": "left",
+     "label": "F_1"
+    },
+    {
+     "on": "B",
+     "dir": "right",
+     "label": "F_2"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-033": {
+   "family": "beam",
+   "length": 4,
+   "pivot": 2,
+   "supports": [
+    2
+   ],
+   "forces": [
+    {
+     "x": 0,
+     "F": -30,
+     "label": "30 kg"
+    },
+    {
+     "x": 3,
+     "F": -60,
+     "label": "60 kg"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-034": {
+   "family": "beam",
+   "length": 2,
+   "pivot": 1,
+   "forces": [
+    {
+     "x": 0,
+     "F": 10,
+     "label": "10 N"
+    },
+    {
+     "x": 2,
+     "F": -10,
+     "label": "-10 N"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-035": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 90,
+     "mag": 30,
+     "label": "T_1"
+    },
+    {
+     "deg": 0,
+     "mag": 40,
+     "label": "T_2"
+    },
+    {
+     "deg": 216.87,
+     "mag": 50,
+     "label": "T_3"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy11-soparm-v3-036": {
+   "family": "torque",
+   "angle": 90,
+   "dir": "up",
+   "r_label": "d",
+   "label": "F",
+   "couple": true
+  },
+  "wc-phy11-soparm-v3-037": {
+   "family": "torque",
+   "couple": true
+  },
+  "wc-phy11-soparm-v3-038": {
+   "family": "flow",
+   "steps": [
+    "Partial Equilibrium: Translation vs",
+    "True mechanical equilibrium exists only",
+    "Check: 50g × 0.5 = 25g; 12.5g × 2.0 ="
+   ]
+  },
+  "wc-phy11-soparm-v3-039": {
+   "family": "beam",
+   "length": 2.5,
+   "pivot": 0,
+   "forces": [
+    {
+     "x": 0.5,
+     "F": -500,
+     "label": "50g"
+    },
+    {
+     "x": 2.5,
+     "F": 125,
+     "label": "12.5g"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-040": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Big_stones_lifting_with_Crowbar_%28YS%29.jpg",
+   "title": "Big_stones_lifting_with_Crowbar_(YS).jpg"
+  },
+  "wc-phy11-soparm-v3-041": {
+   "family": "flow",
+   "steps": [
+    "Relationship Between Center of",
+    "Uniform g⃗ ⇒ CG = CM",
+    "CM is an intrinsic property"
+   ]
+  },
+  "wc-phy11-soparm-v3-042": {
+   "family": "flow",
+   "steps": [
+    "Equilibrium of a Suspended Rigid",
+    "τ⃗ₚᵢᵥₒₜ = r⃗CG × Mg⃗ = 0"
+   ]
+  },
+  "wc-phy11-soparm-v3-043": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 45,
+     "label": "P"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "r"
+  },
+  "wc-phy11-soparm-v3-044": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "ω (rad/s)",
+    "min": 0,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "20-2*x",
+     "label": "ω = 20 - 2t"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 20,
+     "label": "ω₀"
+    },
+    {
+     "x": 10,
+     "y": 0,
+     "label": "stop"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-045": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "θ (rad)",
+    "min": 0,
+    "max": 25
+   },
+   "curves": [
+    {
+     "fn": "x**2",
+     "label": "θ ∝ t² (for ω₀=0)"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-046": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 45,
+     "label": "P"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "F",
+     "kind": "force"
+    }
+   ],
+   "radius_label": "r"
+  },
+  "wc-phy11-soparm-v3-047": {
+   "family": "torque",
+   "angle": 90,
+   "dir": "up",
+   "r_label": "r = 0.5 m",
+   "label": "F = 10 N (parallel to z)",
+   "couple": false
+  },
+  "wc-phy11-soparm-v3-048": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "Shaft",
+     "shape": "block",
+     "x": 0.5,
+     "y": 0.5,
+     "label": "Axis"
+    }
+   ],
+   "forces": [
+    {
+     "on": "Shaft",
+     "dir": "left",
+     "label": "F_{con}",
+     "kind": "force"
+    },
+    {
+     "on": "Shaft",
+     "dir": "right",
+     "label": "F_{ext}",
+     "kind": "force"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-049": {
+   "family": "graph",
+   "x": {
+    "label": "θ",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "τ",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "5",
+     "label": "τ = 5 N m"
+    }
+   ],
+   "shade": {
+    "fn": "5",
+    "from": 0,
+    "to": 10,
+    "label": "W = ΔK = 50 J"
+   }
+  },
+  "wc-phy11-soparm-v3-050": {
+   "family": "circle",
+   "plane": "vertical",
+   "bodies": [
+    {
+     "id": "R",
+     "at_deg": 45,
+     "label": "m_i"
+    }
+   ],
+   "forces": [
+    {
+     "on": "R",
+     "dir": "tangent",
+     "label": "α",
+     "kind": "accel"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "I = Σ m_i r_i² = constant"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-051": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 45,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    },
+    {
+     "on": "P",
+     "dir": "up",
+     "label": "L_z",
+     "kind": "force"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-052": {
+   "family": "angmom"
+  },
+  "wc-phy11-soparm-v3-053": {
+   "family": "angmom",
+   "spin": "ccw",
+   "label": "L = I₁ω₁ = I₂ω₂"
+  },
+  "wc-phy11-soparm-v3-054": {
+   "family": "com",
+   "masses": [
+    {
+     "m": 2,
+     "x": 0
+    },
+    {
+     "m": 3,
+     "x": 10
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-055": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 2,
+     "label": "a_x",
+     "components": false
+    },
+    {
+     "deg": 90,
+     "mag": 3,
+     "label": "a_y",
+     "components": false
+    },
+    {
+     "deg": 0,
+     "mag": 1,
+     "label": "b_x",
+     "components": false
+    },
+    {
+     "deg": 90,
+     "mag": 2,
+     "label": "b_y",
+     "components": false
+    }
+   ],
+   "note": "(2i+3j) × (i+2j) = 1k"
+  },
+  "wc-phy11-soparm-v3-056": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 63.43,
+     "mag": 4.47,
+     "label": "a"
+    },
+    {
+     "deg": 63.43,
+     "mag": 2.23,
+     "label": "b"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-057": {
+   "family": "angmom",
+   "label": "ω along the axis"
+  },
+  "wc-phy11-soparm-v3-058": {
+   "family": "cross",
+   "angle": 90,
+   "order": "a×b",
+   "note": "Torque (τ): The Rotational Analogue of Force",
+   "seed": 44
+  },
+  "wc-phy11-soparm-v3-059": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "B",
+     "shape": "ball",
+     "label": "P",
+     "x": 0.7,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": 180,
+     "label": "F",
+     "kind": "force",
+     "len": 1.0,
+     "at": "centre"
+    },
+    {
+     "on": "B",
+     "dir": 0,
+     "label": "r",
+     "kind": "force",
+     "len": 0.7,
+     "at": "centre"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.4,
+     "y": 0.5,
+     "text": "Origin O"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-060": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 6,
+     "label": "m₁v₁"
+    },
+    {
+     "deg": 90,
+     "mag": 12,
+     "label": "m₂v₂"
+    }
+   ],
+   "resultant": "MV_cm"
+  },
+  "wc-phy11-soparm-v3-061": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "block",
+     "label": "4 kg",
+     "on": "surface",
+     "t": 0.3
+    },
+    {
+     "id": "B",
+     "shape": "block",
+     "label": "6 kg",
+     "on": "surface",
+     "t": 0.7
+    }
+   ],
+   "strings": [
+    {
+     "from": "A",
+     "to": "B"
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": "right",
+     "label": "F_ext",
+     "kind": "force"
+    },
+    {
+     "on": "A",
+     "dir": "right",
+     "label": "a_cm",
+     "kind": "accel",
+     "len": 0.8
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": "A_cm = F_ext / (m₁+m₂)"
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-062": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "CM",
+     "shape": "ball",
+     "label": "M",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "CM",
+     "dir": "45",
+     "label": "F_ext",
+     "kind": "force"
+    },
+    {
+     "on": "CM",
+     "dir": "45",
+     "label": "A",
+     "kind": "accel",
+     "len": 0.7
+    }
+   ]
+  },
+  "wc-phy11-soparm-v3-063": {
+   "family": "pair",
+   "kind": "push",
+   "a": "m₁",
+   "b": "m₂",
+   "label_a": "F₁₂",
+   "label_b": "F₂₁",
+   "note": "Internal forces sum to zero"
+  },
+  "wc-phy11-soparm-v3-064": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 45,
+     "label": "m_i"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "v_i",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "r_i"
+  },
+  "wc-phy11-soparm-v3-065": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Mass_matrix_rotating_dumbbell.svg",
+   "title": "Mass_matrix_rotating_dumbbell.svg"
+  },
+  "wc-phy11-soparm-v3-066": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Wagon_wheel_%285176801932%29.jpg",
+   "title": "Wagon_wheel_(5176801932).jpg"
+  },
+  "wc-phy11-soparm-v3-067": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "C",
+     "at_deg": 0,
+     "label": "M"
+    }
+   ],
+   "forces": [
+    {
+     "on": "C",
+     "dir": "centre",
+     "label": "k",
+     "kind": "force"
+    }
+   ],
+   "radius_label": "k"
+  },
+  "wc-phy11-soparm-v3-068": {
+   "family": "angmom",
+   "spin": "ccw",
+   "label": "I = 20, α = 5 rad/s²"
+  },
+  "wc-phy11-soparm-v3-069": {
+   "family": "collision",
+   "before": [
+    {
+     "label": "M",
+     "v": "V",
+     "dir": "right",
+     "size": 1.5
+    }
+   ],
+   "after": [
+    {
+     "label": "m_1",
+     "v": "v_1",
+     "dir": "right",
+     "size": 0.7
+    },
+    {
+     "label": "m_2",
+     "v": "v_2",
+     "dir": "right",
+     "size": 0.8
+    }
+   ],
+   "stuck": false
+  },
+  "wc-phy11-soparm-v3-070": {
+   "family": "flow",
+   "steps": [
+    "Component-wise Momentum Conservation",
+    "(Fₑₓₜ)ₓ = 0 ⇒ Pₓ = constant",
+    "applies only to inertial frames",
+    "Check: Units of p are kg m/s"
+   ]
+  },
+  "wc-phy11-soparm-v3-071": {
+   "family": "collision2d",
+   "theta1": 180,
+   "theta2": 0
+  }
+ },
+ "topups": [
+  {
+   "verify": {
+    "checked": 6,
+    "agreed": 5,
+    "disputed": 1,
+    "card_wrong": 1,
+    "verifier_wrong": 0,
+    "changed": 1,
+    "dropped": 0,
+    "unverified": 0,
+    "items": [
+     {
+      "title": "Torque (τ): The Rotational Analogue of Force",
+      "issues": [
+       "numeric: i-component is 2 (5-3), not -8 (-5-3)."
+      ],
+      "mine": null,
+      "card_wrong": true,
+      "why": "Cross product arithmetic error: i-component is 2, and j-component is -12, not -8 and +12.",
+      "changed": [
+       "example"
+      ],
+      "reverify": {
+       "agree": true,
+       "issues": []
+      }
+     }
+    ]
+   },
+   "quality": {
+    "sample": 1,
+    "sample_flagged_cards": 1,
+    "full_check": false,
+    "flags": 2
+   },
+   "dupes": [],
+   "text_cap": {
+    "cap": 0.05,
+    "text_before": 0,
+    "sent_to_respec": 1
+   }
+  }
+ ],
+ "fix88": {
+  "gate_fail": 0,
+  "judge_fail": 28,
+  "text_over_cap": 6,
+  "replaced": 8,
+  "fallback_text": 7,
+  "stopped": null,
+  "unresolved": {
+   "wc-phy11-soparm-v3-003": [
+    "judge: Diagram fails to show circular paths and radii for particles as required by the card."
+   ],
+   "wc-phy11-soparm-v3-004": [
+    "judge: Top velocity vector missing, label v_top=2v_cm placed incorrectly on the ground."
+   ],
+   "wc-phy11-soparm-v3-007": [
+    "free-body: body rod has forces but no weight mg (add it, or say the card has no gravity)"
+   ],
+   "wc-phy11-soparm-v3-011": [
+    "judge: Diagram shows weights instead of point masses representing composite bodies with coordinates."
+   ],
+   "wc-phy11-soparm-v3-012": [
+    "label (203.28, 150.08, 276.72, 169.92) overlaps a body (208, 138, 272, 182)"
+   ],
+   "wc-phy11-soparm-v3-013": [
+    "judge: Diagram fails to show the disc with a hole and the negative mass method geometry properly."
+   ],
+   "wc-phy11-soparm-v3-016": [
+    "judge: Fails to show the parallelogram area formed by vectors a and b."
+   ],
+   "wc-phy11-soparm-v3-017": [
+    "judge: Labels b and axtb overlap incorrectly, and cross product direction for 2D vectors is out of plane."
+   ],
+   "wc-phy11-soparm-v3-029": [
+    "judge: Diagram shows circular motion instead of skater example or angular momentum conservation setup."
+   ],
+   "wc-phy11-soparm-v3-031": [
+    "judge: Example uses a beam supported by two pillars, not a point mass."
+   ],
+   "wc-phy11-soparm-v3-033": [
+    "judge: Diagram does not show the see-saw example from the card."
+   ],
+   "wc-phy11-soparm-v3-034": [
+    "judge: F1 and F2 are shown acting at the same point, missing spatial separation of the couple."
+   ],
+   "wc-phy11-soparm-v3-036": [
+    "label (117, 87, 363, 105) touches a line"
+   ],
+   "wc-phy11-soparm-v3-037": [
+    "judge: Diagram shows forces acting at the same point, failing to depict a couple with a separation distance d."
+   ],
+   "wc-phy11-soparm-v3-039": [
+    "free-body figure: body f has no force drawn",
+    "free-body: body lever has forces but no weight mg (add it, or say the card has no gravity)"
+   ],
+   "wc-phy11-soparm-v3-041": [
+    "free-body figure: body G has no force drawn"
+   ],
+   "wc-phy11-soparm-v3-042": [
+    "label (188.4, 182.08, 291.6, 201.92) overlaps a body (208, 170, 272, 214)"
+   ],
+   "wc-phy11-soparm-v3-052": [
+    "label (208.24, 150.08, 271.76, 169.92) overlaps a body (220, 140, 260, 180)"
+   ],
+   "wc-phy11-soparm-v3-054": [
+    "free-body figure: body m1, m2 has no force drawn"
+   ],
+   "wc-phy11-soparm-v3-055": [
+    "judge: The unit vectors i, j, k are incorrectly placed on standard 2D axes instead of 3D."
+   ],
+   "wc-phy11-soparm-v3-057": [
+    "label (218.16, 150.08, 261.84, 169.92) overlaps a body (220, 140, 260, 180)"
+   ],
+   "wc-phy11-soparm-v3-065": [
+    "judge: Missing rotation axis and distance r lines; incorrect downward weight force vectors shown."
+   ],
+   "wc-phy11-soparm-v3-021": [
+    "label (173.51999999999998, 150.08, 306.48, 169.92) overlaps a body (220, 140, 260, 180)"
+   ],
+   "wc-phy11-soparm-v3-040": [
+    "free-body: body F has forces but no weight mg (add it, or say the card has no gravity)"
+   ],
+   "wc-phy11-soparm-v3-053": [
+    "label (179, 148, 273, 170) touches a line"
+   ],
+   "wc-phy11-soparm-v3-066": [
+    "label (233, 232, 247, 252) touches a line"
+   ]
+  }
+ },
+ "refigure": {
+  "replaced": [
+   "wc-phy11-soparm-v3-016",
+   "wc-phy11-soparm-v3-033",
+   "wc-phy11-soparm-v3-040"
+  ],
+  "unresolved": {
+   "wc-phy11-soparm-v3-007": [
+    "duplicate figure"
+   ],
+   "wc-phy11-soparm-v3-011": [
+    "judge: Example uses plates at x=1 and x=3; diagram shows point masses at x=0 and x=2."
+   ],
+   "wc-phy11-soparm-v3-012": [
+    "duplicate figure"
+   ],
+   "wc-phy11-soparm-v3-013": [
+    "duplicate figure"
+   ],
+   "wc-phy11-soparm-v3-017": [
+    "judge: Diagram shows b x a into page instead of card's example a x b."
+   ],
+   "wc-phy11-soparm-v3-031": [
+    "judge: Example specifies two pillars, but diagram shows three pillars supporting the beam."
+   ],
+   "wc-phy11-soparm-v3-034": [
+    "judge: The 10 N force at x=0 is incorrectly shown pointing downwards instead of upwards."
+   ],
+   "wc-phy11-soparm-v3-037": [
+    "duplicate figure"
+   ],
+   "wc-phy11-soparm-v3-039": [
+    "judge: Diagram forces and distances do not match worked example values (50g N and 12.5g N)."
+   ],
+   "wc-phy11-soparm-v3-041": [
+    "text family again"
+   ],
+   "wc-phy11-soparm-v3-042": [
+    "judge: Weight vector points upwards incorrectly; physics requires gravitational force to point downwards."
+   ],
+   "wc-phy11-soparm-v3-052": [
+    "duplicate figure"
+   ],
+   "wc-phy11-soparm-v3-055": [
+    "text family again"
+   ]
+  },
+  "stopped": null
+ },
+ "regeom": {
+  "replaced": [
+   "wc-phy11-soparm-v3-024"
+  ],
+  "unresolved": {
+   "wc-phy11-soparm-v3-005": [
+    "figure shows 90 ('90°') - not in the card's text"
+   ],
+   "wc-phy11-soparm-v3-023": [
+    "judge: The angle arc is floating incorrectly above the rod instead of between the rod and force."
+   ],
+   "wc-phy11-soparm-v3-038": [
+    "figure: beam force -490 is not the card's number"
+   ],
+   "wc-phy11-soparm-v3-040": [
+    "figure: beam prints 3 ('3 m') - not the card's number",
+    "figure: beam prints 6 ('6 m') - not the card's number"
+   ],
+   "wc-phy11-soparm-v3-007": [
+    "duplicate figure"
+   ],
+   "wc-phy11-soparm-v3-012": [
+    "figure: com prints 0.5 ('x = 0.5') - not the card's number",
+    "figure: com prints 0.5 ('centre of mass X = 0.5 m') - not the card's number"
+   ],
+   "wc-phy11-soparm-v3-013": [
+    "figure: com mass {'m': -0.25, 'x': 0.5} is not the card's data"
+   ],
+   "wc-phy11-soparm-v3-017": [
+    "duplicate figure"
+   ],
+   "wc-phy11-soparm-v3-041": [
+    "free-body: body R has forces but no weight mg (add it, or say the card has no gravity)"
+   ],
+   "wc-phy11-soparm-v3-042": [
+    "label (198.32, 152.08, 281.68, 171.92) overlaps a body (208, 140, 272, 184)"
+   ]
+  },
+  "stopped": null
+ },
+ "geom_fallback": {
+  "concept": [
+   "wc-phy11-soparm-v3-005",
+   "wc-phy11-soparm-v3-023",
+   "wc-phy11-soparm-v3-038",
+   "wc-phy11-soparm-v3-040"
+  ],
+  "no_figure": []
+ }
+}

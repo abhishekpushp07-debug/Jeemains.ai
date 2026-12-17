@@ -1,0 +1,3803 @@
+{
+ "plan": {
+  "s01": [
+   "Newton's corpuscular model: Light as particles; predicted higher speed in denser media on refraction.",
+   "Huygens' wave theory (1678): Light as waves; predicted lower speed in denser media.",
+   "Foucault (1850): Experimentally confirmed speed of light in water is less than in air.",
+   "Wavefront definition: A locus of points oscillating in the same phase; a surface of constant phase.",
+   "Ray definition: The path of energy propagation; always perpendicular to the wavefront.",
+   "Point source: Produces spherical wavefronts in three dimensions due to isotropic propagation.",
+   "Plane wavefront: A small portion of a spherical wavefront far from the source.",
+   "Huygens' Principle: Each point on a wavefront acts as a source of secondary wavelets.",
+   "Wavelet propagation: Secondary wavelets spread in all directions with the speed of the wave.",
+   "New wavefront: The forward envelope (tangent surface) of secondary wavelets at time t.",
+   "Wavefront speed: The rate at which the constant-phase surface moves outward through the medium.",
+   "Young's 1801 experiment: Firmly established light's wave nature by demonstrating interference.",
+   "Geometrical Optics limit: Valid when wavelength is negligible compared to mirror or lens dimensions.",
+   "Ray in wave optics: The limit of energy propagation path as wavelength tends to zero.",
+   "Maxwell’s EM Theory: Light consists of oscillating, mutually perpendicular electric and magnetic fields.",
+   "Vacuum propagation: Changing electric fields produce magnetic fields and vice-versa, enabling travel without media.",
+   "Huygens' geometrical construction: Method to find wavefront shape at t+Δt given shape at t.",
+   "Wavefront amplitude: Constant across a spherical wavefront for an isotropic point source.",
+   "Thomas Young: First measured wavelength of visible light; found it to be extremely small (micrometers)."
+  ],
+  "s02": [
+   "Refraction construction: Secondary wavelets in medium 2 have radius v2*t for incident wavelet v1*t.",
+   "Snell's Law derivation: Ratio of sines equals ratio of speeds, sin(i)/sin(r) = v1/v2.",
+   "Rare to Denser: If v2 < v1, ray bends toward normal; wave theory correctly predicts this.",
+   "Refractive index (n): Defined as c/v; Snell's law becomes n1*sin(i) = n2*sin(r).",
+   "Wavelength change: Frequency stays constant; wavelength λ decreases when light enters a denser medium.",
+   "Wavelength relation: λ1/λ2 = v1/v2 = n2/n1 during refraction between two media.",
+   "Refraction at Rarer medium: v2 > v1 causes the wavefront to bend away from the normal.",
+   "Critical Angle (ic): Incident angle where refracted angle is 90 degrees; sin(ic) = n2/n1.",
+   "Total Internal Reflection: Occurs for i > ic when light attempts to enter a rarer medium.",
+   "Reflection construction: Radius of reflected secondary wavelet equals incident distance BC = v*t.",
+   "Law of Reflection: Congruent triangles ABC and AEC prove angle i = angle r.",
+   "Prism effect: Thicker base delays the wavefront more, causing the plane wave to tilt.",
+   "Convex lens effect: Center delays wave more than edges; plane wavefront becomes converging spherical.",
+   "Concave mirror effect: Edges reflect earlier than center; plane wavefront becomes converging spherical.",
+   "Energy and speed: Speed reduction in media doesn't imply energy loss; energy depends on amplitude.",
+   "Frequency invariance: Atoms act as oscillators forced by incident light frequency, emitting identical frequency.",
+   "Photon intensity: For a given frequency, intensity is the number of photons crossing unit area."
+  ],
+  "s03": [
+   "Superposition Principle: Resultant displacement is the vector sum of individual wave displacements at a point.",
+   "Coherent Sources: Two sources with a constant phase difference that does not change with time.",
+   "Constructive Interference: Waves arrive in phase; resultant amplitude is sum of individual amplitudes.",
+   "Destructive Interference: Waves arrive 180 degrees out of phase; amplitudes subtract.",
+   "Intensity vs Amplitude: Intensity is proportional to the square of the amplitude of the wave.",
+   "Constructive Path Difference: S1P - S2P = nλ, where n is an integer (0, 1, 2...).",
+   "Destructive Path Difference: S1P - S2P = (n + 1/2)λ, where n = 0, 1, 2...",
+   "Max Intensity (Coherent): If individual intensities are I0, resultant max intensity is 4*I0.",
+   "Min Intensity (Coherent): If individual intensities are I0, resultant min intensity is zero.",
+   "General Intensity Formula: I = I1 + I2 + 2*sqrt(I1*I2)*cos(phi).",
+   "Phase-Path relation: Phase difference phi = (2*pi/λ) * Path difference.",
+   "Incoherent Sources: Phase difference changes randomly; intensities add linearly without interference terms.",
+   "Average Intensity (Incoherent): Resultant intensity I = I1 + I2; interference term averages to zero.",
+   "Perpendicular Bisector: Path difference is zero; always a locus of constructive interference (Central Fringe).",
+   "Energy Conservation: Interference redistributes energy; energy lost at minima appears at maxima.",
+   "Interference Loci: Points of constant path difference form hyperboloids in 3D space.",
+   "Phase jumps: Independent light sources jump phase every 10^-10s, preventing stable interference.",
+   "Amplitude condition: For sharp contrast, individual amplitudes should be nearly equal."
+  ],
+  "s04": [
+   "Young's Pinholes: S1 and S2 act as coherent sources derived from a single source S.",
+   "Path Difference (YDSE): Δ = d * sin(theta) ≈ d * (x/D) for small angles.",
+   "Bright Fringe Position: x_n = n * λ * D / d for maxima.",
+   "Dark Fringe Position: x_n = (n + 1/2) * λ * D / d for minima.",
+   "Fringe Width (β): The constant distance between two successive bright or dark fringes; β = λD/d.",
+   "Angular Fringe Width: θ_beta = λ / d; it is independent of screen distance D.",
+   "Fringe Spacing property: Dark and bright fringes are equally spaced in the YDSE pattern."
+  ],
+  "s05": [
+   "Diffraction definition: Bending of light waves around obstacles into regions of geometrical shadow.",
+   "Single Slit Setup: Parallel beam incident on slit of width 'a'; diffraction pattern on screen.",
+   "Central Maximum: Region at θ = 0 where all parts of the slit contribute in phase.",
+   "Condition for Minima: a * sin(theta) = n * λ, where n = ±1, ±2...",
+   "Secondary Maxima: Points between minima where partial cancellation occurs; intensities are much weaker.",
+   "Intensity Distribution: Central peak is twice as wide as secondary peaks; intensity drops rapidly.",
+   "Angular width of Central Max: Defined between first minima on both sides; 2λ/a.",
+   "Linear width of Central Max: 2 * λ * D / a on a screen at distance D.",
+   "Secondary Maxima positions: Approximately at θ = (n + 1/2) * λ / a.",
+   "Comparison with Interference: Interference involves few sources; diffraction involves a continuum of sources.",
+   "Double-Slit Envelope: The YDSE pattern is modulated by the single-slit diffraction of each slit.",
+   "Resolution limit: Finite resolution of eyes/telescopes is caused by diffraction at the aperture.",
+   "Blade Slit experiment: Viewing a filament through two parallel razor blades shows clear diffraction bands.",
+   "Wavelength dependence: Red light (longer λ) produces wider diffraction fringes than blue light.",
+   "Diffraction visibility: Significant only when the obstacle size is comparable to the wavelength."
+  ],
+  "s06": [
+   "Transverse Nature: Light waves vibrate perpendicular to propagation, allowing the phenomenon of polarisation.",
+   "Unpolarised Light: Electric field vectors oscillate randomly in all directions perpendicular to propagation.",
+   "Linearly Polarised Light: Electric field vector remains confined to a single plane.",
+   "Polaroid: A material that absorbs electric vectors in one direction and transmits perpendicular ones.",
+   "Pass-axis: The specific direction in a polaroid that allows the light's electric vector through.",
+   "Intensity (First Polaroid): Unpolarised light's intensity is halved (I0/2) after passing through one polaroid.",
+   "Malus’ Law: Transmitted intensity I = I_polarised * cos²(θ), where θ is angle between pass-axes.",
+   "Crossed Polaroids: Two polaroids with perpendicular pass-axes transmit zero light intensity.",
+   "Parallel Polaroids: Max intensity is transmitted when pass-axes of two polaroids are aligned (θ=0).",
+   "Polaroid rotation: Rotating one polaroid between two crossed ones restores transmitted light intensity.",
+   "Three Polaroids Max: Intensity is maximum when the middle polaroid is at 45° to the others.",
+   "Three Polaroids Formula: I = (I0/4) * sin²(2θ) for middle polaroid at angle θ.",
+   "Glare reduction: Polaroids in sunglasses block horizontally polarised light reflected from surfaces.",
+   "String Analogy: A transverse wave on a string passes through a slit only if parallel.",
+   "EM field orientation: For a wave in +x, E-vector can be in y or z.",
+   "Malus' Law Application: Rotating a single polaroid in unpolarised light does not change transmitted intensity."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 1
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 2
+  },
+  {
+   "sub": "s02",
+   "ideas": 1,
+   "cards": 0
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 5
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 2,
+   "cards": 0
+  },
+  {
+   "sub": "s04",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s05",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s05",
+   "ideas": 7,
+   "cards": 4
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 8
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Newton's Corpuscular Model of Light",
+   "why": [
+    "figure: optics: unknown element None",
+    "optics: unknown element None"
+   ]
+  },
+  {
+   "title": "Geometrical Optics: The Small Wavelength Limit",
+   "why": [
+    "figure: optics: unknown element None",
+    "optics: unknown element None",
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Law of Reflection using Huygens Principle",
+   "why": [
+    "core 128 words",
+    "core 128 words (90-120)"
+   ]
+  },
+  {
+   "title": "Coherent vs Incoherent: The Role of Phase Stability",
+   "why": [
+    "figure: optics: unknown element None",
+    "optics: unknown element None"
+   ]
+  },
+  {
+   "title": "Interference vs Diffraction: The Feynman View",
+   "why": [
+    "figure: flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+    "flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+    "figure shows 3 ('3') - not in the card's text"
+   ]
+  },
+  {
+   "title": "Resolution Limit of Optical Instruments",
+   "why": [
+    "figure: optics: unknown element None",
+    "optics: unknown element None"
+   ]
+  },
+  {
+   "title": "The Razor Blade Diffraction Experiment",
+   "why": [
+    "figure: optics: unknown element None",
+    "optics: unknown element None"
+   ]
+  },
+  {
+   "title": "Young's 1801 Experiment: Light as a Wave",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section for YDSE is 10.5, not 10.2."
+   ]
+  },
+  {
+   "title": "Maxwell’s EM Theory: Light as Field Oscillations",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section for EM wave theory is 8.2, not 10.2."
+   ]
+  },
+  {
+   "title": "Vacuum Propagation: Self-Sustaining Fields",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: NCERT section for propagation of EM waves is 8.2, not 10.2."
+   ]
+  },
+  {
+   "title": "Fringe Spacing Property: Uniform Banding",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: fringe width beta should be 2 mm, not 1 mm; (8-6)/2 is not 1."
+   ]
+  },
+  {
+   "title": "Secondary Maxima in Single Slit Diffraction",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: calculation of second maximum uses 5e-4, should be 5e-3; results in 1.25e-2 rad."
+   ]
+  },
+  {
+   "title": "Merge into the single Huygens' Principle card (card 5) and delete this card.",
+   "why": [
+    "after verify: ",
+    "title > 60 chars"
+   ]
+  },
+  {
+   "title": "Wavelength Dependence of Fringes",
+   "why": [
+    "after verify: ",
+    "formula is not an equation",
+    "formula contains words",
+    "formula too wide (69ex)"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: optics: unknown element None",
+  "optics: unknown element None",
+  "figure shows 1637 ('Shift from Corpuscular (1637) ') - not in the card's text",
+  "figure shows 1678 ('Shift from Corpuscular (1637) ') - not in the card's text",
+  "formula is not an equation",
+  "figure: optics: unknown element None",
+  "optics: unknown element None",
+  "formula is not an equation",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "core 128 words",
+  "core 128 words (90-120)",
+  "curve 'sin(x*10)+0.5*sin(x*25)' uses 25 - not in the card's text (plot the card's own equation)",
+  "figure: the card's graph is a straight line - the figure's curve is not",
+  "figure: optics: unknown element None",
+  "optics: unknown element None",
+  "figure: flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+  "flow figure: 2-5 short steps (<= 40 chars each, no '…'), key quantities / steps only",
+  "figure shows 3 ('3') - not in the card's text",
+  "curve '(cos(50*x))**2 * (sin(10*x)/(10*x))**2' uses 50 - not in the card's text (plot the card's own equation)",
+  "figure: optics: unknown element None",
+  "optics: unknown element None",
+  "figure: optics: unknown element None",
+  "optics: unknown element None",
+  "figure shows 3 ('Maximum transmission for 3-pol') - not in the card's text",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation",
+  "missing figure",
+  "unknown family None",
+  "formula is not an equation"
+ ],
+ "verify": {
+  "checked": 73,
+  "agreed": 64,
+  "disputed": 9,
+  "card_wrong": 5,
+  "verifier_wrong": 4,
+  "changed": 4,
+  "dropped": 5,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Young's 1801 Experiment: Light as a Wave",
+    "issues": [
+     "fact: YDSE is covered in NCERT Section 10.5, while Section 10.2 is Huygens Principle."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner correct: YDSE is in NCERT Section 10.5, not 10.2 Huygens Principle.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section for YDSE is 10.5, not 10.2."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Ray in Wave Optics: Energy Flow Path",
+    "issues": [
+     "physics: Dot products require two vectors; also, point (1,0,0) is not in the y-z plane (x=0)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Point (1,0,0) is not on the y-z plane; the dot-product check is invalid.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Maxwell’s EM Theory: Light as Field Oscillations",
+    "issues": [
+     "fact: content belongs to 10.1 or 8.2, not 10.2 Huygens Principle"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Examiner correct: EM wave theory belongs to NCERT Section 8.2, not 10.2.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section for EM wave theory is 8.2, not 10.2."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Vacuum Propagation: Self-Sustaining Fields",
+    "issues": [
+     "fact: content belongs to 10.1 or 8.2, not 10.2 Huygens Principle"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT section reference mismatches the content (Huygens principle is a different section).",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: NCERT section for propagation of EM waves is 8.2, not 10.2."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Wavelength Change During Refraction",
+    "issues": [
+     "numeric: frequency calculation denominator 540⁷⁻⁹ is not 540 nm; result 5.56e14 Hz is inconsistent with denominator."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Frequency expression is garbled as '540⁷⁻⁹', making the calculation unreadable and inconsistent.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Fringe Spacing Property: Uniform Banding",
+    "issues": [
+     "numeric: 3rd dark fringe is at 5 mm, not 7 mm; 4th dark is at 7 mm, not 9 mm."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Dark fringe positions are miscalculated; 3rd dark should be 5 mm and 4th dark 7 mm.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: fringe width beta should be 2 mm, not 1 mm; (8-6)/2 is not 1."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Secondary Maxima in Single Slit Diffraction",
+    "issues": [
+     "numeric: intermediate value 5×10⁻⁴ should be 5×10⁻³"
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Examiner misread λ/a; card numbers 7.5e-3 and 1.25e-2 are correct.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: calculation of second maximum uses 5e-4, should be 5e-3; results in 1.25e-2 rad."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Intensity Distribution of Diffracted Light",
+    "issues": [
+     "numeric: intensity denominator 4.5π²/4 should be 9π²/4 (approx 2.25π²)"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Intensity denominator expression is incorrect; should be (β)² with β≈1.43π, i.e. ≈20.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "The Double-Slit Envelope",
+    "issues": [
+     "physics: discrete fringe count must be odd (9), not 10; the d/a-th maxima coincide with diffraction minima."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Fringe count must be odd (about 9), since the central maximum is a fringe and 2d/a lands on a diffraction minimum.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 10,
+  "sample_flagged_cards": 7,
+  "full_check": true,
+  "flags": 52
+ },
+ "dupes": [
+  "Huygens' Principle: Secondary Wavelets",
+  "Three Polaroids: Maximum Transmission at 45°"
+ ],
+ "retagged": [
+  [
+   "Conservation of Energy in Interference",
+   "10.4",
+   "10.6"
+  ]
+ ],
+ "vision": [
+  {
+   "title": "Huygens' Wave Theory of Light (1678)",
+   "key": "kit/330e7f686ee871f3.webp",
+   "pass": false,
+   "why": "Diagram shows parallel vertical lines and horizontal rays, failing to show wavefront tilt at interface.",
+   "round": 1
+  },
+  {
+   "title": "Foucault's Crucial Experiment (1850)",
+   "key": "kit/5eec6c1666affa63.webp",
+   "pass": true,
+   "why": "Valid text-box flow illustrating Foucault's experiment concept and the speed inequality check.",
+   "round": 1
+  },
+  {
+   "title": "The Wavefront: Surface of Constant Phase",
+   "key": "kit/81928fa4323b31cd.webp",
+   "pass": true,
+   "why": "Accurately shows spherical wavefronts and rays perpendicular to them from a point source.",
+   "round": 1
+  },
+  {
+   "title": "The Ray: Path of Energy Flow",
+   "key": "kit/a011a03450e369fc.webp",
+   "pass": true,
+   "why": "Accurately depicts rays perpendicular to plane wavefronts propagating in the +x direction.",
+   "round": 1
+  },
+  {
+   "title": "Spherical Wavefronts from Point Sources",
+   "key": "kit/2b5e94680fa98178.webp",
+   "pass": true,
+   "why": "Accurately shows expanding spherical wavefronts from a point source with radial rays.",
+   "round": 1
+  },
+  {
+   "title": "Plane Wavefronts: The Distant Limit",
+   "key": "kit/584322e2a9c25e65.webp",
+   "pass": true,
+   "why": "Accurately depicts parallel plane wavefronts and perpendicular rays for distant spherical waves.",
+   "round": 1
+  },
+  {
+   "title": "New Wavefront: The Envelope Construction",
+   "key": "kit/8f6e36766c037009.webp",
+   "pass": false,
+   "why": "Diagram shows a grid of lines, not secondary wavelets and envelope construction for wavefronts.",
+   "round": 1
+  },
+  {
+   "title": "Wavefront Speed and Geometry",
+   "key": "kit/cc23cb70e1b75a07.webp",
+   "pass": true,
+   "why": "Accurately shows spherical wavefronts expanding from a point source with perpendicular rays.",
+   "round": 1
+  },
+  {
+   "title": "Ray in Wave Optics: Energy Flow Path",
+   "key": "kit/02c81b6a9636bade.webp",
+   "pass": true,
+   "why": "Accurately shows radial rays perpendicular to spherical wavefronts from a point source.",
+   "round": 1
+  },
+  {
+   "title": "Huygens Principle: Wavefront Construction",
+   "key": "kit/dd0cffe02a7cfe39.webp",
+   "pass": true,
+   "why": "Accurately illustrates Huygens' principle with primary source, successive wavefronts, and ray directions.",
+   "round": 1
+  },
+  {
+   "title": "Huygens Construction for Refraction",
+   "key": "kit/a2998e5e24c790b5.webp",
+   "pass": false,
+   "why": "Incorrect diagram: shows a generic grid instead of Huygens refraction construction with two media.",
+   "round": 1
+  },
+  {
+   "title": "Derivation of Snell's Law using Wave Theory",
+   "key": "kit/72451262de615743.webp",
+   "pass": false,
+   "why": "Generic grid of wavefronts and rays, missing interface, triangles, and angles for Snell's law derivation.",
+   "round": 1
+  },
+  {
+   "title": "Refraction: Moving from Rarer to Denser Medium",
+   "key": "kit/6ceb78eeddf0fddf.webp",
+   "pass": false,
+   "why": "Diagram lacks interface between media, normal line, and bending rays for refraction.",
+   "round": 1
+  },
+  {
+   "title": "Refractive Index and Snell's Law in Terms of n",
+   "key": "kit/6e4a454a7fd79a6f.webp",
+   "pass": false,
+   "why": "Snell's law needs a proper ray diagram showing refraction, not a random text flow.",
+   "round": 1
+  },
+  {
+   "title": "Wavelength Change During Refraction",
+   "key": "kit/b2f284ad1be40a4f.webp",
+   "pass": false,
+   "why": "Diagram fails to show the change in wavelength across a medium boundary.",
+   "round": 1
+  },
+  {
+   "title": "Ratio of Wavelengths in Refraction",
+   "key": "kit/2f5efdb8acadd59f.webp",
+   "pass": false,
+   "why": "Fails to show refraction between two different media with changing wavelength and refractive indices.",
+   "round": 1
+  },
+  {
+   "title": "Refraction at a Rarer Medium (v₂ > v₁)",
+   "key": "kit/e122ebc93a96fd34.webp",
+   "pass": false,
+   "why": "Diagram does not show refraction, interface, or bending of wavefronts correctly.",
+   "round": 1
+  },
+  {
+   "title": "Critical Angle (ic) and Total Internal Reflection",
+   "key": "kit/29627867b1df3033.webp",
+   "pass": false,
+   "why": "Diagram shows wavefronts instead of ray optics for critical angle and TIR.",
+   "round": 1
+  },
+  {
+   "title": "Wavefront Refraction by a Convex Lens",
+   "key": "kit/43e35e1a309e6dfe.webp",
+   "pass": false,
+   "why": "Diagram shows standard ray optics instead of wavefronts transforming through the lens.",
+   "round": 1
+  },
+  {
+   "title": "Wave Energy and Speed: v = c/n and E ∝ A²",
+   "key": "kit/aac38395fbaf4617.webp",
+   "pass": false,
+   "why": "Diagram fails to show varying medium density or wavelength change between media.",
+   "round": 1
+  },
+  {
+   "title": "The Superposition Principle",
+   "key": "kit/8257610f64bf8bc3.webp",
+   "pass": true,
+   "why": "Accurately depicts wave superposition with correct formula, clean layout, and matching physics.",
+   "round": 1
+  },
+  {
+   "title": "Coherent Sources: Fixed Phase Relation",
+   "key": "kit/8345e826c9f86de5.webp",
+   "pass": false,
+   "why": "Shows only one source instead of two coherent sources.",
+   "round": 1
+  },
+  {
+   "title": "Constructive Interference: Maximum Intensity",
+   "key": "kit/048028c18e3c3781.webp",
+   "pass": true,
+   "why": "Accurately illustrates constructive interference with wavelength, amplitude, and in-phase crests.",
+   "round": 1
+  },
+  {
+   "title": "Destructive Interference: Zero Intensity",
+   "key": "kit/14df737571ec9e95.webp",
+   "pass": false,
+   "why": "Diagram shows a single wave with wavelength lambda, not two interfering waves.",
+   "round": 1
+  },
+  {
+   "title": "Destructive Path Difference: S₁P ~ S₂P = (n + ½)λ",
+   "key": "kit/514c50751ce3ed01.webp",
+   "pass": false,
+   "why": "Diagram shows in-phase waves instead of out-of-phase destructive interference waves.",
+   "round": 1
+  },
+  {
+   "title": "Minimum Intensity in Coherent Interference",
+   "key": "kit/8505cc94e7ea44c1.webp",
+   "pass": false,
+   "why": "Top box text is cut off: 'Minimum Intensity in Coherent' lacks ending.",
+   "round": 1
+  },
+  {
+   "title": "General Intensity Formula for Coherent Waves",
+   "key": "kit/8fd6278f04835c52.webp",
+   "pass": true,
+   "why": "Accurately shows resultant intensity vs phase difference curve for unequal sources matching card example.",
+   "round": 1
+  },
+  {
+   "title": "Relation Between Phase Difference and Path Difference",
+   "key": "kit/e5aec99e70ab1c08.webp",
+   "pass": false,
+   "why": "The diagram shows wave interference instead of the card's specific phase-path difference relation and example.",
+   "round": 1
+  },
+  {
+   "title": "Incoherent Sources and Lack of Interference",
+   "key": "kit/0b956bdc2f52a93f.webp",
+   "pass": false,
+   "why": "The text in the top box is awkwardly cut off ('Lack').",
+   "round": 1
+  },
+  {
+   "title": "Average Intensity of Incoherent Addition",
+   "key": "kit/0da11f756ce23c94.webp",
+   "pass": true,
+   "why": "Accurately shows uniform total intensity resulting from incoherent addition of sources.",
+   "round": 1
+  },
+  {
+   "title": "The Perpendicular Bisector: Locus of Maxima",
+   "key": "kit/d3fddd5a53996df0.webp",
+   "pass": false,
+   "why": "Shows only one source instead of two coherent sources S1 and S2.",
+   "round": 1
+  },
+  {
+   "title": "Conservation of Energy in Interference",
+   "key": "kit/3fb76d0628444acf.webp",
+   "pass": true,
+   "why": "Accurately shows interference intensity redistribution, average line at 2I0, and conservation of energy.",
+   "round": 1
+  },
+  {
+   "title": "Interference Loci: Hyperboloids of Constant Phase",
+   "key": "kit/3ef6d1bba32e0482.webp",
+   "pass": false,
+   "why": "Diagram shows circular wavefronts from one source, not two-source hyperbolic interference loci.",
+   "round": 1
+  },
+  {
+   "title": "Young's Pinholes: S₁ and S₂ as Coherent Sources",
+   "key": "kit/524e7d09ec0a08d9.webp",
+   "pass": false,
+   "why": "Diagram introduces fringe width formula and numerical values not specified in this card.",
+   "round": 1
+  },
+  {
+   "title": "Path Difference (YDSE): Δ = d sin θ ≈ dx/D",
+   "key": "kit/fd40536475bd2b6a.webp",
+   "pass": true,
+   "why": "Accurately represents YDSE setup with correct parameters, distances, and values from the card.",
+   "round": 1
+  },
+  {
+   "title": "Bright Fringe Position: xₙ = nλD/d",
+   "key": "kit/8ae9a20eb186401d.webp",
+   "pass": true,
+   "why": "Accurate Young's double slit setup with correct values, clear labels, and fringe pattern.",
+   "round": 1
+  },
+  {
+   "title": "Dark Fringe Position: xₙ = (n + ½)λD/d",
+   "key": "kit/d1c6d98007c313df.webp",
+   "pass": true,
+   "why": "Accurately represents YDSE dark fringe setup, parameters, and worked example correctly.",
+   "round": 1
+  },
+  {
+   "title": "Fringe Width (β): β = λD/d",
+   "key": "kit/6b064c5c8cdddbf3.webp",
+   "pass": true,
+   "why": "Accurately represents YDSE fringe width setup with correct example values and labels.",
+   "round": 1
+  },
+  {
+   "title": "Angular Fringe Width: θ_β = λ/d",
+   "key": "kit/679a55a18a667a7b.webp",
+   "pass": false,
+   "why": "Contains raw underscore in text label: \\u03b8_\\u03b2 instead of proper subscript.",
+   "round": 1
+  },
+  {
+   "title": "Diffraction: Bending of light around edges",
+   "key": "kit/e34c3c1394f02c95.webp",
+   "pass": false,
+   "why": "Diagram shows single-slit diffraction pattern, but card example uses a doorway and wavelength ratio.",
+   "round": 1
+  },
+  {
+   "title": "Single Slit Diffraction Setup and Analysis",
+   "key": "kit/501bf3690da0ff73.webp",
+   "pass": true,
+   "why": "Accurately shows single slit diffraction intensity pattern and central maximum width.",
+   "round": 1
+  },
+  {
+   "title": "Central Maximum: The Brightest Fringe",
+   "key": "kit/27929478f4c1f42c.webp",
+   "pass": false,
+   "why": "Diagram parameters mismatch card example values (a=0.15mm vs 0.2mm, etc.).",
+   "round": 1
+  },
+  {
+   "title": "Condition for Diffraction Minima: a sinθ = nλ",
+   "key": "kit/54dcca474714a5a5.webp",
+   "pass": false,
+   "why": "Mismatch: Diagram uses different numerical values (a=0.25mm, D=1.2m) than the card example (a=0.5mm, D=1m).",
+   "round": 1
+  },
+  {
+   "title": "Intensity Distribution of Diffracted Light",
+   "key": "kit/b0eda6466580595e.webp",
+   "pass": true,
+   "why": "Accurately depicts single-slit diffraction intensity distribution with matching parameters.",
+   "round": 1
+  },
+  {
+   "title": "Angular Width of the Central Maximum",
+   "key": "kit/0c9ecc61760d0302.webp",
+   "pass": false,
+   "why": "Diagram shows linear width (2\\u03bbD/a), but card is about angular width (2\\u03bb/a).",
+   "round": 1
+  },
+  {
+   "title": "Linear Width of Central Maximum on Screen",
+   "key": "kit/f157d3e752742e0f.webp",
+   "pass": true,
+   "why": "Accurate diffraction pattern visualization matching card's formula, parameters, and example calculation values.",
+   "round": 1
+  },
+  {
+   "title": "Secondary Maxima in Single-Slit Diffraction",
+   "key": "kit/f9037919f79cba90.webp",
+   "pass": true,
+   "why": "Accurate intensity distribution graph matching card parameters and single-slit diffraction physics.",
+   "round": 1
+  },
+  {
+   "title": "The Double-Slit Envelope",
+   "key": "kit/fb9c3f1155b74b23.webp",
+   "pass": false,
+   "why": "The diagram cuts off mid-sentence and fails to show the intensity envelope graph.",
+   "round": 1
+  },
+  {
+   "title": "Visibility Condition for Diffraction",
+   "key": "kit/af75cd299898b880.webp",
+   "pass": false,
+   "why": "Diagram shows a simple sine wave instead of wave diffraction through an aperture/obstacle.",
+   "round": 1
+  },
+  {
+   "title": "Transverse Nature of Light Waves",
+   "key": "kit/82b3497dc7938952.webp",
+   "pass": false,
+   "why": "Shows generic transverse wave instead of mutually perpendicular electric and magnetic fields for light.",
+   "round": 1
+  },
+  {
+   "title": "Unpolarised Light: Random E-Vector Orientations",
+   "key": "kit/b1a00ca396dd3bc2.webp",
+   "pass": false,
+   "why": "Fails to show multi-plane E-vector orientations; only shows a single sine wave.",
+   "round": 1
+  },
+  {
+   "title": "Linearly Polarised (Plane Polarised) Light",
+   "key": "kit/fc97061c7e0f9897.webp",
+   "pass": true,
+   "why": "Accurately depicts linearly polarised wave with proper labels, clean layout, and correct physics.",
+   "round": 1
+  },
+  {
+   "title": "Polaroid: The Optical Filter",
+   "key": "kit/b0c5165644d3c8f2.webp",
+   "pass": false,
+   "why": "Diagram shows Malus law with two polarizers, but card is about single polaroid absorption.",
+   "round": 1
+  },
+  {
+   "title": "The Pass-Axis of a Polariser",
+   "key": "kit/ede53f6f21e263ee.webp",
+   "pass": false,
+   "why": "Diagram shows Malus law with two polarisers, but card is about single polariser pass-axis.",
+   "round": 1
+  },
+  {
+   "title": "Intensity Change through the First Polaroid",
+   "key": "kit/f1aa73e5eaa4434a.webp",
+   "pass": false,
+   "why": "Card covers only single polariser, but diagram shows two polarisers with crossed axes.",
+   "round": 1
+  },
+  {
+   "title": "Malus' Law for Polarised Light",
+   "key": "kit/5080277158524208.webp",
+   "pass": false,
+   "why": "Example uses 60 degrees and 100 W/m2, diagram uses 30 degrees and different numbers.",
+   "round": 1
+  },
+  {
+   "title": "Crossed Polaroids: Zero Transmission",
+   "key": "kit/9a5f5c0a0a754e05.webp",
+   "pass": true,
+   "why": "Accurately shows crossed polaroids at 0 and 90 degrees resulting in zero light transmission.",
+   "round": 1
+  },
+  {
+   "title": "Parallel Polaroids: Maximum Transmission",
+   "key": "kit/18bbad8385a76079.webp",
+   "pass": true,
+   "why": "Accurately illustrates parallel polaroids with correct intensities and angles following Malus' Law.",
+   "round": 1
+  },
+  {
+   "title": "Restoring Light between Crossed Polaroids",
+   "key": "kit/1bbaf3d1a82775d5.webp",
+   "pass": false,
+   "why": "Diagram only shows two polaroids instead of the required three crossed polaroids.",
+   "round": 1
+  },
+  {
+   "title": "Three Polaroids Intensity Formula: I = (I₀/4)sin²(2θ)",
+   "key": "kit/912c105be79d557e.webp",
+   "pass": false,
+   "why": "Diagram only shows two polaroids instead of three as required by the card.",
+   "round": 1
+  },
+  {
+   "title": "Glare Reduction using Polaroids",
+   "key": "kit/0679990181f04665.webp",
+   "pass": false,
+   "why": "The text box cuts off mid-sentence ('reduce glare by').",
+   "round": 1
+  },
+  {
+   "title": "Transverse Waves: The String and Slit Analogy",
+   "key": "kit/b2fcd197557448b4.webp",
+   "pass": false,
+   "why": "The card describes a specific physical string-and-slit setup, which should be illustrated, not a generic flowchart.",
+   "round": 1
+  },
+  {
+   "title": "EM Field Orientation in Transverse Waves",
+   "key": "kit/ca0a73796424b4fb.webp",
+   "pass": true,
+   "why": "Accurately depicts a y-polarised electromagnetic wave propagating along the x-axis with correct labels.",
+   "round": 1
+  },
+  {
+   "title": "Malus' Law Application: Single Polaroid Rotation",
+   "key": "kit/aef0dfbbe11266c5.webp",
+   "pass": false,
+   "why": "Diagram shows two polaroids ($P_1$ and $P_2$), but the card is about a single polaroid.",
+   "round": 1
+  }
+ ],
+ "first_pass": {
+  "cards": 64,
+  "template_planned": 57,
+  "first_pass_ok": 24,
+  "rate": 0.421,
+  "photo_planned": 3,
+  "concept_planned": 4
+ },
+ "photos": [
+  [
+   "Central Maximum: The Brightest Fringe",
+   "Single_Slit_Diffraction.png"
+  ],
+  [
+   "Foucault's Crucial Experiment (1850)",
+   "Michelson's_illustration_of_the_Foucault_experiment_-_annota"
+  ]
+ ],
+ "figure_unresolved": [],
+ "concept_figures": 38,
+ "import": {
+  "checked": 64,
+  "imported": 64,
+  "added": 64,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy12-wo-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "Huygens' Wave Theory of Light (1678)",
+   "gist": "Light propagates as a wave through a medium; it correctly predicts light slows down in denser media upon refraction.",
+   "core": "Christiaan Huygens proposed that light is a wave phenomenon. Unlike the corpuscular model, the wave theory explained refraction by showing that if a wave bends toward the normal, its speed must be lower in the second medium. This matched the geometric requirement that a wavefront must tilt when one side slows down before the other. The theory initially struggled because it was believed waves required a mechanical medium (the 'luminiferous ether') to travel through vacuum, which light clearly does. Maxwell later resolved this by identifying light as an electromagnetic wave. Huygens' principle remains the fundamental tool for understanding wave propagation and diffraction today.",
+   "example": "If a wave travels in air at 3 × 10⁸ m/s and enters water (n=1.33), Huygens' construction shows its speed drops. Using n = v₁/v₂, v₂ = 3 × 10⁸ / 1.33 ≈ 2.26 × 10⁸ m/s. Check: 2.26 × 10⁸ < 3 × 10⁸ m/s, so speed decreases.",
+   "shortcut": "Wave theory: bends toward normal = speed decreases. This is the physically correct observation.",
+   "insight": "Like a line of marchers entering mud at an angle; the ones who hit the mud first slow down, causing the whole line to pivot.",
+   "trap": "Assuming Huygens knew light was electromagnetic; he modelled it as a mechanical wave propagating through an elastic ether.",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "kit/7993706166b4e6a1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Huygens' Wave Theory of Light",
+      "Check: 2.26 × 10⁸ < 3 × 10⁸ m/s"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "Foucault's Crucial Experiment (1850)",
+   "gist": "Direct measurement of light speed in water confirmed the wave model and discarded the corpuscular model.",
+   "core": "For nearly two centuries, the speed of light in media was a theoretical battleground. In 1850, Leon Foucault experimentally measured the speed of light in water. He discovered that the speed of light in water is significantly less than its speed in air (v(water) < vair). This result was a fatal blow to Newton's corpuscular model, which had predicted the exact opposite. Foucault's finding supported the wave model proposed by Huygens and later developed by Young and Fresnel. This shift marked the end of the particle theory's dominance until the advent of quantum mechanics, where the dual nature of light was finally understood.",
+   "example": "Foucault measured light speed in water. If c = 3.00 × 10⁸ m/s and the refractive index of water is 1.33, then v = 3.00 × 10⁸ / 1.33 = 2.26 × 10⁸ m/s. This is clearly less than 3 × 10⁸ m/s. Check: 2.26 < 3.00, confirming wave theory.",
+   "shortcut": "Foucault's rule: Speed in denser medium is always lower, proving light is a wave.",
+   "insight": "This was the 'experimentum crucis'—a definitive test that allowed scientists to choose between two competing, incompatible theories.",
+   "trap": "Thinking Young's experiment proved speed; Young proved interference (wave nature), but Foucault proved the speed prediction.",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "wave-optics/b06042c3f4587b70.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "Tristanevanslee",
+    "licence": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Michelson%27s_illustration_of_the_Foucault_experiment_-_annotated.svg",
+    "family": "photo"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "The Wavefront: Surface of Constant Phase",
+   "gist": "A wavefront is the locus of all points in a medium that are vibrating in the same phase at a given instant.",
+   "core": "When a wave travels, different points in space reach their maximum displacement at different times. A wavefront is defined as a surface where every point has the same phase of oscillation at any moment. For example, in a ripple tank, the crests of the waves form wavefronts. The phase difference between any two points on the same wavefront is zero. The speed at which this surface moves outward from the source is defined as the phase speed of the wave. Wavefronts are always perpendicular to the direction of energy propagation. In three dimensions, a point source creates spherical wavefronts, which evolve over time.",
+   "formula": "\\phi = \\text{constant}",
+   "example": "A source emits a wave with frequency 500 Hz. The distance between two consecutive wavefronts with the same phase (e.g., crests) is one wavelength λ. If v = 340 m/s, λ = 340/500 = 0.68 m. Any point 0.68 m apart along a ray has a 2π phase diff. Check: Unit is meters.",
+   "shortcut": "All points on a wavefront are in the same state of vibration (same phase).",
+   "insight": "Imagine a line of people doing 'the wave' in a stadium; the line of people standing up at the exact same moment forms the wavefront.",
+   "trap": "Thinking wavefronts only exist at crests; any surface of constant phase (even at zero displacement) is a wavefront.",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "kit/81928fa4323b31cd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "wavefront",
+     "shape": "spherical",
+     "phase": 0,
+     "caption": "Spherical wavefronts from a point source"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "The Ray: Path of Energy Flow",
+   "gist": "A ray is a directed line perpendicular to the wavefront, indicating the path along which wave energy propagates.",
+   "core": "In wave optics, a ray is a geometric abstraction defined as the path of energy propagation. It is always oriented perpendicular to the wavefront at every point. While geometrical optics treats rays as fundamental, wave optics shows that rays are simply the normals to the wavefronts. In the limit where the wavelength tends to zero (λ → 0), the effects of diffraction disappear, and light appears to travel in perfectly straight lines, which is the basis of ray optics. For an isotropic medium, the direction of the ray and the direction of the wave normal coincide. Energy flows along these rays from the source to the receiver.",
+   "example": "For a plane wavefront moving in the +x direction, the wavefront is in the y-z plane. The rays are lines parallel to the x-axis. If the wavefront is x = 5 cm at t = 0, and v = 2 cm/s, at t = 2s, the wavefront is at x = 9 cm. Check: Ray direction is (9-5)/2 = +x.",
+   "shortcut": "Ray is always 90° to the wavefront. If you know one, you can find the other.",
+   "insight": "If the wavefront is the front edge of a marching band, the rays are the paths each individual musician follows.",
+   "trap": "Assuming rays and wavefronts are not perpendicular in anisotropic media; in NCERT, we assume isotropic media where they are perpendicular.",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "kit/a011a03450e369fc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "wavefront",
+     "shape": "plane",
+     "phase": 0,
+     "caption": "Rays drawn as normals to plane wavefronts"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "Spherical Wavefronts from Point Sources",
+   "gist": "A point source in an isotropic medium emits waves that form expanding concentric spheres as wavefronts.",
+   "core": "If a disturbance starts at a single point and spreads out with the same speed in all directions (isotropic propagation), the locus of points reaching the same phase will be a sphere. These are called spherical wavefronts. The intensity of light in a spherical wave decreases as the inverse square of the distance (I ∝ 1/r²) because the energy is spread over an area that grows as 4πr². Similarly, the amplitude of the wave decreases as 1/r. Near the source, the curvature of the wavefront is high. As the wave travels further away, the radius of the sphere increases, and its curvature decreases.",
+   "formula": "A \\propto \\frac{1}{r}, I \\propto \\frac{1}{r^2}",
+   "example": "At 1 m from a point source, the amplitude is A₀. At a distance of 4 m, the new amplitude A = A₀/4. The intensity, which was I₀, becomes I = I₀/(4²) = I₀/16. Check: 1/4² = 1/16, consistent with inverse square law.",
+   "shortcut": "Spherical waves: Intensity drops as 1/d². Double the distance, quarter the intensity.",
+   "insight": "Dropping a stone in a still pond creates circular ripples; in 3D air, a firecracker creates spherical sound wavefronts.",
+   "trap": "Forgetting that intensity falls off with distance for spherical waves, unlike plane waves where intensity remains constant.",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "kit/2b5e94680fa98178.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "wavefront",
+     "shape": "spherical",
+     "phase": 0,
+     "caption": "Expanding spherical wavefronts in 3D space"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "Plane Wavefronts: The Distant Limit",
+   "gist": "At a very large distance from any source, a small portion of a spherical wavefront appears as a flat plane.",
+   "core": "When a spherical or cylindrical wavefront travels a great distance from its source, its radius of curvature becomes extremely large. Over a small area, the surface of the sphere becomes indistinguishable from a flat plane. These are called plane wavefronts. In a plane wave, the rays are all parallel to each other, and the intensity and amplitude remain constant as the wave propagates (neglecting medium absorption). This is a standard approximation used for light coming from the sun or distant stars. In the laboratory, plane waves are often produced by placing a point source at the principal focus of a converging lens.",
+   "example": "Light from a star 10 light-years away reaches Earth. Even though the original wavefront is a sphere with a 10 ly radius, a telescope with a 1m aperture sees the wavefront as perfectly flat. Curvature = 1/R ≈ 0. Check: 1/large number ≈ 0.",
+   "shortcut": "Plane waves = parallel rays = constant intensity. Used for distant sources like the Sun.",
+   "insight": "The Earth is a sphere, but to a person walking on a street, the ground looks perfectly flat because the radius is so large.",
+   "trap": "Thinking plane waves exist naturally near a source; they are always an approximation or created using optical elements.",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "kit/584322e2a9c25e65.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "wavefront",
+     "shape": "plane",
+     "phase": 0,
+     "caption": "Distant spherical wave approximated as plane waves"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "New Wavefront: The Envelope Construction",
+   "gist": "The new position of a wavefront at time t is the surface that is common tangent to all secondary wavelets.",
+   "core": "To find the wavefront at a later time t, we draw spheres of radius vt around every point on the initial wavefront (where v is the wave speed). The envelope, or the common tangent surface that touches all these secondary spheres in the forward direction, defines the new wavefront. For a point source, this results in concentric spheres; for a distant source, it results in parallel planes. This construction explains why the wavefront preserves its shape in a uniform medium. While the geometry also suggests a 'backwave' tangent, physical wave theory proves that the amplitude in the reverse direction is zero. This method allows us to track wave energy, which always travels perpendicular to the wavefront.",
+   "example": "A plane wavefront moves in air (v = 3 × 10⁸ m/s). To find the wavefront after t = 1 ns, draw spheres of radius r = (3 × 10⁸) × (1 × 10⁻⁹) = 0.3 m. The new plane is located 30 cm ahead of the old one. Check: Distance = 0.3 m, which is 30 cm.",
+   "shortcut": "The distance between the old and new wavefront along the normal is always vΔt.",
+   "insight": "Imagine a line of skaters holding a long pole; the pole is the wavefront, and each skater is a source of movement maintaining the line's shape.",
+   "trap": "Drawing the new wavefront as a simple copy without considering the medium's speed if it changes.",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "kit/c0fb1cc213670d63.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "New Wavefront",
+      "method allows us to track wave energy",
+      "Check: Distance = 0.3 m, which is 30 cm"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "Wavefront Speed and Geometry",
+   "gist": "Wavefronts are surfaces of constant phase. The wave speed is the rate at which these surfaces move outward from the source.",
+   "core": "A wavefront is defined as the locus of all points that vibrate in the same phase. For a point source, the wavefronts are spheres because light travels equal distances in all directions in the same time. At very large distances, a small segment of this sphere appears flat, forming a plane wave. The rays of light are defined as lines perpendicular to the wavefront, representing the path of energy flow. The speed of the wave v is the speed of these surfaces. In geometrical optics, we assume the wavelength λ is zero, allowing light to be treated as rays. In wave optics, the finite size of λ is critical for understanding phenomena like diffraction.",
+   "formula": "v = \\frac{\\Delta x}{\\Delta t}",
+   "example": "Light from the Sun (d = 1.5 × 10¹¹ m) reaches Earth. Though the wavefronts are spherical at the Sun, by the time they travel 150 million km, the portion reaching a 1 m lens has a curvature so small it is treated as a plane wave. Check: Curvature ≈ 1/R, very small.",
+   "shortcut": "Rays are always perpendicular to wavefronts. Point source = Spherical; Distant source = Plane.",
+   "insight": "Ripples in a pond are circular wavefronts. The speed of the ripple is the speed at which the 'peak' of the circle expands.",
+   "trap": "Confusing the ray (direction of travel) with the wavefront (the surface itself).",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "kit/cc23cb70e1b75a07.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "wavefront",
+     "shape": "spherical",
+     "travel": "right",
+     "caption": "Spherical wavefronts expanding from a point source"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "Ray in Wave Optics: Energy Flow Path",
+   "gist": "A ray is defined as the path of energy propagation, perpendicular to the wavefront, in the limit where wavelength vanishes.",
+   "core": "In the wave model, light is an advancing wavefront—a surface of constant phase. A ray is simply a mathematical line that tracks how energy moves. Crucially, rays are always normal to the wavefront at every point. In an isotropic medium, energy travels straight out from a point source, making the rays radial and the wavefronts spherical. As the wavelength λ approaches zero, the spreading or 'blurring' caused by wave nature vanishes, leaving a sharp line or ray. This definition bridges the gap between Huygens' wavelets and Newton's corpuscular paths. The ray direction represents the velocity vector of the wave at that point.",
+   "example": "A point source emits 600 nm light. At a distance of 1 m, the wavefront is a sphere of radius 1 m. The rays are straight radial lines from the source. At the point (1,0,0), the local wavefront is the plane x=1, so the ray along the x-axis is normal to it. Check: the ray direction (1,0,0) is parallel to the normal of the plane x=1.",
+   "shortcut": "Always draw rays perpendicular to wavefronts. If wavefronts are planes, rays are parallel. If wavefronts are spheres, rays diverge.",
+   "insight": "Like an arrow's flight path compared to its shadow, the ray is the trajectory of energy while the wavefront is the 'pulse' of the field itself.",
+   "trap": "Drawing rays at an angle other than 90° to a wavefront in a standard isotropic medium.",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "kit/02c81b6a9636bade.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "wavefront",
+     "shape": "spherical",
+     "cycles": 3,
+     "caption": "Rays are perpendicular to the spherical wavefronts"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s01",
+   "title": "Huygens Principle: Wavefront Construction",
+   "gist": "Every point on a wavefront acts as a source of secondary spherical wavelets; their forward envelope forms the new wavefront.",
+   "core": "Huygens principle is a geometric method to track wave propagation. A wavefront is a surface where all points vibrate in the same phase. Each point on a primary wavefront behaves like a source of secondary disturbances called wavelets, which spread out at the wave speed v. After time Δt, these wavelets reach a radius of vΔt. The new wavefront is the common tangent or 'envelope' touching these wavelets in the forward direction. While backwaves are geometrically possible, they are physically absent because wavelet amplitude is zero in the backward direction. This model holds for any wave shape, including spherical and plane waves.",
+   "formula": "R = v \\cdot \\Delta t",
+   "example": "A point source in water (v = 1500 m/s) creates a spherical wavefront. If the wavefront has a radius of 0.5 m at t = 0, find its radius after 2 ms. Distance traveled ΔR = vΔt = 1500 × 0.002 = 3 m. New radius = 0.5 + 3 = 3.5 m. Check: radius increases linearly with time in a homogeneous medium.",
+   "shortcut": "To find the new wavefront, draw circles of radius vΔt from the current wavefront and join their outermost edges.",
+   "insight": "Think of a crowd doing 'the wave' in a stadium; each person's movement triggers the next, creating a collective moving boundary of phase.",
+   "trap": "Assuming the back-envelope (the tangent behind the source) represents a real wave; only the forward envelope is physically valid.",
+   "ncert": "NCERT Physics XII, 10.2 Huygens Principle",
+   "figure": {
+    "key": "kit/dd0cffe02a7cfe39.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "wavefront",
+     "shape": "spherical",
+     "travel": "right",
+     "phase": 0,
+     "cycles": 2,
+     "caption": "Forward envelope of secondary wavelets forming new wavefront"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Huygens Construction for Refraction",
+   "gist": "Refraction occurs as secondary wavelets from an incident wavefront enter a second medium with a different speed v₂, forming a new tangent plane.",
+   "core": "According to Huygens principle, every point on a wavefront AB acts as a source of secondary wavelets. Consider a plane wave incident on an interface. Let v₁ be the speed in medium 1 and v₂ in medium 2. If the wave takes time τ to travel distance BC in medium 1 (where BC = v₁τ), then a secondary wavelet from point A will travel a distance AE = v₂τ in medium 2 during the same interval. The new wavefront CE is the tangent plane drawn from point C to the sphere of radius v₂τ centered at A. This geometrical construction shows how the direction of propagation changes at the boundary. It assumes the medium is isotropic and homogeneous.",
+   "formula": "AE = v_2 \\tau",
+   "example": "Light enters glass (v₂ = 2 × 10⁸ m/s) from air (v₁ = 3 × 10⁸ m/s). If the wavefront takes τ = 2 ns to reach the interface, BC = 3 × 10⁸ × 2 × 10⁻⁹ = 0.6 m. The wavelet radius in glass is AE = 2 × 10⁸ × 2 × 10⁻⁹ = 0.4 m. Check: AE/BC = v₂/v₁ = 2/3.",
+   "shortcut": "Draw the refracted wavefront by ensuring the time taken for different parts of the wave to reach the new wavefront is identical.",
+   "insight": "The 'bending' is a direct consequence of the wave slowing down or speeding up; the part of the wavefront that enters first 'waits' or 'rushes' ahead.",
+   "trap": "Mistaking the wavefront for a ray; the wavefront is perpendicular to the direction of energy flow (the ray).",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/2f02fe7a0e9226b1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Huygens Construction for Refraction",
+      "AE = v₂ τ",
+      "Check: AE/BC = v₂/v₁ = 2/3"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Derivation of Snell's Law using Wave Theory",
+   "gist": "Snell's Law is derived by comparing the distances traveled by a wavefront in two media over the same time interval, yielding sin i / sin r = v₁/v₂.",
+   "core": "Consider triangles ABC and AEC formed by the incident wavefront AB and refracted wavefront CE on interface AC. In ΔABC, sin i = BC/AC = v₁τ/AC. In ΔAEC, sin r = AE/AC = v₂τ/AC. Dividing these two expressions cancels the common hypotenuse AC and time τ, leaving sin i / sin r = v₁/v₂. This ratio is constant for a given pair of media and represents the relative refractive index n₂₁. This derivation successfully replaces the old corpuscular model. It holds strictly for plane waves incident on a sharp, smooth boundary.",
+   "formula": "\\frac{\\sin i}{\\sin r} = \\frac{v_1}{v_2}",
+   "example": "A plane wave hits a liquid surface at i = 45°. If the speed in air is 3 × 10⁸ m/s and in liquid is 2.12 × 10⁸ m/s, then sin r = sin(45°) × (2.12/3) = 0.707 × 0.707 = 0.5, so r = 30°. Check: v₁/v₂ ≈ 1.414 and sin 45/sin 30 = 1.414.",
+   "shortcut": "Remember: Sin is proportional to speed. Faster medium = larger angle from the normal.",
+   "insight": "The geometry of the triangles BC/AC and AE/AC proves that the change in direction is locked to the change in velocity.",
+   "trap": "Using the ratio of angles (i/r) instead of the ratio of their sines (sin i/sin r).",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/b2d6e1a6af314acf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Derivation of Snell's Law using",
+      "(sin i)/(sin r) = v₁/v₂",
+      "smooth boundary"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Refraction: Moving from Rarer to Denser Medium",
+   "gist": "When light enters a medium where it travels slower (v₂ < v₁), the wave theory predicts the ray must bend toward the normal (r < i).",
+   "core": "In the wave model, a 'denser' medium is defined by a slower speed of light. If v₂ < v₁, the ratio sin i / sin r = v₁/v₂ becomes greater than 1. This mathematically forces sin i > sin r, meaning the angle of refraction r is smaller than the angle of incidence i. Consequently, the ray bends toward the normal. This was a crucial historical test: Newton's particle theory predicted light would speed up in water, but Foucault's experiment proved light slows down, validating Huygens' wave theory. This logic applies to all electromagnetic waves.",
+   "formula": "v_2 < v_1 \\implies r < i",
+   "example": "Light travels at 3 × 10⁸ m/s in vacuum and 2 × 10⁸ m/s in glass. For i = 40°, sin r = sin 40° × (2/3) ≈ 0.428, so r ≈ 25.3°. Since 25.3° < 40°, the ray bends toward the normal. Check: r < i confirms a denser medium.",
+   "shortcut": "V-Lambda-Theta rule: When entering a denser medium, Velocity, Wavelength, and Angle all decrease.",
+   "insight": "Think of a row of soldiers marching from pavement into mud at an angle; the ones who hit the mud first slow down, causing the whole line to pivot.",
+   "trap": "Assuming 'denser' refers to mass density; it refers to optical density (refractive index).",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/b7f0428e5bb7cbbb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Moving from Rarer to Denser Medium",
+      "v₂ < v₁ ⇒ r < i",
+      "Check: r < i confirms a denser medium"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Refractive Index and Snell's Law in Terms of n",
+   "gist": "Refractive index n = c/v. Snell's law is expressed as n₁ sin i = n₂ sin r, representing the conservation of the product n sin θ across a boundary.",
+   "core": "The absolute refractive index n of a medium is the ratio of the speed of light in vacuum c to its speed in that medium v. Since v is always less than or equal to c, n ≥ 1. Substituting v₁ = c/n₁ and v₂ = c/n₂ into the wave theory derivation (sin i / sin r = v₁/v₂) yields sin i / sin r = n₂/n₁. Cross-multiplying gives the standard form n₁ sin i = n₂ sin r. This law is valid for any two transparent, isotropic media. Note that n depends on the frequency of light, a phenomenon called dispersion.",
+   "example": "Light goes from water (n₁ = 1.33) to glass (n₂ = 1.5). If i = 30°, then 1.33 × sin 30° = 1.5 × sin r, so sin r = 0.665/1.5 ≈ 0.443 and r ≈ 26.3°. Check: r < i since glass is optically denser than water.",
+   "shortcut": "The product 'n sin θ' is an invariant at the point of incidence on the interface.",
+   "insight": "Refractive index is a measure of how much a medium 'impedes' the speed of light compared to a vacuum.",
+   "trap": "Swapping the indices: writing n₁ sin r = n₂ sin i. Always pair n with the angle in its own medium.",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/6e4a454a7fd79a6f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Refractive Index and Snell's Law",
+      "a phenomenon called dispersion",
+      "Check: r < i"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Wavelength Change During Refraction",
+   "gist": "When a wave enters a denser medium, its speed and wavelength decrease in the same proportion, while its frequency remains unchanged.",
+   "core": "Refraction changes the spatial extent of a wave but not its temporal oscillation rate. The frequency ν is determined by the source and remains constant as the wave crosses the boundary. Since v = νλ, any change in speed v must result in a proportional change in wavelength λ. In a denser medium where v decreases, λ must also decrease to keep ν constant. If λ₀ is the wavelength in vacuum, then λ = λ₀/n. This reduction in wavelength explains why the refracted wavefronts appear 'squeezed' in the slower medium.",
+   "formula": "\\lambda = \\frac{\\lambda_0}{n}",
+   "example": "Green light with λ₀ = 540 nm in vacuum enters water (n = 1.33). The frequency is ν = c/λ₀ = (3×10⁸)/(540×10⁻⁹) ≈ 5.56 × 10¹⁴ Hz. In water, λ = 540/1.33 ≈ 406 nm. The frequency in water remains 5.56 × 10¹⁴ Hz. Check: v = νλ = (5.56×10¹⁴)(406×10⁻⁹) ≈ 2.25×10⁸ m/s = c/1.33.",
+   "shortcut": "The color of light depends on frequency, not wavelength, so it does not change on entering glass.",
+   "insight": "Frequency is like the 'heartbeat' of the wave; it is a property of the source, whereas wavelength is the 'step size' which depends on the terrain.",
+   "trap": "Thinking that frequency changes during refraction. Only v and λ change.",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/dfe5e272d453912c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Wavelength Change During Refraction",
+      "λ = λ₀/n"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Ratio of Wavelengths in Refraction",
+   "gist": "The ratio of wavelengths in two media equals the ratio of speeds and is inversely proportional to the ratio of refractive indices: λ₁/λ₂ = v₁/v₂ = n₂/n₁.",
+   "core": "From Huygens principle, if a crest travels distance BC = λ₁ in time τ in medium 1, the corresponding crest in medium 2 travels AE = λ₂ in the same time. Since distance = speed × time, we have λ₁ = v₁τ and λ₂ = v₂τ. Taking the ratio gives λ₁/λ₂ = v₁/v₂. Using the definition of refractive index (v = c/n), this further simplifies to λ₁/λ₂ = n₂/n₁. This relation is essential for calculating the interference fringe width when a Young's Double Slit apparatus is submerged in a liquid. It holds for all harmonic waves.",
+   "formula": "\\frac{\\lambda_1}{\\lambda_2} = \\frac{n_2}{n_1}",
+   "example": "Light with λ₁ = 600 nm in a medium of n₁ = 1.2 enters a medium of n₂ = 1.6. λ₂ = λ₁ × (n₁/n₂) = 600 × (1.2/1.6) = 450 nm. Check: n₁λ₁ = n₂λ₂ = 720.",
+   "shortcut": "n λ = constant. If the refractive index increases by 1.5x, the wavelength decreases by 1.5x.",
+   "insight": "The product nλ is equal to the vacuum wavelength λ₀, which is an intrinsic property of the light beam's energy.",
+   "trap": "Directly proportional relation: writing λ₁/λ₂ = n₁/n₂. Wavelength is inversely proportional to n.",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/56fd1183d4ef2be5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Ratio of Wavelengths in Refraction",
+      "λ₁/λ₂ = n₂/n₁",
+      "holds for all harmonic waves",
+      "Check: n₁λ₁ = n₂λ₂ = 720"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Refraction at a Rarer Medium (v₂ > v₁)",
+   "gist": "When light enters a medium with higher speed (v₂ > v₁), the secondary wavelets expand faster, causing the wavefront to bend away from the normal.",
+   "core": "If the second medium is optically rarer, the speed of light v₂ is greater than v₁. In the Huygens construction, the radius of the secondary wavelet AE = v₂τ will be larger than the distance BC = v₁τ. From Snell's Law, sin i / sin r = v₁/v₂ < 1, which implies sin r > sin i. Thus, the angle of refraction r is greater than the angle of incidence i, and the ray bends away from the normal. This leads to the possibility of a 'critical' limit where the refracted wave can no longer exist in the second medium.",
+   "formula": "v_2 > v_1 \\implies r > i",
+   "example": "Light travels from glass (v₁ = 2×10⁸ m/s) to air (v₂ = 3×10⁸ m/s), i = 30°. sin r = (v₂/v₁) sin i = 0.75, so r ≈ 48.6° > i, bending away from the normal.\nCheck: Since light speeds up in air, the angle must increase, and sin(48.6) is approximately 0.75, confirming the calculation.",
+   "shortcut": "Speed increases → Angle increases. The wave 'spreads out' more in the faster medium.",
+   "insight": "Imagine a car driving from a muddy field onto a fast highway at an angle; the front wheel that hits the highway first speeds up, pulling the car away from the normal.",
+   "trap": "Using v₂/v₁ as the refractive index. Always check if n = c/v is > 1 for the medium.",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/1be04b4a8f636f01.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Refraction at a Rarer Medium",
+      "v₂ > v₁ ⇒ r > i",
+      "Check: the angle must increase"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Critical Angle (ic) and Total Internal Reflection",
+   "gist": "The critical angle is the incident angle for which r = 90°. For i > ic, no refracted wave exists, leading to Total Internal Reflection (TIR).",
+   "core": "As the incident angle i increases in a denser medium (n₁ > n₂), the refracted angle r increases even faster. At a specific angle ic, the refracted ray grazes the surface (r = 90°). Using Snell's law: n₁ sin ic = n₂ sin 90°, which gives sin ic = n₂/n₁. For any i > ic, the value of sin r would exceed 1, which is mathematically impossible for a real refracted wave. In this regime, the entire energy is reflected back into the denser medium. This phenomenon, TIR, is the basis of optical fiber communication and the brilliance of diamonds.",
+   "formula": "\\sin i_c = \\frac{n_2}{n_1}",
+   "example": "For a water-air interface, n₁ = 1.33 and n₂ = 1.0. sin ic = 1/1.33 ≈ 0.75. ic = sin⁻^i(0.75) ≈ 48.6°. If light hits at 50°, it undergoes TIR. Check: 50° > 48.6°, so reflection occurs.",
+   "shortcut": "For air as medium 2, sin ic = 1/n. Larger n means a smaller critical angle.",
+   "insight": "TIR is the 'limiting case' of refraction where the faster medium can no longer accommodate the wave's phase velocity along the boundary.",
+   "trap": "Looking for a critical angle when light goes from rarer to denser medium (e.g., air to glass). Critical angle and TIR exist only for denser → rarer.",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/b3bf13560be0ee14.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Critical Angle and Total Internal",
+      "sin ic = n₂/n₁",
+      "Check: 50° > 48.6°, so reflection occurs"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Wavefront Refraction by a Convex Lens",
+   "gist": "A plane wavefront passing through a convex lens becomes a converging spherical wavefront focused at F.",
+   "core": "When a plane wave is incident on a thin convex lens, different parts of the wavefront travel through varying thicknesses of glass. Light travels slower in glass than in air. The central part of the wavefront traverses the thickest section of the lens, suffering the maximum delay. The edges of the wavefront pass through thinner sections and are delayed less. According to Huygens' principle, this differential delay causes the emerging wavefront to have a central depression, transforming the flat plane into a spherical shape that converges toward the focal point F. This demonstrates that the time taken from a point on the object to its image is identical along all ray paths. This holds for paraxial rays in thin lenses.",
+   "formula": "t = \\frac{\\sum n_i d_i}{c} = \\text{constant}",
+   "example": "A plane wave (n=1) meets a 2 cm thick convex lens center (n=1.5). Extra delay at center = (1.5−1)(0.02)/(3×10⁸) ≈ 33.3 ps; edges have ~0 delay, so the emerging wavefront is curved.\nCheck: (0.5 * 0.02) / (3e8) equals 0.01 / 3e8, which is 1/3e10 or approximately 33.3 picoseconds.",
+   "shortcut": "The thickest part of an optical element always 'lags' the wavefront the most. More glass = more delay = wavefront bends toward that side.",
+   "insight": "A lens is a 'time-compensator'. It delays the shorter straight-line path (the center) so that it matches the travel time of the longer slanted paths (the edges).",
+   "trap": "Thinking the wavefront emerges plane but tilted. It emerges curved because the delay varies continuously from the center to the edge.",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/50a287ec51c6082a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Wavefront Refraction by a Convex",
+      "t = (Σ nᵢ dᵢ)/c = constant",
+      "holds for paraxial rays in thin lenses"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s02",
+   "title": "Wave Energy and Speed: v = c/n and E ∝ A²",
+   "gist": "Refraction changes a wave's speed and wavelength but not its frequency; energy depends on amplitude, not the medium's refractive index.",
+   "core": "When a plane wave enters a denser medium, Huygens' principle shows the wavefront slows down (v₂ < v₁), causing it to bend toward the normal. This reduction in speed is a kinematic consequence of the medium's properties, defined by n = c/v. Crucially, the frequency ν remains constant because it is determined by the source. Since the energy of a classical wave is proportional to the square of its amplitude (E ∝ A²) and frequency, a change in speed does not imply energy loss. Energy is only lost if the medium is absorbing or if part of the wave reflects at the interface. In a perfectly transparent medium, the energy flux is conserved across the boundary.",
+   "formula": "v = \\frac{c}{n}, \\quad E \\propto A^2",
+   "example": "Light (c = 3 × 10⁸ m/s) enters glass (n = 1.5). Its speed becomes v = c/n = (3 × 10⁸)/1.5 = 2 × 10⁸ m/s. If the initial wavelength is 600 nm, the new wavelength is λ' = λ/n = 600/1.5 = 400 nm. The frequency ν = c/λ = 5 × 10¹⁴ Hz remains unchanged. Check: v = νλ' = (5 × 10¹⁴)(400 × 10⁻⁹) = 2 × 10⁸ m/s.",
+   "shortcut": "Frequency is the 'identity' of the wave; it never changes during reflection or refraction. Speed and wavelength scale by 1/n.",
+   "insight": "Think of soldiers marching: when they hit mud, they slow down and get closer together (wavelength decreases), but the number of soldiers passing a point per minute (frequency) stays the same.",
+   "trap": "Confusing photon energy (E = hν) with classical wave intensity. Both depend on frequency, but v changes only λ, not ν.",
+   "ncert": "NCERT Physics XII, 10.3 Refraction and Reflection of Plane Waves Using Huygens Principle",
+   "figure": {
+    "key": "kit/d2b59f32c21d94fc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Wave Energy and Speed",
+      "v = c/n, E ∝ A²",
+      "In a perfectly transparent medium"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "The Superposition Principle",
+   "gist": "The total displacement at any point is the vector sum of individual displacements from each wave source.",
+   "core": "In wave optics, the superposition principle is the bedrock of interference. It states that when multiple wave disturbances overlap at a specific location in a medium, the net displacement of the particles at that point is simply the vector sum of the displacements each wave would have produced alone. This principle holds for both transverse and longitudinal waves, provided the medium responds linearly to the disturbances. For light waves, we usually consider the electric field vectors. This additive property allows us to solve complex wave interactions by breaking them down into simpler components. The principle holds strictly for small amplitudes where the medium is not permanently deformed or saturated. It fails in non-linear optical media at extremely high intensities.",
+   "formula": "\\vec{y} = \\vec{y}_1 + \\vec{y}_2 + ... + \\vec{y}_n",
+   "example": "Two waves arrive at a point. Source 1 produces a displacement y₁ = 3 μm upward and Source 2 produces y₂ = 4 μm downward. Net displacement y = 3 + (-4) = -1 μm (1 μm downward). If they were in the same direction, y = 3 + 4 = 7 μm. Check: Displacements add as vectors.",
+   "shortcut": "For scalar waves in 1D, just add the values with their signs. If peaks meet peaks, they add; peaks meeting troughs subtract.",
+   "insight": "Like two ripples on a pond passing through each other, waves do not bounce off or alter one another; they simply add their effects while overlapping.",
+   "trap": "Adding intensities directly instead of displacements. Intensities do not obey the superposition principle; amplitudes do.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/8257610f64bf8bc3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "superposition",
+     "cycles": 3,
+     "ratio": 1.0,
+     "phase": 180,
+     "travel": "right",
+     "caption": "Superposition of two waves out of phase"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Coherent Sources: Fixed Phase Relation",
+   "gist": "Sources are coherent if they maintain a constant phase difference over time, a prerequisite for stable interference.",
+   "core": "Two light sources are called coherent if the waves they emit have a constant phase difference that does not fluctuate with time. In nature, independent light sources are rarely coherent because atoms emit light in random, short-lived bursts. Coherence ensures that the interference pattern—the spatial distribution of bright and dark spots—remains stationary. If the phase difference changed randomly, the maxima and minima would shift so fast that our eyes would only see a uniform average intensity. Traditionally, coherence is achieved by splitting light from a single original source into two paths. Perfect coherence is an idealization; real sources have a finite coherence time and length.",
+   "formula": "\\Delta \\phi = \\text{constant}",
+   "example": "Two needles vibrate in a water trough. S₁ starts at t=0 and S₂ starts at t=0.1s. Both have f=50 Hz. Phase lag of S₂ is φ = 2πfΔt = 2π(50)(0.1) = 10π rad. Since both have the same frequency, this 10π lag remains constant. Check: Constant phase means coherent.",
+   "shortcut": "Only sources derived from the same parent source are reliably coherent in classic lab experiments.",
+   "insight": "Imagine two dancers. If they move in perfect sync or with a fixed delay, they are coherent. If one dances randomly relative to the other, they are incoherent.",
+   "trap": "Thinking 'coherent' means 'in phase'. They can be 180 degrees out of phase and still be coherent, provided that 180 remains 180.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/1461ffeaa889fc5d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Coherent Sources",
+      "Δ φ = constant",
+      "Perfect coherence is an idealization",
+      "Check: Constant phase means coherent"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Constructive Interference: Maximum Intensity",
+   "gist": "Occurs when waves arrive in phase, leading to a resultant amplitude that is the sum of individual amplitudes.",
+   "core": "Constructive interference happens at points where the path difference between two coherent waves is an integer multiple of the wavelength. When the crest of one wave meets the crest of another, they reinforce each other. Mathematically, if the phase difference is 0, 2π, or 2nπ, the waves are in phase. For two sources of amplitude 'a', the resultant amplitude becomes 2a. Since intensity is proportional to the square of the amplitude (I ∝ A²), the combined intensity is 4 times the intensity of a single source (4I₀), not 2I₀. This happens at all points on the perpendicular bisector of the two sources and at specific hyperboloids in 3D space. It applies only when sources are coherent.",
+   "formula": "S_2P - S_1P = n\\lambda",
+   "example": "Two coherent sources with I₀ = 5 W/m² produce light of λ = 600 nm. At point Q, the path difference is 1200 nm. Since 1200/600 = 2 (an integer), it is constructive interference. Resultant I = 4 × 5 = 20 W/m². Check: I = 4I₀ for n=2.",
+   "shortcut": "Path difference = 0, λ, 2λ... gives Bright Fringe. Intensity is four times the individual source intensity.",
+   "insight": "Energy is not created; it is redistributed. The extra energy at bright spots is 'stolen' from the dark spots of destructive interference.",
+   "trap": "Assuming intensity is just I₁ + I₂. For constructive interference of equal sources, it is (√I₁ + √I₂)² = 4I.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/048028c18e3c3781.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "sine",
+     "cycles": 2,
+     "phase": 0,
+     "travel": "right",
+     "caption": "Constructive interference: Crest meets crest"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Destructive Interference: Zero Intensity",
+   "gist": "Occurs when waves arrive half a cycle out of phase, causing their amplitudes to cancel out.",
+   "core": "Destructive interference occurs when the path difference between two coherent sources is an odd multiple of half-wavelengths, such as λ/2, 3λ/2, etc. This corresponds to a phase difference of π, 3π, or (2n+1)π radians. At these points, the crest of one wave meets the trough of the other. For two identical sources with amplitude 'a', the resulting amplitude is a - a = 0, leading to zero intensity. In the case of incoherent sources, destructive interference still happens momentarily, but the pattern shifts so rapidly that we only see the average intensity I₁ + I₂. Perfect cancellation only occurs if the amplitudes of the two interfering waves are exactly equal.",
+   "formula": "S_2P - S_1P = (n + \\frac{1}{2})\\lambda",
+   "example": "Two coherent sources emit λ = 500 nm. At point R, S₁R = 1000 nm and S₂R = 1250 nm. Path difference Δx = 250 nm. Since 250 nm = 0.5λ, destructive interference occurs. Resultant intensity I = 0. Check: Δx = λ/2 satisfies the condition.",
+   "shortcut": "Path difference = λ/2, 1.5λ, 2.5λ... gives Dark Fringe. Total cancellation happens if amplitudes are equal.",
+   "insight": "This is the principle behind noise-canceling headphones: they create a 'anti-noise' wave that is 180 degrees out of phase with the ambient noise.",
+   "trap": "Confusing path difference (Δx = λ/2) with phase difference (Δφ = π). Use Δφ = (2π/λ)Δx; for destructive interference Δφ is π, not λ/2.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/b23f78a8983a3e06.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Destructive Interference",
+      "S2P - S1P = (n + 1/2)λ",
+      "Check: Δx = λ/2 satisfies the condition"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Destructive Path Difference: S₁P ~ S₂P = (n + ½)λ",
+   "gist": "Destructive interference occurs when the path difference is an odd multiple of half-wavelengths, resulting in zero intensity for coherent sources.",
+   "core": "Interference happens when two coherent waves overlap. At a point P, the resultant displacement is the vector sum of individual displacements. For destructive interference, the waves must arrive exactly out of phase (180° or π rad). This happens if one wave travels an extra distance equal to half a wavelength, or 1.5λ, 2.5λ, etc. Mathematically, the path difference S₁P ~ S₂P equals (n + ½)λ where n is an integer. For two sources of equal amplitude 'a', the resultant amplitude is 2a cos(φ/2). Since φ = π, 3π, 5π... the amplitude becomes zero. This principle assumes the sources are coherent, meaning their phase difference is constant over time. If sources are incoherent, intensities simply add up to 2I₀.",
+   "formula": "S_1P \\sim S_2P = (n + \\frac{1}{2})\\lambda",
+   "example": "Two coherent sources S₁ and S₂ emit light of λ = 600 nm. At point R, S₁R = 12.0 μm and S₂R = 13.5 μm. The path difference is 13.5 - 12.0 = 1.5 μm. Converting to λ: 1.5 μm / 0.6 μm = 2.5. Since 2.5λ = (2 + ½)λ, n = 2. The waves cancel out. Check: Resultant Intensity I = 0 W/m².",
+   "shortcut": "Path difference = (Odd Number) × λ/2 gives a dark fringe or minimum. For n=0, path diff is 0.5λ; for n=1, it is 1.5λ.",
+   "insight": "Think of it as the 'crest' of one wave meeting the 'trough' of another. They perfectly cancel each other's effect on the medium's displacement.",
+   "trap": "Confusing n for the fringe order. In (n + ½)λ, n=0 corresponds to the 1st minimum, and n=1 to the 2nd minimum.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/a2f2b5c82f3f35ba.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Destructive Path Difference",
+      "S1P ~ S2P = (n + 1/2)λ",
+      "intensities simply add up to 2I₀",
+      "Check: Resultant Intensity I = 0 W/m²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Minimum Intensity in Coherent Interference",
+   "gist": "For two coherent sources of intensity I₀, the resultant intensity at destructive points is zero due to amplitude cancellation.",
+   "core": "Interference is based on the principle of superposition, where the net displacement is the vector sum of individual displacements. For two coherent sources S₁ and S₂ with equal amplitude 'a', the displacements at a point P are y₁ = a cos(ωt) and y₂ = a cos(ωt + φ). At points where waves arrive with a phase difference of π, 3π, or any odd multiple of π, the displacements are exactly opposite. This results in a zero net amplitude. Since intensity I is proportional to the square of the resultant amplitude, the intensity drops to exactly zero. This condition is known as destructive interference. It requires the path difference to be an odd half-integral multiple of the wavelength.",
+   "formula": "I_{min} = (\\sqrt{I_1} - \\sqrt{I_2})^2 = 0",
+   "example": "Two coherent sources each have intensity I₀ = 10 W/m². At a point where the path difference is λ/2, the phase difference is π radians. The resultant amplitude A = a - a = 0. Thus, I = 4I₀ cos²(π/2) = 4(10)(0) = 0 W/m². \nCheck: Intensity is zero at all odd-pi phase differences.",
+   "shortcut": "For equal sources, Imax = 4I₀ and Imin = 0. The fringe visibility is perfect (contrast is maximum).",
+   "insight": "Zero intensity doesn't mean light has vanished; the energy from dark regions is redirected to bright regions to maintain conservation.",
+   "trap": "Thinking intensity is 2I₀ - 2I₀ = 0. Intensities don't subtract; amplitudes do, and then we square the result.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/8505cc94e7ea44c1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Minimum Intensity in Coherent",
+      "Imin = (√(I₁) - √(I₂))² = 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "General Intensity Formula for Coherent Waves",
+   "gist": "The resultant intensity of two interfering waves depends on the phase difference φ between them, containing an interference term.",
+   "core": "When two coherent light waves of intensities I₁ and I₂ overlap, the resultant intensity is not simply their sum. Due to the superposition of amplitudes, an additional 'interference term' 2√(I₁I₂) cos φ appears. This φ represents the constant phase difference between the waves at that specific point. If the sources have equal intensity I₀, the formula simplifies to 4I₀ cos²(φ/2). This variation in intensity with position creates the interference fringes seen in experiments. The coherence ensures that φ remains constant over time, making the pattern stable. This formula assumes the waves are polarized in the same direction.",
+   "formula": "I = I_1 + I_2 + 2\\sqrt{I_1 I_2} \\cos \\phi",
+   "example": "Two sources with intensities I₁ = 9 units and I₂ = 4 units interfere with a phase difference of π/3 (60°). Resultant I = 9 + 4 + 2√(9×4) cos(60°) = 13 + 2(6)(0.5) = 13 + 6 = 19 units. \nCheck: Max would be (3+2)²=25, Min would be (3-2)²=1. 19 is within range.",
+   "shortcut": "If I₁ = I₂, then I = 4I₀ cos²(φ/2). At φ = 0, I = 4I₀; at φ = π, I = 0.",
+   "insight": "The term 2√(I₁I₂) cos φ represents the 'interaction' between the waves. It fluctuates between positive and negative values across the screen.",
+   "trap": "Directly adding intensities I₁ + I₂ for coherent sources, forgetting the 2√(I₁I₂) cos φ term.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/8fd6278f04835c52.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "φ",
+      "min": 0,
+      "max": 6.28
+     },
+     "y": {
+      "label": "I",
+      "min": 0,
+      "max": 25
+     },
+     "curves": [
+      {
+       "fn": "9+4+12*cos(x)",
+       "label": "I for I₁=9, I₂=4"
+      }
+     ],
+     "caption": "Resultant intensity vs phase for unequal sources"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Relation Between Phase Difference and Path Difference",
+   "gist": "Phase difference φ is the angular equivalent of the spatial path difference Δx, related by the factor 2π/λ.",
+   "core": "A wave cycles through a phase of 2π radians over a distance equal to one wavelength λ. When two waves from coherent sources travel different distances S₁P and S₂P to reach a point P, they develop a path difference Δx = |S₁P - S₂P|. The corresponding phase difference φ is calculated by the ratio (Δx / λ) multiplied by 2π. This φ determines whether the interference is constructive, destructive, or intermediate. For constructive interference, Δx must be nλ (where n = 0, 1, 2...), leading to φ = 2nπ. For destructive interference, Δx must be (n + ½)λ, leading to φ = (2n + 1)π.",
+   "formula": "\\phi = \\frac{2\\pi}{\\lambda} \\Delta x",
+   "example": "Light of wavelength λ = 500 nm reaches a point from two sources with a path difference Δx = 750 nm. \nφ = (2π / 500 nm) × 750 nm = 3π radians. \nSince 3π is an odd multiple of π, it results in destructive interference. \nCheck: Δx/λ = 1.5, which is (n + 0.5) with n=1.",
+   "shortcut": "Path difference of λ corresponds to 2π phase. Half λ is π. Quarter λ is π/2.",
+   "insight": "Think of it as two runners: the path difference is the extra distance one ran; the phase is how many 'laps' (cycles) behind they are.",
+   "trap": "Using the formula with λ in cm and Δx in nm without converting units to be consistent.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/716f53097f6a31fc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Relation Between Phase Difference",
+      "φ = 2π/λ Δ x",
+      "For destructive interference",
+      "Check: Δx/λ = 1.5"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Incoherent Sources and Lack of Interference",
+   "gist": "Incoherent sources have randomly changing phase differences, causing the interference term to average to zero over time.",
+   "core": "Coherence requires a fixed phase relationship. Most common light sources, like two independent light bulbs, are incoherent because the atoms emitting light act independently. They undergo frequent, random changes in phase (about every 10⁻⁸ seconds). Consequently, the phase difference φ at any point P on a screen changes randomly and extremely rapidly. The interference term 2√(I₁I₂) cos φ(t) fluctuates between positive and negative values so fast that any detector (like the human eye) only sees the time-averaged value. Since the average of cos φ over a cycle is zero, the interference term vanishes.",
+   "example": "Two independent 60W bulbs illuminate a point. At any instant, I = I₁ + I₂ + term. But the term changes 100 million times a second. The average value of cos φ is 0. Thus, if each bulb gives 5 units, the total is 5 + 5 = 10 units. \nCheck: Incoherent addition is strictly linear for intensity.",
+   "shortcut": "Independent sources are always incoherent. Just add their intensities: I = I₁ + I₂.",
+   "insight": "It is like a crowd shouting: individual waves are there, but they don't sync up to create a structured pattern of silence and noise.",
+   "trap": "Trying to find 'fringes' using two separate LED torches. You need a single source split into two to get coherence.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/0b956bdc2f52a93f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Incoherent Sources and Lack",
+      "the interference term vanishes"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Average Intensity of Incoherent Addition",
+   "gist": "For incoherent sources, the total intensity is simply the sum of individual intensities because the interference term averages to zero.",
+   "core": "In the case of incoherent addition, the observed intensity I is the time average of the instantaneous intensity. The instantaneous formula is I = I₁ + I₂ + 2√(I₁I₂) cos φ. As φ varies randomly over [0, 2π], the integral of cos φ over a full period is zero. Therefore, the cross-term disappears entirely from the observable result. This is why two separate candles do not produce dark and bright spots on a wall; the intensities simply add up to a uniform, higher brightness. The resultant intensity I = I₁ + I₂ is constant at all points, unlike the 4I₀ peaks and 0 troughs of coherent waves.",
+   "formula": "I_{avg} = I_1 + I_2",
+   "example": "Two incoherent sources S₁ and S₂ have intensities 10 W/m² and 15 W/m². The resultant intensity at any point on the screen is I = 10 + 15 = 25 W/m². If they were coherent, the max would be (√10+√15)² ≈ 49.5 and min ≈ 0.5. \nCheck: 25 is exactly the average of 49.5 and 0.5.",
+   "shortcut": "No phase stability = No interference term. I = I₁ + I₂.",
+   "insight": "Energy is still conserved. In coherent light, energy moves around spatially. In incoherent light, it's just 'smeared' uniformly.",
+   "trap": "Thinking that I = 2I₀ only for incoherent sources. It is actually the spatial average for coherent sources too.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/0da11f756ce23c94.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "position",
+      "min": 0,
+      "max": 10
+     },
+     "y": {
+      "label": "Intensity",
+      "min": 0,
+      "max": 20
+     },
+     "curves": [
+      {
+       "fn": "15",
+       "label": "I_total = I₁ + I₂"
+      }
+     ],
+     "caption": "Uniform intensity from incoherent sources"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "The Perpendicular Bisector: Locus of Maxima",
+   "gist": "On the perpendicular bisector of two in-phase coherent sources, the path difference is zero, ensuring constructive interference.",
+   "core": "Consider two coherent sources S₁ and S₂ vibrating in phase. For any point P located on the perpendicular bisector of the line segment S₁S₂, the distances S₁P and S₂P are mathematically equal. Consequently, the path difference Δx = S₁P - S₂P = 0. Since the path difference is zero, the phase difference φ = (2π/λ)(0) = 0. This satisfies the condition for constructive interference (Δx = nλ with n=0). At this location, the amplitudes add up to 2a, and the intensity reaches its maximum value of 4I₀. This point or line is often called the 'Central Maximum' or 'Zeroth Order Fringe'.",
+   "formula": "\\Delta x = S_1P - S_2P = 0 \\implies I = 4I_0",
+   "example": "Two needles oscillate in a ripple tank 4 cm apart. At a point 10 cm away on the central bisector, S₁P = 10 cm and S₂P = 10 cm. Δx = 0. If λ = 1 cm, then Δx = 0λ. The waves arrive in phase, creating a line of maximum agitation. \nCheck: Any point equidistant from sources is a maximum.",
+   "shortcut": "Middle point between two in-phase sources is ALWAYS a maximum.",
+   "insight": "The perpendicular bisector is the 'fair' zone where neither wave has a head start, so they always stay in sync.",
+   "trap": "Assuming the center is always bright. If the sources themselves are out of phase by π, the center becomes a minimum.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/885b488accb342e4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Perpendicular Bisector",
+      "Δ x = S1P - S2P = 0 ⇒ I = 4I₀"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Conservation of Energy in Interference",
+   "gist": "Interference does not create or destroy light energy; it simply redistributes it from dark regions to bright regions.",
+   "core": "A common misconception is that energy is 'lost' at destructive interference points where I = 0. However, the Law of Conservation of Energy remains valid. In a coherent interference pattern, the intensity varies between 0 and 4I₀. The average value of the cos²(φ/2) function over one cycle is ½. Thus, the average intensity across the entire pattern is Iavg = (1/2π) ∫ 4I₀ cos²(φ/2) dφ = 2I₀. This is exactly the sum of the intensities of the two individual sources (I₀ + I₀ = 2I₀). The energy that disappears from the 'dark' fringes is exactly accounted for by the 'extra' energy in the 'bright' fringes.",
+   "formula": "I_{avg} = \\frac{I_{max} + I_{min}}{2} = 2I_0",
+   "example": "Two coherent 1 W/m² sources interfere. Total power emitted is 2 units. In the pattern, bright spots are 4 W/m² and dark spots are 0 W/m². The average (4+0)/2 = 2 W/m². \nCheck: Total energy per unit area integrated over the screen remains constant.",
+   "shortcut": "Coherent average = Incoherent total = I₁ + I₂.",
+   "insight": "Think of interference as 'piling up' sand. You dig a hole (dark fringe) to create a mound (bright fringe). The total sand is the same.",
+   "trap": "Believing the 'missing' energy at a dark fringe is converted into heat. It is actually just sent elsewhere.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/3fb76d0628444acf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "graph",
+     "x": {
+      "label": "x",
+      "min": 0,
+      "max": 6.28
+     },
+     "y": {
+      "label": "I",
+      "min": 0,
+      "max": 4
+     },
+     "curves": [
+      {
+       "fn": "4*(cos(x/2))**2",
+       "label": "Coherent"
+      },
+      {
+       "fn": "2",
+       "label": "Average (2I₀)"
+      }
+     ],
+     "caption": "Energy redistribution in interference"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s03",
+   "title": "Interference Loci: Hyperboloids of Constant Phase",
+   "gist": "In 3D space, the set of points with a constant path difference from two sources forms a family of hyperboloids.",
+   "core": "The condition for a specific fringe (like the first maximum) is that the path difference |S₁P - S₂P| must be a constant value (e.g., 1λ). In geometry, the locus of points where the difference in distances from two fixed points (foci) is constant is a hyperbola. In three-dimensional space, rotating these hyperbolas around the axis connecting the sources S₁ and S₂ generates surfaces called hyperboloids of revolution. When these 3D surfaces intersect a distant screen, they appear as fringes. If the screen is very far and perpendicular to the bisector, these fringes look like nearly straight lines near the center.",
+   "formula": "|S_1P - S_2P| = n\\lambda",
+   "example": "Two sources are at (-1,0,0) and (1,0,0). For the first maximum with λ=0.5, we need |S₁P - S₂P| = 0.5. This defines the surface x²/(0.25)² - (y²+z²)/b² = 1. This is a 3D hyperboloid sheet. \nCheck: The definition of a hyperbola is distance difference = constant.",
+   "shortcut": "Fringe shapes are actually hyperbolic, but we approximate them as straight lines in the center of the screen.",
+   "insight": "Imagine the sources as the centers of two sets of expanding ripples; the stationary 'V' shapes where they cross are these hyperbolas.",
+   "trap": "Calling fringes 'circular' in standard YDSE. They are only circular if the screen is perpendicular to the line joining the sources.",
+   "ncert": "NCERT Physics XII, 10.4 Coherent and Incoherent Addition of Waves",
+   "figure": {
+    "key": "kit/b97994379a91b428.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Interference Loci",
+      "|S1P - S2P| = nλ"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s04",
+   "title": "Young's Pinholes: S₁ and S₂ as Coherent Sources",
+   "gist": "Two pinholes illuminated by a single primary source S become coherent emitters with a locked phase relationship.",
+   "core": "Ordinary light sources like sodium lamps undergo random phase jumps roughly every 10⁻¹⁰ seconds. If two separate lamps are used for S₁ and S₂, their phases drift independently, making them incoherent and preventing stable interference. Thomas Young solved this by using one primary pinhole S to illuminate two secondary pinholes S₁ and S₂. Because waves at S₁ and S₂ originate from the same wavefront at S, any abrupt phase change at the source occurs simultaneously at both pinholes. This ensures a constant phase difference, creating the coherent sources necessary for a stationary fringe pattern. Coherence is a prerequisite for observing wave interference.",
+   "example": "Two independent LED bulbs illuminate two slits. No fringes appear; the screen shows a sum of intensities (I₁ + I₂). If one bulb illuminates a single slit S, which then illuminates slits S₁ and S₂, a sharp interference pattern forms. Check: Intensity adds for incoherent; amplitude adds for coherent.",
+   "shortcut": "To get coherence, derive two secondary sources from a single primary source using wavefront division.",
+   "insight": "Think of two dancers: they are coherent only if they follow the same rhythmic beat from a single drummer, even if one starts half a beat late.",
+   "trap": "Thinking any two monochromatic sources (like two identical lasers) are always coherent; they must have a fixed phase relation.",
+   "ncert": "NCERT Physics XII, 10.5 Interference of Light Waves and Young’s Experiment",
+   "figure": {
+    "key": "kit/01f0bc91daa1571e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Young's Pinholes",
+      "Check: Intensity adds for incoherent"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s04",
+   "title": "Path Difference (YDSE): Δ = d sin θ ≈ dx/D",
+   "gist": "The difference in distance traveled by waves from S₁ and S₂ to a point P on the screen determines the phase at P.",
+   "core": "In the Young's Double Slit Experiment, light travels from S₁ and S₂ to a point P on the screen. Let 'd' be the slit separation and 'D' be the distance to the screen. For a point P at a distance 'x' from the central axis, the path difference Δ = S₂P - S₁P. For D >> d, the rays are nearly parallel, making Δ = d sin θ. Using the small-angle approximation where sin θ ≈ tan θ = x/D, we find Δ ≈ dx/D. This path difference determines whether the interference is constructive or destructive based on the wavelength λ. This approximation is valid only when x << D and d << D.",
+   "formula": "\\Delta = d \\sin \\theta \\approx \\frac{xd}{D}",
+   "example": "Slit separation d = 0.2 mm, screen distance D = 2 m. At a point x = 5 mm from the center, Δ = (0.2 × 10⁻³ m) × (5 × 10⁻³ m) / 2 m = 5 × 10⁻⁷ m = 500 nm. Check: Unit is meters (length).",
+   "shortcut": "Path difference Δ = (Separation × Position) / Distance. It is the extra distance the 'bottom' wave travels.",
+   "insight": "The geometry converts a tiny slit separation into a measurable distance on a far-away screen, acting like a geometric magnifier.",
+   "trap": "Using n=1 for the first dark fringe. In the (n+1/2) form, n=0 gives the first dark fringe, not n=1.",
+   "ncert": "NCERT Physics XII, 10.5 Interference of Light Waves and Young’s Experiment",
+   "figure": {
+    "key": "kit/fd40536475bd2b6a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "ydse",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "ydse",
+     "d_mm": 0.2,
+     "D_m": 2.0,
+     "lambda_nm": 500,
+     "caption": "Path difference Δ resulting from slit separation d"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s04",
+   "title": "Bright Fringe Position: xₙ = nλD/d",
+   "gist": "Constructive interference occurs at positions where the path difference is an integer multiple of the wavelength.",
+   "core": "Bright fringes, or maxima, occur when the waves from S₁ and S₂ arrive in phase. This happens when the path difference Δ is an integral multiple of the wavelength, Δ = nλ, where n = 0, ±1, ±2, ... . Substituting the geometric relation Δ = xd/D, we get xd/D = nλ. Solving for x gives the position of the n-th bright fringe: xₙ = nλD/d. The value n = 0 corresponds to the central bright fringe, which is always bright because the path difference is zero. These fringes represent the points where the crest of one wave meets the crest of another. The formula assumes monochromatic light of wavelength λ.",
+   "formula": "x_n = n \\frac{\\lambda D}{d}",
+   "example": "Given λ = 600 nm, D = 1 m, d = 1 mm. The 2nd bright fringe (n=2) is at x₂ = 2 × (600 × 10⁻⁹) × 1 / (1 × 10⁻³) = 1.2 × 10⁻³ m = 1.2 mm. Check: x is proportional to wavelength and distance.",
+   "shortcut": "xₙ is directly proportional to D and λ, but inversely proportional to d. Central fringe is always n=0.",
+   "insight": "Bright fringes are 'energy islands' where waves cooperate perfectly to maximize the total electric field.",
+   "trap": "Thinking n=1 gives the first dark fringe; in (n+1/2)λD/d form the first dark fringe is n=0, while the central bright fringe is n=0 in nλD/d form.",
+   "ncert": "NCERT Physics XII, 10.5 Interference of Light Waves and Young’s Experiment",
+   "figure": {
+    "key": "kit/8ae9a20eb186401d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "ydse",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "ydse",
+     "d_mm": 1.0,
+     "D_m": 1.0,
+     "lambda_nm": 600,
+     "caption": "Positions of maxima for n = 0, 1, 2"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s04",
+   "title": "Dark Fringe Position: xₙ = (n + ½)λD/d",
+   "gist": "Destructive interference occurs where the path difference is an odd multiple of half-wavelengths.",
+   "core": "Dark fringes, or minima, are locations where waves arrive exactly out of phase (phase difference of π, 3π, etc.). This occurs when the path difference Δ is an odd multiple of half-wavelengths: Δ = (n + ½)λ, where n = 0, ±1, ±2, ... . Using the YDSE geometry Δ = xd/D, we find xd/D = (n + ½)λ. Thus, the position of the dark fringes is xₙ = (n + ½)λD/d. For n=0, we find the first dark fringe at ½λD/d. At these points, the crest of the wave from one slit meets the trough from the other, resulting in zero intensity if the slit widths are equal. This assumes perfectly coherent, equal-amplitude sources.",
+   "formula": "x_n = (n + \\frac{1}{2}) \\frac{\\lambda D}{d}",
+   "example": "Using λ = 500 nm, D = 2 m, d = 0.5 mm. The first dark fringe (n=0) is at x₀ = (0.5) × (500 × 10⁻⁹) × 2 / (0.5 × 10⁻³) = 10⁻³ m = 1 mm. Check: Dark fringes lie exactly between bright ones.",
+   "shortcut": "Minima occur at 'half-integer' multiples of (λD/d).",
+   "insight": "Darkness is not the absence of light energy, but its redistribution to the bright regions due to wave superposition.",
+   "trap": "Using n=1 for the first dark fringe. In the (n+1/2) form, n=0 gives the first fringe.",
+   "ncert": "NCERT Physics XII, 10.5 Interference of Light Waves and Young’s Experiment",
+   "figure": {
+    "key": "kit/d1c6d98007c313df.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "ydse",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "ydse",
+     "d_mm": 0.5,
+     "D_m": 2.0,
+     "lambda_nm": 500,
+     "caption": "First dark fringe (n=0) at x = 1 mm"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s04",
+   "title": "Fringe Width (β): β = λD/d",
+   "gist": "The separation between any two consecutive bright or dark fringes is constant and depends on λ, D, and d.",
+   "core": "Fringe width β is defined as the distance between two successive maxima (bright fringes) or two successive minima (dark fringes). By subtracting the positions of the n-th and (n+1)-th bright fringes, β = xₙ₊₁ - xₙ = (n+1)λD/d - nλD/d = λD/d. Similarly, the distance between consecutive dark fringes yields the same value. This indicates that the interference pattern consists of a series of parallel, equally spaced bands. Note that if the entire apparatus is submerged in a medium of refractive index μ, the wavelength becomes λ/μ, causing the fringe width to shrink to β/μ. The width β is constant only for small angles near the center.",
+   "formula": "\\beta = \\frac{\\lambda D}{d}",
+   "example": "In a YDSE with λ = 400 nm, D = 1.5 m, and d = 0.3 mm. The fringe width β = (400 × 10⁻⁹ × 1.5) / (0.3 × 10⁻³) = 2 × 10⁻³ m = 2 mm. Check: Unit is meters.",
+   "shortcut": "To increase fringe width, move the screen farther (D↑), use redder light (λ↑), or bring slits closer (d↓).",
+   "insight": "Fringe width is the spatial period of the interference pattern; it's the 'scale' at which the wave nature of light becomes visible.",
+   "trap": "Confusing slit width (w) with slit separation (d) or fringe width (β).",
+   "ncert": "NCERT Physics XII, 10.5 Interference of Light Waves and Young’s Experiment",
+   "figure": {
+    "key": "kit/6b064c5c8cdddbf3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "ydse",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "ydse",
+     "d_mm": 0.3,
+     "D_m": 1.5,
+     "lambda_nm": 400,
+     "caption": "Constant spacing β between fringes"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s04",
+   "title": "Angular Fringe Width: θ_β = λ/d",
+   "gist": "The angle subtended by a fringe width at the slits depends only on the wavelength and slit separation.",
+   "core": "Angular fringe width θ_β is the angle subtended by one fringe width β at the center of the slits. From the geometry of YDSE, tan θ_β = β/D. For small angles, tan θ_β ≈ θ_β (in radians), so θ_β = β/D. Substituting β = λD/d, we get θ_β = λ/d. Unlike the linear fringe width β, the angular width θ_β is independent of the distance D between the slits and the screen. It represents the angular 'spread' of the interference pattern. This quantity is crucial when discussing the resolution and the angular scale of diffraction effects that overlap the interference pattern. It is measured in radians.",
+   "formula": "\\theta_\\beta = \\frac{\\lambda}{d}",
+   "example": "For light of λ = 500 nm and slit separation d = 0.1 mm, the angular width θ_β = (500 × 10⁻⁹) / (0.1 × 10⁻³) = 5 × 10⁻³ radians ≈ 0.286°. Check: Small value, as expected for small angles.",
+   "shortcut": "Angular width remains constant if you move the screen; only linear width β changes.",
+   "insight": "If you move the screen further away, the fringes get bigger (β increases) but they stay at the same angles from the slits.",
+   "trap": "Reporting θ_β = λ/d (a radian value) as degrees without multiplying by 180/π; the answer must be in radians unless converted.",
+   "ncert": "NCERT Physics XII, 10.5 Interference of Light Waves and Young’s Experiment",
+   "figure": {
+    "key": "kit/01632b3879ba9b53.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Angular Fringe Width: θ_β = λ/d",
+      "θ_β = λ/d",
+      "is measured in radians",
+      "Check: Small value"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "Diffraction: Bending of light around edges",
+   "gist": "Diffraction is the bending of waves around obstacles into the geometrical shadow region, a general wave property observed when the obstacle size is small.",
+   "core": "Diffraction occurs when a wavefront encounters an obstacle or aperture, causing light to spread out rather than travel in a perfectly straight line. This phenomenon is a direct consequence of Huygens' principle, where every point on the wavefront acts as a secondary source. While easily heard with sound waves due to their long wavelengths, light diffraction is less obvious in daily life because light wavelengths are extremely small (400-700 nm) compared to common objects. It limits the resolution of optical instruments like telescopes and microscopes. The pattern consists of a bright central region flanked by alternate dark and light bands. It essentially represents the interference of waves from an infinite number of point sources within a single aperture.",
+   "example": "Visible light has a wavelength of about 500 nm. If it passes through a doorway of width 1 m, the ratio λ/a is 5 × 10⁻⁷. Because λ ≪ a, the diffraction is negligible and light appears to travel in straight lines. However, for a 500 Hz sound wave (v = 340 m/s), λ = 0.68 m, which is comparable to the door, so sound diffracts easily. Check: λ/a for light is 0.0000005.",
+   "shortcut": "Diffraction becomes significant and easily observable only when the wavelength λ is comparable to the size of the obstacle 'a'.",
+   "insight": "The iridescent colors seen on a CD or DVD are not due to pigments but are a result of light diffracting from the densely packed microscopic tracks on the disc surface.",
+   "trap": "Thinking diffraction only happens with light; it is a fundamental property of all waves, including water, sound, and matter waves.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/68c644ab8f9b369d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Bending of light around edges",
+      "Check: λ/a for light is 0.0000005"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "Single Slit Diffraction Setup and Analysis",
+   "gist": "A monochromatic parallel beam incident on a slit of width 'a' produces a broad central maximum and weaker secondary maxima on a screen.",
+   "core": "In a standard single-slit experiment, a plane wavefront (parallel rays) illuminates a narrow rectangular slit of width 'a'. According to Huygens' principle, every point across the slit width acts as a secondary source of spherical wavelets, all starting in phase. These wavelets interfere with each other to form a pattern on a distant screen at distance D. At the center of the screen, all wavelets travel equal paths and add constructively. For other points, the path difference between wavelets from different parts of the slit leads to constructive or destructive interference. This setup assumes the screen is far enough that rays reaching a point P are effectively parallel, making an angle θ with the normal.",
+   "formula": "\\text{Path Difference} = a \\sin \\theta",
+   "example": "A slit of width 0.1 mm is illuminated by light of 589 nm. For the first minimum at angle θ, a sin θ = λ. Thus, sin θ = (589 × 10⁻⁹) / (10⁻⁴) = 0.00589. For small angles, θ ≈ 0.00589 radians, which is approximately 0.34 degrees. Check: unitless ratio for sine.",
+   "shortcut": "Treat the slit as a collection of many coherent point sources. The resulting pattern is the 'envelope' that modulates double-slit interference.",
+   "insight": "Unlike Young's experiment where we have two discrete sources, here we have a continuous distribution of sources across the single opening.",
+   "trap": "Confusing the slit width 'a' with the slit separation 'd' used in Young's double-slit experiment formulas.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/501bf3690da0ff73.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "singleslit",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "singleslit",
+     "a_mm": 0.1,
+     "D_m": 2.0,
+     "lambda_nm": 500,
+     "caption": "Geometry of single slit diffraction pattern"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "Central Maximum: The Brightest Fringe",
+   "gist": "The central maximum occurs at θ = 0 where all wavelets from the slit arrive in phase, containing most of the light energy.",
+   "core": "The central maximum is the broad bright region at the center of the diffraction pattern. At θ = 0, the path difference between any two secondary sources within the slit is zero for the central point C on the screen. Consequently, all wavelets arrive in phase and interfere constructively, leading to maximum intensity. The width of this central maximum is defined as the distance between the first minima on either side. As the slit width 'a' is decreased, the central maximum spreads out further (becomes wider). Most of the light energy transmitted through the slit is concentrated in this central peak. The intensity of secondary maxima decreases rapidly as we move away from this center.",
+   "formula": "\\text{Width} \\approx \\frac{2\\lambda D}{a}",
+   "example": "Light of 600 nm passes through a 0.2 mm slit. The screen is 2 m away. The linear width of the central maximum is 2λD/a = (2 × 600 × 10⁻⁹ × 2) / (2 × 10⁻⁴) = 1.2 × 10⁻² m = 12 mm. Check: Width is in meters.",
+   "shortcut": "The central maximum is twice as wide as the secondary maxima. If you narrow the slit, the pattern gets wider.",
+   "insight": "If the slit were infinitely wide, we would just see a sharp image of the slit. Diffraction causes the 'blurring' or spreading as the slit narrows.",
+   "trap": "Assuming the central maximum has the same width as the other fringes; it is actually twice as wide as the secondary ones.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "wave-optics/83b07d65043c86fb.webp",
+    "kind": "free",
+    "source": "Wikimedia Commons",
+    "credit": "NectarLupine",
+    "licence": "CC0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Single_Slit_Diffraction.png",
+    "family": "photo"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "Condition for Diffraction Minima: a sinθ = nλ",
+   "gist": "Minima (zero intensity) occur when the slit can be divided into even parts that pair up to cancel each other out perfectly.",
+   "core": "Destructive interference occurs at angles where a sinθ = nλ for n = ±1, ±2, ... To understand n=1, imagine dividing the slit 'a' into two halves of width a/2. For every point in the top half, there is a corresponding point in the bottom half with a path difference of (a/2)sinθ. If this equals λ/2, they cancel. This happens when a sinθ = λ. For n=2, divide the slit into four parts; each pair cancels when (a/4)sinθ = λ/2, or a sinθ = 2λ. Note that n=0 is not a minimum but the central maximum. The secondary maxima are located roughly halfway between these minima at θ ≈ (n + 1/2)λ/a.",
+   "formula": "a \\sin \\theta = n \\lambda",
+   "example": "A 0.5 mm slit is used with 500 nm light. To find the position of the 2nd minimum on a screen 1 m away: sin θ = 2λ/a = (2 × 500 × 10⁻⁹) / (5 × 10⁻⁴) = 0.002. Linear distance y = D tan θ ≈ D sin θ = 1 × 0.002 = 2 mm. Check: y has units of meters.",
+   "shortcut": "Minima: a sinθ = nλ (integers). Maxima: a sinθ ≈ (n + 0.5)λ (odd half-integers). This is the 'opposite' of the YDSE logic.",
+   "insight": "Energy is not lost at the minima; it is simply redistributed to the maxima, obeying the law of conservation of energy.",
+   "trap": "Using the same formula for maxima in diffraction as you do for interference. In diffraction, nλ gives the MINIMA.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/67b7fe0359e4519e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Condition for Diffraction Minima",
+      "a sin θ = n λ",
+      "Check: y has units of meters"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "Intensity Distribution of Diffracted Light",
+   "gist": "A dominant central maximum with width twice that of others, flanked by rapidly decaying secondary peaks.",
+   "core": "The intensity pattern of single-slit diffraction is characterized by a broad, intense central maximum at θ = 0. The intensity is calculated by integrating the contributions of all secondary Huygens wavelets across the slit width 'a'. Unlike Young's double-slit interference where all bright fringes have equal intensity, here the intensity drops sharply for higher-order maxima. The first secondary maximum has only about 4.5% of the central intensity. This redistribution of energy obeys the law of conservation; light energy 'missing' from the dark regions is concentrated into the bright ones. The width of the central peak is uniquely twice the angular width of the secondary peaks.",
+   "formula": "I = I_0 \\left[ \\frac{\\sin \\beta}{\\beta} \\right]^2",
+   "example": "If the central maximum has intensity I₀, the first secondary maximum intensity is about I₀/22 (roughly 4.5% of I₀), since β ≈ 1.43π gives (sinβ/β)² ≈ 0.047. For a 600 nm laser and 0.12 mm slit, the intensity falls to zero at angles θ = ±λ/a = ±(6×10⁻⁷)/(1.2×10⁻⁴) = ±5×10⁻³ rad. Check: θ is dimensionless (radians).",
+   "shortcut": "Central maximum width is 2λ/a, while all other secondary fringes have an approximate angular width of λ/a.",
+   "insight": "Diffraction spreads the central beam. If the slit is very wide (a >> λ), the spread is tiny, and we see a sharp shadow (geometrical optics limit).",
+   "trap": "Confusing the intensity pattern with interference; remember diffraction intensity is not uniform for all maxima.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/b0eda6466580595e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "singleslit",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "singleslit",
+     "a_mm": 0.12,
+     "D_m": 1.5,
+     "lambda_nm": 600,
+     "caption": "Intensity decay in single-slit diffraction"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "Angular Width of the Central Maximum",
+   "gist": "The angular spread of the main bright fringe, measured between the first minima on either side of the center.",
+   "core": "The central maximum extends from the first minimum on the left to the first minimum on the right. In single-slit diffraction, the condition for the first minimum is a sinθ = λ. For small angles, sinθ ≈ θ, so the first minimum occurs at θ₁ = λ/a. Because the pattern is symmetric about the center (θ = 0), the total angular width is the distance between +λ/a and -λ/a, which equals 2λ/a. This width is inversely proportional to the slit width 'a'. If 'a' decreases, the light spreads out more, demonstrating the wave nature of light. This result assumes the slit is illuminated by parallel rays (Fraunhofer condition).",
+   "formula": "2\\theta = \\frac{2\\lambda}{a}",
+   "example": "Light of λ = 589 nm falls on a slit of width 0.2 mm. The angular position of the first minimum is θ = λ/a = 5.89×10⁻⁷ / 2×10⁻⁴ = 2.945×10⁻⁳ rad. The total angular width of the central max is 2θ = 5.89×10⁻⁳ rad. Check: 2θ ≈ 0.34°.",
+   "shortcut": "Angular width Δθ = 2λ/a. Note that λ and 'a' must be in the same units.",
+   "insight": "Smaller holes lead to larger diffraction patterns. This is why high-resolution telescopes need large diameters to minimize diffraction blur.",
+   "trap": "Using λ/a for the total width instead of the distance from the center; λ/a is only the half-width.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/feb0472dcc3cd030.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Angular Width of the Central Maximum",
+      "2θ = 2λ/a",
+      "Check: 2θ ≈ 0.34°"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "Linear Width of Central Maximum on Screen",
+   "gist": "The physical size of the central bright fringe on a screen placed at a distance D from the slit.",
+   "core": "When the diffracted light is projected onto a screen at a distance D, the angular width translates into a linear width. For small angles, the linear distance y from the center to the first minimum is given by y = D tanθ ≈ Dθ. Since the first minimum occurs at θ = λ/a, the distance y = Dλ/a. The total linear width (W) of the central maximum is the distance between the two first-order minima, which is 2y. Therefore, W = 2Dλ/a. This formula is vital for designing optical systems and understanding the limits of image sharpness. It shows that increasing the screen distance D increases the size of the diffraction pattern proportionally.",
+   "formula": "W = \\frac{2D\\lambda}{a}",
+   "example": "A 500 nm laser shines through a 0.1 mm slit onto a wall 2 m away. The width of the central fringe is W = 2 × 2 × (500×10⁻⁹) / (0.1×10⁻⁳). W = 4 × 5×10⁻⁳ = 0.02 m = 2 cm. Check: W/2 = Dλ/a = 1 cm from the center.",
+   "shortcut": "Linear width W is simply (Angular Width) × D. Remember W = 2Dλ/a.",
+   "insight": "If you move the screen twice as far away, the central bright spot becomes twice as large but significantly dimmer as the energy spreads.",
+   "trap": "Forgetting the factor of 2. The distance Dλ/a is just the distance from the center to the first dark spot.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/f157d3e752742e0f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "singleslit",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "singleslit",
+     "a_mm": 0.1,
+     "D_m": 2.0,
+     "lambda_nm": 500,
+     "caption": "Linear width 2Dλ/a on a distant screen"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "Secondary Maxima in Single-Slit Diffraction",
+   "gist": "Secondary maxima occur roughly at θ ≈ (n + ½)λ/a, where n = ±1, ±2... and are much weaker than the central peak.",
+   "core": "In a single slit of width a, a secondary maximum is formed when light from different parts of the slit interferes constructively. This happens approximately when the path difference between the edges is an odd multiple of λ/2. For n = 1, we imagine the slit divided into three equal parts. Two parts cancel each other out (path difference λ), leaving only one-third of the slit to contribute to the intensity at that point. As n increases, the slit is divided into more parts (5, 7, etc.), and a smaller fraction of the wavefront contributes to the brightness. Consequently, the intensity drops sharply as we move away from the center. This approximation improves as n becomes larger.",
+   "formula": "\\theta \\approx (n + 1/2) \\frac{\\lambda}{a}",
+   "example": "A slit of width a = 0.2 mm is illuminated by light of λ = 600 nm. The first secondary maximum (n=1) occurs at θ = (1.5)(600 × 10⁻⁹) / (0.2 × 10⁻³) = 4.5 × 10⁻³ rad. If a screen is at D = 1 m, the distance y = Dθ = 4.5 mm. Check: y is in meters, θ is dimensionless.",
+   "shortcut": "Intensity of the 1st secondary max is only about 4.7% of the central maximum's intensity.",
+   "insight": "Unlike interference fringes which have equal intensity, diffraction fringes die out because only a fraction of the slit's width 'survives' destructive cancellation.",
+   "trap": "Confusing the (n+½) condition with constructive interference in YDSE. In diffraction, (n+1/2) is for maxima, while nλ is for minima.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/f9037919f79cba90.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "singleslit",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "singleslit",
+     "a_mm": 0.2,
+     "D_m": 1.0,
+     "lambda_nm": 600.0,
+     "caption": "Intensity distribution for a = 0.2 mm and λ = 600 nm"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "The Double-Slit Envelope",
+   "gist": "The YDSE pattern is the interference of two waves, each of which is modulated by a single-slit diffraction envelope.",
+   "core": "In Young's double-slit experiment, we usually assume the slits are point sources. However, real slits have a finite width 'a'. Each slit creates its own diffraction pattern. The intensity on the screen is the product of the interference term and the diffraction term. This means the interference fringes are only visible within the central diffraction maximum of the individual slits. If the slit width 'a' is increased, the diffraction envelope narrows, 'crushing' the interference fringes. If 'a' is very small, the envelope is broad, and many interference fringes of nearly equal intensity are visible. The number of interference fringes inside the central diffraction peak is roughly 2d/a.",
+   "example": "In a double slit, d = 1 mm and a = 0.2 mm. The central diffraction peak half-width is λ/a and interference fringe width is λ/d. Roughly 2d/a = 10 bright fringes fit within the central diffraction maximum.\nCheck: The ratio of slit spacing to width is 1/0.2 = 5; doubling this for both sides gives 10 fringes.",
+   "shortcut": "Fringe visibility is 'killed' at the diffraction minima locations: θ = ±λ/a.",
+   "insight": "The diffraction envelope acts as a 'gatekeeper' that limits the brightness and extent of the interference pattern.",
+   "trap": "Assuming all interference fringes in YDSE have equal intensity, ignoring that the diffraction envelope modulates them.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/fb9c3f1155b74b23.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Double-Slit Envelope",
+      "each of"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s05",
+   "title": "Visibility Condition for Diffraction",
+   "gist": "Diffraction is most noticeable when the wavelength is comparable to the size of the obstacle or aperture.",
+   "core": "Diffraction is a universal property of all waves, but we don't see it for light in daily life because the wavelength of visible light (approx. 400-700 nm) is extremely small compared to common objects like doors or windows. For such large apertures, the bending angle θ ≈ λ/a is nearly zero, making light appear to travel in straight lines (rectilinear propagation). In contrast, sound waves have wavelengths of roughly 10 cm to 10 m, which is comparable to the size of doors. This is why you can hear someone talking around a corner (sound diffraction) but cannot see them (negligible light diffraction).",
+   "formula": "\\theta \\approx \\frac{\\lambda}{a}",
+   "example": "Light of λ = 500 nm hits a doorway of width a = 1 m. The diffraction angle is 500 × 10⁻⁹ / 1 = 5 × 10⁻⁷ rad. Over 10 m, the spread is only 5 μm—unnoticeable. For sound (v=340 m/s, f=340 Hz), λ = 1 m. θ ≈ 1/1 = 1 rad, a massive 57° bend! Check: Angles are in radians.",
+   "shortcut": "Diffraction is significant if λ / a is not much less than 1.",
+   "insight": "Geometrical optics is just the limiting case of wave optics where λ → 0.",
+   "trap": "Assuming diffraction only happens for 'small' objects. It always happens, but it is only 'noticeable' when the object is small.",
+   "ncert": "NCERT Physics XII, 10.6 Diffraction",
+   "figure": {
+    "key": "kit/624dc8ef387d74c4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Visibility Condition for Diffraction",
+      "θ ≈ λ/a",
+      "Check: Angles are in radians"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Transverse Nature of Light Waves",
+   "gist": "Light consists of oscillating electric and magnetic fields perpendicular to the direction of wave propagation.",
+   "core": "Light is an electromagnetic wave where the electric field vector E and magnetic field vector B oscillate in directions mutually perpendicular to each other and to the propagation direction x. This transverse nature is the fundamental reason light can be polarised. In a string wave, if the displacement y is perpendicular to the x-axis, it is a transverse wave. Similarly, in light, the electric field vector's oscillation defines the plane of polarisation. Unlike longitudinal sound waves, which cannot be polarised, light's transverse orientation allows us to filter specific oscillation directions. This property holds for all electromagnetic waves in vacuum or isotropic media.",
+   "example": "A light wave travels along the +z axis. If the electric field E oscillates only along the y-axis, the wave is y-polarised. If E oscillates at 45° to the x-axis, it has equal x and y components. Check: E ⋅ propagation direction = 0.",
+   "shortcut": "Only transverse waves like light show polarisation; longitudinal waves like sound never do.",
+   "insight": "Think of a rope passing through a narrow vertical slit; only vertical vibrations pass through, while horizontal ones are blocked.",
+   "trap": "Assuming light waves are longitudinal like sound. Light is always transverse.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/451d929d96de050f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Transverse Nature of Light Waves",
+      "Check: E ⋅ propagation direction = 0"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Unpolarised Light: Random E-Vector Orientations",
+   "gist": "Natural light consists of electric field vectors oscillating randomly in all possible planes perpendicular to propagation.",
+   "core": "In ordinary light sources like the sun or a bulb, atoms emit light independently. Each atom produces a wave with a specific electric field direction, but the collective beam contains a random mixture of all possible transverse orientations. Over short time intervals, the plane of vibration changes randomly. For an unpolarised wave traveling along the x-direction, the electric field vector E still stays in the y-z plane, but its specific angle within that plane fluctuates rapidly. We represent this as a set of arrows pointing in all directions in the transverse plane or as two perpendicular components with no fixed phase relation.",
+   "example": "A sodium lamp emits light. At a given point, the E-vector orientation changes every 10⁻⁸ seconds. Over a measurement time of 1 second, all directions are equally represented. Check: Average Ey² = Average Ez².",
+   "shortcut": "Unpolarised light is a superposition of two independent, perpendicular linearly polarised waves of equal intensity.",
+   "insight": "It is like a crowd of people shaking ropes in every possible direction at once; there is no single preferred plane.",
+   "trap": "Thinking unpolarised light has a longitudinal component. It is still 100% transverse.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/633c436d61824795.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Unpolarised Light",
+      "Check: Average Ey² = Average Ez²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Linearly Polarised (Plane Polarised) Light",
+   "gist": "Light where the electric field vector is restricted to oscillate in a single, fixed plane containing the propagation path.",
+   "core": "When the electric field vector of a light wave oscillates in only one specific direction perpendicular to the propagation axis, the wave is linearly polarised. Because the entire wave is confined to a single plane (the plane containing the E-vector and the propagation vector), it is also called plane polarised light. In the string analogy, moving your hand strictly up and down creates a y-polarised wave. Any point on the string moves along a straight line. In light, the direction of the electric field vector defines the direction of polarisation. This state remains constant unless the wave enters an optically active or birefringent medium.",
+   "formula": "y(x,t) = a \\sin(kx - \\omega t)",
+   "example": "A laser beam is plane polarised along the vertical axis. The electric field E = Ey j. If the beam hits a horizontal slit, the transmitted amplitude becomes zero. Check: Ez = 0 and Ex = 0.",
+   "shortcut": "Linearly polarised means the E-vector at any point traces a straight line over time.",
+   "insight": "It is the 'cleanest' form of a transverse wave, where all chaos is removed and only one vibration direction remains.",
+   "trap": "Confusing the plane of vibration with the plane of polarisation; they are the same in most contexts.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/fc97061c7e0f9897.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "sine",
+     "cycles": 2,
+     "phase": 0,
+     "shape": "plane",
+     "travel": "right",
+     "caption": "Linearly polarised wave in the x-y plane"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Polaroid: The Optical Filter",
+   "gist": "A thin plastic-like sheet containing aligned long-chain molecules that selectively absorbs one component of light.",
+   "core": "A polaroid is a material consisting of long-chain molecules (like polyvinly alcohol) aligned in a specific direction during manufacture. When light hits the polaroid, the electric field components parallel to the alignment of these molecules are absorbed because they set the electrons in the molecules into motion. The components perpendicular to the molecular chains are transmitted with minimal loss. This selective absorption creates a linearly polarised beam from unpolarised light. The effectiveness of a polaroid depends on the perfection of molecular alignment. They are widely used in sunglasses to reduce glare.",
+   "example": "Unpolarised light of intensity 200 W/m² falls on a polaroid. The molecules are aligned horizontally. Only the vertical component of the E-field passes through. Check: Iout ≈ 100 W/m².",
+   "shortcut": "Molecules act like a 'grill'; they absorb E-fields parallel to their length and pass the perpendicular ones.",
+   "insight": "Polaroids act as a microscopic sieve for light, letting only the correctly oriented 'flat' waves pass through.",
+   "trap": "Thinking the pass-axis is the same as the direction of the molecules. The pass-axis is perpendicular to the chains.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/feb519994fff4d67.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Polaroid: The Optical Filter",
+      "Check: Iout ≈ 100 W/m²"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "The Pass-Axis of a Polariser",
+   "gist": "The unique direction in a polaroid sheet along which the electric field vector is transmitted.",
+   "core": "Every polariser has a characteristic direction called the pass-axis. When unpolarised light is incident, only the electric field component oscillating parallel to this pass-axis emerges on the other side. Mathematically, if the incident electric field is E, and it makes an angle θ with the pass-axis, the transmitted amplitude is E cosθ. For unpolarised light, which contains all θ, the average of cos²θ is 1/2, explaining the intensity drop. The pass-axis orientation is a property of the material's internal structure and does not change when the light intensity changes.",
+   "example": "A polaroid is rotated in front of a light source. If the source is unpolarised, the transmitted intensity remains constant regardless of the pass-axis angle. Check: I = constant for unpolarised incident light.",
+   "shortcut": "The pass-axis is the 'gate' direction; only E-vectors aligned with it can get through.",
+   "insight": "Think of the pass-axis as the orientation of a physical slot that only allows a flat board to pass through if oriented correctly.",
+   "trap": "Believing the pass-axis is a physical hole. It is a molecular property of the transparent sheet.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/344cd36403bafce3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "The Pass-Axis of a Polariser",
+      "The unique direction in a polaroid"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Intensity Change through the First Polaroid",
+   "gist": "When unpolarised light passes through a single polariser, its intensity is reduced by exactly half (I = I₀/2).",
+   "core": "Ordinary light is a random mix of all polarisation angles. When this light of intensity I₀ hits a polaroid, the polaroid only transmits the component of the electric field parallel to its pass-axis. For any individual wave component with amplitude E₀ at angle θ, the transmitted intensity is (E₀ cosθ)². Since unpolarised light has a uniform distribution of θ from 0 to 2π, the average value of cos²θ is exactly 0.5. Therefore, the transmitted intensity is always half the incident intensity, regardless of the orientation of the polariser. This holds for ideal polaroids.",
+   "formula": "I = \\frac{1}{2} I_0",
+   "example": "A 500 W/m² beam from a light bulb passes through a polaroid. The transmitted light is linearly polarised with intensity 500 × 0.5 = 250 W/m². Check: Iout/Iin = 0.5.",
+   "shortcut": "Unpolarised to Polarised: Always divide intensity by 2. This is independent of the polariser's angle.",
+   "insight": "Half of the energy of unpolarised light is carried by the 'parallel' component and half by the 'perpendicular' component.",
+   "trap": "Applying Malus' Law (cos²θ) to the first polariser using a random angle. Use 1/2 instead.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/34c6a6cb4bedf9b6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Intensity Change through the First",
+      "I = 1/2 I₀",
+      "holds for ideal polaroids",
+      "Check: Iout/Iin = 0.5"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Malus' Law for Polarised Light",
+   "gist": "The transmitted intensity of polarised light varies as the square of the cosine of the angle between the light's polarisation and the pass-axis.",
+   "core": "Malus' Law describes what happens when already polarised light of intensity I₀ passes through a second polariser (the analyser). If the angle between the polarisation direction of the incident light and the pass-axis of the analyser is θ, then only the component E₀ cosθ of the electric field is transmitted. Since intensity I is proportional to the square of the amplitude (E²), the transmitted intensity I equals I₀ cos²θ. This law is critical for controlling light intensity in optical instruments. It assumes the polariser is ideal and does not account for reflection losses.",
+   "formula": "I = I_0 \\cos^2 \\theta",
+   "example": "Polarised light of 100 W/m² hits an analyser whose pass-axis is at 60° to the light's polarisation. I = 100 × cos²(60°) = 100 × (0.5)² = 25 W/m². Check: I < I₀ as expected.",
+   "shortcut": "Intensity follows cos²θ. Max intensity at θ = 0°, min (zero) at θ = 90°.",
+   "insight": "Only the 'projection' of the electric field onto the pass-axis survives; the rest is absorbed.",
+   "trap": "Using the angle between the light's polarisation and the wrong reference, instead of the angle between the polarisation direction and the analyser's pass-axis.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/3913131d41420057.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Malus' Law for Polarised Light",
+      "I = I₀ cos² θ",
+      "Check: I < I₀ as expected"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Crossed Polaroids: Zero Transmission",
+   "gist": "Two polaroids with perpendicular pass-axes block all light from passing through the system.",
+   "core": "When two polaroids are placed in series such that their pass-axes are at 90° to each other (θ = 90°), they are said to be 'crossed'. The first polaroid (polariser) linearly polarises the light. When this light reaches the second polaroid (analyser), its electric field vector is completely perpendicular to the second pass-axis. According to Malus' Law, I = I₀ cos²(90°) = 0. Therefore, no light is transmitted. If a third polaroid is inserted between them at an angle, light will again pass through because the middle polaroid changes the polarisation direction. This is a standard test for transverse wave properties.",
+   "formula": "I = I_0 \\cos^2(90^\\circ) = 0",
+   "example": "A system has two crossed polaroids. A third polaroid is placed between them at 45°. If incident intensity is I₀, I(final) = (I₀/2) × cos²(45°) × cos²(45°) = I₀/8. Check: 0.125 I₀ > 0.",
+   "shortcut": "Crossed = 90° = Dark. Parallel = 0° = Max brightness.",
+   "insight": "The first polariser acts as a filter, and the second one finds nothing 'compatible' with its slot to let through.",
+   "trap": "Forgetting that the first polaroid halves the unpolarised intensity, then applying Malus' Law to the full source intensity.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/9a5f5c0a0a754e05.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "polar",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "polar",
+     "theta": 90,
+     "I0": 1,
+     "caption": "Crossed polaroids resulting in zero light transmission"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Parallel Polaroids: Maximum Transmission",
+   "gist": "When the pass-axes of two polaroids are parallel (θ=0°), the intensity of polarised light remains unchanged through the second polaroid.",
+   "core": "In an ideal setup, unpolarised light passing through a first polariser (P₁) becomes linearly polarised with intensity reduced by half. This light then encounters a second polaroid (P₂), called the analyser. If P₂'s pass-axis is perfectly aligned with the polarisation direction of the incoming light (θ=0°), the entire electric field vector component is transmitted. This follows Malus' Law where cos²(0) = 1. Consequently, the output intensity is the same as the intensity that emerged from the first polaroid. This configuration is used to establish a reference for maximum brightness in optical experiments.",
+   "formula": "I = I_0 \\cos^2(0^\\circ) = I_0",
+   "example": "Unpolarised source gives I₀ after P₁. P₂ at 30° transmits I₀cos²30° = (3/4)I₀. At 60° to P₃, final I = (3/4)I₀ × (1/4) = 3I₀/16. Check: 3/16 is non-zero.",
+   "shortcut": "Parallel polaroids (θ=0°) transmit 100% of the polarised light incident upon them; intensity is I₀.",
+   "insight": "Think of a picket fence: if two fences have vertical slats, a vertical wave on a string passes through both without further loss.",
+   "trap": "Forgetting that the first polaroid always cuts the initial unpolarised intensity by half (I₀ = Iinc/2).",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/18bbad8385a76079.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "polar",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "polar",
+     "theta": 0,
+     "I0": 1,
+     "caption": "Parallel Polaroids (θ=0°): Maximum light transmission"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Restoring Light between Crossed Polaroids",
+   "gist": "Inserting and rotating a third polaroid between two crossed (90°) polaroids allows light to pass through the system once more.",
+   "core": "Normally, two polaroids with perpendicular pass-axes (crossed) block all light because the first polarises light vertically and the second, being horizontal, transmits zero vertical component. However, if a third polaroid is placed between them at an angle θ, it resolves the vertical light into a new component. This intermediate light now has a non-zero projection onto the final horizontal polaroid. This effect demonstrates that polarisation is a vector projection process. Rotating the middle polaroid changes the intermediate state, thus modulating the final output. This setup is a classic demonstration of the transverse nature of light.",
+   "formula": "I = I_{transmitted} > 0",
+   "example": "P₁ and P₃ are at 90°. With no middle polaroid, I = 0. Insert P₂ at 30° to P₁. Light from P₁ is I₀. Light from P₂ is I₀ cos²30°. This light is at 60° to P₃. Final I = (I₀ cos²30°) cos²60° = I₀(3/4)(1/4) = 3I₀/16. Check: 3/16 is non-zero.",
+   "shortcut": "If you see light through crossed polarisers, there is an intermediate material or polaroid changing the vibration plane.",
+   "insight": "The middle polaroid 're-directs' the electric field vector so it is no longer perpendicular to the final analyser.",
+   "trap": "Assuming the order doesn't matter; the third polaroid must be in the middle to restore intensity.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/692d0b50db551fbb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Restoring Light between Crossed",
+      "I = Itransmitted > 0",
+      "Check: 3/16 is non-zero"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Three Polaroids Intensity Formula: I = (I₀/4)sin²(2θ)",
+   "gist": "The final intensity for a middle polaroid at angle θ between crossed polaroids is given by I = (I₀/4) sin²(2θ).",
+   "core": "Let I₀ be the intensity after the first polariser P₁. If the middle polariser P₂ is at angle θ, the intensity it transmits is I₁ = I₀ cos²θ. This light is now polarised at angle θ. The third polariser P₃ is crossed with P₁ (at 90°), so the angle between P₂ and P₃ is (90° - θ). The final transmitted intensity is I = I₁ cos²(90° - θ) = I₀ cos²θ sin²θ. Using the trigonometric identity sin(2θ) = 2 sinθ cosθ, we square it to get sin²(2θ) = 4 sin²θ cos²θ. Substituting this yields the standard result I = (I₀/4) sin²(2θ). This relates final brightness to the intermediate angle.",
+   "formula": "I = \\frac{I_0}{4} \\sin^2(2\\theta)",
+   "example": "If I₀ = 80 lx and the middle polaroid is at θ = 15°, then 2θ = 30°. I = (80/4) × sin²(30°) = 20 × (0.5)² = 20 × 0.25 = 5 lx. Check: Intensity is less than I₀/4 because 15° is not the 45° maximum.",
+   "shortcut": "Remember the sin²(2θ) dependence; it shows the intensity is zero at 0°, 90°, 180° etc., and max at 45°.",
+   "insight": "The sin²(2θ) form highlights the symmetry: rotating the middle polaroid by 90° from 45° to 135° results in the same max intensity.",
+   "trap": "Using I = I₀ cos²θ for the whole system instead of applying the law twice for each interface.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/66d765cdb2a4a3c6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Three Polaroids Intensity Formula",
+      "I = I₀/4 sin²(2θ)",
+      "Check: Intensity is less than I₀/4"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Glare Reduction using Polaroids",
+   "gist": "Polarised sunglasses reduce glare by blocking horizontally polarised light reflected from horizontal surfaces like roads or water.",
+   "core": "When unpolarised light from the sun reflects off non-metallic surfaces such as a wet road or a lake, it becomes partially or fully polarised. This reflected light, which we perceive as 'glare', is predominantly polarised in the horizontal plane (parallel to the surface). Polaroid sunglasses are designed with their pass-axis vertical. Therefore, they effectively absorb the horizontally polarised reflected light while allowing the vertical components of useful light to pass through. This significantly enhances visual clarity and comfort by removing the blinding bright spots without darkening the entire scene excessively.",
+   "example": "Light reflected from a lake has intensity 100 units, mostly horizontal. Sunglasses have vertical pass-axes. They block nearly all of these 100 units. If the sky's light is unpolarised at 200 units, they pass 100 units. Total light reaching eye is much clearer. Check: Contrast is improved by removing the glare component.",
+   "shortcut": "Reflected glare is horizontal; sunglasses are vertical polarisers. They 'cross' the glare to block it.",
+   "insight": "It is like trying to push a horizontal stick through the vertical gaps of a fence; the stick is blocked.",
+   "trap": "Thinking polaroids merely dim light like a neutral tint, when they selectively transmit only the component of light oscillating along the pass-axis.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/0679990181f04665.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Glare Reduction using Polaroids",
+      "Polarised sunglasses reduce glare by"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Transverse Waves: The String and Slit Analogy",
+   "gist": "A transverse wave on a string can only pass through a narrow slit if the slit is aligned with the direction of the string's vibration.",
+   "core": "Imagine a long string passing through a vertical slit. If you shake the string up and down (vertical vibration), the wave passes through easily. However, if you shake it side-to-side (horizontal vibration), the slit blocks the motion, and no wave propagates beyond it. This is a mechanical analogy for polarisation. Since light waves are transverse, their electric field vectors oscillate perpendicular to the direction of travel. A polaroid acts like a molecular 'slit' that only allows the component of the electric field parallel to its pass-axis to transmit, proving that light is not a longitudinal wave.",
+   "example": "A string vibrates in the y-direction. It reaches a slit oriented at 90° (along the z-axis). The amplitude after the slit is zero because the y-component cannot pass through the z-gap. Check: No energy is transmitted when vibration is perpendicular to the slit.",
+   "shortcut": "Longitudinal waves (like sound) cannot be polarised. Transverse waves (like light or string waves) can.",
+   "insight": "In a polaroid, the 'slit' is actually perpendicular to the aligned long-chain molecules, which absorb energy along their length.",
+   "trap": "Confusing the pass-axis with the molecule direction; light passes perpendicular to the aligned molecules.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/b2fcd197557448b4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Transverse Waves",
+      "Check: No energy is transmitted"
+     ]
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-063",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "EM Field Orientation in Transverse Waves",
+   "gist": "In an electromagnetic wave traveling along the x-axis, the electric field vector can oscillate in any direction within the y-z plane.",
+   "core": "For a light wave propagating in the +x direction, the laws of electromagnetism require the electric field (E) and magnetic field (B) to be perpendicular to the direction of travel and to each other. If the E-vector is confined to the y-axis, it is called a y-polarised wave. If it is confined to the z-axis, it is z-polarised. In unpolarised light, the E-vector changes its orientation randomly in the y-z plane over extremely short time intervals. Polarisation is the process of restricting these oscillations to a single plane (e.g., the x-y plane).",
+   "formula": "y(x,t) = a \\sin(kx - \\omega t)",
+   "example": "A wave travels in +x. If its electric field oscillates between y = +5 V/m and y = -5 V/m, it is y-polarised. The magnetic field must oscillate in the z-direction. Check: Direction of travel (x) is perpendicular to both E (y) and B (z).",
+   "shortcut": "A wave moving in 'x' has its 'E' and 'B' strictly in the 'y' and 'z' directions.",
+   "insight": "Unpolarised light is like a collection of many independent waves, each with a different, random E-vector orientation.",
+   "trap": "Assuming the electric field can have a component along the direction of propagation (x-axis); this is impossible for light in vacuum.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/ca0a73796424b4fb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "wave",
+     "kind": "sine",
+     "cycles": 2,
+     "travel": "right",
+     "caption": "Electric field E oscillating in the y-direction (y-polarised)"
+    }
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-wo-v3-064",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-wave-optics",
+   "subtopic_id": "jee-phy-12-wave-optics-s06",
+   "title": "Malus' Law Application: Single Polaroid Rotation",
+   "gist": "Rotating a single polaroid in the path of unpolarised light does not change the transmitted intensity, which remains half the incident value.",
+   "core": "Unpolarised light consists of electric field oscillations in all possible directions perpendicular to the beam. When this light enters a single polaroid P₁, the polaroid transmits only the components parallel to its pass-axis. Statistically, for unpolarised light, the average value of cos²θ over all angles from 0 to 2π is 1/2. Thus, the transmitted intensity I is always I(incident)/2. Since the incident light has no preferred direction, rotating the polaroid doesn't change this 'averaging' process. This is a key test: if rotating a polaroid changes the brightness, the incident light was already partially or fully polarised.",
+   "formula": "I = \\frac{1}{2} I_{incident}",
+   "example": "Unpolarised light of intensity 500 W/m² passes through one polaroid, giving 250 W/m². Rotating the polaroid by 30°, 60° or 90° leaves the output at 250 W/m², because unpolarised input has no preferred direction. Check: output is independent of polaroid angle.",
+   "shortcut": "One polaroid on unpolarised light: intensity is always halved, whatever the rotation angle.",
+   "insight": "Unpolarised light is perfectly symmetric; it looks the same from every angle, so the polaroid always 'sees' the same amount of light to pass.",
+   "trap": "Expecting the intensity to follow cos²θ when only one polaroid is used on unpolarised light.",
+   "ncert": "NCERT Physics XII, 10.7 Polarisation",
+   "figure": {
+    "key": "kit/4e64125a6a16b37a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec",
+    "spec": {
+     "family": "flow",
+     "steps": [
+      "Malus' Law Application",
+      "I = 1/2 Iincident",
+      "is a key test"
+     ]
+    }
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy12-wo-v3-001": {
+   "family": "flow",
+   "steps": [
+    "Huygens' Wave Theory of Light",
+    "Check: 2.26 × 10⁸ < 3 × 10⁸ m/s"
+   ]
+  },
+  "wc-phy12-wo-v3-002": {
+   "family": "photo"
+  },
+  "wc-phy12-wo-v3-003": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "spherical",
+   "phase": 0,
+   "caption": "Spherical wavefronts from a point source"
+  },
+  "wc-phy12-wo-v3-004": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "plane",
+   "phase": 0,
+   "caption": "Rays drawn as normals to plane wavefronts"
+  },
+  "wc-phy12-wo-v3-005": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "spherical",
+   "phase": 0,
+   "caption": "Expanding spherical wavefronts in 3D space"
+  },
+  "wc-phy12-wo-v3-006": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "plane",
+   "phase": 0,
+   "caption": "Distant spherical wave approximated as plane waves"
+  },
+  "wc-phy12-wo-v3-007": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "plane",
+   "travel": "right",
+   "cycles": 1
+  },
+  "wc-phy12-wo-v3-008": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "spherical",
+   "travel": "right",
+   "caption": "Spherical wavefronts expanding from a point source"
+  },
+  "wc-phy12-wo-v3-009": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "spherical",
+   "cycles": 3,
+   "caption": "Rays are perpendicular to the spherical wavefronts"
+  },
+  "wc-phy12-wo-v3-010": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "spherical",
+   "travel": "right",
+   "phase": 0,
+   "cycles": 2,
+   "caption": "Forward envelope of secondary wavelets forming new wavefront"
+  },
+  "wc-phy12-wo-v3-011": {
+   "family": "flow",
+   "steps": [
+    "Huygens Construction for Refraction",
+    "AE = v₂ τ",
+    "Check: AE/BC = v₂/v₁ = 2/3"
+   ]
+  },
+  "wc-phy12-wo-v3-012": {
+   "family": "refraction",
+   "kind": "snell",
+   "n1": 1.0,
+   "n2": 1.414,
+   "i": 45
+  },
+  "wc-phy12-wo-v3-013": {
+   "family": "flow",
+   "steps": [
+    "Moving from Rarer to Denser Medium",
+    "v₂ < v₁ ⇒ r < i",
+    "Check: r < i confirms a denser medium"
+   ]
+  },
+  "wc-phy12-wo-v3-014": {
+   "family": "refraction",
+   "kind": "snell",
+   "n1": 1.33,
+   "n2": 1.5,
+   "i": 30
+  },
+  "wc-phy12-wo-v3-015": {
+   "family": "flow",
+   "steps": [
+    "Wavelength Change During Refraction",
+    "λ = λ₀/n"
+   ]
+  },
+  "wc-phy12-wo-v3-016": {
+   "family": "flow",
+   "steps": [
+    "Ratio of Wavelengths in Refraction",
+    "λ₁/λ₂ = n₂/n₁",
+    "holds for all harmonic waves",
+    "Check: n₁λ₁ = n₂λ₂ = 720"
+   ]
+  },
+  "wc-phy12-wo-v3-017": {
+   "family": "refraction",
+   "kind": "snell",
+   "n1": 1.5,
+   "n2": 1.0,
+   "i": 30
+  },
+  "wc-phy12-wo-v3-018": {
+   "family": "refraction",
+   "kind": "tir",
+   "n1": 1.33,
+   "n2": 1.0,
+   "i": 50
+  },
+  "wc-phy12-wo-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Wavefront Refraction by a Convex",
+    "t = (Σ nᵢ dᵢ)/c = constant",
+    "holds for paraxial rays in thin lenses"
+   ]
+  },
+  "wc-phy12-wo-v3-020": {
+   "family": "flow",
+   "steps": [
+    "Wave Energy and Speed",
+    "v = c/n, E ∝ A²",
+    "In a perfectly transparent medium"
+   ]
+  },
+  "wc-phy12-wo-v3-021": {
+   "family": "wave",
+   "kind": "superposition",
+   "cycles": 3,
+   "ratio": 1.0,
+   "phase": 180,
+   "travel": "right",
+   "caption": "Superposition of two waves out of phase"
+  },
+  "wc-phy12-wo-v3-022": {
+   "family": "wave",
+   "kind": "superposition",
+   "sources": 2,
+   "f": 50,
+   "phase_diff": 31.4,
+   "note": "phi = 10pi (const)"
+  },
+  "wc-phy12-wo-v3-023": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 2,
+   "phase": 0,
+   "travel": "right",
+   "caption": "Constructive interference: Crest meets crest"
+  },
+  "wc-phy12-wo-v3-024": {
+   "family": "flow",
+   "steps": [
+    "Destructive Interference",
+    "S2P - S1P = (n + 1/2)λ",
+    "Check: Δx = λ/2 satisfies the condition"
+   ]
+  },
+  "wc-phy12-wo-v3-025": {
+   "family": "flow",
+   "steps": [
+    "Destructive Path Difference",
+    "S1P ~ S2P = (n + 1/2)λ",
+    "intensities simply add up to 2I₀",
+    "Check: Resultant Intensity I = 0 W/m²"
+   ]
+  },
+  "wc-phy12-wo-v3-026": {
+   "family": "wave",
+   "kind": "superposition",
+   "kind_a": "sine",
+   "kind_b": "sine",
+   "phase": 180,
+   "ratio": 1.0
+  },
+  "wc-phy12-wo-v3-027": {
+   "family": "graph",
+   "x": {
+    "label": "φ",
+    "min": 0,
+    "max": 6.28
+   },
+   "y": {
+    "label": "I",
+    "min": 0,
+    "max": 25
+   },
+   "curves": [
+    {
+     "fn": "9+4+12*cos(x)",
+     "label": "I for I₁=9, I₂=4"
+    }
+   ],
+   "caption": "Resultant intensity vs phase for unequal sources"
+  },
+  "wc-phy12-wo-v3-028": {
+   "family": "flow",
+   "steps": [
+    "Relation Between Phase Difference",
+    "φ = 2π/λ Δ x",
+    "For destructive interference",
+    "Check: Δx/λ = 1.5"
+   ]
+  },
+  "wc-phy12-wo-v3-029": {
+   "family": "flow",
+   "steps": [
+    "Incoherent Sources and Lack",
+    "the interference term vanishes"
+   ]
+  },
+  "wc-phy12-wo-v3-030": {
+   "family": "graph",
+   "x": {
+    "label": "position",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Intensity",
+    "min": 0,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "15",
+     "label": "I_total = I₁ + I₂"
+    }
+   ],
+   "caption": "Uniform intensity from incoherent sources"
+  },
+  "wc-phy12-wo-v3-031": {
+   "family": "flow",
+   "steps": [
+    "The Perpendicular Bisector",
+    "Δ x = S1P - S2P = 0 ⇒ I = 4I₀"
+   ]
+  },
+  "wc-phy12-wo-v3-032": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 6.28
+   },
+   "y": {
+    "label": "I",
+    "min": 0,
+    "max": 4
+   },
+   "curves": [
+    {
+     "fn": "4*(cos(x/2))**2",
+     "label": "Coherent"
+    },
+    {
+     "fn": "2",
+     "label": "Average (2I₀)"
+    }
+   ],
+   "caption": "Energy redistribution in interference"
+  },
+  "wc-phy12-wo-v3-033": {
+   "family": "flow",
+   "steps": [
+    "Interference Loci",
+    "|S1P - S2P| = nλ"
+   ]
+  },
+  "wc-phy12-wo-v3-034": {
+   "family": "flow",
+   "steps": [
+    "Young's Pinholes",
+    "Check: Intensity adds for incoherent"
+   ]
+  },
+  "wc-phy12-wo-v3-035": {
+   "family": "ydse",
+   "d_mm": 0.2,
+   "D_m": 2.0,
+   "lambda_nm": 500,
+   "caption": "Path difference Δ resulting from slit separation d"
+  },
+  "wc-phy12-wo-v3-036": {
+   "family": "ydse",
+   "d_mm": 1.0,
+   "D_m": 1.0,
+   "lambda_nm": 600,
+   "caption": "Positions of maxima for n = 0, 1, 2"
+  },
+  "wc-phy12-wo-v3-037": {
+   "family": "ydse",
+   "d_mm": 0.5,
+   "D_m": 2.0,
+   "lambda_nm": 500,
+   "caption": "First dark fringe (n=0) at x = 1 mm"
+  },
+  "wc-phy12-wo-v3-038": {
+   "family": "ydse",
+   "d_mm": 0.3,
+   "D_m": 1.5,
+   "lambda_nm": 400,
+   "caption": "Constant spacing β between fringes"
+  },
+  "wc-phy12-wo-v3-039": {
+   "family": "flow",
+   "steps": [
+    "Angular Fringe Width: θ_β = λ/d",
+    "θ_β = λ/d",
+    "is measured in radians",
+    "Check: Small value"
+   ]
+  },
+  "wc-phy12-wo-v3-040": {
+   "family": "flow",
+   "steps": [
+    "Bending of light around edges",
+    "Check: λ/a for light is 0.0000005"
+   ]
+  },
+  "wc-phy12-wo-v3-041": {
+   "family": "singleslit",
+   "a_mm": 0.1,
+   "D_m": 2.0,
+   "lambda_nm": 500,
+   "caption": "Geometry of single slit diffraction pattern"
+  },
+  "wc-phy12-wo-v3-042": {
+   "family": "photo"
+  },
+  "wc-phy12-wo-v3-043": {
+   "family": "flow",
+   "steps": [
+    "Condition for Diffraction Minima",
+    "a sin θ = n λ",
+    "Check: y has units of meters"
+   ]
+  },
+  "wc-phy12-wo-v3-044": {
+   "family": "singleslit",
+   "a_mm": 0.12,
+   "D_m": 1.5,
+   "lambda_nm": 600,
+   "caption": "Intensity decay in single-slit diffraction"
+  },
+  "wc-phy12-wo-v3-045": {
+   "family": "flow",
+   "steps": [
+    "Angular Width of the Central Maximum",
+    "2θ = 2λ/a",
+    "Check: 2θ ≈ 0.34°"
+   ]
+  },
+  "wc-phy12-wo-v3-046": {
+   "family": "singleslit",
+   "a_mm": 0.1,
+   "D_m": 2.0,
+   "lambda_nm": 500,
+   "caption": "Linear width 2Dλ/a on a distant screen"
+  },
+  "wc-phy12-wo-v3-047": {
+   "family": "singleslit",
+   "a_mm": 0.2,
+   "D_m": 1.0,
+   "lambda_nm": 600.0,
+   "caption": "Intensity distribution for a = 0.2 mm and λ = 600 nm"
+  },
+  "wc-phy12-wo-v3-048": {
+   "family": "flow",
+   "steps": [
+    "The Double-Slit Envelope",
+    "each of"
+   ]
+  },
+  "wc-phy12-wo-v3-049": {
+   "family": "flow",
+   "steps": [
+    "Visibility Condition for Diffraction",
+    "θ ≈ λ/a",
+    "Check: Angles are in radians"
+   ]
+  },
+  "wc-phy12-wo-v3-050": {
+   "family": "flow",
+   "steps": [
+    "Transverse Nature of Light Waves",
+    "Check: E ⋅ propagation direction = 0"
+   ]
+  },
+  "wc-phy12-wo-v3-051": {
+   "family": "flow",
+   "steps": [
+    "Unpolarised Light",
+    "Check: Average Ey² = Average Ez²"
+   ]
+  },
+  "wc-phy12-wo-v3-052": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 2,
+   "phase": 0,
+   "shape": "plane",
+   "travel": "right",
+   "caption": "Linearly polarised wave in the x-y plane"
+  },
+  "wc-phy12-wo-v3-053": {
+   "family": "polar",
+   "theta": 0,
+   "I0": 200,
+   "note": "Absorption of one component"
+  },
+  "wc-phy12-wo-v3-054": {
+   "family": "flow",
+   "steps": [
+    "The Pass-Axis of a Polariser",
+    "The unique direction in a polaroid"
+   ]
+  },
+  "wc-phy12-wo-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Intensity Change through the First",
+    "I = 1/2 I₀",
+    "holds for ideal polaroids",
+    "Check: Iout/Iin = 0.5"
+   ]
+  },
+  "wc-phy12-wo-v3-056": {
+   "family": "flow",
+   "steps": [
+    "Malus' Law for Polarised Light",
+    "I = I₀ cos² θ",
+    "Check: I < I₀ as expected"
+   ]
+  },
+  "wc-phy12-wo-v3-057": {
+   "family": "polar",
+   "theta": 90,
+   "I0": 1,
+   "caption": "Crossed polaroids resulting in zero light transmission"
+  },
+  "wc-phy12-wo-v3-058": {
+   "family": "polar",
+   "theta": 0,
+   "I0": 1,
+   "caption": "Parallel Polaroids (θ=0°): Maximum light transmission"
+  },
+  "wc-phy12-wo-v3-059": {
+   "family": "flow",
+   "steps": [
+    "Restoring Light between Crossed",
+    "I = Itransmitted > 0",
+    "Check: 3/16 is non-zero"
+   ]
+  },
+  "wc-phy12-wo-v3-060": {
+   "family": "flow",
+   "steps": [
+    "Three Polaroids Intensity Formula",
+    "I = I₀/4 sin²(2θ)",
+    "Check: Intensity is less than I₀/4"
+   ]
+  },
+  "wc-phy12-wo-v3-061": {
+   "family": "flow",
+   "steps": [
+    "Glare Reduction using Polaroids",
+    "Polarised sunglasses reduce glare by"
+   ]
+  },
+  "wc-phy12-wo-v3-062": {
+   "family": "flow",
+   "steps": [
+    "Transverse Waves",
+    "Check: No energy is transmitted"
+   ]
+  },
+  "wc-phy12-wo-v3-063": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 2,
+   "travel": "right",
+   "caption": "Electric field E oscillating in the y-direction (y-polarised)"
+  },
+  "wc-phy12-wo-v3-064": {
+   "family": "flow",
+   "steps": [
+    "Malus' Law Application",
+    "I = 1/2 Iincident",
+    "is a key test"
+   ]
+  }
+ },
+ "regeom": {
+  "replaced": [
+   "wc-phy12-wo-v3-007",
+   "wc-phy12-wo-v3-012",
+   "wc-phy12-wo-v3-014",
+   "wc-phy12-wo-v3-017",
+   "wc-phy12-wo-v3-018",
+   "wc-phy12-wo-v3-022",
+   "wc-phy12-wo-v3-026",
+   "wc-phy12-wo-v3-053"
+  ],
+  "unresolved": {
+   "wc-phy12-wo-v3-001": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-011": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-013": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-015": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-016": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-019": [
+    "label (300, 176, 320, 192) touches a line"
+   ],
+   "wc-phy12-wo-v3-020": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-024": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-025": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-028": [
+    "judge: Diagram shows wave superposition y=y1+y2 instead of phase and path difference relations."
+   ],
+   "wc-phy12-wo-v3-029": [
+    "text family again"
+   ],
+   "wc-phy12-wo-v3-031": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-033": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-034": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-039": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-040": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-043": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-045": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-048": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-049": [
+    "judge: Diagram values (e.g. lambda = 1000000 nm) do not match card's example numbers."
+   ],
+   "wc-phy12-wo-v3-050": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-051": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-054": [
+    "duplicate figure"
+   ],
+   "wc-phy12-wo-v3-055": [
+    "duplicate figure"
+   ]
+  },
+  "stopped": null
+ }
+}

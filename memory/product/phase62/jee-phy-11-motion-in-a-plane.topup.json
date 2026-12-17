@@ -1,0 +1,1294 @@
+{
+ "plan": {
+  "s02": [
+   "Multiplying vector A by scalar λ changes magnitude by |λ| while preserving or reversing direction.",
+   "Dimensional transformation: Multiplying velocity by time (scalar) results in a new physical quantity: displacement.",
+   "Scalar multiplication is distributive over vector addition: λ(A + B) equals λA + λB.",
+   "Dividing a vector by its own magnitude |A| produces a dimensionless unit vector n.",
+   "Multiplying a vector by zero scalar always results in the null vector, losing all direction.",
+   "If λ is a physical quantity with units, the product λA takes new dimensions.",
+   "Graphically, multiplying by λ stretches or shrinks the arrow length by the factor |λ|."
+  ],
+  "s05": [
+   "Resultant component Rx equals Ax + Bx; add corresponding components independently to find the total vector.",
+   "Analytical subtraction: The components of T = A - B are calculated as Ax - Bx and Ay - By.",
+   "Direction cosines: In 3D, components are A cos α, A cos β, and A cos γ.",
+   "Analytical magnitude: R equals the square root of (A² + B² + 2AB cos θ).",
+   "Resultant direction: Angle α with A satisfies tan α = (B sin θ) / (A + B cos θ).",
+   "Sine Law: Magnitude ratios R/sin θ, A/sin β, and B/sin α are equal in a vector triangle.",
+   "Extreme resultants: Maximum magnitude is A+B (θ=0°) and minimum is |A-B| (θ=180°)."
+  ],
+  "s08": [
+   "Independence Principle: Horizontal motion remains uniform while vertical motion undergoes constant acceleration g.",
+   "Trajectory Equation: The path y = (tan θ)x - [g/(2v₀²cos²θ)]x² mathematically defines the parabola.",
+   "Complementary Angles: Launch angles θ and (90° - θ) produce identical horizontal ranges R.",
+   "Range-Angle Relationship: Horizontal range is maximized when the projection angle θ equals 45 degrees.",
+   "Time of Flight: Total time Tf = (2v₀ sin θ) / g, exactly twice the peak time.",
+   "Range calculation: R = (v₀² sin 2θ) / g represents the total horizontal displacement before impact."
+  ],
+  "s09": [
+   "Centripetal derivation: In UCM, the change in velocity Δv always points toward the circle's center.",
+   "Speed-Angular link: Linear speed v equals the product of angular speed ω and radius R.",
+   "Centripetal magnitude: Acceleration ac equals v²/R or ω²R, changing direction but not magnitude.",
+   "Revolution metrics: Angular speed ω equals 2πν or 2π/T, relating rotations to time."
+  ],
+  "s01": [
+   "Scalar Algebra: Scalars follow ordinary arithmetic rules for addition, subtraction, multiplication, and division.",
+   "Vector Equality: Two vectors are equal only if magnitudes match and directions are perfectly parallel."
+  ],
+  "s03": [
+   "Parallelogram Law: If two vectors share a tail, the resultant is the diagonal between them.",
+   "Polygon Law: To add multiple vectors, join the first tail to the final head."
+  ],
+  "s04": [
+   "Unique Resolution: Any vector in a plane can be uniquely split into components along two non-parallel vectors.",
+   "Axis Projection: A cos θ represents the effective magnitude of vector A along a specific axis."
+  ]
+ },
+ "batches": [],
+ "dropped": [
+  {
+   "title": "Parallelogram Law of Vector Addition",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "fact: Analytical formula and example belong to Section 3.6, not 3.4 (Graphical Method)."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "verify": {
+  "checked": 23,
+  "agreed": 22,
+  "disputed": 1,
+  "card_wrong": 0,
+  "verifier_wrong": 1,
+  "changed": 0,
+  "dropped": 1,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Parallelogram Law of Vector Addition",
+    "issues": [
+     "fact: the analytical formula and calculation belong to section 3.6, not 3.4 graphical method."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "NCERT reference points to graphical section 3.4, but the analytical formula and example belong to 3.6.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "fact: Analytical formula and example belong to Section 3.6, not 3.4 (Graphical Method)."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 3,
+  "sample_flagged_cards": 2,
+  "full_check": true,
+  "flags": 11
+ },
+ "dupes": [],
+ "vision": [
+  {
+   "title": "Scalars: Only Magnitude and Units",
+   "key": "kit/5fd217ec45c69f37.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly represents scalar properties and algebraic operations.",
+   "round": 1
+  },
+  {
+   "title": "Physical Dimensions of Scalar Multiplication",
+   "key": "kit/878cca0974c89cf9.webp",
+   "pass": false,
+   "why": "Diagram shows unrelated significant figures content instead of scalar multiplication dimensions.",
+   "round": 1
+  },
+  {
+   "title": "Unit Vector: Specifying Direction",
+   "key": "kit/c1f1b483656e1b0e.webp",
+   "pass": false,
+   "why": "Label 'n-cap' uses raw text instead of standard notation like hat symbol.",
+   "round": 1
+  },
+  {
+   "title": "Division of a Vector by a Scalar",
+   "key": "kit/34b9cbdaac7865f2.webp",
+   "pass": true,
+   "why": "Correct flowchart showing vector division by scalar step-by-step.",
+   "round": 1
+  },
+  {
+   "title": "Distributive Property of Scalar Multiplication",
+   "key": "kit/188752c298194c00.webp",
+   "pass": false,
+   "why": "Diagram lacks scalar lambda scaling factor and vector addition distributive visualization.",
+   "round": 1
+  },
+  {
+   "title": "Multiplication by a Pure Number",
+   "key": "kit/2ca9566458949aee.webp",
+   "pass": false,
+   "why": "Diagram shows significant figures instead of vector multiplication by a pure number.",
+   "round": 1
+  },
+  {
+   "title": "Deriving Velocity from Position Vectors",
+   "key": "kit/80e4f1ece4555b60.webp",
+   "pass": true,
+   "why": "Accurate position vectors r1 and r2 on an xy-plane matching the card concept.",
+   "round": 1
+  },
+  {
+   "title": "Equality of Vectors in Component Form",
+   "key": "kit/12c7017acfac3ffa.webp",
+   "pass": true,
+   "why": "Clearly shows component-wise equality of two vectors corresponding to the card's formula.",
+   "round": 1
+  },
+  {
+   "title": "Vector Addition by Components",
+   "key": "kit/64b34f112d5b0057.webp",
+   "pass": true,
+   "why": "Accurately depicts vector addition by components with vectors A (3i+4j), B (2i-1j), and resultant R (5i+3j).",
+   "round": 1
+  },
+  {
+   "title": "Magnitude of Resultant: The Law of Cosines",
+   "key": "kit/2b646061299fb13c.webp",
+   "pass": false,
+   "why": "The label A is incorrectly written as A_x due to a visible subscript formatting error.",
+   "round": 1
+  },
+  {
+   "title": "Direction of Resultant Vector",
+   "key": "kit/ff6b3d80aa6f3597.webp",
+   "pass": true,
+   "why": "Accurately depicts vectors A, B, resultant R, and coordinate axes with correct labels.",
+   "round": 1
+  },
+  {
+   "title": "Maximum Resultant Magnitude (θ = 0°)",
+   "key": "kit/b174b91704a5271e.webp",
+   "pass": true,
+   "why": "Accurately shows parallel vectors A and B summing to resultant R along x-axis.",
+   "round": 1
+  },
+  {
+   "title": "Minimum Resultant Magnitude (θ = 180°)",
+   "key": "kit/9eee2b563ff4798f.webp",
+   "pass": true,
+   "why": "Accurately shows anti-parallel vectors A and B with resultant R pointing in larger vector's direction.",
+   "round": 1
+  },
+  {
+   "title": "Lami's Theorem for Coplanar Equilibrium",
+   "key": "kit/10d9a9704907a916.webp",
+   "pass": false,
+   "why": "Forces A and B point outwards from mass, inconsistent with realistic concurrent equilibrium forces.",
+   "round": 1
+  },
+  {
+   "title": "Horizontal Motion: Constant Velocity v_x",
+   "key": "kit/a112fb311e3830f8.webp",
+   "pass": true,
+   "why": "Correctly shows constant horizontal velocity v_x along the x-axis for projectile motion.",
+   "round": 1
+  },
+  {
+   "title": "Vertical Motion: Constant Acceleration -g",
+   "key": "kit/b7ff8c2e5c9da36d.webp",
+   "pass": true,
+   "why": "Accurate v_y vs t graph showing linear decrease with constant negative slope.",
+   "round": 1
+  },
+  {
+   "title": "Trajectory Equation: The Parabolic Path",
+   "key": "kit/df6ed59e5331cc41.webp",
+   "pass": true,
+   "why": "Accurately depicts the parabolic trajectory with clear axes and correct labels matching the card.",
+   "round": 1
+  },
+  {
+   "title": "Maximum Height Reached: H",
+   "key": "kit/86b2f547cfcd3e96.webp",
+   "pass": false,
+   "why": "The text cuts off abruptly with 'the maximum' making the text flow incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Change in velocity over the total flight time",
+   "key": "kit/d66176c4b75b5e07.webp",
+   "pass": true,
+   "why": "Correct vector representation of initial and final velocities for projectile motion change in velocity.",
+   "round": 1
+  },
+  {
+   "title": "Uniform Circular Motion (UCM)",
+   "key": "kit/1da18d728843dcbb.webp",
+   "pass": true,
+   "why": "Accurately depicts uniform circular motion with tangential velocity vector and mass on circular path.",
+   "round": 1
+  },
+  {
+   "title": "Relation Between Linear and Angular Speed v = ωR",
+   "key": "kit/39b79fa66fa27516.webp",
+   "pass": true,
+   "why": "Accurately depicts circular motion showing radius R, mass m, linear speed v, and angular speed relation.",
+   "round": 1
+  },
+  {
+   "title": "Centripetal Force F꜀ = mv²/R",
+   "key": "kit/408ea40f54938cfd.webp",
+   "pass": true,
+   "why": "Accurate representation of centripetal force pointing toward the center of the circular path.",
+   "round": 1
+  },
+  {
+   "title": "Unit Vector: Specifying Direction",
+   "key": "kit/2920c695918a675a.webp",
+   "pass": true,
+   "why": "Accurately depicts vector A and unit vector n-hat along the same direction in Cartesian coordinates.",
+   "round": 2
+  },
+  {
+   "title": "Multiplication by a Pure Number",
+   "key": "kit/8f9b5be8d913b5f7.webp",
+   "pass": true,
+   "why": "Clearly shows vector scaling by a pure number with correct labels.",
+   "round": 2
+  },
+  {
+   "title": "Lami's Theorem for Coplanar Equilibrium",
+   "key": "kit/615c0f31d9898172.webp",
+   "pass": false,
+   "why": "Force A points up instead of outward/downward like B and C; circle angle labels are misplaced.",
+   "round": 2
+  },
+  {
+   "title": "Maximum Height Reached: H",
+   "key": "kit/3fc384b52772ccaf.webp",
+   "pass": false,
+   "why": "Diagram shows a generic projectile point instead of the full trajectory showing maximum height H.",
+   "round": 2
+  },
+  {
+   "title": "Scalars: Only Magnitude and Units",
+   "key": "kit/87d2a92a213e312b.webp",
+   "pass": false,
+   "why": "Diagram shows coordinate geometry (3,4) instead of scalar addition example from the card.",
+   "round": 2
+  },
+  {
+   "title": "Division of a Vector by a Scalar",
+   "key": "kit/680ed75bfdc0d27b.webp",
+   "pass": true,
+   "why": "Accurately depicts vector division by a scalar with correct scaling and clean labeling.",
+   "round": 2
+  },
+  {
+   "title": "Equality of Vectors in Component Form",
+   "key": "kit/1f9acb7e515aba96.webp",
+   "pass": true,
+   "why": "Clearly displays vector equality component by component with clean layout and correct notation.",
+   "round": 2
+  },
+  {
+   "title": "Distributive Property of Scalar Multiplication",
+   "key": "kit/9647ebd9818fd699.webp",
+   "pass": true,
+   "why": "Accurately depicts scalar multiplication distributive property with vectors using head-to-tail addition.",
+   "round": 3
+  },
+  {
+   "title": "Magnitude of Resultant: The Law of Cosines",
+   "key": "kit/dcb80e9b765d4333.webp",
+   "pass": false,
+   "why": "Labels B and R overlap and cause clutter at the arrow tip.",
+   "round": 3
+  },
+  {
+   "title": "Maximum Height Reached: H",
+   "key": "kit/2b5b328650ca7b4f.webp",
+   "pass": true,
+   "why": "Accurately shows projectile trajectory, axes, and maximum height H clearly marked.",
+   "round": 3
+  },
+  {
+   "title": "Scalars: Only Magnitude and Units",
+   "key": "kit/d5adff89de9763ef.webp",
+   "pass": false,
+   "why": "The diagram uses 3kg, 4kg, 7kg instead of the card's 2kg, 5kg example.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 3,
+  "sent_to_respec": 3
+ },
+ "figure_unresolved": [
+  "Physical Dimensions of Scalar Multiplication",
+  "Magnitude of Resultant: The Law of Cosines",
+  "Lami's Theorem for Coplanar Equilibrium",
+  "Scalars: Only Magnitude and Units"
+ ],
+ "concept_figures": 5,
+ "import": {
+  "checked": 22,
+  "imported": 22,
+  "added": 22,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-miap-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s01",
+   "title": "Scalars: Only Magnitude and Units",
+   "gist": "A scalar is a physical quantity specified by a single number with its unit; it follows the standard rules of arithmetic.",
+   "core": "Physical quantities like mass, temperature, time, and distance are scalars. They possess only a magnitude and no directional property. For example, to specify a temperature, saying 310 K is complete. Because they lack direction, scalars are added, subtracted, multiplied, or divided just like ordinary numbers in algebra. The sum of two masses, 2 kg and 5 kg, is always 7 kg, regardless of their orientation. A scalar can be positive, negative, or zero, such as charge or temperature. Note that a quantity isn't a scalar just because it has a magnitude; it must also lack any inherent spatial direction. This algebraic simplicity applies only when the units are the same.",
+   "formula": "S_{total} = S_1 + S_2",
+   "example": "A person travels 5 m East and then 12 m North. The total distance covered is a scalar sum: 5 m + 12 m = 17 m. The time taken for these segments is 2 s and 3 s respectively. The total time is 2 s + 3 s = 5 s. Check: 17 m and 5 s are both scalars.",
+   "shortcut": "If changing the orientation of the measurement setup doesn't change the value, it is likely a scalar.",
+   "insight": "Think of scalars as 'amounts'. A 5 kg mass is the same amount of matter whether it is upside down, sideways, or moving in any direction.",
+   "trap": "Treating electric current as a vector because a wire has a direction; current is a scalar since it does not add by vector rules.",
+   "ncert": "NCERT Physics XI, 3.2 Scalars and Vectors",
+   "figure": {
+    "key": "kit/844bdf9f695b093b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s02",
+   "title": "Physical Dimensions of Scalar Multiplication",
+   "gist": "The dimensions of the product λA are the product of the dimensions of the scalar λ and the vector A.",
+   "core": "When a vector is multiplied by a scalar that has its own physical units, the nature of the resulting quantity changes. The dimensional formula for the product λA is obtained by multiplying the dimensional formula of λ by that of A. For example, multiplying a velocity vector (L T⁻¹) by a time interval (T) results in a displacement vector (L). This allows us to derive new physical quantities from existing ones. However, if λ is a pure number, the dimensions of λA remain identical to those of A. This rule is strictly enforced in dimensional analysis to ensure equations are consistent.",
+   "formula": "[\\lambda \\vec{A}] = [\\lambda] \\times [\\vec{A}]",
+   "example": "Mass m = 2 kg (Dimension M) and acceleration a = 5 m/s² (Dimension L T⁻²). Force F = ma = 2 × 5 = 10 N. Dimensions: M × L T⁻² = M L T⁻².\nCheck: 10 kg m/s² is indeed 10 N.",
+   "shortcut": "Treat units like algebraic variables: (Unit of λ) × (Unit of A) = Unit of Result.",
+   "insight": "This is how we 'build' physics; multiplying basic vectors like position by scalars like mass or 1/time creates energy, momentum, and force.",
+   "trap": "Forgetting to multiply the units when λ is not a pure number.",
+   "ncert": "NCERT Physics XI, 3.3 Multiplication of Vectors by Real Numbers",
+   "figure": {
+    "key": "kit/e1243ca8801ba297.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s02",
+   "title": "Unit Vector: Specifying Direction",
+   "gist": "A unit vector has a magnitude of exactly one, no units, and serves only to indicate a specific direction in space.",
+   "core": "A unit vector is defined as a vector divided by its own magnitude. By definition, its magnitude is unity (|n-cap| = 1) and it is dimensionless, regardless of the units of the original vector. Its sole purpose is to specify a direction. In a Cartesian system, i-cap, j-cap, and k-cap are the standard unit vectors along the x, y, and z axes respectively. Any vector A can be expressed as the product of its magnitude |A| and a unit vector n-cap in its direction. This separation of 'how much' and 'where' is vital for vector resolution and analytical addition.",
+   "formula": "\\hat{n} = \\frac{\\vec{A}}{|\\vec{A}|}",
+   "example": "A vector A = 3i + 4j has magnitude |A| = √(3² + 4²) = 5. The unit vector in its direction is A/|A| = (3/5)i + (4/5)j = 0.6i + 0.8j.\nCheck: Magnitude = √(0.6² + 0.8²) = √(0.36 + 0.64) = 1.",
+   "shortcut": "A unit vector always has magnitude 1. If it's not 1, it's not a unit vector.",
+   "insight": "Think of a unit vector as a signpost pointing the way; it doesn't tell you how far to go, just the direction.",
+   "trap": "Giving a unit vector the same units as the original vector; unit vectors are pure numbers.",
+   "ncert": "NCERT Physics XI, 3.3 Multiplication of Vectors by Real Numbers",
+   "figure": {
+    "key": "kit/2920c695918a675a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s02",
+   "title": "Division of a Vector by a Scalar",
+   "gist": "Dividing a vector A by a scalar λ is equivalent to multiplying the vector by the reciprocal 1/λ.",
+   "core": "In vector algebra, there is no direct operation for 'dividing' a vector by another vector. However, a vector can be divided by a scalar. Dividing vector A by a scalar λ is mathematically defined as multiplying A by (1/λ). The resulting vector has a magnitude |A|/λ. If λ is positive, the direction is unchanged; if λ is negative, the direction is reversed. This operation is used to find quantities like average velocity, where displacement (a vector) is divided by a time interval (a scalar). The result is always a vector quantity unless the magnitude of the original vector was zero.",
+   "formula": "\\frac{\\vec{A}}{\\lambda} = \\left(\\frac{1}{\\lambda}\\right) \\vec{A}",
+   "example": "A displacement of 20 m East occurs in 4 s. Average velocity v = Δr/Δt = 20 m (E) / 4 s = 5 m/s East.\nCheck: (20 m)/(4 s) = 5 m/s. Direction East is preserved.",
+   "shortcut": "Vector ÷ Scalar = New Vector with same or opposite direction.",
+   "insight": "Division by a scalar is just 'resizing' the vector. Dividing by 2 is the same as shrinking it to half its length.",
+   "trap": "Attempting to divide a vector by another vector; this operation is undefined.",
+   "ncert": "NCERT Physics XI, 3.3 Multiplication of Vectors by Real Numbers",
+   "figure": {
+    "key": "kit/680ed75bfdc0d27b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s02",
+   "title": "Distributive Property of Scalar Multiplication",
+   "gist": "Scalar multiplication is distributive over vector addition: λ(A + B) = λA + λB.",
+   "core": "When a scalar λ multiplies the sum of two vectors A and B, the result is the same as multiplying each vector by the scalar individually and then adding them. This distributive law signifies that scaling the resultant of two vectors is equivalent to scaling the component vectors themselves. This holds true for any real number λ (positive, negative, or zero) and any vectors A and B. It is a critical property for simplifying vector equations and performing coordinate-wise calculations. For example, in gravity, the total force on a system of masses is g times the sum of individual masses.",
+   "formula": "\\lambda(\\vec{A} + \\vec{B}) = \\lambda \\vec{A} + \\lambda \\vec{B}",
+   "example": "Let A = 2i, B = 3i, and λ = 4. Sum (A+B) = 5i. λ(A+B) = 4(5i) = 20i. Individually: λA = 8i, λB = 12i. λA + λB = 8i + 12i = 20i.\nCheck: 20i = 20i. The property holds.",
+   "shortcut": "You can scale the 'whole' or scale the 'parts' and add them; the result is identical.",
+   "insight": "Scaling a triangle (formed by A, B, and A+B) uniformly preserves its shape, just changing its size.",
+   "trap": "Mistakenly applying this to the product of two scalars and a vector like (λ+μ)A; that is a different distributive law.",
+   "ncert": "NCERT Physics XI, 3.3 Multiplication of Vectors by Real Numbers",
+   "figure": {
+    "key": "kit/9647ebd9818fd699.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s02",
+   "title": "Multiplication by a Pure Number",
+   "gist": "If the scalar λ is a pure number (dimensionless), the physical nature and units of the vector remain unchanged.",
+   "core": "A 'pure number' is a scalar without any physical dimensions or units, such as 2, π, or √3. When a vector representing a physical quantity (like force or velocity) is multiplied by a pure number, the resulting vector represents the same physical quantity. Its magnitude changes according to the number, but it still carries the original units (e.g., m/s remains m/s). This is common in equations involving ratios or geometric factors. If the scalar had units, the product would represent an entirely different physical phenomenon. This distinction is vital for maintaining dimensional homogeneity in physics equations.",
+   "formula": "[\\lambda \\vec{A}] = [\\vec{A}] \\text{ if } [\\lambda] = 1",
+   "example": "A velocity v = 15 m/s North is doubled. The new velocity is 2 × 15 = 30 m/s North. The unit is still m/s.\nCheck: 2 is dimensionless; result units = unit of v.",
+   "shortcut": "Pure number × Force = Force. Pure number × Velocity = Velocity.",
+   "insight": "Multiplying by a pure number is like changing the 'quantity' of the same 'stuff'—like having twice as much speed.",
+   "trap": "Assuming all scalars are pure numbers; some scalars (like mass or time) change the physical nature of the vector.",
+   "ncert": "NCERT Physics XI, 3.3 Multiplication of Vectors by Real Numbers",
+   "figure": {
+    "key": "kit/8f9b5be8d913b5f7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s02",
+   "title": "Deriving Velocity from Position Vectors",
+   "gist": "Multiplying a displacement vector by the scalar (1/Δt) creates a new physical quantity: the average velocity vector.",
+   "core": "The position vector r defines the location of a point relative to an origin. When an object moves from r to r' in time Δt, the change is Δr = r' - r (displacement). Multiplying this displacement vector by the scalar 1/Δt (the reciprocal of time) yields the average velocity vector v_avg. Here, the scalar 1/Δt has dimensions T⁻¹. Consequently, the new vector has dimensions L T⁻¹, transforming a spatial length into a rate of change. The direction of the velocity vector is the same as the direction of the displacement vector Δr, assuming Δt is positive.",
+   "formula": "\\vec{v}_{avg} = \\frac{\\Delta \\vec{r}}{\\Delta t}",
+   "example": "An object moves from r1 = (2i) m to r2 = (8i) m in 3 s. Δr = 8i - 2i = 6i m. v_avg = (1/3 s) × (6i m) = 2i m/s.\nCheck: (6 m) / (3 s) = 2 m/s. Direction remains +x.",
+   "shortcut": "v is always parallel to Δr because time interval Δt is always a positive scalar.",
+   "insight": "The scalar 1/Δt acts as a 'rate' converter, turning static distance into dynamic motion.",
+   "trap": "Thinking velocity can point in a different direction than the net displacement over the same time interval.",
+   "ncert": "NCERT Physics XI, 3.3 Multiplication of Vectors by Real Numbers",
+   "figure": {
+    "key": "kit/80e4f1ece4555b60.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s04",
+   "title": "Equality of Vectors in Component Form",
+   "gist": "Two vectors are equal if and only if their corresponding i, j, and k components are individually equal.",
+   "core": "For two vectors A and B to be equal (A = B), they must have the exact same magnitude and point in the exact same direction. In terms of their rectangular components, this translates to a set of independent equations: Aₑ = Bₑ, Aᵠ = Bᵠ, and Aₒ = Bₒ. If even one component differs, the vectors are not equal. This principle is used to solve for unknown variables in vector equations. For example, in a force balance problem where net F = 0, we set the sum of all X-components to zero and separately set the sum of all Y-components to zero. This turns one vector equation into multiple simpler scalar equations.",
+   "formula": "A_x = B_x, A_y = B_y, A_z = B_z",
+   "example": "If vector P = ai + 4j and vector Q = 3i + bj, and it is given that P = Q, then we must have a = 3 and b = 4. If P = 3i + 4j and Q = 4i + 3j, then P ≠ Q because their components along specific axes do not match. Check: Components are compared axis by axis.",
+   "shortcut": "Vector equality is like a password: every single character (component) must match exactly in the right order.",
+   "insight": "This is why we resolve vectors: it allows us to break one complex 2D or 3D equality into simple 1D math problems.",
+   "trap": "Thinking two vectors are equal just because they have the same magnitude. They must also have the same components (direction).",
+   "ncert": "NCERT Physics XI, 3.5 Resolution of Vectors",
+   "figure": {
+    "key": "kit/1f9acb7e515aba96.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s05",
+   "title": "Vector Addition by Components",
+   "gist": "To add vectors, simply sum their individual x, y, and z components to find the resultant's components.",
+   "core": "While graphical methods like the triangle law are visual, analytical addition is more precise for calculation. A vector is broken into its rectangular components along the coordinate axes using unit vectors i, j, and k. If vector A = Ax i + Ay j and B = Bx i + By j, their sum R is (Ax+Bx) i + (Ay+By) j. This means the x-component of the resultant is the algebraic sum of the x-components of the individual vectors, and similarly for the y-direction. This method extends easily to any number of vectors in three dimensions. The order of addition does not matter because vector addition is commutative and associative. It fails only if the coordinate system is non-orthogonal or non-inertial.",
+   "formula": "R_x = A_x + B_x, R_y = A_y + B_y",
+   "example": "Vector A = 3i + 4j and B = 2i - 1j. The resultant R = (3+2)i + (4-1)j = 5i + 3j. The magnitude is sqrt(5² + 3²) = sqrt(34) ≈ 5.83 units. Check: 5i + 3j units.",
+   "shortcut": "Treat each axis as an independent 1D addition problem; add all i-caps together and all j-caps together.",
+   "insight": "Components are scalar projections; adding them is like finding the total net displacement along each street in a city grid.",
+   "trap": "Adding magnitudes directly (A+B) instead of adding components. Correct only if vectors are parallel.",
+   "ncert": "NCERT Physics XI, 3.6 Vector Addition – Analytical Method",
+   "figure": {
+    "key": "kit/64b34f112d5b0057.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s05",
+   "title": "Magnitude of Resultant: The Law of Cosines",
+   "gist": "The magnitude of the resultant R of two vectors A and B at an angle θ is given by the square root of (A² + B² + 2AB cosθ).",
+   "core": "When two vectors A and B are placed tail-to-tail at an angle θ, the diagonal of the parallelogram formed by them represents the resultant R. By dropping a perpendicular from the head of B to the line of A, we use the Pythagorean theorem on the large right triangle. The base is (A + B cosθ) and the height is B sinθ. Squaring and summing these leads to R² = A² + B²(cos²θ + sin²θ) + 2AB cosθ. Since cos²θ + sin²θ = 1, we get the standard magnitude formula. This formula is valid for any angle θ between 0 and 180 degrees.",
+   "formula": "R = \\sqrt{A^2 + B^2 + 2AB \\cos\\theta}",
+   "example": "Two forces of 3 N and 4 N act at an angle of 60°. R = sqrt(3² + 4² + 2×3×4×cos60°) = sqrt(9 + 16 + 24×0.5) = sqrt(25 + 12) = sqrt(37) ≈ 6.08 N. Check: 6.08 N.",
+   "shortcut": "If θ = 90°, R = sqrt(A² + B²). This is just the standard Pythagorean theorem.",
+   "insight": "The term 2AB cosθ is the 'interaction' term; it accounts for how much the two vectors assist or oppose each other.",
+   "trap": "Using the exterior angle instead of the interior angle θ between the vectors when they are joined tail-to-tail.",
+   "ncert": "NCERT Physics XI, 3.6 Vector Addition – Analytical Method",
+   "figure": {
+    "key": "kit/755d846fec976bcc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s05",
+   "title": "Direction of Resultant Vector",
+   "gist": "The angle α the resultant R makes with vector A is found using tanα = (B sinθ) / (A + B cosθ).",
+   "core": "The resultant vector R is not just a magnitude; it has a specific orientation. If α is the angle between the resultant R and the vector A, we look at the right-angled triangle formed in the parallelogram construction. The opposite side is the vertical component of B (B sinθ), and the adjacent side is the sum of magnitude A and the horizontal component of B (A + B cosθ). Thus, the tangent of α is their ratio. This formula allows us to precisely locate the resultant relative to one of the original vectors. If A is along the x-axis, α gives the standard direction angle.",
+   "formula": "\\tan\\alpha = \\frac{B \\sin\\theta}{A + B \\cos\\theta}",
+   "example": "Vector A = 5 units, B = 5 units, θ = 60°. tanα = (5 sin60°) / (5 + 5 cos60°) = (5 × 0.866) / (5 + 2.5) = 4.33 / 7.5 = 0.577. So α = tan⁻¹(0.577) = 30°. Check: 30° (half of 60° since A=B).",
+   "shortcut": "If A = B, the resultant R always bisects the angle θ, meaning α = θ/2.",
+   "insight": "The resultant always leans closer to the vector with the larger magnitude.",
+   "trap": "Swapping A and B in the formula. Remember, the vector in the denominator without the 'cos' is the one the angle α is measured from.",
+   "ncert": "NCERT Physics XI, 3.6 Vector Addition – Analytical Method",
+   "figure": {
+    "key": "kit/ff6b3d80aa6f3597.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s05",
+   "title": "Maximum Resultant Magnitude (θ = 0°)",
+   "gist": "The resultant of two vectors is maximum when they are parallel (θ = 0°), equaling the simple sum of their magnitudes.",
+   "core": "The magnitude of the resultant depends on the angle θ through the term cosθ. The cosine function reaches its maximum value of +1 when θ = 0°. Substituting this into the law of cosines, R = sqrt(A² + B² + 2AB(1)), which simplifies to sqrt((A+B)²). Thus, R_max = A + B. In this state, the vectors are collinear and point in the same direction. This represents the most 'constructive' way to combine two quantities, such as two people pushing a car in the same direction to maximize force.",
+   "formula": "R_{max} = A + B",
+   "example": "Two displacements of 10 m and 7 m are in the same direction (θ = 0°). R = 10 + 7 = 17 m. Any other angle would result in a total displacement less than 17 m. Check: 17 m.",
+   "shortcut": "For any two vectors, the resultant R is always ≤ (A + B).",
+   "insight": "This is the upper bound of the Triangle Inequality: the third side of a triangle cannot be longer than the sum of the other two sides.",
+   "trap": "Assuming the resultant is always A+B. This only happens when vectors are perfectly aligned (θ=0).",
+   "ncert": "NCERT Physics XI, 3.6 Vector Addition – Analytical Method",
+   "figure": {
+    "key": "kit/b174b91704a5271e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s05",
+   "title": "Minimum Resultant Magnitude (θ = 180°)",
+   "gist": "The resultant is minimum when vectors are anti-parallel (θ = 180°), equaling the absolute difference of their magnitudes.",
+   "core": "The cosine function reaches its minimum value of -1 when the angle between vectors is θ = 180°. In the magnitude formula, this gives R = sqrt(A² + B² + 2AB(-1)), which simplifies to sqrt((A-B)²). Thus, R_min = |A - B|. This occurs when the vectors point in exactly opposite directions. The resultant points in the direction of the larger vector. If the magnitudes are equal and θ = 180°, the resultant is zero, indicating perfect cancellation. This is the lower limit for the magnitude of a sum of two vectors.",
+   "formula": "R_{min} = |A - B|",
+   "example": "A 10 N force acts North and a 6 N force acts South. θ = 180°. R = |10 - 6| = 4 N. The direction is North. Check: 4 N.",
+   "shortcut": "The magnitude of the resultant R must fall in the range |A - B| ≤ R ≤ A + B.",
+   "insight": "Subtracting a vector is equivalent to adding its opposite. At 180°, the two vectors fight each other as much as possible.",
+   "trap": "Thinking R can be negative. Magnitudes are always non-negative; the direction accounts for the sign.",
+   "ncert": "NCERT Physics XI, 3.6 Vector Addition – Analytical Method",
+   "figure": {
+    "key": "kit/9eee2b563ff4798f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s05",
+   "title": "Lami's Theorem for Coplanar Equilibrium",
+   "gist": "For three coplanar vectors in equilibrium, the magnitude of each is proportional to the sine of the angle between the other two.",
+   "core": "Lami's theorem is a specialized version of the Law of Sines used for a particle in equilibrium under three concurrent, coplanar forces. If forces A, B, and C act on a point and the system is at rest, then A/sin α = B/sin β = C/sin γ, where α is the angle between B and C, β is between A and C, and γ is between A and B. This arises because the three vectors form a closed triangle, and the interior angles of the triangle are related to the external angles between the force vectors. It is a powerful tool for solving statics problems involving strings and weights without resolving into components.",
+   "formula": "\\frac{A}{\\sin \\alpha} = \\frac{B}{\\sin \\beta} = \\frac{C}{\\sin \\gamma}",
+   "example": "A mass hangs by two strings making 120° with each other. The weight W acts down. Each string tension T must satisfy T/sin(120°) = W/sin(120°), so T = W. The angle between the two strings is 120°, and each makes 120° with the weight. Check: 3 forces of equal magnitude at 120° sum to zero.",
+   "shortcut": "Use Lami's theorem only for 3 forces; for 4 or more, always use the component method (ΣFx=0, ΣFy=0).",
+   "insight": "Lami's theorem shows that to balance a large force, the other two forces must have a large angle between them.",
+   "trap": "Using the interior angle of the vector triangle instead of the angle between the actual force vectors.",
+   "ncert": "NCERT Physics XI, 3.6 Vector Addition – Analytical Method",
+   "figure": {
+    "key": "kit/b4dcfd550260b5b1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s08",
+   "title": "Horizontal Motion: Constant Velocity v_x",
+   "gist": "Horizontal acceleration is zero (a_x = 0), so the horizontal component of velocity remains v₀ cos θ throughout the flight.",
+   "core": "In projectile motion, there is no force acting in the horizontal direction once the object is launched (ignoring air resistance). According to Newton's first law, the horizontal velocity component v_x must remain constant. If a projectile is launched with velocity v₀ at an angle θ₀ to the horizontal, the x-component is v₀ cos θ₀. This value does not change at any point in the trajectory, including at the peak. Consequently, the horizontal displacement x increases linearly with time t. This independence allows us to use simple constant velocity equations for the x-axis.",
+   "formula": "v_x = v_0 \\cos \\theta_0",
+   "example": "A projectile is launched at 50 m/s at an angle of 60°. The horizontal component is v_x = 50 × cos 60° = 50 × 0.5 = 25 m/s. After 4 seconds, the horizontal velocity is still 25 m/s. The horizontal distance is x = 25 × 4 = 100 m. Check: Velocity unit is m/s.",
+   "shortcut": "At the highest point of the trajectory, the total velocity of the projectile is exactly equal to v₀ cos θ₀.",
+   "insight": "Since no horizontal force acts, the shadow of a projectile on the ground moves at a constant speed.",
+   "trap": "Reducing the horizontal velocity at the peak of the motion. Only the vertical component becomes zero.",
+   "ncert": "NCERT Physics XI, 3.9 Projectile Motion",
+   "figure": {
+    "key": "kit/a112fb311e3830f8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s08",
+   "title": "Vertical Motion: Constant Acceleration -g",
+   "gist": "Gravity acts vertically downward, causing the vertical velocity v_y to change linearly over time while a_y = -g.",
+   "core": "The vertical component of a projectile's motion is identical to a particle in free fall. It experiences a constant downward acceleration a_y = -g (approximately 9.8 m/s²). If launched with an initial vertical velocity v_y₀ = v₀ sin θ₀, its velocity at any time t is given by v_y = v₀ sin θ₀ - gt. The projectile slows down as it rises, momentarily stops vertically at the peak (v_y = 0), and then speeds up as it falls. The vertical displacement y follows the quadratic equation of motion. This component determines the time the object stays in the air.",
+   "formula": "v_y = v_0 \\sin \\theta_0 - gt",
+   "example": "A stone is thrown at 30 m/s at 30° above horizontal. Initial v_y = 30 sin 30° = 15 m/s. After 1 second, v_y = 15 - (9.8 × 1) = 5.2 m/s upward. After 2 seconds, v_y = 15 - 19.6 = -4.6 m/s, meaning it is now falling. Check: Negative sign indicates downward motion.",
+   "shortcut": "The time to reach the top is simply the initial vertical velocity divided by g.",
+   "insight": "The vertical motion is symmetrical: the time taken to rise to the peak equals the time taken to fall back to the same level.",
+   "trap": "Forgetting to use a negative sign for g when the upward direction is defined as positive.",
+   "ncert": "NCERT Physics XI, 3.9 Projectile Motion",
+   "figure": {
+    "key": "kit/b7ff8c2e5c9da36d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s08",
+   "title": "Trajectory Equation: The Parabolic Path",
+   "gist": "The path of a projectile is a parabola described by the relation between y and x, independent of time t.",
+   "core": "By eliminating the time variable t from the horizontal and vertical displacement equations, we derive the equation of the trajectory. Substituting t = x / (v₀ cos θ₀) into the vertical displacement equation y = (v₀ sin θ₀)t - ½gt² yields a quadratic equation in x. This equation takes the mathematical form y = ax + bx², which defines a parabola. This proves that any object projected near the Earth's surface under gravity will follow a parabolic arc. The shape is determined solely by the launch speed and angle, assuming g is constant and air resistance is zero.",
+   "formula": "y = x \\tan \\theta_0 - \\frac{gx^2}{2 v_0^2 \\cos^2 \\theta_0}",
+   "example": "Launch v₀ = 10 m/s, θ₀ = 45°, g = 10 m/s². At x = 2 m, y = 2(tan 45°) - [10 × 2²] / [2 × 10² × (cos 45°)²]. y = 2(1) - [40] / [200 × 0.5] = 2 - 0.4 = 1.6 m. The ball is at a height of 1.6 m. Check: y is in meters.",
+   "shortcut": "The equation can also be written as y = x tan θ₀ [1 - (x/R)], where R is the horizontal range.",
+   "insight": "Because the horizontal velocity is constant, the 'stretching' of the vertical free-fall motion over time creates a parabola.",
+   "trap": "Applying the level-ground range formula R = v₀² sin 2θ / g when the landing point is at a different height from launch; use the trajectory equation with the actual y instead.",
+   "ncert": "NCERT Physics XI, 3.9 Projectile Motion",
+   "figure": {
+    "key": "kit/df6ed59e5331cc41.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-063",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s08",
+   "title": "Maximum Height Reached: H",
+   "gist": "The greatest vertical distance attained by the projectile above its point of projection.",
+   "core": "The maximum height H is the vertical displacement at the instant the vertical velocity is zero (t = t_m). By substituting t_m = (v₀ sin θ₀)/g into the vertical position equation, we arrive at the expression for H. This height depends on the square of the initial vertical velocity component. Physically, it represents the point where all initial vertical kinetic energy has been converted into gravitational potential energy (if viewed through an energy lens). For a given launch speed, the maximum height is achieved when the launch angle is 90° (vertical throw).",
+   "example": "A ball is thrown at 20 m/s at 45°. H = (20² × (sin 45°)²) / (2 × 10) = (400 × 0.5) / 20 = 200 / 20 = 10 m. The peak height reached is 10 meters. Check: H has dimensions of length (m).",
+   "shortcut": "H = (v_y₀)² / 2g. It's the same formula as a 1D vertical throw.",
+   "insight": "If you want to triple the height, you must increase the vertical launch speed by a factor of √3.",
+   "trap": "Forgetting to square the 'sin θ₀' term in the formula.",
+   "ncert": "NCERT Physics XI, 3.9 Projectile Motion",
+   "figure": {
+    "key": "kit/2b5b328650ca7b4f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-064",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s08",
+   "title": "Change in velocity over the total flight time",
+   "gist": "The net change in the velocity vector for a full flight on level ground is 2v₀ sinθ, directed vertically downwards.",
+   "core": "Velocity is a vector quantity. To find the change in velocity (Δv), we subtract the initial velocity vector from the final velocity vector. Horizontally, there is no change since v_x remains v₀ cosθ throughout. Vertically, the velocity changes from +v₀ sinθ (upward) at launch to -v₀ sinθ (downward) at impact on level ground. Thus, Δv = (-v₀ sinθ) - (+v₀ sinθ) = -2v₀ sinθ in the vertical direction. This change is entirely due to the constant acceleration of gravity acting over the total time of flight T_f. Indeed, Δv = a × T_f = (-g) × (2v₀ sinθ / g) = -2v₀ sinθ. This result represents the impulse per unit mass provided by gravity.",
+   "formula": "|\\Delta\\vec{v}| = 2 v_0 \\sin\\theta",
+   "example": "A ball is thrown at 10 m/s at 30°. Initial v_y = 10 sin 30° = 5 m/s. Final v_y = -5 m/s. Change Δv = -5 - 5 = -10 m/s. Magnitude is 10 m/s downwards. Check: 2 × 10 × sin 30° = 20 × 0.5 = 10 m/s.",
+   "shortcut": "Since horizontal velocity is constant, Δv is always equal to (total time of flight) × g.",
+   "insight": "Gravity only changes the vertical part of the velocity; the horizontal part is 'invisible' to the force of gravity.",
+   "trap": "Subtracting magnitudes (v₀ - v₀ = 0). Velocity is a vector; you must subtract components or use vector subtraction.",
+   "ncert": "NCERT Physics XI, 3.9 Projectile Motion",
+   "figure": {
+    "key": "kit/d66176c4b75b5e07.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-065",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s09",
+   "title": "Uniform Circular Motion (UCM)",
+   "gist": "Motion along a circular path at a constant speed where the velocity direction changes at every point.",
+   "core": "Uniform circular motion occurs when an object traverses a circular trajectory with a speed that does not vary. While the speed remains constant, the velocity vector is never constant because its direction is always tangent to the circle, changing at every instant. This continuous change in direction implies that the object is accelerating even though it is not speeding up or slowing down. The term 'uniform' specifically refers to the magnitude of the velocity, not the velocity vector itself. This motion is a special case of two-dimensional motion where the acceleration is always perpendicular to the path. UCM serves as the basis for understanding more complex rotational and orbital dynamics. It only stays 'uniform' if no tangential force acts on the body.",
+   "example": "A fan blade tip moves in a circle of radius 0.5 m at a constant speed of 10 m/s. The speed is constant at 10 m/s at all points, but the velocity at the top is 10i m/s and at the leftmost point is -10j m/s. \nCheck: Speed v = 10 m/s (constant).",
+   "shortcut": "In UCM, speed v and kinetic energy remain constant, but velocity and momentum change.",
+   "insight": "Think of UCM as a constant 'turning' without 'speeding up'. The object is always falling toward the center but moving fast enough to keep missing it.",
+   "trap": "Confusing constant speed with constant velocity; velocity is a vector and its direction change counts as acceleration.",
+   "ncert": "NCERT Physics XI, 3.10 Uniform Circular Motion",
+   "figure": {
+    "key": "kit/1da18d728843dcbb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-066",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s09",
+   "title": "Relation Between Linear and Angular Speed v = ωR",
+   "gist": "The linear speed of a particle in UCM is the product of its angular speed and the radius of its path.",
+   "core": "Linear speed v and angular speed ω are linked by the geometry of the circle. The arc length Δs traveled by a particle is related to the angle Δθ (in radians) by the formula Δs = RΔθ. Dividing both sides by the time interval Δt gives Δs/Δt = R(Δθ/Δt). In the limit of small Δt, Δs/Δt becomes the instantaneous linear speed v, and Δθ/Δt becomes the instantaneous angular speed ω. Thus, v = ωR. This means that for a fixed angular speed, the linear speed is directly proportional to the distance from the axis of rotation. This relationship is fundamental for converting between translational and rotational descriptions of motion. It holds only when ω is expressed in rad/s.",
+   "formula": "v = \\omega R",
+   "example": "A stone is whirled in a circle of radius 0.8 m at an angular speed of 5 rad/s. The linear speed is v = ωR = 5 × 0.8 = 4 m/s.\nCheck: v/R = 4/0.8 = 5 rad/s (correct).",
+   "shortcut": "v = ωR. To get linear, multiply angular by radius.",
+   "insight": "On a spinning disc, the outer edge moves 'faster' (higher v) than the inner part, even though they rotate together (same ω).",
+   "trap": "Forgetting that R must be in meters if v is in m/s and ω is in rad/s.",
+   "ncert": "NCERT Physics XI, 3.10 Uniform Circular Motion",
+   "figure": {
+    "key": "kit/39b79fa66fa27516.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-miap-v3-067",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-motion-in-a-plane",
+   "subtopic_id": "jee-phy-11-motion-in-a-plane-s09",
+   "title": "Centripetal Force F꜀ = mv²/R",
+   "gist": "The net force required to keep an object of mass m moving in a circle of radius R at speed v.",
+   "core": "According to Newton's Second Law, any acceleration requires a net force. For a mass m undergoing centripetal acceleration a꜀, the required net force is F꜀ = ma꜀ = mv²/R = mω²R. This is not a new type of physical force; rather, it is the role played by real forces like tension, friction, gravity, or normal force. Centripetal force always acts toward the center of the circular path. If this force is suddenly removed, the object will cease to move in a circle and will instead fly off along the tangent due to inertia. The magnitude of this force is constant in UCM, but its direction changes as the object moves. It is the 'net' radial force that must equal mv²/R to maintain the circular trajectory.",
+   "formula": "F_c = \\frac{mv^2}{R} = m\\omega^2 R",
+   "example": "A 2 kg stone is tied to a 0.5 m string and whirled at 4 m/s. The tension in the string provides the centripetal force: T = mv²/R = (2 × 4²)/0.5 = 32/0.5 = 64 N.\nCheck: 64 N = 2 kg × (16/0.5) m/s² = 64 N (Correct).",
+   "shortcut": "Centripetal force is just a label for the 'net force toward the center'.",
+   "insight": "Centripetal force is a 'job description', not a 'person'. Gravity can do the job (planets), or tension can (stone on string).",
+   "trap": "Drawing 'centripetal force' as an extra force on a free-body diagram. It IS the resultant of existing forces.",
+   "ncert": "NCERT Physics XI, 3.10 Uniform Circular Motion",
+   "figure": {
+    "key": "kit/408ea40f54938cfd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-miap-v3-046": {
+   "family": "flow",
+   "steps": [
+    "Scalars: Only Magnitude and Units",
+    "Sₜₒₜₐₗ = S₁ + S₂",
+    "algebraic simplicity applies only when",
+    "Check: 17 m and 5 s are both scalars"
+   ]
+  },
+  "wc-phy11-miap-v3-047": {
+   "family": "flow",
+   "steps": [
+    "Physical Dimensions of Scalar",
+    "[λ A⃗] = [λ] × [A⃗]",
+    "rule is strictly enforced in",
+    "Check: 10 kg m/s² is indeed 10 N"
+   ]
+  },
+  "wc-phy11-miap-v3-048": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 45,
+     "len": 2,
+     "label": "A"
+    },
+    {
+     "deg": 45,
+     "len": 0.7,
+     "label": "â"
+    }
+   ]
+  },
+  "wc-phy11-miap-v3-049": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 30,
+     "len": 2,
+     "label": "A"
+    },
+    {
+     "deg": 30,
+     "len": 1,
+     "label": "A/2"
+    }
+   ]
+  },
+  "wc-phy11-miap-v3-050": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "len": 0.6,
+     "label": "λA"
+    },
+    {
+     "deg": 45,
+     "len": 0.6,
+     "label": "λB",
+     "x": 0.6,
+     "y": 0
+    }
+   ],
+   "resultant": "λ(A+B)",
+   "chain": true
+  },
+  "wc-phy11-miap-v3-051": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 30,
+     "len": 1,
+     "label": "A"
+    },
+    {
+     "deg": 30,
+     "len": 2.5,
+     "label": "3A"
+    }
+   ]
+  },
+  "wc-phy11-miap-v3-052": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [],
+   "points": [
+    {
+     "x": 1,
+     "y": 1,
+     "label": "r1"
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "label": "r2"
+    }
+   ]
+  },
+  "wc-phy11-miap-v3-053": {
+   "family": "compare",
+   "cols": [
+    "A",
+    "B"
+   ],
+   "rows": [
+    [
+     "A_x i",
+     "B_x i"
+    ],
+    [
+     "A_y j",
+     "B_y j"
+    ],
+    [
+     "A_z k",
+     "B_z k"
+    ]
+   ]
+  },
+  "wc-phy11-miap-v3-054": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 53,
+     "len": 5,
+     "label": "A",
+     "components": true,
+     "x_comp": "3",
+     "y_comp": "4"
+    },
+    {
+     "deg": -26.5,
+     "len": 2.23,
+     "label": "B",
+     "components": true,
+     "x_comp": "2",
+     "y_comp": "-1"
+    }
+   ],
+   "resultant": "R"
+  },
+  "wc-phy11-miap-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Magnitude of Resultant: The Law of",
+    "R = √(A² + B² + 2AB cosθ)",
+    "formula is valid for any angle θ",
+    "Check: 6.08 N"
+   ]
+  },
+  "wc-phy11-miap-v3-056": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "len": 2,
+     "label": "A"
+    },
+    {
+     "deg": 45,
+     "len": 1,
+     "label": "B"
+    }
+   ],
+   "resultant": "R"
+  },
+  "wc-phy11-miap-v3-057": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "len": 1,
+     "label": "A"
+    },
+    {
+     "deg": 0,
+     "len": 1.5,
+     "label": "B"
+    }
+   ],
+   "resultant": "R"
+  },
+  "wc-phy11-miap-v3-058": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "len": 2,
+     "label": "A"
+    },
+    {
+     "deg": 180,
+     "len": 1.2,
+     "label": "B"
+    }
+   ],
+   "resultant": "R"
+  },
+  "wc-phy11-miap-v3-059": {
+   "family": "flow",
+   "steps": [
+    "Lami's Theorem for Coplanar",
+    "A/(sin α) = B/(sin β) = C/(sin γ)",
+    "is a powerful tool for solving statics",
+    "Check: 3 forces of equal magnitude at"
+   ]
+  },
+  "wc-phy11-miap-v3-060": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "len": 1.5,
+     "label": "v_x",
+     "components": false
+    }
+   ]
+  },
+  "wc-phy11-miap-v3-061": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "v_y (m/s)",
+    "min": -20,
+    "max": 20
+   },
+   "curves": [
+    {
+     "fn": "15-9.8*x",
+     "label": "v_y(t)"
+    }
+   ]
+  },
+  "wc-phy11-miap-v3-062": {
+   "family": "graph",
+   "x": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "y (m)",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "x - 0.1*x**2",
+     "label": "parabola"
+    }
+   ]
+  },
+  "wc-phy11-miap-v3-063": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "y",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "-0.2*(x-5)**2 + 5",
+     "label": "trajectory"
+    }
+   ],
+   "points": [
+    {
+     "x": 5,
+     "y": 5,
+     "label": "H"
+    }
+   ]
+  },
+  "wc-phy11-miap-v3-064": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 30,
+     "len": 1,
+     "label": "v_i"
+    },
+    {
+     "deg": -30,
+     "len": 1,
+     "label": "v_f"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy11-miap-v3-065": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": false,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 45,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ]
+  },
+  "wc-phy11-miap-v3-066": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": true,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 90,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "tangent",
+     "label": "v",
+     "kind": "velocity"
+    }
+   ],
+   "radius_label": "R"
+  },
+  "wc-phy11-miap-v3-067": {
+   "family": "circle",
+   "plane": "horizontal",
+   "string": true,
+   "bodies": [
+    {
+     "id": "P",
+     "at_deg": 90,
+     "label": "m"
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "centre",
+     "label": "F_c",
+     "kind": "force"
+    }
+   ]
+  }
+ }
+}

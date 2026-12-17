@@ -2,7 +2,9 @@
 // subtopic and card counts or "Soon", Biology grouped Botany / Zoology, and a Favourites button.
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { memo, useEffect, useMemo, useState } from "react";
+import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, StyleSheet, View } from "react-native";
+import Animated, { cancelAnimation, Easing, interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { isSubjectId, SUBJECTS } from "@/src/explore/explore";
@@ -15,6 +17,7 @@ import { Marker, subjectHueKey, useHues } from "@/src/tint/tint";
 import { SheetButton, useWater, useWaterHue, WaterBar, WaterSheet, WaterSwitch } from "@/src/tint/water";
 import { T } from "@/src/type/Text";
 import { storage } from "@/src/utils/storage";
+import { BLOOD, BloodGloss } from "@/src/witcards/Balloon";
 import { Chapter, loadCounts, loadSyllabus, subjectChapters, useMarks } from "@/src/witcards/data";
 import { Loading, Page } from "@/src/witcards/Page";
 import { GlassError } from "@/src/kit/WaterKit";
@@ -67,15 +70,7 @@ export default function SubjectPage() {
         <SheetButton testID="subject-favourites-button" icon="star" label="Favourites" onPress={() => router.push(`/favourites/${sid}`)} />
       </View>
       {/* Phase 59 (REQ-1244): the Important section: the cards saved with the balloon, opened in the same viewer */}
-      <Pressable testID="subject-important-open" accessibilityRole="button" accessibilityLabel="Open Important cards" onPress={() => router.push(`/cards/important?subject=${sid}`)}
-        style={({ pressed }) => [styles.important, { borderColor: ink.soft, opacity: pressed ? 0.7 : 1 }]}>
-        <Icon name="star" size={18} color={ink.on} />
-        <View style={{ flex: 1 }}>
-          <T variant="headline" style={{ color: ink.on }}>Important</T>
-          <T testID="subject-important-hint" variant="caption" numberOfLines={1} style={{ color: ink.soft }}>Saved cards, one swipe at a time</T>
-        </View>
-        <Icon name="chevronRight" size={18} color={ink.soft} />
-      </Pressable>
+      <ImportantTab onPress={() => router.push(`/cards/important?subject=${sid}`)} />
       <WaterSwitch testID="subject-class-tabs" value={cls} onChange={pick} ids={["subject-tab-11", "subject-tab-12"]} />
       {syl && total.chapters ? ( // not while the exam / syllabus is still settling (no "0 chapters" flash)
         <View style={{ gap: 8 }}>
@@ -112,6 +107,43 @@ export default function SubjectPage() {
 }
 
 const FIRST_ROWS = 6;
+
+// Phase 62-UI (REQ-1289..1291): the Important tab in glossy blood red. A soft light ray lies on the first diagonal
+// (top-left -> bottom-right) and swings on the tab's centre to the second (top-right -> bottom-left) and back, clipped to
+// the rounded tab: 2.4 s each way, a short rest, eased, on the UI thread; still while Reduce Motion is on.
+const RAY_MS = 2400, RAY_REST = 600, RAY_H = 18;
+const RAY_FADE = ["rgba(255,255,255,0)", "rgba(255,255,255,0.08)", "rgba(255,255,255,0.34)", "rgba(255,255,255,0.08)", "rgba(255,255,255,0)"] as const;
+function ImportantTab({ onPress }: { onPress: () => void }) {
+  const still = useReducedMotion();
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const p = useSharedValue(0);
+  const tilt = box.w ? (Math.atan2(box.h, box.w) * 180) / Math.PI : 0; // the diagonal's angle (length x breadth)
+  useEffect(() => {
+    if (still) { cancelAnimation(p); p.set(0); return; }
+    const e = { duration: RAY_MS, easing: Easing.inOut(Easing.cubic) };
+    p.set(withRepeat(withSequence(withTiming(1, e), withTiming(1, { duration: RAY_REST }), withTiming(0, e), withTiming(0, { duration: RAY_REST })), -1));
+    return () => cancelAnimation(p);
+  }, [still, p]);
+  const ray = useAnimatedStyle(() => ({ transform: [{ rotate: `${interpolate(p.get(), [0, 1], [tilt, -tilt])}deg` }] }), [tilt]);
+  const len = Math.hypot(box.w, box.h) + 24;
+  return (
+    <Pressable testID="subject-important-open" accessibilityRole="button" accessibilityLabel="Open Important cards" onPress={onPress}
+      style={({ pressed }) => [styles.important, { opacity: pressed ? 0.88 : 1, transform: [{ scale: pressed ? 0.985 : 1 }] }]}>
+      <View style={styles.importantClip} onLayout={(e) => { const { width: w, height: h } = e.nativeEvent.layout; setBox((b) => (b.w === w && b.h === h ? b : { w, h })); }}>
+        <BloodGloss />
+        {box.w ? <Animated.View testID="important-tab-ray" pointerEvents="none" style={[styles.ray, { width: len, left: (box.w - len) / 2, top: (box.h - RAY_H) / 2 }, ray]}>
+          <LinearGradient colors={RAY_FADE} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
+        </Animated.View> : null}
+        <View><Icon name="star" size={18} color="#FFFFFF" /></View>
+        <View style={{ flex: 1 }}>
+          <T variant="headline" style={{ color: "#FFFFFF" }}>Important</T>
+          <T testID="subject-important-hint" variant="caption" numberOfLines={1} style={{ color: "rgba(255,255,255,0.88)" }}>Saved cards, one swipe at a time</T>
+        </View>
+        <View><Icon name="chevronRight" size={18} color="rgba(255,255,255,0.88)" /></View>
+      </View>
+    </Pressable>
+  );
+}
 
 // Phase 34e refinements: a fine magazine numeral, one light subtopic line (the first) with a "+N" pill, and on the right the
 // card-count pill in a faint exam water tint (a pearl "Soon" pill when there are none) over the ring once started.
@@ -186,7 +218,9 @@ export function useSeenByChapter(counts: Record<string, number>) {
 }
 
 const styles = StyleSheet.create({
-  important: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, borderRadius: 16, borderWidth: 1 },
+  important: { borderRadius: 16, backgroundColor: BLOOD.base, shadowColor: BLOOD.deep, shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+  importantClip: { minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, borderRadius: 16, borderWidth: 1, borderColor: BLOOD.deep, overflow: "hidden" },
+  ray: { position: "absolute", height: RAY_H },
   sheet: { marginHorizontal: 12, marginBottom: 16 },
   top: { flexDirection: "row", alignItems: "center", gap: 12 },
   row: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingVertical: 14 },

@@ -1,0 +1,454 @@
+{
+"specs": {
+"Measurement: the number of scattered particles is recorded as a function of scattering angle θ.": {
+"family": "rutherford",
+"caption": "Measurement of scattered particles vs angle θ"
+},
+"Observation 1: Most alpha particles pass through the gold foil without any significant deflection.": {
+"family": "rutherford",
+"caption": "Most α-particles pass through foil undeflected"
+},
+"Observation 2: About 0.14% of particles scatter by more than 1 degree.": {
+"family": "rutherford",
+"caption": "Small fraction (0.14%) scattered by θ > 1°"
+},
+"Observation 3: Only 1 in 8000 particles is deflected by more than 90 degrees.": {
+"family": "rutherford",
+"caption": "Rare deflection (1 in 8000) by θ > 90°"
+},
+"Nuclear Model: all positive charge and nearly all mass reside in a tiny nucleus.": {
+"family": "rutherford",
+"caption": "Tiny nucleus containing all positive charge and mass"
+},
+"Atomic Volume: most of the atom is empty space, explaining why most particles pass straight.": {
+"family": "rutherford",
+"caption": "Atom consists mostly of empty space"
+},
+"Electron Arrangement: electrons revolve around the nucleus, similar to planets orbiting the Sun.": {
+"family": "circle",
+"plane": "horizontal",
+"string": false,
+"bodies": [
+{
+"id": "P",
+"at_deg": 45,
+"label": "e"
+}
+],
+"forces": [
+{
+"on": "P",
+"dir": "tangent",
+"label": "v",
+"kind": "velocity"
+}
+],
+"radius_label": "r",
+"caption": "Electrons revolving around nucleus like planets"
+},
+"Coulomb’s Law: the force between alpha particle (+2e) and gold nucleus (+Ze) causes scattering.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 30,
+"mag": 10,
+"label": "F",
+"components": true,
+"x_comp": "F cos θ",
+"y_comp": "F sin θ",
+"angle_label": "θ"
+}
+],
+"resultant": null,
+"caption": "Coulomb force F between α-particle and nucleus"
+},
+"Electrostatic Force: F = (1 / 4πε₀) * (2Ze² / r²), directed radially away from the nucleus.": {
+"family": "vectors",
+"vectors": [
+{
+"deg": 0,
+"mag": 15,
+"label": "F",
+"components": false
+}
+],
+"resultant": null,
+"caption": "Radial repulsive force F = (1/4πε₀)(2Ze²/r²)"
+},
+"Trajectory: alpha particles follow hyperbolic paths due to the 1/r² repulsive electrostatic force.": {
+"family": "rutherford",
+"caption": "Hyperbolic trajectory due to 1/r² repulsive force"
+},
+"Impact Parameter (b): perpendicular distance of the initial velocity vector from the nucleus center.": {
+"family": "rutherford",
+"caption": "Impact parameter b: offset from nucleus center"
+},
+"Angle Dependence: for a small impact parameter, the scattering angle θ is large.": {
+"family": "rutherford",
+"caption": "Small impact parameter b leads to large angle θ"
+},
+"Large 'b': when the impact parameter is large, the particle suffers almost no deflection.": {
+"family": "rutherford",
+"caption": "Large impact parameter b shows minimal deflection"
+},
+"Scattering Formula: Number of particles N(θ) is proportional to 1 / sin⁴(θ/2).": {
+"family": "graph",
+"x": {
+"label": "θ (deg)",
+"min": 10,
+"max": 170
+},
+"y": {
+"label": "N(θ)",
+"min": 0,
+"max": 1000
+},
+"curves": [
+{
+"fn": "1/(sin(x*pi/360)**4)",
+"label": "1/sin⁴(θ/2)"
+}
+],
+"caption": "Scattered particle count N(θ) vs scattering angle"
+},
+"Experimental Confirmation: Geiger-Marsden data perfectly matched the 1/sin⁴(θ/2) prediction for all angles.": {
+"family": "graph",
+"x": {
+"label": "θ",
+"min": 20,
+"max": 160
+},
+"y": {
+"label": "N",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100*(1/sin(x*pi/360)**4)/50",
+"label": "Theoretical"
+}
+],
+"points": [
+{
+"x": 30,
+"y": 80,
+"label": "Data"
+}
+],
+"caption": "Geiger-Marsden experimental data vs theory"
+},
+"Z-Dependence: scattering intensity is proportional to Z², the square of the target atomic number.": {
+"family": "graph",
+"x": {
+"label": "Z",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "N",
+"min": 0,
+"max": 10000
+},
+"curves": [
+{
+"fn": "x**2",
+"label": "N ∝ Z²"
+}
+],
+"caption": "Scattering intensity vs target atomic number Z"
+},
+"KE Dependence: scattering intensity is inversely proportional to the square of initial Kinetic Energy.": {
+"family": "graph",
+"x": {
+"label": "K (MeV)",
+"min": 1,
+"max": 10
+},
+"y": {
+"label": "N",
+"min": 0,
+"max": 100
+},
+"curves": [
+{
+"fn": "100/x**2",
+"label": "N ∝ 1/K²"
+}
+],
+"caption": "Scattering intensity vs initial Kinetic Energy K"
+},
+"Orbital Acceleration: centripetal acceleration (v²/r) makes the revolving electron an accelerating charge.": {
+"family": "circle",
+"plane": "horizontal",
+"string": false,
+"bodies": [
+{
+"id": "P",
+"at_deg": 90,
+"label": "m"
+}
+],
+"forces": [
+{
+"on": "P",
+"dir": "centre",
+"label": "a",
+"kind": "force"
+}
+],
+"caption": "Centripetal acceleration a = v²/r of revolving electron"
+},
+"Postulate 3: Energy is emitted as a photon during transition: hν = E_initial - E_final.": {
+"family": "bohr",
+"ni": 3,
+"nf": 2,
+"caption": "Energy emission hν = E_i - E_f during orbital jump"
+},
+"Force Balance: centripetal force equals Coulomb force: mv²/r = (1 / 4πε₀) * (e² / r²).": {
+"family": "circle",
+"plane": "horizontal",
+"string": false,
+"bodies": [
+{
+"id": "P",
+"at_deg": 90,
+"label": "e"
+}
+],
+"forces": [
+{
+"on": "P",
+"dir": "centre",
+"label": "F",
+"kind": "force"
+}
+],
+"caption": "Force balance: mv²/r = (1/4πε₀)(e²/r²)"
+},
+"Velocity Scaling: orbital velocity v_n = e² / (2nhε₀), meaning v_n ∝ 1/n.": {
+"family": "circle",
+"plane": "horizontal",
+"string": false,
+"bodies": [
+{
+"id": "P",
+"at_deg": 90,
+"label": "e"
+}
+],
+"forces": [
+{
+"on": "P",
+"dir": "tangent",
+"label": "v",
+"kind": "velocity"
+}
+],
+"caption": "Orbital velocity scaling v_n ∝ 1/n"
+},
+"Energy Quantization: E_n = -m e⁴ / (8 ε₀² n² h²), meaning E_n ∝ -1/n².": {
+"family": "hlevels",
+"transitions": [
+[
+2,
+1
+],
+[
+3,
+2
+]
+],
+"caption": "Quantized energy levels E_n ∝ -1/n²"
+},
+"Ground State: n = 1 level of hydrogen has energy -13.6 eV.": {
+"family": "hlevels",
+"transitions": [],
+"caption": "Ground state (n=1) of hydrogen at -13.6 eV"
+},
+"Energy Levels in eV: E_n = -13.6 / n² eV for hydrogen (Z=1).": {
+"family": "hlevels",
+"transitions": [],
+"caption": "Hydrogen energy levels E_n = -13.6/n² eV"
+},
+"Ionization Energy: energy required to remove an electron from the ground state (13.6 eV).": {
+"family": "hlevels",
+"transitions": [
+[
+1,
+5
+]
+],
+"caption": "Ionization: removing electron from n=1 (13.6 eV)"
+},
+"Excited States: levels with n > 1; energy increases (becomes less negative) as n increases.": {
+"family": "hlevels",
+"transitions": [
+[
+2,
+3
+],
+[
+2,
+4
+]
+],
+"caption": "Excited states n > 1 with higher energy values"
+},
+"Spectral Line Frequency: ν = (m e⁴ / 8 ε₀² h³) * (1/n_f² - 1/n_i²).": {
+"family": "hlevels",
+"transitions": [
+[
+3,
+2
+]
+],
+"caption": "Spectral line frequency ν from n_i to n_f jump"
+},
+"Emission Process: photon emitted when an electron jumps from higher n_i to lower n_f.": {
+"family": "bohr",
+"ni": 3,
+"nf": 1,
+"caption": "Photon emission: electron jump from n=3 to n=1"
+},
+"Absorption Process: photon absorbed only if energy exactly matches n_f → n_i gap.": {
+"family": "bohr",
+"ni": 1,
+"nf": 2,
+"caption": "Photon absorption: electron excitation from n=1 to n=2"
+},
+"Bohr Model Limit 2: Cannot predict the relative intensities of spectral lines.": {
+"family": "graph",
+"x": {
+"label": "λ",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Intensity",
+"min": 0,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 8,
+"label": "Hα"
+},
+{
+"x": 2,
+"y": 3,
+"label": "Hβ"
+},
+{
+"x": 3,
+"y": 5,
+"label": "Hγ"
+}
+],
+"caption": "Bohr model cannot predict relative line intensities"
+}
+},
+"report": {
+"template_planned": 41,
+"spec_written": 41,
+"code_ok": 35,
+"judged_ok": 30,
+"ideas": 92,
+"template_coverage_after": 0.326
+},
+"figplan": {
+"J.J. Thomson (1897) discovered electrons as identical negatively charged constituents of all atoms.": "concept",
+"Atoms are electrically neutral; hence, negative electron charge must be balanced by positive charge.": "concept",
+"Thomson's 'plum pudding' model (1898): positive charge distributed uniformly with embedded electrons.": "photo:plum pudding model",
+"Thomson model analogy: electrons are like seeds inside the 'pulp' of a watermelon.": "photo:watermelon seeds",
+"Dense gases/solids emit continuous spectra; rarefied gases emit discrete line spectra when excited.": "photo:emission spectrum",
+"Characteristic spectra: each element emits a specific set of wavelengths (atomic 'fingerprints').": "photo:hydrogen line spectrum",
+"Balmer (1885) found an empirical formula for visible hydrogen spectral lines before Bohr's model.": "concept",
+"Rutherford (1906) proposed scattering alpha particles to investigate internal atomic structure.": "photo:Ernst Rutherford",
+"Geiger and Marsden (1911) performed the alpha-scattering experiment under Rutherford's guidance.": "photo:experimental setup",
+"Alpha-particle source: radioactive Bismuth-214 emitting particles with 5.5 MeV kinetic energy.": "photo:radioactive source",
+"Collimation: lead bricks with a narrow hole produce a fine beam of alpha particles.": "photo:lead collimator",
+"Target: thin gold foil of thickness approximately 2.1 x 10^-7 m (about 1000 atoms thick).": "photo:gold foil",
+"Detector: rotatable microscope with a Zinc Sulphide (ZnS) screen to observe scintillations.": "photo:zinc sulphide screen",
+"Scintillations: brief flashes of light produced when alpha particles strike the ZnS screen.": "photo:light flash",
+"Measurement: the number of scattered particles is recorded as a function of scattering angle θ.": "rutherford",
+"Observation 1: Most alpha particles pass through the gold foil without any significant deflection.": "rutherford",
+"Observation 2: About 0.14% of particles scatter by more than 1 degree.": "rutherford",
+"Observation 3: Only 1 in 8000 particles is deflected by more than 90 degrees.": "rutherford",
+"Significance: large-angle scattering contradicts Thomson’s model; it requires a massive, concentrated positive charge.": "concept",
+"Nuclear Model: all positive charge and nearly all mass reside in a tiny nucleus.": "rutherford",
+"Atomic Volume: most of the atom is empty space, explaining why most particles pass straight.": "rutherford",
+"Electron Arrangement: electrons revolve around the nucleus, similar to planets orbiting the Sun.": "circle",
+"Nuclear Size: estimated at 10^-15 to 10^-14 m; atomic size is 10^-10 m.": "concept",
+"Coulomb’s Law: the force between alpha particle (+2e) and gold nucleus (+Ze) causes scattering.": "vectors",
+"Electrostatic Force: F = (1 / 4πε₀) * (2Ze² / r²), directed radially away from the nucleus.": "vectors",
+"Alpha particles are Helium nuclei (Charge = +2e, Mass ≈ 4 x proton mass).": "concept",
+"Target Nucleus: Gold (Z=79) is much heavier than alpha; it remains stationary during scattering.": "concept",
+"Trajectory: alpha particles follow hyperbolic paths due to the 1/r² repulsive electrostatic force.": "rutherford",
+"Impact Parameter (b): perpendicular distance of the initial velocity vector from the nucleus center.": "rutherford",
+"Angle Dependence: for a small impact parameter, the scattering angle θ is large.": "rutherford",
+"Head-on Collision: when b = 0, the alpha particle is scattered by θ = 180 degrees.": "concept",
+"Large 'b': when the impact parameter is large, the particle suffers almost no deflection.": "rutherford",
+"Scattering Formula: Number of particles N(θ) is proportional to 1 / sin⁴(θ/2).": "graph",
+"Experimental Confirmation: Geiger-Marsden data perfectly matched the 1/sin⁴(θ/2) prediction for all angles.": "graph",
+"Distance of Closest Approach (r₀): distance where KE of alpha converts entirely to PE.": "concept",
+"Energy Conservation at r₀: (1/2)mv² = (1 / 4πε₀) * (2Ze² / r₀).": "concept",
+"Nuclear Size Upper Limit: r₀ for a head-on collision provides the maximum radius of nucleus.": "concept",
+"Calculation: for 5.5 MeV alpha on Gold, r₀ is approximately 3.84 x 10^-14 m.": "concept",
+"Z-Dependence: scattering intensity is proportional to Z², the square of the target atomic number.": "graph",
+"KE Dependence: scattering intensity is inversely proportional to the square of initial Kinetic Energy.": "graph",
+"Single Scattering: thin foil ensures alpha particles interact with only one nucleus on average.": "concept",
+"Multiple Scattering: in thick foils, small deflections add up, blurring the scattering distribution.": "concept",
+"Alpha Momentum: p = √(2mK); high momentum prevents significant deflection by light electrons.": "concept",
+"Electron Influence: electrons are so light they barely affect the trajectory of massive alpha particles.": "concept",
+"Impact Parameter Equation: b = (Z e² cot(θ/2)) / (4π ε₀ K).": "concept",
+"Scattering Cross-section: the effective area presented by a nucleus for scattering into a specific angle.": "concept",
+"Atomic Mass: Rutherford concluded the nucleus contains >99.9% of the atom's mass.": "concept",
+"Isotopes Discovery: Rutherford’s work led to identifying radioactive isotopes like Thoron.": "concept",
+"Nuclear vs Atomic Radius: nucleus is 10,000 to 100,000 times smaller than the atom.": "concept",
+"Planetary Model Flaw: accelerated charges must radiate electromagnetic energy according to classical EM.": "concept",
+"Orbital Acceleration: centripetal acceleration (v²/r) makes the revolving electron an accelerating charge.": "circle",
+"Spiral Collapse: radiating energy causes the electron to lose speed and spiral into the nucleus.": "photo:spiral path",
+"Stability Paradox: classical theory predicts atoms should collapse in ~10^-10 seconds.": "concept",
+"Spectral Paradox: spiraling electrons should emit a continuous spectrum, not observed discrete lines.": "concept",
+"Frequency Change: as radius decreases, orbital frequency changes, causing a range of emitted wavelengths.": "concept",
+"Classical Limit: Rutherford model cannot explain why only specific wavelengths are emitted.": "concept",
+"Mass concentration: the core must be dense enough to reflect a fast-moving alpha particle.": "concept",
+"Electric Field: extremely high E-field near the nucleus (10^21 V/m) causes large deflections.": "concept",
+"Target Choice: Gold is preferred because it is highly malleable (can be made very thin).": "photo:gold foil",
+"Historical Context: Rutherford's model replaced Thomson's, shifting the focus to a central nucleus.": "concept",
+"Emission Line Spectrum: discrete bright lines on a dark background from excited gas atoms.": "photo:emission spectrum",
+"Absorption Spectrum: dark lines in a continuous spectrum where the gas absorbs specific wavelengths.": "photo:absorption spectrum",
+"Identity Match: absorption lines of a gas correspond exactly to its emission line wavelengths.": "photo:spectral comparison",
+"Postulate 1: Electrons move in 'stationary states' without radiating energy, despite acceleration.": "concept",
+"Postulate 2: Angular momentum (L) is quantized; L = n * (h / 2π).": "concept",
+"Postulate 3: Energy is emitted as a photon during transition: hν = E_initial - E_final.": "bohr",
+"Force Balance: centripetal force equals Coulomb force: mv²/r = (1 / 4πε₀) * (e² / r²).": "circle",
+"Bohr Radius (a₀): radius of the n=1 orbit in hydrogen, ≈ 0.529 Å.": "concept",
+"Radius Scaling: official Bohr radius r_n = n²h²ε₀ / (πm e²), meaning r_n ∝ n².": "concept",
+"Velocity Scaling: orbital velocity v_n = e² / (2nhε₀), meaning v_n ∝ 1/n.": "circle",
+"Kinetic Energy (K): K = (1/2)mv² = e² / (8πε₀r); always positive.": "concept",
+"Potential Energy (U): U = -e² / (4πε₀r); negative for bound systems.": "concept",
+"Total Energy (E): E = K + U = -e² / (8πε₀r); E = -K = U/2.": "concept",
+"Energy Quantization: E_n = -m e⁴ / (8 ε₀² n² h²), meaning E_n ∝ -1/n².": "hlevels",
+"Ground State: n = 1 level of hydrogen has energy -13.6 eV.": "hlevels",
+"Energy Levels in eV: E_n = -13.6 / n² eV for hydrogen (Z=1).": "hlevels",
+"Negative Energy Sign: indicates the electron is bound to the nucleus by attractive forces.": "concept",
+"Ionization Energy: energy required to remove an electron from the ground state (13.6 eV).": "hlevels",
+"Excited States: levels with n > 1; energy increases (becomes less negative) as n increases.": "hlevels",
+"Spectral Line Frequency: ν = (m e⁴ / 8 ε₀² h³) * (1/n_f² - 1/n_i²).": "hlevels",
+"Emission Process: photon emitted when an electron jumps from higher n_i to lower n_f.": "bohr",
+"Absorption Process: photon absorbed only if energy exactly matches n_f → n_i gap.": "bohr",
+"Rydberg Constant (R): defined as m e⁴ / (8 ε₀² c h³); R ≈ 1.097 x 10⁷ m⁻¹.": "concept",
+"De Broglie Argument: electrons exhibit wave-particle duality; orbits are standing waves.": "photo:standing wave circle",
+"Resonance Condition: constructive interference occurs if the orbit circumference is an integer number of wavelengths.": "photo:standing wave circle",
+"Wave Equation: 2π r_n = nλ, where λ is the de Broglie wavelength.": "photo:standing wave circle",
+"Momentum Relation: substitute λ = h / mv into the standing wave condition.": "concept",
+"Derivation Output: 2π r = n(h / mv) rearranges to mvr = nh / 2π.": "concept",
+"Quantization Explanation: Bohr's 2nd postulate arises from the wave nature of electrons.": "concept",
+"Bohr Model Limit 1: Applicable only to hydrogenic atoms (one electron, e.g., He⁺, Li²⁺).": "concept",
+"Bohr Model Limit 2: Cannot predict the relative intensities of spectral lines.": "graph",
+"Bohr Model Limit 3: Fails to account for electron-electron repulsive forces in multi-electron atoms.": "concept"
+}
+}

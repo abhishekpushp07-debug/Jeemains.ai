@@ -1,0 +1,610 @@
+{
+ "plan": {
+  "s04": [
+   "Calculate total work from F-x graphs by subtracting areas below the displacement axis from areas above.",
+   "For piecewise linear forces, calculate work by summing the areas of individual rectangles and trapeziums."
+  ],
+  "s05": [
+   "The work-energy theorem acts as a scalar integral form of Newton’s vector-based second law.",
+   "Unlike Newton’s laws, the work-energy theorem does not provide explicit information regarding time.",
+   "For forces like F = k/x, work involves natural logarithms, specifically W = k ln(xf/xi)."
+  ],
+  "s06": [
+   "Gravitational potential energy V=mgh assumes a constant g, valid only when height h << Earth's radius.",
+   "Potential energy represents stored capacity for action by virtue of a body's position or configuration.",
+   "Non-conservative forces are path-dependent; work done depends on the specific trajectory or speed taken."
+  ],
+  "s07": [
+   "A force is conservative if the work done by it over any closed path is zero.",
+   "Mechanical energy conservation requires that only conservative forces perform work on the system."
+  ],
+  "s08": [
+   "Spring work Ws = 0.5k(xi² - xf²) depends solely on endpoints, confirming the force is conservative.",
+   "The ratio k/m has dimensions [T⁻²], relating spring stiffness and mass to system time period.",
+   "Maximum speed vm = xm sqrt(k/m) occurs at equilibrium where all potential energy becomes kinetic."
+  ],
+  "s09": [
+   "Under constant power P, a vehicle's velocity v increases proportionally to the square root of time.",
+   "In constant power systems, force F = P/v must decrease as the object's speed increases."
+  ]
+ },
+ "batches": [],
+ "dropped": [],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "verify": {
+  "checked": 9,
+  "agreed": 9,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 0,
+  "full_check": false,
+  "flags": 0
+ },
+ "dupes": [],
+ "vision": [
+  {
+   "title": "Work as the Area Under the F-x Curve",
+   "key": "kit/cf8b4074c6bfe938.webp",
+   "pass": false,
+   "why": "Example describes force rising from 0 to 10 N over 4 m, but graph shows decreasing force.",
+   "round": 1
+  },
+  {
+   "title": "Work-Energy Theorem for a Variable Force",
+   "key": "kit/c6caa9956a233760.webp",
+   "pass": true,
+   "why": "Accurately depicts variable force work-energy theorem with F(x) curve and integral area W = delta K.",
+   "round": 1
+  },
+  {
+   "title": "The Scalar and Integral Nature of Work-Energy",
+   "key": "kit/3995cee882b076d9.webp",
+   "pass": true,
+   "why": "Clear comparison table correctly showing vector vs scalar properties matching the card.",
+   "round": 1
+  },
+  {
+   "title": "Gravitational Potential Energy: V(h) = mgh",
+   "key": "kit/65746090c0e77277.webp",
+   "pass": true,
+   "why": "Clear diagram showing mass m at height h with weight mg and ground reference.",
+   "round": 1
+  },
+  {
+   "title": "The Scope of Potential Energy",
+   "key": "kit/7dcd924425ad679f.webp",
+   "pass": true,
+   "why": "Accurately depicts the conservative spring force example with block, spring and force vector.",
+   "round": 1
+  },
+  {
+   "title": "Total Mechanical Energy: E = K + V",
+   "key": "kit/4ab55894e1da5302.webp",
+   "pass": false,
+   "why": "Example involves mass 2 kg, speed 10 m/s, height 5 m, not shown.",
+   "round": 1
+  },
+  {
+   "title": "Spring Energy: ½mv² + ½kx² = E",
+   "key": "kit/81357b1e80e35485.webp",
+   "pass": true,
+   "why": "Accurately depicts the mass-spring system on a frictionless surface with correct forces and clean labels.",
+   "round": 1
+  },
+  {
+   "title": "Maximum Speed Formula: v_m = x_m √(k/m)",
+   "key": "kit/560e4d63aa862587.webp",
+   "pass": true,
+   "why": "Dimensional analysis table correctly verifies consistency of the maximum speed formula.",
+   "round": 1
+  },
+  {
+   "title": "Power: The rate of work delivery",
+   "key": "kit/fa71b3bf794c8c08.webp",
+   "pass": false,
+   "why": "Example uses a crane lifting mass; diagram shows a block pulled on a surface.",
+   "round": 1
+  },
+  {
+   "title": "Work as the Area Under the F-x Curve",
+   "key": "kit/ccda67b9a7de0921.webp",
+   "pass": true,
+   "why": "Accurately represents F-x curve area for work with proper labels and clean layout.",
+   "round": 2
+  },
+  {
+   "title": "Total Mechanical Energy: E = K + V",
+   "key": "kit/969880e78422d391.webp",
+   "pass": true,
+   "why": "Accurately represents the mass, velocity, height, and forces from the worked example.",
+   "round": 2
+  },
+  {
+   "title": "The Scalar and Integral Nature of Work-Energy",
+   "key": "kit/bc95bf8921ccc4d2.webp",
+   "pass": true,
+   "why": "Valid text-box flow accurately showing the spatial integration of Newton's second law into work-energy theorem.",
+   "round": 2
+  },
+  {
+   "title": "Power: The rate of work delivery",
+   "key": "kit/b689f1c68efe0d6c.webp",
+   "pass": false,
+   "why": "Example uses a crane lifting mass, but diagram shows a moving car.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 1,
+  "sent_to_respec": 1
+ },
+ "figure_unresolved": [
+  "Power: The rate of work delivery"
+ ],
+ "concept_figures": 2,
+ "import": {
+  "checked": 9,
+  "imported": 9,
+  "added": 9,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-weap-v3-066",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subtopic_id": "jee-phy-11-work-energy-and-power-s04",
+   "title": "Work as the Area Under the F-x Curve",
+   "gist": "On a graph of Force vs. Displacement, the area bounded by the curve and the x-axis represents the work done.",
+   "core": "The geometric interpretation of the work integral is the area under the F(x) curve. For any displacement interval, the area between the function plot, the x-axis, and the vertical lines at xi and xf gives the magnitude of work. If the force is positive and displacement is positive, the area is above the axis and work is positive. If the force is negative (opposing motion), the area falls below the axis and represents negative work. This visual method is extremely useful for linear variations, where the area forms simple shapes like triangles or trapezoids, avoiding complex calculus.",
+   "formula": "W = \\text{Area under } F\\text{-}x \\text{ graph}",
+   "example": "A force increases linearly from 0 to 10 N over 4 m, then stays constant for 2 m. Work = Area of triangle + Area of rectangle. W = (1/2 × 4 × 10) + (2 × 10) = 20 + 20 = 40 J.\nCheck: Units are N × m = J.",
+   "shortcut": "For linear graphs, use W = (Average Force) × (Total Displacement).",
+   "insight": "Area under a graph always represents the product of the quantities on the two axes; here, Force × Displacement.",
+   "trap": "Treating area below the x-axis as positive. Work is a signed quantity; area below the axis is negative work.",
+   "ncert": "NCERT Physics XI, 5.5 Work Done by a Variable Force",
+   "figure": {
+    "key": "kit/ccda67b9a7de0921.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-weap-v3-067",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subtopic_id": "jee-phy-11-work-energy-and-power-s05",
+   "title": "Work-Energy Theorem for a Variable Force",
+   "gist": "For a force that changes with position, the change in kinetic energy equals the integral of the force over the displacement.",
+   "core": "When a force F(x) varies with position, we calculate work by integration: W = ∫ F(x) dx from initial position xi to final position xf. Using dK = F dx, we integrate both sides to find K_f - K_i = ∫ F(x) dx. This proves that even for non-constant forces, the net work done equals the total change in the particle's kinetic energy. This theorem is a powerful tool because it relates speeds at two points without requiring knowledge of the specific time taken or the intermediate acceleration values. It holds for any path in one dimension as long as F is the net force.",
+   "formula": "K_f - K_i = \\int_{x_i}^{x_f} F(x) dx",
+   "example": "A force F = 3x² N acts on a block from x = 1 m to x = 2 m. The work done is ∫ 3x² dx = [x³] from 1 to 2, which is 2³ - 1³ = 8 - 1 = 7 J. If the block started at rest (K_i = 0), its final kinetic energy K_f is 7 J.\nCheck: Joule is the unit of work and energy.",
+   "shortcut": "The area under a Force-position (F-x) graph always represents the change in kinetic energy.",
+   "insight": "Think of integration as 'summing up' tiny bits of work (F·Δx) done over infinitesimal steps where the force is nearly constant.",
+   "trap": "Using a simple F × d calculation when the force is variable; you must integrate.",
+   "ncert": "NCERT Physics XI, 5.6 The Work-energy Theorem for a Variable Force",
+   "figure": {
+    "key": "kit/c6caa9956a233760.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-weap-v3-068",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subtopic_id": "jee-phy-11-work-energy-and-power-s05",
+   "title": "The Scalar and Integral Nature of Work-Energy",
+   "gist": "The Work-Energy theorem is a scalar, time-integrated version of Newton’s Second Law, losing directional and temporal details.",
+   "core": "Newton’s Second Law (F = ma) is a vector relation that provides instantaneous information about a system's dynamics in three dimensions. In contrast, the Work-Energy (WE) theorem is a scalar equation, meaning it only tracks the magnitude of energy and not the direction of motion. Because the WE theorem is derived by integrating the second law over a spatial interval, the specific 'moment-to-moment' time information is 'integrated over' and hidden. While this makes solving for final speeds much easier, the theorem cannot directly tell us the time elapsed or the direction of the velocity vector. It is most effective when only initial and final states are of interest.",
+   "formula": "W_{net} = \\Delta K",
+   "example": "A 2 kg object is pushed with a 10 N force for 5 m. Work = 10 × 5 = 50 J. Regardless of whether the path was straight or curved, if the force was always parallel to displacement, ΔK = 50 J. We cannot find the time taken without more kinematic data.\nCheck: Scalar sum; no direction needed for energy.",
+   "shortcut": "Use WE theorem for 'speed and distance' problems; use F = ma for 'acceleration and time' problems.",
+   "insight": "Energy is a 'tally' of action. Like a bank balance, it tells you the net result of transactions (work) but not the exact schedule or direction of the spending.",
+   "trap": "Trying to find the direction of motion or the time taken using ONLY the work-energy theorem.",
+   "ncert": "NCERT Physics XI, 5.6 The Work-energy Theorem for a Variable Force",
+   "figure": {
+    "key": "kit/bc95bf8921ccc4d2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-weap-v3-069",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subtopic_id": "jee-phy-11-work-energy-and-power-s06",
+   "title": "Gravitational Potential Energy: V(h) = mgh",
+   "gist": "Near Earth's surface, the potential energy of a mass m at height h is the work done against gravity to lift it there.",
+   "core": "For objects near the Earth's surface (h ≪ Rₑ), the gravitational force mg is approximately constant. To lift a mass m to a height h at a constant speed, an external agent must do work equal to (force × displacement) = mg × h. This work is stored as gravitational potential energy, V(h) = mgh. We typically choose the ground as the reference point where V = 0, though any level can be the zero-reference since only differences in V matter. If the object is released, this stored energy converts back into kinetic energy. This formula is a local approximation; for large distances from Earth, the variation of g must be considered using the universal law of gravitation.",
+   "formula": "V(h) = mgh",
+   "example": "A 0.5 kg ball is lifted 10 m high. V = mgh = 0.5 × 9.8 × 10 = 49 J. If it falls, it hits the ground with KE = ½mv² = 49 J. Speed v = √(2 × 9.8 × 10) = 14 m/s. Check: ½(0.5)(14)² = 0.25 × 196 = 49 J.",
+   "shortcut": "For every 1 meter a 1 kg mass rises on Earth, it gains about 9.8 Joules (roughly 10 J) of potential energy.",
+   "insight": "Lifting an object is like charging a battery; you are 'storing' the work you did in the gravitational field.",
+   "trap": "Using h as the distance traveled along a slope instead of the vertical height. Only vertical displacement matters for V = mgh.",
+   "ncert": "NCERT Physics XI, 5.7 The Concept of Potential Energy",
+   "figure": {
+    "key": "kit/65746090c0e77277.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-weap-v3-070",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subtopic_id": "jee-phy-11-work-energy-and-power-s06",
+   "title": "The Scope of Potential Energy",
+   "gist": "Potential energy is only defined for conservative forces where work done is stored and fully recoverable as kinetic energy.",
+   "core": "The concept of potential energy is not universal to all forces. It applies strictly to 'conservative forces' like gravity, electrostatic, and spring forces. In these cases, the work done against the force is not lost; it is stored as configuration energy. When the external constraints are removed, the system returns to its original state, and the stored work is recovered as kinetic energy. For non-conservative forces like friction or air resistance, the work done is dissipated as heat or sound and cannot be fully recovered by merely reversing the path. Therefore, we cannot define a 'potential energy of friction'. The existence of a potential energy function V(x) implies that the force is conservative.",
+   "example": "A block is pushed 2 m against a spring (k=100 N/m). Work = ½kx² = ½(100)(2²) = 200 J. This is stored as PE. When released, the block gets 200 J of KE. In contrast, pushing it 2 m against 100 N friction costs 200 J that is lost to heat. Check: Recoverable vs Dissipated energy.",
+   "shortcut": "If you can't 'get the energy back' by letting the object return, you can't define a potential energy for that force.",
+   "insight": "Potential energy is like a savings account (conservative), while friction is like a spending expense (non-conservative).",
+   "trap": "Trying to calculate 'potential energy' for a block sliding on a rough surface. Friction is non-conservative; it has no PE.",
+   "ncert": "NCERT Physics XI, 5.7 The Concept of Potential Energy",
+   "figure": {
+    "key": "kit/7dcd924425ad679f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-weap-v3-071",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subtopic_id": "jee-phy-11-work-energy-and-power-s07",
+   "title": "Total Mechanical Energy: E = K + V",
+   "gist": "The sum of a body's kinetic energy (K) and potential energy (V) defines its total mechanical energy.",
+   "core": "In mechanics, we define the total mechanical energy E as the scalar sum of the energy due to motion (K) and the energy due to position or configuration (V). Kinetic energy is given by ½mv², while potential energy V(x) is defined for conservative forces such that the force F(x) = -dV/dx. While K is always non-negative, V can be positive, negative, or zero depending on the chosen reference point. This total energy represents the system's capacity to perform work. The individual components K and V may change as the body moves, but their combined value E serves as the fundamental quantity in energy analysis. It characterizes the state of a system at any instant.",
+   "formula": "E = K + V",
+   "example": "A 2 kg ball is moving at 10 m/s at a height of 5 m above the ground. Taking g = 10 m/s², K = ½(2)(10)² = 100 J and V = mgh = (2)(10)(5) = 100 J. The total mechanical energy E = 100 + 100 = 200 J.\nCheck: Total energy unit is J.",
+   "shortcut": "Always define a reference level where V = 0 before calculating the total mechanical energy E to ensure consistency.",
+   "insight": "Think of E as a fixed budget; K and V are like two different currencies you can exchange, but the total wealth remains the same if no external work is done.",
+   "trap": "Confusing total energy with net force; a body can have high mechanical energy even if the net force on it is zero.",
+   "ncert": "NCERT Physics XI, 5.8 The Conservation of Mechanical Energy",
+   "figure": {
+    "key": "kit/969880e78422d391.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-weap-v3-072",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subtopic_id": "jee-phy-11-work-energy-and-power-s08",
+   "title": "Spring Energy: ½mv² + ½kx² = E",
+   "gist": "The sum of a spring's kinetic energy and elastic potential energy remains constant throughout its motion on a frictionless surface.",
+   "core": "For a block of mass m attached to an ideal spring with constant k, the total mechanical energy E is conserved. As the block moves, energy oscillates between kinetic (K = ½mv²) and potential (V = ½kx²). This holds because the spring force F = -kx is a conservative force, meaning work done by it depends only on the start and end positions, not the path. In a cyclic motion, the net work by the spring is zero. The equilibrium position (x=0) is typically defined as the zero point of potential energy. This conservation law applies only when non-conservative forces like friction are absent.",
+   "formula": "\\frac{1}{2}mv^2 + \\frac{1}{2}kx^2 = E",
+   "example": "A 0.5 kg block moves on a spring (k = 200 N/m). If its speed is 2 m/s at x = 0.1 m, E = ½(0.5)(2)² + ½(200)(0.1)² = 1.0 + 1.0 = 2.0 J. At x = 0, E is entirely kinetic, so ½(0.5)v² = 2.0, giving v = √8 ≈ 2.83 m/s. Check: Energy unit is J.",
+   "shortcut": "Total Energy E always equals the maximum Potential Energy (at x = x_m) or maximum Kinetic Energy (at x = 0).",
+   "insight": "Think of energy as a liquid being poured back and forth between two cups (K and V); though the amount in each cup changes, the total volume remains the same.",
+   "trap": "Forgetting to square x or v in the energy terms, or neglecting friction if the surface is rough.",
+   "ncert": "NCERT Physics XI, 5.9 The Potential Energy of a Spring",
+   "figure": {
+    "key": "kit/81357b1e80e35485.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-weap-v3-073",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subtopic_id": "jee-phy-11-work-energy-and-power-s08",
+   "title": "Maximum Speed Formula: v_m = x_m √(k/m)",
+   "gist": "The maximum speed of an oscillating mass is proportional to the amplitude and the square root of the stiffness-to-mass ratio.",
+   "core": "By equating the total energy at the equilibrium position (all kinetic) to the total energy at the maximum displacement (all potential), we get ½m v_m² = ½k x_m². Rearranging this for v_m gives v_m = x_m √(k/m). This relation shows that to increase the maximum speed, one can either increase the amplitude of stretch x_m, use a stiffer spring (higher k), or use a lighter mass (lower m). The term √(k/m) has the dimensions of [T⁻¹], making the equation dimensionally consistent [L T⁻¹]. This formula assumes no friction.",
+   "formula": "v_m = x_m \\sqrt{\\frac{k}{m}}",
+   "example": "A mass of 2 kg is attached to a spring with k = 50 N/m and stretched by x_m = 0.1 m. The maximum speed v_m = 0.1 × √(50/2) = 0.1 × √25 = 0.1 × 5 = 0.5 m/s. Check: Unit is m/s.",
+   "shortcut": "v_m is simply Amplitude times 'omega' (ω), where ω = √(k/m).",
+   "insight": "Stiffer springs (high k) snap back faster, while heavier masses (high m) are harder to speed up due to inertia.",
+   "trap": "Inverting the ratio under the square root (using m/k instead of k/m). Check units: N/m divided by kg gives 1/s².",
+   "ncert": "NCERT Physics XI, 5.9 The Potential Energy of a Spring",
+   "figure": {
+    "key": "kit/560e4d63aa862587.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-weap-v3-074",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-work-energy-and-power",
+   "subtopic_id": "jee-phy-11-work-energy-and-power-s09",
+   "title": "Power: The rate of work delivery",
+   "gist": "Power is defined as the time rate at which work is performed or energy is transformed from one form to another.",
+   "core": "In mechanics, simply knowing the total work done is often insufficient; we must also know how fast that work is accomplished. Power measures this urgency. It is the time-derivative of work. If a machine does a large amount of work in a very short interval, its power output is high. Conversely, a weak engine might do the same work but over a much longer duration. This concept is vital for characterizing engines, motors, and human physical exertion. Power remains a scalar quantity even though it involves the rate of vector-based work. It is valid for all types of energy transfers, including heat and electrical work.",
+   "example": "A crane lifts a 500 kg mass to a height of 20 m in 10 s. The work done W = mgh = 500 × 10 × 20 = 100,000 J. The rate of doing this work is W/t = 100,000 / 10 = 10,000 J/s. \nCheck: Power is work per unit time, so J/s is correct.",
+   "shortcut": "Power is to work what velocity is to displacement; it tells you 'how fast' energy flows.",
+   "insight": "An athlete and a toddler both climb a flight of stairs. Both do the same work against gravity, but the athlete has more power because they do it faster.",
+   "trap": "Confusing power with energy. Energy is the capacity to do work (the tank), power is the rate of using it (the pipe flow).",
+   "ncert": "NCERT Physics XI, 5.10 Power",
+   "figure": {
+    "key": "kit/bdf01df1fd3da53a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-weap-v3-066": {
+   "family": "graph",
+   "x": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "F (N)",
+    "min": 0,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "2.5*x",
+     "label": ""
+    }
+   ],
+   "shade": {
+    "fn": "2.5*x",
+    "from": 0,
+    "to": 4,
+    "label": "W = ∫F dx"
+   }
+  },
+  "wc-phy11-weap-v3-067": {
+   "family": "graph",
+   "x": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "F (N)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "0.5*x**2",
+     "label": "F(x)"
+    }
+   ],
+   "shade": {
+    "fn": "0.5*x**2",
+    "from": 1,
+    "to": 4,
+    "label": "W = ΔK"
+   }
+  },
+  "wc-phy11-weap-v3-068": {
+   "family": "flow",
+   "steps": [
+    "F = m(dv/dt)",
+    "F·dx = m(dv/dt)·dx",
+    "F·dx = mv·dv",
+    "∫F·dx = Δ(1/2 mv²)"
+   ]
+  },
+  "wc-phy11-weap-v3-069": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "B",
+     "shape": "ball",
+     "label": "m",
+     "on": "free",
+     "x": 0.5,
+     "y": 0.6
+    }
+   ],
+   "forces": [
+    {
+     "on": "B",
+     "dir": "down",
+     "label": "mg",
+     "kind": "force"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.6,
+     "y": 0.3,
+     "text": "h"
+    }
+   ]
+  },
+  "wc-phy11-weap-v3-070": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "bodies": [
+    {
+     "id": "S",
+     "shape": "block",
+     "label": "m",
+     "on": "surface",
+     "t": 0.8
+    }
+   ],
+   "springs": [
+    {
+     "from": "wall",
+     "to": "S"
+    }
+   ],
+   "forces": [
+    {
+     "on": "S",
+     "dir": "left",
+     "label": "F_s",
+     "kind": "force"
+    }
+   ]
+  },
+  "wc-phy11-weap-v3-071": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "m",
+     "shape": "ball",
+     "label": "m",
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "m",
+     "dir": "up",
+     "label": "v",
+     "kind": "velocity"
+    },
+    {
+     "on": "m",
+     "dir": "down",
+     "label": "mg",
+     "kind": "force"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.6,
+     "y": 0.5,
+     "text": "h=5m, v=10m/s"
+    }
+   ]
+  },
+  "wc-phy11-weap-v3-072": {
+   "family": "mechanics",
+   "surface": {
+    "type": "floor"
+   },
+   "wall": true,
+   "bodies": [
+    {
+     "id": "A",
+     "shape": "block",
+     "label": "m",
+     "on": "surface",
+     "t": 0.7
+    }
+   ],
+   "springs": [
+    {
+     "from": "wall",
+     "to": "A"
+    }
+   ],
+   "forces": [
+    {
+     "on": "A",
+     "dir": "down",
+     "label": "mg",
+     "kind": "force"
+    }
+   ]
+  },
+  "wc-phy11-weap-v3-073": {
+   "family": "dims",
+   "terms": [
+    {
+     "name": "v_m",
+     "L": 1,
+     "T": -1
+    },
+    {
+     "name": "x_m (k/m)^{1/2}",
+     "L": 1,
+     "T": -1
+    }
+   ]
+  },
+  "wc-phy11-weap-v3-074": {
+   "family": "flow",
+   "steps": [
+    "Power: The rate of work delivery",
+    "is valid for all types of energy",
+    "Check: Power is work per unit time, so"
+   ]
+  }
+ }
+}

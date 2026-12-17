@@ -1,0 +1,3728 @@
+{
+ "plan": {
+  "s01": [
+   "Origin: Named after Magnesia, Greece where magnetic ore deposits were found.",
+   "Earth's magnetism: Field points approximately from geographic South to geographic North.",
+   "Free suspension: A bar magnet aligns in the geographic North-South direction.",
+   "Pole naming: Tip pointing North is the 'North pole'; pointing South is 'South pole'.",
+   "Magnetic forces: Like poles repel; unlike poles attract.",
+   "Monopoles: Isolated North or South poles do not exist in nature.",
+   "Breaking a magnet: Results in two smaller, complete magnets with weaker properties.",
+   "Magnetic materials: Magnets can be synthesized from iron and its alloys.",
+   "Iron filings: The pattern visualizes field lines and suggests a dipole nature.",
+   "Solenoid similarity: Field patterns of solenoids and bar magnets are nearly identical.",
+   "Field Lines (1): They form continuous closed loops, unlike electrostatic lines.",
+   "Comparison: Electric lines start at +q and end at -q; magnetic lines are endless.",
+   "Field Lines (2): The tangent at any point gives the net magnetic field B.",
+   "Field Lines (3): Line density (per unit area) indicates the field's magnitude.",
+   "Field Lines (4): Lines never intersect; field direction at any point is unique.",
+   "Mapping B: Use a compass needle to trace field line orientations in space.",
+   "Ampere’s Hypothesis: All magnetic phenomena stem from circulating currents.",
+   "Solenoid analogy: Cutting a solenoid produces two functional, smaller solenoids.",
+   "Field direction: Emerges from the North pole face and enters the South pole face.",
+   "Axial Field (Finite Solenoid): Derivation shows B is proportional to $m/r^3$ at large distances.",
+   "Torque: $\\vec{\\tau} = \\vec{m} \\times \\vec{B}$ in a uniform magnetic field.",
+   "Potential Energy: $U = -\\vec{m} \\cdot \\vec{B}$ for a dipole in a magnetic field.",
+   "Stable Equilibrium: Occurs when $\\vec{m}$ is parallel to $\\vec{B}$ (minimum energy).",
+   "Unstable Equilibrium: Occurs when $\\vec{m}$ is anti-parallel to $\\vec{B}$ (maximum energy).",
+   "Work Done: Rotating from $\\theta_1$ to $\\theta_2$ equals $mB(\\cos\\theta_1 - \\cos\\theta_2)$.",
+   "Oscillations: A needle in field B performs SHM for small angular displacements.",
+   "Time Period: $T = 2\\pi \\sqrt{I / (mB)}$ where $I$ is moment of inertia.",
+   "Determination of m: Use $T = 2\\pi \\sqrt{I / (mB)}$ to calculate $m$ or $B$.",
+   "Short Magnet (Axial): $B = (\\mu_0 / 4\\pi) (2m / r^3)$ directed along $\\vec{m}$.",
+   "Short Magnet (Equatorial): $B = (\\mu_0 / 4\\pi) (m / r^3)$ directed opposite to $\\vec{m}$.",
+   "B-ratio: For a short magnet, axial field is twice the equatorial field at distance r.",
+   "Electrostatic Analogy: Replace $1/\\epsilon_0$ with $\\mu_0$, $\\vec{p}$ with $\\vec{m}$, and $\\vec{E}$ with $\\vec{B}$.",
+   "Field at any $(r, \\theta)$: $B = (\\mu_0 / 4\\pi) (m / r^3) \\sqrt{3 \\cos^2 \\theta + 1}$.",
+   "Field Direction: $\\tan \\alpha = 0.5 \\tan \\theta$, where $\\alpha$ is angle with radius vector.",
+   "Magnetic Length ($L_m$): Typically $0.84$ times the geometric length ($L_g$).",
+   "Longitudinal Cut: Cutting along length halves $m$ but keeps pole strength constant.",
+   "Transverse Cut: Cutting across length halves $m$ and length; pole strength constant.",
+   "Force between magnets: For short dipoles, $F$ varies as $1/r^4$.",
+   "Neutral Points: Where external field exactly cancels the magnet's field ($B_{net}=0$).",
+   "Force on Charge: $\\vec{F} = q(\\vec{v} \\times \\vec{B})$ is always normal to field lines.",
+   "Moment with Zero Charge: Neutral systems have magnetic moments if charges move internally.",
+   "Self-Torque: A bar magnet cannot exert a torque on itself.",
+   "Compass Alignment: Needle always aligns with the local net magnetic field vector."
+  ],
+  "s02": [
+   "Gauss’s Law for Magnetism: The net magnetic flux through any closed surface is zero.",
+   "Flux Definition: $\\Delta\\phi_B = \\vec{B} \\cdot \\Delta\\vec{S}$ for a small area element.",
+   "Integral Form: $\\oint \\vec{B} \\cdot d\\vec{S} = 0$ for any closed boundary.",
+   "Physical Meaning: Magnetic monopoles do not exist; field lines are continuous loops.",
+   "Comparison: Electrostatic flux is $q/\\epsilon_0$; magnetic flux is always zero.",
+   "Source/Sinks: There are no sources (starting points) or sinks (ending points) for B.",
+   "Field lines inside magnet: Run from South pole to North pole.",
+   "Field lines outside magnet: Run from North pole to South pole.",
+   "Toroid: Magnetic field is completely confined within the core; zero flux outside.",
+   "Solenoid Fringing: Field lines must curve at ends to satisfy Ampere's Law.",
+   "Hypothetical Monopole: If $q_m$ existed, Gauss flux would equal $\\mu_0 q_m$."
+  ],
+  "s03": [
+   "Magnetisation ($M$): Defined as the net magnetic moment per unit volume ($m_{net}/V$).",
+   "M Units: Measured in Ampere per metre ($A\\,m^{-1}$); dimensions $[L^{-1}A]$.",
+   "Magnetic Intensity ($H$): Field contribution from external currents, defined as $H = B/\\mu_0 - M$.",
+   "Total Magnetic Field: $B = \\mu_0(H + M)$, combining external and material effects.",
+   "Magnetic Susceptibility ($\\chi$): Dimensionless measure of material response; defined by $M = \\chi H$.",
+   "Relative Permeability ($\\mu_r$): Dimensionless quantity $\\mu_r = 1 + \\chi$, relating B to H."
+  ],
+  "s04": [
+   "Classification: Materials are categorized by susceptibility ($\\chi$): negative, small positive, or large positive.",
+   "Diamagnetism: Tendency to move from stronger to weaker magnetic field regions.",
+   "Diamagnetic Field: Field lines are expelled; internal field is slightly reduced.",
+   "Diamagnetism Origin: Induced orbital moments oppose the external field (Lenz’s Law).",
+   "Meissner Effect: Perfect diamagnetism in superconductors where $\\chi = -1$ and $\\mu_r = 0$.",
+   "Paramagnetism: Weakly magnetised in the direction of the external field.",
+   "Paramagnetic Field: Field lines are concentrated inside; internal field is slightly enhanced.",
+   "Paramagnetism Origin: Partial alignment of permanent atomic dipoles against thermal motion.",
+   "Ferromagnetism: Strongly magnetised dipoles move towards regions of high magnetic field.",
+   "Domains: Macroscopic volumes ($1\\,\\text{mm}$) where atomic dipoles align spontaneously in one direction.",
+   "Domain Growth: External fields cause domains to rotate or expand in the field direction.",
+   "Saturated Magnetisation: Occurs when all dipoles are perfectly aligned at low temperatures/high fields."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 5
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s02",
+   "ideas": 3,
+   "cards": 3
+  },
+  {
+   "sub": "s03",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s04",
+   "ideas": 4,
+   "cards": 4
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Iron filings: The pattern of a magnetic dipole",
+   "why": [
+    "core 127 words",
+    "core 127 words (90-120)"
+   ]
+  },
+  {
+   "title": "Magnetic field direction: The Tangent Rule",
+   "why": [
+    "core 127 words",
+    "figure: vector 'B': magnitude 10 is not a number of the card",
+    "figure: vector 'B': angle 45° is not one of the card's angles",
+    "core 127 words (90-120)",
+    "formula is not an equation"
+   ]
+  },
+  {
+   "title": "Mapping B with a compass needle",
+   "why": [
+    "core 132 words",
+    "figure: torque: angle = 45 is not the card's number",
+    "core 132 words (90-120)"
+   ]
+  },
+  {
+   "title": "Time Period of Magnetic Oscillations",
+   "why": [
+    "core 81 words (90-120)"
+   ]
+  },
+  {
+   "title": "Magnetic Force on a Moving Charge: F = q(v × B)",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "other: section misclassified; F=qvB belongs to NCERT Chapter 4, not Section 5.2."
+   ]
+  },
+  {
+   "title": "Magnetic Domains: Spontaneous Alignment Regions",
+   "why": [
+    "verify: still disagrees after arbitration",
+    "numeric: gist's 10^11 atoms contradicts example's 10^20 atoms for the same 1 mm domain size."
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure shows 1820 ('1820') - not in the card's text",
+  "figure shows 1833 ('1833') - not in the card's text",
+  "free-body figure: body A, B has no force drawn",
+  "core 127 words",
+  "core 127 words (90-120)",
+  "core 127 words",
+  "figure: vector 'B': magnitude 10 is not a number of the card",
+  "figure: vector 'B': angle 45° is not one of the card's angles",
+  "core 127 words (90-120)",
+  "formula is not an equation",
+  "core 132 words",
+  "figure: torque: angle = 45 is not the card's number",
+  "core 132 words (90-120)",
+  "figure: vector 'm': magnitude 8 is not a number of the card",
+  "figure: vector 'm': magnitude 6 is not a number of the card",
+  "core 81 words (90-120)",
+  "formula is not an equation",
+  "figure: vector 'B': magnitude 8 is not a number of the card",
+  "free-body figure: body M has no force drawn",
+  "figure: vector 'B_net': magnitude 10 is not a number of the card",
+  "figure: vector 'B_net': angle 45° is not one of the card's angles",
+  "figure: vector 'm': magnitude 8 is not a number of the card",
+  "figure: vector 'm': angle 45° is not one of the card's angles",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "formula is not an equation",
+  "figure: vector 'M': magnitude 15 is not a number of the card",
+  "formula is not an equation"
+ ],
+ "verify": {
+  "checked": 68,
+  "agreed": 64,
+  "disputed": 4,
+  "card_wrong": 3,
+  "verifier_wrong": 1,
+  "changed": 2,
+  "dropped": 2,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Origin of Magnetism: The Island of Magnesia",
+    "issues": [
+     "other: the origin of magnetism belongs to NCERT section 5.1 Introduction, not 5.2 The Bar Magnet",
+     "fact: Magnesia is a region on the Greek mainland, not an island"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Magnesia is a mainland region, not an island; section reference should be 5.1.",
+    "changed": [
+     "gist"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Ampere’s Hypothesis: Magnetism from Current",
+    "issues": [
+     "numeric: magnetic moment m should be approx 8.8e-24 A m^2, not 9.27e-4 A m^2"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Dipole moment IA gives about 8.8e-24 A m^2, not 9.27e-4 A m^2.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Magnetic Force on a Moving Charge: F = q(v × B)",
+    "issues": [
+     {
+      "field": "other",
+      "issue": "other: idea does not belong to section; F=qvB is in NCERT Chapter 4, not Section 5.2."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Force law F=qvB belongs to NCERT Chapter 4, not Section 5.2.",
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "other: section misclassified; F=qvB belongs to NCERT Chapter 4, not Section 5.2."
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Magnetic Domains: Spontaneous Alignment Regions",
+    "issues": [
+     "numeric: calculation 10^-9 * 10^-9 = 10^11 is wrong; density 10^29 with volume 10^-9 gives 10^20 atoms"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Arithmetic error: 10^-9 x 10^29 = 10^20 atoms, not 10^11; example and numbers must agree.",
+    "changed": [
+     "core",
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      "numeric: gist's 10^11 atoms contradicts example's 10^20 atoms for the same 1 mm domain size."
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 10,
+  "sample_flagged_cards": 7,
+  "full_check": true,
+  "flags": 61
+ },
+ "dupes": [
+  "Solenoid Analogy: Splitting a Magnet",
+  "Non-existence of Magnetic Monopoles"
+ ],
+ "vision": [
+  {
+   "title": "Origin of Magnetism: The Island of Magnesia",
+   "key": "kit/713bd5d97ae1580c.webp",
+   "pass": false,
+   "why": "Text is cut off inside the top box.",
+   "round": 1
+  },
+  {
+   "title": "Earth's Magnetic Field Direction",
+   "key": "kit/4b9c7e22849579a6.webp",
+   "pass": false,
+   "why": "Diagram shows electric charges instead of Earth's magnetic dipole field lines.",
+   "round": 1
+  },
+  {
+   "title": "Free Suspension and Alignment",
+   "key": "kit/8fdae86d4f26dddc.webp",
+   "pass": false,
+   "why": "Diagram shows a pivoted lever instead of a freely suspended bar magnet.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic Pole Naming Convention",
+   "key": "kit/2d4372755479d056.webp",
+   "pass": false,
+   "why": "Diagram shows solenoid magnetic field instead of bar magnet with compass as per card.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic Forces: Attraction and Repulsion",
+   "key": "kit/071a19223da35f0d.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly and formula and content mismatch card.",
+   "round": 1
+  },
+  {
+   "title": "Non-existence of Magnetic Monopoles",
+   "key": "kit/891b275c6c9f3be4.webp",
+   "pass": false,
+   "why": "Diagram shows an isolated electric charge with radial field lines, which is incorrect for magnetic monopoles.",
+   "round": 1
+  },
+  {
+   "title": "Effect of Cutting a Bar Magnet",
+   "key": "kit/848c25d8b1c51f23.webp",
+   "pass": false,
+   "why": "Diagram lacks the visual illustration of cutting the magnet and the worked example steps.",
+   "round": 1
+  },
+  {
+   "title": "Synthesis of Artificial Magnets",
+   "key": "kit/994f3415ee3dfb81.webp",
+   "pass": false,
+   "why": "The idea is better shown via a physical diagram of a solenoid aligning magnetic domains.",
+   "round": 1
+  },
+  {
+   "title": "Bar Magnet as an equivalent solenoid",
+   "key": "kit/1c991e915ed1f9df.webp",
+   "pass": true,
+   "why": "Accurately represents the equivalent solenoid concept and its axial magnetic field formula.",
+   "round": 1
+  },
+  {
+   "title": "Field Lines: Continuous closed loops",
+   "key": "kit/77ff2302caa5fc78.webp",
+   "pass": false,
+   "why": "Magnetic field lines concept is visual and requires a bar magnet with loop field lines.",
+   "round": 1
+  },
+  {
+   "title": "Electric vs Magnetic field lines: The dipole comparison",
+   "key": "kit/545f46eab5fa4a4c.webp",
+   "pass": false,
+   "why": "Contains incorrect physics statements about monopoles and work done in electrostatics.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic field strength: Line density",
+   "key": "kit/3c8bb84657307577.webp",
+   "pass": false,
+   "why": "Text is cut off ('Line'), and formula contains a visible underscore symbol.",
+   "round": 1
+  },
+  {
+   "title": "Field lines never intersect",
+   "key": "kit/ff94afc0f9c8d0fb.webp",
+   "pass": false,
+   "why": "Card example specifies two North poles, but diagram shows like charges with electric field lines.",
+   "round": 1
+  },
+  {
+   "title": "Ampere’s Hypothesis: Magnetism from Current",
+   "key": "kit/31e5c9194489a85f.webp",
+   "pass": false,
+   "why": "Text inside the boxes is abruptly cut off.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic Field Lines: Direction and Loops",
+   "key": "kit/4452aacd610a3be8.webp",
+   "pass": false,
+   "why": "Shows electric charges instead of a magnetic dipole and continuous magnetic field loops.",
+   "round": 1
+  },
+  {
+   "title": "Axial Field of a Finite Solenoid: B ∝ m/r³",
+   "key": "kit/10e730b5cfa0bebe.webp",
+   "pass": false,
+   "why": "Formula text is truncated and lacks proper mathematical formatting symbols.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic Torque: τ = m × B",
+   "key": "kit/127afffae9f00bd6.webp",
+   "pass": false,
+   "why": "The magnetic field B is not shown uniformly, dipole angle is missing, and labels are confusing.",
+   "round": 1
+  },
+  {
+   "title": "Potential Energy of a Dipole: U = -→m · →B",
+   "key": "kit/a11a0981f8004d1d.webp",
+   "pass": false,
+   "why": "The text cuts off abruptly with 'U =' and the flow is incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Stable Equilibrium: Minimum Potential Energy",
+   "key": "kit/234edf2904f1f73e.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly lists key quantities and steps for stable equilibrium.",
+   "round": 1
+  },
+  {
+   "title": "Unstable Equilibrium: Maximum Potential Energy",
+   "key": "kit/7309eebc714f1a6c.webp",
+   "pass": true,
+   "why": "Accurately shows magnetic moment m anti-parallel to field B at 180 degrees.",
+   "round": 1
+  },
+  {
+   "title": "Work Done in Rotating a Magnetic Dipole",
+   "key": "kit/3ecf8e6725bd703c.webp",
+   "pass": false,
+   "why": "Diagram shows magnetic torque/couple, but card is about work done rotating a dipole.",
+   "round": 1
+  },
+  {
+   "title": "Oscillations of a Magnetic Needle in a Field",
+   "key": "kit/269eb7a1cb3ed99e.webp",
+   "pass": true,
+   "why": "Valid text-box flow cleanly showing needle oscillation title and the restoring torque formula.",
+   "round": 1
+  },
+  {
+   "title": "Experimental Determination of m and B",
+   "key": "kit/7c5bff6fbaae09a4.webp",
+   "pass": false,
+   "why": "Shows electrolysis instead of magnetic moment and external field determination.",
+   "round": 1
+  },
+  {
+   "title": "Axial Magnetic Field of a Short Bar Magnet",
+   "key": "kit/f6ff08b0eedcaa03.webp",
+   "pass": false,
+   "why": "Formula contains incorrect notation and formatting issues like 'BA' instead of vector B_A.",
+   "round": 1
+  },
+  {
+   "title": "Equatorial Magnetic Field of a Short Bar Magnet",
+   "key": "kit/92b76247bfa7e1cf.webp",
+   "pass": false,
+   "why": "Shows generic electric field lines, not the equatorial magnetic field of a bar magnet.",
+   "round": 1
+  },
+  {
+   "title": "Field Ratio for a Short Magnet",
+   "key": "kit/834a917abb5b85ba.webp",
+   "pass": true,
+   "why": "The diagram clearly compares axial and equatorial field formulas, perfectly matching the card's 2:1 ratio.",
+   "round": 1
+  },
+  {
+   "title": "The Electrostatic-Magnetic Analogy",
+   "key": "kit/2553a9bc942118ca.webp",
+   "pass": true,
+   "why": "Venn diagram clearly maps the electrostatic-magnetic analogy parameters and shared dipole laws.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic field at any general point (r, θ)",
+   "key": "kit/20d464ea071c391a.webp",
+   "pass": false,
+   "why": "The text-box flow is disjointed, cuts off mid-sentence, and fails to list coherent key steps.",
+   "round": 1
+  },
+  {
+   "title": "Direction of the magnetic field: tan α = 0.5 tan θ",
+   "key": "kit/226fcf10c7f502be.webp",
+   "pass": false,
+   "why": "The diagram lacks the dipole magnetic field geometry and formula tan alpha = 0.5 tan theta.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic Length vs Geometric Length",
+   "key": "kit/666e3eb3b4fb6796.webp",
+   "pass": false,
+   "why": "The diagram is incomplete, cutting off text and failing to show the bar magnet comparison.",
+   "round": 1
+  },
+  {
+   "title": "Longitudinal Cut: Slicing a magnet along its length",
+   "key": "kit/8721f8798850dda4.webp",
+   "pass": true,
+   "why": "Accurately represents longitudinal cut with correct magnetic moment, pole strength, and constant length formulas.",
+   "round": 1
+  },
+  {
+   "title": "Transverse Cut: Slicing a magnet across its length",
+   "key": "kit/1b5def8189b12f5a.webp",
+   "pass": true,
+   "why": "Clearly shows original vs transversely cut magnet properties using well-formatted text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Force between short magnets: The 1/r⁴ law",
+   "key": "kit/ce911faa085b0ede.webp",
+   "pass": true,
+   "why": "Accurately shows F vs r curve for the 1/r^4 law with correct labeling.",
+   "round": 1
+  },
+  {
+   "title": "Neutral Points: Where Bnet = 0",
+   "key": "kit/058d875373b204b2.webp",
+   "pass": true,
+   "why": "Accurately represents the neutral point condition with opposing magnetic fields equal in magnitude.",
+   "round": 1
+  },
+  {
+   "title": "Moment with Zero Charge: Magnetic Dipole of Neutral Atoms",
+   "key": "kit/16e767a09c095886.webp",
+   "pass": false,
+   "why": "The text contains hallucinated/incorrect phrases like 'result falls for a toroid'.",
+   "round": 1
+  },
+  {
+   "title": "Self-Torque: Internal Magnetic Forces",
+   "key": "kit/d0dcfa4d61e25ba9.webp",
+   "pass": false,
+   "why": "Diagram labels external magnetic field forces incorrectly as B_ext pointing outwards, missing self-torque details.",
+   "round": 1
+  },
+  {
+   "title": "Compass Alignment: Response to Net Magnetic Field",
+   "key": "kit/309ec1eb10ebf3c4.webp",
+   "pass": false,
+   "why": "The text boxes contain truncated text and do not display the complete worked example or physics diagram.",
+   "round": 1
+  },
+  {
+   "title": "Gauss’s Law for Magnetism",
+   "key": "kit/9cb73e090376e7ee.webp",
+   "pass": false,
+   "why": "Shows electric charge field lines instead of magnetic flux / closed surface setup.",
+   "round": 1
+  },
+  {
+   "title": "Defining Magnetic Flux ΔφB",
+   "key": "kit/629935c9229d850d.webp",
+   "pass": false,
+   "why": "Angle theta should be between the area vector Delta S and magnetic field B, not the x-axis.",
+   "round": 1
+  },
+  {
+   "title": "The Integral Form of Gauss’s Law",
+   "key": "kit/12898e6f6917b60c.webp",
+   "pass": false,
+   "why": "The text cuts off mid-sentence ('Gauss's') and formula rendering has artifacts.",
+   "round": 1
+  },
+  {
+   "title": "Comparing Electric and Magnetic Flux",
+   "key": "kit/a480e6f332dfba50.webp",
+   "pass": true,
+   "why": "The flowchart correctly summarizes electric and magnetic flux comparisons and Gauss's laws.",
+   "round": 1
+  },
+  {
+   "title": "Absence of Sources and Sinks",
+   "key": "kit/66075689261b3fba.webp",
+   "pass": true,
+   "why": "Valid text-box flow correctly presenting the non-visual concept and check step.",
+   "round": 1
+  },
+  {
+   "title": "Field Lines Inside a Magnet",
+   "key": "kit/ebd89b9fff246de2.webp",
+   "pass": false,
+   "why": "Diagram shows electric charges and field lines instead of a bar magnet's magnetic field lines.",
+   "round": 1
+  },
+  {
+   "title": "Field Lines Outside a Magnet",
+   "key": "kit/85c16eb03235acac.webp",
+   "pass": false,
+   "why": "The card needs a visual diagram of magnetic field lines around a bar magnet, not text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic Flux in a Toroid: Confinement Rule",
+   "key": "kit/f7ad4830d1c83b63.webp",
+   "pass": false,
+   "why": "The worked example text box contains solenoid data instead of toroid flux confinement steps.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic Field Fringing and Ampere's Law",
+   "key": "kit/5ad900e6d10a9fc2.webp",
+   "pass": false,
+   "why": "The text box cuts off 'Ampere\\'s Law' and the formula has a rendering error ('Ienclosed').",
+   "round": 1
+  },
+  {
+   "title": "Hypothetical Monopoles and Gauss's Law",
+   "key": "kit/bf201ff0bd2d539a.webp",
+   "pass": false,
+   "why": "The text-box flow contains truncated titles ('Hypothetical Monopoles and Gauss's') and irrelevant step ('To date').",
+   "round": 1
+  },
+  {
+   "title": "Magnetisation M: Net moment per unit volume",
+   "key": "kit/ee3f9f2736c4f5ba.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly inside boxes and sentences are incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Units and Dimensions of Magnetisation M",
+   "key": "kit/2c5b231a56096228.webp",
+   "pass": false,
+   "why": "Top text box is incomplete: ends abruptly at 'Units and Dimensions of'.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic Intensity H: The External Driver",
+   "key": "kit/cbf2a5364d57dc68.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly and flow contains incomplete phrases and formatting issues.",
+   "round": 1
+  },
+  {
+   "title": "Total Magnetic Field B = μ₀(H + M)",
+   "key": "kit/1262a8f21e2f0a68.webp",
+   "pass": false,
+   "why": "The text equation is abruptly cut off at \\u03bc\\u2080, making the flow incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Magnetic Susceptibility χ: Material Response",
+   "key": "kit/cff7d0f946e022af.webp",
+   "pass": true,
+   "why": "Accurately depicts M versus H for paramagnetic and diamagnetic materials with correct susceptibility signs.",
+   "round": 1
+  },
+  {
+   "title": "Relative Permeability μᵣ = 1 + χ",
+   "key": "kit/87d0f72d5fb1b5fb.webp",
+   "pass": true,
+   "why": "Clear, accurate comparison between vacuum and material equations for relative permeability.",
+   "round": 1
+  },
+  {
+   "title": "Classification of Magnetic Materials by χ",
+   "key": "kit/09a9629c063e6bc8.webp",
+   "pass": true,
+   "why": "Clear, accurate summary table classifying magnetic materials by susceptibility and relative permeability.",
+   "round": 1
+  },
+  {
+   "title": "Diamagnetism: Repulsion from Strong Fields",
+   "key": "kit/566a0f6a33b1b2f9.webp",
+   "pass": true,
+   "why": "Correctly shows diamagnetic sample repelled from strong to weak magnetic field region.",
+   "round": 1
+  },
+  {
+   "title": "Field Lines in Diamagnets: Flux Expulsion",
+   "key": "kit/e867bb03ed23d212.webp",
+   "pass": false,
+   "why": "Diamagnetic field lines and flux expulsion should be visually illustrated rather than simple text boxes.",
+   "round": 1
+  },
+  {
+   "title": "Origin of Diamagnetism: Lenz's Law at Atomic Scale",
+   "key": "kit/c6aa021c8e09003b.webp",
+   "pass": false,
+   "why": "Formula notation has formatting error (Minduced instead of M_induced).",
+   "round": 1
+  },
+  {
+   "title": "Meissner Effect: Perfect Diamagnetism",
+   "key": "kit/7e96ae1f30243112.webp",
+   "pass": false,
+   "why": "Text is cut off inside the top box ('Meissner Effect: Perfect').",
+   "round": 1
+  },
+  {
+   "title": "Paramagnetism: Weak Attraction to Fields",
+   "key": "kit/06093c3e2fbc63c0.webp",
+   "pass": true,
+   "why": "Accurately shows paramagnetic rod moving toward the stronger magnetic field region with correct force direction.",
+   "round": 1
+  },
+  {
+   "title": "Field Lines in Paramagnets: Flux Concentration",
+   "key": "kit/85d24e3f6bb638cb.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly at 'Flux', non-visual diagram fails to show field lines.",
+   "round": 1
+  },
+  {
+   "title": "Origin of Paramagnetism: Dipole Alignment",
+   "key": "kit/d4dbf33aa49c8e84.webp",
+   "pass": true,
+   "why": "Accurately shows magnetization curve versus B0/T reaching saturation as described.",
+   "round": 1
+  },
+  {
+   "title": "Ferromagnetism: Strong Attraction and Alignment",
+   "key": "kit/9d902dd569538409.webp",
+   "pass": true,
+   "why": "Clean text-box flow correctly presenting key concept and worked example check.",
+   "round": 1
+  },
+  {
+   "title": "Domain Growth and Rotation in External Fields",
+   "key": "kit/da46b52b6df94d99.webp",
+   "pass": false,
+   "why": "First text box has awkward line break \\",
+   "round": 1
+  },
+  {
+   "title": "Saturated Magnetisation at Extremes",
+   "key": "kit/81b407cfeccc4ff3.webp",
+   "pass": true,
+   "why": "Accurately shows M vs H saturation curve with proper labeling and asymptotic behavior.",
+   "round": 1
+  },
+  {
+   "title": "Origin of Magnetism: The Island of Magnesia",
+   "key": "kit/bd35218f6965e983.webp",
+   "pass": true,
+   "why": "Accurately depicts magnetite attracting iron nail with 0.05 N force and resulting acceleration.",
+   "round": 2
+  },
+  {
+   "title": "Free Suspension and Alignment",
+   "key": "kit/b840a020a24baadf.webp",
+   "pass": false,
+   "why": "Diagram shows a pivoted rod with generic torque formula instead of a suspended bar magnet.",
+   "round": 2
+  },
+  {
+   "title": "Magnetic Pole Naming Convention",
+   "key": "kit/119ea686f1c6e641.webp",
+   "pass": true,
+   "why": "Accurately depicts repulsion between bar magnet N pole and compass N pole as stated.",
+   "round": 2
+  },
+  {
+   "title": "Magnetic Forces: Attraction and Repulsion",
+   "key": "kit/9dc770737c452bf7.webp",
+   "pass": true,
+   "why": "Accurately depicts repulsive magnetic force between like poles with worked example values.",
+   "round": 2
+  },
+  {
+   "title": "Field Lines: Continuous closed loops",
+   "key": "kit/3f154ea98cf4f2dd.webp",
+   "pass": true,
+   "why": "Clean comparison table correctly highlights differences between electric and magnetic field lines.",
+   "round": 2
+  },
+  {
+   "title": "Field lines never intersect",
+   "key": "kit/492f7d7163363dec.webp",
+   "pass": false,
+   "why": "Card discusses magnetic field lines and bar magnets, but diagram shows electric charges.",
+   "round": 2
+  },
+  {
+   "title": "Magnetic Torque: τ = m × B",
+   "key": "kit/68b5636a90d6a42b.webp",
+   "pass": false,
+   "why": "The bar magnet is horizontal instead of at 30 degrees, and B labels forces incorrectly.",
+   "round": 2
+  },
+  {
+   "title": "Work Done in Rotating a Magnetic Dipole",
+   "key": "kit/fe502c86fb8646b2.webp",
+   "pass": true,
+   "why": "Accurately depicts rotating a magnetic dipole from 0 to 60 degrees.",
+   "round": 2
+  },
+  {
+   "title": "Axial Magnetic Field of a Short Bar Magnet",
+   "key": "kit/ac60609f11c142f2.webp",
+   "pass": true,
+   "why": "Accurately shows axial magnetic field vector aligned with magnetic moment vector m.",
+   "round": 2
+  },
+  {
+   "title": "Self-Torque: Internal Magnetic Forces",
+   "key": "kit/e5ff67747e7fa850.webp",
+   "pass": false,
+   "why": "The diagram labels internal forces as Fext, violating the card's focus on internal magnetic forces.",
+   "round": 2
+  },
+  {
+   "title": "Compass Alignment: Response to Net Magnetic Field",
+   "key": "kit/5a4e5eb58b964441.webp",
+   "pass": false,
+   "why": "Diagram shows a pivoted rod with generic torque formula, completely mismatching compass needle alignment card.",
+   "round": 2
+  },
+  {
+   "title": "Defining Magnetic Flux ΔφB",
+   "key": "kit/e553bb5f14f9cefe.webp",
+   "pass": true,
+   "why": "Accurately depicts magnetic flux vector dot product with 60 degree angle matching example.",
+   "round": 2
+  },
+  {
+   "title": "The Integral Form of Gauss’s Law",
+   "key": "kit/17a2ee206a202029.webp",
+   "pass": false,
+   "why": "Diagram shows electric charges and field lines instead of magnetic dipole flux through a closed sphere.",
+   "round": 2
+  },
+  {
+   "title": "Field Lines Inside a Magnet",
+   "key": "kit/6b6550f75c191abb.webp",
+   "pass": false,
+   "why": "Diagram shows electric charges and field lines instead of a bar magnet's magnetic field.",
+   "round": 2
+  },
+  {
+   "title": "Magnetisation M: Net moment per unit volume",
+   "key": "kit/09fc0d799b984b20.webp",
+   "pass": true,
+   "why": "Diagram correctly shows vector magnetisation M along the x-axis with clear labeling.",
+   "round": 2
+  },
+  {
+   "title": "Field Lines in Diamagnets: Flux Expulsion",
+   "key": "kit/0f09ed8d2e44ea3c.webp",
+   "pass": false,
+   "why": "Diagram shows an electric charge field instead of diamagnetic flux expulsion.",
+   "round": 2
+  },
+  {
+   "title": "Origin of Diamagnetism: Lenz's Law at Atomic Scale",
+   "key": "kit/c970ce7037a9f595.webp",
+   "pass": true,
+   "why": "Correctly shows the induced magnetic moment opposing the external magnetic field.",
+   "round": 2
+  },
+  {
+   "title": "Domain Growth and Rotation in External Fields",
+   "key": "kit/1f7bb6bcfb0225ef.webp",
+   "pass": false,
+   "why": "Diagram fails to clearly depict domain growth and rotation processes described in the card.",
+   "round": 2
+  },
+  {
+   "title": "Bar Magnet as an equivalent solenoid",
+   "key": "kit/a90dc85191e9e347.webp",
+   "pass": true,
+   "why": "Clearly compares bar magnet and equivalent solenoid with matching formulas and magnetic moments.",
+   "round": 2
+  },
+  {
+   "title": "Oscillations of a Magnetic Needle in a Field",
+   "key": "kit/e32e1dff8882c063.webp",
+   "pass": true,
+   "why": "Correct tau vs theta graph showing linear restoring torque with negative slope matching formula.",
+   "round": 2
+  },
+  {
+   "title": "Field Ratio for a Short Magnet",
+   "key": "kit/55fd88c45fe63d56.webp",
+   "pass": true,
+   "why": "Accurately represents the axial and equatorial fields and worked example values for a short magnet.",
+   "round": 2
+  },
+  {
+   "title": "The Electrostatic-Magnetic Analogy",
+   "key": "kit/8ebff5d4b4e77045.webp",
+   "pass": true,
+   "why": "Clear comparison table correctly matching all electrostatic and magnetic analogy parameters.",
+   "round": 2
+  },
+  {
+   "title": "Transverse Cut: Slicing a magnet across its length",
+   "key": "kit/9c94879e38cdf9ca.webp",
+   "pass": true,
+   "why": "Accurately represents the transverse cut example values and equations with clear text boxes.",
+   "round": 2
+  },
+  {
+   "title": "Relative Permeability μᵣ = 1 + χ",
+   "key": "kit/ee1ddf5a96ef7a9e.webp",
+   "pass": false,
+   "why": "Graph only shows one line instead of distinct lines for vacuum and material.",
+   "round": 2
+  },
+  {
+   "title": "Classification of Magnetic Materials by χ",
+   "key": "kit/cfb2b864be99d497.webp",
+   "pass": false,
+   "why": "Diamagnetic and paramagnetic slopes are interchanged; diamagnetic should have negative slope.",
+   "round": 2
+  },
+  {
+   "title": "Free Suspension and Alignment",
+   "key": "kit/10fb202e1ed2f2fc.webp",
+   "pass": false,
+   "why": "Labels show magnetic field B instead of forces, and formatting uses '4e-5' instead of standard notation.",
+   "round": 3
+  },
+  {
+   "title": "Effect of Cutting a Bar Magnet",
+   "key": "kit/d5d88d6a5dcd1821.webp",
+   "pass": false,
+   "why": "Bar magnets depicted as circles with random arrows is confusing and incorrect.",
+   "round": 3
+  },
+  {
+   "title": "Electric vs Magnetic field lines: The dipole comparison",
+   "key": "kit/77aa647a422dcc44.webp",
+   "pass": true,
+   "why": "Clean comparison table correctly contrasting electric and magnetic dipoles according to the card.",
+   "round": 3
+  },
+  {
+   "title": "Field lines never intersect",
+   "key": "kit/bf85f151efd6a5fe.webp",
+   "pass": false,
+   "why": "Card discusses magnetic field lines of two North poles, but diagram shows electric field of two positive charges.",
+   "round": 3
+  },
+  {
+   "title": "Ampere’s Hypothesis: Magnetism from Current",
+   "key": "kit/37abee2cb61915bf.webp",
+   "pass": true,
+   "why": "Clearly illustrates atomic current loop, velocity, and magnetic moment formula for Ampere's hypothesis.",
+   "round": 3
+  },
+  {
+   "title": "Potential Energy of a Dipole: U = -→m · →B",
+   "key": "kit/e97834c03dfe88a9.webp",
+   "pass": false,
+   "why": "Diagram draws a mechanical lever and torque formula instead of a magnetic dipole in field.",
+   "round": 3
+  },
+  {
+   "title": "Experimental Determination of m and B",
+   "key": "kit/7fab402efe56f61e.webp",
+   "pass": false,
+   "why": "Contains formatting error '2e-4' instead of proper scientific notation.",
+   "round": 3
+  },
+  {
+   "title": "Self-Torque: Internal Magnetic Forces",
+   "key": "kit/3243265623119675.webp",
+   "pass": true,
+   "why": "Accurately shows internal magnetic forces in equal and opposite pairs giving zero net torque.",
+   "round": 3
+  },
+  {
+   "title": "Compass Alignment: Response to Net Magnetic Field",
+   "key": "kit/d90876827d32c6b5.webp",
+   "pass": true,
+   "why": "Accurately represents magnetic moment m at 90 degrees to magnetic field B with correct labels.",
+   "round": 3
+  },
+  {
+   "title": "Field Lines Inside a Magnet",
+   "key": "kit/95e063044dcc0de8.webp",
+   "pass": false,
+   "why": "Shows electric charges instead of a bar magnet with internal field lines.",
+   "round": 3
+  },
+  {
+   "title": "Units and Dimensions of Magnetisation M",
+   "key": "kit/01c968b1836975db.webp",
+   "pass": true,
+   "why": "The text-box flow correctly breaks down the worked example steps for Magnetisation calculation.",
+   "round": 3
+  },
+  {
+   "title": "Magnetic Intensity H: The External Driver",
+   "key": "kit/114596a08ade16fb.webp",
+   "pass": true,
+   "why": "Accurate text-box flow illustrating the solenoid worked example steps clearly and cleanly.",
+   "round": 3
+  },
+  {
+   "title": "Total Magnetic Field B = μ₀(H + M)",
+   "key": "kit/6e076e128eca314a.webp",
+   "pass": false,
+   "why": "Labels overlap and incorrect positioning of mu_0 H and mu_0 M components.",
+   "round": 3
+  },
+  {
+   "title": "Domain Growth and Rotation in External Fields",
+   "key": "kit/149f2f5e05c06986.webp",
+   "pass": false,
+   "why": "Fails to show domain growth or rotation; only a simple vector arrow.",
+   "round": 3
+  },
+  {
+   "title": "Longitudinal Cut: Slicing a magnet along its length",
+   "key": "kit/0eee7e4d7002b002.webp",
+   "pass": false,
+   "why": "Longitudinal cut diagram shows two separate circular faces instead of two longitudinal rectangular bar strips.",
+   "round": 3
+  },
+  {
+   "title": "Relative Permeability μᵣ = 1 + χ",
+   "key": "kit/6c144d224acbc401.webp",
+   "pass": true,
+   "why": "Accurately illustrates B vs H graph with correct relative permeability values and paramagnetic example.",
+   "round": 3
+  },
+  {
+   "title": "Ferromagnetism: Strong Attraction and Alignment",
+   "key": "kit/b120d16abdb4ee85.webp",
+   "pass": false,
+   "why": "Diagram fails to visualize ferromagnetism properly; shows only abstract vectors.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 12,
+  "sent_to_respec": 38
+ },
+ "figure_unresolved": [
+  "Earth's Magnetic Field Direction",
+  "Free Suspension and Alignment",
+  "Non-existence of Magnetic Monopoles",
+  "Effect of Cutting a Bar Magnet",
+  "Synthesis of Artificial Magnets",
+  "Magnetic field strength: Line density",
+  "Field lines never intersect",
+  "Magnetic Field Lines: Direction and Loops",
+  "Axial Field of a Finite Solenoid: B ∝ m/r³",
+  "Magnetic Torque: τ = m × B",
+  "Potential Energy of a Dipole: U = -→m · →B",
+  "Experimental Determination of m and B",
+  "Equatorial Magnetic Field of a Short Bar Magnet",
+  "Magnetic field at any general point (r, θ)",
+  "Direction of the magnetic field: tan α = 0.5 tan θ",
+  "Magnetic Length vs Geometric Length",
+  "Moment with Zero Charge: Magnetic Dipole of Neutral Atoms",
+  "Gauss’s Law for Magnetism",
+  "The Integral Form of Gauss’s Law",
+  "Field Lines Inside a Magnet",
+  "Field Lines Outside a Magnet",
+  "Magnetic Flux in a Toroid: Confinement Rule",
+  "Magnetic Field Fringing and Ampere's Law",
+  "Hypothetical Monopoles and Gauss's Law",
+  "Total Magnetic Field B = μ₀(H + M)",
+  "Field Lines in Diamagnets: Flux Expulsion",
+  "Meissner Effect: Perfect Diamagnetism",
+  "Field Lines in Paramagnets: Flux Concentration",
+  "Domain Growth and Rotation in External Fields",
+  "Stable Equilibrium: Minimum Potential Energy",
+  "Longitudinal Cut: Slicing a magnet along its length",
+  "Comparing Electric and Magnetic Flux",
+  "Absence of Sources and Sinks",
+  "Classification of Magnetic Materials by χ",
+  "Ferromagnetism: Strong Attraction and Alignment"
+ ],
+ "concept_figures": 43,
+ "import": {
+  "checked": 64,
+  "imported": 64,
+  "added": 64,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy12-mam-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Origin of Magnetism: The Island of Magnesia",
+   "gist": "The term 'magnet' is traced to Magnesia, a region of ancient Greece where naturally magnetic iron ore (lodestone) was known around 600 BC.",
+   "core": "Magnetism is a fundamental, universal phenomenon observed from subatomic particles to vast galaxies. Historically, the properties of lodestone (magnetite) were documented by ancient Greeks in Magnesia. This natural ore attracted iron pieces, leading to the name 'magnet'. Early understanding was qualitative until the 19th-century discovery by Oersted and others that moving charges generate magnetic fields. Magnetism is intrinsic to matter, arising from electron motion and spin within atoms. The Earth itself possesses a magnetic field that existed long before human evolution, influencing animal migration and navigation. The study of magnets as independent entities began with these early observations of natural ores.",
+   "example": "A magnetite ore attracts a 2 g iron nail with a force of 0.05 N. Acceleration a = F/m = 0.05 / 0.002 = 25 m/s² (1 g = 10⁻³ kg). Check: N = kg m/s².",
+   "shortcut": "Think of Magnesia as the birthplace of the name; it refers to the natural magnetic ore magnetite (Fe₃O₄).",
+   "insight": "Magnetism is not just for fridge toys; it permeates the universe, from the magnetic fields of stars to the nerve impulses in living organisms.",
+   "trap": "Confusing 'magnetite' with pure iron; magnetite is a natural oxide ore, while pure iron must be magnetized.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/bd35218f6965e983.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Earth's Magnetic Field Direction",
+   "gist": "Earth behaves like a giant bar magnet with its magnetic field lines pointing roughly from the geographic South Pole to the geographic North Pole.",
+   "core": "The Earth acts as a magnetic dipole. Contrary to geographic conventions, the magnetic field lines emerge from the southern hemisphere and enter the northern hemisphere. Specifically, the magnetic field points approximately from the geographic South to the geographic North. This field protects the atmosphere from solar winds and is essential for navigation. Because the magnetic North Pole is actually a physical 'south-seeking' pole of the internal geodynamo, it attracts the North pole of a compass. The axis of this magnetic dipole is tilted slightly (about 11.3°) relative to the Earth's rotational axis. This configuration is stable on human timescales but undergoes reversals over geological eras.",
+   "example": "Horizontal field component BH = 0.35 G = 3.5 × 10⁻⁵ T. A vertical loop of area 2 m² with normal horizontal gives Φ = B A cos0° = 7 × 10⁻⁵ Wb.\nCheck: Φ = (3.5e-5 T) * (2 m²) * 1 = 7e-5 Wb, which matches the calculation.",
+   "shortcut": "Compass North points to Geographic North because that's where the Earth's magnetic South-type pole is located.",
+   "insight": "If you were at the geographic North Pole, a compass needle would actually point downward toward the ground, not 'North'.",
+   "trap": "Thinking Earth's magnetic North is at the geographic North; they are opposite in magnetic polarity.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/f777ccb652194d89.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Free Suspension and Alignment",
+   "gist": "A freely suspended bar magnet always aligns itself along the geographic North-South direction due to Earth's magnetic field.",
+   "core": "When a bar magnet is hung by a thin, untwisted thread, it is free to rotate in a horizontal plane. Earth's magnetic field exerts a torque on the magnet's dipole moment until it aligns with the local magnetic field lines. In most locations, this means the magnet settles in the North-South direction. This property is the fundamental principle behind the magnetic compass used for centuries in navigation. The alignment is not perfectly geographic North due to magnetic declination. The suspension must be such that gravity acts through the pivot, allowing magnetic forces to dominate the orientation. This behavior confirms that the magnet itself acts as a dipole.",
+   "formula": "\\vec{\\tau} = \\vec{m} \\times \\vec{B}",
+   "example": "A magnet with m = 2 A m² is held at 90° to B = 4 × 10⁻⁵ T. Torque τ = mB sin90° = 8 × 10⁻⁵ N m, which rotates it toward alignment once released.\nCheck: Units (A m^2) * T = (A m^2) * (N / (A m)) = N m, which is the correct unit for torque.",
+   "shortcut": "Suspended magnet: North-seeking end = North Pole; South-seeking end = South Pole.",
+   "insight": "A suspended magnet is essentially a 'giant' compass needle, showing us the invisible 'rivers' of magnetic field lines surrounding the planet.",
+   "trap": "Forgetting that a magnet only aligns N-S if it is free to rotate; friction in a pivot can cause inaccurate readings.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/1c8a15913d08cff7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Magnetic Pole Naming Convention",
+   "gist": "The end of a magnet pointing toward geographic North is the North Pole (N), and the end pointing toward geographic South is the South Pole (S).",
+   "core": "Magnetic poles always occur in pairs. By convention, the 'North-seeking' pole is simply called the North pole, and the 'South-seeking' pole is called the South pole. When we represent a bar magnet, these poles are the regions where the magnetic field lines are most concentrated. In a bar magnet, field lines emerge from the North pole and enter the South pole externally, forming closed loops internally. This naming convention is consistent globally, ensuring that the North pole of one magnet will always point toward the Earth's magnetic 'sink' located near the geographic North. This labeling is crucial for defining the direction of the magnetic dipole moment vector, which points from S to N.",
+   "example": "A bar magnet is labeled N and S. A compass is placed near the N end. The North-seeking (red) tip of the compass needle will be repelled by the N pole of the bar magnet and will point away from it. Check: Like poles repel.",
+   "shortcut": "North pole = North-seeking; South pole = South-seeking. The dipole moment vector m points from S to N.",
+   "insight": "The North pole of a magnet is actually a 'magnetic North' pole, which is why it is attracted to the 'magnetic South' pole located at Earth's North.",
+   "trap": "Assuming the magnetic pole is at the very tip; the 'effective' poles are slightly inside the ends of the bar.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/119ea686f1c6e641.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Magnetic Forces: Attraction and Repulsion",
+   "gist": "Similar magnetic poles repel each other, while opposite magnetic poles exert an attractive force.",
+   "core": "This fundamental law of magnetism is analogous to the behavior of electric charges. When the North pole of one magnet is brought near the North pole of another, a repulsive force is felt. The same occurs between two South poles. However, a North pole and a South pole will strongly attract each other. These forces arise due to the interaction of the magnetic fields produced by the dipoles. The strength of this force depends on the pole strengths and inversely on the square of the distance between them (for point-like poles). In a uniform field, a dipole experiences only torque, but in a non-uniform field (like near another magnet), it experiences both torque and a net force.",
+   "formula": "F \\propto \\frac{q_m1 q_m2}{r^2}",
+   "example": "Two like poles at 10 cm repel with 0.1 N (point-pole approximation). At 5 cm, F ∝ 1/r² gives F = 0.1 × 4 = 0.4 N.\nCheck: Halving the distance (10 cm to 5 cm) increases the force by a factor of 2^2 = 4.",
+   "shortcut": "Like poles repel (N-N or S-S). Unlike poles attract (N-S).",
+   "insight": "This is why you can 'push' a toy magnetic train with another magnet without even touching it.",
+   "trap": "Mistaking magnetic attraction for gravity; magnetic forces are much stronger at short ranges and can be repulsive.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/9dc770737c452bf7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Non-existence of Magnetic Monopoles",
+   "gist": "Isolated North or South poles do not exist; magnetic poles always occur in pairs, forming a dipole.",
+   "core": "Unlike electricity, where a single positive or negative charge can exist independently, magnetism is inherently dipolar. If you attempt to isolate a North pole by cutting a magnet, you immediately create a new South pole at the cut face. This is described by Gauss's Law for Magnetism, which states that the net magnetic flux through any closed surface is zero. This implies there are no 'sources' or 'sinks' of magnetic field lines similar to electric charges; field lines must form continuous loops. Current theory suggests this is because magnetism arises from circulating current loops (Ampere's hypothesis) rather than distinct magnetic particles. This holds true for all known macroscopic and microscopic magnetic structures.",
+   "formula": "\\oint \\vec{B} \\cdot d\\vec{A} = 0",
+   "example": "A student wraps a closed surface around the North pole of a bar magnet. The magnetic flux entering the surface must exactly equal the flux leaving it. If 5 mWb of flux leaves the N-pole, then 5 mWb must enter the surface from the other side or through the magnet itself. Total Flux = +5 - 5 = 0 Wb. Check: Net flux is zero.",
+   "shortcut": "You can never have a 'North only' magnet. Cutting it just makes two smaller 'N-S' magnets.",
+   "insight": "In a way, magnetism is 'loopier' than electricity; every line that goes out must eventually come back home.",
+   "trap": "Thinking that breaking a magnet 'destroys' the magnetism; it actually multiplies the number of poles.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/8f2f94648d9aa803.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Effect of Cutting a Bar Magnet",
+   "gist": "Breaking a bar magnet results in two smaller magnets, each possessing its own North and South poles, though with reduced magnetic strength.",
+   "core": "When a bar magnet is divided, whether transversally (across its length) or longitudinally (along its length), it does not separate the poles. Instead, the molecular dipoles within the material rearrange their effective external field. If cut transversally, the new length is L/2, so the magnetic moment m = (pole strength) × (length) becomes m/2, but the pole strength stays the same. If cut longitudinally, the pole strength is halved, but the length remains L, again resulting in a magnetic moment of m/2. The field lines emerge from the new North face and loop back to the new South face, maintaining the continuous loop property. This proves that magnetism is a bulk property of the material's internal alignment.",
+   "example": "A magnet of length 10 cm and pole strength 2 A m has m = 0.2 A m². It is cut into two equal pieces transversally. Each piece has length 5 cm. New magnetic moment = 2 A m × 0.05 m = 0.1 A m². Check: 0.1 is half of 0.2.",
+   "shortcut": "Cut a magnet in half -> get two magnets. Each has mnew = m/2 regardless of how you cut it (transverse or longitudinal).",
+   "insight": "The 'poles' are not physical things at the ends, but the result of the collective alignment of billions of tiny atomic magnets.",
+   "trap": "Thinking pole strength stays unchanged for a longitudinal cut; there the pole strength halves while length stays the same.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/d5d88d6a5dcd1821.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Synthesis of Artificial Magnets",
+   "gist": "Magnets can be artificially created by exposing materials like iron and its alloys to strong magnetic fields.",
+   "core": "While magnetite is a natural magnet, most magnets used in technology are synthetic. Ferromagnetic materials, such as iron, cobalt, nickel, and their alloys (like Alnico), have 'domains'—regions where atomic dipoles are already aligned. In an unmagnetized piece of iron, these domains are randomly oriented, canceling each other out. By placing the iron in a strong external magnetic field (like inside a solenoid) or by stroking it with a permanent magnet, these domains align in a single direction. If the material retains this alignment after the external field is removed, it becomes a permanent magnet. The choice of alloy determines the 'permanence' and strength of the resulting magnet. This process is limited by the saturation magnetization of the material.",
+   "example": "A steel rod is placed inside a solenoid carrying a large current. The solenoid produces a field of 0.1 T. The domains in the steel align. If the rod's magnetic moment becomes 5 A m² and its volume is 10⁻⁴ m³, the magnetization M = m/V = 5 / 10⁻⁴ = 50,000 A/m. Check: M has units of A/m.",
+   "shortcut": "Iron + Solenoid = Magnet. Alnico (Al, Ni, Co) makes very strong permanent magnets.",
+   "insight": "Making a magnet is like organizing a crowd: once everyone faces the same way, their individual 'voices' (dipoles) add up to a shout.",
+   "trap": "Assuming all metals can be magnetized; only ferromagnetic materials like iron, cobalt, and nickel work well.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/994f3415ee3dfb81.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Bar Magnet as an equivalent solenoid",
+   "gist": "A bar magnet and a finite solenoid produce nearly identical magnetic field patterns, suggesting magnetism arises from circulating currents.",
+   "core": "According to Ampere's hypothesis, all magnetic phenomena stem from circulating currents. A solenoid consists of many circular current loops; similarly, a bar magnet can be viewed as a collection of microscopic atomic current loops. At large distances (r >> l), the axial magnetic field of a solenoid with n turns per unit length, radius a, and current I is B = (μ₀/4π)(2m/r³). This exactly matches the axial field of a bar magnet with magnetic moment m. Cutting a solenoid in half yields two smaller solenoids, just as cutting a magnet yields two smaller magnets. The magnetic moment of the magnet is equivalent to NI A for the solenoid. This analogy fails inside the material where the specific atomic structure differs from the hollow solenoid.",
+   "formula": "B = \\frac{\\mu_0}{4\\pi} \\frac{2m}{r^3}",
+   "example": "null\nCheck: This formula represents the magnetic field on the axial line of a dipole in the far-field limit.",
+   "shortcut": "For all far-field calculations (r >> length), treat the bar magnet exactly like a solenoid of the same magnetic moment m.",
+   "insight": "The 'poles' of a magnet are not separate entities but are the faces where the internal circulating current loops effectively emerge.",
+   "trap": "Assuming the field inside a bar magnet is uniform like inside a long ideal solenoid; it is not, and the far-field formula does not describe it.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/a90dc85191e9e347.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Field Lines: Continuous closed loops",
+   "gist": "Magnetic field lines form endless loops, entering the south pole and exiting the north pole, continuing through the magnet's body.",
+   "core": "Unlike electric field lines which originate on positive charges and terminate on negative charges, magnetic field lines are continuous closed loops. Outside a bar magnet, the lines are conventionally directed from the North pole to the South pole. Inside the magnet, the lines continue from the South pole back to the North pole. This fundamental difference arises because magnetic monopoles (isolated N or S poles) have never been observed in nature. The total magnetic flux through any closed surface is always zero, reflecting this loop-like nature. This property holds for magnets, solenoids, and even the Earth's magnetic field. The loops are maintained even at the microscopic level of atomic dipoles. The result is a direct consequence of Gauss's Law for magnetism.",
+   "formula": "\\oint \\vec{B} \\cdot d\\vec{A} = 0",
+   "example": "Consider a Gaussian sphere enclosing the North pole of a magnet. For every field line exiting the sphere from the N-pole, an equivalent line must enter the sphere from the S-pole through the magnet's body. Net flux = 0. Check: Flux unit is Weber (Wb).",
+   "shortcut": "Magnetic lines: N → S (outside), S → N (inside). Electric lines: + → - (never loops).",
+   "insight": "If you could see magnetic lines, you would see they have no beginning or end; they are like rubber bands stretched through space.",
+   "trap": "Drawing magnetic field lines that stop at the surface of the magnet. They must pass through the interior.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/3f154ea98cf4f2dd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Electric vs Magnetic field lines: The dipole comparison",
+   "gist": "Electric dipoles have discontinuous lines starting at +q and ending at -q; magnetic dipoles have continuous, endless loops.",
+   "core": "In electrostatics, field lines represent the path a positive test charge would take; they begin at a source (+q) and end at a sink (-q). In magnetism, since there are no isolated magnetic charges (monopoles), the lines have no source or sink. For an electric dipole, the field lines in the region between the charges point from positive to negative. For a magnetic dipole, while the external field looks similar, the internal field points from South to North to complete the loop. Mathematically, this reflects that the divergence of E can be non-zero, but the divergence of B is always zero. This comparison is valid for stationary charges and steady currents. At relativistic speeds, the distinction becomes part of a unified electromagnetic field.",
+   "example": "An electric dipole has charges +5μC and -5μC. Lines exit +5μC. A bar magnet has m=5 Am². Lines exit N-pole but return through the magnet. If the magnet is cut, new loops form immediately. Check: Total magnetic charge = 0.",
+   "shortcut": "Electric: Discontinuous (Start/End). Magnetic: Continuous (Closed Loops).",
+   "insight": "The lack of magnetic monopoles means you can't 'drain' a magnetic field; it must always circulate back to its origin.",
+   "trap": "Assuming the poles of a magnet act as isolated point charges with a Coulomb-like field; they do not, and no monopole source exists.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/77aa647a422dcc44.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Magnetic field strength: Line density",
+   "gist": "The magnitude of the magnetic field B is proportional to the number of field lines crossing a unit area perpendicular to the lines.",
+   "core": "Field lines represent not just the direction but also the intensity of the magnetic field. In regions where field lines are crowded together (high density), the magnetic field B is strong. In regions where they are spread out (low density), the field is weak. Quantitatively, B is proportional to Φ/A, where Φ is the number of lines and A is the area perpendicular to them. For a bar magnet, the lines are most crowded near the poles, indicating the field is strongest there. As you move further away, the lines diverge, and B decreases following an inverse-cube law for a dipole. This visualization is valid as long as the lines are drawn with a consistent scale representing flux.",
+   "formula": "B \\propto \\frac{d\\phi}{dA_\\perp}",
+   "example": "null\nCheck: Flux density B is defined as the magnetic flux per unit area perpendicular to the field.",
+   "shortcut": "Crowded lines = Strong Field. Spaced lines = Weak Field.",
+   "insight": "This is like a rainfall map: where the raindrops are closest together, the 'intensity' of the storm is highest.",
+   "trap": "Counting lines in an area that is not perpendicular to the field. You must use the projected area A cos θ.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/3c8bb84657307577.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Field lines never intersect",
+   "gist": "Magnetic field lines cannot cross each other, as this would imply two different directions for the net magnetic field at one point.",
+   "core": "A fundamental property of field lines is that they never intersect. The magnetic field B at any point in space is the vector sum of all individual fields present. This resultant vector has one unique direction. If two field lines were to cross, the tangent at the intersection point would point in two different directions simultaneously. This is physically impossible for a single vector quantity. This rule ensures that the field is continuous and well-defined everywhere. Even when two magnets are brought close, their individual fields merge into a single resultant field whose lines never cross. This property is shared by electric field lines and gravitational field lines for the same reason of vector uniqueness.",
+   "example": "Two bar magnets are placed with North poles facing each other. The field lines from both magnets bend away from each other, creating a 'neutral point' where B = 0, but no two lines ever touch or cross. Check: Vector sum is unique.",
+   "shortcut": "Intersection → Two directions for B → Physically impossible.",
+   "insight": "Think of field lines like stream lines in a steady fluid flow; water particles at one point can only move in one direction.",
+   "trap": "Mistaking the crossing of individual component field lines for the crossing of the resultant field lines. Only the net field lines matter.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/cb3033759424b5fe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Ampere’s Hypothesis: Magnetism from Current",
+   "gist": "All magnetic effects arise from circulating currents, implying even permanent magnets are microscopic current loops.",
+   "core": "In the 19th century, Ampere suggested that the magnetism of a bar magnet or an atom is not a separate phenomenon from electricity. Instead, every magnetic field originates from charges in motion. In materials, these are internal circulating currents formed by electrons moving within atoms. This hypothesis unifies magnetism with electrodynamics, treating a bar magnet as a dense collection of atomic-sized current loops. Consequently, there is no fundamental 'magnetic charge'; rather, it is the orbital and spin motion of electrons that creates the observed dipole fields. This explains why we find no isolated poles even at the atomic scale. The hypothesis holds for all macroscopic and microscopic magnetic sources.",
+   "example": "Single electron orbiting a nucleus in a circle of radius 0.05 nm at 2.2×10⁶ m/s gives I ≈ 1.1×10⁻³ A, A ≈ 7.9×10⁻²¹ m², m ≈ 8.6×10⁻²⁴ A m².\nCheck: m = I A = (1.1e-3 A) * (7.9e-21 m^2) = 8.69e-24 A m^2, matching the result.",
+   "shortcut": "Treat every magnet as a solenoid with many tiny circular current loops aligned in the same direction.",
+   "insight": "Think of a bar magnet as a giant pipe filled with millions of tiny, aligned whirlpools of electricity.",
+   "trap": "Thinking that magnetism and electricity are two unrelated 'fluids'; magnetism is just electricity in motion.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/37abee2cb61915bf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mechanics",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Magnetic Field Lines: Direction and Loops",
+   "gist": "Magnetic field lines form continuous closed loops, emerging from the North pole and entering the South pole outside.",
+   "core": "Field lines are visual tools used to map magnetic fields. Unlike electric field lines, which start at positive charges and end at negative ones, magnetic lines are continuous loops. Outside a magnet, they are directed from the North pole to the South pole. Inside the magnet, they travel from the South pole back to the North pole to complete the loop. The tangent to a line at any point gives the direction of the net magnetic field B. The density of these lines indicates field strength; closer lines mean a stronger field. Since they represent a unique field direction at every point, field lines can never cross or intersect. This loop property is a direct consequence of the non-existence of magnetic monopoles.",
+   "example": "A compass is placed near the North pole of a bar magnet. The North-seeking end of the needle points away from the magnet's pole, following the outward direction of the field line. Inside the magnet, if we could place a sensor, it would show the field pointing South to North. Check: Field direction is a vector.",
+   "shortcut": "Outside: N → S. Inside: S → N. No beginning, no end.",
+   "insight": "Magnetic field lines are like a continuous stream of water in a fountain, recycling through the pump (the magnet).",
+   "trap": "Assuming field lines start at North and end at South; they only 'pass through' these regions.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/9e53a621358fa53e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Axial Field of a Finite Solenoid: B ∝ m/r³",
+   "gist": "At large distances, the axial field of a solenoid depends on r⁻³, proving its equivalence to a bar magnet.",
+   "core": "Consider a solenoid of length 2l and radius a with n turns per unit length carrying current I. For a point P on its axis at distance r from the center, such that r >> l and r >> a, we integrate the field contributions from small circular elements. The derivation leads to a field magnitude proportional to the magnetic moment m = (n × 2l) × I × (πa²). The final result is B = (μ₀/4π) × (2m/r³). This exactly matches the formula for the axial electric field of a dipole, confirming that a solenoid and a bar magnet are magnetically identical at large distances. This approximation fails if the point P is close to the solenoid ends.",
+   "formula": "B = \\frac{\\mu_0}{4\\pi} \\frac{2m}{r^3}",
+   "example": "A short solenoid has a magnetic moment m = 0.5 A m². Calculate the magnetic field at a distance r = 2 m on its axis. B = (10⁻⁷) × (2 × 0.5) / 2³ = 10⁻⁷ / 8 = 1.25 × 10⁻⁸ T. Check: Tesla is the SI unit for B.",
+   "shortcut": "For r >> l, magnetic dipole field falls as 1/r³, whereas a single pole (if it existed) would fall as 1/r².",
+   "insight": "From far away, the complex details of the coil disappear, and only its total 'strength' (magnetic moment) matters.",
+   "trap": "Using this 1/r³ formula when r is comparable to the solenoid length l.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/10e730b5cfa0bebe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Magnetic Torque: τ = m × B",
+   "gist": "A magnetic dipole in a uniform magnetic field experiences a torque that tries to align its magnetic moment with the field.",
+   "core": "When a bar magnet or magnetic needle of moment m is placed in a uniform magnetic field B at an angle θ, the North and South poles experience equal and opposite forces. These forces form a couple, resulting in a net torque τ = mB sin θ. In vector form, τ = m × B. This torque acts to rotate the dipole until m is parallel to B. Importantly, because the field is uniform, the net translational force is zero. The magnitude of the torque is zero when the dipole is aligned (θ=0°) or anti-aligned (θ=180°) with the field. This principle is used in compasses and galvanometers to measure field direction and strength.",
+   "formula": "\\vec{\\tau} = \\vec{m} \\times \\vec{B}",
+   "example": "A magnet with m = 2.0 A m² is placed at θ = 30° in a uniform field B = 0.1 T. τ = mB sin 30° = 2.0 × 0.1 × 0.5 = 0.1 N m. Check: Unit is N m (Newton-meter).",
+   "shortcut": "The torque is maximum (mB) when the magnet is perpendicular to the field (θ = 90°).",
+   "insight": "The torque is the magnetic 'hand' trying to twist the compass needle to point North.",
+   "trap": "Applying this formula in a non-uniform field where a net translational force also exists.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/ef08a1c6874baf9c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Potential Energy of a Dipole: U = -→m · →B",
+   "gist": "The energy of a magnetic dipole depends on its orientation, with the lowest energy state being alignment with the field.",
+   "core": "To rotate a magnetic dipole in a field, work must be done against the magnetic torque. This work is stored as potential energy U. Mathematically, U is the integral of torque over the angle. By convention, we set U = 0 when the dipole is perpendicular to the field (θ = 90°). This leads to the scalar product expression U = -m · B = -mB cos θ. The negative sign indicates that energy is reduced as the dipole aligns with the field. This energy represents the 'stored' capacity of the field to rotate the magnet back to equilibrium. It is a fundamental quantity for understanding the stability of magnetic systems and materials in external fields.",
+   "example": "A dipole (m = 1.5 A m²) is rotated from θ = 0° to 180° in a field B = 0.2 T. U(initial) = -1.5 × 0.2 × 1 = -0.3 J. U(final) = -1.5 × 0.2 × (-1) = +0.3 J. Work done = ΔU = 0.6 J. Check: Joule (J) is correct for energy.",
+   "shortcut": "Work required to rotate a magnet from 0° to θ is mB(1 - cos θ). To flip it 180°, work = 2mB.",
+   "insight": "Alignment is the 'lazy' state for a magnet; it takes effort (energy) to twist it away from that position.",
+   "trap": "Forgetting the negative sign in -mB cos θ, which would incorrectly make the aligned state the high-energy state.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/e97834c03dfe88a9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "torque",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Stable Equilibrium: Minimum Potential Energy",
+   "gist": "A magnetic dipole is in stable equilibrium when its magnetic moment m is parallel to the external field B.",
+   "core": "Stable equilibrium occurs when the system is at its lowest possible energy state. For a magnetic dipole, this happens at θ = 0°, where m and B are in the same direction. In this position, the potential energy U = -mB cos(0°) = -mB, which is the minimum value. Since the torque τ = mB sin(0°) is zero, the dipole experiences no turning force. If slightly disturbed, the resulting restoring torque will act to bring it back to this θ = 0° orientation. This is why a freely suspended compass needle always settles to point along the magnetic North-South line of the Earth.",
+   "example": "A needle with m = 0.02 A m² in a field B = 0.5 T has U = -0.01 J when aligned. If moved to 10°, τ = (0.02)(0.5)sin 10° ≈ 0.0017 N m. This torque points back to 0°. Check: Energy is negative and minimum.",
+   "shortcut": "Stable = Parallel = 0° = Minimum Energy.",
+   "insight": "Stable equilibrium is like a marble at the bottom of a bowl; any push results in a force that brings it back.",
+   "trap": "Confusing zero torque with stability; torque is also zero at 180°, but that state is unstable.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/234edf2904f1f73e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Unstable Equilibrium: Maximum Potential Energy",
+   "gist": "A magnetic dipole is in unstable equilibrium when its magnetic moment m is anti-parallel to the field B.",
+   "core": "Unstable equilibrium occurs when the net torque on a dipole is zero, but the potential energy is at its maximum. This happens at θ = 180°, where the magnetic moment m points exactly opposite to the magnetic field B. Here, U = -mB cos(180°) = +mB. While the torque τ = mB sin(180°) is zero, any tiny displacement from this position creates a torque that drives the dipole further away from 180°, forcing it to flip toward the stable 0° position. In nature, systems naturally seek to minimize energy, so the anti-parallel state is highly precarious and does not persist under thermal or mechanical disturbances.",
+   "formula": "U_{max} = +mB \\text{ at } \\theta = 180^\\circ",
+   "example": "A dipole (m = 1.5 A m²) is rotated from θ = 0° to 180° in a field B = 0.2 T. U(initial) = -1.5 × 0.2 × 1 = -0.3 J. U(final) = +0.3 J. Work done = ΔU = 0.6 J. Check: Joule (J) is correct for energy.",
+   "shortcut": "Unstable = Anti-parallel = 180° = Maximum Energy.",
+   "insight": "Unstable equilibrium is like a pencil balanced on its tip; a tiny nudge causes a total collapse to a lower energy state.",
+   "trap": "Thinking 180° is stable because the torque is zero. The 'restoring' behavior only exists at 0°.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/7309eebc714f1a6c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Work Done in Rotating a Magnetic Dipole",
+   "gist": "Work done by an external agent to rotate a magnet from θ₁ to θ₂ in a uniform field B is mB(cosθ₁ - cosθ₂).",
+   "core": "When a magnetic dipole of moment m is placed in a uniform magnetic field B, it experiences a torque τ = mB sinθ. To rotate it against this torque, work must be done by an external agent. This work is stored as potential energy change. Integrating τ dθ from θ₁ to θ₂ yields the total work. The potential energy is conventionally zero at 90°. The work done is positive if we move the dipole away from its stable equilibrium position (θ = 0°). This formula applies to any small magnet or current loop in a constant external field.",
+   "formula": "W = mB(\\cos\\theta_1 - \\cos\\theta_2)",
+   "example": "A magnet with m = 2.0 A m² is rotated from θ₁ = 0° to θ₂ = 60° in a field B = 0.5 T. Work W = 2.0 × 0.5 × (cos 0° − cos 60°) = 1.0 × (1 − 0.5) = 0.5 J.\nCheck: Work is positive because energy must be supplied to rotate the magnet away from alignment.",
+   "shortcut": "Work to flip a magnet from stable (0°) to unstable (180°) equilibrium is exactly 2mB.",
+   "insight": "Potential energy is lowest when the magnet aligns with the field, like a ball sitting at the bottom of a bowl.",
+   "trap": "Confusing the formula with sinθ; work involves the cosine difference because torque is the sine component.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/fe502c86fb8646b2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Oscillations of a Magnetic Needle in a Field",
+   "gist": "A magnetic needle displaced from equilibrium in a uniform field B undergoes Simple Harmonic Motion (SHM).",
+   "core": "When a magnetic needle is disturbed from its equilibrium position (parallel to B), the magnetic torque τ = -mB sinθ acts to restore it. For small angular displacements where sinθ ≈ θ (in radians), the restoring torque becomes proportional to the displacement: τ = -mBθ. Since τ = Iα, where I is the moment of inertia, the angular acceleration α is -(mB/I)θ. This defines SHM where the acceleration is proportional to the negative displacement. The motion is periodic and sinusoidal as long as the displacement remains small.",
+   "formula": "\\tau = -mB\\theta",
+   "example": "A needle with m = 0.1 A m² and I = 10⁻⁶ kg m² is in a field B = 0.01 T. At θ = 0.1 rad, τ = −10⁻⁴ N m and α = −100 rad/s².\nCheck: α = τ / I = (-10^-4 N m) / (10^-6 kg m^2) = -100 rad/s^2.",
+   "shortcut": "For SHM, the restoring constant k(angular) is simply mB.",
+   "insight": "Just like a spring-mass system, the magnetic field provides the 'stiffness' that pulls the needle back.",
+   "trap": "Using the SHM approximation for large angles where sinθ is significantly different from θ.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/e32e1dff8882c063.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Experimental Determination of m and B",
+   "gist": "The magnetic moment m or the external field B can be calculated by measuring the oscillation period T.",
+   "core": "By rearranging the time period formula, we get mB = 4π²I / T². If the moment of inertia I of the magnet is known (calculated from its mass and geometry) and the time period T is measured using a stopwatch, the product mB is determined. To find m and B individually, a second experiment (like using a deflection magnetometer) is needed to find the ratio m/B. This oscillation method is a highly accurate way to compare the strengths of different magnetic fields or different magnets. It requires a stable environment free from stray magnetic materials.",
+   "formula": "mB = \\frac{4\\pi^2 I}{T^2}",
+   "example": "A magnet with I = 2 × 10⁻⁴ kg m² oscillates with T = 2 s. mB = 4 × (3.14)² × 2 × 10⁻⁴ / 2² ≈ 1.97 × 10⁻³ J. If B = 10⁻⁴ T, then m = 19.7 A m². Check: T × A m² = J.",
+   "shortcut": "Measure T for 20 oscillations to reduce timing error, then divide by 20 for one T.",
+   "insight": "This is the magnetic version of finding 'g' using a pendulum; we use time to probe a fundamental field strength.",
+   "trap": "Using a magnet that is too large, as the field B must be uniform over the entire volume of oscillation.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/962187e69b99e787.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Axial Magnetic Field of a Short Bar Magnet",
+   "gist": "At a distance r on the axis, B = (μ₀/4π)(2m/r³) in the direction of the magnetic moment m.",
+   "core": "For a bar magnet of length 2l, the magnetic field at a point on its axis is calculated by summing the contributions of the north and south poles. For a 'short' magnet where the distance r is much larger than the length l (r >> l), the expression simplifies significantly. The field B falls off as the inverse cube of the distance (1/r³). The direction of this axial field is always the same as the direction of the magnetic moment vector (from South to North pole). This result is mathematically identical to the axial field of an electric dipole.",
+   "formula": "\\vec{B}_A = \\frac{\\mu_0}{4\\pi} \\frac{2\\vec{m}}{r^3}",
+   "example": "A short magnet with m = 0.5 A m² is placed. At r = 0.1 m on the axis, B = (10⁻⁷) × (2 × 0.5) / (0.1)³ = 10⁻⁷ × 1.0 / 0.001 = 10⁻⁴ T. Check: B is in the same direction as m.",
+   "shortcut": "On the axis, B points in the 'North' direction of the magnet.",
+   "insight": "The axial field is the strongest field at a given distance r because you are as close as possible to one of the poles.",
+   "trap": "Using the short-magnet formula when r is not much greater than the magnet's half-length l; for such points use the exact expression B = (μ₀/4π)·2mr/(r²−l²)² on the axis.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/ac60609f11c142f2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Equatorial Magnetic Field of a Short Bar Magnet",
+   "gist": "On the perpendicular bisector at distance r, B = (μ₀/4π)(m/r³) directed opposite to the magnetic moment m.",
+   "core": "The equatorial field is calculated at a point on the perpendicular bisector of the magnet. At such a point, the distances to both poles are equal, and their vertical field components cancel out. The remaining horizontal components add up to point in the direction opposite to the magnetic moment vector m. For a short magnet (r >> l), the field magnitude is exactly half that of the axial field at the same distance. This 1/r³ dependence is a signature of dipole fields, contrasting with the 1/r² dependence of monopole (electric charge) fields.",
+   "formula": "\\vec{B}_E = -\\frac{\\mu_0}{4\\pi} \\frac{\\vec{m}}{r^3}",
+   "example": "A short magnet has m = 0.4 A m². At r = 0.2 m on the equatorial line, B = (10⁻⁷) × 0.4 / (0.2)³ = 10⁻⁷ × 0.4 / 0.008 = 5 × 10⁻⁶ T. Check: Direction is opposite to the magnet's N-pole direction.",
+   "shortcut": "Equatorial field is always antiparallel to the magnet's internal South-to-North direction.",
+   "insight": "The negative sign in the vector form reminds us that the field 'returns' from North to South outside the magnet.",
+   "trap": "Forgetting the negative sign in vector notation; the equatorial field is antiparallel to the dipole moment m.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/fd8d1144bdc34f9e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Field Ratio for a Short Magnet",
+   "gist": "For a short magnet at the same distance r, the axial magnetic field is exactly twice the equatorial field.",
+   "core": "Comparing the axial and equatorial formulas for a short magnet (r >> l), we find B(axial) = 2 × B(equatorial). This ratio is a unique property of dipoles. It arises because, on the axis, the fields from the two poles are directly subtractive/additive along the line, whereas on the equator, they are added at an angle, leading to geometric cancellation. This ratio holds only in the 'far-field' limit. Measuring this ratio experimentally is a common way to verify if a magnetic source behaves as a pure dipole. In exams, this factor of 2 is often used to quickly find one field if the other is given.",
+   "formula": "B_A = 2 B_E",
+   "example": "If the magnetic field at a point 20 cm away on the equatorial line of a short magnet is 0.3 G, then the field at 20 cm on the axial line is 2 × 0.3 = 0.6 G. Check: Axial field is always larger.",
+   "shortcut": "Axial = 2 × Equatorial (at same r for short dipoles).",
+   "insight": "The '2' comes from the geometry of the dipole; it is the same factor found in electric dipole field equations.",
+   "trap": "Applying the 2:1 ratio when the observation distances differ or when the magnet is long (r not much greater than l).",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/55fd88c45fe63d56.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "The Electrostatic-Magnetic Analogy",
+   "gist": "Magnetic formulas can be derived from electrostatic ones by replacing 1/ε₀ with μ₀, p with m, and E with B.",
+   "core": "There is a perfect formal analogy between the equations for an electric dipole and a magnetic dipole at large distances. By substituting the electric field E with the magnetic field B, the electric dipole moment p with the magnetic moment m, and the constant 1/ε₀ with the permeability μ₀, all electrostatic dipole formulas translate to magnetism. This includes torque (p × E to m × B), potential energy (-p·E to -m·B), and field expressions. This analogy is powerful because it allows us to use one set of derivations for two distinct physical phenomena. However, it fails for monopoles as magnetic monopoles do not exist.",
+   "example": "Electric torque τ = p E sinθ. Applying the analogy: replace p with m, E with B. Resulting magnetic torque τ = m B sinθ. Check: Both have units of Energy (N m or J).",
+   "shortcut": "If you remember Chapter 1 (Electrostatics) formulas, just swap the constants and symbols for Magnetism.",
+   "insight": "Nature uses similar mathematical structures for different forces; the 'inverse cube' dipole law is universal.",
+   "trap": "Replacing ε₀ with μ₀ directly; the correct swap is 1/ε₀ for μ₀.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/8ebff5d4b4e77045.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Magnetic field at any general point (r, θ)",
+   "gist": "The magnetic field of a short dipole at distance r and angle θ with the dipole axis follows an inverse cube law with a direction-dependent factor.",
+   "core": "For a short bar magnet of magnetic moment m, the magnetic field intensity B at any point is determined by its distance r from the centre and the angle θ between the radius vector and the magnetic moment vector. This general formula combines the axial (θ = 0°) and equatorial (θ = 90°) components. On the axis, the field is twice the equatorial field at the same distance. The field magnitude drops sharply as 1/r³, which is characteristic of all dipole fields. This approximation holds strictly when the distance r is much larger than the magnet's length l. For r comparable to l, the finite size of the magnet must be considered.",
+   "formula": "B = \\frac{\\mu_0}{4\\pi} \\frac{m}{r^3} \\sqrt{3 \\cos^2 \\theta + 1}",
+   "example": "A short magnet has m = 0.4 A m². Find B at r = 0.1 m and θ = 60°. B = (10⁻⁷ × 0.4 / 0.1³) × √(3 × 0.5² + 1) = 4 × 10⁻⁵ × √(0.75 + 1) = 4 × 10⁻⁵ × 1.32 ≈ 5.28 × 10⁻⁵ T. Check: T is the correct SI unit.",
+   "shortcut": "At θ = 0°, the radical becomes 2 (axial). At θ = 90°, it becomes 1 (equatorial). The axial field is always double the equatorial field at equal distance.",
+   "insight": "The radical term accounts for the geometric transition from the end-on position to the broadside-on position as the observation point moves around the dipole.",
+   "trap": "Using the formula for distances r that are not much greater than the magnet's length. Always ensure r >> l before applying.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/20d464ea071c391a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Direction of the magnetic field: tan α = 0.5 tan θ",
+   "gist": "The net magnetic field at (r, θ) makes an angle α with the radius vector, where the tangent of α is exactly half the tangent of the position angle θ.",
+   "core": "The magnetic field at a point (r, θ) has two perpendicular components: one along the radius vector and one perpendicular to it. The radial component is proportional to 2 cos θ, while the transverse component is proportional to sin θ. The angle α that the resultant field B makes with the radius vector is found by taking the ratio of these components. This leads to the elegant relation tan α = 0.5 tan θ. The total angle of the field with the dipole axis is then (θ + α). This relationship defines the geometry of magnetic field lines for any dipole, whether a bar magnet or a current loop. It fails for long magnets.",
+   "example": "Check: α < θ follows from tan α = 0.5 tan θ for all θ in (0°, 90°).",
+   "shortcut": "In the axial position (θ=0), α=0. In the equatorial position (θ=90°), α=90°. The field is always parallel or antiparallel to the axis on these lines.",
+   "insight": "Think of the field trying to curve back from the North pole to the South pole; the 0.5 factor determines the exact curvature of the loop.",
+   "trap": "Confusing α (angle with radius) with the total angle with the dipole axis (θ + α). Draw the vector triangle to be sure.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/226fcf10c7f502be.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Magnetic Length vs Geometric Length",
+   "gist": "The magnetic length Lₘ of a bar magnet is the distance between its poles, which is typically 84% of its actual physical length Lg.",
+   "core": "A bar magnet's poles are not located exactly at its physical ends but are slightly tucked inside. The 'geometric length' is the actual measured distance from one physical end to the other. The 'magnetic length' is the effective distance between the North and South poles. For a standard uniform bar magnet, the magnetic length is approximately 0.84 times the geometric length. This occurs because the magnetic field lines emerge from a region near the ends rather than a single point on the surface. When calculating magnetic dipole moment (m = qₘ × Lₘ), it is the magnetic length that must be used. The ratio varies slightly with material and shape.",
+   "example": "A steel bar magnet has a physical length of 10 cm. Its magnetic length Lm = 0.84 × 10 cm = 8.4 cm = 0.084 m. If its pole strength is 10 A m, then m = 10 × 0.084 = 0.84 A m². Check: Magnetic length is always less than geometric length.",
+   "shortcut": "If the question doesn't specify, and only one length is given, assume it is the magnetic length Lm for dipole moment calculations.",
+   "insight": "The poles are 'distributed' regions of high field density. The 0.84 factor is a practical average for rectangular bar magnets used in laboratories.",
+   "trap": "Using the geometric length 10 cm instead of 8.4 cm when calculating the magnetic moment from pole strength. Use the pole-to-pole distance.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/666e3eb3b4fb6796.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Longitudinal Cut: Slicing a magnet along its length",
+   "gist": "Cutting a magnet along its length keeps the magnetic length constant but halves the pole strength and the magnetic moment of each piece.",
+   "core": "When a bar magnet is cut longitudinally (parallel to its length), the distance between the North and South poles remains unchanged. However, the 'cross-sectional area' of each pole is reduced. Since pole strength qₘ is proportional to the area of the magnet's face, the pole strength of each resulting piece becomes half of the original. Consequently, the magnetic dipole moment m = qₘ × L also becomes half. This process effectively creates two thinner magnets. Each piece is a complete dipole with its own North and South poles. This demonstrates that magnetic monopoles cannot be isolated by physical division. The magnetism per unit volume remains the same.",
+   "formula": "m' = m/2, \\quad q_m' = q_m/2",
+   "example": "A magnet of moment m = 6 A m² and pole strength 20 A m is cut into two identical strips along its length. For each strip: New pole strength qₘ' = 20/2 = 10 A m. New moment m' = 6/2 = 3 A m². The length remains the same. Check: m' = qₘ' × L confirms the result.",
+   "shortcut": "Longitudinal cut: Pole strength changes, length is constant. Total moment m is proportional to the pole strength.",
+   "insight": "Imagine a bundle of magnetic field lines; cutting along the length just divides the bundle into two smaller, thinner bundles.",
+   "trap": "Thinking that pole strength is an intrinsic constant like electric charge. It depends on the area of the magnet's cross-section.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/b0bab0a9170b8ba6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Transverse Cut: Slicing a magnet across its length",
+   "gist": "Cutting a magnet perpendicular to its length halves the length and the magnetic moment, but the pole strength of each piece remains unchanged.",
+   "core": "When a bar magnet is cut transversely (perpendicular to its axis), the cross-sectional area of the poles is preserved. Therefore, the pole strength qₘ of the new, shorter magnets is identical to the original magnet. However, the magnetic length is now half of the original value. Since the magnetic dipole moment is the product of pole strength and length (m = qₘ × L), the new magnetic moment becomes half. This results in two shorter, 'stubby' magnets, each possessing a North and a South pole. This confirms that new poles appear at the cut surfaces instantly. The magnetic intensity at the poles remains just as strong as before.",
+   "formula": "m' = m/2, \\quad L' = L/2",
+   "example": "A bar magnet with m = 10 A m² and length 0.2 m has qₘ = 10/0.2 = 50 A m. It is cut into two equal halves transversely. For each piece: L' = 0.1 m. qₘ' = 50 A m (unchanged). m' = 50 × 0.1 = 5 A m². Check: m' is indeed m/2.",
+   "shortcut": "Transverse cut: Length changes, pole strength is constant. The moment m is reduced because the 'leverage' between poles is less.",
+   "insight": "Cutting a solenoid is like a transverse cut; you get two shorter solenoids with the same current and turns per unit length, hence same pole strength.",
+   "trap": "Assuming the pole strength halves. In a transverse cut, the 'face' of the magnet is identical, so the pole strength stays the same.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/9c94879e38cdf9ca.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Force between short magnets: The 1/r⁴ law",
+   "gist": "The magnetic force between two short dipoles at a distance r decreases very rapidly, following an inverse fourth-power law (F ∝ 1/r⁴).",
+   "core": "While the force between isolated point charges follows the 1/r² law, the force between two magnetic dipoles is different. A dipole's field decreases as 1/r³. When another dipole is placed in this field, the force it experiences depends on the 'gradient' (rate of change) of that field. Since the derivative of 1/r³ is proportional to 1/r⁴, the interaction force between two short magnets varies as 1/r⁴. This applies only when the distance r is significantly larger than the dimensions of both magnets. This explains why magnets seem to have no effect until they are very close, after which the attraction or repulsion becomes extremely strong.",
+   "formula": "F \\propto \\frac{1}{r^4}",
+   "example": "The force between two small magnets is 16 N when they are 2 cm apart. If the distance is doubled to 4 cm, the new force F' = 16 / (2⁴) = 16 / 16 = 1 N. Check: Doubling distance in a 1/r⁴ relation reduces force by a factor of 16.",
+   "shortcut": "For point poles (monopoles, theoretical), F ∝ 1/r². For dipoles (real magnets), F ∝ 1/r⁴. Always use the higher power for magnets.",
+   "insight": "The 'North' of one magnet is attracted to the 'South' of the other, but repelled by its 'North'. These forces nearly cancel, leaving only the 1/r⁴ residual.",
+   "trap": "Using the 1/r² law for magnets. This is only for the hypothetical 'pole-pole' interaction, not for the magnets as a whole.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/ce911faa085b0ede.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Neutral Points: Where Bnet = 0",
+   "gist": "Neutral points are specific locations where the magnetic field produced by a magnet is exactly cancelled by the external (usually Earth's) magnetic field.",
+   "core": "At a neutral point, the horizontal component of the Earth's magnetic field BH and the magnetic field of the bar magnet are equal in magnitude and opposite in direction. The resulting net magnetic field is zero. If a magnet is placed with its North pole pointing towards geographic North, neutral points appear on the equatorial line. If the North pole points towards geographic South, the neutral points appear on the axial line. Detecting these points with a compass allows for the calculation of the magnet's dipole moment if the local Earth's field BH is known. These points are unique to the magnet's orientation in space.",
+   "formula": "B_{magnet} = B_H",
+   "example": "A neutral point is found on the equatorial line at 10 cm. If BH = 0.4×10⁻⁴ T, then 10⁻⁷×m/(0.1)³ = 0.4×10⁻⁴ gives m = 0.4 A m²; the unit A m² confirms dimensional consistency.\nCheck: m = (0.4e-4 * 10⁻3) / 10⁻7 = 4e-8 / 10⁻7 = 0.4 A m², verifying the algebra.",
+   "shortcut": "N-pole North: Neutral point on Equatorial line. N-pole South: Neutral point on Axial line. Memory: 'N-N-E' and 'N-S-A'.",
+   "insight": "Neutral points are the 'dead zones' of magnetism; a compass needle placed there will stay in any direction you leave it.",
+   "trap": "Forgetting that only the horizontal component of Earth's field BH is cancelled. The vertical component may still exist at that point.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/058d875373b204b2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Moment with Zero Charge: Magnetic Dipole of Neutral Atoms",
+   "gist": "Neutral atoms exhibit magnetic moments because internal charges (electrons) are in constant motion, forming tiny current loops.",
+   "core": "A system with zero net electric charge can still possess a non-zero magnetic moment. In an atom, electrons revolve around the nucleus and also possess intrinsic spin. These moving charges act as microscopic current loops. According to Ampere's hypothesis, every magnetic effect is traceable to such circulating currents. A bar magnet is effectively a collection of these atomic dipoles aligned in a specific direction. While the total charge is neutral, the vector sum of these individual magnetic moments gives the material its macroscopic magnetic properties. If the internal moments cancel out perfectly, the material is non-magnetic. This result fails for a toroid, where the net magnetic moment is zero despite internal currents.",
+   "formula": "\\vec{m} = I \\vec{A}",
+   "example": "An electron moves in a circle of radius 5.3 × 10⁻¹¹ m at a speed of 2.2 × 10⁶ m/s. The current I = ev/2πr = (1.6 × 10⁻¹⁹ × 2.2 × 10⁶) / (2 × 3.14 × 5.3 × 10⁻¹¹) ≈ 1.06 × 10⁻³ A. Area A = πr² ≈ 8.8 × 10⁻²¹ m². Moment m = IA ≈ 9.3 × 10⁻²⁴ A m². Check: A m² is the correct unit.",
+   "shortcut": "Net charge Q = 0 does NOT imply magnetic moment m = 0. Magnetism depends on the distribution and motion of charge, not the net amount.",
+   "insight": "Think of an atom as a tiny solenoid. Just as a solenoid has no net charge but creates a magnetic field, the atom's moving electrons create magnetism.",
+   "trap": "Assuming a body must be electrically charged to experience magnetic torque. Only a magnetic moment and an external field are required.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/16e767a09c095886.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Self-Torque: Internal Magnetic Forces",
+   "gist": "A bar magnet cannot exert a net torque or force on itself because internal magnetic forces occur in equal and opposite pairs.",
+   "core": "The magnetic field produced by one part of a bar magnet exerts a force on the moving charges in another part of the same magnet. However, by Newton's Third Law, the total internal force and total internal torque in any rigid system must sum to zero. A magnet can only experience a net torque (τ = m × B) or a net force when placed in an external magnetic field. This is why a freely suspended magnet in a vacuum does not start spinning on its own; it requires the Earth's external field to align. If the external field is uniform, the net force is zero, but a torque exists. This holds only for rigid magnets where internal structure remains fixed.",
+   "formula": "\\vec{\\tau}_{net} = \\vec{m} \\times \\vec{B}_{ext}",
+   "example": "A bar magnet with magnetic moment m = 2.5 A m² is placed in its own field. The internal field Bᵢₙₜ might be 0.1 T, but the net torque τ(self) = 0 N m. If placed in an external field Bₑₓₜ = 0.4 T at 30°, the external torque τ = 2.5 × 0.4 × sin(30°) = 1.0 × 0.5 = 0.5 N m. Check: N m is the unit for torque.",
+   "shortcut": "Internal fields never cause macroscopic motion of the whole body. Only Bₑₓₜ (external field) appears in the torque formula.",
+   "insight": "Just as you cannot lift yourself up by your own hair, a magnet cannot rotate itself using its own magnetic field.",
+   "trap": "Including the magnet's own field value when calculating the torque acting on it in an exam problem.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/3243265623119675.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "pair",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s01",
+   "title": "Compass Alignment: Response to Net Magnetic Field",
+   "gist": "A magnetic needle aligns such that its magnetic moment vector points in the direction of the local resultant magnetic field.",
+   "core": "A compass needle is a small magnetic dipole with a magnetic moment m. When placed in a magnetic field B, it experiences a restoring torque τ = mB sinθ that vanishes only when the needle is parallel (θ = 0°) or anti-parallel (θ = 180°) to the field. The parallel orientation represents the minimum potential energy state (U = -mB), making it the stable equilibrium position. Consequently, the North pole of the needle points towards the direction of the total magnetic field at that location. This net field is the vector sum of the Earth's field and any nearby magnets. The alignment fails if the needle is constrained mechanically from rotating in the field's plane.",
+   "example": "A needle with m = 0.02 A m² is at 90° to a field B = 0.5 T. Initial U = -mB cos(90°) = 0 J. Torque τ = 0.02 × 0.5 × sin(90°) = 0.01 N m. It rotates to θ = 0° where U = -0.02 × 0.5 × cos(0°) = -0.01 J. The work done by the field is 0.01 J. Check: Potential energy decreases as it reaches stable equilibrium.",
+   "shortcut": "Stable equilibrium is at θ = 0° (parallel). Unstable equilibrium is at θ = 180° (anti-parallel).",
+   "insight": "A compass needle is like a ball in a valley; it always seeks the 'bottom' of the magnetic potential energy well, which is alignment with the field.",
+   "trap": "Thinking the North pole of a needle points to the geographic North because of attraction to 'North'; it actually points to the local B-field direction.",
+   "ncert": "NCERT Physics XII, 5.2 The Bar Magnet",
+   "figure": {
+    "key": "kit/d90876827d32c6b5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "Gauss’s Law for Magnetism",
+   "gist": "The net magnetic flux through any closed surface of any shape is always zero.",
+   "core": "Gauss’s law for magnetism states that the total magnetic flux emerging from or entering any enclosed boundary vanishes. In electrostatics, flux depends on the enclosed net charge, but magnetism has no equivalent isolated magnetic charge. This means that for any chosen Gaussian surface, the number of magnetic field lines entering the volume must exactly equal the number of lines exiting it. It is a fundamental law that applies to all magnetic configurations, whether from a bar magnet, a current-carrying loop, or a complex solenoid. This law reflects the dipole nature of all known magnetic sources. It holds universally across classical electromagnetism.",
+   "formula": "\\oint \\vec{B} \\cdot d\\vec{S} = 0",
+   "example": "Consider a cube of side 0.1 m placed in a uniform magnetic field of 0.5 T perpendicular to one face. The flux entering that face is -0.005 T·m², and the flux leaving the opposite face is +0.005 T·m². The other four faces have zero flux as B is parallel to them. Total flux = -0.005 + 0.005 + 0 + 0 + 0 + 0 = 0. Check: 0 Weber.",
+   "shortcut": "Whenever you see a 'closed surface' in a magnetism problem, the total flux is automatically zero. No calculation is needed.",
+   "insight": "Unlike electric field lines that can start on a proton and end at infinity, magnetic field lines are like rubber bands—they always form a complete, unbroken loop.",
+   "trap": "Using sin(θ) instead of cos(θ) when θ is measured from the normal to the surface, not from the surface plane.",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/df06f96f731d6945.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "Defining Magnetic Flux ΔφB",
+   "gist": "Magnetic flux is the scalar product of the magnetic field vector and the area vector.",
+   "core": "Magnetic flux represents the 'count' of magnetic field lines passing through a specific area element. For a small area ΔS, it is defined as the dot product of the magnetic field B and the area vector ΔS. The area vector is always perpendicular to the surface. If the field is parallel to the surface, the flux is zero because the angle between B and the normal is 90 degrees. Conversely, flux is maximized when the field lines pierce the surface perpendicularly. The SI unit of magnetic flux is the Weber (Wb), which is equivalent to 1 Tesla-meter squared. This definition is the starting point for calculating total flux over larger, curved surfaces.",
+   "formula": "\\Delta\\phi_B = \\vec{B} \\cdot \\Delta\\vec{S}",
+   "example": "A small circular disc of area 2 × 10⁻³ m² is placed in a uniform magnetic field of 0.4 T. If the normal to the disc makes an angle of 60° with the field, the flux is φ = B ΔS cos(60°) = 0.4 × 0.002 × 0.5 = 4 × 10⁻⁴ Wb. Check: 0.0004 T·m².",
+   "shortcut": "Flux is maximum (B·A) when B is normal to the surface and zero when B is parallel to the surface.",
+   "insight": "Think of flux as how much 'magnetic rain' is caught by a bucket. If you tilt the bucket sideways (parallel to the rain), you catch nothing.",
+   "trap": "Using the angle between the field and the surface plane instead of the angle between the field and the surface normal.",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/e553bb5f14f9cefe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "The Integral Form of Gauss’s Law",
+   "gist": "Summing the flux over all infinitesimal area elements of a closed surface results in zero.",
+   "core": "To find the net flux through a large or complex closed surface, we divide the surface into an infinite number of tiny area elements dS. We calculate the infinitesimal flux for each and sum them up using a surface integral. The circle on the integral symbol denotes that the integration is performed over a closed boundary, such as a sphere or a torus. Because magnetic field lines are continuous loops, any line that enters the volume must also leave it. Therefore, the inward (negative) flux and outward (positive) flux always cancel out perfectly. This integral identity is one of Maxwell's four equations. It remains valid even in time-varying fields.",
+   "formula": "\\oint_S \\vec{B} \\cdot d\\vec{S} = 0",
+   "example": "A magnetic dipole is placed inside a sphere of radius 0.05 m. If the field at the surface varies, the integral of B·dS over the entire 4πr² area is still exactly 0. Even if the dipole is moved off-center, the net flux remains 0. Check: 0 Wb.",
+   "shortcut": "In competitive exams, if a question asks for the 'net magnetic flux' through any 3D shape (cube, cylinder, sphere), the answer is always zero.",
+   "insight": "This law is the mathematical way of saying 'What goes in must come out' for magnetic field lines.",
+   "trap": "Forgetting the 'closed' requirement. The flux through an open bowl is not necessarily zero; only a sealed bowl has zero flux.",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/17a2ee206a202029.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "Comparing Electric and Magnetic Flux",
+   "gist": "Electric flux depends on the enclosed charge, whereas magnetic flux is always zero for a closed surface.",
+   "core": "Gauss’s law for electrostatics states that the net electric flux through a closed surface is the enclosed charge divided by the permittivity of free space. This is because electric charges act as the 'sources' and 'sinks' of the electric field. In contrast, Gauss’s law for magnetism states the net magnetic flux is zero because there are no magnetic charges. All magnetic field lines that enter a volume must leave it, whereas electric field lines can originate inside a volume from a positive charge and exit without entering. This difference highlights that while electric fields can be diverging or converging, magnetic fields are always solenoidal (circuital).",
+   "formula": "\\oint \\vec{E} \\cdot d\\vec{S} = \\frac{q}{\\epsilon_0}",
+   "example": "A surface encloses a 5 nC charge and a bar magnet. The electric flux is (5 × 10⁻⁹) / (8.85 × 10⁻¹²) ≈ 565 N·m²/C. The magnetic flux through the same surface is 0 Wb, regardless of the magnet's strength. Check: FluxE > 0, FluxB = 0.",
+   "shortcut": "Electric flux = (Sum of q) / ε₀. Magnetic flux = 0. Always.",
+   "insight": "If you imagine the field as a fluid flow, electric charges are like taps or drains, while magnetism is like water swirling in a sealed tank.",
+   "trap": "Writing μ₀ times pole strength on the right side of the magnetic Gauss equation. It must be zero in the absence of monopoles.",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/a480e6f332dfba50.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "Absence of Sources and Sinks",
+   "gist": "Magnetic field lines have no beginning or end; they are continuous loops without origin points.",
+   "core": "In vector calculus, a 'source' is a point where field lines originate, and a 'sink' is where they terminate. For B-fields, such points do not exist. Every magnetic phenomenon can be described as an arrangement of current loops or atomic dipoles. Even inside a permanent magnet, the 'poles' are not actual points where the field starts; they are just regions where the field lines emerge into or enter from the surrounding space. Because the lines are continuous, the divergence of the magnetic field is zero everywhere. This property ensures that the total flux through any closed boundary is balanced. This rule holds even for the most powerful magnetic fields in the universe.",
+   "example": "In a solenoid of 1000 turns, the field lines exit one end and curve back to the other. If you place a Gaussian surface around the entire solenoid or just one end, the net flux is 0 because the lines are continuous. Check: No starting/ending points.",
+   "shortcut": "Look for 'fringing' at the ends of magnets in diagrams. Field lines must curve and connect; they cannot just stop or stay perfectly straight forever.",
+   "insight": "If the universe had magnetic monopoles, the magnetic field lines would look like the rays of the sun, radiating outward from a single center.",
+   "trap": "Assuming field lines 'start' at the North pole. They actually pass through the North pole and continue inside the magnet.",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/66075689261b3fba.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "Field Lines Inside a Magnet",
+   "gist": "Inside a bar magnet, magnetic field lines move from the South pole to the North pole.",
+   "core": "A common misconception is that magnetic field lines always move from North to South. While this is true outside the magnet, the lines must return to their starting point to form a closed loop. Consequently, inside the material of a bar magnet or a solenoid, the field lines travel from the South pole toward the North pole. This internal field completes the circuit of the field line. The direction of the magnetic field at any point is the direction in which the north pole of a tiny compass needle would point. Inside the magnet, this alignment is towards the North pole of the magnet itself. This internal continuity is essential for the zero-net-flux condition of Gauss's Law.",
+   "example": "Inside a 10 cm bar magnet, if you could place a probe at the center, the B-field vector would be pointing toward the North pole end. Outside, at 5 cm from the North pole, the field vector points away from it. Check: Closed loop formed.",
+   "shortcut": "Outside: N to S. Inside: S to N. Remember 'SIN' (South to North Inside).",
+   "insight": "Think of the magnet like a pump in a water circuit. Outside, the water flows from the outlet to the inlet; inside the pump, it is pushed from inlet to outlet.",
+   "trap": "Drawing field lines inside a magnet from North to South. This would mean lines 'clash' at the poles rather than forming loops.",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/2ef3f6ef50ed03fe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "Field Lines Outside a Magnet",
+   "gist": "Outside a magnetic source, field lines emerge from the North pole and enter the South pole.",
+   "core": "In the space surrounding a magnet, the magnetic field B is represented by lines that start from the North seeking pole and curve through the medium to enter the South seeking pole. These lines never intersect, as the magnetic field at any point must have a unique direction. The density of these lines indicates the strength of the magnetic field; they are most crowded near the poles where the field is strongest. Far from the magnet, the field lines resemble those of an electric dipole. These external lines, combined with the internal lines, satisfy the requirement that magnetic field lines are endless. This pattern is easily visualized using iron filings on a sheet of paper.",
+   "example": "A bar magnet is placed on a table. At a point on the axial line near the North pole, the magnetic field B points away from the magnet. On the same line near the South pole, it points towards the magnet. Check: Direction follows N → S path.",
+   "shortcut": "The North pole is the 'exit' and the South pole is the 'entrance' for magnetic field lines in the external environment.",
+   "insight": "Compass needles always align themselves tangent to these field lines, with their North tips pointing toward the magnet's South pole.",
+   "trap": "Thinking field lines are 'lines of force' for moving charges. The force is actually perpendicular to the lines (F = qv × B).",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/85c16eb03235acac.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "Magnetic Flux in a Toroid: Confinement Rule",
+   "gist": "Magnetic field lines are entirely trapped within the core of a toroid, resulting in zero net flux through any external closed surface.",
+   "core": "A toroid is essentially a solenoid bent into a circle to form a closed loop. For an ideal toroid, the magnetic field exists only inside the hollow core; it is zero in the open space interior to the toroid and also in the region surrounding it. Because magnetic field lines form continuous, closed loops, every line that might cross a surface element must eventually re-enter it to complete its path. This leads to the conclusion that the net magnetic flux through any Gaussian surface enclosing or outside the toroid is zero. This confinement is a direct result of the symmetry and the fact that each field loop encloses a current-carrying winding. The field remains strictly internal only if the windings are uniform.",
+   "formula": "\\oint \\vec{B} \\cdot d\\vec{A} = 0",
+   "example": "A long solenoid has a central field of 4.0 mT. At its end face, the axial field is approximately half the central value, 0.5 × 4.0 = 2.0 mT (an approximation valid for a long solenoid). Check: 2.0 mT is about half the central field.",
+   "shortcut": "In a toroid, the field lines never 'leak' out; they are like cars on a circular race track with no exits.",
+   "insight": "Unlike a bar magnet, a toroid has no 'poles' where field lines emerge or enter from the outside world; it is a self-contained magnetic circuit.",
+   "trap": "Thinking a toroid has a North and South pole on its surface. It does not; it is a pole-less magnetic system.",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/f7ad4830d1c83b63.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "Magnetic Field Fringing and Ampere's Law",
+   "gist": "Magnetic field lines at the ends of a solenoid must curve outwards to form closed loops, satisfying Gauss's law and Ampere's circuital law.",
+   "core": "In an ideal, infinite solenoid, the field is perfectly uniform inside and zero outside. However, for a real, finite solenoid, the field lines cannot simply stop at the ends or remain perfectly straight. If field lines were strictly confined and straight as they exit, they would violate Ampere’s Law. Instead, they spread out or 'fringe' at the ends, curving back to eventually re-enter at the opposite end. This ensures that every field line forms a closed loop, maintaining a net magnetic flux of zero over any closed surface. This fringing effect is significant near the edges and reduces the field strength at the very end to exactly half of the central value. This behavior is mandatory for all finite current-carrying coils.",
+   "formula": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 I_{enclosed}",
+   "example": "A solenoid of length 0.5 m has a central field of 4.0 mT. At the very edge of the solenoid opening, the axial field strength drops to approximately 0.5 × 4.0 = 2.0 mT due to the spreading of field lines. Check: 2.0 mT is half the central field.",
+   "shortcut": "Field lines at the ends of a solenoid look like the 'hair' at the ends of a brush, spreading out before looping back.",
+   "insight": "Fringing is the magnetic equivalent of edge effects in a parallel plate capacitor, where the field lines bulge out at the boundaries.",
+   "trap": "Drawing magnetic field lines as perfectly straight parallel lines that just end at the solenoid's face.",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/5ad900e6d10a9fc2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s02",
+   "title": "Hypothetical Monopoles and Gauss's Law",
+   "gist": "If isolated magnetic poles existed, the net magnetic flux through a closed surface would be proportional to the enclosed magnetic charge.",
+   "core": "In standard electrostatics, Gauss's law relates flux to the enclosed electric charge q. In magnetism, we observe that the net flux is always zero because magnetic poles always appear in pairs (dipoles). If a magnetic monopole with magnetic charge qₘ were discovered, Gauss's law for magnetism would be modified to mirror the electrostatic version. The net flux through a closed surface would then equal the product of the vacuum permeability and the total enclosed magnetic charge. This would imply that field lines could originate from a point (a source) or terminate at a point (a sink), which is currently forbidden. To date, all magnetic phenomena are explained by dipoles and current loops, not monopoles.",
+   "formula": "\\oint \\vec{B} \\cdot d\\vec{A} = \\mu_0 q_m",
+   "example": "If a hypothetical monopole of strength qₘ = 2.0 A·m existed, the net magnetic flux through a sphere surrounding it would be Φ = μ₀ × qₘ = (4π × 10⁻⁷) × 2.0 ≈ 2.51 × 10⁻⁶ T·m². Check: Flux units are T·m² or Wb.",
+   "shortcut": "Monopole flux = μ₀ × (magnetic charge), exactly like electric flux = q / ε₀.",
+   "insight": "The lack of monopoles means magnetic field lines have no beginning or end; they are eternal loops with no 'start' button.",
+   "trap": "Using 1/ε₀ instead of μ₀ when writing the hypothetical monopole version of Gauss's Law.",
+   "ncert": "NCERT Physics XII, 5.3 Magnetism and Gauss’s Law",
+   "figure": {
+    "key": "kit/bf201ff0bd2d539a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s03",
+   "title": "Magnetisation M: Net moment per unit volume",
+   "gist": "Magnetisation (M) measures the density of net magnetic dipole moments in a bulk material, resulting from atomic currents.",
+   "core": "At the atomic level, circulating electrons generate orbital and spin magnetic moments. In bulk materials, these tiny vectors sum up. Magnetisation M is defined as the net vector magnetic moment (mₙₑₜ) divided by the total volume (V) of the sample. For an unmagnetised substance, these moments point in random directions, cancelling each other so that M is zero. When placed in an external field, these dipoles align or are induced, creating a non-zero M. This macro-level vector represents how strongly a material is magnetised. The definition assumes the volume is small enough to be point-like but large enough to contain many atoms.",
+   "formula": "\\vec{M} = \\frac{\\vec{m}_{net}}{V}",
+   "example": "A rectangular bar magnet has a volume of 2 × 10⁻⁴ m³ and a total magnetic moment of 200 A m². Its magnetisation is M = 200 / (2 × 10⁻⁴) = 1 × 10⁶ A m⁻¹. Check: Unit is A m⁻¹ (Ampere per metre).",
+   "shortcut": "M is to magnetic materials what P (Polarisation) is to dielectrics: the dipole density.",
+   "insight": "Even a piece of iron with zero external field has billions of tiny moments; M only becomes non-zero when they stop cancelling each other out.",
+   "trap": "Confusing total magnetic moment m with magnetisation M. Always divide the total moment by volume to get M.",
+   "ncert": "NCERT Physics XII, 5.4 Magnetisation and Magnetic Intensity",
+   "figure": {
+    "key": "kit/09fc0d799b984b20.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s03",
+   "title": "Units and Dimensions of Magnetisation M",
+   "gist": "Magnetisation is measured in Ampere per metre (A m⁻¹), with dimensional formula [L⁻¹ A].",
+   "core": "Magnetisation is the ratio of magnetic moment to volume. Since magnetic moment has units of A m² (Current × Area) and volume has units of m³, the resulting unit for M is (A m²) / m³ = A m⁻¹. This is the same unit used for Magnetic Intensity H. In the SI system, its dimensional formula is [L⁻¹ A], reflecting its nature as a linear density of current-like effects. When solving numericals, ensure all lengths are in metres and currents are in Amperes to maintain consistency. This vector quantity describes the material's internal state and contributes directly to the total magnetic flux density B within the substance.",
+   "formula": "[M] = [L^{-1} A]",
+   "example": "A material has a net moment of 0.5 A m² in a cube of side 10 cm. Volume V = (0.1)³ = 10⁻³ m³. M = 0.5 / 10⁻³ = 500 A m⁻¹. Check: Units match A m⁻¹.",
+   "shortcut": "Remember M has the same units as nI (turns per metre times current) in a solenoid.",
+   "insight": "The units A/m suggest that magnetisation can be viewed as an 'equivalent surface current' per unit length of the material.",
+   "trap": "Mistaking the unit as A m² or A/m². The extra 'm' in the denominator comes from the volume division.",
+   "ncert": "NCERT Physics XII, 5.4 Magnetisation and Magnetic Intensity",
+   "figure": {
+    "key": "kit/01c968b1836975db.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s03",
+   "title": "Magnetic Intensity H: The External Driver",
+   "gist": "Magnetic intensity (H) represents the part of the magnetic field due to external currents, defined as H = B/μ₀ - M.",
+   "core": "When we apply a field using a solenoid, the total field B inside depends on both the external current and the material's response. Magnetic intensity H is a vector that accounts specifically for the external driving factors, like the current I in a solenoid with n turns per unit length (H = nI). It is defined as the total field B divided by vacuum permeability μ₀, minus the magnetisation M of the medium. Thus, H separates the influence of 'free currents' in the wires from the 'bound currents' within the atoms of the material. In vacuum, where M = 0, H is simply B/μ₀.",
+   "formula": "\\vec{H} = \\frac{\\vec{B}}{\\mu_0} - \\vec{M}",
+   "example": "Inside a solenoid with n = 1000 turns/m and I = 2 A, the magnetic intensity H is n × I = 1000 × 2 = 2000 A m⁻¹. This value is independent of the core material. Check: Unit is A m⁻¹.",
+   "shortcut": "H is determined by external currents (like nI); M is determined by the material's internal alignment.",
+   "insight": "Think of H as the 'effort' we make with a coil, and B as the 'total result' we get inside the material.",
+   "trap": "Thinking H depends on the material core. H is strictly defined by the external current geometry.",
+   "ncert": "NCERT Physics XII, 5.4 Magnetisation and Magnetic Intensity",
+   "figure": {
+    "key": "kit/114596a08ade16fb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s03",
+   "title": "Total Magnetic Field B = μ₀(H + M)",
+   "gist": "The total magnetic field B inside a material is the sum of the external driving field (μ₀H) and the material's contribution (μ₀M).",
+   "core": "The total magnetic flux density B is the net result of all currents. We partition this into two contributions: H, representing external factors (like solenoid current), and M, representing the specific magnetic nature of the core material. The relation B = μ₀(H + M) shows that the material can either enhance the field (paramagnets/ferromagnets) or slightly oppose it (diamagnets). In vacuum, M is zero and the field is just B₀ = μ₀H. When a core is present, the field becomes B = B₀ + Bm, where Bm = μ₀M is the field added by the material. This equation is fundamental for calculating the actual force or flux within a magnetic circuit.",
+   "example": "In a material where H = 2000 A m⁻¹ and M = 8 × 10⁵ A m⁻¹, the total field B = (4π × 10⁻⁷) × (2000 + 800000) ≈ 1.0 T. Check: B is in Tesla.",
+   "shortcut": "B = (Field from coil) + (Field from material).",
+   "insight": "In ferromagnets, M is often much larger than H, meaning the material itself provides nearly all of the total magnetic field B.",
+   "trap": "Forgetting μ₀ when converting: writing B = H + M instead of B = μ₀(H + M). B is in tesla, H and M in A m⁻¹.",
+   "ncert": "NCERT Physics XII, 5.4 Magnetisation and Magnetic Intensity",
+   "figure": {
+    "key": "kit/6e076e128eca314a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s03",
+   "title": "Magnetic Susceptibility χ: Material Response",
+   "gist": "Susceptibility (χ) is a dimensionless constant defined by M = χH, indicating how easily a material magnetises in an external field.",
+   "core": "Magnetic susceptibility χ measures the responsiveness of a substance to an applied magnetic intensity H. For most materials (excluding ferromagnets in high fields), M is directly proportional to H. This proportionality constant χ is dimensionless. It is small and positive for paramagnetic materials, where dipoles align with the field. It is small and negative for diamagnetic materials, where M develops opposite to H. In ferromagnets, χ is large and positive, though it is not a simple constant as it depends on the history of the sample. Mathematically, it links the 'effort' H to the 'response' M.",
+   "formula": "\\vec{M} = \\chi \\vec{H}",
+   "example": "A core has χ = 399. Then μᵣ = 1 + 399 = 400. If H = 2000 A m⁻¹, then B = μ₀ μᵣ H = (4π × 10⁻⁷) × 400 × 2000 ≈ 1.0 T. Check: μᵣ is 400 (dimensionless).",
+   "shortcut": "Positive χ means 'likes the field', negative χ means 'hates the field'.",
+   "insight": "Susceptibility tells you about the internal 'willingness' of atoms to point their magnetic arrows in the direction you want.",
+   "trap": "Giving units to χ. It is a ratio of two quantities with the same units (A/m), so it is unitless.",
+   "ncert": "NCERT Physics XII, 5.4 Magnetisation and Magnetic Intensity",
+   "figure": {
+    "key": "kit/cff7d0f946e022af.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s03",
+   "title": "Relative Permeability μᵣ = 1 + χ",
+   "gist": "Relative permeability (μᵣ) is a dimensionless factor that relates the total field B to the intensity H via B = μ₀μᵣH.",
+   "core": "Relative permeability μᵣ is the magnetic analogue of the dielectric constant. It is defined as 1 + χ and represents the ratio of the permeability of the material (μ) to the permeability of vacuum (μ₀). The total magnetic field can thus be written as B = μ₀(1 + χ)H = μ₀μᵣH = μH. For diamagnets, μᵣ < 1; for paramagnets, μᵣ > 1; and for ferromagnets, μᵣ is very large (e.g., 1000+). This quantity simplifies calculations by allowing us to treat the material as a medium that simply scales the vacuum field. Only one of χ, μᵣ, or μ is independent.",
+   "formula": "\\mu_r = 1 + \\chi",
+   "example": "A material has a relative permeability μᵣ of 1.00002. Its susceptibility is χ = 1.00002 - 1 = 0.00002. Since this is small and positive, the material is paramagnetic. Check: 0 < χ << 1 for paramagnetism.",
+   "shortcut": "B = μH where μ = μ₀μᵣ. Use this to find B directly from the coil's H.",
+   "insight": "μᵣ tells you how many times 'stronger' the magnetic flux becomes because the core is present compared to a vacuum.",
+   "trap": "Using μᵣ directly for classification: diamagnets have μᵣ < 1 (χ < 0), paramagnets μᵣ > 1 (χ > 0). Always convert μᵣ to χ = μᵣ − 1 first.",
+   "ncert": "NCERT Physics XII, 5.4 Magnetisation and Magnetic Intensity",
+   "figure": {
+    "key": "kit/6c144d224acbc401.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Classification of Magnetic Materials by χ",
+   "gist": "Materials are grouped into diamagnetic, paramagnetic, or ferromagnetic based on the value and sign of their magnetic susceptibility χ.",
+   "core": "Magnetic susceptibility χ measures how easily a substance magnetises in a response to an applied field. Diamagnetic materials have small negative χ, meaning they develop magnetisation opposite to the external field. Paramagnetic materials possess a small positive χ, showing weak magnetisation in the field's direction. Ferromagnetic materials exhibit very large positive χ (often >1000), indicating strong alignment. These categories depend on atomic structures and the presence of permanent dipoles. In all cases, the relative permeability μᵣ equals 1 + χ. The classification holds for linear isotropic media where M = χH. At extremely high fields, χ is no longer constant due to saturation effects.",
+   "formula": "\\chi = \\mu_r - 1",
+   "example": "A material has a relative permeability μᵣ of 1.00002. Its susceptibility is χ = 1.00002 - 1 = 0.00002. Since this is small and positive, the material is classified as paramagnetic. Check: 0 < χ < ε is the condition for paramagnetism.",
+   "shortcut": "χ < 0 (Dia), 0 < χ < 1 (Para), χ >> 1 (Ferro). Use this to identify material type from numerical data instantly.",
+   "insight": "Think of χ as a material's 'willingness' to be magnetised; negative values mean the material 'resists' and pushes back against the external field.",
+   "trap": "Confusing χ with μᵣ. While χ can be negative (for diamagnets), μᵣ is always ≥ 0 because μᵣ = 1 + χ and χ ≥ -1.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/7f07a8479e6dba84.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Diamagnetism: Repulsion from Strong Fields",
+   "gist": "Diamagnetic substances tend to move from regions of stronger magnetic field to weaker regions, exhibiting weak repulsion from magnets.",
+   "core": "When a diamagnetic sample is placed in a non-uniform magnetic field, it experiences a net force pushing it toward the lower-field region. This happens because the material develops an internal magnetic moment that opposes the applied external field. Unlike iron which is pulled toward a magnet, a diamagnetic rod like bismuth would be slightly repelled. This effect is a universal property of all matter, though it is usually masked by stronger paramagnetic or ferromagnetic effects in many materials. The tendency to move to weaker fields is the macroscopic manifestation of its negative susceptibility. It applies to all diamagnets regardless of their physical state. The effect is generally very weak, typically around one part in 10⁵.",
+   "formula": "\\vec{F} = \\nabla (\\vec{m} \\cdot \\vec{B})",
+   "example": "A bismuth rod is placed near a strong permanent magnet's pole. If the field at the pole is 1.5 T and drops to 0.5 T a few centimeters away, the rod will experience a force moving it toward the 0.5 T region. Check: Movement direction is away from the source of the high B-field.",
+   "shortcut": "Diamagnets 'hate' magnetic fields; they always move toward the 'exit' or the weakest part of the field.",
+   "insight": "If you place water (diamagnetic) between two strong poles, the surface will slightly depress because the water is trying to escape the high-field region.",
+   "trap": "Assuming only specific materials are diamagnetic. Actually, diamagnetism exists in all atoms, but it's only observable when net atomic dipole moments are zero.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/566a0f6a33b1b2f9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mechanics",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Field Lines in Diamagnets: Flux Expulsion",
+   "gist": "Diamagnetic materials expel magnetic field lines, resulting in an internal magnetic field that is slightly less than the external field.",
+   "core": "When a diamagnetic bar is placed in an external magnetic field, the field lines are 'pushed out' or repelled from the interior of the material. This occurs because the induced magnetic moment is directed opposite to the external B-field, partially cancelling it inside the material. Consequently, the density of magnetic field lines inside the material is lower than the density outside. For most diamagnets, this reduction in the internal field is very small, roughly 0.001%. This behavior is consistent with the fact that for these materials, the relative permeability μᵣ is less than 1. This flux expulsion is a fundamental characteristic used to identify diamagnetic behavior in substances like copper or silicon.",
+   "formula": "B_{in} < B_{out} \\implies \\mu_r < 1",
+   "example": "An external field B₀ = 2.00000 T is applied to a lead sample. If lead has χ = -1.8 × 10⁻⁵, the internal field B ≈ B₀(1 + χ) = 2.0(1 - 0.000018) = 1.999964 T. Check: The internal field is indeed lower than the external 2.0 T.",
+   "shortcut": "Field lines 'bend away' from a diamagnet. Inside, B is always slightly weaker than the external B₀.",
+   "insight": "Imagine the diamagnet as a stone in a stream of water; the water (field lines) must flow around it rather than through it.",
+   "trap": "Thinking the field inside is zero. The field is only zero in superconductors (perfect diamagnets); in normal diamagnets, the reduction is tiny.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/0f09ed8d2e44ea3c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "field",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Origin of Diamagnetism: Lenz's Law at Atomic Scale",
+   "gist": "Diamagnetism arises from induced changes in electron orbital motion that oppose the external field according to Lenz’s Law.",
+   "core": "In diamagnetic atoms, the resultant permanent magnetic moment is zero. Electrons orbiting the nucleus act like tiny current loops, creating orbital magnetic moments. When an external magnetic field is applied, it exerts a force on these moving electrons. According to Lenz's Law, the orbital speeds change: electrons with moments parallel to the field slow down, while those with moments opposite to the field speed up. This creates a net induced magnetic moment that points in the direction opposite to the applied field. This induced effect is independent of temperature and is present in all atoms, but it is typically very weak. The repulsion is a direct consequence of this opposing induced moment.",
+   "formula": "\\vec{M}_{induced} \\propto -\\vec{B}_{ext}",
+   "example": "Two orbital moments +m and -m (net 0). Field changes them to +m-Δm and -m+Δm, giving net = -2Δm, opposite to B. Check: net moment is negative, opposing B.",
+   "shortcut": "Think of it as 'Magnetic Inertia'. The atom tries to maintain its zero-flux state by creating an opposing field.",
+   "insight": "Since every atom has orbiting electrons, diamagnetism is a universal property of all matter, even if it is hidden by other magnetic effects.",
+   "trap": "Mistakenly believing diamagnetism depends on temperature. Unlike paramagnetism, the diamagnetic effect is practically independent of thermal agitation.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/c970ce7037a9f595.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Meissner Effect: Perfect Diamagnetism",
+   "gist": "Superconductors cooled below critical temperature exhibit perfect diamagnetism, completely expelling all magnetic field lines (χ = -1).",
+   "core": "Superconductors are unique materials that, when cooled below a specific transition temperature, show two distinct properties: zero electrical resistance and perfect diamagnetism. The latter is known as the Meissner effect. In this state, the magnetic susceptibility χ is exactly -1, and the relative permeability μᵣ is 0. This means the internal magnetic field B is exactly zero, as the material expels all field lines from its interior. A superconductor will strongly repel a nearby magnet, allowing for phenomena like magnetic levitation (Maglev). This effect is much more powerful than the weak diamagnetism found in ordinary materials. However, the effect vanishes if the temperature rises above the critical point or if the external field exceeds a critical value.",
+   "formula": "\\chi = -1, \\mu_r = 0 \\implies B_{in} = 0",
+   "example": "A superconducting tin sphere is placed in a 0.1 T magnetic field. Because χ = -1, the induced magnetisation M = -H. The internal field B = μ₀(H + M) = μ₀(H - H) = 0 T. Check: B = 0 inside the superconductor is the hallmark of Meissner effect.",
+   "shortcut": "Superconductor = Perfect Shield. It doesn't just resist the field; it completely cancels it out inside (B = 0).",
+   "insight": "The Meissner effect is why a magnet can float above a cooled superconductor; the 'expelled' field lines create a magnetic cushion.",
+   "trap": "Thinking perfect diamagnetism is just due to perfect conductivity. Actually, the Meissner effect is a separate quantum property, not just a consequence of R = 0.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/7e96ae1f30243112.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Paramagnetism: Weak Attraction to Fields",
+   "gist": "Paramagnetic substances develop weak magnetisation in the direction of the external field and move toward stronger field regions.",
+   "core": "Paramagnetic materials consist of atoms or ions that possess a permanent magnetic dipole moment. In the absence of an external field, these dipoles are randomly oriented due to thermal motion, resulting in zero net magnetisation. When an external field B₀ is applied, the dipoles tend to align along B₀. This alignment is only partial because thermal agitation continuously disrupts it. As a result, the material becomes weakly magnetised in the direction of the field. When placed in a non-uniform field, a paramagnetic sample moves from the weak-field region to the strong-field region. Common examples include aluminium, sodium, and oxygen at STP. The effect is weak and disappears immediately when the external field is removed.",
+   "formula": "0 < \\chi < \\epsilon",
+   "example": "An aluminium rod (χ ≈ 2.2 × 10⁻⁵) is placed in a non-uniform field where B varies from 1.0 T to 1.2 T. The rod will experience a weak force pulling it toward the 1.2 T region. Check: Movement is toward higher B-field, confirming attraction.",
+   "shortcut": "Paramagnets are 'polite' attractors. They follow the field but aren't very strong about it because heat keeps them messy.",
+   "insight": "Think of dipoles as compass needles in a windstorm. The field tries to point them North, but the wind (heat) keeps blowing them around.",
+   "trap": "Confusing paramagnetism with ferromagnetism. Both attract, but paramagnetism is millions of times weaker and lacks 'domain' structures.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/06093c3e2fbc63c0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "mechanics",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Field Lines in Paramagnets: Flux Concentration",
+   "gist": "Paramagnetic materials slightly concentrate magnetic field lines, making the internal field slightly stronger than the external field.",
+   "core": "When a paramagnetic substance is placed in an external magnetic field, the field lines are 'drawn into' the material. This happens because the permanent atomic dipoles align with the external field, adding their own magnetic contribution to the total field inside. Consequently, the magnetic field density inside the material is higher than in the surrounding space. For most paramagnets, this enhancement is very small, typically about one part in 10⁵. This behavior corresponds to a relative permeability μᵣ that is slightly greater than 1. The concentration of flux lines is the reason why these materials are weakly attracted to the poles of a magnet. The effect is maximized at low temperatures and high external fields where alignment is best.",
+   "formula": "B_{in} > B_{out} \\implies \\mu_r > 1",
+   "example": "A liquid oxygen sample (χ ≈ 2.1 × 10⁻³ at 90 K) is placed in a 1.0 T field. The internal field B ≈ B₀(1 + χ) = 1.0(1 + 0.0021) = 1.0021 T. Check: The internal field is higher than the external 1.0 T.",
+   "shortcut": "Field lines 'crowd into' a paramagnet. Internal B is just a tiny bit stronger than external B₀.",
+   "insight": "A paramagnetic material acts like a 'magnetic sponge', soaking up a bit more of the magnetic field than empty space would.",
+   "trap": "Assuming the concentration is large. Unlike ferromagnets where B increases by thousands of times, in paramagnets, the increase is barely detectable.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/85d24e3f6bb638cb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Origin of Paramagnetism: Dipole Alignment",
+   "gist": "Paramagnetism results from the competition between external field alignment and random thermal disruption of permanent dipoles.",
+   "core": "The atoms of paramagnetic substances have permanent magnetic moments due to unpaired electrons. Without an external field, thermal energy (kB T) causes these dipoles to point in random directions, leading to M = 0. When a field B₀ is applied, it exerts a torque τ = m × B₀ that tries to align the dipoles. Magnetisation M increases as B₀ increases or as temperature T decreases. At very high fields or very low temperatures, all dipoles align, reaching 'saturation magnetisation' where no further increase is possible. Under normal conditions (Curie's law regime), the magnetisation is proportional to B₀/T. Once the external field is switched off, thermal motion immediately destroys the alignment, and the magnetisation returns to zero.",
+   "formula": "\\vec{B} = \\mu_r \\vec{B}_0, \\quad \\chi = \\mu_r - 1",
+   "example": "At 300 K, a sample has magnetisation M. If the temperature is lowered to 100 K while the external field B₀ remains constant, the new magnetisation will be M' = M(300/100) = 3M. Check: M is inversely proportional to T, so lower T gives higher M.",
+   "shortcut": "Alignment vs. Agitation. Field builds order; heat builds chaos. M depends on the ratio B₀/T.",
+   "insight": "Paramagnetism is like a crowd of people trying to look at a stage (the field) while being bumped around by a rowdy dance floor (heat).",
+   "trap": "Applying Curie's Law (M ∝ 1/T) to diamagnetic materials. Diamagnetism is an orbital effect and does not follow this temperature dependence.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/d4dbf33aa49c8e84.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Ferromagnetism: Strong Attraction and Alignment",
+   "gist": "Ferromagnetic materials develop intense magnetisation in external fields, moving towards stronger field regions due to deep atomic dipole coupling.",
+   "core": "Ferromagnetic substances like iron, cobalt, and nickel exhibit a powerful response to magnetic fields. Unlike paramagnets, their individual atomic dipoles interact through quantum mechanical exchange forces, leading to spontaneous alignment over macroscopic volumes. This results in a relative permeability μᵣ exceeding 1000. When placed in a non-uniform external field, the material experiences a strong force directing it toward the region of maximum field intensity. The field lines are highly concentrated within the material, enhancing the internal field by orders of magnitude compared to the vacuum field. This property is temperature-dependent and disappears at the Curie point. The effect holds for bulk solids and certain liquid suspensions.",
+   "example": "A soft iron rod with μᵣ = 5000 is placed in a solenoid where the vacuum field B₀ is 2 × 10⁻⁴ T. The magnetic field inside the iron becomes B = μᵣ B₀ = 5000 × 2 × 10⁻⁴ = 1.0 T. The susceptibility χ = μᵣ - 1 = 4999. Check: B/B₀ = 5000 (dimensionless ratio).",
+   "shortcut": "If a material is strongly attracted to a magnet, it is ferromagnetic. Its susceptibility χ is positive and very large.",
+   "insight": "Think of ferromagnetism as paramagnetism on steroids; the dipoles don't just lean with the field, they lock together in powerful teams.",
+   "trap": "Confusing paramagnetic and ferromagnetic materials; both are attracted to magnets, but only ferromagnets show strong attraction and domain structure.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/b120d16abdb4ee85.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-063",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Domain Growth and Rotation in External Fields",
+   "gist": "Applying an external magnetic field causes domains to expand or rotate, leading to a strong net magnetisation of the material.",
+   "core": "When a ferromagnetic substance is placed in an external magnetic field B₀, two processes occur to produce bulk magnetisation. First, domains that are already oriented in the direction of B₀ grow in size by incorporating neighbouring atoms at the expense of unfavourably oriented domains. Second, the orientation of entire domains may rotate to align with the external field. As B₀ increases, this process continues until the domains amalgamate into a single 'giant' domain. If the magnetisation remains after removing B₀, it is a hard ferromagnet (e.g., Alnico); if it vanishes, it is a soft ferromagnet (e.g., Soft Iron). This mechanism explains why iron becomes a magnet near a permanent magnet.",
+   "formula": "\\vec{B} = \\mu_0 (\\vec{H} + \\vec{M})",
+   "example": "A soft iron sample has a volume of 2 × 10⁻⁴ m³. When a field is applied, the domains align giving a magnetisation M = 1.5 × 10⁶ A/m. The total magnetic moment is m = M × V = 1.5 × 10⁶ × 2 × 10⁻⁴ = 300 A·m². Check: M is moment per unit volume.",
+   "shortcut": "Growth happens at low fields; rotation dominates at high fields. Soft iron = easy domain wall motion; Hard iron = pinned walls.",
+   "insight": "It is like a corporate merger; the 'field-aligned' company acquires the 'misaligned' ones until one giant company dominates the market.",
+   "trap": "Thinking that new dipoles are created. The field only reorients and organises existing atomic dipoles.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/149f2f5e05c06986.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "vectors",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy12-mam-v3-064",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-12-magnetism-and-matter",
+   "subtopic_id": "jee-phy-12-magnetism-and-matter-s04",
+   "title": "Saturated Magnetisation at Extremes",
+   "gist": "Saturation is the state where all atomic dipoles are perfectly aligned with the external field, occurring at very high fields or very low temperatures.",
+   "core": "For paramagnetic and ferromagnetic materials, magnetisation M cannot increase indefinitely. As the external magnetic field is strengthened or the temperature is significantly lowered, more dipoles align. Saturation magnetisation is reached when every single dipole in the sample is perfectly parallel to the applied field. At this point, further increases in the external field H do not increase M. For paramagnets, this requires extreme conditions because thermal motion constantly disrupts alignment. In ferromagnets, saturation is reached much more easily due to domain cooperation. Once saturated, the material has reached its maximum possible magnetic strength for its given composition and volume. The relationship M ∝ B₀/T ceases to be linear near this limit.",
+   "formula": "M = M_{max} \\text{ (at saturation)}",
+   "example": "A paramagnetic salt is cooled to 4 K in a 2 T field and reaches 80% of its saturation magnetisation. To reach saturation, one must either further increase the field or lower the temperature below 4 K to reduce thermal agitation. If saturation M is 10⁵ A/m, current M = 8 × 10⁴ A/m. Check: 8 × 10⁴ / 10⁵ = 0.8.",
+   "shortcut": "Saturation = M stops rising. Ferromagnets show a sharp horizontal plateau; paramagnets curve gradually toward Mₘₐₓ.",
+   "insight": "Imagine a field of sunflowers; normally they might be messy, but at noon (high field), every single one points exactly at the sun.",
+   "trap": "Using Curie's Law (M ∝ 1/T) near saturation. The law only applies when the alignment is far from complete.",
+   "ncert": "NCERT Physics XII, 5.5 Magnetic Properties of Materials",
+   "figure": {
+    "key": "kit/81b407cfeccc4ff3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy12-mam-v3-001": {
+   "family": "pair",
+   "kind": "magnet",
+   "a": "Magnetite",
+   "b": "Iron Nail",
+   "label_a": "0.05 N",
+   "label_b": "0.05 N",
+   "note": "a = 25 m/s²"
+  },
+  "wc-phy12-mam-v3-003": {
+   "family": "flow",
+   "steps": [
+    "Free Suspension and Alignment",
+    "τ⃗ = m⃗ × B⃗"
+   ]
+  },
+  "wc-phy12-mam-v3-004": {
+   "family": "pair",
+   "kind": "magnet",
+   "a": "Bar Magnet (N)",
+   "b": "Compass (N)",
+   "label_a": "Repulsion",
+   "label_b": "Repulsion",
+   "note": "Like poles repel"
+  },
+  "wc-phy12-mam-v3-005": {
+   "family": "pair",
+   "kind": "magnet",
+   "a": "N Pole",
+   "b": "N Pole",
+   "label_a": "0.1 N",
+   "label_b": "0.1 N",
+   "note": "F ∝ 1/r²"
+  },
+  "wc-phy12-mam-v3-006": {
+   "family": "flow",
+   "steps": [
+    "Non-existence of Magnetic Monopoles",
+    "∮ B⃗ · dA⃗ = 0",
+    "Check: Net flux is zero"
+   ]
+  },
+  "wc-phy12-mam-v3-007": {
+   "family": "pair",
+   "kind": "magnet",
+   "a": "Piece 1 (S-N)",
+   "b": "Piece 2 (S-N)",
+   "label_a": "m = 0.1 Am²",
+   "label_b": "m = 0.1 Am²",
+   "note": "Cut transversally"
+  },
+  "wc-phy12-mam-v3-008": {
+   "family": "flow",
+   "steps": [
+    "Synthesis of Artificial Magnets",
+    "Check: M has units of A/m"
+   ]
+  },
+  "wc-phy12-mam-v3-009": {
+   "family": "compare",
+   "cols": [
+    "Bar Magnet",
+    "Solenoid"
+   ],
+   "rows": [
+    [
+     "B = (μ₀/4π)2m/r³",
+     "B = (μ₀/4π)2m/r³"
+    ],
+    [
+     "m = q_m * L",
+     "m = N * I * A"
+    ]
+   ]
+  },
+  "wc-phy12-mam-v3-010": {
+   "family": "compare",
+   "cols": [
+    "Electric Dipole",
+    "Magnetic Dipole"
+   ],
+   "rows": [
+    [
+     "Discontinuous lines",
+     "Continuous loops"
+    ],
+    [
+     "Starts +q, ends -q",
+     "Exit N, enter S"
+    ],
+    [
+     "Monopoles exist",
+     "Dipoles only"
+    ]
+   ]
+  },
+  "wc-phy12-mam-v3-011": {
+   "family": "compare",
+   "cols": [
+    "Electric Dipole",
+    "Magnetic Dipole"
+   ],
+   "rows": [
+    [
+     "Discontinuous (+q to -q)",
+     "Continuous closed loops"
+    ],
+    [
+     "Monopoles exist",
+     "Monopoles do not exist"
+    ],
+    [
+     "E = 0 inside conductor",
+     "B exists inside magnet"
+    ]
+   ]
+  },
+  "wc-phy12-mam-v3-012": {
+   "family": "flow",
+   "steps": [
+    "Magnetic field strength",
+    "B ∝ dφ/(dA_⊥)"
+   ]
+  },
+  "wc-phy12-mam-v3-013": {
+   "family": "flow",
+   "steps": [
+    "Field lines never intersect",
+    "Check: Vector sum is unique"
+   ]
+  },
+  "wc-phy12-mam-v3-014": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "e",
+     "shape": "ball",
+     "label": "e-",
+     "x": 0.5,
+     "y": 0.5,
+     "orbit": true
+    }
+   ],
+   "forces": [
+    {
+     "on": "e",
+     "dir": 0,
+     "label": "v",
+     "kind": "velocity"
+    },
+    {
+     "on": "e",
+     "dir": "into",
+     "label": "m",
+     "kind": "force"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": "m = I A"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-015": {
+   "family": "flow",
+   "steps": [
+    "Magnetic Field Lines",
+    "Check: Field direction is a vector"
+   ]
+  },
+  "wc-phy12-mam-v3-016": {
+   "family": "flow",
+   "steps": [
+    "Axial Field of a Finite Solenoid",
+    "B = μ₀/4π 2m/r³",
+    "Check: Tesla is the SI unit for B"
+   ]
+  },
+  "wc-phy12-mam-v3-017": {
+   "family": "flow",
+   "steps": [
+    "Magnetic Torque: τ = m × B",
+    "τ⃗ = m⃗ × B⃗",
+    "Check: Unit is N m (Newton-meter)"
+   ]
+  },
+  "wc-phy12-mam-v3-018": {
+   "family": "torque",
+   "angle": 180,
+   "dir": "down",
+   "r_label": "m = 1.5 Am²",
+   "label": "B = 0.2 T",
+   "couple": false
+  },
+  "wc-phy12-mam-v3-019": {
+   "family": "flow",
+   "steps": [
+    "Stable Equilibrium",
+    "Check: Energy is negative and minimum"
+   ]
+  },
+  "wc-phy12-mam-v3-020": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 10,
+     "label": "B"
+    },
+    {
+     "deg": 180,
+     "mag": 6,
+     "label": "m"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-021": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 2,
+     "label": "m₁"
+    },
+    {
+     "deg": 60,
+     "mag": 2,
+     "label": "m₂",
+     "angle_label": "60°"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "W = mB(cosθ₁ - cosθ₂)"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-022": {
+   "family": "graph",
+   "x": {
+    "label": "θ (rad)",
+    "min": -0.5,
+    "max": 0.5
+   },
+   "y": {
+    "label": "τ (N m)",
+    "min": -0.001,
+    "max": 0.001
+   },
+   "curves": [
+    {
+     "fn": "-0.001*x/0.1",
+     "label": "τ = -mBθ"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "SHM for small θ"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-023": {
+   "family": "flow",
+   "steps": [
+    "Experimental Determination of m and",
+    "mB = (4π² I)/T²",
+    "Check: T × A m² = J"
+   ]
+  },
+  "wc-phy12-mam-v3-024": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 0.5,
+     "label": "m"
+    },
+    {
+     "deg": 0,
+     "mag": 1,
+     "label": "B_axis",
+     "x_comp": null
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "B = (μ₀/4π)(2m/r³)"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-025": {
+   "family": "flow",
+   "steps": [
+    "Equatorial Magnetic Field of a",
+    "B⃗E = -μ₀/4π (m⃗)/r³"
+   ]
+  },
+  "wc-phy12-mam-v3-026": {
+   "family": "compare",
+   "cols": [
+    "Axial (20cm)",
+    "Equatorial (20cm)"
+   ],
+   "rows": [
+    [
+     "B = 0.6 G",
+     "B = 0.3 G"
+    ],
+    [
+     "2m/r³",
+     "m/r³"
+    ]
+   ]
+  },
+  "wc-phy12-mam-v3-027": {
+   "family": "compare",
+   "cols": [
+    "Electrostatics",
+    "Magnetism"
+   ],
+   "rows": [
+    [
+     "Dipole p",
+     "Dipole m"
+    ],
+    [
+     "Field E",
+     "Field B"
+    ],
+    [
+     "1/ε₀",
+     "μ₀"
+    ]
+   ]
+  },
+  "wc-phy12-mam-v3-028": {
+   "family": "flow",
+   "steps": [
+    "Magnetic field at any general point",
+    "B = μ₀/4π m/r³ √(3 cos² θ + 1)",
+    "For r comparable to l",
+    "Check: T is the correct SI unit"
+   ]
+  },
+  "wc-phy12-mam-v3-029": {
+   "family": "flow",
+   "steps": [
+    "Direction of the magnetic field",
+    "fails for long magnets"
+   ]
+  },
+  "wc-phy12-mam-v3-030": {
+   "family": "flow",
+   "steps": [
+    "Magnetic Length vs Geometric Length",
+    "The magnetic length Lₘ of a bar magnet"
+   ]
+  },
+  "wc-phy12-mam-v3-031": {
+   "family": "flow",
+   "steps": [
+    "Longitudinal Cut",
+    "m' = m/2, qₘ' = qₘ/2",
+    "Check: m' = qₘ' × L confirms the result"
+   ]
+  },
+  "wc-phy12-mam-v3-032": {
+   "family": "compare",
+   "cols": [
+    "Original (L=0.2m)",
+    "Two Halves (L'=0.1m)"
+   ],
+   "rows": [
+    [
+     "m = 10 A m²",
+     "m' = 5 A m²"
+    ],
+    [
+     "q_m = 50 A m",
+     "q_m' = 50 A m"
+    ]
+   ]
+  },
+  "wc-phy12-mam-v3-033": {
+   "family": "graph",
+   "x": {
+    "label": "r",
+    "min": 1,
+    "max": 5
+   },
+   "y": {
+    "label": "Force F",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10/x**4",
+     "label": "F ∝ 1/r⁴"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-034": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 5,
+     "label": "B_magnet"
+    },
+    {
+     "deg": 180,
+     "mag": 5,
+     "label": "B_H"
+    }
+   ],
+   "resultant": null
+  },
+  "wc-phy12-mam-v3-035": {
+   "family": "flow",
+   "steps": [
+    "Moment with Zero Charge",
+    "m⃗ = I A⃗",
+    "result fails for a toroid",
+    "Check: A m² is the correct unit"
+   ]
+  },
+  "wc-phy12-mam-v3-036": {
+   "family": "pair",
+   "kind": "magnet",
+   "a": "N_pole",
+   "b": "S_pole",
+   "label_a": "F_int",
+   "label_b": "F_int",
+   "note": "τ_net = 0"
+  },
+  "wc-phy12-mam-v3-037": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 90,
+     "mag": 0.01,
+     "label": "m",
+     "angle_label": "90°"
+    },
+    {
+     "deg": 0,
+     "mag": 0.5,
+     "label": "B"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "τ = m × B"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-038": {
+   "family": "flow",
+   "steps": [
+    "Gauss’s Law for Magnetism",
+    "∮ B⃗ · dS⃗ = 0",
+    "Check: 0 Weber"
+   ]
+  },
+  "wc-phy12-mam-v3-039": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 4,
+     "label": "B"
+    },
+    {
+     "deg": 60,
+     "mag": 3,
+     "label": "ΔS",
+     "angle_label": "60°"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "φ = B·ΔS cos θ"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-040": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": 1,
+     "x": 0.5,
+     "y": 0.45
+    },
+    {
+     "q": -1,
+     "x": 0.5,
+     "y": 0.55
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": "∮ B · dS = 0"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-041": {
+   "family": "flow",
+   "steps": [
+    "Comparing Electric and Magnetic Flux",
+    "∮ E⃗ · dS⃗ = q/ε₀",
+    "difference highlights that",
+    "Check: FluxE > 0, FluxB = 0"
+   ]
+  },
+  "wc-phy12-mam-v3-042": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Iron-filings-around-magnet.jpg",
+   "title": "Iron-filings-around-magnet.jpg"
+  },
+  "wc-phy12-mam-v3-043": {
+   "family": "flow",
+   "steps": [
+    "Field Lines Inside a Magnet",
+    "Check: Closed loop formed"
+   ]
+  },
+  "wc-phy12-mam-v3-044": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Bar_magnet_on_compass_board.png",
+   "title": "Bar_magnet_on_compass_board.png"
+  },
+  "wc-phy12-mam-v3-046": {
+   "family": "flow",
+   "steps": [
+    "Magnetic Field Fringing and",
+    "∮ B⃗ · dl⃗ = μ₀ Ienclosed",
+    "Check: 2.0 mT is half the central field"
+   ]
+  },
+  "wc-phy12-mam-v3-047": {
+   "family": "flow",
+   "steps": [
+    "Hypothetical Monopoles and Gauss's",
+    "∮ B⃗ · dA⃗ = μ₀ qₘ",
+    "To date",
+    "Check: Flux units are T·m² or Wb"
+   ]
+  },
+  "wc-phy12-mam-v3-048": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 100,
+     "label": "M"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.3,
+     "text": "M = m_net / V"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-049": {
+   "family": "flow",
+   "steps": [
+    "m_net = 0.5 A m²",
+    "V = 10⁻³ m³",
+    "M = m_net / V",
+    "M = 500 A m⁻¹"
+   ]
+  },
+  "wc-phy12-mam-v3-050": {
+   "family": "flow",
+   "steps": [
+    "n = 1000 turns/m",
+    "I = 2 A",
+    "H = n I",
+    "H = 2000 A m⁻¹"
+   ]
+  },
+  "wc-phy12-mam-v3-051": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 2000,
+     "label": "μ₀H"
+    },
+    {
+     "deg": 0,
+     "mag": 800000,
+     "label": "μ₀M"
+    }
+   ],
+   "resultant": "B"
+  },
+  "wc-phy12-mam-v3-052": {
+   "family": "graph",
+   "x": {
+    "label": "H",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "M",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "0.5*x",
+     "label": "Paramagnetic (χ > 0)"
+    },
+    {
+     "fn": "-0.1*x",
+     "label": "Diamagnetic (χ < 0)"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-053": {
+   "family": "graph",
+   "x": {
+    "label": "H",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "B",
+    "min": 0,
+    "max": 12
+   },
+   "curves": [
+    {
+     "fn": "1.00002*x",
+     "label": "μ_r = 1.00002"
+    },
+    {
+     "fn": "x",
+     "label": "Vacuum (μ_r = 1)"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-054": {
+   "family": "flow",
+   "steps": [
+    "Classification of Magnetic",
+    "χ = μᵣ - 1",
+    "At extremely high fields"
+   ]
+  },
+  "wc-phy12-mam-v3-055": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "D",
+     "shape": "block",
+     "label": "Dia",
+     "x": 0.7,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "D",
+     "dir": "right",
+     "label": "F",
+     "kind": "force",
+     "len": 0.8
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.3,
+     "y": 0.5,
+     "text": "Strong B"
+    },
+    {
+     "x": 0.9,
+     "y": 0.5,
+     "text": "Weak B"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-056": {
+   "family": "field",
+   "kind": "charges",
+   "charges": [
+    {
+     "q": -1,
+     "x": 0.5,
+     "y": 0.5
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "Expulsion: B_in < B_out"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-057": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 1.0,
+     "label": "B_ext"
+    },
+    {
+     "deg": 180,
+     "mag": 0.2,
+     "label": "m_net"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.1,
+     "text": "Induced m opposes B"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-058": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Superconductor-levitation.jpg",
+   "title": "Superconductor-levitation.jpg"
+  },
+  "wc-phy12-mam-v3-059": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "P",
+     "shape": "block",
+     "label": "Para",
+     "x": 0.3,
+     "y": 0.5
+    }
+   ],
+   "forces": [
+    {
+     "on": "P",
+     "dir": "right",
+     "label": "F",
+     "kind": "force",
+     "len": 0.4
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.1,
+     "y": 0.5,
+     "text": "Weak B"
+    },
+    {
+     "x": 0.7,
+     "y": 0.5,
+     "text": "Strong B"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-060": {
+   "family": "flow",
+   "steps": [
+    "Field Lines in Paramagnets",
+    "Bᵢₙ > Bₒᵤₜ ⇒ μᵣ > 1"
+   ]
+  },
+  "wc-phy12-mam-v3-061": {
+   "family": "graph",
+   "x": {
+    "label": "B₀/T",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "M",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "10*(1-exp(-0.5*x))",
+     "label": "Saturation"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-062": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 0.0002,
+     "label": "B₀",
+     "x_comp": "2 × 10⁻⁴ T"
+    },
+    {
+     "deg": 0,
+     "mag": 1.0,
+     "label": "B_iron",
+     "x_comp": "1.0 T"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "B = μᵣ B₀ = 5000 B₀"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-063": {
+   "family": "vectors",
+   "vectors": [
+    {
+     "deg": 0,
+     "mag": 1.5,
+     "label": "M_aligned"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.5,
+     "y": 0.8,
+     "text": "m = 300 A·m²"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-064": {
+   "family": "graph",
+   "x": {
+    "label": "H",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "M",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "5*(1-exp(-0.5*x))",
+     "label": "Saturation Curve"
+    }
+   ],
+   "points": [
+    {
+     "x": 8,
+     "y": 4.9,
+     "label": "Saturation"
+    }
+   ]
+  },
+  "wc-phy12-mam-v3-002": {
+   "family": "flow",
+   "steps": [
+    "Earth's Magnetic Field Direction",
+    "Earth behaves like a giant bar magnet"
+   ]
+  },
+  "wc-phy12-mam-v3-045": {
+   "family": "flow",
+   "steps": [
+    "Magnetic Flux in a Toroid",
+    "∮ B⃗ · dA⃗ = 0"
+   ]
+  }
+ },
+ "geom_fallback": {
+  "concept": [],
+  "no_figure": [
+   "wc-phy12-mam-v3-002",
+   "wc-phy12-mam-v3-045"
+  ]
+ }
+}

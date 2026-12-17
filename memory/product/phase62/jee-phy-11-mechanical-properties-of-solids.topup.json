@@ -1,0 +1,1587 @@
+{
+ "plan": {
+  "s02": [
+   "Hooke’s law applies strictly to the linear proportional region, not the entire elastic region.",
+   "Within the proportional limit, doubling the applied stress results in exactly double the strain.",
+   "The relation k = YA/L connects a material's Young’s Modulus to its spring constant.",
+   "In the Hookean region, strain is inversely proportional to the cross-sectional area for constant force.",
+   "Aorta tissue is an elastomer where Hooke’s law fails despite the material being elastic.",
+   "Internal restoring force equals applied external force during equilibrium within the Hookean region.",
+   "Breaking stress is a material-specific constant independent of the wire's length or diameter."
+  ],
+  "s03": [
+   "The region between proportional limit A and elastic limit B shows non-linear elastic behavior.",
+   "Permanent set is the residual strain remaining after unloading from the plastic region.",
+   "Ductility is identified by a significant plastic deformation region between ultimate strength and fracture.",
+   "Brittle materials exhibit very little plastic deformation and fracture shortly after the elastic limit.",
+   "Beyond point D, local thinning (necking) occurs, causing fracture even if applied force reduces.",
+   "Elastic hysteresis occurs in elastomers when loading and unloading stress-strain curves do not coincide.",
+   "The area under the stress-strain curve up to the elastic limit represents strain energy density."
+  ],
+  "s04": [
+   "Young’s Modulus Y is identical for a material under either tensile or compressive stress.",
+   "Metals with high Young’s Modulus, like steel, are preferred for heavy-duty structural designs.",
+   "Total elongation of connected wires in series is the sum of their individual elongations.",
+   "In series-connected wires, tension is uniform, but stress varies if cross-sectional areas differ.",
+   "Shear Modulus G relates tangential stress to angular displacement and is roughly Y/3.",
+   "Young's Modulus is an intensive material property, independent of the sample's dimensions.",
+   "Bone compression calculations use Y to determine fractional length decrease under significant pyramid loads."
+  ],
+  "s05": [
+   "Ropes are braided from multiple thin wires to maintain flexibility for use with pulleys.",
+   "The Engineering Safety Factor ensures working loads remain well below the material's yield strength.",
+   "Beam sagging is directly proportional to the cube of the span length between supports.",
+   "Increasing beam depth is more effective at reducing sagging than increasing breadth.",
+   "I-shaped beams provide high bending resistance while minimizing material weight and overall cost.",
+   "Minimum rope radius is calculated by ensuring applied stress stays below the yield strength.",
+   "Engineering designs must prevent materials from reaching the plastic region to avoid permanent deformation."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s02",
+   "ideas": 7,
+   "cards": 5
+  },
+  {
+   "sub": "s03",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s04",
+   "ideas": 7,
+   "cards": 7
+  },
+  {
+   "sub": "s05",
+   "ideas": 7,
+   "cards": 7
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Restoring Force at Equilibrium",
+   "why": [
+    "core 131 words",
+    "core 131 words (90-120)"
+   ]
+  },
+  {
+   "title": "Breaking Stress: A Material Constant",
+   "why": [
+    "core 133 words",
+    "core 133 words (90-120)"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "free-body: body W has forces but no weight mg (add it, or say the card has no gravity)",
+  "core 131 words",
+  "core 131 words (90-120)",
+  "core 133 words",
+  "core 133 words (90-120)",
+  "formula is not an equation",
+  "point (0.95, 350) is not on its curve",
+  "free-body: body W1 has forces but no weight mg (add it, or say the card has no gravity)",
+  "figure shows 70 ('70') - not in the card's text",
+  "free-body figure: body S1 has no force drawn",
+  "free-body: body L has forces but no weight mg (add it, or say the card has no gravity)",
+  "free-body figure: body I has no force drawn"
+ ],
+ "verify": {
+  "checked": 26,
+  "agreed": 23,
+  "disputed": 3,
+  "card_wrong": 2,
+  "verifier_wrong": 1,
+  "changed": 2,
+  "dropped": 0,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "The Spring Constant of a Bulk Material: k = YA/L",
+    "issues": [
+     "numeric: check value 100 N/m contradicts calculated k = 10^5 N/m"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example's check line says 100 N/m, contradicting k = 1e5 N/m computed in the same example.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Elastomers and Elastic Hysteresis",
+    "issues": [
+     "physics: formula defines energy density (J/m³) but example values and units are for total energy (J)."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Formula defines energy density (J/m³) but the example uses total energy in J without volume.",
+    "changed": [
+     "formula"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Strain Energy Density: Area Under the Curve",
+    "issues": [
+     "fact: elastic potential energy is removed from rationalised NCERT (2023) and topic is absent from section 8.4."
+    ],
+    "mine": null,
+    "card_wrong": false,
+    "why": "Physics and numbers are correct; the NCERT topic citation is a reference matter, not a numeric or physics error.",
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   }
+  ]
+ },
+ "quality": {
+  "sample": 4,
+  "sample_flagged_cards": 3,
+  "full_check": true,
+  "flags": 21
+ },
+ "dupes": [
+  "Hooke’s Law: Limit of Proportionality",
+  "Elastomers: Elasticity without Hooke’s Law"
+ ],
+ "vision": [
+  {
+   "title": "Linear Scaling within Proportional Limit",
+   "key": "kit/87c96ba459a1ba0f.webp",
+   "pass": true,
+   "why": "Accurately shows linear stress-strain scaling with correct coordinates and modulus slope.",
+   "round": 1
+  },
+  {
+   "title": "The Spring Constant of a Bulk Material: k = YA/L",
+   "key": "kit/b0ea1ad10cee8ae3.webp",
+   "pass": false,
+   "why": "The text boxes contain fragmented and cut-off text not matching the card's exact content.",
+   "round": 1
+  },
+  {
+   "title": "Area-Strain Relationship for Constant Force",
+   "key": "kit/55daf4e407aa466d.webp",
+   "pass": true,
+   "why": "Clearly compares thin and thick wires showing inverse relation between area and strain.",
+   "round": 1
+  },
+  {
+   "title": "Non-linear Elasticity: Proportional to Elastic Limit",
+   "key": "kit/a6885e5f1bd257d5.webp",
+   "pass": false,
+   "why": "The non-linear curve and proportional line cross incorrectly; non-linear stress-strain should be above proportional line.",
+   "round": 1
+  },
+  {
+   "title": "Permanent Set and Plastic Deformation",
+   "key": "kit/fb9d6acc4c086b36.webp",
+   "pass": true,
+   "why": "Accurately shows stress-strain curve, plastic deformation, unloading path, and permanent set.",
+   "round": 1
+  },
+  {
+   "title": "Ductility: Large Plastic Range Before Fracture",
+   "key": "kit/b07bdaf26dba551e.webp",
+   "pass": false,
+   "why": "The text inside the flowchart boxes is cut off abruptly at the edges.",
+   "round": 1
+  },
+  {
+   "title": "Brittle Materials: Immediate Fracture Post-Elasticity",
+   "key": "kit/7a7f65a1bdb288eb.webp",
+   "pass": true,
+   "why": "Accurate stress-strain graph showing D and E close together for brittle material fracture.",
+   "round": 1
+  },
+  {
+   "title": "Necking and Fracture at Point E",
+   "key": "kit/2ade1f10b532d0c3.webp",
+   "pass": false,
+   "why": "The text boxes contain cut-off sentences and incomplete thoughts.",
+   "round": 1
+  },
+  {
+   "title": "Elastomers and Elastic Hysteresis",
+   "key": "kit/7619763de1df8f5d.webp",
+   "pass": true,
+   "why": "Accurate stress-strain hysteresis loop for elastomer loading and unloading curves.",
+   "round": 1
+  },
+  {
+   "title": "Strain Energy Density: Area Under the Curve",
+   "key": "kit/4a81f0316665a529.webp",
+   "pass": true,
+   "why": "Accurately shows stress-strain curve with shaded area representing energy density u = 0.5 \\u03c3\\u03b5.",
+   "round": 1
+  },
+  {
+   "title": "Young’s Modulus Y for Tension and Compression",
+   "key": "kit/9f9ad4fe2c46f1e9.webp",
+   "pass": true,
+   "why": "Accurate stress-strain graph showing linear region with slope equal to Young's modulus Y.",
+   "round": 1
+  },
+  {
+   "title": "Material Elasticity: Why Steel is Preferred Over Copper",
+   "key": "kit/4e739de3d6b2ef78.webp",
+   "pass": false,
+   "why": "Text inside the boxes is broken off, unreadable, and cut mid-sentence.",
+   "round": 1
+  },
+  {
+   "title": "Series Wires: Calculating Total Elongation",
+   "key": "kit/ccc74cdac17d8575.webp",
+   "pass": false,
+   "why": "The text-box flow contains truncated text and does not adequately cover the card's worked example.",
+   "round": 1
+  },
+  {
+   "title": "Stress Distribution in Series-Connected Wires",
+   "key": "kit/04c76bc78e45a0c0.webp",
+   "pass": true,
+   "why": "Clear flowchart correctly showing steps for determining stress in series-connected wires.",
+   "round": 1
+  },
+  {
+   "title": "Shear Modulus G and the 1/3 Rule",
+   "key": "kit/42f9dbc8c2ceb8c8.webp",
+   "pass": false,
+   "why": "Diagram shows a rigid block sliding, not shearing deformation with angular strain theta.",
+   "round": 1
+  },
+  {
+   "title": "Young's Modulus as an Intensive Property",
+   "key": "kit/5e94f906f0c3bd59.webp",
+   "pass": true,
+   "why": "Clearly distinguishes extensive and intensive properties of elasticity matching the card's theory perfectly.",
+   "round": 1
+  },
+  {
+   "title": "Elasticity in Biological Structures: Thighbone Compression",
+   "key": "kit/a131f43012f9efac.webp",
+   "pass": false,
+   "why": "Text flow cuts off sentences awkwardly and lacks key quantitative steps from the example.",
+   "round": 1
+  },
+  {
+   "title": "Braided Steel Ropes: Flexibility and Strength",
+   "key": "kit/9e262858e839dbbe.webp",
+   "pass": false,
+   "why": "Diagram shows a generic crane and load instead of braided ropes and wire radius comparison.",
+   "round": 1
+  },
+  {
+   "title": "Engineering Safety Factor in Structural Design",
+   "key": "kit/fbcb2861c40e8ecd.webp",
+   "pass": false,
+   "why": "Diagram shows a stress-strain graph, not the safety factor calculation or crane rope example.",
+   "round": 1
+  },
+  {
+   "title": "The Impact of Span Length on Beam Sagging",
+   "key": "kit/68e51b6c25f58659.webp",
+   "pass": false,
+   "why": "Fails to show beam sagging and span length proportionality to l-cube.",
+   "round": 1
+  },
+  {
+   "title": "Geometric Efficiency: Depth vs. Breadth in Beams",
+   "key": "kit/4cf51ce4f7675784.webp",
+   "pass": true,
+   "why": "Clear comparison table showing exact geometric efficiency effects on beam sag.",
+   "round": 1
+  },
+  {
+   "title": "I-Shaped Beams: Optimized Strength-to-Weight Ratio",
+   "key": "kit/b5f3498a21b09979.webp",
+   "pass": false,
+   "why": "The text boxes contain fragmented and truncated sentences that fail to clearly explain the concept.",
+   "round": 1
+  },
+  {
+   "title": "Calculating Minimum Radius for a Crane Rope",
+   "key": "kit/da73facd198b589d.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly inside boxes ('for a', '...').",
+   "round": 1
+  },
+  {
+   "title": "Elastic Limit: The Boundary of Safe Engineering",
+   "key": "kit/043a6f2599f49f0c.webp",
+   "pass": false,
+   "why": "Axes are swapped (Stress on x-axis/Strain on y-axis), and the stress-strain curve shape is wrong.",
+   "round": 1
+  },
+  {
+   "title": "Material Elasticity: Why Steel is Preferred Over Copper",
+   "key": "kit/22affa0d1072de73.webp",
+   "pass": true,
+   "why": "Accurate stress-strain curves comparing steel and copper's Young's modulus.",
+   "round": 2
+  },
+  {
+   "title": "Shear Modulus G and the 1/3 Rule",
+   "key": "kit/2f7dd0aa7c470298.webp",
+   "pass": false,
+   "why": "Block does not show shearing deformation; angle theta is incorrectly placed on the ground.",
+   "round": 2
+  },
+  {
+   "title": "Braided Steel Ropes: Flexibility and Strength",
+   "key": "kit/3be79021d4695796.webp",
+   "pass": false,
+   "why": "The diagram compares single and braided wires using text boxes, lacking necessary visual physics diagrams.",
+   "round": 2
+  },
+  {
+   "title": "Engineering Safety Factor in Structural Design",
+   "key": "kit/acae305117d5e7a2.webp",
+   "pass": true,
+   "why": "Clean text flow diagram correctly representing engineering safety factor concepts and formulas.",
+   "round": 2
+  },
+  {
+   "title": "Elastic Limit: The Boundary of Safe Engineering",
+   "key": "kit/55247aa706674c14.webp",
+   "pass": false,
+   "why": "The labels 'Elastic' and 'Plastic' are swapped relative to the curves.",
+   "round": 2
+  },
+  {
+   "title": "Young's Modulus as an Intensive Property",
+   "key": "kit/ac5bc4bd6f56d7fc.webp",
+   "pass": false,
+   "why": "The diagram shows a stress-strain curve for two materials, but the card discusses intensive property.",
+   "round": 2
+  },
+  {
+   "title": "Non-linear Elasticity: Proportional to Elastic Limit",
+   "key": "kit/aa7cef248a4b39bd.webp",
+   "pass": false,
+   "why": "The diagram curves the wrong way; non-linear strain should exceed linear projection.",
+   "round": 3
+  },
+  {
+   "title": "Ductility: Large Plastic Range Before Fracture",
+   "key": "kit/8680fe6f2ca3e421.webp",
+   "pass": true,
+   "why": "Accurately shows stress-strain curve highlighting large plastic range between ultimate strength D and fracture E.",
+   "round": 3
+  },
+  {
+   "title": "Necking and Fracture at Point E",
+   "key": "kit/007ac0821e958884.webp",
+   "pass": false,
+   "why": "Fails to show stress-strain curve with points D and E as required by the card.",
+   "round": 3
+  },
+  {
+   "title": "Shear Modulus G and the 1/3 Rule",
+   "key": "kit/d692fe17475a39fb.webp",
+   "pass": false,
+   "why": "Fails to show shearing deformation of a block with fixed base.",
+   "round": 3
+  },
+  {
+   "title": "I-Shaped Beams: Optimized Strength-to-Weight Ratio",
+   "key": "kit/2f6654d96d76f024.webp",
+   "pass": false,
+   "why": "Diagram shows a generic block instead of an I-beam cross-section showing flanges and web.",
+   "round": 3
+  },
+  {
+   "title": "Calculating Minimum Radius for a Crane Rope",
+   "key": "kit/7f97a0139d878c07.webp",
+   "pass": false,
+   "why": "Mass symbol mismatch (m vs M) and poor notation (sigma y lacks proper formatting).",
+   "round": 3
+  },
+  {
+   "title": "Elastic Limit: The Boundary of Safe Engineering",
+   "key": "kit/ca8ff07293649c6f.webp",
+   "pass": true,
+   "why": "Accurately illustrates elastic limit, elastic region, and plastic deformation on a stress-strain curve.",
+   "round": 3
+  },
+  {
+   "title": "Area-Strain Relationship for Constant Force",
+   "key": "kit/c3a83bb1f478160d.webp",
+   "pass": false,
+   "why": "Typo in weight label 'mgmg', and two wires T1, T2 not clearly shown.",
+   "round": 3
+  },
+  {
+   "title": "Stress Distribution in Series-Connected Wires",
+   "key": "kit/29f9a43eb1f7ddcd.webp",
+   "pass": false,
+   "why": "Incorrect diagram: shows hanging masses instead of series-connected wires with different radii.",
+   "round": 3
+  },
+  {
+   "title": "Young's Modulus as an Intensive Property",
+   "key": "kit/fc9e94efbaafc8a9.webp",
+   "pass": true,
+   "why": "Clearly compares intensive Young's modulus with extensive geometric properties correctly.",
+   "round": 3
+  },
+  {
+   "title": "Geometric Efficiency: Depth vs. Breadth in Beams",
+   "key": "kit/ba1d6098c1e21b66.webp",
+   "pass": false,
+   "why": "Diagram fails to visually show beam cross-sections or sagging comparison.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 4,
+  "sent_to_respec": 11
+ },
+ "figure_unresolved": [
+  "The Spring Constant of a Bulk Material: k = YA/L",
+  "Non-linear Elasticity: Proportional to Elastic Limit",
+  "Necking and Fracture at Point E",
+  "Series Wires: Calculating Total Elongation",
+  "Shear Modulus G and the 1/3 Rule",
+  "Elasticity in Biological Structures: Thighbone Compression",
+  "Braided Steel Ropes: Flexibility and Strength",
+  "The Impact of Span Length on Beam Sagging",
+  "I-Shaped Beams: Optimized Strength-to-Weight Ratio",
+  "Calculating Minimum Radius for a Crane Rope",
+  "Area-Strain Relationship for Constant Force",
+  "Stress Distribution in Series-Connected Wires",
+  "Geometric Efficiency: Depth vs. Breadth in Beams"
+ ],
+ "concept_figures": 15,
+ "import": {
+  "checked": 24,
+  "imported": 24,
+  "added": 24,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-mpos-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s02",
+   "title": "Linear Scaling within Proportional Limit",
+   "gist": "Inside the linear region, any factor change in applied stress causes an identical factor change in the resulting strain.",
+   "core": "The linear nature of Hooke’s law implies a constant ratio between stress and strain. If you double the force applied to a rod (doubling the stress), the extension or compression (strain) also doubles exactly. This constant of proportionality, k, is the Modulus of Elasticity, which represents the 'stiffness' of the material. This linear behavior allows engineers to predict material response with high precision using simple arithmetic. This scaling holds for tensile, compressive, and shearing stresses alike, provided the deformation remains small. The proportionality constant remains fixed regardless of the magnitude of stress, as long as the limit is not exceeded. This linear scaling disappears as soon as the material reaches the yield point.",
+   "formula": "\\frac{\\sigma_1}{\\epsilon_1} = \\frac{\\sigma_2}{\\epsilon_2}",
+   "example": "Check: modulus E = 50 MPa / 0.001 = 100 MPa / 0.002 = 50,000 MPa (constant).",
+   "shortcut": "In the linear region, Strain ∝ Stress. If Stress × 3, then Strain × 3.",
+   "insight": "A perfectly linear spring is the ideal macroscopic model for Hookean behavior; every equal weight added adds an equal increment of length.",
+   "trap": "Applying linear scaling to large deformations where the material has started to flow or neck.",
+   "ncert": "NCERT Physics XI, 8.3 Hooke’s law",
+   "figure": {
+    "key": "kit/87c96ba459a1ba0f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s02",
+   "title": "The Spring Constant of a Bulk Material: k = YA/L",
+   "gist": "A solid rod behaves like a spring with a stiffness constant k that depends on its Young’s Modulus, cross-section, and length.",
+   "core": "Hooke's law for a spring is F = kΔL. For a solid rod, Young's Modulus Y is (F/A) / (ΔL/L). Rearranging this gives F = (YA/L)ΔL. Comparing these two reveals that the spring constant k of a rod is YA/L. This means stiffness is a 'geometry-dependent' property, whereas Young’s Modulus is a 'material-dependent' property. A thicker rod (larger A) is harder to stretch, while a longer rod (larger L) is easier to stretch for the same force. This bridge allows us to treat structural members as equivalent springs in complex mechanical systems. This equivalence is valid only for longitudinal (tensile or compressive) deformations within the Hookean range.",
+   "example": "A steel wire has Y = 2 × 10¹¹ Pa, A = 10⁻⁶ m², and L = 2 m. Its effective spring constant k = (2 × 10¹¹ × 10⁻⁶) / 2 = 1 × 10⁵ N/m. To stretch it by 1 mm (10⁻³ m), Force F = kΔL = 10⁵ × 10⁻³ = 100 N. Check: 10⁵ N/m × 10⁻³ m = 100 N.",
+   "shortcut": "Stiffness k ∝ Area and k ∝ 1/Length. Double the length, and you halve the stiffness.",
+   "insight": "Thick pillars in buildings are like very stiff springs; they have huge 'k' values because of their large cross-sectional areas.",
+   "trap": "Confusing Young's Modulus (Y) with the spring constant (k). Y is the same for all steel wires, but k varies with dimensions.",
+   "ncert": "NCERT Physics XI, 8.3 Hooke’s law",
+   "figure": {
+    "key": "kit/b0ea1ad10cee8ae3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s02",
+   "title": "Area-Strain Relationship for Constant Force",
+   "gist": "For a fixed applied force, the resulting strain in a material is inversely proportional to its cross-sectional area.",
+   "core": "Strain is defined as Stress divided by the Modulus of Elasticity (Y). Since Stress is Force per unit Area (F/A), we can write Strain = F / (AY). If the applied force F and the material property Y are kept constant, the strain produced is inversely proportional to the area A. This explains why thin wires undergo much larger fractional changes in length than thick rods when supporting the same load. In engineering, increasing the cross-sectional area is the primary way to reduce strain and prevent structural deformation. This inverse relationship is a direct consequence of the distribution of force over the internal atomic bonds. It holds strictly within the linear elastic region where Y is constant.",
+   "formula": "\\epsilon \\propto \\frac{1}{A}",
+   "example": "A force stretches a wire of area 2 mm² by 0.2%. If the same force acts on a wire of the same material and length but area 4 mm², the new strain is ε' = ε × (A/A') = 0.2% × (2/4) = 0.1%. Check: Area doubled, so strain halved (Inverse relation).",
+   "shortcut": "Double the radius? Area becomes 4×, so strain becomes 1/4th (for same force).",
+   "insight": "Think of a bed of nails: more nails (more area) means less 'strain' (pressure) on each individual point.",
+   "trap": "Forgetting that Area ∝ (Radius)². If radius doubles, strain doesn't halve; it drops to one-fourth.",
+   "ncert": "NCERT Physics XI, 8.3 Hooke’s law",
+   "figure": {
+    "key": "kit/f355465c5d306f4e.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s03",
+   "title": "Non-linear Elasticity: Proportional to Elastic Limit",
+   "gist": "Between points A and B, stress and strain aren't proportional, but the material remains elastic and recovers fully.",
+   "core": "In the stress-strain curve, point A marks the limit of proportionality where Hooke's law (σ ∝ ε) ceases to apply. The region from A to B is known as the non-linear elastic region. Although the graph is curved here, the material is still elastic; removing the load allows the body to return to its original length. Point B is the yield point or elastic limit. Beyond B, the material enters the plastic phase. This non-linear behavior is typical in metals just before they yield. It shows that elasticity does not always imply a linear relationship.",
+   "example": "A metal wire is proportional up to 200 MPa at 0.1% strain. At 220 MPa the strain is 0.15%, not the linear prediction 0.11%. Unloading from 220 MPa returns the wire to zero strain, confirming elasticity.\nCheck: The non-linear strain (0.15%) exceeds the linear projection (0.11%), correctly identifying the elastic limit after the proportional limit.",
+   "shortcut": "Point A = Proportional Limit (Linear stops). Point B = Elastic Limit (Elasticity stops).",
+   "insight": "Think of a slightly overstretched spring that still snaps back but felt 'soft' or different just before it reached its limit.",
+   "trap": "Confusing the proportional limit with the elastic limit; they are distinct points on the curve.",
+   "ncert": "NCERT Physics XI, 8.4 Stress-strain curve",
+   "figure": {
+    "key": "kit/1abefef9ed510063.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s03",
+   "title": "Permanent Set and Plastic Deformation",
+   "gist": "Strain remaining in a material after the stress is reduced to zero following plastic deformation is called a permanent set.",
+   "core": "When a material is stressed beyond its elastic limit (point B), it enters the plastic region. In this state, the internal molecular rearrangements are no longer fully reversible. If the load is removed at a point C in this region, the material follows a path parallel to the initial linear portion but does not return to the origin. Instead, it retains a residual strain known as a permanent set. The material is now permanently elongated. This behavior is called plastic deformation. It is essential for processes like forging or bending metal rods into shapes.",
+   "formula": "\\epsilon_{total} = \\epsilon_{elastic} + \\epsilon_{plastic}",
+   "example": "A steel rod is stretched to a total strain of 0.010. Upon unloading, it recovers 0.002 elastic strain. The remaining 0.008 strain is the permanent set. For a 1 m rod, the permanent increase in length is 0.008 m = 8 mm. Check: Final length is 1.008 m at zero stress.",
+   "shortcut": "Unloading from the plastic region always follows a line parallel to the original Hooke's law slope.",
+   "insight": "Like modeling clay: once you pull it past a certain point, it stays longer even if you stop pulling.",
+   "trap": "Assuming the material breaks as soon as it passes the elastic limit; it actually deforms plastically first.",
+   "ncert": "NCERT Physics XI, 8.4 Stress-strain curve",
+   "figure": {
+    "key": "kit/fb9d6acc4c086b36.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s03",
+   "title": "Ductility: Large Plastic Range Before Fracture",
+   "gist": "Ductile materials undergo significant plastic deformation between their ultimate strength and the final fracture point.",
+   "core": "Ductility is the property that allows a material to be drawn into thin wires. In a stress-strain curve, a ductile material shows a large gap between point D (ultimate tensile strength) and point E (fracture point). In this region, the material flows plastically, allowing for significant elongation before it finally snaps. This characteristic is vital for structural safety, as it provides a warning (visible deformation) before total failure. Metals like gold, copper, and aluminum are highly ductile. If points D and E are far apart, the material is classified as ductile.",
+   "example": "Material X reaches ultimate strength at 5% strain and fractures at 25% strain. Material Y fractures at 6% strain. Material X is highly ductile because it sustains 20% additional strain after reaching its peak stress. Check: Large strain gap implies high ductility.",
+   "shortcut": "Wide D-E region = Ductile (can be drawn into wires). Narrow D-E region = Brittle.",
+   "insight": "Copper can be pulled into long wires because its atoms can slide past each other significantly before the bonds finally fail.",
+   "trap": "Thinking ductility depends on the slope (Young's modulus); it actually depends on the length of the plastic region.",
+   "ncert": "NCERT Physics XI, 8.4 Stress-strain curve",
+   "figure": {
+    "key": "kit/8680fe6f2ca3e421.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s03",
+   "title": "Brittle Materials: Immediate Fracture Post-Elasticity",
+   "gist": "Brittle materials fail suddenly with negligible plastic deformation shortly after exceeding their elastic limit.",
+   "core": "A material is called brittle if it breaks almost immediately after the elastic limit or the ultimate strength point is reached. On the stress-strain graph, points D (ultimate strength) and E (fracture) are very close to each other. There is little to no permanent deformation or 'warning' before the material snaps. Brittle materials cannot be drawn into wires or beaten into sheets easily. Common examples include glass, ceramics, and cast iron. While they may have high strength, their lack of a plastic region makes them susceptible to catastrophic failure under impact or sudden loading.",
+   "formula": "\\epsilon_{plastic} \\approx 0",
+   "example": "A glass fiber is loaded. It stretches elastically up to a strain of 0.001 and then suddenly shatters at a strain of 0.0011. Because the fracture occurred almost immediately after the elastic limit, glass is brittle. Check: Very small difference between elastic limit and fracture strain.",
+   "shortcut": "Brittle = Points D and E are virtually the same. No 'necking' is observed.",
+   "insight": "A dry biscuit is brittle; it snaps cleanly. A piece of chewing gum is ductile; it stretches long before breaking.",
+   "trap": "Assuming brittle means 'weak'. High-strength ceramics are very strong but still brittle.",
+   "ncert": "NCERT Physics XI, 8.4 Stress-strain curve",
+   "figure": {
+    "key": "kit/7a7f65a1bdb288eb.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s03",
+   "title": "Necking and Fracture at Point E",
+   "gist": "Beyond ultimate strength (D), a material thins locally (necking), leading to fracture (E) even if the nominal load is reduced.",
+   "core": "Point D represents the ultimate tensile strength (σu), the maximum stress a material can withstand. Beyond this point, the cross-sectional area of the specimen begins to decrease significantly in a localized region, a phenomenon known as 'necking'. Because the actual area is shrinking faster than the force is being reduced, the stress on that specific spot increases, leading to fracture at point E. Interestingly, the graph shows a downward curve from D to E because 'stress' is usually calculated using the original area. The actual stress at the neck is much higher until the material finally separates.",
+   "example": "A rod has a max load of 1000 N at point D (area 10 mm², σ = 100 MPa). At point E, the load drops to 800 N, but the neck area has shrunk to 5 mm². Actual stress = 800/5 = 160 MPa. Check: Actual stress at fracture is higher than at ultimate strength.",
+   "shortcut": "Necking begins at D. Fracture occurs at E. Between D and E, the material is failing.",
+   "insight": "When you pull a piece of taffy or soft plastic, it gets very thin in the middle just before it breaks; that is necking.",
+   "trap": "Thinking the material gets 'stronger' after point D because it requires less force to stretch; it is actually failing.",
+   "ncert": "NCERT Physics XI, 8.4 Stress-strain curve",
+   "figure": {
+    "key": "kit/007ac0821e958884.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s03",
+   "title": "Elastomers and Elastic Hysteresis",
+   "gist": "Elastomers like rubber show large strains and do not follow Hooke's law; the loading and unloading curves form a hysteresis loop.",
+   "core": "Substances that can be stretched to very large strains (several times their original length) are called elastomers. Examples include rubber and the elastic tissue of the aorta. Unlike metals, elastomers do not obey Hooke's law even in their elastic region; the stress-strain curve is non-linear throughout. Furthermore, the path taken during unloading often differs from the loading path. This discrepancy is called elastic hysteresis. The area enclosed by the loading and unloading curves represents the energy dissipated as heat during the cycle. Elastomers also lack a well-defined plastic region.",
+   "formula": "\\text{Energy Loss per unit volume} = \\oint \\sigma \\, d\\epsilon \\quad (\\text{J/m}^3)",
+   "example": "A rubber band is stretched (Work = 10 J) and then released (Work recovered = 8 J). The 2 J difference is the hysteresis loss, appearing as heat in the rubber. Check: Energy recovered < Energy input indicates hysteresis.",
+   "shortcut": "Elastomers: Large ε, No Hooke's Law, Hysteresis loop (Energy loss).",
+   "insight": "The aorta must be an elastomer to expand and contract with every heartbeat without undergoing permanent deformation.",
+   "trap": "Applying Hooke's law (E = stress/strain) to rubber; the 'modulus' changes at every point on the curve.",
+   "ncert": "NCERT Physics XI, 8.4 Stress-strain curve",
+   "figure": {
+    "key": "kit/7619763de1df8f5d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s03",
+   "title": "Strain Energy Density: Area Under the Curve",
+   "gist": "The area under the stress-strain curve up to the elastic limit equals the elastic potential energy stored per unit volume.",
+   "core": "When a material is deformed, work is done against the internal restoring forces. This work is stored as elastic potential energy. On a stress-strain graph, the area under the curve represents the strain energy per unit volume (energy density). For the linear region (O to A), where Hooke's law applies, this area is a triangle. This energy is completely recoverable if the material is within its elastic limit. If the material is deformed into the plastic region, only a portion of the total area (the elastic part) is recovered, while the rest is dissipated as heat or used in permanent structural changes.",
+   "formula": "u = \\frac{1}{2} \\times \\text{stress} \\times \\text{strain}",
+   "example": "A wire is stressed to 10⁸ N/m² producing a strain of 10⁻³. Energy density u = 0.5 × 10⁸ × 10⁻³ = 5 × 10⁴ J/m³. For a volume of 10⁻⁶ m³, total energy = 0.05 J. Check: Units are J/m³ which is same as N/m².",
+   "shortcut": "Area = Energy / Volume. For linear part: u = σ² / 2E = Eε² / 2.",
+   "insight": "Springs store energy because they are stressed within their elastic limit; the area under their curve is the 'battery' of the mechanism.",
+   "trap": "Using the total area for plastic deformation as 'recoverable' energy; only the elastic recovery area is returned.",
+   "ncert": "NCERT Physics XI, 8.4 Stress-strain curve",
+   "figure": {
+    "key": "kit/4a81f0316665a529.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s04",
+   "title": "Young’s Modulus Y for Tension and Compression",
+   "gist": "Y is the ratio of longitudinal stress to strain and is identical for a material whether it is stretched or compressed.",
+   "core": "Young’s modulus (Y) quantifies a material's resistance to change in length. Experimental observations confirm that for a specific material, the magnitude of strain produced is the same for a given magnitude of stress, regardless of whether the stress is tensile (stretching) or compressive (squeezing). Defined within the elastic limit, Y is the slope of the linear stress-strain region. Because it is the ratio of stress (N/m²) to dimensionless strain, its SI unit is the Pascal (Pa). This property is a characteristic of the material itself and does not depend on the sample's shape. It remains constant as long as the material stays in the linear elastic regime.",
+   "formula": "Y = \\frac{\\sigma}{\\epsilon} = \\frac{F L}{A \\Delta L}",
+   "example": "A 2.0 m steel wire with area 10⁻⁴ m² is pulled by 2000 N. Stress = 2×10⁷ Pa. If Y = 2×10¹¹ Pa, strain = 2×10⁷/2×10¹¹ = 10⁻⁴. Extension = 10⁻⁴ × 2 = 0.2 mm. If compressed by the same force, it shortens by exactly 0.2 mm. Check: Unit is m.",
+   "shortcut": "Remember: Y is a material constant like density. It doesn't change if you double the length or area of the wire.",
+   "insight": "At the atomic level, Y represents the stiffness of interatomic bonds. Both pulling and pushing atoms apart or together involve similar restorative force gradients.",
+   "trap": "Assuming Y is different for compression and tension. For the same material, they are equal in the elastic region.",
+   "ncert": "NCERT Physics XI, 8.5 Elastic moduli",
+   "figure": {
+    "key": "kit/9f9ad4fe2c46f1e9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s04",
+   "title": "Material Elasticity: Why Steel is Preferred Over Copper",
+   "gist": "High Young's Modulus means a material is more elastic because it requires more force to produce a specific strain.",
+   "core": "In physics, elasticity is the ability to resist deformation. Materials with a large Young’s modulus, like steel (Y ≈ 2 × 10¹¹ Pa), are considered more elastic than those with lower Y, such as aluminum (Y ≈ 0.7 × 10¹¹ Pa). This is because for the same cross-sectional area and applied force, steel undergoes a much smaller fractional change in length. Structural engineering favors steel for heavy-duty machines and buildings because it maintains its shape under immense loads. While a layman might call rubber 'elastic', scientifically, steel is more elastic because its recovery force per unit strain is far greater. This definition strictly applies within the proportionality limit.",
+   "example": "A 0.1 cm² area steel wire needs 2000 N for 0.1% strain. For the same area and strain, Aluminum needs only 690 N, Brass 900 N, and Copper 1100 N. Thus, steel is the most 'stiff' and elastic. Check: 2000 N > 1100 N (Steel > Copper).",
+   "shortcut": "Higher Y = Lower Deformation = More Elastic. Steel > Copper > Brass > Aluminium.",
+   "insight": "Think of Y as the 'stiffness' of the material. A high Y means the 'atomic springs' are very strong and hard to stretch.",
+   "trap": "Thinking rubber is more elastic than steel. Steel is more elastic because it resists deformation more strongly.",
+   "ncert": "NCERT Physics XI, 8.5 Elastic moduli",
+   "figure": {
+    "key": "kit/22affa0d1072de73.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s04",
+   "title": "Series Wires: Calculating Total Elongation",
+   "gist": "When wires are connected end-to-end (in series), the total elongation is the sum of the individual elongations of each wire.",
+   "core": "In a composite wire system where different materials (e.g., copper and steel) are joined end-to-end and pulled by a common load, each segment experiences the same tension force. However, because their lengths, areas, or Young's moduli may differ, each segment stretches by a different amount, ΔL₁ and ΔL₂. The total elongation of the entire assembly is the algebraic sum ΔL_total = ΔL₁ + ΔL₂. To solve for the applied load, one must express each ΔL in terms of the load, area, and Y, then equate the sum to the observed total stretch. This principle assumes the connection points are rigid and the masses of the wires themselves are negligible.",
+   "example": "A copper wire (L=2.2m) and steel wire (L=1.6m) of diameter 3mm are joined. Total ΔL=0.7mm. Y_s=2×10¹¹, Y_c=1.1×10¹¹. ΔL_c/ΔL_s = (Y_s/Y_c)×(L_c/L_s) = (2/1.1)×(2.2/1.6) = 2.5. Since ΔL_c + ΔL_s = 0.7, ΔL_s = 0.2mm. Load F = Y_s A ΔL_s / L_s = (2×10¹¹)(π×0.0015²)(0.0002)/1.6 ≈ 176.7 N. Check: Unit is N.",
+   "shortcut": "For series wires, Force F is constant. ΔL ∝ L/(AY). Ratio ΔL₁/ΔL₂ = (L₁/L₂)(A₂/A₁)(Y₂/Y₁).",
+   "insight": "Series connection in solids is like series resistors in circuits; the 'flow' (force) is the same, but the 'potential drop' (extension) adds up.",
+   "trap": "Adding the strains instead of the elongations. Strains are fractional; only absolute extensions add up.",
+   "ncert": "NCERT Physics XI, 8.5 Elastic moduli",
+   "figure": {
+    "key": "kit/ccc74cdac17d8575.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s04",
+   "title": "Stress Distribution in Series-Connected Wires",
+   "gist": "While tension is uniform across wires in series, the stress (σ = F/A) varies if their cross-sectional areas are different.",
+   "core": "When multiple rods or wires are linked in a single chain and a load is applied at the free end, the internal tension (restoring force) is uniform throughout the chain, provided the wires are massless. However, stress is defined as force per unit area. If the wires have different radii, the wire with the smaller cross-sectional area will experience a higher stress. Consequently, the thinner wire is more likely to reach its yield point or break first, even if made of the same material. In numerical problems involving different materials in series, always calculate the area first to determine the specific stress acting on each material segment.",
+   "formula": "\\sigma_1 A_1 = \\sigma_2 A_2 = F_{tension}",
+   "example": "A steel rod (r=10mm) is tied to a brass rod (r=5mm). A 1000 N load is applied. Tension in both is 1000 N. Stress in steel = 1000/(π×0.01²) ≈ 3.18×10⁶ Pa. Stress in brass = 1000/(π×0.005²) ≈ 12.73×10⁶ Pa. Brass feels 4 times the stress. Check: Area ratio is 1:4, so stress ratio is 4:1.",
+   "shortcut": "For series: Tension T is constant. Stress σ ∝ 1/A. Strain ε ∝ 1/(AY).",
+   "insight": "Tension is a property of the whole string, but stress is a 'local' pressure felt by the atoms in a specific cross-section.",
+   "trap": "Assuming stress is constant in series wires of different thicknesses. Only Tension (Force) is constant.",
+   "ncert": "NCERT Physics XI, 8.5 Elastic moduli",
+   "figure": {
+    "key": "kit/528feb38a1cebf57.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s04",
+   "title": "Shear Modulus G and the 1/3 Rule",
+   "gist": "Shear Modulus G (Modulus of Rigidity) relates shearing stress to angular strain θ, and for most solids, G ≈ Y/3.",
+   "core": "The shear modulus, G, represents a material's resistance to shape change without volume change. It is defined as the ratio of shearing stress (tangential force per unit area) to shearing strain (angular displacement θ in radians). When a tangential force is applied to the top face of a block while the base is fixed, the block shears. For most solid materials, the shear modulus is significantly smaller than the Young’s modulus, typically following the empirical relation G ≈ Y/3. This implies that materials are generally easier to deform by sliding layers (shearing) than by stretching or compressing them longitudinally.",
+   "formula": "G = \\frac{\\sigma_s}{\\theta} = \\frac{F L}{A \\Delta x}",
+   "example": "A lead slab (side 50 cm, thickness 10 cm) has its base fixed. A 9×10⁴ N force is applied to the top face (A=0.25 m²). Stress = 3.6×10⁵ Pa. If G=5.6×10⁹ Pa, then θ = stress/G ≈ 6.4×10⁻⁵ rad. Shear displacement Δx = Lθ = 0.10 × 6.4×10⁻⁵ ≈ 6.4 μm.\nCheck: Delta x = (9e4 * 0.1) / (0.25 * 5.6e9) = 9000 / 1.4e9 = 6.428e-6 m, which confirms 6.4 micrometers.",
+   "shortcut": "For quick estimates in MCQ: Shear Modulus is roughly one-third of Young's Modulus (G ≈ Y/3).",
+   "insight": "Shearing involves sliding atoms past each other, which usually requires less energy than pulling them directly apart, explaining why G < Y.",
+   "trap": "Using the wrong area. A is the area of the face where the tangential force is applied (top face), not the side face.",
+   "ncert": "NCERT Physics XI, 8.5 Elastic moduli",
+   "figure": {
+    "key": "kit/d591ab4ae198ffcf.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s04",
+   "title": "Young's Modulus as an Intensive Property",
+   "gist": "Young's Modulus depends only on the material composition, not on the length, radius, or volume of the specific sample.",
+   "core": "Young's modulus is an intensive physical property, meaning it remains constant regardless of the size or quantity of the material sample. Whether you have a 1-meter steel wire or a 10-meter steel wire, their Y values are identical. While the extension (ΔL) and the force required (F) depend on the dimensions (length L and area A), the ratio (F/A)/(ΔL/L) is a constant for the material. This distinguishes Y from 'stiffness' or 'spring constant' (k = YA/L), which is an extensive property. In JEE/NEET, if a wire is cut in half, the Young's modulus of each piece remains Y, but the spring constant doubles.",
+   "formula": "Y = \\text{constant for a material}",
+   "example": "A steel wire has Y = 2×10¹¹ Pa. If the wire is melted and reshaped into a rod with double the diameter and triple the length, the Young's modulus of the new rod is still 2×10¹¹ Pa. Check: Y is independent of L and r.",
+   "shortcut": "Material same → Y same. Dimension change → ΔL and k change, but Y does not.",
+   "insight": "Young's modulus is like density or temperature; it describes the substance, not the object. It reflects the bond strength between atoms.",
+   "trap": "Thinking Y doubles when the area is doubled. Only the force needed for the same strain doubles; Y stays constant.",
+   "ncert": "NCERT Physics XI, 8.5 Elastic moduli",
+   "figure": {
+    "key": "kit/fc9e94efbaafc8a9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s04",
+   "title": "Elasticity in Biological Structures: Thighbone Compression",
+   "gist": "Elastic moduli apply to biological materials like bone to calculate compression under heavy loads, such as in human pyramids.",
+   "core": "Biological materials like human bone also exhibit elastic properties within certain limits. The thighbone (femur), for instance, has a Young's modulus of approximately 9.4 × 10⁹ N/m². In a human pyramid, the bottom performer's legs support the weight of all performers above them. Each femur acts as a cylinder under compressive stress. The compression (ΔL) is calculated using Y, the cross-sectional area of the bone, its initial length, and the shared load. Even under significant loads of hundreds of kilograms, the fractional decrease in bone length is extremely small (often less than 0.01%), ensuring structural integrity.",
+   "example": "Total mass above a performer is 220 kg. Weight = 220 × 9.8 ≈ 2156 N. Each leg supports F = 1078 N. Bone L = 0.5 m, r = 0.02 m (A ≈ 1.26×10⁻³ m²). Y = 9.4×10⁹ Pa. ΔL = (1078×0.5)/(9.4×10⁹ × 1.26×10⁻³) ≈ 4.55×10⁻⁵ m. Check: ΔL/L ≈ 0.009%.",
+   "shortcut": "Weight supported by each leg = (Total weight of group - weight of bottom person) / 2.",
+   "insight": "Bones are remarkably stiff; the compression in a human pyramid is smaller than the thickness of a human hair.",
+   "trap": "Forgetting to divide the total load by 2 if the weight is supported by two legs.",
+   "ncert": "NCERT Physics XI, 8.5 Elastic moduli",
+   "figure": {
+    "key": "kit/a131f43012f9efac.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s05",
+   "title": "Braided Steel Ropes: Flexibility and Strength",
+   "gist": "Crane ropes are made by braiding many thin wires to ensure flexibility while maintaining a high load-bearing capacity.",
+   "core": "A crane rope must lift heavy loads without permanent deformation. If we used a single solid metal rod of the required radius (e.g., 3 cm), it would be extremely rigid and impossible to wind over pulleys. To solve this, engineering designs use several thin wires braided together, similar to a pigtail. This structure provides the necessary cross-sectional area to withstand stress while remaining flexible enough to bend around pulleys and drums. Braiding also adds redundancy; if one strand has a minor defect, the others maintain the rope's integrity. This technique is standard for all high-capacity lifting equipment.",
+   "example": "A single steel rod of radius 3 cm is nearly impossible to bend by hand. By braiding 100 thin wires each of radius 0.3 cm, the total cross-sectional area is nearly the same (≈28 cm²). The individual thin wires can slide slightly against each other, allowing the bundle to bend. Check: Total area ≈ 100π(0.3)² ≈ 28 cm² ≈ π(3)².",
+   "shortcut": "Braiding = High Strength + High Flexibility. Multiple strands prevent the rigidity of a single thick rod.",
+   "insight": "Think of a thick phone book; you can't bend the whole stack easily if glued, but you can flip the pages easily because they are separate layers.",
+   "trap": "Thinking braiding increases the Young's Modulus of the material; it only changes the geometric flexibility (Moment of Inertia).",
+   "ncert": "NCERT Physics XI, 8.6 Applications of elastic behaviour of materials",
+   "figure": {
+    "key": "kit/cf1647617cbfce8f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s05",
+   "title": "Engineering Safety Factor in Structural Design",
+   "gist": "A safety factor (typically 10) is used to ensure the actual stress on a material stays well below its yield strength.",
+   "core": "When designing structures like bridges or cranes, engineers never load a material up to its theoretical yield strength (σy). Uncertainties in material quality, unexpected environmental loads (like wind), and wear and tear necessitate a 'safety factor'. For a crane rope, if calculations suggest a 1 cm radius is sufficient to stay below the yield point, a radius of about 3 cm is actually used. This provides a safety margin of roughly ten times the expected maximum load. This ensures that even under accidental overloads, the material stays within the elastic region. This principle is vital for long-term reliability and public safety.",
+   "formula": "\\text{Safety Factor} \\approx \\frac{\\sigma_y}{\\sigma_{actual}}",
+   "example": "Mild steel has a yield strength of 300×10⁶ N/m². For a 10-tonne load (10⁴ kg, weight ≈ 9.8×10⁴ N), minimum area A = W/σy ≈ 3.3×10⁻⁴ m² (radius ≈ 1 cm). With a safety factor of 10, design for 100 tonnes: A ≈ 3.3×10⁻³ m², radius ≈ 3.2 cm. Check: π r² = 3.3×10⁻³ m² gives r ≈ 3.2 cm.",
+   "shortcut": "Actual Load ≤ (Yield Strength × Area) / Safety Factor. Always use a radius roughly 3x the theoretical minimum.",
+   "insight": "Safety factors account for the 'unknown unknowns' like a sudden gust of wind or a hidden crack in the metal.",
+   "trap": "Using the ultimate tensile strength instead of yield strength for calculations; yield strength defines the limit of safe, reusable deformation.",
+   "ncert": "NCERT Physics XI, 8.6 Applications of elastic behaviour of materials",
+   "figure": {
+    "key": "kit/acae305117d5e7a2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s05",
+   "title": "The Impact of Span Length on Beam Sagging",
+   "gist": "The vertical sag (δ) of a beam is proportional to the cube of its length (l³), making span length the most critical factor in bending.",
+   "core": "When a beam of length l is supported at its ends and loaded in the center, it undergoes bending. The displacement of the center, known as sagging or deflection (δ), depends heavily on the distance between supports. Specifically, δ is directly proportional to l³. This means if the distance between two bridge pillars is doubled, the sagging increases eightfold for the same load and beam dimensions. Engineers minimize span lengths by adding more support columns to ensure the structure remains rigid and safe. This cubic relationship applies to uniform rectangular beams under point loads within their elastic limits.",
+   "formula": "\\delta \\propto l^3",
+   "example": "A wooden plank of length 2 m sags by 1 cm under a 50 kg load. If the length of the span is increased to 4 m (doubled) using the same plank and load, the new sag δ' = δ × (4/2)³ = 1 cm × 8 = 8 cm. Check: δ is proportional to l³, so 2³ = 8.",
+   "shortcut": "Doubling the length increases sagging by 2³ = 8 times. Halving length reduces it by 1/8.",
+   "insight": "This is why bridges have many pillars close together rather than one long span; small l keeps the bridge flat.",
+   "trap": "Assuming sag is linearly proportional to length. It is a cubic relationship, which is much more sensitive.",
+   "ncert": "NCERT Physics XI, 8.6 Applications of elastic behaviour of materials",
+   "figure": {
+    "key": "kit/6d19912cc66942d1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s05",
+   "title": "Geometric Efficiency: Depth vs. Breadth in Beams",
+   "gist": "To reduce sagging (δ), increasing a beam's depth (d) is much more effective than increasing its breadth (b) because δ ∝ 1/d³.",
+   "core": "The sagging (δ) of a rectangular beam is given by Wl³/(4bd³Y). Mathematically, sag is inversely proportional to the first power of breadth (b) but inversely proportional to the cube of depth (d). Therefore, to make a beam stiffer, it is far more efficient to make it taller (increase d) than to make it wider (increase b). This is why floor joists in houses are placed on their narrow edges rather than lying flat. However, if a beam is made too thin and deep, it becomes unstable and may 'buckle' or bend sideways under load. Engineering design balances depth for stiffness against stability.",
+   "formula": "\\delta = \\frac{Wl^3}{4bd^3Y}",
+   "example": "A beam has b = 10 cm and d = 20 cm. If we double the breadth to 20 cm, sag δ becomes half. If we instead double the depth to 40 cm, sag δ becomes 1/2³ = 1/8 of the original. Check: 1/8 is much smaller than 1/2, proving depth is more critical.",
+   "shortcut": "Sag δ ∝ 1/d³. Increasing depth by a factor of 2 reduces sag by a factor of 8.",
+   "insight": "A ruler is easy to bend when flat but almost impossible to bend when held vertically. That is the power of the d³ term.",
+   "trap": "Swapping b and d. d is the vertical depth (dimension along the load direction), so the d³ term dominates; breadth b enters only linearly.",
+   "ncert": "NCERT Physics XI, 8.6 Applications of elastic behaviour of materials",
+   "figure": {
+    "key": "kit/b407ae279e565020.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s05",
+   "title": "I-Shaped Beams: Optimized Strength-to-Weight Ratio",
+   "gist": "I-section beams maximize depth to reduce bending while removing unnecessary material from the sides to save weight and cost.",
+   "core": "Beams are designed to resist bending (δ ∝ 1/d³). While a deep rectangular beam is stiff, most of its material in the middle (near the neutral axis) does little to resist bending stress. By concentrating material in the top and bottom 'flanges' and using a thin 'web' to connect them, we create an I-shape. This cross-section provides a large depth to prevent sagging and a wide surface to support the load, while significantly reducing the beam's weight and material cost. This shape also prevents the 'buckling' that occurs in very thin, deep rectangular bars. It is the standard for skyscrapers and bridges.",
+   "example": "Compare a solid rectangular beam with an I-beam of equal total depth: removing web material near the neutral axis cuts mass substantially while bending stiffness (∝ second moment of area) falls only slightly. Check: most stiffness is in the flanges, far from the neutral axis.",
+   "shortcut": "I-beams: High d (less sag) + Wide flanges (no buckling) - Low mass (cost effective).",
+   "insight": "The I-shape puts the material where the stress is highest (top and bottom surfaces) and removes it from where stress is lowest (the middle).",
+   "trap": "Thinking I-beams are stronger than solid rectangular beams of the same total dimensions. They are stronger *per unit mass*, not per unit volume.",
+   "ncert": "NCERT Physics XI, 8.6 Applications of elastic behaviour of materials",
+   "figure": {
+    "key": "kit/2f6654d96d76f024.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s05",
+   "title": "Calculating Minimum Radius for a Crane Rope",
+   "gist": "The minimum radius of a lifting rope is found by ensuring the applied stress (Mg/A) does not exceed the material's yield strength.",
+   "core": "To lift a mass M, the tension in the rope is T = Mg. The stress experienced by the rope is T/A, where A is the cross-sectional area (πr²). For safety, this stress must be less than or equal to the yield strength (σy) of the metal. If stress exceeds σy, the rope will stretch permanently and eventually fail. Thus, A ≥ Mg/σy. Solving for r gives the theoretical minimum radius. In practice, a safety factor is applied to this radius. This calculation assumes static loading; dynamic effects like sudden jerks require even higher safety margins.",
+   "formula": "A_{min} = \\frac{Mg}{\\sigma_y}",
+   "example": "To lift 10,000 kg with steel (σ_y = 300 × 10⁶ Pa): A ≥ (10,000 × 9.8) / (300 × 10⁶) = 3.26 × 10⁻⁴ m². Since A = πr², r ≅ √(3.26 × 10⁻⁴ / 3.14) ≈ 0.01 m or 1 cm. Check: Stress = 98000 / 0.000314 ≈ 312 MPa, slightly over 300 MPa due to rounding.",
+   "shortcut": "r = √(Mg / πσ_y). Always round up and apply the safety factor of ~3 to the radius.",
+   "insight": "The radius isn't just about 'breaking'; it's about making sure the rope returns to its original length after the load is removed.",
+   "trap": "Using diameter instead of radius in the area formula (πr² vs πd²/4), or squaring the radius incorrectly when solving r = √(A/π).",
+   "ncert": "NCERT Physics XI, 8.6 Applications of elastic behaviour of materials",
+   "figure": {
+    "key": "kit/7f97a0139d878c07.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-mpos-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-mechanical-properties-of-solids",
+   "subtopic_id": "jee-phy-11-mechanical-properties-of-solids-s05",
+   "title": "Elastic Limit: The Boundary of Safe Engineering",
+   "gist": "Engineering designs must operate strictly within the elastic region to prevent permanent deformation or structural failure.",
+   "core": "Materials exhibit elastic behavior only up to a certain stress level called the elastic limit (close to the yield strength). If the stress applied to a bridge beam or a crane rope exceeds this limit, the material enters the plastic region. In this state, atoms are permanently displaced, and the material will not return to its original shape once the load is removed. This 'permanent set' weakens the structure, changes its geometry, and can lead to catastrophic failure. Therefore, all reliable engineering designs ensure that the maximum possible stress is significantly lower than the yield strength of the material.",
+   "formula": "\\sigma_{max} < \\sigma_y",
+   "example": "A steel wire is stretched by a load. If the stress reaches 250 MPa (below σ_y = 300 MPa), it returns to its length when unloaded. If a jerk increases stress to 350 MPa, the wire stays elongated forever. Check: 350 > 300, so it passed the yield point.",
+   "shortcut": "Stay in the linear part of the σ-ε curve. If you hit the 'knee' of the graph, the part is ruined.",
+   "insight": "Once a paperclip is bent out of shape, it never goes back perfectly. That is because you exceeded its elastic limit.",
+   "trap": "Confusing 'Elastic Limit' with 'Breaking Stress'. A bridge is 'failed' long before it actually snaps if it is permanently deformed.",
+   "ncert": "NCERT Physics XI, 8.6 Applications of elastic behaviour of materials",
+   "figure": {
+    "key": "kit/ca8ff07293649c6f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-mpos-v3-038": {
+   "family": "graph",
+   "x": {
+    "label": "Strain",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "Stress",
+    "min": 0,
+    "max": 8
+   },
+   "curves": [
+    {
+     "fn": "2*x",
+     "label": "k = slope"
+    }
+   ],
+   "points": [
+    {
+     "x": 1,
+     "y": 2,
+     "label": "(ε, σ)"
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "label": "(2ε, 2σ)"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-039": {
+   "family": "flow",
+   "steps": [
+    "The Spring Constant of a Bulk",
+    "equivalence is valid only for",
+    "Check: 10⁵ N/m × 10⁻³ m = 100 N"
+   ]
+  },
+  "wc-phy11-mpos-v3-040": {
+   "family": "flow",
+   "steps": [
+    "Area-Strain Relationship for",
+    "ε ∝ 1/A",
+    "holds strictly within the linear",
+    "Check: Area doubled, so strain halved"
+   ]
+  },
+  "wc-phy11-mpos-v3-041": {
+   "family": "flow",
+   "steps": [
+    "Non-linear Elasticity: Proportional",
+    "shows that elasticity does not always",
+    "Check: The non-linear strain (0.15%)"
+   ]
+  },
+  "wc-phy11-mpos-v3-042": {
+   "family": "graph",
+   "x": {
+    "label": "Strain",
+    "min": 0,
+    "max": 0.5
+   },
+   "y": {
+    "label": "Stress",
+    "min": 0,
+    "max": 400
+   },
+   "curves": [
+    {
+     "fn": "2000*x",
+     "label": "Elastic"
+    },
+    {
+     "fn": "150*sqrt(x-0.1)+300",
+     "label": "Plastic"
+    },
+    {
+     "fn": "2000*(x-0.15)",
+     "label": "Unloading"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.15,
+     "y": 0,
+     "label": "Set"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-043": {
+   "family": "graph",
+   "x": {
+    "label": "Strain",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "Stress",
+    "min": 0,
+    "max": 300
+   },
+   "curves": [
+    {
+     "fn": "300*(1-exp(-5*x))",
+     "label": "Ductile"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.4,
+     "y": 259,
+     "label": "D"
+    },
+    {
+     "x": 0.9,
+     "y": 296.6,
+     "label": "E"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-044": {
+   "family": "graph",
+   "x": {
+    "label": "Strain",
+    "min": 0,
+    "max": 0.1
+   },
+   "y": {
+    "label": "Stress",
+    "min": 0,
+    "max": 500
+   },
+   "curves": [
+    {
+     "fn": "5000*x",
+     "label": "Brittle"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.08,
+     "y": 400,
+     "label": "D ≈ E"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-045": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "N",
+     "shape": "block",
+     "label": "Necked",
+     "x": 0.5,
+     "y": 0.5,
+     "h": 0.3,
+     "w": 0.05
+    }
+   ],
+   "forces": [
+    {
+     "on": "N",
+     "dir": "down",
+     "label": "mg",
+     "kind": "force",
+     "at": "centre"
+    },
+    {
+     "on": "N",
+     "dir": "up",
+     "label": "F",
+     "kind": "force",
+     "at": "top"
+    },
+    {
+     "on": "N",
+     "dir": "down",
+     "label": "F",
+     "kind": "force",
+     "at": "bottom"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-046": {
+   "family": "graph",
+   "x": {
+    "label": "Strain",
+    "min": 0,
+    "max": 8
+   },
+   "y": {
+    "label": "Stress",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "0.2*x**2",
+     "label": "Load"
+    },
+    {
+     "fn": "0.15*x**2",
+     "label": "Unload"
+    }
+   ],
+   "notes": [
+    {
+     "x": 4,
+     "y": 2,
+     "text": "Hysteresis Loop"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-047": {
+   "family": "graph",
+   "x": {
+    "label": "Strain",
+    "min": 0,
+    "max": 0.1
+   },
+   "y": {
+    "label": "Stress",
+    "min": 0,
+    "max": 100
+   },
+   "curves": [
+    {
+     "fn": "1000*x",
+     "label": "Linear"
+    }
+   ],
+   "shade": {
+    "fn": "1000*x",
+    "from": 0,
+    "to": 0.08,
+    "label": "u = ½σε"
+   }
+  },
+  "wc-phy11-mpos-v3-048": {
+   "family": "graph",
+   "x": {
+    "label": "Strain",
+    "min": 0,
+    "max": 0.1
+   },
+   "y": {
+    "label": "Stress (Pa)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "100*x",
+     "label": "Slope = Y"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-049": {
+   "family": "graph",
+   "x": {
+    "label": "Strain",
+    "min": 0,
+    "max": 0.01
+   },
+   "y": {
+    "label": "Stress",
+    "min": 0,
+    "max": 200
+   },
+   "curves": [
+    {
+     "fn": "20000*x",
+     "label": "Steel (Y=200G)"
+    },
+    {
+     "fn": "11000*x",
+     "label": "Copper (Y=110G)"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.005,
+     "y": 150,
+     "text": "Steel > Copper"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-050": {
+   "family": "flow",
+   "steps": [
+    "Series Wires: Calculating Total",
+    "principle assumes the connection points",
+    "Check: Unit is N"
+   ]
+  },
+  "wc-phy11-mpos-v3-051": {
+   "family": "flow",
+   "steps": [
+    "Stress Distribution in",
+    "σ₁ A₁ = σ₂ A₂ = Fₜₑₙₛᵢₒₙ",
+    "In numerical problems involving",
+    "Check: Area ratio is 1:4, so stress"
+   ]
+  },
+  "wc-phy11-mpos-v3-052": {
+   "family": "flow",
+   "steps": [
+    "Shear Modulus G and the 1/3 Rule",
+    "G = σₛ/θ = (F L)/(A Δ x)",
+    "implies that materials are generally",
+    "Check: Delta x = (9e4 * 0.1) / (0.25 *"
+   ]
+  },
+  "wc-phy11-mpos-v3-053": {
+   "family": "compare",
+   "cols": [
+    "Material Property",
+    "Geometric Property"
+   ],
+   "rows": [
+    [
+     "Young's Modulus (Y)",
+     "Length (L), Area (A)"
+    ],
+    [
+     "Intensive (Constant)",
+     "Extensive (Variable)"
+    ],
+    [
+     "Depends on atoms",
+     "Depends on sample"
+    ]
+   ]
+  },
+  "wc-phy11-mpos-v3-054": {
+   "family": "flow",
+   "steps": [
+    "Elasticity in Biological",
+    "Even under significant loads of",
+    "Check: ΔL/L ≈ 0.009%"
+   ]
+  },
+  "wc-phy11-mpos-v3-055": {
+   "family": "flow",
+   "steps": [
+    "Braided Steel Ropes: Flexibility",
+    "technique is standard for all",
+    "Check: Total area ≈ 100π(0.3)² ≈ 28 cm²"
+   ]
+  },
+  "wc-phy11-mpos-v3-056": {
+   "family": "flow",
+   "steps": [
+    "Yield Strength (S_y)",
+    "Design Stress (σ)",
+    "Safety Factor = S_y / σ",
+    "Result: σ << S_y"
+   ]
+  },
+  "wc-phy11-mpos-v3-057": {
+   "family": "flow",
+   "steps": [
+    "The Impact of Span Length on Beam",
+    "δ ∝ l³",
+    "cubic relationship applies to uniform",
+    "Check: δ is proportional to l³, so 2³ ="
+   ]
+  },
+  "wc-phy11-mpos-v3-058": {
+   "family": "flow",
+   "steps": [
+    "Geometric Efficiency: Depth vs.",
+    "δ = Wl³/4bd³Y",
+    "Engineering design balances depth for",
+    "Check: 1/8 is much smaller than 1/2"
+   ]
+  },
+  "wc-phy11-mpos-v3-059": {
+   "family": "mechanics",
+   "surface": {
+    "type": "none"
+   },
+   "bodies": [
+    {
+     "id": "I",
+     "shape": "block",
+     "label": "I-Beam",
+     "x": 0.5,
+     "y": 0.5,
+     "h": 0.4,
+     "w": 0.2
+    }
+   ],
+   "forces": [
+    {
+     "on": "I",
+     "dir": "down",
+     "label": "mg",
+     "kind": "force",
+     "at": "centre"
+    },
+    {
+     "on": "I",
+     "dir": "up",
+     "label": "N",
+     "kind": "force",
+     "at": "bottom"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-060": {
+   "family": "mechanics",
+   "ceiling": true,
+   "bodies": [
+    {
+     "id": "W",
+     "shape": "block",
+     "label": "m",
+     "on": "hang",
+     "y": 0.3,
+     "x": 0.5,
+     "length": 0.4
+    }
+   ],
+   "strings": [
+    {
+     "from": "ceiling",
+     "to": "W"
+    }
+   ],
+   "forces": [
+    {
+     "on": "W",
+     "dir": "down",
+     "label": "Mg",
+     "at": "centre"
+    },
+    {
+     "on": "W",
+     "dir": "up",
+     "label": "T",
+     "at": "centre"
+    }
+   ],
+   "notes": [
+    {
+     "x": 0.7,
+     "y": 0.5,
+     "text": "Stress = Mg/πr² ≤ σy"
+    }
+   ]
+  },
+  "wc-phy11-mpos-v3-061": {
+   "family": "graph",
+   "x": {
+    "label": "Strain (ε)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "Stress (σ)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "20*x",
+     "label": "Elastic (Hooke's Law)"
+    },
+    {
+     "fn": "6+4*sqrt(x-0.3)",
+     "label": "Plastic (Permanent)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0.3,
+     "y": 6,
+     "label": "Elastic Limit"
+    }
+   ]
+  }
+ }
+}

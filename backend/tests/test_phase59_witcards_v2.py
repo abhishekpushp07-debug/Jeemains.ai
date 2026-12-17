@@ -29,7 +29,7 @@ def test_v2_figure_and_example_accepted():
 
 def test_v2_bad_figures_and_examples_refused():
     assert check_figure({**FREE, "url": "https://x"}) == ["figure has unknown fields"]
-    assert "figure kind must be free, ai or diagram" in check_figure({**FREE, "kind": "stock"})
+    assert "figure kind must be free, ai, diagram or kit" in check_figure({**FREE, "kind": "stock"})
     assert "a free figure needs its credit, licence and source_url" in check_figure({"key": "a", "kind": "free"})
     assert "an AI figure needs its credit" in check_figure({"key": "a", "kind": "ai"})
     assert "figure source_url must be https" in check_figure({**FREE, "source_url": "http://x"})

@@ -1,0 +1,451 @@
+{
+ "plan": {
+  "t14_7": [
+   "Perceived pitch during beats is the arithmetic mean $(\\nu_1 + \\nu_2)/2$ of the source frequencies.",
+   "Amplitude modulation frequency is $|\\nu_1 - \\nu_2|/2$, while the beat (intensity) frequency is $|\\nu_1 - \\nu_2|$.",
+   "String frequency $f \\propto \\sqrt{T}$; increasing tension always increases the pitch of a stringed instrument.",
+   "If tightening a string reduces beats, its initial frequency was lower than the reference frequency.",
+   "If tightening a string increases beats, its initial frequency was already higher than the reference.",
+   "In musical pillars, resonant frequency depends on the stone's elasticity, density, and the pillar's shape."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "t14_7",
+   "ideas": 6,
+   "cards": 6
+  }
+ ],
+ "dropped": [],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "curve '410+2*x' uses 410 - not in the card's text (plot the card's own equation)",
+  "curve '515+x' uses 515 - not in the card's text (plot the card's own equation)",
+  "free-body figure: body P2 has no force drawn"
+ ],
+ "verify": {
+  "checked": 6,
+  "agreed": 6,
+  "disputed": 0,
+  "card_wrong": 0,
+  "verifier_wrong": 0,
+  "changed": 0,
+  "dropped": 0,
+  "unverified": 0,
+  "items": []
+ },
+ "quality": {
+  "sample": 1,
+  "sample_flagged_cards": 1,
+  "full_check": false,
+  "flags": 1
+ },
+ "dupes": [],
+ "vision": [
+  {
+   "title": "The Perceived Pitch of Beats",
+   "key": "kit/be73bf3f95f99873.webp",
+   "pass": false,
+   "why": "The resultant wave amplitude shape is incorrect; beats show periodic waxing and waning.",
+   "round": 1
+  },
+  {
+   "title": "Beat Frequency vs. Modulation Frequency",
+   "key": "kit/2d630370a64f3e8d.webp",
+   "pass": false,
+   "why": "Notation error: 'nubeat' instead of proper symbol \\nu_{beat}.",
+   "round": 1
+  },
+  {
+   "title": "Frequency Dependence on String Tension",
+   "key": "kit/25b92319ac861701.webp",
+   "pass": false,
+   "why": "Diagram shows Young's modulus instead of string frequency dependence on tension.",
+   "round": 1
+  },
+  {
+   "title": "Beats Decrease on Tightening a Low-Pitch String",
+   "key": "kit/6187e34c8a905876.webp",
+   "pass": false,
+   "why": "The text inside the top box is cut off mid-sentence.",
+   "round": 1
+  },
+  {
+   "title": "Beats Increase on Tightening a High-Pitch String",
+   "key": "kit/95560f2df8cea935.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly at the top box (\\",
+   "round": 1
+  },
+  {
+   "title": "Resonance in Musical Pillars",
+   "key": "kit/d2915c8c2f1a328d.webp",
+   "pass": false,
+   "why": "The text in the lower box is cut off abruptly.",
+   "round": 1
+  },
+  {
+   "title": "The Perceived Pitch of Beats",
+   "key": "kit/0bbf570684d36221.webp",
+   "pass": false,
+   "why": "The wave plot shows corrupted or overlapping artifacts instead of a clean beat waveform.",
+   "round": 2
+  },
+  {
+   "title": "Frequency Dependence on String Tension",
+   "key": "kit/7fc6b2c096b70ec1.webp",
+   "pass": false,
+   "why": "Diagram shows Young's modulus instead of string frequency dependence on tension and wave formula.",
+   "round": 2
+  },
+  {
+   "title": "Beats Decrease on Tightening a Low-Pitch String",
+   "key": "kit/7be5c88423a75d32.webp",
+   "pass": true,
+   "why": "Accurately represents the worked example and steps for beat frequency changes on tightening string B.",
+   "round": 2
+  },
+  {
+   "title": "Beats Increase on Tightening a High-Pitch String",
+   "key": "kit/7630ea697aa5d6f5.webp",
+   "pass": true,
+   "why": "The diagram clearly outlines the steps and calculations for tightening string B matching the example.",
+   "round": 2
+  },
+  {
+   "title": "Resonance in Musical Pillars",
+   "key": "kit/67cbd11c1b8096df.webp",
+   "pass": false,
+   "why": "Contains raw text 'propto' instead of proper proportional symbols or correct formatting.",
+   "round": 2
+  },
+  {
+   "title": "Frequency Dependence on String Tension",
+   "key": "kit/51256f4e8dfd79ce.webp",
+   "pass": true,
+   "why": "Accurately depicts f vs T square root curve with correct example points (100,200) and (144,240).",
+   "round": 3
+  },
+  {
+   "title": "Resonance in Musical Pillars",
+   "key": "kit/c4b804d7e2aeec01.webp",
+   "pass": true,
+   "why": "The diagram clearly represents the worked example with lengths, formulas, and frequency ratios correctly displayed.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 0,
+  "sent_to_respec": 4
+ },
+ "figure_unresolved": [
+  "The Perceived Pitch of Beats",
+  "Beat Frequency vs. Modulation Frequency"
+ ],
+ "concept_figures": 5,
+ "import": {
+  "checked": 6,
+  "imported": 5,
+  "added": 5,
+  "updated": 0,
+  "failures": [
+   {
+    "id": "wc-phy11-w-v3-063",
+    "reasons": [
+     "trap too long"
+    ]
+   }
+  ]
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-w-v3-058",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "The Perceived Pitch of Beats",
+   "gist": "When two waves of close frequencies overlap, the ear hears a single tone at the average frequency of the two sources.",
+   "core": "Beats occur due to the interference of two harmonic sound waves with slightly different frequencies ν₁ and ν₂. At any point, the displacement is the sum of the individual displacements. Mathematically, using trigonometric identities, the resulting wave appears to have a frequency that is the arithmetic mean of the originals. This is the 'pitch' our brain perceives. However, this wave's amplitude is not constant; it oscillates slowly. This phenomenon is distinct from simple interference because it involves a temporal variation in loudness at a fixed location. It is only audible when the frequency difference is small, typically less than 10 Hz.",
+   "formula": "\\nu_{avg} = \\frac{\\nu_1 + \\nu_2}{2}",
+   "example": "Two tuning forks of frequencies 440 Hz and 444 Hz are sounded together. The human ear perceives a tone with a pitch of (440 + 444) / 2 = 442 Hz. The loudness will pulse at the beat frequency. Check: 442 Hz is exactly between 440 and 444 Hz.",
+   "shortcut": "The pitch you actually hear is just the simple average of the two source frequencies.",
+   "insight": "It is like two runners on a track; you see their average position, but you also notice how they periodically bunch up and spread apart.",
+   "trap": "Confusing the perceived pitch (the average) with the beat frequency (the difference).",
+   "ncert": "NCERT Physics XI, 14.7 Beats",
+   "figure": {
+    "key": "kit/deae7658ac7a7d5b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-059",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Beat Frequency vs. Modulation Frequency",
+   "gist": "The amplitude envelope oscillates at half the difference, but the intensity peaks (beats) occur at the full difference frequency.",
+   "core": "In the superposition of waves with frequencies ν₁ and ν₂, the amplitude term contains a cosine factor with a frequency of |ν₁ - ν₂|/2. This is the frequency of the envelope. However, intensity is proportional to the square of the amplitude. Since the square of a cosine function has two peaks per cycle (one for the positive and one for the negative maximum of the amplitude), the intensity peaks occur twice as often. Thus, the frequency of the 'waxing and waning' of sound, known as the beat frequency, is exactly the difference between the two source frequencies. This result is fundamental for tuning musical instruments.",
+   "formula": "\\nu_{beat} = |\\nu_1 - \\nu_2|",
+   "example": "Two waves of 11 Hz and 9 Hz interfere. The amplitude modulation frequency is (11 - 9)/2 = 1 Hz. The beat frequency (number of loud pulses per second) is 11 - 9 = 2 Hz. Check: 2 beats per second matches the intensity peaks.",
+   "shortcut": "Beat frequency is always the higher frequency minus the lower frequency: Large f - Small f.",
+   "insight": "Even though the amplitude goes +A to -A, your ear hears 'loud' at both extremes, doubling the perceived pulse rate.",
+   "trap": "Using the average frequency to calculate the number of beats per second.",
+   "ncert": "NCERT Physics XI, 14.7 Beats",
+   "figure": {
+    "key": "kit/2d630370a64f3e8d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-060",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Frequency Dependence on String Tension",
+   "gist": "The fundamental frequency of a vibrating string is directly proportional to the square root of the applied tension.",
+   "core": "For a string of length L and linear mass density μ, the fundamental frequency is given by f = (1/2L)√(T/μ). This relation shows that increasing the tension T increases the speed of the transverse wave, which in turn increases the frequency of vibration. In musical instruments like the sitar or guitar, musicians adjust the tuning pegs to change the tension. A tighter string vibrates faster and produces a higher pitch. This physics principle is the basis for 'tuning' where we adjust one frequency to match a reference standard by monitoring the beats produced between them. This holds only within the elastic limit of the string.",
+   "formula": "f = \\frac{1}{2L} \\sqrt{\\frac{T}{\\mu}}",
+   "example": "A string has a frequency of 200 Hz at a tension of 100 N. If the tension is increased to 144 N, the new frequency f' = 200 × √(144/100) = 200 × 1.2 = 240 Hz. Check: T increased by 44%, f increased by 20% (√1.44 = 1.2).",
+   "shortcut": "Tension up means frequency up. Tension down means frequency down. f ∝ √T.",
+   "insight": "Thinking of a guitar: Tightening the string makes it 'stiffer' to restore, causing it to snap back faster and vibrate more frequently.",
+   "trap": "Assuming frequency is linearly proportional to tension (f ∝ T) instead of the square root.",
+   "ncert": "NCERT Physics XI, 14.7 Beats",
+   "figure": {
+    "key": "kit/51256f4e8dfd79ce.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-061",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Beats Decrease on Tightening a Low-Pitch String",
+   "gist": "If the beat frequency drops after tightening a string, the string's original frequency was lower than the reference frequency.",
+   "core": "When a string A (reference) and B produce beats, the frequency of B is either (fA + f(beat)) or (fA - f(beat)). Tightening string B increases its frequency fB. If the initial fB was less than fA, increasing fB brings it closer to fA, thereby reducing the difference |fA - fB|. Consequently, the beat frequency decreases. This is a common diagnostic in JEE problems to identify the unknown frequency. Once fB crosses fA, further tightening will cause the beat frequency to increase again. The decrease identifies the 'lower' branch of the possible initial values.",
+   "example": "String A is 427 Hz. Beats with B are 5 Hz. B is tightened and beats become 3 Hz. Since tightening increases fB and reduces the gap, B was lower. fB = 427 - 5 = 422 Hz. Check: If B becomes 424 Hz (increased), new beats = |427 - 424| = 3 Hz. Correct.",
+   "shortcut": "Tighten and beats decrease? The string was 'flat' (lower frequency).",
+   "insight": "Closing the gap: Increasing the smaller value makes it closer to the larger value, shrinking the difference.",
+   "trap": "Subtracting the new beat frequency (3 Hz) instead of the original (5 Hz) to find the initial frequency.",
+   "ncert": "NCERT Physics XI, 14.7 Beats",
+   "figure": {
+    "key": "kit/7be5c88423a75d32.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-062",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Beats Increase on Tightening a High-Pitch String",
+   "gist": "If tightening a string increases the beat frequency, its frequency was already higher than the reference frequency.",
+   "core": "Consider a reference frequency fA and an unknown frequency fB. If fB is already greater than fA, then fB = fA + f(beat). Tightening the string B increases fB further. This increase moves fB even further away from fA on the frequency scale. As the gap |fB - fA| grows, the number of beats heard per second increases. Therefore, an observation of 'increasing beats upon tightening' is the signature that the variable string was at the higher frequency. In exams, always check which string's tension is changed and whether the change is tightening (f up) or loosening (f down).",
+   "example": "A tuning fork A (512 Hz) produces 4 beats/s with string B. On tightening B, beats increase to 6 Hz. Since fB increased and moved further from 512, B was higher. fB = 512 + 4 = 516 Hz. Check: If fB increases to 518 Hz, beats = |518 - 512| = 6 Hz.",
+   "shortcut": "Tighten and beats increase? Initial frequency was 'sharp' (higher frequency).",
+   "insight": "Widening the gap: Increasing the already larger value moves it further away from the smaller one.",
+   "trap": "Forgetting that 'loosening' a string would give the opposite effect on federal frequencies.",
+   "ncert": "NCERT Physics XI, 14.7 Beats",
+   "figure": {
+    "key": "kit/7630ea697aa5d6f5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-063",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Resonance in Musical Pillars",
+   "gist": "The natural frequencies of musical stone pillars depend on the material's elasticity, density, and the physical shape of the pillar.",
+   "core": "Musical pillars, like those found in the Nellaiappar temple, act as solid resonators. When tapped, they vibrate at frequencies determined by the speed of sound in the stone and the boundary conditions (shape/size). The speed of longitudinal waves in a solid depends on the Young's modulus (elasticity) and the density (ρ). Similar to an air column, the length and geometry determine which harmonics are excited. Thinner or shorter pillars generally produce higher frequencies (Swaras), while others are designed specifically to produce rhythmic beats (Laya) through the superposition of nearby resonant modes. This represents an ancient architectural application of wave physics.",
+   "example": "Two pillars of the same stone (same Y, ρ) have lengths 1.0 m and 1.2 m. The ratio of their fundamental frequencies will be f₁/f₂ = L₂/L₁ = 1.2/1.0 = 1.2. The shorter pillar has a 20% higher pitch. Check: Inverse relation between length and frequency holds.",
+   "shortcut": "Frequency follows f ∝ v/L. In solids, v is determined by √(Elasticity/Density).",
+   "insight": "Just like different sized bells, the stone's 'stiffness' and 'heaviness' compete to set the speed of the vibration.",
+   "trap": "Assuming f ∝ 1/L² or that frequency scales with mass alone; for a rod-like pillar the fundamental frequency depends on length and wave speed v=√(Y/ρ), so a heavier stone of same Y does not change pitch just by mass.",
+   "ncert": "NCERT Physics XI, 14.7 Beats",
+   "figure": {
+    "key": "kit/c4b804d7e2aeec01.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-w-v3-058": {
+   "family": "flow",
+   "steps": [
+    "The Perceived Pitch of Beats",
+    "nuavg = (ν₁ + ν₂)/2",
+    "is only audible",
+    "Check: 442 Hz is exactly between 440 and 444 Hz"
+   ]
+  },
+  "wc-phy11-w-v3-059": {
+   "family": "flow",
+   "steps": [
+    "Beat Frequency vs. Modulation",
+    "nubeat = |ν₁ - ν₂|"
+   ]
+  },
+  "wc-phy11-w-v3-060": {
+   "family": "graph",
+   "x": {
+    "label": "T (N)",
+    "min": 0,
+    "max": 160
+   },
+   "y": {
+    "label": "f (Hz)",
+    "min": 0,
+    "max": 300
+   },
+   "curves": [
+    {
+     "fn": "20*sqrt(x)",
+     "label": "f ∝ √T"
+    }
+   ],
+   "points": [
+    {
+     "x": 100,
+     "y": 200,
+     "label": "(100, 200)"
+    },
+    {
+     "x": 144,
+     "y": 240,
+     "label": "(144, 240)"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-061": {
+   "family": "compare",
+   "cols": [
+    "String B status",
+    "Frequency change"
+   ],
+   "rows": [
+    [
+     "Tightening B",
+     "f_B increases"
+    ],
+    [
+     "Original Beats",
+     "|427 - f_B| = 5 Hz"
+    ],
+    [
+     "New Beats",
+     "|427 - f_B'| = 3 Hz"
+    ],
+    [
+     "Conclusion",
+     "f_B = 422 Hz"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-062": {
+   "family": "compare",
+   "cols": [
+    "String B status",
+    "Frequency change"
+   ],
+   "rows": [
+    [
+     "Tightening B",
+     "f_B increases"
+    ],
+    [
+     "Original Beats",
+     "|f_B - 512| = 4 Hz"
+    ],
+    [
+     "New Beats",
+     "|f_B' - 512| = 6 Hz"
+    ],
+    [
+     "Conclusion",
+     "f_B = 516 Hz"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-063": {
+   "family": "compare",
+   "cols": [
+    "Pillar",
+    "Length (L)",
+    "Frequency (f)"
+   ],
+   "rows": [
+    [
+     "Short",
+     "1.0 m",
+     "f₁ = v/2L₁"
+    ],
+    [
+     "Long",
+     "1.2 m",
+     "f₂ = v/2L₂"
+    ],
+    [
+     "Ratio",
+     "L₂/L₁ = 1.2",
+     "f₁/f₂ = 1.2"
+    ]
+   ]
+  }
+ }
+}

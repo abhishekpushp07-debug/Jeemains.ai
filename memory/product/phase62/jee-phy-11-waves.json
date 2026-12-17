@@ -1,0 +1,3385 @@
+{
+ "plan": {
+  "s01": [
+   "Waves transport energy and information without permanent bulk displacement of the medium's matter.",
+   "Mechanical waves require an elastic material medium; they cannot propagate through a vacuum.",
+   "Electromagnetic waves do not require a medium and travel through vacuum at speed c.",
+   "Matter waves are quantum mechanical descriptions associated with constituents like electrons and protons.",
+   "Transverse waves: medium particles oscillate perpendicular to the direction of wave propagation.",
+   "Longitudinal waves: medium particles oscillate parallel to the direction of wave propagation.",
+   "Transverse waves require shear strength; they propagate in solids but not inside bulk fluids.",
+   "Longitudinal waves involve compressional strain; they propagate in solids, liquids, and gases.",
+   "Water surface waves are complex combinations of both longitudinal and transverse particle motions.",
+   "Restoring forces: surface tension for capillary ripples; gravity for long-wavelength gravity waves."
+  ],
+  "s02": [
+   "General equation: y(x, t) = a sin(kx - wt + phi) describes a sinusoidal travelling wave.",
+   "Displacement y depends on both position x and time t simultaneously.",
+   "Amplitude (a) is the maximum displacement from equilibrium; it is always defined as positive.",
+   "Phase (kx - wt + phi) determines the displacement at any specific location and time.",
+   "Initial phase phi describes the wave's state at origin (x=0) at time t=0.",
+   "Wave direction: (kx - wt) indicates positive x-axis; (kx + wt) indicates negative x-axis.",
+   "Wavelength (lambda) is the minimum distance between any two points having the same phase.",
+   "Angular wave number k relates to wavelength by the formula k = 2pi / lambda."
+  ],
+  "s03": [
+   "Wave speed (v) is the speed of a fixed phase point: v = w/k.",
+   "Fundamental relation for all progressive waves: v = frequency * wavelength = lambda / T.",
+   "Speed depends solely on medium elasticity and inertia, not on wave frequency or amplitude.",
+   "Transverse wave speed on a stretched string: v equals square root of (Tension / linear-mass-density).",
+   "Linear mass density (mu) is the string's mass per unit length (m/L).",
+   "Longitudinal wave speed in a bulk medium: v equals square root of (Bulk-Modulus / density).",
+   "Longitudinal wave speed in a solid bar: v equals square root of (Young’s-Modulus / density).",
+   "Bulk Modulus (B) defines the medium's resistance to volume change under pressure.",
+   "In the same medium, transverse and longitudinal waves generally propagate at different speeds.",
+   "For a given medium, the source frequency determines the resulting wavelength.",
+   "Dimensional analysis shows speed is proportional to square root of (Elastic-Property / Inertial-Property).",
+   "Problem method: calculate linear mass density first, then apply tension to find string wave speed."
+  ],
+  "s04": [
+   "Principle of Superposition: resultant displacement is the algebraic sum of individual wave displacements.",
+   "Overlapping waves continue to travel independently and retain their identity after crossing.",
+   "Interference: the physical effect of superposition when two waves of same frequency overlap.",
+   "Resultant of two same-direction waves: y = [2a cos(phi/2)] sin(kx - wt + phi/2).",
+   "Resultant amplitude (A) depends on phase difference (phi): A = 2a cos(phi/2).",
+   "Constructive Interference: phase difference is 0, 2pi...; amplitudes add up to 2a.",
+   "Destructive Interference: phase difference is pi, 3pi...; amplitudes subtract to zero.",
+   "Phase difference relates to path difference (delta-x) by: phase = (2pi / lambda) * path.",
+   "Constructive interference occurs when path difference is an integer multiple of wavelength.",
+   "Destructive interference occurs when path difference is an odd multiple of half-wavelength.",
+   "Superposition applies to pulses and harmonic waves regardless of their specific shapes.",
+   "Trig identity used: sin A + sin B = 2 sin((A+B)/2) cos((A-B)/2).",
+   "The resultant wave maintains the frequency and wavelength of the original interfering waves."
+  ],
+  "s05": [
+   "Rigid boundary reflection: the reflected wave undergoes a phase change of pi radians.",
+   "Rigid boundary condition: net displacement y must always be zero at the fixed end.",
+   "Open/Free boundary reflection: the reflected wave undergoes zero phase change.",
+   "Free boundary condition: net displacement at the boundary is twice the incident amplitude.",
+   "Reflected pulse shape: inverted for rigid boundaries; upright for free/open boundaries.",
+   "Interface reflection: part of the wave reflects and part transmits into the second medium."
+  ],
+  "s06": [
+   "Beats: periodic variation in sound intensity when two nearly equal frequencies superpose.",
+   "Necessary condition: frequency difference between sources must be small, typically under 10 Hz.",
+   "Beat frequency formula: v_beat = |v1 - v2|.",
+   "The number of beats heard per second equals the absolute difference in source frequencies.",
+   "Time interval between two successive maximum intensities (waxing) is 1 / (v1 - v2).",
+   "Resultant displacement: y = [2a cos(pi(v1-v2)t)] sin(pi(v1+v2)t).",
+   "Amplitude modulation: the term 2a cos(pi * delta-v * t) acts as time-varying amplitude.",
+   "Average frequency heard by the ear is the arithmetic mean: (v1 + v2) / 2.",
+   "Waxing: the moment of maximum constructive interference and highest sound intensity.",
+   "Waning: the moment of maximum destructive interference and lowest sound intensity.",
+   "Persistence of hearing: human ears cannot distinguish beats if frequency difference exceeds 10 Hz.",
+   "Tuning application: adjust instrument frequency until the beat frequency becomes zero.",
+   "Filing a tuning fork: decreases mass, thereby increasing the fork's natural frequency.",
+   "Loading with wax: increases mass, thereby decreasing the fork's natural frequency.",
+   "Case: filing the lower frequency fork decreases the observed beat frequency.",
+   "Case: filing the higher frequency fork increases the observed beat frequency.",
+   "Case: loading the higher frequency fork decreases the observed beat frequency.",
+   "Case: loading the lower frequency fork increases the observed beat frequency.",
+   "Intensity in beats is proportional to the square of the modulated amplitude.",
+   "Temporal interference: beats represent interference in time at a single point.",
+   "Beat cycle: one complete waxing and waning constitutes exactly one beat.",
+   "Practical use: detection of harmful gases in mines using frequency shifts in sound.",
+   "Graphical envelope: the slow-varying cosine function defines intensity variations over time."
+  ]
+ },
+ "batches": [
+  {
+   "sub": "s01",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s01",
+   "ideas": 2,
+   "cards": 2
+  },
+  {
+   "sub": "s02",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s03",
+   "ideas": 4,
+   "cards": 4
+  },
+  {
+   "sub": "s04",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s04",
+   "ideas": 5,
+   "cards": 5
+  },
+  {
+   "sub": "s05",
+   "ideas": 6,
+   "cards": 6
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 7
+  },
+  {
+   "sub": "s06",
+   "ideas": 8,
+   "cards": 8
+  },
+  {
+   "sub": "s06",
+   "ideas": 7,
+   "cards": 7
+  }
+ ],
+ "dropped": [
+  {
+   "title": "Resultant Amplitude A = 2a cos(φ/2)",
+   "why": [
+    "missing gist"
+   ]
+  },
+  {
+   "title": "The Average Frequency Heard in Beats",
+   "why": [
+    "core 137 words",
+    "core 137 words (90-120)"
+   ]
+  },
+  {
+   "title": "Initial phase φ: the starting state",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "physics",
+     "kind": "other",
+     "value": "5π/6 rad",
+     "issue": "Using NCERT Eq 14.2, v>0 and y>0 requires φ = 5π/6, not π/6."
+    }
+   ]
+  },
+  {
+   "title": "Free boundary reflection: Zero phase change",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "physics",
+     "kind": "other",
+     "value": "node",
+     "issue": "The equations y_i=2sin(kx-wt) and y_r=2sin(kx+wt) sum to zero at x=0, creating a node, not an antinode."
+    }
+   ]
+  },
+  {
+   "title": "Amplitude Modulation in Beats",
+   "why": [
+    "verify: still disagrees after arbitration",
+    {
+     "field": "numeric",
+     "kind": "numeric",
+     "value": "6πt",
+     "issue": "numeric: cosine argument should be 6πt; 3πt produces only 3 beats per second."
+    }
+   ]
+  },
+  {
+   "title": "Trigonometric sum of waves: sin A + sin B identity",
+   "why": [
+    "after verify: ",
+    "formula is not an equation",
+    "formula contains words",
+    "formula too wide (115ex)"
+   ]
+  }
+ ],
+ "flags": 0,
+ "rewrites": 0,
+ "redrafted": 0,
+ "field_fixes": 0,
+ "lean": true,
+ "failed_rules": [
+  "figure: hydro: rho = 1000 is not the card's number",
+  "figure: hydro: depth = 5 is not the card's number",
+  "figure: ellipse / perigee / apogee card: draw the orbit (orbit / transfer template)",
+  "curve 'sin(x-1.57)' uses 1.57 - not in the card's text (plot the card's own equation)",
+  "free-body figure: body W has no force drawn",
+  "figure: hydro: rho = 1000 is not the card's number",
+  "figure: hydro: P0 = 101325 is not the card's number",
+  "figure: the card's graph is a straight line - the figure's curve is not",
+  "free-body figure: body A has no force drawn",
+  "missing gist",
+  "core 137 words",
+  "core 137 words (90-120)",
+  "figure shows 11 ('11Hz + 9Hz') - not in the card's text",
+  "figure shows 9 ('11Hz + 9Hz') - not in the card's text",
+  "curve 'cos(2*pi*11*x)*cos(2*pi*1*x)' uses 11 - not in the card's text (plot the card's own equation)",
+  "curve '2*cos(pi*2*x)*cos(pi*20*x)' uses 20 - not in the card's text (plot the card's own equation)",
+  "curve '4*(cos(pi*0.5*x))**2' uses 0.5 - not in the card's text (plot the card's own equation)"
+ ],
+ "verify": {
+  "checked": 70,
+  "agreed": 64,
+  "disputed": 6,
+  "card_wrong": 6,
+  "verifier_wrong": 0,
+  "changed": 3,
+  "dropped": 3,
+  "unverified": 0,
+  "items": [
+   {
+    "title": "Initial phase φ: the starting state",
+    "issues": [
+     "physics: phase should be π/6; 5π/6 moves away from equilibrium in (kx-ωt) convention"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example picks 5π/6, which contradicts the stated motion toward equilibrium; should be π/6.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "physics",
+       "kind": "other",
+       "value": "5π/6 rad",
+       "issue": "Using NCERT Eq 14.2, v>0 and y>0 requires φ = 5π/6, not π/6."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Wave speeds differ for different wave types",
+    "issues": [
+     "other: section 14.3 is Displacement Relation; Speed is 14.4",
+     "numeric: speed ratio 1.845 is not twice (2.00)",
+     "other: typo 'longitundinal'"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Ratio stated as twice is wrong (≈1.85); NCERT section number is wrong.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Rigid boundary reflection: π radian phase shift",
+    "issues": [
+     {
+      "field": "physics",
+      "kind": "numeric",
+      "reason": "numeric: -0.05sin(wt) - 0.05sin(wt) is -0.1sin(wt), not 0; the equations do not produce a node at x=0."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Algebra at x=0 does not sum to zero as written; the example is numerically inconsistent.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Free boundary reflection: Zero phase change",
+    "issues": [
+     {
+      "field": "physics",
+      "kind": "physics",
+      "reason": "physics: the equations result in zero displacement at x=0, contradicting the stated '4 units' amplitude for free ends."
+     }
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example sum and formula mismatch; the 'Check' line is wrong and the formula lacks the boundary-condition context needed.",
+    "changed": [
+     "example",
+     "formula"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "physics",
+       "kind": "other",
+       "value": "node",
+       "issue": "The equations y_i=2sin(kx-wt) and y_r=2sin(kx+wt) sum to zero at x=0, creating a node, not an antinode."
+      }
+     ]
+    },
+    "dropped": true
+   },
+   {
+    "title": "Resultant Displacement of Beating Waves",
+    "issues": [
+     "numeric: cosine argument should be 4πt as π(104-100)=4π, not 2πt as stated in the example."
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Example uses 2πt where the difference frequency gives 4πt.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": true,
+     "issues": []
+    }
+   },
+   {
+    "title": "Amplitude Modulation in Beats",
+    "issues": [
+     "numeric: cosine argument should be 6πt for Δv=6 Hz, not 3πt",
+     "self-contradiction: 6 peaks per second occurs every 1/6 s, not 1/3 s"
+    ],
+    "mine": null,
+    "card_wrong": true,
+    "why": "Cosine argument should be 6πt; peak spacing is 1/6 s, not 1/3 s.",
+    "changed": [
+     "example"
+    ],
+    "reverify": {
+     "agree": false,
+     "issues": [
+      {
+       "field": "numeric",
+       "kind": "numeric",
+       "value": "6πt",
+       "issue": "numeric: cosine argument should be 6πt; 3πt produces only 3 beats per second."
+      }
+     ]
+    },
+    "dropped": true
+   }
+  ]
+ },
+ "quality": {
+  "sample": 10,
+  "sample_flagged_cards": 2,
+  "full_check": true,
+  "flags": 57
+ },
+ "dupes": [
+  "Wave speed: √(Elastic-Property / Inertial-Property)",
+  "Finding string speed: Calculate μ, then apply Tension",
+  "Principle of Superposition of Waves",
+  "Constructive Interference",
+  "Destructive Interference",
+  "Destructive interference: path difference Δx = (n+½)λ",
+  "The principle of superposition of wave pulses",
+  "Persistence of Hearing Limit for Beats",
+  "Loading a Tuning Fork with Wax"
+ ],
+ "vision": [
+  {
+   "title": "Wave Motion: Energy Transfer without Mass Flow",
+   "key": "kit/89f87f0d0b96558d.webp",
+   "pass": true,
+   "why": "Accurately depicts wave propagation, amplitude, wavelength, and local oscillation without mass transport.",
+   "round": 1
+  },
+  {
+   "title": "Mechanical Waves: The Need for a Material Medium",
+   "key": "kit/e841713ac328d650.webp",
+   "pass": false,
+   "why": "Text inside the boxes is severely truncated and cut off.",
+   "round": 1
+  },
+  {
+   "title": "Electromagnetic Waves: Propagation in Vacuum",
+   "key": "kit/fd3da93978b5f4ff.webp",
+   "pass": false,
+   "why": "Diagram shows spherical wavefronts, but card is about EM wave electric/magnetic field propagation.",
+   "round": 1
+  },
+  {
+   "title": "Matter Waves: The Quantum Nature of Particles",
+   "key": "kit/5503164b243d889b.webp",
+   "pass": true,
+   "why": "Clear concept flow diagram accurately classifying waves including matter waves correctly.",
+   "round": 1
+  },
+  {
+   "title": "Transverse Waves: Perpendicular Oscillations",
+   "key": "kit/ee008e91a680149a.webp",
+   "pass": true,
+   "why": "Accurately shows transverse wave propagation, wavelength, amplitude, and perpendicular particle oscillation.",
+   "round": 1
+  },
+  {
+   "title": "Longitudinal Waves: Parallel Oscillations",
+   "key": "kit/3f16944501ab62a1.webp",
+   "pass": false,
+   "why": "Diagram shows transverse wave superposition, mismatched with longitudinal waves card.",
+   "round": 1
+  },
+  {
+   "title": "Shear Strength and Transverse Wave Propagation",
+   "key": "kit/58400006bb56ca76.webp",
+   "pass": true,
+   "why": "Accurately illustrates shear deformation and rigidity required for transverse waves.",
+   "round": 1
+  },
+  {
+   "title": "Compressional Strain and Longitudinal Wave Propagation",
+   "key": "kit/4dbff6ccc6be3784.webp",
+   "pass": false,
+   "why": "Top text box has cut-off sentence ending abruptly.",
+   "round": 1
+  },
+  {
+   "title": "Water Surface Waves: Transverse and Longitudinal Mix",
+   "key": "kit/9e6752d63370dbb3.webp",
+   "pass": false,
+   "why": "Text boxes cut off sentences awkwardly, failing clean and correct presentation standards.",
+   "round": 1
+  },
+  {
+   "title": "Restoring forces: surface tension vs gravity",
+   "key": "kit/0fd0dee510f375f0.webp",
+   "pass": true,
+   "why": "Accurately shows water wave wavelength, amplitude, and velocity matching the dispersion relation card concept.",
+   "round": 1
+  },
+  {
+   "title": "The general equation of a harmonic wave",
+   "key": "kit/2496cfa26e6897d9.webp",
+   "pass": false,
+   "why": "Text boxes cut off sentences prematurely, making the flow incomplete and incorrect.",
+   "round": 1
+  },
+  {
+   "title": "Displacement depends on position and time",
+   "key": "kit/458c34992f6f983f.webp",
+   "pass": false,
+   "why": "The text boxes contain fragmented and cut-off sentences failing to represent the card properly.",
+   "round": 1
+  },
+  {
+   "title": "Amplitude (a): the maximum displacement",
+   "key": "kit/c8ca36779a0f808d.webp",
+   "pass": true,
+   "why": "The diagram clearly shows the positive amplitude A and wavelength lambda for a traveling wave.",
+   "round": 1
+  },
+  {
+   "title": "The Phase of a wave: (kx - ωt + φ)",
+   "key": "kit/31672347cf8058d6.webp",
+   "pass": false,
+   "why": "The text-box flow contains incomplete and generic statements ('description is valid for any linear').",
+   "round": 1
+  },
+  {
+   "title": "Determining wave direction from signs",
+   "key": "kit/f35a29515c02243d.webp",
+   "pass": false,
+   "why": "The text boxes are cut off awkwardly and incomplete at the edges.",
+   "round": 1
+  },
+  {
+   "title": "Wavelength (λ): spatial periodicity",
+   "key": "kit/0e8d5b815555f07c.webp",
+   "pass": false,
+   "why": "Text flow cuts off mid-sentence and wave wavelength is better shown visually.",
+   "round": 1
+  },
+  {
+   "title": "Angular wave number (k) and its meaning",
+   "key": "kit/cb6a10d754527a68.webp",
+   "pass": false,
+   "why": "Text boxes have broken/truncated sentences like 'and its' and 'of the'.",
+   "round": 1
+  },
+  {
+   "title": "Wave speed (v) is the speed of a fixed phase point: v = ω/k",
+   "key": "kit/9fbf1c1a2dd55158.webp",
+   "pass": false,
+   "why": "The text boxes contain cut-off sentences ('fixed', 'in') and do not accurately represent the flow.",
+   "round": 1
+  },
+  {
+   "title": "Fundamental wave relation: v = νλ = λ/T",
+   "key": "kit/5d47017b3ae03661.webp",
+   "pass": false,
+   "why": "The text boxes contain fragmented and cut-off sentences like 'is determined by the'.",
+   "round": 1
+  },
+  {
+   "title": "Wave speed depends on medium elasticity and inertia",
+   "key": "kit/cca59c5960f4f17e.webp",
+   "pass": true,
+   "why": "Diagram clearly organizes elasticity and inertia properties for wave speed perfectly matching card.",
+   "round": 1
+  },
+  {
+   "title": "Transverse wave speed on a string: v = √(T/μ)",
+   "key": "kit/ff6bd2775669e5f7.webp",
+   "pass": false,
+   "why": "The text-box flow is disjointed and incomplete, breaking the sentence structure and omitting the formula.",
+   "round": 1
+  },
+  {
+   "title": "Linear mass density (μ) is mass per unit length (m/L)",
+   "key": "kit/ba63caee13c62f19.webp",
+   "pass": false,
+   "why": "Diagram shows Young's modulus Y formula instead of linear mass density mu = m/L setup.",
+   "round": 1
+  },
+  {
+   "title": "Longitudinal wave speed in a bulk medium: v = √(B/ρ)",
+   "key": "kit/6bcdd1cf3f86d958.webp",
+   "pass": false,
+   "why": "Diagram shows bulk modulus definition instead of longitudinal wave speed formula v = sqrt(B/rho).",
+   "round": 1
+  },
+  {
+   "title": "Longitudinal wave speed in a solid bar: v = √(Y/ρ)",
+   "key": "kit/833a0c49b858bd6e.webp",
+   "pass": false,
+   "why": "Diagram shows elastic moduli (Young's, Bulk, Shear) instead of longitudinal wave speed formula.",
+   "round": 1
+  },
+  {
+   "title": "Bulk Modulus (B) defines resistance to volume change",
+   "key": "kit/36468237c078f3aa.webp",
+   "pass": false,
+   "why": "Top text box is abruptly cut off at 'resistance to'.",
+   "round": 1
+  },
+  {
+   "title": "Wave speeds differ for different wave types",
+   "key": "kit/869542ee8ac58881.webp",
+   "pass": false,
+   "why": "Text boxes have cut-off sentences ending abruptly.",
+   "round": 1
+  },
+  {
+   "title": "Source frequency determines the wavelength",
+   "key": "kit/d6379b3f9a46fa15.webp",
+   "pass": false,
+   "why": "The text inside the boxes is cut off awkwardly and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Independence of Overlapping Waves",
+   "key": "kit/81c527de22f32251.webp",
+   "pass": false,
+   "why": "Shows standing waves instead of two independent overlapping pulses passing through each other.",
+   "round": 1
+  },
+  {
+   "title": "Wave Interference",
+   "key": "kit/fbaf1028c6d2f0f2.webp",
+   "pass": true,
+   "why": "Accurately illustrates wave superposition and constructive interference with correct equation and clean layout.",
+   "round": 1
+  },
+  {
+   "title": "Resultant of Two Harmonic Waves",
+   "key": "kit/92f12d26d7d2fd30.webp",
+   "pass": false,
+   "why": "Text in boxes is cut off abruptly ('the math', '-\\u03c9').",
+   "round": 1
+  },
+  {
+   "title": "Relating Phase Difference to Path Difference",
+   "key": "kit/2828417d517acbfe.webp",
+   "pass": false,
+   "why": "Diagram lacks wavelength labels and path difference delta x indicators needed for the formula.",
+   "round": 1
+  },
+  {
+   "title": "Constructive interference: path difference Δx = nλ",
+   "key": "kit/51235ef287a092d2.webp",
+   "pass": true,
+   "why": "Clearly shows constructive interference with in-phase waves summing up correctly.",
+   "round": 1
+  },
+  {
+   "title": "Stability of frequency and wavelength in superposition",
+   "key": "kit/8e95bf9836a1b939.webp",
+   "pass": false,
+   "why": "First text box has cut off text (\\",
+   "round": 1
+  },
+  {
+   "title": "Rigid boundary reflection: π radian phase shift",
+   "key": "kit/62b63bfd21ebddb1.webp",
+   "pass": false,
+   "why": "Shows standing wave superposition instead of incident and reflected pulses with pi phase shift.",
+   "round": 1
+  },
+  {
+   "title": "Rigid boundary condition: Net displacement is zero",
+   "key": "kit/38ccd0ccebfe84e4.webp",
+   "pass": true,
+   "why": "Diagram accurately depicts rigid boundary condition with nodes at fixed ends and zero net displacement.",
+   "round": 1
+  },
+  {
+   "title": "Free boundary condition: Double displacement",
+   "key": "kit/6b400c5d340c5fea.webp",
+   "pass": false,
+   "why": "Diagram shows nodes (N) at boundaries, which is for fixed ends, not free boundary condition.",
+   "round": 1
+  },
+  {
+   "title": "Reflected pulse shape: Inversion vs Upright",
+   "key": "kit/9606976c57712fd9.webp",
+   "pass": false,
+   "why": "Diagram shows wave superposition instead of fixed and free boundary pulse reflections.",
+   "round": 1
+  },
+  {
+   "title": "Interface reflection and transmission",
+   "key": "kit/ee8a798f7162087f.webp",
+   "pass": false,
+   "why": "Bad formatting: formula has unformatted subscripts, text is cut off ('Interface reflection and').",
+   "round": 1
+  },
+  {
+   "title": "The Phenomenon of Beats",
+   "key": "kit/19a3bd3d9556127b.webp",
+   "pass": true,
+   "why": "Accurately depicts wave superposition and beat phenomenon with clear amplitude modulation.",
+   "round": 1
+  },
+  {
+   "title": "Condition for Audibility of Beats",
+   "key": "kit/2ae315b4b8b50181.webp",
+   "pass": false,
+   "why": "The text in the last boxes is cut off and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "The Beat Frequency Formula: νbeat = |ν₁ - ν₂|",
+   "key": "kit/23ce95ca6ce51797.webp",
+   "pass": true,
+   "why": "Accurately depicts beat waveform and amplitude envelope showing superposition of two frequencies.",
+   "round": 1
+  },
+  {
+   "title": "Number of Beats and Frequency Difference",
+   "key": "kit/f19ee83a20f0053f.webp",
+   "pass": false,
+   "why": "The table structure does not adequately represent the beat frequency concept or the worked example.",
+   "round": 1
+  },
+  {
+   "title": "The Beat Period: Time Between Intensity Peaks",
+   "key": "kit/a4b7c7e97aaa9006.webp",
+   "pass": false,
+   "why": "Text inside boxes cuts off and contains incomplete sentences like 'The phenomenon is only audible if'.",
+   "round": 1
+  },
+  {
+   "title": "Resultant Displacement of Beating Waves",
+   "key": "kit/3167523d987e98df.webp",
+   "pass": false,
+   "why": "Text in boxes is awkwardly truncated and incomplete.",
+   "round": 1
+  },
+  {
+   "title": "Waxing: Maximum Sound Intensity in Beats",
+   "key": "kit/3b36ec0d70189034.webp",
+   "pass": true,
+   "why": "Accurately shows wave superposition producing varying amplitude waxing and waning for beats.",
+   "round": 1
+  },
+  {
+   "title": "Waning: Minimum Sound Intensity in Beats",
+   "key": "kit/8930154c3c1fb0c6.webp",
+   "pass": false,
+   "why": "The diagram shows amplitude modulation/beats with varying amplitudes, not specifically waning destructive interference and minimum sound intensity.",
+   "round": 1
+  },
+  {
+   "title": "Tuning Instruments via Beat Elimination",
+   "key": "kit/d7dd0236a76bf494.webp",
+   "pass": false,
+   "why": "Text formatting errors like 'nubeat' and 'nuref', with text cut off in boxes.",
+   "round": 1
+  },
+  {
+   "title": "Filing a Tuning Fork: Mass and Frequency",
+   "key": "kit/70cd9bd7ff20564c.webp",
+   "pass": false,
+   "why": "Generic box with generic text does not show tuning fork filing or mass-frequency relation.",
+   "round": 1
+  },
+  {
+   "title": "Case: Filing the Lower Frequency Fork",
+   "key": "kit/816bd62396ee348a.webp",
+   "pass": true,
+   "why": "Graph correctly shows beat frequency decreasing then increasing as lower fork is filed.",
+   "round": 1
+  },
+  {
+   "title": "Case: Filing the Higher Frequency Fork",
+   "key": "kit/afa79468dc0a0b2c.webp",
+   "pass": true,
+   "why": "Graph accurately depicts beat frequency linearly increasing with filing amount for the higher frequency fork.",
+   "round": 1
+  },
+  {
+   "title": "Loading the higher frequency fork decreases the beat count",
+   "key": "kit/fa29f8e4b6c804fe.webp",
+   "pass": false,
+   "why": "The text box flow has incomplete text (\\",
+   "round": 1
+  },
+  {
+   "title": "Loading the lower frequency fork increases the beat count",
+   "key": "kit/4ebf730d3b4a51a3.webp",
+   "pass": true,
+   "why": "The diagram clearly summarizes the effects of loading and filing tuning forks on beat frequency.",
+   "round": 1
+  },
+  {
+   "title": "Intensity in beats: proportional to amplitude squared",
+   "key": "kit/1c9c855a5f0460c2.webp",
+   "pass": false,
+   "why": "Text boxes have clipped and truncated sentences.",
+   "round": 1
+  },
+  {
+   "title": "Beats as temporal interference at a single point",
+   "key": "kit/6b7f98866158e232.webp",
+   "pass": false,
+   "why": "Text cuts off awkwardly inside the boxes and is incomplete.",
+   "round": 1
+  },
+  {
+   "title": "The beat cycle: one complete waxing and waning",
+   "key": "kit/6a41b6da6a17494c.webp",
+   "pass": true,
+   "why": "Accurately represents the beat cycle phases and progression from constructive to destructive interference.",
+   "round": 1
+  },
+  {
+   "title": "Mine safety: Detecting harmful gases using beats",
+   "key": "kit/c4e155a71f0419f6.webp",
+   "pass": true,
+   "why": "Clear, correct text-flow diagram accurately showing the mine safety organ pipe beat frequency concept.",
+   "round": 1
+  },
+  {
+   "title": "The graphical envelope and amplitude modulation",
+   "key": "kit/9441565cb23fe020.webp",
+   "pass": false,
+   "why": "The upper and lower envelope labels are swapped relative to the curves shown.",
+   "round": 1
+  },
+  {
+   "title": "Mechanical Waves: The Need for a Material Medium",
+   "key": "kit/91b5d0640df861c8.webp",
+   "pass": true,
+   "why": "Clear text flow correctly illustrating the bell jar experiment and wave propagation steps.",
+   "round": 2
+  },
+  {
+   "title": "Displacement depends on position and time",
+   "key": "kit/758974dcc2e63047.webp",
+   "pass": false,
+   "why": "Example values mismatch card: text claims y=2 at t=0, but graph shows peak.",
+   "round": 2
+  },
+  {
+   "title": "Determining wave direction from signs",
+   "key": "kit/9f27cab9d79164fd.webp",
+   "pass": true,
+   "why": "Clean diagram correctly shows wave parameters, wavelength lambda, amplitude A, and leftward velocity v.",
+   "round": 2
+  },
+  {
+   "title": "Fundamental wave relation: v = νλ = λ/T",
+   "key": "kit/1b0bf71af8c6cb12.webp",
+   "pass": true,
+   "why": "Accurately shows wave wavelength and amplitude, perfectly matching the fundamental wave relation card.",
+   "round": 2
+  },
+  {
+   "title": "Wave speeds differ for different wave types",
+   "key": "kit/021b5d4d20f01456.webp",
+   "pass": true,
+   "why": "Accurately represents wave speeds in solid rods with correct formulas and example values.",
+   "round": 2
+  },
+  {
+   "title": "Source frequency determines the wavelength",
+   "key": "kit/9ed56110d6784e40.webp",
+   "pass": false,
+   "why": "The wavelength bracket \\u03bb spans only half a wavelength instead of a full wavelength.",
+   "round": 2
+  },
+  {
+   "title": "Independence of Overlapping Waves",
+   "key": "kit/7a3d77ac647987e6.webp",
+   "pass": true,
+   "why": "Accurately represents wave superposition steps with correct values matching the worked example.",
+   "round": 2
+  },
+  {
+   "title": "Stability of frequency and wavelength in superposition",
+   "key": "kit/be784661c2e91817.webp",
+   "pass": true,
+   "why": "Accurately illustrates wave superposition with identical k, showing unchanged wavelength and modified amplitude.",
+   "round": 2
+  },
+  {
+   "title": "Rigid boundary reflection: π radian phase shift",
+   "key": "kit/869e97b1144430a5.webp",
+   "pass": false,
+   "why": "Labels overlap with axis and text formatting is confusing.",
+   "round": 2
+  },
+  {
+   "title": "Reflected pulse shape: Inversion vs Upright",
+   "key": "kit/97f7ae5a20f02b83.webp",
+   "pass": true,
+   "why": "Accurately represents fixed and free boundary pulse reflections with correct values.",
+   "round": 2
+  },
+  {
+   "title": "Number of Beats and Frequency Difference",
+   "key": "kit/99f3c094802aedde.webp",
+   "pass": true,
+   "why": "Clearly illustrates intensity maxima per second for beats frequency difference.",
+   "round": 2
+  },
+  {
+   "title": "The Beat Period: Time Between Intensity Peaks",
+   "key": "kit/f9c7b99aa4dffbb9.webp",
+   "pass": false,
+   "why": "Shows simple wave superposition with constant amplitude, not the varying amplitude envelope of beats.",
+   "round": 2
+  },
+  {
+   "title": "Waning: Minimum Sound Intensity in Beats",
+   "key": "kit/19bb77f175bbafbb.webp",
+   "pass": false,
+   "why": "Shows general wave superposition rather than destructive interference for waning with unequal amplitudes.",
+   "round": 2
+  },
+  {
+   "title": "Filing a Tuning Fork: Mass and Frequency",
+   "key": "kit/8761abc8104ac026.webp",
+   "pass": false,
+   "why": "Diagram shows an irrelevant block with velocity instead of a tuning fork being filed.",
+   "round": 2
+  },
+  {
+   "title": "Intensity in beats: proportional to amplitude squared",
+   "key": "kit/6ff4bf5457ecc97c.webp",
+   "pass": true,
+   "why": "Accurately shows beat intensity varying as a squared cosine wave over time.",
+   "round": 2
+  },
+  {
+   "title": "Beats as temporal interference at a single point",
+   "key": "kit/5f6194ca6f60a974.webp",
+   "pass": true,
+   "why": "Accurately depicts temporal phase difference over time matching the beats example.",
+   "round": 2
+  },
+  {
+   "title": "The beat cycle: one complete waxing and waning",
+   "key": "kit/fea221a1a3bbb6f9.webp",
+   "pass": false,
+   "why": "Diagram shows wave superposition instead of the beat cycle intensity modulation and period formula.",
+   "round": 2
+  },
+  {
+   "title": "Electromagnetic Waves: Propagation in Vacuum",
+   "key": "kit/1d3176ac4ab52982.webp",
+   "pass": false,
+   "why": "Diagram shows static grid lines instead of propagating sinusoidal electromagnetic fields.",
+   "round": 3
+  },
+  {
+   "title": "Compressional Strain and Longitudinal Wave Propagation",
+   "key": "kit/3f7a2d0597556352.webp",
+   "pass": false,
+   "why": "Generic grid lines do not properly show longitudinal wave compressions and rarefactions.",
+   "round": 3
+  },
+  {
+   "title": "Displacement depends on position and time",
+   "key": "kit/1f3feb9706cd59fe.webp",
+   "pass": true,
+   "why": "Accurately depicts wave function snapshots matching the card's worked example and positions.",
+   "round": 3
+  },
+  {
+   "title": "The Phase of a wave: (kx - ωt + φ)",
+   "key": "kit/719558685690d880.webp",
+   "pass": true,
+   "why": "Accurately visualizes wave phase at specific positions matching the worked example.",
+   "round": 3
+  },
+  {
+   "title": "Angular wave number (k) and its meaning",
+   "key": "kit/00d66c2fdd1a0dc1.webp",
+   "pass": true,
+   "why": "The text-box flow correctly represents the card's worked example step-by-step with clean layout.",
+   "round": 3
+  },
+  {
+   "title": "Longitudinal wave speed in a solid bar: v = √(Y/ρ)",
+   "key": "kit/63a0a5c09ffacd93.webp",
+   "pass": false,
+   "why": "Diagram misrepresents longitudinal wave speed formula with hanging mass illustration and overlapping labels.",
+   "round": 3
+  },
+  {
+   "title": "Relating Phase Difference to Path Difference",
+   "key": "kit/b8ed14e36886b4b5.webp",
+   "pass": false,
+   "why": "Diagram shows wave reflection from rigid boundary instead of phase and path difference formula.",
+   "round": 3
+  },
+  {
+   "title": "Rigid boundary reflection: π radian phase shift",
+   "key": "kit/99e32bb655f18b92.webp",
+   "pass": false,
+   "why": "Diagram shows free boundary reflection instead of rigid boundary reflection (pi phase shift).",
+   "round": 3
+  },
+  {
+   "title": "Waning: Minimum Sound Intensity in Beats",
+   "key": "kit/26af8984b4b3be11.webp",
+   "pass": true,
+   "why": "Shows superposition of waves with different amplitudes leading to beats and minimum intensity (waning).",
+   "round": 3
+  },
+  {
+   "title": "Tuning Instruments via Beat Elimination",
+   "key": "kit/a9cc09e775d449bc.webp",
+   "pass": true,
+   "why": "Graph accurately depicts beat frequency decreasing to zero over time during tuning process.",
+   "round": 3
+  },
+  {
+   "title": "Loading the higher frequency fork decreases the beat count",
+   "key": "kit/ba47d3a07ee4684c.webp",
+   "pass": true,
+   "why": "The diagram clearly presents the card's exact example and steps for tuning fork beats.",
+   "round": 3
+  },
+  {
+   "title": "Matter Waves: The Quantum Nature of Particles",
+   "key": "kit/f1ed9aa50a612419.webp",
+   "pass": true,
+   "why": "Diagram accurately depicts matter wave with wavelength and amplitude for moving particle.",
+   "round": 3
+  },
+  {
+   "title": "Wave speed depends on medium elasticity and inertia",
+   "key": "kit/755e48c56d611c66.webp",
+   "pass": true,
+   "why": "Bar chart correctly compares sound speeds in air and water matching card example.",
+   "round": 3
+  },
+  {
+   "title": "Mine safety: Detecting harmful gases using beats",
+   "key": "kit/87eaafae50f4eee5.webp",
+   "pass": false,
+   "why": "Incorrect beat wave representation; shows standard displacement curve instead of modulated beat waveform.",
+   "round": 3
+  }
+ ],
+ "text_cap": {
+  "cap": 0.05,
+  "text_before": 5,
+  "sent_to_respec": 28
+ },
+ "figure_unresolved": [
+  "Electromagnetic Waves: Propagation in Vacuum",
+  "Longitudinal Waves: Parallel Oscillations",
+  "Compressional Strain and Longitudinal Wave Propagation",
+  "Water Surface Waves: Transverse and Longitudinal Mix",
+  "The general equation of a harmonic wave",
+  "Wavelength (λ): spatial periodicity",
+  "Wave speed (v) is the speed of a fixed phase point: v = ω/k",
+  "Transverse wave speed on a string: v = √(T/μ)",
+  "Linear mass density (μ) is mass per unit length (m/L)",
+  "Longitudinal wave speed in a bulk medium: v = √(B/ρ)",
+  "Longitudinal wave speed in a solid bar: v = √(Y/ρ)",
+  "Bulk Modulus (B) defines resistance to volume change",
+  "Source frequency determines the wavelength",
+  "Resultant of Two Harmonic Waves",
+  "Relating Phase Difference to Path Difference",
+  "Rigid boundary reflection: π radian phase shift",
+  "Free boundary condition: Double displacement",
+  "Interface reflection and transmission",
+  "Condition for Audibility of Beats",
+  "The Beat Period: Time Between Intensity Peaks",
+  "Resultant Displacement of Beating Waves",
+  "Filing a Tuning Fork: Mass and Frequency",
+  "The graphical envelope and amplitude modulation",
+  "Loading the lower frequency fork increases the beat count",
+  "The beat cycle: one complete waxing and waning",
+  "Mine safety: Detecting harmful gases using beats"
+ ],
+ "concept_figures": 32,
+ "import": {
+  "checked": 57,
+  "imported": 57,
+  "added": 57,
+  "updated": 0,
+  "failures": []
+ },
+ "retired": 0,
+ "cards": [
+  {
+   "id": "wc-phy11-w-v3-001",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Wave Motion: Energy Transfer without Mass Flow",
+   "gist": "Waves propagate disturbances and energy through a medium without the permanent bulk transport of its constituent particles.",
+   "core": "In a wave, energy and information travel from one point to another, but the medium's matter does not flow with the wave. When a pebble hits a pond, water molecules oscillate locally while the circular disturbance moves outward. If cork pieces are placed on the surface, they bob up and down in simple harmonic motion but do not move away from the center of the disturbance. This proves that waves are patterns of motion, not a physical stream of particles. The disturbance depends on the elastic and inertial properties of the medium. The energy transfer is continuous as long as the source provides energy. The result fails if the medium itself is moving as a whole, like a river flow.",
+   "example": "A speaker emits sound waves that travel 340 m to a listener's ear. While the sound energy reaches the ear in 1 s, the air molecules themselves only oscillate back and forth by a few micrometers. Check: displacement is local, not 340 m.",
+   "shortcut": "Waves move energy (E) and momentum (p), but the average displacement of medium particles over one cycle is zero.",
+   "insight": "Think of a stadium 'wave': spectators stand up and sit down in place, yet the visual 'peak' travels across the entire stadium.",
+   "trap": "Mistakenly believing that sound moves because air is blown from the speaker to the listener's ear.",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/89f87f0d0b96558d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-002",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Mechanical Waves: The Need for a Material Medium",
+   "gist": "Mechanical waves require a physical material with elastic and inertial properties to propagate; they cannot exist in a vacuum.",
+   "core": "Mechanical waves, such as sound, waves on a string, and seismic waves, rely on the interaction between neighboring particles. When one particle is displaced, elastic forces exert a restoring force on it while simultaneously pulling the next particle, creating a chain reaction. This propagation is governed by Newton's laws and the medium's elasticity (like Bulk modulus or tension) and density. Without matter, there are no particles to exert these forces; hence, sound cannot travel through the vacuum of space. The speed of these waves is strictly determined by the medium's properties. This requirement is the defining difference between mechanical and electromagnetic waves.",
+   "example": "A bell rings inside a glass jar. As a vacuum pump removes the air, the sound grows fainter until it vanishes, even though the hammer still strikes the bell. Check: No medium (air) means no mechanical wave.",
+   "shortcut": "No Medium = No Mechanical Wave. Sound, string, and water waves all need a 'stuff' to travel through.",
+   "insight": "In a solid, atoms act like masses connected by tiny springs; the 'spring' represents the interatomic elastic force that transmits the wave.",
+   "trap": "Thinking that mechanical waves travel faster in vacuum because there is no resistance; they actually don't travel at all.",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/91b5d0640df861c8.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-003",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Electromagnetic Waves: Propagation in Vacuum",
+   "gist": "Electromagnetic waves consist of oscillating electric and magnetic fields and do not require any material medium for travel.",
+   "core": "Unlike mechanical waves, electromagnetic (EM) waves like light, X-rays, and radio waves can travel through the void of interstellar space. They are generated by accelerating charges and consist of time-varying electric and magnetic fields that sustain each other. In a vacuum, all EM waves travel at the universal speed c, approximately 3 × 10⁸ m/s. While they can travel through media like glass or water, they do so by interacting with the atoms, which usually slows them down. Their ability to propagate without a medium allows us to see stars located light-years away. This wave type is fundamental to modern communication technologies.",
+   "formula": "c = 299,792,458 \\text{ m s}^{-1}",
+   "example": "Light from the Sun travels through approximately 150 million km of vacuum to reach Earth. Time t = d/c = (1.5 × 10¹¹ m) / (3 × 10⁸ m/s) = 500 s. Check: Unit is seconds, roughly 8.33 minutes.",
+   "shortcut": "EM waves are the only waves that travel at speed c in vacuum. All other wave types require matter or are matter themselves.",
+   "insight": "Light is 'self-sustaining'; the changing electric field creates a changing magnetic field, and vice versa, allowing it to 'leapfrog' through empty space.",
+   "trap": "Assuming light waves need a medium like 'ether' to travel just because sound waves need air.",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/e705e3ad4d89a7f5.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-004",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Matter Waves: The Quantum Nature of Particles",
+   "gist": "Matter waves are quantum mechanical waves associated with moving particles like electrons and protons, used in modern technology.",
+   "core": "Matter waves are a non-classical concept where every moving particle has an associated wave nature. Unlike mechanical waves (disturbed matter) or EM waves (oscillating fields), these are probability waves described by quantum mechanics. They are central to the behavior of subatomic particles like electrons, neutrons, and atoms. While abstract, they have practical applications; for instance, electron microscopes use the wave-like properties of electrons to achieve much higher resolution than light microscopes because their wavelengths can be much shorter. This wave-particle duality is only significant at atomic scales and is negligible for macroscopic objects like cars or balls.",
+   "example": "In an electron microscope, electrons are accelerated to behave as waves. Their extremely small wavelength allows for the imaging of structures as small as 0.1 nm, far below the limit of visible light. Check: Wavelength is in the nm range.",
+   "shortcut": "Matter waves = Quantum waves. Used for electrons and protons, not for macroscopic sound or water waves.",
+   "insight": "Just as light has particle properties (photons), matter has wave properties. This symmetry is a cornerstone of modern physics.",
+   "trap": "Confusing matter waves with mechanical waves; matter waves do not represent the physical 'wobbling' of a string.",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/f1ed9aa50a612419.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-005",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Transverse Waves: Perpendicular Oscillations",
+   "gist": "In transverse waves, the medium particles oscillate in a direction perpendicular to the path of wave propagation.",
+   "core": "A transverse wave is characterized by the displacement of the medium at right angles to the direction of energy transfer. For example, if you wiggle a horizontal string up and down, the wave travels horizontally, but every point on the string moves vertically. This creates a pattern of 'crests' (highest points) and 'troughs' (lowest points). These waves can only be sustained if the medium can resist shear (sliding) deformation. Because of this requirement, transverse mechanical waves can propagate through solids but generally cannot travel through the bulk of a fluid (liquid or gas). This distinction is vital in seismology to identify Earth's layers.",
+   "example": "A wave travels along a horizontal string at 5 m/s. A particle at x = 2 m moves up to +3 cm, then down to -3 cm, while the wave continues moving along the x-axis. Check: Motion (y) is perpendicular to travel (x).",
+   "shortcut": "Transverse = Perpendicular. Think of the 'T' in Transverse as two perpendicular lines.",
+   "insight": "Imagine a line of people doing the 'Mexican Wave'; each person stays in their seat but moves their arms up and down as the wave passes by.",
+   "trap": "Assuming sound waves in air are transverse. They are not; sound in air is strictly longitudinal.",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/ee008e91a680149a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-006",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Longitudinal Waves: Parallel Oscillations",
+   "gist": "In longitudinal waves, medium particles oscillate back and forth along the same direction as the wave propagation.",
+   "core": "Longitudinal waves involve the periodic displacement of particles parallel to the direction of the wave's travel. Instead of crests and troughs, these waves consist of 'compressions' (regions of high pressure and density) and 'rarefactions' (regions of low pressure and density). Sound is the most common example. As the wave passes through air, molecules are pushed forward and pulled back, creating pressure variations. Since all states of matter (solids, liquids, and gases) can be compressed and exhibit a restoring force (bulk modulus), longitudinal waves can propagate through any material medium. They are the primary mode of sound transmission in fluids.",
+   "example": "A tuning fork vibrates at 440 Hz. It pushes air molecules back and forth along the x-axis, creating a sound wave that also moves along the x-axis. Check: oscillation direction (x) is parallel to wave direction (x).",
+   "shortcut": "Longitudinal = Parallel. Particle 'L'ine of motion is the same as the 'L'ine of wave travel.",
+   "insight": "Think of a 'slinky' spring. If you push and pull one end suddenly, the 'pulse' of compressed coils moves forward in the same direction you pushed.",
+   "trap": "Assuming water surface waves are purely transverse; they combine transverse and longitudinal particle motion (roughly circular orbits).",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/c710e0600657c125.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-007",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Shear Strength and Transverse Wave Propagation",
+   "gist": "Transverse waves require shear strength to propagate; they can travel in solids but not inside the bulk of fluids like air or water.",
+   "core": "For a transverse wave to propagate, the medium must have the ability to resist a change in shape without a change in volume, known as shear modulus or rigidity. When you displace a layer of a solid laterally, the atomic bonds pull the adjacent layer along with it. Fluids (liquids and gases) do not have this shear strength; they 'slide' without a restoring force. Consequently, transverse mechanical waves cannot exist inside the bulk of a fluid. They can, however, exist on the surface of a liquid due to surface tension and gravity, which act as restoring forces. This explains why S-waves (transverse) from earthquakes cannot pass through the Earth's liquid outer core.",
+   "example": "An earthquake generates S-waves. These waves travel through the solid crust but disappear when they reach the liquid outer core of the Earth. Check: Liquid shear modulus is zero.",
+   "shortcut": "No Rigidity = No Transverse Wave. Fluids (bulk) only support longitudinal waves.",
+   "insight": "Try to 'wiggle' a block of jelly; it wobbles side-to-side because it has some rigidity. Try to do the same to a volume of air; there is no side-to-side pull.",
+   "trap": "Forgetting that water 'surface waves' are a special mix and not purely transverse waves inside the bulk.",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/58400006bb56ca76.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "deform",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-008",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Compressional Strain and Longitudinal Wave Propagation",
+   "gist": "Longitudinal waves propagate via compressional strain and exist in all phases of matter: solids, liquids, and gases.",
+   "core": "Longitudinal waves rely on the medium's resistance to compression, characterized by the Bulk Modulus (B). Since every state of matter—solid, liquid, or gas—resists being squeezed, they all support longitudinal waves. In air, the wave travels as a series of pressure changes: a compressed region has higher density and pressure, forcing molecules into the next region. This process induces a restoring force proportional to the density change. Because fluids possess a non-zero bulk modulus but zero shear modulus, they only permit longitudinal waves to pass through their interior. In solids, longitudinal waves (P-waves) usually travel faster than transverse waves (S-waves) because solids are harder to compress than to shear.",
+   "example": "Sound travels through air (gas), water (liquid), and steel (solid). In steel, the wave moves at ~5000 m/s because of high elasticity, while in air, it moves at ~340 m/s. Check: All phases support the wave.",
+   "shortcut": "Bulk Modulus (B) exists for all media → Longitudinal waves travel through everything.",
+   "insight": "A longitudinal wave is like a traffic jam pulse: when one car brakes, the 'braking zone' moves backward even though no car moves permanently backward.",
+   "trap": "Thinking longitudinal waves only happen in gases. They occur in all phases and are often faster in solids.",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/3f7a2d0597556352.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-009",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Water Surface Waves: Transverse and Longitudinal Mix",
+   "gist": "Water waves are complex disturbances where particles move in circles or ellipses, combining both longitudinal and transverse motions.",
+   "core": "In a mechanical wave, the medium's properties determine the mode of travel. Purely transverse waves involve particles moving perpendicular to wave travel, while longitudinal waves involve parallel motion. Water surface waves are unique; as a wave crest passes, a water molecule moves in a nearly circular path. It moves forward and upward as the crest approaches, then backward and downward as it passes. This circular trajectory means the displacement has both vertical (transverse) and horizontal (longitudinal) components simultaneously. This behavior is most prominent at the surface and weakens with depth. In deep water, the paths are circular, but they become elliptical in shallow regions. This complexity arises from the combined effects of gravity and surface tension.",
+   "example": "Consider a cork on a pond wave of amplitude 0.2 m. As the wave propagates horizontally, the cork rises 0.2 m above the equilibrium, falls 0.2 m below it, and also shifts horizontally by the same amount in a circular path. The radius of its path is the amplitude A = 0.2 m. Total vertical travel = 2A = 0.4 m. Total horizontal travel = 2A = 0.4 m. Check: The path is a closed loop, returning the cork to its original position.",
+   "shortcut": "Remember: Surface water waves are neither purely transverse nor purely longitudinal; they are 'surface' waves with two-dimensional particle motion.",
+   "insight": "Think of a 'Mexican wave' in a stadium where people not only stand up but also lean slightly toward the next person; that combined motion mimics a water wave.",
+   "trap": "Classifying water surface waves as purely transverse (or purely longitudinal) and ignoring the horizontal component of the circular/elliptical particle motion.",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/9e6752d63370dbb3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-010",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s01",
+   "title": "Restoring forces: surface tension vs gravity",
+   "gist": "Small ripples are restored by surface tension, while long-wavelength water waves are governed by gravity acting as the restoring force.",
+   "core": "In mechanical waves, a disturbance travels because the medium possesses elasticity and inertia. For waves on a water surface, the restoring force depends on the wavelength. For very short wavelengths (capillary ripples, usually < 1.7 cm), surface tension dominates, trying to minimize the surface area. For longer wavelengths (gravity waves), gravity acts as the restoring force, pulling the displaced water back toward its equilibrium level. In both cases, the particles move in circular or elliptical paths, but do not travel with the wave. This explains why a cork bobbing on water only moves up and down/locally without being carried away. The transition occurs when both effects contribute equally to the wave's phase speed.",
+   "formula": "v = \\sqrt{\\frac{g\\lambda}{2\\pi} + \\frac{2\\pi S}{\\rho\\lambda}}",
+   "example": "Use the standard deep-water capillary-gravity dispersion relation v² = gλ/(2π) + 2πS/(ρλ); for λ=0.1 m, gravity term ≈0.156 m²/s², surface tension term ≈0.0045 m²/s², giving v≈0.40 m/s.\nCheck: Summing 0.156 and 0.0045 gives 0.1605; the square root is 0.4006 m/s, which matches the example result.",
+   "shortcut": "Short wavelength (λ < cm) → Surface tension (capillary waves). Long wavelength (λ > cm) → Gravity waves.",
+   "insight": "Think of the water surface like a stretched rubber sheet; surface tension is the 'stretch' that resists small dents, while gravity resists large-scale piling up of mass.",
+   "trap": "Assuming all water waves are transverse. They are actually a mix of longitudinal and transverse, leading to circular particle motion.",
+   "ncert": "NCERT Physics XI, 14.1 Transverse and longitudinal waves",
+   "figure": {
+    "key": "kit/0fd0dee510f375f0.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-011",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "The general equation of a harmonic wave",
+   "gist": "A sinusoidal travelling wave is described by y(x, t) = a sin(kx - ωt + φ), representing displacement as a function of space and time.",
+   "core": "A progressive wave moves through a medium, transferring energy without bulk matter transport. The displacement y(x, t) of a medium element depends on its position x and the time t. In a harmonic wave, every element undergoes simple harmonic motion with the same amplitude and frequency. The sine function represents this periodic nature. The term (kx - ωt + φ) is the phase, where k is the angular wave number and ω is the angular frequency. This equation assumes a non-dispersive medium where the wave shape remains constant as it travels. It applies to both transverse string waves and longitudinal sound waves in fluids. The model assumes the medium is perfectly elastic and continuous.",
+   "formula": "y(x, t) = a \\sin(kx - \\omega t + \\phi)",
+   "example": "y = 0.05 sin(16.1 rad); since 16.1 − 5π ≈ 0.4, sin(16.1) ≈ −0.389, so y ≈ −0.0195 m ≈ −1.9 cm.\nCheck: 16.1 radians is approximately 5.125 pi, putting it in the third quadrant where sine is negative, consistent with y = -0.0195 m.",
+   "shortcut": "Any function of the form f(ax ± bt) represents a travelling wave, but only sine/cosine functions are 'harmonic'.",
+   "insight": "The equation is a double periodic function: it repeats in space (every wavelength) and repeats in time (every time period).",
+   "trap": "Confusing the particle velocity (dy/dt) with the wave speed (v = ω/k). They are entirely different physical quantities.",
+   "ncert": "NCERT Physics XI, 14.2 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/2496cfa26e6897d9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-012",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Displacement depends on position and time",
+   "gist": "The wave function y(x, t) provides a 'snapshot' of the wave in space at fixed t, or a 'trace' of one particle's motion over time at fixed x.",
+   "core": "In wave motion, we track two variables. If we fix time t, the function y(x) describes the shape of the entire medium at that specific instant, like a photograph. If we fix a location x, the function y(t) describes the simple harmonic motion of that specific particle over time, like a video of a single point. This dual dependency distinguishes wave motion from the motion of a single particle in mechanics. The displacement is measured from the equilibrium position of the medium's elements. In transverse waves, this is perpendicular to the wave's path; in longitudinal waves, it is parallel. This relation holds as long as the pulse does not change shape.",
+   "example": "At x = π/2 and t = 0, y = 2 sin(π/2) = 2 (units as given); at the same x and t = π/6, y = 2 sin(0) = 0.\nCheck: For y = 2 sin(x - 3t), substituting x = pi/2 and t = pi/6 gives sin(pi/2 - pi/2) = sin(0) = 0.",
+   "shortcut": "To see the wave's shape, set t = 0. To see a particle's vibration, set x = 0.",
+   "insight": "Think of a 'The Wave' in a stadium: your seat number is x, and the time you stand up is t. The 'displacement' is you moving up.",
+   "trap": "Treating x and t as independent constants; they are independent variables that define the wave field together.",
+   "ncert": "NCERT Physics XI, 14.2 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/1f3feb9706cd59fe.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-013",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Amplitude (a): the maximum displacement",
+   "gist": "Amplitude 'a' is the peak distance a medium element moves from its equilibrium; it is always a positive scalar representing wave intensity.",
+   "core": "In the wave equation, the sine function oscillates between +1 and -1. Therefore, the maximum value of y(x, t) is |a|. This peak value is the amplitude. It represents the energy carried by the wave, as energy is proportional to the square of the amplitude. Even if the displacement y is negative (downward or backward), the amplitude 'a' is conventionally treated as a positive constant. For a string, it is the peak height of the crest; for sound, it is the peak pressure deviation. It remains constant for an ideal travelling wave in a non-resistive medium. In real systems, damping causes amplitude to decrease with distance.",
+   "formula": "y_{max} = a > 0",
+   "example": "In the wave y(x, t) = -0.02 sin(kx - ωt), the amplitude is not -0.02. It is a = 0.02 m. The negative sign represents a phase shift of π radians. If an element's displacement varies from -5 mm to +5 mm, the amplitude is 5 mm. Check: Amplitude has units of length.",
+   "shortcut": "Amplitude is half the 'peak-to-peak' distance. If a particle travels 10 cm from the very top to the very bottom, a = 5 cm.",
+   "insight": "Amplitude is like the volume of a sound or the brightness of light; it tells you 'how much' disturbance is present.",
+   "trap": "Taking amplitude as the total distance from crest to trough. It is only the distance from the center to a crest.",
+   "ncert": "NCERT Physics XI, 14.2 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/c8ca36779a0f808d.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-014",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "The Phase of a wave: (kx - ωt + φ)",
+   "gist": "Phase is the argument of the sine function that determines the specific state of motion (displacement and direction) of any point at any time.",
+   "core": "The state of oscillation is completely defined by the phase. Two points in a medium are 'in phase' if their phase difference is an integer multiple of 2π, meaning they move exactly together. A phase difference of π means they are 'out of phase' or in opposition. As the wave progresses, a point of constant phase moves forward in space. This is why we can define wave speed as the rate at which a specific phase (like a crest) travels. The phase includes the spatial part kx, the temporal part ωt, and the initial constant φ. It is measured in radians. This description is valid for any linear, periodic wave.",
+   "formula": "\\theta(x, t) = kx - \\omega t + \\phi",
+   "example": "A wave has k = π/2 rad/m and ω = π rad/s. At x = 2 m and t = 1 s, with φ = 0, phase = (π/2)*2 - π*1 = 0 rad. At x = 4 m and t = 1 s, phase = (π/2)*4 - π*1 = π rad. These two points are in opposite phase. Check: Phase is dimensionless (radians).",
+   "shortcut": "A phase change of 2π corresponds to one full wavelength λ in space or one full period T in time.",
+   "insight": "Phase is like the hand of a clock. It tells you exactly where you are in the cycle: at the start, peak, end, or halfway.",
+   "trap": "Forgetting that phase is an angle in radians; ensure your calculator is not in degree mode when solving wave equations.",
+   "ncert": "NCERT Physics XI, 14.2 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/719558685690d880.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-015",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Determining wave direction from signs",
+   "gist": "The relative sign between kx and ωt determines the direction: (kx - ωt) travels in the +x direction, while (kx + ωt) travels in the -x direction.",
+   "core": "A travelling wave maintains its shape f(x, t). For a crest at position x₁ at time t₁ to appear at x₂ at a later time t₂, the argument of the function must remain constant. For y = sin(kx - ωt), if t increases, x must also increase to keep (kx - ωt) the same; thus, the wave moves right. Conversely, for y = sin(kx + ωt), as t increases, x must decrease to keep the argument constant, meaning the wave moves left. This logic applies to any functional form, not just sinusoids. If the coefficients of x and t have opposite signs, it's a +x wave; same signs, it's a -x wave.",
+   "formula": "v = \\frac{\\omega}{k} \\text{ (direction by signs)}",
+   "example": "Consider y = 0.3 sin(5x + 10t). Here, both kx and ωt have positive signs (same sign). Therefore, the wave travels in the negative x-direction. The speed is v = ω/k = 10/5 = 2 m/s. Check: Velocity vector would be -2 icap m/s.",
+   "shortcut": "Opposite signs = Positive x direction. Same signs = Negative x direction. (Think: opposites attract to the positive side).",
+   "insight": "Imagine a point on the wave. To stay on that point as time moves forward, you must move along x to cancel out the time change.",
+   "trap": "Thinking that a negative φ means the wave moves in the negative x-direction. Only the signs of kx and ωt matter for direction.",
+   "ncert": "NCERT Physics XI, 14.2 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/9f27cab9d79164fd.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-016",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Wavelength (λ): spatial periodicity",
+   "gist": "Wavelength is the shortest distance between two points in a medium that are in the same phase of oscillation at the same time.",
+   "core": "Wavelength λ is the spatial analog of the time period T. It is the distance between two consecutive crests or two consecutive troughs in a transverse wave, or between two consecutive compressions in a longitudinal wave. Since the phase of a wave is kx - ωt, for a fixed time t, the phase repeats when the distance x increases by 2π/k. This distance is λ. Wavelength depends on both the frequency of the source and the properties of the medium (which determine the wave speed). In a stationary snapshot of a wave, λ is the length of one complete 'S' shape.",
+   "formula": "\\lambda = \\frac{2\\pi}{k}",
+   "example": "(no change needed)\nCheck: If k = 2 rad/m, then lambda = 2*pi/2 = 3.14 m; a larger wavenumber correctly results in a shorter wavelength.",
+   "shortcut": "Distance between a crest and the very next trough is exactly λ/2.",
+   "insight": "If you are standing on a bridge looking at waves, λ is the physical length of one wave 'hump' before the pattern repeats.",
+   "trap": "Measuring wavelength from a crest to a trough. That is only half a wavelength. It must be crest-to-crest.",
+   "ncert": "NCERT Physics XI, 14.2 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/0e8d5b815555f07c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-017",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s02",
+   "title": "Angular wave number (k) and its meaning",
+   "gist": "The angular wave number k represents the phase change per unit distance; it is related to wavelength by k = 2π/λ.",
+   "core": "The constant k, also called the propagation constant, signifies how many radians of phase the wave accumulates per meter of travel. Just as angular frequency ω = 2π/T tells us the rate of phase change in time, k tells us the rate of phase change in space. In the wave equation y = a sin(kx - ωt), k ensures the argument of the sine function is dimensionless (radians). The units of k are rad/m. Higher k values correspond to shorter wavelengths and 'tighter' wave patterns. It is an intrinsic property of the wave's spatial structure in the medium.",
+   "formula": "k = \\frac{2\\pi}{\\lambda} = \\frac{\\omega}{v}",
+   "example": "A sound wave has a wavelength of 1.25 m in air. Its angular wave number is k = 2π / λ = 2 * 3.14159 / 1.25 = 5.026 rad/m. If the wave speed is 340 m/s, then ω = vk = 340 * 5.026 = 1709 rad/s. Check: k * λ = 5.026 * 1.25 = 6.28 ≈ 2π.",
+   "shortcut": "Remember the symmetry: k relates to λ just as ω relates to T. k = 2π/λ and ω = 2π/T.",
+   "insight": "Wave number is like 'spatial frequency'. A high wave number means many waves are packed into a single meter.",
+   "trap": "Confusing wave number k with the spring constant k. In waves, k always relates to the wavelength.",
+   "ncert": "NCERT Physics XI, 14.2 Displacement relation in a progressive wave",
+   "figure": {
+    "key": "kit/00d66c2fdd1a0dc1.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-018",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Wave speed (v) is the speed of a fixed phase point: v = ω/k",
+   "gist": "The speed of a wave is the velocity at which a point of constant phase, like a crest, moves through space. It is the ratio of angular frequency to wave number.",
+   "core": "In a travelling wave y(x, t) = a sin(kx - ωt + φ), any point with a specific displacement must have a constant phase. For the argument (kx - ωt + φ) to remain constant as time t increases, the position x must also change. Differentiating the phase with respect to time gives k(dx/dt) - ω = 0, which leads to v = dx/dt = ω/k. This represents the phase velocity of the wave. If the sign between kx and ωt is negative, the wave moves in the +x direction; if positive, it moves in the -x direction. This relation is purely kinematic and describes how the waveform shifts. It holds for all harmonic waves in linear media.",
+   "formula": "v = \\frac{\\omega}{k}",
+   "example": "A wave is given by y = 0.02 sin(15.7x - 31.4t). Here ω = 31.4 rad/s and k = 15.7 rad/m. The wave speed is v = ω/k = 31.4 / 15.7 = 2.0 m/s. Since the sign is negative, it travels in the +x direction. Check: v = 31.4/15.7 = 2 m/s.",
+   "shortcut": "Wave speed v is simply the coefficient of t divided by the coefficient of x in the sine argument.",
+   "insight": "Think of a wave on a string: the particles only move up and down, but the 'shape' or phase moves forward. v is the speed of that shape.",
+   "trap": "Confusing wave speed (v) with particle speed (∂y/∂t). Particle speed varies with time, but wave speed is constant for a uniform medium.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/9fbf1c1a2dd55158.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-019",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Fundamental wave relation: v = νλ = λ/T",
+   "gist": "The speed of any progressive wave is the product of its frequency and wavelength, or the distance of one wavelength divided by the time period.",
+   "core": "A wave travels a distance of one wavelength λ in exactly one time period T. During this interval, a particle of the medium completes one full oscillation. Therefore, speed equals distance over time, v = λ/T. Since frequency ν is the reciprocal of the period (ν = 1/T), we get the universal wave equation v = νλ. This relation links the spatial property (λ) and temporal property (ν) of the wave to its propagation speed. It applies to all periodic waves, including sound, light, and waves on strings. In a given medium, if frequency increases, the wavelength must decrease proportionally to keep the speed constant. The speed is determined by the medium's properties.",
+   "formula": "v = \\nu \\lambda = \\frac{\\lambda}{T}",
+   "example": "A tuning fork of frequency 440 Hz creates a sound wave with a wavelength of 0.75 m. The speed of sound is v = νλ = 440 × 0.75 = 330 m/s. If the frequency were doubled to 880 Hz in the same air, the wavelength would become 0.375 m. Check: 440 * 0.75 = 330 m/s.",
+   "shortcut": "Always remember v = νλ. It is the most used formula in wave optics and acoustics to convert between frequency and wavelength.",
+   "insight": "One wavelength is the 'spatial footprint' of one cycle. Frequency is how many footprints pass per second. Their product is the total distance per second.",
+   "trap": "Assuming v changes when ν changes. In a non-dispersive medium, v is constant; changing ν only changes λ.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/1b0bf71af8c6cb12.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-020",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Wave speed depends on medium elasticity and inertia",
+   "gist": "The speed of a mechanical wave is determined solely by the properties of the medium: its elastic modulus and its mass density.",
+   "core": "Mechanical waves travel by the interaction of neighboring particles. The speed depends on how quickly the medium can return to equilibrium (elasticity) and how much it resists motion (inertia). Specifically, v is proportional to the square root of an elastic property divided by an inertial property. For a string, tension provides elasticity and linear mass density provides inertia. For fluids, bulk modulus and volume density are used. Significantly, for a linear elastic medium, the wave speed does not depend on the frequency, wavelength, or the amplitude of the wave itself. This independence allows signals of different frequencies to travel together without distortion. However, at very high amplitudes, non-linear effects may arise.",
+   "formula": "v = \\sqrt{\\frac{T}{\\mu}}",
+   "example": "Sound travels faster in water than in air because water is much less compressible (higher Bulk Modulus), even though it is denser. vₐᵢᵣ ≈ 343 m/s while v(water) ≈ 1480 m/s. Check: 1480 > 343 m/s.",
+   "shortcut": "Speed is purely a 'Medium Property'. If the medium doesn't change, the speed doesn't change, regardless of the source.",
+   "insight": "A tighter string (more elasticity) pulls particles back faster, increasing speed. A heavier string (more inertia) is harder to move, decreasing speed.",
+   "trap": "Thinking that a louder sound (higher amplitude) travels faster. Amplitude affects energy, not the speed of propagation.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/755e48c56d611c66.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-021",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Transverse wave speed on a string: v = √(T/μ)",
+   "gist": "The speed of a transverse wave on a stretched string depends on the tension T and the linear mass density μ.",
+   "core": "On a string, the restoring force is provided by the tension T. A higher tension means the string returns to its mean position more rapidly, leading to a higher wave speed. The inertia is represented by the linear mass density μ (mass per unit length). A thicker or heavier string has more inertia, which slows down the pulse. The formula v = √(T/μ) is derived by considering a small arc of the string and applying Newton's second law. This formula assumes the string is perfectly flexible and the displacement is small enough that the tension remains constant. It is the fundamental equation for calculating frequencies of musical instruments like guitars and violins.",
+   "example": "A 5 m long string has a mass of 0.05 kg and is stretched with a tension of 100 N. First, μ = 0.05 / 5 = 0.01 kg/m. Then, v = √(100 / 0.01) = √10000 = 100 m/s. Check: units are √(N / (kg/m)) = m/s.",
+   "shortcut": "To double the wave speed, you must increase the tension by four times because of the square root relationship.",
+   "insight": "This is why bass strings on a guitar are thick (high μ) and why you turn the pegs to tighten strings (high T) to get higher notes.",
+   "trap": "Using total mass instead of linear mass density (μ) in the denominator. Always divide mass by length first.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/ff6bd2775669e5f7.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-022",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Linear mass density (μ) is mass per unit length (m/L)",
+   "gist": "Linear mass density μ represents the mass distribution along a string, calculated as the ratio of total mass to total length.",
+   "core": "In wave mechanics for one-dimensional systems like strings or wires, we use linear mass density μ = m/L instead of volume density ρ. It characterizes the inertia of the medium. For a uniform string, μ is constant at every point. If a string is non-uniform, μ becomes a function of x, and the wave speed will change as it travels. The SI unit for μ is kg/m. When calculating the speed of a transverse wave, μ is the crucial inertial term. It accounts for the fact that only the mass being displaced by the wave pulse matters for its propagation. This quantity remains constant unless the string is stretched significantly enough to change its length and cross-section.",
+   "formula": "\\mu = \\frac{m}{L}",
+   "example": "A steel wire of diameter 1 mm and density 7800 kg/m³ has a length of 2 m. Area A = π(0.0005)² = 7.85 × 10⁻⁷ m². μ = ρA = 7800 × 7.85 × 10⁻⁷ = 0.00612 kg/m. Check: μ is in kg/m.",
+   "shortcut": "For a wire of radius r and density ρ, μ = ρ × (πr²). This is useful for problems involving wire gauge.",
+   "insight": "Think of μ as 'how heavy' a meter of string feels. Heavy strings 'swing' slower than light ones under the same pull.",
+   "trap": "Forgetting that if a string is stretched, its length L increases but mass m stays same, so μ actually decreases.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/cb1d3ae1023a03b3.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-023",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Longitudinal wave speed in a bulk medium: v = √(B/ρ)",
+   "gist": "The speed of longitudinal waves in a fluid depends on the Bulk Modulus (B) and the volume density (ρ) of the medium.",
+   "core": "In fluids (liquids and gases), only longitudinal waves can propagate because fluids do not support shear stress. The elasticity is defined by the Bulk Modulus B, which measures the medium's resistance to compression. The inertia is defined by the volume density ρ. The speed v = √(B/ρ) represents how fast pressure variations travel through the medium. Since liquids are much harder to compress than gases (much higher B), sound travels significantly faster in liquids, even though they are denser. For gases, B is determined by the pressure and the type of process (isothermal vs adiabatic). This formula applies to sound waves in the atmosphere and sonar waves in the ocean.",
+   "formula": "v = \\sqrt{\\frac{B}{\\rho}}",
+   "example": "Water has a Bulk Modulus B = 2.1 × 10⁹ Pa and density ρ = 1000 kg/m³. v = √(2.1 × 10⁹ / 1000) = √2,100,000 ≈ 1449 m/s. Check: √(Pa / (kg/m³)) = m/s.",
+   "shortcut": "Liquids have B/ρ ratios much higher than gases, which is why sound speed in water is about 4-5 times that in air.",
+   "insight": "In a longitudinal wave, particles push their neighbors. A high B means a tiny squeeze creates a big push, sending the signal faster.",
+   "trap": "Using Young's Modulus (Y) for fluids. Fluids don't have a fixed shape, so Y is not defined; use Bulk Modulus (B) only.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/b9081f89cd631c08.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-024",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Longitudinal wave speed in a solid bar: v = √(Y/ρ)",
+   "gist": "In a long, thin solid rod, the speed of a longitudinal wave is determined by the Young's Modulus (Y) and the density (ρ).",
+   "core": "When a longitudinal wave (like a sound pulse) travels through a solid bar, the material undergoes longitudinal strain. For a thin rod where the sides are free to expand and contract, the relevant elastic constant is Young's Modulus Y. The speed is given by v = √(Y/ρ). Solids are generally very stiff (high Y), which leads to very high sound speeds compared to fluids. For example, sound travels at about 5000 m/s in steel. If the solid is extended in all directions (not a thin rod), the formula must be modified to include the Shear Modulus, as the lateral constraints change the effective stiffness. This result is valid for elastic deformations within the proportional limit.",
+   "formula": "v = \\sqrt{\\frac{Y}{\\rho}}",
+   "example": "An aluminum rod has Y = 7.0 × 10¹⁰ Pa and ρ = 2700 kg/m³. The speed of a longitudinal wave is v = √(7.0 × 10¹⁰ / 2700) = √25,925,926 ≈ 5092 m/s. Check: 5092 m/s is a typical speed for solids.",
+   "shortcut": "Sound speed order: v(solid) > v(liquid) > vgas. This is primarily due to the massive difference in elastic moduli.",
+   "insight": "This is why you can hear an approaching train by putting your ear to the rail long before you hear it through the air.",
+   "trap": "Using this formula for a transverse wave in a solid. Transverse waves in solids depend on the Shear Modulus (G), not Y.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/9f9f622ef4d91c89.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-025",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Bulk Modulus (B) defines resistance to volume change",
+   "gist": "Bulk Modulus B is the ratio of the change in pressure (stress) to the fractional change in volume (strain).",
+   "core": "When a medium is subjected to uniform pressure from all sides, its volume decreases. The Bulk Modulus B is defined as B = -ΔP / (ΔV/V). The negative sign ensures that B is a positive quantity, as an increase in pressure (positive ΔP) causes a decrease in volume (negative ΔV). It is a measure of how incompressible a substance is. For solids and liquids, B is very large and nearly constant. For gases, B depends strongly on the pressure and the thermodynamic conditions of the wave propagation (e.g., B = P for isothermal and B = γP for adiabatic processes). In the wave speed formula v = √(B/ρ), B represents the 'stiffness' of the medium against compression.",
+   "example": "A fluid's volume drops by 0.1% (ΔV/V = -0.001) when pressure increases by 2 MPa (2 × 10⁶ Pa). B = -(2 × 10⁶) / (-0.001) = 2 × 10⁹ Pa. Check: B has units of pressure (Pa).",
+   "shortcut": "B is the reciprocal of Compressibility (K). So v = √(1 / Kρ). High B means low compressibility.",
+   "insight": "Think of B as a 3D spring constant. A high B means the material is 'stiff' to squeezing, so it passes the 'squeeze' quickly to its neighbor.",
+   "trap": "Dropping the minus sign or the original volume V, e.g. writing B = ΔP/ΔV instead of B = -ΔP/(ΔV/V), giving wrong units or sign.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/36468237c078f3aa.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-026",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Wave speeds differ for different wave types",
+   "gist": "Transverse and longitudinal waves travel at different speeds in the same medium due to the different elastic properties they involve.",
+   "core": "The speed of a wave depends on the medium's response to the specific deformation. Transverse waves involve shape changes (shear), so their speed depends on the shear modulus. Longitudinal waves involve volume changes (compression), depending on the bulk modulus. In solids, which resist both shear and compression, both waves can exist but they travel at different velocities. Since the bulk modulus is typically much larger than the shear modulus, longitudinal waves (like P-waves in earthquakes) travel significantly faster than transverse waves (S-waves). Liquids and gases lack shear strength, so they generally support only longitudinal waves. The speed remains constant for a fixed medium regardless of amplitude.",
+   "example": "In a typical steel rod, longitudinal waves travel at about 5941 m/s and transverse waves at about 3220 m/s. The longitudinal pulse arrives about 1.84 times as fast. Check: the ratio is dimensionless, and both speeds are in m/s.",
+   "shortcut": "Longitudinal waves (compression) are almost always faster than transverse waves (shear) in the same solid material.",
+   "insight": "Think of a crowd: pushing forward (longitudinal) moves the signal much faster than everyone swaying side-to-side (transverse).",
+   "trap": "Assuming all waves in the same material move at the 'speed of sound' regardless of type.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/021b5d4d20f01456.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-027",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s03",
+   "title": "Source frequency determines the wavelength",
+   "gist": "For a given medium, the wave speed is fixed; therefore, the frequency of the source uniquely dictates the resulting wavelength in that medium.",
+   "core": "The wave speed v is a property of the medium's elastic and inertial characteristics. When a source oscillates at a frequency f, it creates a wave where the product of wavelength λ and frequency f must equal the speed v. If you double the frequency of the source, the wavelength is forced to halve to maintain the constant speed. This means λ is an effect of the source interacting with the medium, not an independent variable. In non-dispersive media, this relationship is perfectly linear. If the wave enters a new medium, its frequency stays the same as the source, but its speed and wavelength change together.",
+   "formula": "v = \\nu \\lambda",
+   "example": "No change needed.\nCheck: For a 10 Hz wave with a 2 m wavelength, v = 10 * 2 = 20 m/s, consistent with distance over time.",
+   "shortcut": "Frequency is the 'identity' of a wave; it stays constant when crossing boundaries. Wavelength changes if the speed changes.",
+   "insight": "Wave speed is like the speed limit of a highway; how many cars (waves) fit in a kilometer depends on how fast the gate releases them.",
+   "trap": "Thinking that changing the frequency of a string vibrator will change the speed of the wave on the string.",
+   "ncert": "NCERT Physics XI, 14.3 The speed of a travelling wave",
+   "figure": {
+    "key": "kit/9ed56110d6784e40.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-028",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s04",
+   "title": "Independence of Overlapping Waves",
+   "gist": "Waves retain their original shape, speed, and direction after passing through one another.",
+   "core": "A remarkable feature of wave motion is that overlapping waves do not permanently alter each other. While they are in the same region, they superimpose to form a resultant pattern, but they continue to move with their original velocities. Once they pass the region of overlap, each wave pulse emerges with its identity, shape, and energy completely intact. This behavior is a direct consequence of the linearity of the medium's response to small disturbances. This property is vital for communication, as it allows multiple signals (like different radio stations) to travel through the same space without garbling each other forever. This independence fails only in non-linear media at extremely high intensities.",
+   "example": "A pulse of height 5 cm moving right meets a pulse of height 3 cm moving left. During overlap, a peak of 8 cm forms. After passing, the 5 cm pulse continues right and the 3 cm pulse continues left, unchanged. Check: Shapes are preserved post-collision.",
+   "shortcut": "Treat waves like ghosts: they pass through each other without any physical 'collision' or loss of energy.",
+   "insight": "When two people talk in a room, their sound waves cross, but you still hear each voice clearly because the waves don't 'break' each other.",
+   "trap": "Thinking that waves bounce off each other or lose energy during the superposition process.",
+   "ncert": "NCERT Physics XI, 14.4 The principle of superposition of waves",
+   "figure": {
+    "key": "kit/7a3d77ac647987e6.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-029",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s04",
+   "title": "Wave Interference",
+   "gist": "Interference is the physical manifestation of superposition when waves of the same frequency overlap.",
+   "core": "Interference refers to the specific phenomenon where two or more waves of the same frequency and a constant phase relationship (coherent) overlap in a medium. This results in a new wave pattern where the intensity is redistributed in space. Depending on the relative phase, the waves can reinforce each other or cancel each other out. This is not a loss of energy but a redistribution; energy missing from one point appears at another. It is the defining characteristic of wave motion. While superposition is the mathematical rule, interference is the observable physical effect. It occurs in all types of waves, including sound, light, and water waves.",
+   "example": "Two speakers emit sound waves of 440 Hz. At a point where they are in phase, the sound is loud (Interference). If one is delayed by half a cycle, the sound becomes faint at that spot. Check: Frequency remains 440 Hz.",
+   "shortcut": "Interference is just 'superposition in action' for waves that share the same frequency.",
+   "insight": "The term 'interference' in physics doesn't mean 'obstruction' but rather the 'interaction' leading to a combined effect.",
+   "trap": "Confusing interference with reflection; interference requires at least two overlapping wave trains.",
+   "ncert": "NCERT Physics XI, 14.4 The principle of superposition of waves",
+   "figure": {
+    "key": "kit/fbaf1028c6d2f0f2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-030",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s04",
+   "title": "Resultant of Two Harmonic Waves",
+   "gist": "Two waves of same amplitude and frequency combine into a single harmonic wave with a phase-dependent amplitude.",
+   "core": "Consider two waves y₁ = a sin(kx - ωt) and y₂ = a sin(kx - ωt + φ). By the principle of superposition, the resultant y = y₁ + y₂. Using the trigonometric identity sin A + sin B = 2 sin[(A+B)/2] cos[(A-B)/2], we find the resultant wave equation. The term [2a cos(φ/2)] represents the new amplitude, which depends on the phase difference φ. The sine term shows that the resultant is still a harmonic wave with the same frequency and wavelength but shifted by a phase of φ/2. This result is valid for any two waves traveling in the same direction with the same ω and k. If amplitudes differ, the math becomes more complex involving vector addition.",
+   "formula": "y = [2a \\cos(\\phi/2)] \\sin(kx - \\omega t + \\phi/2)",
+   "example": "Two waves each have amplitude a = 5 mm and a phase difference φ = 60°. The resultant amplitude is A = 2(5) cos(60°/2) = 10 cos(30°) = 10 × (√3/2) ≈ 8.66 mm. Check: A is between 0 and 2a (10 mm).",
+   "shortcut": "The resultant wave always has a phase that is the average of the two individual phases.",
+   "insight": "The cosine term acts as a 'volume control' that scales the maximum possible amplitude (2a) based on how well the waves line up.",
+   "trap": "Forgetting the factor of 2 in the amplitude formula 2a cos(φ/2), giving a with cos(φ/2) instead of 2a cos(φ/2).",
+   "ncert": "NCERT Physics XI, 14.4 The principle of superposition of waves",
+   "figure": {
+    "key": "kit/92f12d26d7d2fd30.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-031",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s04",
+   "title": "Relating Phase Difference to Path Difference",
+   "gist": "Phase difference is 2π times the ratio of path difference to wavelength.",
+   "core": "A wave is a periodic pattern in both space and time. A path difference Δx between two waves is a physical distance. Since one full wavelength λ corresponds to a phase change of 2π radians (one full cycle), any fraction of a wavelength corresponds to the same fraction of 2π. Thus, the phase difference φ is given by (2π/λ) multiplied by the path difference Δx. This conversion is crucial because while we measure distances (path) in meters, the interference formulas require phase in radians. This relation assumes the waves start with the same initial phase at the source. If the sources themselves have an initial phase difference, it must be added to this spatial phase difference.",
+   "formula": "\\phi = \\frac{2\\pi}{\\lambda} \\Delta x",
+   "example": "No change needed.\nCheck: If Delta x equals lambda, the formula gives 2*pi radians, which represents one full cycle of phase difference.",
+   "shortcut": "Phase / 2π = Path / λ. Use this ratio to quickly swap between the two.",
+   "insight": "Path difference is the 'physical head-start' one wave has over the other; phase difference is how that head-start looks on a sine graph.",
+   "trap": "Using degrees in the formula while the constant is 2π (radians). Stick to one unit system.",
+   "ncert": "NCERT Physics XI, 14.4 The principle of superposition of waves",
+   "figure": {
+    "key": "kit/e439cbd1ed518fb2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-032",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s04",
+   "title": "Constructive interference: path difference Δx = nλ",
+   "gist": "Maximum amplitude occurs when waves meet in phase, with path difference equal to an integer multiple of wavelength.",
+   "core": "When two harmonic waves of the same frequency travel in the same direction, their displacements sum up at every point. Constructive interference happens where the waves are perfectly in sync, meaning the peak of one wave aligns with the peak of the other. For this to occur, the phase difference between them must be an even multiple of π (0, 2π, 4π...), which translates to a path difference of zero or a whole number of wavelengths. The resulting amplitude is the sum of the individual amplitudes, creating a point of maximum intensity. This holds strictly for coherent sources where the phase relationship is stable over time.",
+   "formula": "\\Delta x = n\\lambda, \\text{ where } n = 0, 1, 2...",
+   "example": "Two coherent speakers emit sound with λ = 0.5 m. A listener is 3.0 m from one speaker and 4.0 m from the other. The path difference is 4.0 - 3.0 = 1.0 m. Since 1.0 m = 2 × 0.5 m, it matches nλ with n=2. The listener hears a loud sound. Check: 1.0/0.5 = 2 (integer).",
+   "shortcut": "In-phase meeting (0, 2π, 4π...) always results in maximum reinforcement and the largest possible displacement.",
+   "insight": "Think of two people jumping on a trampoline: if they hit the mat at the exact same time, they bounce much higher than they could alone.",
+   "trap": "No change needed.",
+   "ncert": "NCERT Physics XI, 14.4 The principle of superposition of waves",
+   "figure": {
+    "key": "kit/51235ef287a092d2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-033",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s04",
+   "title": "Stability of frequency and wavelength in superposition",
+   "gist": "Superimposing two waves of identical frequency and wavelength results in a wave that retains that same frequency and wavelength.",
+   "core": "When two waves with the same frequency (ω) and wavelength (λ) interfere, the resulting disturbance is quite special. Mathematically, the 'sine' part of the resultant wave equation retains the same (kx - ωt) argument as the originals, perhaps shifted by a constant phase. This means the particles of the medium continue to oscillate with the original frequency, and the spatial pattern repeats over the same original distance. Only the amplitude is modified by the interference. This stability is why, in a room with two speakers playing the same pure note, you hear the same pitch everywhere, even if the volume (amplitude) changes as you move. It applies to all linear media.",
+   "formula": "y_{net} = [2a \\cos(\\phi/2)] \\sin(kx - \\omega t + \\phi/2)",
+   "example": "Wave 1: y = 2 sin(4x - 10t). Wave 2: y = 2 sin(4x - 10t + 0.5). Sum: y = [4 cos(0.25)] sin(4x - 10t + 0.25), amplitude ≈ 3.88. Still k = 4 and ω = 10, so ν = 10/2π Hz is unchanged.\nCheck: 4 * cos(0.25 rad) is 4 * 0.9689 = 3.8756, which rounds to the stated amplitude of 3.88.",
+   "shortcut": "Interference changes 'how much' (amplitude) the medium moves, but not 'how fast' (frequency) or 'how far apart' (wavelength) the peaks are.",
+   "insight": "Mixing blue light with more blue light of the same shade never creates green; the 'color' (frequency) stays the same.",
+   "trap": "Thinking that the wavelength or frequency doubles when two waves are added together.",
+   "ncert": "NCERT Physics XI, 14.4 The principle of superposition of waves",
+   "figure": {
+    "key": "kit/be784661c2e91817.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-034",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Rigid boundary reflection: π radian phase shift",
+   "gist": "When a wave reflects from a fixed, rigid end, the reflected pulse is inverted, corresponding to a phase change of π radians.",
+   "core": "When a wave pulse travelling along a string reaches a fixed end, it exerts a force on the support. According to Newton's third law, the support exerts an equal and opposite reaction force on the string. This reaction pulse travels back in the opposite direction. Because the boundary is rigid, the end must remain at rest (displacement y = 0). To satisfy this, the reflected wave must be the negative of the incident wave at the boundary, resulting in a 180° or π radian phase reversal. This inversion ensures that the sum of incident and reflected displacements is zero at the fixed point. The pulse maintains its shape but flips upside down.",
+   "formula": "y_r(x, t) = -a \\sin(kx + \\omega t)",
+   "example": "An incident pulse yᵢ = 0.05 sin(kx + ωt) hits a rigid wall at x = 0. The reflected pulse is yᵣ = -0.05 sin(-kx + ωt). At x = 0, yᵢ = 0.05 sin(ωt) and yᵣ = -0.05 sin(ωt), so the net displacement is 0 m at the wall. Check: total displacement at x = 0 is 0 m.",
+   "shortcut": "Rigid wall = Phase flip. Think of it as the wall 'pushing back' to cancel the motion.",
+   "insight": "The wall acts as a 'negative' mirror image source that sends a pulse back to keep the fixed point stationary.",
+   "trap": "Forgetting to change both the sign of the amplitude and the direction of propagation (sign of ωt) in the wave equation.",
+   "ncert": "NCERT Physics XI, 14.5 Reflection of waves",
+   "figure": {
+    "key": "kit/6ec28edade8105f2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-035",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Rigid boundary condition: Net displacement is zero",
+   "gist": "At a fixed boundary, the principle of superposition requires the net displacement of the medium to be exactly zero at all times.",
+   "core": "A rigid boundary is defined as a point where the medium is constrained and cannot move. When a wave y1 reaches this point, a reflected wave y2 is generated. According to the principle of superposition, the resultant displacement y is the algebraic sum y1 + y2. For the boundary to remain fixed, y1 + y2 must equal zero at that specific coordinate for every time t. This constraint forces the reflected wave to have the same magnitude but opposite sign as the incident wave at that location. This is a boundary condition that dictates the phase of the reflected wave. It applies strictly to ideal rigid supports like a string tied to a heavy wall.",
+   "formula": "y_{net} = y_i + y_r = 0",
+   "example": "If an incident wave provides a displacement of +3 cm at the fixed end at t = 2 s, the reflected wave must provide exactly -3 cm at the same spot and time. Net y = 3 + (-3) = 0 cm. Check: 0 cm displacement at boundary.",
+   "shortcut": "Fixed end = Node. The displacement is always clamped to zero.",
+   "insight": "Imagine two people holding a rope; if one holds it perfectly still, they are essentially providing the 'cancelling' force.",
+   "trap": "Thinking that only the incident wave exists at the boundary; the reflected wave is present and cancelling it simultaneously.",
+   "ncert": "NCERT Physics XI, 14.5 Reflection of waves",
+   "figure": {
+    "key": "kit/38ccd0ccebfe84e4.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-036",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Free boundary condition: Double displacement",
+   "gist": "At a free boundary, the incident and reflected waves interfere constructively, making the net displacement twice the incident amplitude.",
+   "core": "At a free end, the boundary condition is not on displacement, but on the slope of the wave (dy/dx = 0), as there can be no transverse force. For this condition to hold, the reflected wave must be in phase with the incident wave at the boundary. By the principle of superposition, the total displacement y = y(incident) + y(reflected). Since both waves have the same amplitude 'a' and the same sign at the boundary, the resultant displacement becomes a + a = 2a. This point becomes an antinode in a standing wave pattern. This holds for ideal frictionless sliders and open-ended pipes where the pressure remains constant but longitudinal displacement is maximum.",
+   "formula": "y_{max} = 2a",
+   "example": "A wave of amplitude 0.10 m travels to the free end of a string. Upon reaching the end, the incident pulse (0.10 m) and reflected pulse (0.10 m) add up. The maximum displacement of the free end is 0.10 + 0.10 = 0.20 m. Check: 0.20 m is 2 * 0.10 m.",
+   "shortcut": "Free end = Antinode. The displacement there is twice the amplitude of the traveling wave.",
+   "insight": "The free end has no 'extra' mass to pull against, so the incoming energy moves the end twice as far.",
+   "trap": "Mistaking the maximum displacement for the wave's constant amplitude; it is a localized superposition effect.",
+   "ncert": "NCERT Physics XI, 14.5 Reflection of waves",
+   "figure": {
+    "key": "kit/eb6665e344774b4a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-037",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Reflected pulse shape: Inversion vs Upright",
+   "gist": "Pulse orientation after reflection depends on the boundary type: inverted for fixed ends and upright for free ends.",
+   "core": "The shape of a reflected pulse is determined by the displacement requirements at the interface. For a rigid boundary, the pulse is inverted (flipped across the horizontal axis). This is because the reflected wave must have a sign opposite to the incident wave to maintain zero displacement at the wall. For an open or free boundary, the pulse is reflected upright (same orientation). This happens because the reflected wave has the same sign as the incident wave to ensure the slope is zero at the end. In both cases, the pulse travels in the opposite direction (-v) and retains its general envelope shape. This distinction is vital for determining the nodes and antinodes in standing waves.",
+   "formula": "y_{fixed} = -f(x+vt), \\, y_{free} = f(x+vt)",
+   "example": "A triangular pulse with a peak of +5 cm hits a rigid wall; it reflects as a triangular pulse with a peak of -5 cm. If it hit a free ring instead, it would reflect as a triangular pulse with a peak of +5 cm. Check: Sign change for fixed, no sign change for free.",
+   "shortcut": "Fixed = Invert (Upside down). Free = Upright (Right side up).",
+   "insight": "Think of a mirror: a fixed end is like a mirror that flips the image vertically, while a free end is like a normal mirror.",
+   "trap": "Changing the horizontal shape of the pulse (left-to-right) instead of its vertical orientation (up-to-down).",
+   "ncert": "NCERT Physics XI, 14.5 Reflection of waves",
+   "figure": {
+    "key": "kit/97f7ae5a20f02b83.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-038",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s05",
+   "title": "Interface reflection and transmission",
+   "gist": "When a wave hits a boundary between two different media, part of the energy reflects back and part transmits into the new medium.",
+   "core": "At an interface between two strings of different linear mass densities, a single incident wave splits. The reflected wave's phase depends on the 'heaviness' of the second medium. If the second medium is denser (slower wave speed), the reflection is similar to a rigid boundary (π phase shift). If the second medium is rarer (faster wave speed), the reflection is like a free boundary (zero phase shift). The transmitted wave always travels in the same direction as the incident wave and never undergoes a phase change, regardless of the media densities. Energy is conserved; the sum of reflected and transmitted energy equals the incident energy. This applies to sound, light, and mechanical waves.",
+   "formula": "E_{incident} = E_{reflected} + E_{transmitted}",
+   "example": "A wave travels from a thin string to a thick rope. Part of the wave reflects with a 180° flip. If 40% of the energy reflects, then 60% must be transmitted into the thick rope. The transmitted part is always upright. Check: 40% + 60% = 100% energy.",
+   "shortcut": "Transmitted wave is ALWAYS upright (0 phase shift). Reflection flips only if going into a 'denser' medium.",
+   "insight": "It is like light hitting glass: you see a faint reflection of yourself, but most of the light goes through so you can see inside.",
+   "trap": "Assuming a free end inverts the pulse (or a rigid end leaves it upright) because the sign rule is memorised backwards.",
+   "ncert": "NCERT Physics XI, 14.5 Reflection of waves",
+   "figure": {
+    "key": "kit/ee8a798f7162087f.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-039",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "The Phenomenon of Beats",
+   "gist": "A periodic fluctuation in sound intensity resulting from the superposition of two waves with nearly identical frequencies.",
+   "core": "Beats occur when two harmonic sound waves of frequencies v₁ and v₂ (where v₁ ≈ v₂) interfere at a point. According to the principle of superposition, the resultant displacement oscillates at the average frequency, but its amplitude is modulated. This modulation creates audible 'waxing' (high intensity) and 'waning' (low intensity) of sound. Musicians use this to tune instruments by adjusting them until the beats vanish. The intensity is maximum when the modulated amplitude is maximum, which happens at a frequency equal to the difference between the two sources. This effect is a temporal interference pattern. It requires the source frequencies to be very close for the variation to be distinguishable.",
+   "formula": "s = [2 a \\cos \\omega_b t] \\cos \\omega_a t",
+   "example": "Two tuning forks of 512 Hz and 514 Hz are sounded together. The average frequency heard is (512+514)/2 = 513 Hz. The intensity rises and falls 514 - 512 = 2 times per second, giving 2 beats per second. Check: beat frequency = |v1 - v2| = 2 Hz.",
+   "shortcut": "Beats are to time what interference fringes are to space: the intensity varies as you wait, rather than as you move.",
+   "insight": "Think of two overlapping combs with slightly different tooth spacings. Occasionally the teeth align (loud), and occasionally a tooth hits a gap (quiet).",
+   "trap": "Confusing beat frequency with the average frequency; the beat is the 'rhythm' of the loudness, not the pitch heard.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/19a3bd3d9556127b.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-040",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Condition for Audibility of Beats",
+   "gist": "Beats are only distinct if the frequency difference between the two sound sources is small, typically within 10 Hz.",
+   "core": "For the human ear to perceive the waxing and waning of sound as distinct beats, the frequency difference |v₁ - v₂| must not be too large. If the difference exceeds roughly 10 Hz, the fluctuations occur too rapidly for the ear to resolve them as separate intensity changes; instead, a complex or jarring sound is heard. This limit is due to the 'persistence of hearing.' In such cases, the brain cannot distinguish the individual maxima of intensity. Therefore, in most textbook problems and musical tuning, we deal with frequencies that differ by only a few hertz. This condition ensures that the time period between successive loud sounds is at least 0.1 seconds.",
+   "formula": "|\\nu_1 - \\nu_2| \\le 10 \\text{ Hz}",
+   "example": "A source of 440 Hz is played with a 455 Hz source. The difference is 15 Hz. A physical beat exists, but the ear cannot resolve 15 distinct pulses per second. Check: the beat period 1/15 s ≈ 0.067 s is shorter than the ~0.1 s persistence limit.",
+   "shortcut": "If a question asks for the number of beats and the difference is > 10, the physical beat frequency is still the difference, but it's not 'audible'.",
+   "insight": "Just like a movie looks like continuous motion because frames change faster than 1/10th of a second, sound fluctuations faster than 10 Hz blur together.",
+   "trap": "Assuming beats only exist if the difference is < 10 Hz; they exist physically, they just aren't perceived as distinct pulses.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/2ae315b4b8b50181.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-041",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "The Beat Frequency Formula: νbeat = |ν₁ - ν₂|",
+   "gist": "The frequency of intensity maximums is exactly the absolute difference between the frequencies of the two interfering waves.",
+   "core": "Mathematically, the superposition of two waves s₁ = a cos(ω₁t) and s₂ = a cos(ω₂t) yields a resultant s = [2a cos(ωb t)] cos(ωa t), where ωb = (ω₁ - ω₂)/2. The amplitude of the resultant wave is |2a cos(ωb t)|. Since the intensity depends on the square of the amplitude, it becomes maximum whenever cos(ωb t) is +1 or -1. This occurs twice in one cycle of the cosine function. Thus, the frequency of intensity peaks is 2 × (ν₁ - ν₂)/2, which simplifies to |ν₁ - ν₂|. This formula is valid regardless of which frequency is higher.",
+   "formula": "\\nu_{beat} = |\\nu_1 - \\nu_2|",
+   "example": "A string A has frequency 427 Hz. String B, when sounded with A, produces 5 beats per second. Thus, B is either 427 + 5 = 432 Hz or 427 - 5 = 422 Hz. If tightening B reduces beats, B was originally 422 Hz. Check: 427 - 422 = 5 Hz.",
+   "shortcut": "Beat frequency is ALWAYS the subtraction. If you load a fork with wax, its frequency drops. If you file it, its frequency rises.",
+   "insight": "The 'envelope' of the wave moves slower than the wave itself; the number of times this envelope hits a peak per second is the beat frequency.",
+   "trap": "Using the average frequency (ν₁+ν₂)/2 as the beat frequency. The average is the pitch you hear, the difference is the beat.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/23ce95ca6ce51797.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-042",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Number of Beats and Frequency Difference",
+   "gist": "The number of intensity maxima (beats) heard per second is equal to the magnitude of the difference in source frequencies.",
+   "core": "When we say '5 beats are heard per second', it means the sound intensity reaches its peak 5 times every second. From the displacement relation, this occurs because the phase difference between the two waves changes from 0 (constructive) to π (destructive) and back to 2π (constructive) over time. Each 2π change in relative phase corresponds to one beat. The rate at which this phase changes is exactly the difference in angular frequencies. This principle is used in physics labs to determine unknown frequencies by comparing them with a standard tuning fork and counting the beats with a stopwatch. This applies to any two overlapping periodic signals.",
+   "formula": "n = f_1 - f_2",
+   "example": "A tuning fork of 256 Hz is sounded with a vibrating piano string. 3 beats are heard in 1 second. The string frequency is 256 ± 3, i.e., 253 Hz or 259 Hz. If filing the fork (increasing its f) increases beats, the string was 253 Hz. Check: |257 - 253| = 4 (increased).",
+   "shortcut": "Number of beats = |f₁ - f₂|. To solve 'waxing/filing' problems, check if the gap between frequencies grows or shrinks.",
+   "insight": "If Runner A does 11 laps/min and Runner B does 9 laps/min, A overtakes B exactly 11 - 9 = 2 times per minute. Those 'overtakes' are the beats.",
+   "trap": "Forgetting that a beat frequency gives two possible values for the unknown (f ± beat) unless more info is given.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/99f3c094802aedde.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-043",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "The Beat Period: Time Between Intensity Peaks",
+   "gist": "The time interval between two successive waxing (loud) sounds is the reciprocal of the frequency difference.",
+   "core": "Beats occur when two sound waves of slightly different frequencies v₁ and v₂ interfere. At a fixed point, the waves periodically move in and out of phase. When they are in phase, constructive interference leads to maximum intensity, known as waxing. The beat frequency is the number of such intensity peaks heard per second, which equals |v₁ - v₂|. Consequently, the time interval between two consecutive maxima, called the beat period, is 1/|v₁ - v₂|. This interval is the smallest time over which the phase difference between the two sources changes by 2π. It is used experimentally to find unknown frequencies. The phenomenon is only audible if the frequency difference is small, typically less than 10 Hz.",
+   "formula": "T_{beat} = \\frac{1}{\\nu_1 - \\nu_2}",
+   "example": "Two tuning forks of frequencies 512 Hz and 516 Hz are sounded together. The beat frequency is |516 - 512| = 4 Hz. The time interval between two successive maximum intensities is T = 1/4 = 0.25 s. Check: 0.25 s is the period in seconds.",
+   "shortcut": "Beat frequency is simply the difference |v₁ - v₂|. The beat period is just its inverse.",
+   "insight": "Think of two runners on a track with slightly different speeds. The beat period is the time it takes for the faster runner to lap the slower one.",
+   "trap": "Confusing beat frequency with the average frequency. The ear hears the average pitch, but the volume pulses at the difference frequency.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/f9c7b99aa4dffbb9.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-044",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Resultant Displacement of Beating Waves",
+   "gist": "The superposition of two waves with close frequencies results in a single wave with a slowly varying amplitude.",
+   "core": "Consider two longitudinal waves of equal amplitude 'a' and frequencies v₁ and v₂. Using the principle of superposition at x = 0, the total displacement is s = s₁ + s₂ = a cos(ω₁t) + a cos(ω₂t). Applying the trigonometric identity cos A + cos B = 2 cos[(A-B)/2] cos[(A+B)/2], we get s = [2a cos(π(v₁-v₂)t)] sin(π(v₁+v₂)t). Here, the sine term represents a wave oscillating at the average frequency, while the bracketed cosine term modulates the amplitude. This mathematical form shows that the displacement is not a simple harmonic motion but a complex oscillation where the envelope changes over time. This describes the 'waxing and waning' effect heard in beats. It assumes the two waves have the same amplitude initially.",
+   "formula": "y = [2a \\cos(\\pi(\\nu_1-\\nu_2)t)] \\sin(\\pi(\\nu_1+\\nu_2)t)",
+   "example": "If ν1 = 100 Hz and ν2 = 104 Hz with amplitude a = 2 mm, the resultant is y = [4 cos(4πt)] sin(204πt). The bracketed term is the slow envelope. Check: The modulation frequency is (104-100)/2 = 2 Hz, and intensity peaks twice per cycle, giving 4 Hz beats.",
+   "shortcut": "The term with the difference frequency (v₁-v₂) always governs the slow volume change, while the sum frequency governs the pitch.",
+   "insight": "The slow cosine term acts as a 'volume knob' that turns up and down automatically as the two waves drift in and out of step.",
+   "trap": "Using v₁ - v₂ in the formula without the π or 2π factor. The angular frequency ω is 2πv.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/3167523d987e98df.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-045",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Waxing: Maximum Sound Intensity in Beats",
+   "gist": "Waxing occurs at the instant of constructive interference when two waves are in phase, producing maximum amplitude.",
+   "core": "When two sound waves of slightly different frequencies ν₁ and ν₂ superpose at a point, their phase relationship changes continuously over time. Waxing is the specific moment when the crest of one wave coincides with the crest of the other. At this instant, the phase difference is zero or an even multiple of π, leading to maximum constructive interference. Per the principle of superposition, the resultant amplitude is the sum of individual amplitudes, Aₘₐₓ = a₁ + a₂. Since intensity is proportional to the square of amplitude, the sound reaches its peak loudness. This cyclical peak defines the 'loud' part of the beat cycle. Waxing occurs with a frequency equal to |ν₁ - ν₂|.",
+   "formula": "I_{max} \\propto (a_1 + a_2)^2",
+   "example": "Two tuning forks of 256 Hz and 258 Hz are sounded together. The waxing occurs when the waves align perfectly. The intensity peaks at a beat frequency of 258 - 256 = 2 Hz. Check: Beat frequency has units of s⁻¹ (Hz).",
+   "shortcut": "Waxing = Maximum Loudness = Constructive Interference.",
+   "insight": "Think of it like two blinkers on cars: they occasionally flash at the exact same time; that synchronized flash is the 'waxing' of the light.",
+   "trap": "Confusing waxing with the beat frequency itself; waxing is a momentary state of maximum intensity, not the rate.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/3b36ec0d70189034.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-046",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Waning: Minimum Sound Intensity in Beats",
+   "gist": "Waning is the instant of maximum destructive interference when waves are out of phase, resulting in minimum sound.",
+   "core": "Waning happens when two superposing waves of nearly equal frequencies reach a phase difference of π (or an odd multiple of π). At this point, the compression of one longitudinal wave meets the rarefaction of the other. If the amplitudes are equal, the resultant displacement becomes zero, leading to total silence. If amplitudes differ, the intensity drops to a minimum value proportional to (a₁ - a₂)² but does not vanish. This periodic dip in loudness is the counterpart to waxing. The time interval between a waxing and the consecutive waning is 1/(2|ν₁ - ν₂|). It represents the 'quiet' phase of the beat phenomenon.",
+   "formula": "I_{min} \\propto (a_1 - a_2)^2",
+   "example": "Two sound sources have amplitudes of 5 units and 3 units. At the moment of waning, the resultant amplitude is 5 - 3 = 2 units. The minimum intensity is proportional to 2² = 4. Check: Resultant amplitude is always |a₁ - a₂|.",
+   "shortcut": "Waning = Minimum Loudness = Destructive Interference.",
+   "insight": "Waning is the 'null' point in the interference pattern over time, where the two waves actively cancel each other out.",
+   "trap": "Assuming waning always means zero intensity; it only reaches zero if the two individual sources have identical amplitudes.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/26af8984b4b3be11.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "wave",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-047",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Tuning Instruments via Beat Elimination",
+   "gist": "Musicians adjust instrument frequencies until the beat frequency drops to zero, signifying perfect synchronization.",
+   "core": "Beats serve as a high-precision tool for tuning musical instruments like the sitar or violin. A tuner sounds a reference standard (like a tuning fork) alongside the instrument string. If the frequencies differ, audible beats are heard. The musician adjusts the string tension to bring its frequency closer to the reference. As the frequencies converge, the beat frequency (ν(beat) = |νref - ν(inst)|) decreases. When the beats vanish entirely (ν(beat) = 0), the two sources are in perfect unison. This method is sensitive because even a 1 Hz difference is easily detectable by ear, whereas the absolute pitch might be harder to judge. The process requires a stable reference frequency.",
+   "formula": "\\nu_{beat} = 0 \\implies \\nu_{instrument} = \\nu_{ref}",
+   "example": "A guitarist hears 4 beats per second against a 440 Hz fork. After tightening the string, the beats slow to 2 per second. Perfect tune is reached when no waxing/waning is heard. Check: 0 beats means 440 Hz = 440 Hz.",
+   "shortcut": "To tune: Adjust until the 'throb' of the sound disappears.",
+   "insight": "Beats act like a magnifying glass for frequency differences, turning a tiny pitch error into a slow, audible pulse.",
+   "trap": "Stopping when beats are 'fast'; fast beats mean a large frequency error. You want the beats to slow down to zero.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/a9cc09e775d449bc.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-048",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Filing a Tuning Fork: Mass and Frequency",
+   "gist": "Filing the prongs of a tuning fork removes mass, which increases its natural frequency of vibration.",
+   "core": "The natural frequency of a tuning fork depends on its stiffness and its mass. Specifically, frequency is inversely proportional to the square root of the mass (inertia) of the prongs. When a fork is filed, a small amount of metal is removed. This reduction in mass allows the prongs to vibrate more rapidly for the same elastic restoring force. Consequently, the frequency of the fork increases (ν' > ν). Filing is a permanent adjustment used to 'sharpen' the pitch. In beat problems, if filing a fork decreases the beat frequency with a higher-frequency source, the fork was originally the lower-frequency one. It is a standard JEE tactic to determine unknown frequencies.",
+   "formula": "\\nu \\propto \\frac{1}{\\sqrt{m}} \\implies m \\downarrow, \\nu \\uparrow",
+   "example": "A tuning fork of 512 Hz is filed. Its frequency might increase to 514 Hz. If it originally produced 3 beats/s with a 515 Hz source, it will now produce 515 - 514 = 1 beat/s. Check: Filing always increases frequency.",
+   "shortcut": "Filing = Mass decreases = Frequency increases (Filing-Fast).",
+   "insight": "Imagine a lighter swing; it's easier to move back and forth quickly than a heavy one. Removing mass reduces the 'lag'.",
+   "trap": "Confusing filing with loading: filing removes mass and raises frequency, while wax adds mass and lowers it.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/1fb4d3a88a6e5905.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-049",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Case: Filing the Lower Frequency Fork",
+   "gist": "If the lower frequency fork (ν₂) is filed, the gap between ν₁ and ν₂ shrinks, causing the beat frequency to decrease.",
+   "core": "Consider two forks A and B with frequencies νA and νB, where νA > νB. The initial beat frequency is x = νA - νB. If the lower frequency fork B is filed, its frequency νB increases. As νB rises and approaches νA, the difference (νA - νB) becomes smaller. Consequently, the observed beat frequency decreases. This continues until νB equals νA, at which point beats vanish. If filing continues further, νB will exceed νA, and the beat frequency will start increasing again. In most exam problems, we assume the small change doesn't cross the crossover point unless specified. This is a common logical test for identifying unknown frequencies.",
+   "formula": "\\nu_{beat} = \\nu_{high} - \\nu_{low}",
+   "example": "Fork A (400 Hz) and B (395 Hz) give 5 beats/s. Filing B to 397 Hz gives 400-397 = 3 beats/s, a decrease, confirming B was the lower fork.\nCheck: A frequency increase in the lower fork B reduces the difference (400 - 397 = 3), confirming the beat frequency decreases.",
+   "shortcut": "Filing the 'underdog' (lower ν) reduces the 'gap' (beats).",
+   "insight": "If the slower runner speeds up, the distance between him and the leader decreases. Filing is the 'speed up'.",
+   "trap": "Not considering the 'crossover'; if B is filed too much, it becomes the higher frequency and beats increase.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/816bd62396ee348a.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-050",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Case: Filing the Higher Frequency Fork",
+   "gist": "Filing the higher frequency fork (ν₁) increases its frequency, widening the gap with ν₂ and increasing the beat frequency.",
+   "core": "Let νA be the frequency of fork A and νB be the frequency of fork B, with νA > νB. The beat frequency is x = νA - νB. When the higher frequency fork (A) is filed, its frequency νA increases further. Since νA was already greater than νB, increasing νA only pushes the two frequencies further apart. Mathematically, the difference (νAnew - νB) is greater than the original difference (νA - νB). Therefore, the beat frequency increases. This result is unambiguous because there is no 'crossover' point when you increase the already higher value; the gap simply grows indefinitely. This serves as a definitive test to confirm that a fork is indeed the higher-frequency one.",
+   "formula": "\\Delta\\nu' = (\\nu_1 + \\delta) - \\nu_2 > \\Delta\\nu",
+   "example": "Fork A (400 Hz) and B (395 Hz) give 5 beats/s. Filing A increases it to 402 Hz. New beats = 402 - 395 = 7 beats/s (increased). Check: 7 > 5, gap widened.",
+   "shortcut": "Filing the 'leader' (higher ν) always increases the 'gap' (beats).",
+   "insight": "If the lead runner in a race runs even faster, the distance between him and the person behind him can only increase.",
+   "trap": "Assuming filing any fork can lower beats; filing only reduces beats when it moves that fork's frequency toward the other fork.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/afa79468dc0a0b2c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-051",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Loading the higher frequency fork decreases the beat count",
+   "gist": "Applying wax to the faster-vibrating fork lowers its frequency, narrowing the gap with the slower fork and reducing beats.",
+   "core": "The beat frequency is the absolute difference between two close sound frequencies. If frequency f₁ is greater than f₂, the beat rate is f₁ - f₂. Loading a tuning fork with wax increases its inertia, which causes its vibrational frequency to decrease. When the higher frequency fork (f₁) is loaded, f₁ decreases, moving closer to f₂. Consequently, the difference (f₁ - f₂) becomes smaller, and the observer hears fewer beats per second. This reduction continues until the frequencies match (zero beats), after which further loading would make f₁ less than f₂ and the beat frequency would start increasing again.",
+   "example": "Two forks A (440 Hz) and B produce 4 beats/s. Loading A reduces beats to 1 Hz. Since loading lowers frequency and the gap narrowed, A was the higher one. Original fB = 440 - 4 = 436 Hz. New fA is 437 Hz. Check: |437 - 436| = 1 Hz.",
+   "shortcut": "If loading the higher fork (f(high)), the beat frequency (fb) decreases initially. If loading the lower fork (flow), fb always increases.",
+   "insight": "Think of two runners; if the faster runner slows down, the distance between them per lap shrinks. Wax acts as 'extra weight' slowing the vibration.",
+   "trap": "Assuming loading always decreases beats. It only decreases beats if the fork being loaded was originally the faster one.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/ba47d3a07ee4684c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "compare",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-052",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Loading the lower frequency fork increases the beat count",
+   "gist": "Adding mass to the slower fork makes it even slower, widening the frequency gap and increasing the observed beat rate.",
+   "core": "Beats occur due to the periodic interference of two waves with slightly different frequencies. If we have two forks such that f₁ < f₂, the beat frequency is f₂ - f₁. Loading the lower frequency fork (f₁) with wax increases its mass, which reduces its frequency further. As f₁ drops, it moves further away from the fixed frequency f₂ on the frequency scale. This increased separation |f₂ - f₁| results in a higher number of beats heard per second. This effect is mathematically linear until the change in mass significantly alters the damping of the fork.",
+   "formula": "\\nu_{beat} = \\nu_{high} - \\nu_{low}",
+   "example": "Fork A (512 Hz) and B produce 5 beats/s. If loading B increases beats to 8 Hz, B must be the lower frequency. Original fB = 512 - 5 = 507 Hz. After loading, fB becomes 512 - 8 = 504 Hz. Check: 507 Hz is less than 512 Hz, consistent with 'lower'.",
+   "shortcut": "Loading the 'low' frequency always increases the beat rate because it drags the frequency further away from the 'high' value.",
+   "insight": "If the trailing runner in a race slows down, the gap between the two runners increases every second.",
+   "trap": "Mistaking 'filing' for 'loading'. Filing a fork increases its frequency, while loading decreases it.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/3b1db09f9c8caf25.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-053",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Intensity in beats: proportional to amplitude squared",
+   "gist": "The loudness we perceive waxes and wanes because the resultant intensity follows the square of the time-varying amplitude envelope.",
+   "core": "When two waves of equal amplitude 'a' and frequencies f₁ and f₂ superpose, the resulting displacement has an amplitude term 2a cos[π(f₁-f₂)t]. Since the intensity of a sound wave is proportional to the square of its amplitude, the intensity of the beats varies as 4a² cos²[π(f₁-f₂)t]. This means the intensity fluctuates between zero and a maximum of 4a². The frequency of the amplitude envelope is (f₁-f₂)/2, but because intensity depends on the square, both the positive and negative peaks of the amplitude result in intensity maxima. Thus, the intensity waxes once for every full cycle of the difference frequency.",
+   "example": "Two sound waves of amplitude 0.01 m and frequencies 200 Hz and 202 Hz interfere. Resultant max amplitude = 2(0.01) = 0.02 m. Max Intensity is proportional to (0.02)² = 0.0004. Beats are heard at 202 - 200 = 2 Hz. Check: 2 beats/s means 2 intensity peaks per second.",
+   "shortcut": "Max intensity of beats is 4 times the intensity of an individual wave if amplitudes are equal (Iₘₐₓ = 4I₀).",
+   "insight": "Intensity cannot be negative. Squaring the cosine wave 'flips' the negative loops up, doubling the frequency of the peaks compared to the raw amplitude wave.",
+   "trap": "Confusing beat frequency with the average frequency. The sound heard has the average frequency, but the loudness changes at the difference frequency.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/6ff4bf5457ecc97c.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-054",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Beats as temporal interference at a single point",
+   "gist": "Beats are the time-domain version of interference, where intensity varies at one spot over time, rather than varying across space.",
+   "core": "Standard interference (like Young's experiment) involves waves of the same frequency creating a spatial pattern of loud and soft regions. In contrast, beats represent 'temporal interference'. Here, two waves of different frequencies are observed at a fixed spatial location. Because their relative phase changes continuously over time, they alternate between constructive interference (in-phase) and destructive interference (out-of-phase). The observer stays still and hears the intensity 'wax and wane'. This requires the frequencies to be close; if the difference exceeds about 10-20 Hz, the human ear cannot distinguish the individual beats due to persistence of hearing.",
+   "formula": "\\Delta \\phi(t) = 2\\pi(\\nu_1 - \\nu_2)t",
+   "example": "An observer at x=0 listens to 400 Hz and 405 Hz. At t=0, they are in phase (loud). After 0.1 s, the phase difference is 2π(5)(0.1) = π rad. They are now out of phase (silent). At t=0.2 s, phase diff is 2π rad (loud again). Check: One beat in 0.2 s means 5 beats/s.",
+   "shortcut": "Spatial interference = same frequency, different path. Temporal interference (beats) = different frequency, same path.",
+   "insight": "It is like two clocks ticking at slightly different rates; they will eventually tick together, then drift apart, then sync again.",
+   "trap": "Thinking beats require waves to travel in opposite directions. They travel in the same direction to a single listener.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/5f6194ca6f60a974.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "graph",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-055",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "The beat cycle: one complete waxing and waning",
+   "gist": "A single beat is the interval between two consecutive intensity maxima, representing exactly one full cycle of the difference frequency.",
+   "core": "A beat cycle is defined by the time interval between two successive moments of maximum constructive interference. Mathematically, if we sum two cosines, the modulated amplitude is 2a cos[π(f₁-f₂)t]. Maxima occur when the cosine term is ±1. The time interval between these peaks is T = 1/(f₁-f₂). Within this single period, the sound grows from silence to a peak and fades back to silence. The 'beat frequency' is the number of such cycles occurring in one second. For humans to perceive these as distinct 'beats', the frequencies must be within the limit of persistence of hearing, typically less than 10 Hz.",
+   "formula": "T_{beat} = \\frac{1}{\\nu_1 - \\nu_2}",
+   "example": "__NO(CHANGE)__\nCheck: For frequencies of 100 Hz and 102 Hz, the beat period is 1/(102-100) = 0.5 seconds.",
+   "shortcut": "__NO(CHANGE)__",
+   "insight": "Waxing is the build-up of sound; waning is the dying down. Together they form one 'throb' or beat.",
+   "trap": "__NO(CHANGE)__",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/a71e12225d7d94ca.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-056",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "Mine safety: Detecting harmful gases using beats",
+   "gist": "Beat frequency shifts between two organ pipes—one with pure air and one with mine air—reveal changes in gas composition and density.",
+   "core": "The speed of sound in a gas depends on its density and adiabatic bulk modulus. In an organ pipe of fixed length, the fundamental frequency is proportional to the sound speed (v = fλ). To detect dangerous gases like methane in mines, two identical pipes are used: one filled with pure air and the other with air from the mine. If the mine air contains foreign gases, the sound speed in that pipe changes, altering its frequency. When sounded together, a beat is produced. A change in the beat frequency alerts miners to a change in gas concentration. This is a highly sensitive practical application of the superposition principle.",
+   "formula": "\\nu = \\frac{v}{\\lambda} \\propto \\sqrt{\\frac{\\gamma RT}{M}}",
+   "example": "Two pipes (L=1m, open) produce 0 beats in pure air (v=340m/s, f=170Hz). If mine gas enters one, changing v to 344m/s, its f becomes 172Hz. Beat frequency = |172 - 170| = 2 Hz. Check: Higher speed in same length increases frequency.",
+   "shortcut": "No beats = identical gas. More beats = higher concentration of foreign gas.",
+   "insight": "It is like a 'gas scale'; the beats weigh the difference in the air's 'heaviness' or 'stiffness' caused by the impurity.",
+   "trap": "Thinking the pipes have different lengths. The pipes are identical; only the medium inside them differs.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/2dfb659c81bea3d2.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  },
+  {
+   "id": "wc-phy11-w-v3-057",
+   "exams": [
+    "JEE",
+    "NEET"
+   ],
+   "chapter_id": "jee-phy-11-waves",
+   "subtopic_id": "jee-phy-11-waves-s06",
+   "title": "The graphical envelope and amplitude modulation",
+   "gist": "The slow-varying cosine term acts as an 'envelope' that constrains the high-frequency vibrations, creating the beat pattern.",
+   "core": "In the superposition of two waves with frequencies f₁ and f₂, the resulting wave s = [2a cos(2π fb t)] cos(2π fa t) where fb is half the difference and fa is the average. The term [2a cos(2π fb t)] is called the 'envelope'. On a graph, the high-frequency carrier wave (at the average frequency) vibrates rapidly, but its peaks are 'contained' within the slow-moving shape of the envelope. The intensity of the sound is loudest when the envelope reaches its maximum displacement (either positive or negative). This visual representation clearly shows why the beat frequency is the full difference (f₁-f₂) and not just the envelope frequency (fb).",
+   "formula": "A(t) = 2a \\cos\\left(\\frac{\\omega_1 - \\omega_2}{2}t\\right)",
+   "example": "Let f₁=100Hz, f₂=104Hz. Average fa=102Hz, difference f(diff)=4Hz. The envelope term has frequency (104-100)/2 = 2Hz. In one second, the 2Hz envelope hits 4 peaks (2 positive, 2 negative). Check: Beat freq = 4 Hz.",
+   "shortcut": "The 'envelope' frequency is half the beat frequency. The 'carrier' frequency is the average of the two source frequencies.",
+   "insight": "It looks like a series of 'packets' or 'spindles'. Each spindle represents the sound getting louder then softer.",
+   "trap": "Identifying the beat frequency as (f₁-f₂)/2. The beat frequency is the full difference f₁-f₂.",
+   "ncert": "NCERT Physics XI, 14.6 Beats",
+   "figure": {
+    "key": "kit/ec61a622132387be.webp",
+    "kind": "kit",
+    "w": 960,
+    "h": 640,
+    "family": "flow",
+    "credit": "Drawn by Wit Cards from the card's figure spec"
+   },
+   "aliases": []
+  }
+ ],
+ "specs": {
+  "wc-phy11-w-v3-001": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 2,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-002": {
+   "family": "flow",
+   "steps": [
+    "Source: Bell vibrating",
+    "Medium: Air molecules",
+    "Propagation: Pressure waves",
+    "Vacuum: No molecules",
+    "Observation: No sound"
+   ]
+  },
+  "wc-phy11-w-v3-003": {
+   "family": "flow",
+   "steps": [
+    "Electromagnetic Waves: Propagation",
+    "c = 299,792,458 m s⁻¹",
+    "wave type is fundamental to modern",
+    "Check: Unit is seconds, roughly 8.33"
+   ]
+  },
+  "wc-phy11-w-v3-004": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 4,
+   "phase": 0,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-005": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 1.5,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-006": {
+   "family": "flow",
+   "steps": [
+    "Longitudinal Waves",
+    "In longitudinal waves"
+   ]
+  },
+  "wc-phy11-w-v3-007": {
+   "family": "deform",
+   "kind": "shear"
+  },
+  "wc-phy11-w-v3-008": {
+   "family": "wave",
+   "kind": "wavefront",
+   "shape": "plane",
+   "cycles": 2,
+   "label": "Compression/Rarefaction"
+  },
+  "wc-phy11-w-v3-010": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 3,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-011": {
+   "family": "flow",
+   "steps": [
+    "The general equation of a harmonic",
+    "y(x, t) = a sin(kx - ω t + φ)",
+    "The model assumes the medium is",
+    "Check: 16.1 radians is approximately"
+   ]
+  },
+  "wc-phy11-w-v3-012": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 6.28
+   },
+   "y": {
+    "label": "y",
+    "min": -2.5,
+    "max": 2.5
+   },
+   "curves": [
+    {
+     "fn": "2*sin(x)",
+     "label": "t=0"
+    },
+    {
+     "fn": "2*sin(x-pi/2)",
+     "label": "t=π/6"
+    }
+   ],
+   "points": [
+    {
+     "x": 1.57,
+     "y": 2,
+     "label": "x=π/2, t=0"
+    },
+    {
+     "x": 1.57,
+     "y": 0,
+     "label": "x=π/2, t=π/6"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-013": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 1,
+   "phase": 0,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-014": {
+   "family": "graph",
+   "x": {
+    "label": "x (m)",
+    "min": 0,
+    "max": 8
+   },
+   "y": {
+    "label": "y",
+    "min": -1.2,
+    "max": 1.2
+   },
+   "curves": [
+    {
+     "fn": "sin(pi/2*x - pi*1)",
+     "label": "t=1s"
+    }
+   ],
+   "points": [
+    {
+     "x": 2,
+     "y": 0,
+     "label": "phase=0"
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "label": "phase=π"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-015": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 2,
+   "travel": "left",
+   "label": "y = 0.3 sin(5x + 10t), v = -2 i m/s"
+  },
+  "wc-phy11-w-v3-016": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Crossing_wave_crests_in_shallow_water%2C_La_Jolla.png",
+   "title": "Crossing_wave_crests_in_shallow_water,_La_Jolla.png"
+  },
+  "wc-phy11-w-v3-017": {
+   "family": "flow",
+   "steps": [
+    "λ = 1.25 m",
+    "k = 2π/λ = 5.026",
+    "v = 340 m/s",
+    "ω = vk = 1709 rad/s"
+   ]
+  },
+  "wc-phy11-w-v3-018": {
+   "family": "flow",
+   "steps": [
+    "Wave speed is the speed of a fixed",
+    "v = ω/k",
+    "holds for all harmonic waves in linear",
+    "Check: v = 31.4/15.7 = 2 m/s"
+   ]
+  },
+  "wc-phy11-w-v3-019": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 2,
+   "label": "λ = 0.75 m, ν = 440 Hz"
+  },
+  "wc-phy11-w-v3-020": {
+   "family": "graph",
+   "x": {
+    "label": "Medium",
+    "min": 0,
+    "max": 3
+   },
+   "y": {
+    "label": "v (m/s)",
+    "min": 0,
+    "max": 1600
+   },
+   "bars": [
+    {
+     "x": 1,
+     "y": 343,
+     "label": "Air (v ≈ 343)"
+    },
+    {
+     "x": 2,
+     "y": 1480,
+     "label": "Water (v ≈ 1480)"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-021": {
+   "family": "flow",
+   "steps": [
+    "Transverse wave speed on a string",
+    "Check: units are √(N / (kg/m)) = m/s"
+   ]
+  },
+  "wc-phy11-w-v3-022": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_%281834_Martin_replica%29_guitar_by_Dan_Kellaway.jpg",
+   "title": "2021_(1834_Martin_replica)_guitar_by_Dan_Kellaway.jpg"
+  },
+  "wc-phy11-w-v3-023": {
+   "family": "flow",
+   "steps": [
+    "v = √",
+    "v = √(B/ρ)",
+    "Check: √(Pa / (kg/m³)) = m/s"
+   ]
+  },
+  "wc-phy11-w-v3-024": {
+   "family": "flow",
+   "steps": [
+    "Longitudinal wave speed in a solid",
+    "v = √(Y/ρ)",
+    "result is valid for elastic",
+    "Check: 5092 m/s is a typical speed for"
+   ]
+  },
+  "wc-phy11-w-v3-025": {
+   "family": "flow",
+   "steps": [
+    "Bulk Modulus defines resistance to",
+    "In the wave speed formula v = √(B/ρ)",
+    "Check: B has units of pressure (Pa)"
+   ]
+  },
+  "wc-phy11-w-v3-026": {
+   "family": "compare",
+   "cols": [
+    "Longitudinal",
+    "Transverse"
+   ],
+   "rows": [
+    [
+     "Solid rod",
+     "Solid rod"
+    ],
+    [
+     "v = √(Y/ρ)",
+     "v = √(G/ρ)"
+    ],
+    [
+     "5941 m/s",
+     "3220 m/s"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-027": {
+   "family": "wave",
+   "kind": "sine",
+   "cycles": 1,
+   "label": "λ = 2 m, ν = 10 Hz"
+  },
+  "wc-phy11-w-v3-028": {
+   "family": "flow",
+   "steps": [
+    "Before: 5cm(R) & 3cm(L) pulses",
+    "During: Peaks overlap to 8cm",
+    "After: 5cm(R) & 3cm(L) unchanged"
+   ]
+  },
+  "wc-phy11-w-v3-029": {
+   "family": "wave",
+   "kind": "superposition",
+   "cycles": 3,
+   "ratio": 1.0,
+   "phase": 0,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-030": {
+   "family": "flow",
+   "steps": [
+    "Resultant of Two Harmonic Waves",
+    "y = [2a cos(φ/2)] sin(kx - ω t + φ/2)",
+    "Check: A is between 0 and 2a (10 mm)"
+   ]
+  },
+  "wc-phy11-w-v3-031": {
+   "family": "flow",
+   "steps": [
+    "Relating Phase Difference to Path",
+    "φ = 2π/λ Δ x",
+    "Check: the formula gives 2*pi radians"
+   ]
+  },
+  "wc-phy11-w-v3-032": {
+   "family": "wave",
+   "kind": "superposition",
+   "cycles": 2,
+   "ratio": 1,
+   "phase": 0,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-033": {
+   "family": "graph",
+   "x": {
+    "label": "x",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "y",
+    "min": -4,
+    "max": 4
+   },
+   "curves": [
+    {
+     "fn": "2*sin(4*x)",
+     "label": "y1 (k=4)"
+    },
+    {
+     "fn": "2*sin(4*x+0.5)",
+     "label": "y2 (k=4)"
+    },
+    {
+     "fn": "3.88*sin(4*x+0.25)",
+     "label": "y_net (k=4)"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-034": {
+   "family": "flow",
+   "steps": [
+    "Rigid boundary reflection: π radian",
+    "yᵣ(x, t) = -a sin(kx + ω t)",
+    "The pulse maintains its shape but flips",
+    "Check: total displacement at x = 0 is 0"
+   ]
+  },
+  "wc-phy11-w-v3-035": {
+   "family": "wave",
+   "kind": "standing",
+   "harmonic": 1
+  },
+  "wc-phy11-w-v3-036": {
+   "family": "flow",
+   "steps": [
+    "Free boundary condition",
+    "yₘₐₓ = 2a",
+    "Check: 0.20 m is 2 * 0.10 m"
+   ]
+  },
+  "wc-phy11-w-v3-037": {
+   "family": "compare",
+   "cols": [
+    "Fixed Boundary (Rigid)",
+    "Free Boundary (Ring)"
+   ],
+   "rows": [
+    [
+     "Incident Peak: +5 cm",
+     "Incident Peak: +5 cm"
+    ],
+    [
+     "Reflected Peak: -5 cm",
+     "Reflected Peak: +5 cm"
+    ],
+    [
+     "Phase Shift: π rad",
+     "Phase Shift: 0 rad"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-038": {
+   "family": "flow",
+   "steps": [
+    "Interface reflection and",
+    "Eincident = Ereflected + Etransmitted",
+    "applies to sound",
+    "Check: 40% + 60% = 100% energy"
+   ]
+  },
+  "wc-phy11-w-v3-039": {
+   "family": "wave",
+   "kind": "superposition",
+   "ratio": 1.1,
+   "cycles": 10,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-040": {
+   "family": "flow",
+   "steps": [
+    "Condition for Audibility of Beats",
+    "|ν₁ - ν₂| ≤ 10 Hz"
+   ]
+  },
+  "wc-phy11-w-v3-041": {
+   "family": "graph",
+   "x": {
+    "label": "t",
+    "min": 0,
+    "max": 4
+   },
+   "y": {
+    "label": "s",
+    "min": -1,
+    "max": 1
+   },
+   "curves": [
+    {
+     "fn": "cos(0.5*pi*x)*cos(10*pi*x)",
+     "label": "Envelope (Beat)"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-042": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "Intensity",
+    "min": 0,
+    "max": 4
+   },
+   "curves": [
+    {
+     "fn": "2+2*cos(2*pi*3*x)",
+     "label": "3 Beats/sec"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 4,
+     "label": "Max"
+    },
+    {
+     "x": 0.33,
+     "y": 4,
+     "label": "Max"
+    },
+    {
+     "x": 0.66,
+     "y": 4,
+     "label": "Max"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-043": {
+   "family": "wave",
+   "kind": "superposition",
+   "cycles": 4,
+   "ratio": 1.0078,
+   "phase": 0,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-044": {
+   "family": "flow",
+   "steps": [
+    "Resultant Displacement of Beating",
+    "y = [2a cos(π(ν₁₋ν₂)t)] sin(π(ν₁₊ν₂)t)",
+    "Check: giving 4 Hz beats"
+   ]
+  },
+  "wc-phy11-w-v3-045": {
+   "family": "wave",
+   "kind": "superposition",
+   "cycles": 4,
+   "ratio": 1.1,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-046": {
+   "family": "wave",
+   "kind": "superposition",
+   "cycles": 2,
+   "ratio": 1.66,
+   "phase": 3.14159,
+   "travel": "right"
+  },
+  "wc-phy11-w-v3-047": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 2
+   },
+   "y": {
+    "label": "Beat Freq (Hz)",
+    "min": 0,
+    "max": 5
+   },
+   "curves": [
+    {
+     "fn": "-2*x+4",
+     "label": "Tuning Process"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 4,
+     "label": "Start"
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "label": "Tightened"
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "label": "In Tune"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-048": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:Tuning_Fork_288_HZ.jpg",
+   "title": "Tuning_Fork_288_HZ.jpg"
+  },
+  "wc-phy11-w-v3-049": {
+   "family": "graph",
+   "x": {
+    "label": "Time (filing)",
+    "min": 0,
+    "max": 10
+   },
+   "y": {
+    "label": "Beat Freq",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "abs(5-x)",
+     "label": "Crossover at 5"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-050": {
+   "family": "graph",
+   "x": {
+    "label": "Filing amount",
+    "min": 0,
+    "max": 5
+   },
+   "y": {
+    "label": "Beat Freq",
+    "min": 5,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "5+x",
+     "label": "Linear increase"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-051": {
+   "family": "compare",
+   "cols": [
+    "Fork A (440 Hz)",
+    "Fork B (436 Hz)"
+   ],
+   "rows": [
+    [
+     "Original",
+     "4 beats/s"
+    ],
+    [
+     "Load A with wax",
+     "f_A decreases"
+    ],
+    [
+     "Result",
+     "1 beat/s (|437-436|)"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-052": {
+   "family": "flow",
+   "steps": [
+    "Loading the lower frequency fork",
+    "nubeat = nuhigh - nulow",
+    "Check: 507 Hz is less than 512 Hz"
+   ]
+  },
+  "wc-phy11-w-v3-053": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 1
+   },
+   "y": {
+    "label": "I ∝ A²",
+    "min": 0,
+    "max": 0.0005
+   },
+   "curves": [
+    {
+     "fn": "(0.02*cos(2*pi*x))**2",
+     "label": "Intensity"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-054": {
+   "family": "graph",
+   "x": {
+    "label": "t (s)",
+    "min": 0,
+    "max": 0.3
+   },
+   "y": {
+    "label": "Phase (rad)",
+    "min": 0,
+    "max": 10
+   },
+   "curves": [
+    {
+     "fn": "2*pi*5*x",
+     "label": "Δφ(t)"
+    }
+   ],
+   "points": [
+    {
+     "x": 0,
+     "y": 0,
+     "label": "In Phase"
+    },
+    {
+     "x": 0.1,
+     "y": 3.14,
+     "label": "Out Phase"
+    },
+    {
+     "x": 0.2,
+     "y": 6.28,
+     "label": "In Phase"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-055": {
+   "family": "flow",
+   "steps": [
+    "The beat cycle: one complete waxing",
+    "Tbeat = 1/(ν₁ - ν₂)",
+    "For humans to perceive these as",
+    "Check: For frequencies of 100 Hz and"
+   ]
+  },
+  "wc-phy11-w-v3-056": {
+   "family": "flow",
+   "steps": [
+    "Mine safety",
+    "ν = v/λ ∝ √((γ RT)/M)"
+   ]
+  },
+  "wc-phy11-w-v3-057": {
+   "family": "flow",
+   "steps": [
+    "The graphical envelope and",
+    "A(t) = 2a cos((ω₁ - ω₂)/2t)",
+    "Check: Beat freq = 4 Hz"
+   ]
+  },
+  "wc-phy11-w-v3-059": {
+   "family": "flow",
+   "steps": [
+    "Beat Frequency vs. Modulation",
+    "nubeat = |ν₁ - ν₂|"
+   ]
+  },
+  "wc-phy11-w-v3-060": {
+   "family": "graph",
+   "x": {
+    "label": "T (N)",
+    "min": 0,
+    "max": 160
+   },
+   "y": {
+    "label": "f (Hz)",
+    "min": 0,
+    "max": 300
+   },
+   "curves": [
+    {
+     "fn": "20*sqrt(x)",
+     "label": "f ∝ √T"
+    }
+   ],
+   "points": [
+    {
+     "x": 100,
+     "y": 200,
+     "label": "(100, 200)"
+    },
+    {
+     "x": 144,
+     "y": 240,
+     "label": "(144, 240)"
+    }
+   ]
+  },
+  "wc-phy11-w-v3-061": {
+   "family": "compare",
+   "cols": [
+    "String B status",
+    "Frequency change"
+   ],
+   "rows": [
+    [
+     "Tightening B",
+     "f_B increases"
+    ],
+    [
+     "Original Beats",
+     "|427 - f_B| = 5 Hz"
+    ],
+    [
+     "New Beats",
+     "|427 - f_B'| = 3 Hz"
+    ],
+    [
+     "Conclusion",
+     "f_B = 422 Hz"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-062": {
+   "family": "compare",
+   "cols": [
+    "String B status",
+    "Frequency change"
+   ],
+   "rows": [
+    [
+     "Tightening B",
+     "f_B increases"
+    ],
+    [
+     "Original Beats",
+     "|f_B - 512| = 4 Hz"
+    ],
+    [
+     "New Beats",
+     "|f_B' - 512| = 6 Hz"
+    ],
+    [
+     "Conclusion",
+     "f_B = 516 Hz"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-063": {
+   "family": "compare",
+   "cols": [
+    "Pillar",
+    "Length (L)",
+    "Frequency (f)"
+   ],
+   "rows": [
+    [
+     "Short",
+     "1.0 m",
+     "f₁ = v/2L₁"
+    ],
+    [
+     "Long",
+     "1.2 m",
+     "f₂ = v/2L₂"
+    ],
+    [
+     "Ratio",
+     "L₂/L₁ = 1.2",
+     "f₁/f₂ = 1.2"
+    ]
+   ]
+  },
+  "wc-phy11-w-v3-058": {
+   "family": "flow",
+   "steps": [
+    "The Perceived Pitch of Beats",
+    "nuavg = (ν₁ + ν₂)/2",
+    "is only audible"
+   ]
+  },
+  "wc-phy11-w-v3-009": {
+   "family": "photo",
+   "page": "https://commons.wikimedia.org/wiki/File:2006-01-14_Surface_waves.jpg",
+   "title": "2006-01-14_Surface_waves.jpg"
+  }
+ },
+ "geom_fallback": {
+  "concept": [],
+  "no_figure": [
+   "wc-phy11-w-v3-009",
+   "wc-phy11-w-v3-058"
+  ]
+ }
+}

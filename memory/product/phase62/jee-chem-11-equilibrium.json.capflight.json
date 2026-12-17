@@ -1,0 +1,1001 @@
+{
+"specs": {
+"Volatile liquids (ether, acetone) have higher equilibrium vapour pressures and lower boiling points than water.": {
+"family": "graph",
+"x": {
+"label": "T (°C)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "P (bar)",
+"min": 0,
+"max": 1.5
+},
+"curves": [
+{
+"fn": "0.1*exp(0.04*x)",
+"label": "Ether"
+},
+{
+"fn": "0.02*exp(0.03*x)",
+"label": "Water"
+}
+],
+"caption": "Vapour pressure of ether vs water"
+},
+"Normal boiling point: Temperature where a liquid's equilibrium vapour pressure equals 1.013 bar atmospheric pressure.": {
+"family": "graph",
+"x": {
+"label": "T (°C)",
+"min": 80,
+"max": 120
+},
+"y": {
+"label": "P (bar)",
+"min": 0.5,
+"max": 1.5
+},
+"curves": [
+{
+"fn": "exp(0.023*x-2.3)",
+"label": "Vapour Pressure"
+}
+],
+"points": [
+{
+"x": 100,
+"y": 1.013,
+"label": "BP"
+}
+],
+"caption": "Normal boiling point at 1.013 bar"
+},
+"Chemical equilibrium is reached when forward and reverse reaction rates become equal and concentrations stay constant.": {
+"family": "eqconc",
+"kf": 2,
+"kr": 1,
+"A0": 1,
+"caption": "Rates equal and concentrations constant"
+},
+"Equilibrium constant for a reverse reaction is the inverse of the forward reaction's constant.": {
+"family": "graph",
+"x": {
+"label": "Reaction",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "K",
+"min": 0,
+"max": 5
+},
+"bars": [
+{
+"x": 0.5,
+"y": 4,
+"label": "K_fwd"
+},
+{
+"x": 1.5,
+"y": 0.25,
+"label": "K_rev"
+}
+],
+"caption": "Forward and reverse equilibrium constants"
+},
+"Multiplying balanced equation by factor n raises the equilibrium constant K to the power of n.": {
+"family": "graph",
+"x": {
+"label": "Factor n",
+"min": 0,
+"max": 3
+},
+"y": {
+"label": "K",
+"min": 0,
+"max": 10
+},
+"bars": [
+{
+"x": 1,
+"y": 2,
+"label": "n=1"
+},
+{
+"x": 2,
+"y": 4,
+"label": "n=2"
+}
+],
+"caption": "Effect of stoichiometric factor n on K"
+},
+"Relationship: Kp = Kc(RT)^Δn, where Δn is change in moles of gaseous species.": {
+"family": "kpkc",
+"Kc": 0.5,
+"T": 500,
+"dn": -2,
+"caption": "Kp vs Kc for ammonia synthesis"
+},
+"Kp and Kc are equal when the sum of gaseous reactant and product moles are identical.": {
+"family": "kpkc",
+"Kc": 48,
+"T": 700,
+"dn": 0,
+"caption": "Kp equals Kc when delta n is zero"
+},
+"Reaction Quotient (Qc) uses non-equilibrium concentrations to predict the direction of net reaction.": {
+"family": "qk",
+"Q": 0.5,
+"K": 4.0,
+"caption": "Reaction Quotient (Qc) vs equilibrium constant"
+},
+"If Qc < Kc, reaction proceeds forward; if Qc > Kc, reaction proceeds in reverse.": {
+"family": "qk",
+"Q": 10.0,
+"K": 2.0,
+"caption": "Reaction direction when Q > K"
+},
+"Equilibrium concentrations are determined by setting up an ICE table (Initial, Change, Equilibrium) using stoichiometry.": {
+"family": "eqconc",
+"kf": 4,
+"kr": 1,
+"A0": 1,
+"caption": "Equilibrium concentrations via ICE stoichiometry"
+},
+"Thermodynamic spontaneity: ΔG < 0 (spontaneous forward), ΔG > 0 (non-spontaneous), ΔG = 0 (equilibrium reached).": {
+"family": "dgk",
+"K": 100000.0,
+"T": 298,
+"caption": "Spontaneity: dG < 0 for large K"
+},
+"Gibbs energy relationship: ΔG = ΔG° + RT ln Q.": {
+"family": "dgk",
+"K": 0.1,
+"T": 298,
+"caption": "Gibbs energy change and reaction quotient relationship"
+},
+"Standard Gibbs energy and equilibrium: ΔG° = –RT ln K; relates K to standard thermodynamics.": {
+"family": "dgk",
+"K": 2000.0,
+"T": 298,
+"caption": "Standard Gibbs energy relating K to thermodynamics"
+},
+"A large negative ΔG° corresponds to a large K, making the reaction product-favoured.": {
+"family": "graph",
+"x": {
+"label": "K",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "dG0 (kJ)",
+"min": -15,
+"max": 5
+},
+"curves": [
+{
+"fn": "-2.47*log(x)",
+"label": "dG0"
+}
+],
+"caption": "Product-favoured reaction: Large K and negative dG0"
+},
+"Spontaneous direction: Reaction moves from higher to lower Gibbs energy until ΔG equals zero.": {
+"family": "dgk",
+"K": 10.0,
+"T": 298,
+"caption": "Spontaneous direction toward Gibbs energy minimum"
+},
+"Temperature dependence: Equilibrium constant K changes with T because ΔG° is a function of temperature.": {
+"family": "graph",
+"x": {
+"label": "T (K)",
+"min": 300,
+"max": 500
+},
+"y": {
+"label": "K",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "exp(5-1500/x)",
+"label": "Endothermic K(T)"
+}
+],
+"caption": "Temperature dependence of equilibrium constant K"
+},
+"Le Chatelier's Principle: A system at equilibrium counteracts disturbances in concentration, pressure, or temperature.": {
+"family": "lechat",
+"kf": 2,
+"kr": 1,
+"A0": 1,
+"change": "add_A",
+"d": 0.5,
+"caption": "Le Chatelier's Principle: System disturbance"
+},
+"Adding a reactant or removing a product shifts the equilibrium in the forward direction.": {
+"family": "lechat",
+"kf": 1,
+"kr": 1,
+"A0": 1,
+"change": "add_A",
+"d": 0.8,
+"caption": "Forward shift by adding reactant"
+},
+"Increasing pressure shifts equilibrium toward the side with fewer moles of gas.": {
+"family": "pshift",
+"lhs": [
+[
+"N2",
+1
+],
+[
+"H2",
+3
+]
+],
+"rhs": [
+[
+"NH3",
+2
+]
+],
+"change": "increase",
+"caption": "Pressure shift toward fewer gas moles"
+},
+"Adding inert gas at constant pressure shifts equilibrium toward the side with more gaseous moles.": {
+"family": "pshift",
+"lhs": [
+[
+"PCl5",
+1
+]
+],
+"rhs": [
+[
+"PCl3",
+1
+],
+[
+"Cl2",
+1
+]
+],
+"change": "decrease",
+"caption": "Inert gas at const P shift toward more moles"
+},
+"Exothermic reactions: Increasing temperature shifts equilibrium to the left, decreasing the value of K.": {
+"family": "lechat",
+"kf": 2,
+"kr": 1,
+"A0": 1,
+"change": "K_down",
+"d": 0.5,
+"caption": "Exothermic reaction: K decreases with heating"
+},
+"Endothermic reactions: Increasing temperature shifts equilibrium to the right, increasing the value of K.": {
+"family": "lechat",
+"kf": 1,
+"kr": 2,
+"A0": 1,
+"change": "K_up",
+"d": 0.5,
+"caption": "Endothermic reaction: K increases with heating"
+},
+"Catalysts increase rates of both forward and backward reactions equally without changing K or composition.": {
+"family": "catalyst",
+"Ea": 100,
+"Ea_cat": 60,
+"dH": -30,
+"caption": "Catalyst effect on activation energy barriers"
+},
+"Strong electrolytes (NaCl) ionize completely, while weak electrolytes (CH3COOH) ionize only partially.": {
+"family": "graph",
+"x": {
+"label": "C (M)",
+"min": 0,
+"max": 0.1
+},
+"y": {
+"label": "alpha",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "1",
+"label": "Strong"
+},
+{
+"fn": "sqrt(1.8e-5/x)",
+"label": "Weak"
+}
+],
+"caption": "Ionization extent: Strong vs Weak electrolytes"
+},
+"Conjugate acid-base pair: Two species that differ by exactly one hydrogen ion (H+).": {
+"family": "conjugate",
+"acid": "HF",
+"base": "H2O",
+"conj_base": "F-",
+"conj_acid": "H3O+",
+"caption": "Conjugate acid-base pair relationship"
+},
+"Strong Brønsted acids have very weak conjugate bases; weak acids have strong conjugate bases.": {
+"family": "conjugate",
+"acid": "HCl",
+"base": "H2O",
+"conj_base": "Cl-",
+"conj_acid": "H3O+",
+"caption": "Strong acid HCl and its weak conjugate base Cl-"
+},
+"Acid strength is determined by the tendency to donate protons in aqueous medium.": {
+"family": "weakacid",
+"Ka": 1.8e-05,
+"C": 0.1,
+"caption": "Acid strength of 0.1M acetic acid solution"
+},
+"pH scale: pH = –log[H+]; pOH = –log[OH–]; pH + pOH = pKw.": {
+"family": "phscale",
+"H": 0.001,
+"caption": "pH scale and relationship to pOH"
+},
+"Ka measures the strength of weak acid HA; higher Ka means stronger acid.": {
+"family": "weakacid",
+"Ka": 0.00018,
+"C": 0.1,
+"caption": "Weak acid strength measured by Ka constant"
+},
+"Ostwald’s Dilution Law: For weak electrolytes, degree of ionization α ≈ √(Ka/C).": {
+"family": "graph",
+"x": {
+"label": "C (M)",
+"min": 0.001,
+"max": 0.1
+},
+"y": {
+"label": "alpha",
+"min": 0,
+"max": 0.2
+},
+"curves": [
+{
+"fn": "sqrt(1.8e-5/x)",
+"label": "alpha = sqrt(Ka/C)"
+}
+],
+"caption": "Ostwald's Dilution Law for weak electrolytes"
+},
+"Polyprotic acids ionize in steps; usually Ka1 > Ka2 > Ka3 for successive protons.": {
+"family": "graph",
+"x": {
+"label": "Step",
+"min": 0,
+"max": 4
+},
+"y": {
+"label": "log Ka",
+"min": -13,
+"max": -2
+},
+"bars": [
+{
+"x": 1,
+"y": -2.12,
+"label": "Ka1"
+},
+{
+"x": 2,
+"y": -7.21,
+"label": "Ka2"
+},
+{
+"x": 3,
+"y": -12.32,
+"label": "Ka3"
+}
+],
+"caption": "Successive ionization of phosphoric acid"
+},
+"Salt hydrolysis: Ions of salts react with water to produce acidic, basic, or neutral solutions.": {
+"family": "hydrolysis",
+"type": "WA-SB",
+"C": 0.1,
+"pKa": 4.76,
+"pKb": 4.75,
+"caption": "Salt hydrolysis of sodium acetate"
+},
+"Salt of strong acid and weak base undergoes cationic hydrolysis, resulting in pH < 7.": {
+"family": "hydrolysis",
+"type": "SA-WB",
+"C": 0.1,
+"pKa": 4.76,
+"pKb": 4.75,
+"caption": "Cationic hydrolysis: SA-WB salt (NH4Cl)"
+},
+"Salt of weak acid and strong base undergoes anionic hydrolysis, resulting in pH > 7.": {
+"family": "hydrolysis",
+"type": "WA-SB",
+"C": 0.1,
+"pKa": 4.76,
+"pKb": 4.75,
+"caption": "Anionic hydrolysis: WA-SB salt (NaCN)"
+},
+"pH of weak acid-weak base salt: pH = 7 + 0.5(pKa – pKb).": {
+"family": "hydrolysis",
+"type": "WA-WB",
+"C": 0.1,
+"pKa": 9.21,
+"pKb": 4.74,
+"caption": "pH calculation for ammonium cyanide salt"
+},
+"Buffer solutions resist changes in pH upon dilution or addition of small acid/base amounts.": {
+"family": "buffer",
+"pKa": 4.76,
+"salt": 0.1,
+"acid": 0.1,
+"caption": "Buffer solution resisting pH change"
+},
+"Acidic buffer (weak acid + conjugate salt): pH = pKa + log([Salt]/[Acid]).": {
+"family": "buffer",
+"pKa": 4.76,
+"salt": 0.2,
+"acid": 0.1,
+"caption": "Acidic buffer: Henderson-Hasselbalch equation"
+},
+"Basic buffer (weak base + conjugate salt): pOH = pKb + log([Salt]/[Base]).": {
+"family": "buffer",
+"pKa": 9.25,
+"salt": 0.1,
+"acid": 0.2,
+"caption": "Basic buffer: Henderson-Hasselbalch equation"
+},
+"Sparingly soluble salts are those with molar solubility S < 0.01 M.": {
+"family": "ksp",
+"salt": "AgCl",
+"Ksp": 1.8e-10,
+"x": 1,
+"y": 1,
+"common": 0,
+"caption": "Solubility of sparingly soluble AgCl salt"
+},
+"Solubility product (Ksp) is the product of ion concentrations to their stoichiometric powers.": {
+"family": "ksp",
+"salt": "BaSO4",
+"Ksp": 1.1e-10,
+"x": 1,
+"y": 1,
+"common": 0,
+"caption": "Solubility product equilibrium (Ksp)"
+},
+"For binary salt AB (AgCl): Ksp = s^2, where s is molar solubility.": {
+"family": "graph",
+"x": {
+"label": "s (M)",
+"min": 0,
+"max": 2e-05
+},
+"y": {
+"label": "Ksp",
+"min": 0,
+"max": 4e-10
+},
+"curves": [
+{
+"fn": "x**2",
+"label": "Ksp = s^2"
+}
+],
+"caption": "Solubility product for binary AB salt"
+},
+"For salt of type AB2 (PbCl2): Ksp = (s)(2s)^2 = 4s^3.": {
+"family": "graph",
+"x": {
+"label": "s (M)",
+"min": 0,
+"max": 0.002
+},
+"y": {
+"label": "Ksp",
+"min": 0,
+"max": 4e-08
+},
+"curves": [
+{
+"fn": "4*x**3",
+"label": "Ksp = 4s^3"
+}
+],
+"caption": "Solubility product for ternary AB2 salt"
+},
+"For salt of type A2B3 (As2S3): Ksp = (2s)^2(3s)^3 = 108s^5.": {
+"family": "graph",
+"x": {
+"label": "s (M)",
+"min": 0,
+"max": 0.0001
+},
+"y": {
+"label": "Ksp",
+"min": 0,
+"max": 2e-18
+},
+"curves": [
+{
+"fn": "108*x**5",
+"label": "Ksp = 108s^5"
+}
+],
+"caption": "Solubility product for A2B3 type salt"
+},
+"Ionic Product Qsp determines if a solution is unsaturated, saturated, or will precipitate.": {
+"family": "qsp",
+"Q": 1e-09,
+"K": 1e-10,
+"caption": "Ionic Product Qsp vs Solubility Product Ksp"
+},
+"If Qsp < Ksp, the solution is unsaturated and no precipitation occurs.": {
+"family": "qsp",
+"Q": 1e-11,
+"K": 1.8e-10,
+"caption": "Unsaturated solution: Qsp < Ksp"
+},
+"If Qsp > Ksp, precipitation occurs until the ionic product reaches Ksp.": {
+"family": "qsp",
+"Q": 1e-08,
+"K": 1.8e-10,
+"caption": "Precipitation occurring when Qsp > Ksp"
+},
+"Common ion effect: Solubility of a sparingly soluble salt decreases in the presence of common ions.": {
+"family": "graph",
+"x": {
+"label": "[Cl-] (M)",
+"min": 0.01,
+"max": 0.1
+},
+"y": {
+"label": "s (M)",
+"min": 0,
+"max": 2e-08
+},
+"curves": [
+{
+"fn": "1.8e-10/x",
+"label": "s = Ksp/[Cl-]"
+}
+],
+"caption": "Solubility decrease via common ion effect"
+},
+"Calculation: In presence of common ion concentration C, solubility s' ≈ Ksp/C for AB salts.": {
+"family": "graph",
+"x": {
+"label": "C (M)",
+"min": 0.01,
+"max": 0.1
+},
+"y": {
+"label": "s' (M)",
+"min": 0,
+"max": 2e-08
+},
+"curves": [
+{
+"fn": "1.8e-10/x",
+"label": "s ≈ Ksp/C"
+}
+],
+"caption": "Approximate solubility in common ion presence"
+},
+"Molar solubility (S) is expressed in mol/L; solubility can also be g/L.": {
+"family": "ksp",
+"salt": "AgCl",
+"Ksp": 1.8e-10,
+"x": 1,
+"y": 1,
+"common": 0,
+"caption": "Molar solubility S expressed in mol/L"
+},
+"If stoichiometries differ, the salt with higher Ksp is not necessarily more soluble.": {
+"family": "graph",
+"x": {
+"label": "Salt",
+"min": 0,
+"max": 2
+},
+"y": {
+"label": "Solubility (M)",
+"min": 0,
+"max": 8e-05
+},
+"bars": [
+{
+"x": 0.5,
+"y": 1.34e-05,
+"label": "AgCl"
+},
+{
+"x": 1.5,
+"y": 6.5e-05,
+"label": "Ag2CrO4"
+}
+],
+"caption": "Solubility comparison for different stoichiometries"
+},
+"Precipitation starts exactly when Qsp exceeds the Ksp threshold at a given temperature.": {
+"family": "qsp",
+"Q": 1.8e-10,
+"K": 1.8e-10,
+"caption": "Precipitation threshold where Qsp = Ksp"
+},
+"Ksp increases with temperature for most salts as dissolution is generally endothermic.": {
+"family": "graph",
+"x": {
+"label": "T (°C)",
+"min": 0,
+"max": 100
+},
+"y": {
+"label": "Ksp (x10^-10)",
+"min": 0,
+"max": 10
+},
+"curves": [
+{
+"fn": "0.2*exp(0.04*x)",
+"label": "AgCl(T)"
+}
+],
+"caption": "Temperature dependence of Ksp (endothermic)"
+},
+"Equilibrium is dynamic: Molecular exchange continues via forward and reverse reactions without changing macroscopic composition.": {
+"family": "eqconc",
+"kf": 2,
+"kr": 1,
+"A0": 1,
+"caption": "Dynamic Equilibrium: constant macroscopic properties"
+},
+"Equilibrium occurs at the minimum point of the Gibbs energy curve for the reacting system.": {
+"family": "dgk",
+"K": 150,
+"T": 298,
+"caption": "Equilibrium at the Gibbs energy minimum"
+},
+"Ionic equilibrium is the state between unionized molecules and dissociated ions in weak electrolytes.": {
+"family": "weakacid",
+"Ka": 1.8e-05,
+"C": 0.1,
+"caption": "Dissociation equilibrium of a weak acid"
+},
+"Arrhenius concept: Acids dissociate to give H+ ions; bases dissociate to give OH– ions.": {
+"family": "phscale",
+"H": 0.01,
+"caption": "Arrhenius acid: dissociation releasing H+ ions"
+},
+"H+ ions (bare protons) cannot exist freely; they bind with water to form hydronium (H3O+).": {
+"family": "conjugate",
+"acid": "HCl",
+"base": "H2O",
+"conj_base": "Cl-",
+"conj_acid": "H3O+",
+"caption": "Proton transfer: H+ binds water to form H3O+"
+},
+"Brønsted-Lowry: Acids are proton donors; bases are proton acceptors in a transfer reaction.": {
+"family": "conjugate",
+"acid": "H2O",
+"base": "NH3",
+"conj_base": "OH-",
+"conj_acid": "NH4+",
+"caption": "Brønsted-Lowry: H2O as acid, NH3 as base"
+},
+"Pure water is neutral because [H+] = [OH–] = 10^-7 M at 298 K.": {
+"family": "phscale",
+"H": 1e-07,
+"caption": "Neutral water: [H+] = [OH-] at pH 7"
+},
+"Common ion effect: Addition of a common ion suppresses the ionization of a weak electrolyte.": {
+"family": "ksp",
+"salt": "AgCl",
+"Ksp": 1.8e-10,
+"x": 1,
+"y": 1,
+"common": 0.1,
+"caption": "Common ion effect: Cl- suppresses AgCl solubility"
+},
+"A saturated solution contains the maximum amount of solute in equilibrium with undissolved solid.": {
+"family": "ksp",
+"salt": "AgCl",
+"Ksp": 1.8e-10,
+"x": 1,
+"y": 1,
+"common": 0,
+"caption": "Saturated solution: solid in equilibrium with ions"
+},
+"General formula: For MxXy, Ksp = x^x · y^y · s^(x+y).": {
+"family": "ksp",
+"salt": "CaF2",
+"Ksp": 3.4e-11,
+"x": 1,
+"y": 2,
+"common": 0,
+"caption": "Ksp expression for CaF2 (MxXy type salt)"
+},
+"In qualitative analysis, Group II sulphides precipitate at low S^2- concentration (controlled by H+).": {
+"family": "qsp",
+"Q": 1e-30,
+"K": 6e-37,
+"caption": "Precipitation of Group II sulphides (Qsp > Ksp)"
+},
+"Group IV sulphides precipitate only at high S^2- concentration provided by basic medium (NH4OH).": {
+"family": "qsp",
+"Q": 1e-10,
+"K": 3e-14,
+"caption": "Group IV sulphides require higher [S²⁻] to precipitate"
+},
+"Precipitation of NaCl from saturated solution occurs by passing HCl gas (common ion Cl–).": {
+"family": "qsp",
+"Q": 40,
+"K": 36,
+"caption": "NaCl precipitation by HCl (Common Ion Effect)"
+},
+"Salting out of soap: NaCl addition increases Na+ concentration, forcing soap (RCOONa) to precipitate.": {
+"family": "qsp",
+"Q": 1.0,
+"K": 0.1,
+"caption": "Salting out of soap: NaCl forces RCOONa precipitation"
+},
+"In ice-water equilibrium at 273K, rates of melting and freezing are equal at constant mass.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "1+exp(-x)",
+"label": "Melting"
+},
+{
+"fn": "1-exp(-x)",
+"label": "Freezing"
+}
+],
+"caption": "Rates of melting and freezing are equal at equilibrium"
+},
+"Liquid-vapour equilibrium: Rate of evaporation equals rate of condensation; vapour pressure remains constant at fixed T.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "Rate",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "1+exp(-x)",
+"label": "Evaporation"
+},
+{
+"fn": "1-exp(-x)",
+"label": "Condensation"
+}
+],
+"caption": "Evaporation and condensation rates equal at equilibrium"
+},
+"Equilibrium can be approached from either direction, starting with only reactants or only products.": {
+"family": "graph",
+"x": {
+"label": "t",
+"min": 0,
+"max": 5
+},
+"y": {
+"label": "[A]",
+"min": 0,
+"max": 1
+},
+"curves": [
+{
+"fn": "0.5+0.5*exp(-x)",
+"label": "From Reactants"
+},
+{
+"fn": "0.5-0.5*exp(-x)",
+"label": "From Products"
+}
+],
+"caption": "Equilibrium reached from both reactants and products"
+},
+"In CaCO3 decomposition, the equilibrium CO2 pressure is constant at a fixed temperature regardless of solids.": {
+"family": "graph",
+"x": {
+"label": "Mass of CaCO3 (g)",
+"min": 0,
+"max": 10
+},
+"y": {
+"label": "P_CO2 (bar)",
+"min": 0,
+"max": 2
+},
+"curves": [
+{
+"fn": "1.1",
+"label": "Equilibrium P"
+}
+],
+"caption": "Equilibrium CO2 pressure is independent of solid amount"
+},
+"Magnitude of Kc: Very large K (>10^3) implies completion; very small K (<10^-3) implies minimal reaction.": {
+"family": "qk",
+"Q": 1,
+"K": 100000,
+"caption": "Large Kc (>10^3) indicates reaction near completion"
+},
+"For a conjugate acid-base pair, Ka × Kb = Kw at a given temperature.": {
+"family": "conjugate",
+"acid": "NH4+",
+"base": "H2O",
+"conj_base": "NH3",
+"conj_acid": "H3O+",
+"caption": "A conjugate acid-base pair: NH4+ and NH3"
+},
+"Indicators (like phenolphthalein) are weak organic acids whose HIn and In– forms show different colours.": {
+"family": "conjugate",
+"acid": "HIn",
+"base": "H2O",
+"conj_base": "In-",
+"conj_acid": "H3O+",
+"caption": "Indicator forms HIn and In- show different colours"
+},
+"Silver chloride solubility increases in NH3 due to the formation of the [Ag(NH3)2]+ complex ion.": {
+"family": "graph",
+"x": {
+"label": "[NH3]",
+"min": 0,
+"max": 1
+},
+"y": {
+"label": "Solubility",
+"min": 0,
+"max": 0.1
+},
+"curves": [
+{
+"fn": "0.01+0.08*x",
+"label": "AgCl solubility"
+}
+],
+"caption": "Increased AgCl solubility in ammonia solution"
+}
+},
+"report": {
+"template_planned": 68,
+"spec_written": 67,
+"code_ok": 66,
+"judged_ok": 74,
+"ideas": 92,
+"template_coverage_after": 0.804,
+"second_pass_added": 22
+},
+"why": {
+"Equilibrium can be approached from either direction, starting with only reactants or only products.": "Should show approaching equilibrium from both directions, not just reactants.",
+"Law of Chemical Equilibrium: Product of concentrations to stoichiometric powers over reactants is a constant.": "Shows reaction quotient Q vs K, not the law of equilibrium.",
+"Brønsted-Lowry: Acids are proton donors; bases are proton acceptors in a transfer reaction.": "Incorrect proton transfer chemistry for H2O + NH3 equation.",
+"Self-ionization of water: H2O + H2O ⇌ H3O+ + OH– occurs to a very small extent.": "Diagram shows pOH vs pH graph instead of self-ionization.",
+"Ionic product Kw = [H+][OH–] equals 1.0 × 10^-14 at 298 K.": "Diagram shows pOH vs pH graph instead of Kw.",
+"Pure water is neutral because [H+] = [OH–] = 10^-7 M at 298 K.": "Neutral water diagram incorrectly shows a pH vs pOH graph.",
+"Kb measures the strength of weak base B; higher Kb means stronger base.": "Title says Kb constant, but subtitle uses Ka = 5.5 x 10^-10",
+"Common ion effect: Addition of a common ion suppresses the ionization of a weak electrolyte.": "Shows concentration vs time instead of common ion effect suppression graph",
+"Salts of weak acids (like CaF2) show increased solubility at low pH due to anion protonation.": "Shows generic chemical equilibrium kinetics instead of pH dependent solubility of CaF2.",
+"Silver chloride solubility increases in NH3 due to the formation of the [Ag(NH3)2]+ complex ion.": "Shows generic chemical kinetics concentration-time graph instead of complex ion formation.",
+"Fractional precipitation: The salt with the lowest Ksp precipitates first upon adding a common reagent.": "Shows single ion product threshold instead of two competing salts.",
+"Magnitude of Kc: Very large K (>10^3) implies completion; very small K (<10^-3) implies minimal reaction.": "Shows Q = 0.1 instead of a large Kc value."
+},
+"figplan": {
+"In ice-water equilibrium at 273K, rates of melting and freezing are equal at constant mass.": "graph",
+"Liquid-vapour equilibrium: Rate of evaporation equals rate of condensation; vapour pressure remains constant at fixed T.": "graph",
+"Volatile liquids (ether, acetone) have higher equilibrium vapour pressures and lower boiling points than water.": "graph",
+"Normal boiling point: Temperature where a liquid's equilibrium vapour pressure equals 1.013 bar atmospheric pressure.": "graph",
+"Solid-vapour equilibrium: In a closed vessel, sublimation rate equals condensation rate at constant colour intensity.": "photo:iodine sublimation",
+"Chemical equilibrium is reached when forward and reverse reaction rates become equal and concentrations stay constant.": "eqconc",
+"Equilibrium is dynamic: Molecular exchange continues via forward and reverse reactions without changing macroscopic composition.": "eqconc",
+"Equilibrium can be approached from either direction, starting with only reactants or only products.": "graph",
+"Law of Chemical Equilibrium: Product of concentrations to stoichiometric powers over reactants is a constant.": "concept",
+"Equilibrium constant for a reverse reaction is the inverse of the forward reaction's constant.": "graph",
+"Multiplying balanced equation by factor n raises the equilibrium constant K to the power of n.": "graph",
+"Active mass refers to molar concentration (mol/L) used in equilibrium constant expressions (Kc).": "concept",
+"Homogeneous equilibria: All reacting species exist in a single phase (gas or liquid solution).": "concept",
+"Relationship: Kp = Kc(RT)^Δn, where Δn is change in moles of gaseous species.": "kpkc",
+"Kp and Kc are equal when the sum of gaseous reactant and product moles are identical.": "kpkc",
+"Heterogeneous equilibria involve reactants and products in two or more different phases.": "concept",
+"Molar concentrations of pure solids and pure liquids are constant and omitted from K expressions.": "concept",
+"In CaCO3 decomposition, the equilibrium CO2 pressure is constant at a fixed temperature regardless of solids.": "graph",
+"Magnitude of Kc: Very large K (>10^3) implies completion; very small K (<10^-3) implies minimal reaction.": "qk",
+"Reaction Quotient (Qc) uses non-equilibrium concentrations to predict the direction of net reaction.": "qk",
+"If Qc < Kc, reaction proceeds forward; if Qc > Kc, reaction proceeds in reverse.": "qk",
+"Equilibrium concentrations are determined by setting up an ICE table (Initial, Change, Equilibrium) using stoichiometry.": "eqconc",
+"Thermodynamic spontaneity: ΔG < 0 (spontaneous forward), ΔG > 0 (non-spontaneous), ΔG = 0 (equilibrium reached).": "dgk",
+"Gibbs energy relationship: ΔG = ΔG° + RT ln Q.": "dgk",
+"Standard Gibbs energy and equilibrium: ΔG° = –RT ln K; relates K to standard thermodynamics.": "dgk",
+"A large negative ΔG° corresponds to a large K, making the reaction product-favoured.": "graph",
+"Equilibrium occurs at the minimum point of the Gibbs energy curve for the reacting system.": "dgk",
+"Spontaneous direction: Reaction moves from higher to lower Gibbs energy until ΔG equals zero.": "dgk",
+"K is dimensionless when concentrations/pressures are expressed relative to standard states (1M or 1bar).": "concept",
+"Temperature dependence: Equilibrium constant K changes with T because ΔG° is a function of temperature.": "graph",
+"Le Chatelier's Principle: A system at equilibrium counteracts disturbances in concentration, pressure, or temperature.": "lechat",
+"Adding a reactant or removing a product shifts the equilibrium in the forward direction.": "lechat",
+"Increasing pressure shifts equilibrium toward the side with fewer moles of gas.": "pshift",
+"Adding inert gas at constant volume has no effect on the equilibrium composition.": "concept",
+"Adding inert gas at constant pressure shifts equilibrium toward the side with more gaseous moles.": "pshift",
+"Exothermic reactions: Increasing temperature shifts equilibrium to the left, decreasing the value of K.": "lechat",
+"Endothermic reactions: Increasing temperature shifts equilibrium to the right, increasing the value of K.": "lechat",
+"Catalysts increase rates of both forward and backward reactions equally without changing K or composition.": "catalyst",
+"Electrolytes are substances that conduct electricity in aqueous solution by dissociating into ions.": "concept",
+"Strong electrolytes (NaCl) ionize completely, while weak electrolytes (CH3COOH) ionize only partially.": "graph",
+"Ionic equilibrium is the state between unionized molecules and dissociated ions in weak electrolytes.": "weakacid",
+"Arrhenius concept: Acids dissociate to give H+ ions; bases dissociate to give OH– ions.": "phscale",
+"H+ ions (bare protons) cannot exist freely; they bind with water to form hydronium (H3O+).": "conjugate",
+"Brønsted-Lowry: Acids are proton donors; bases are proton acceptors in a transfer reaction.": "conjugate",
+"Conjugate acid-base pair: Two species that differ by exactly one hydrogen ion (H+).": "conjugate",
+"Strong Brønsted acids have very weak conjugate bases; weak acids have strong conjugate bases.": "conjugate",
+"Lewis concept: Acids are electron-pair acceptors (BF3); bases are electron-pair donors (NH3).": "photo:lewis adduct",
+"Acid strength is determined by the tendency to donate protons in aqueous medium.": "weakacid",
+"Self-ionization of water: H2O + H2O ⇌ H3O+ + OH– occurs to a very small extent.": "concept",
+"Ionic product Kw = [H+][OH–] equals 1.0 × 10^-14 at 298 K.": "concept",
+"Pure water is neutral because [H+] = [OH–] = 10^-7 M at 298 K.": "phscale",
+"pH scale: pH = –log[H+]; pOH = –log[OH–]; pH + pOH = pKw.": "phscale",
+"Ka measures the strength of weak acid HA; higher Ka means stronger acid.": "weakacid",
+"Kb measures the strength of weak base B; higher Kb means stronger base.": "concept",
+"For a conjugate acid-base pair, Ka × Kb = Kw at a given temperature.": "conjugate",
+"Ostwald’s Dilution Law: For weak electrolytes, degree of ionization α ≈ √(Ka/C).": "graph",
+"Polyprotic acids ionize in steps; usually Ka1 > Ka2 > Ka3 for successive protons.": "graph",
+"Acid strength increases with bond polarity and decreases as bond strength (H-A) increases.": "concept",
+"Common ion effect: Addition of a common ion suppresses the ionization of a weak electrolyte.": "ksp",
+"Salt hydrolysis: Ions of salts react with water to produce acidic, basic, or neutral solutions.": "hydrolysis",
+"Salt of strong acid and weak base undergoes cationic hydrolysis, resulting in pH < 7.": "hydrolysis",
+"Salt of weak acid and strong base undergoes anionic hydrolysis, resulting in pH > 7.": "hydrolysis",
+"pH of weak acid-weak base salt: pH = 7 + 0.5(pKa – pKb).": "hydrolysis",
+"Indicators (like phenolphthalein) are weak organic acids whose HIn and In– forms show different colours.": "conjugate",
+"Buffer solutions resist changes in pH upon dilution or addition of small acid/base amounts.": "buffer",
+"Acidic buffer (weak acid + conjugate salt): pH = pKa + log([Salt]/[Acid]).": "buffer",
+"Basic buffer (weak base + conjugate salt): pOH = pKb + log([Salt]/[Base]).": "buffer",
+"Solubility occurs when ion-solvent interactions (solvation enthalpy) overcome the crystal's lattice enthalpy.": "concept",
+"A saturated solution contains the maximum amount of solute in equilibrium with undissolved solid.": "ksp",
+"Sparingly soluble salts are those with molar solubility S < 0.01 M.": "ksp",
+"Solubility product (Ksp) is the product of ion concentrations to their stoichiometric powers.": "ksp",
+"For binary salt AB (AgCl): Ksp = s^2, where s is molar solubility.": "graph",
+"For salt of type AB2 (PbCl2): Ksp = (s)(2s)^2 = 4s^3.": "graph",
+"For salt of type A2B3 (As2S3): Ksp = (2s)^2(3s)^3 = 108s^5.": "graph",
+"General formula: For MxXy, Ksp = x^x · y^y · s^(x+y).": "ksp",
+"Ionic Product Qsp determines if a solution is unsaturated, saturated, or will precipitate.": "qsp",
+"If Qsp < Ksp, the solution is unsaturated and no precipitation occurs.": "qsp",
+"If Qsp > Ksp, precipitation occurs until the ionic product reaches Ksp.": "qsp",
+"Common ion effect: Solubility of a sparingly soluble salt decreases in the presence of common ions.": "graph",
+"Calculation: In presence of common ion concentration C, solubility s' ≈ Ksp/C for AB salts.": "graph",
+"Salts of weak acids (like CaF2) show increased solubility at low pH due to anion protonation.": "concept",
+"Silver chloride solubility increases in NH3 due to the formation of the [Ag(NH3)2]+ complex ion.": "graph",
+"In qualitative analysis, Group II sulphides precipitate at low S^2- concentration (controlled by H+).": "qsp",
+"Group IV sulphides precipitate only at high S^2- concentration provided by basic medium (NH4OH).": "qsp",
+"Fractional precipitation: The salt with the lowest Ksp precipitates first upon adding a common reagent.": "concept",
+"Precipitation of NaCl from saturated solution occurs by passing HCl gas (common ion Cl–).": "qsp",
+"Salting out of soap: NaCl addition increases Na+ concentration, forcing soap (RCOONa) to precipitate.": "qsp",
+"Hygroscopic salts (CaCl2) are highly soluble and absorb moisture to form a solution.": "concept",
+"Molar solubility (S) is expressed in mol/L; solubility can also be g/L.": "ksp",
+"If stoichiometries differ, the salt with higher Ksp is not necessarily more soluble.": "graph",
+"Precipitation starts exactly when Qsp exceeds the Ksp threshold at a given temperature.": "qsp",
+"Ksp increases with temperature for most salts as dissolution is generally endothermic.": "graph"
+}
+}

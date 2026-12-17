@@ -9,14 +9,32 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/src/icons/Icon";
 
 import { GlassCard } from "@/src/glass/Glass";
-import { useTheme } from "@/src/theme";
+import { type Hue, useTheme } from "@/src/theme";
 import { useHues } from "@/src/tint/tint";
 import { T } from "@/src/type/Text";
 import type { WitCard } from "./data";
-import { Labelled } from "./WitCardView";
+import { bloodInk } from "./Balloon";
+
+type SectionIcon = "bolt" | "info" | "formula" | "target" | "book";
+/** Phase 62-UI (REQ-1295): one Power section, the Chapter Stories band (WitCardView's Labelled, kept as is there) with
+ *  its heading in blood red; the band, icon and body keep their section colours. */
+function Section({ testID, icon, label, text, hue }: { testID: string; icon: SectionIcon; label: string; text: string; hue: Hue }) {
+  const { colors, scheme } = useTheme();
+  const light = scheme === "light";
+  return (
+    <View testID={testID} style={[styles.block, styles.band, { backgroundColor: hue.wash, borderColor: hue.wash.replace(/[\d.]+\)$/, light ? "0.22)" : "0.2)"), borderLeftColor: hue.stroke }]}>
+      <View style={styles.tag}>
+        <Icon name={icon} size={13} color={hue.stroke} strokeWidth={icon === "bolt" ? 1.9 : 1.5} filled={icon === "bolt"} />
+        <T testID={`${testID}-head`} variant="eyebrow" style={{ color: bloodInk(scheme) }}>{label}</T>
+      </View>
+      <T variant="callout" style={{ color: colors.textSecondary }}>{text}</T>
+    </View>
+  );
+}
 
 export function PowerSheet({ card, more, onClose }: { card: WitCard | null; more?: string; onClose: () => void }) {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
+  const ink = bloodInk(scheme);
   const insets = useSafeAreaInsets();
   const h = useHues();
   const router = useRouter();
@@ -35,7 +53,7 @@ export function PowerSheet({ card, more, onClose }: { card: WitCard | null; more
     card.insight ? { k: "insight", icon: "info" as const, label: "Insight", text: card.insight, hue: h.sky } : null,
     card.example ? { k: "example", icon: "formula" as const, label: "Example", text: card.example, hue: h.amber } : null,
     card.trap ? { k: "trap", icon: "target" as const, label: "Trap", text: card.trap, hue: h.coral } : null,
-  ].filter(Boolean) as { k: string; icon: "bolt" | "info" | "formula" | "target" | "book"; label: string; text: string; hue: (typeof h)["green"] }[];
+  ].filter(Boolean) as { k: string; icon: SectionIcon; label: string; text: string; hue: (typeof h)["green"] }[];
   return <Modal transparent animationType="slide" visible onRequestClose={onClose}>
     <GestureHandlerRootView style={styles.root}>
     <Pressable testID="power-sheet-backdrop" accessibilityLabel="Close" style={styles.back} onPress={onClose} />
@@ -54,12 +72,15 @@ export function PowerSheet({ card, more, onClose }: { card: WitCard | null; more
         </View>
       </GestureDetector>
       <ScrollView style={styles.list} contentContainerStyle={styles.gap}>
-        {parts.length ? parts.map((p) => <Labelled key={p.k} testID={`power-${p.k}`} icon={p.icon} label={p.label} text={p.text} hue={p.hue} />)
+        {parts.length ? parts.map((p) => <Section key={p.k} testID={`power-${p.k}`} icon={p.icon} label={p.label} text={p.text} hue={p.hue} />)
           : <T variant="callout" style={{ color: colors.textSecondary }}>Is card ke liye abhi koi power tip nahi.</T>}
       </ScrollView>
-      {card.ncert ? <View testID="power-ncert" style={styles.credits}>
-        <Icon name="book" size={16} color={colors.textSecondary} />
-        <T variant="caption" style={{ color: colors.textSecondary }}>{`Source: ${card.ncert}`}</T>
+      {card.ncert ? <View testID="power-ncert" style={styles.source}>
+        <View style={styles.tag}>
+          <Icon name="book" size={13} color={ink} strokeWidth={1.5} />
+          <T testID="power-ncert-head" variant="eyebrow" style={{ color: ink }}>Source</T>
+        </View>
+        <T variant="caption" style={{ color: colors.textSecondary }}>{card.ncert}</T>
       </View> : null}
       {card.figure?.url ? <Pressable testID="power-figure-credits" accessibilityRole="link" accessibilityLabel="Figure credits for this chapter"
         onPress={() => { onClose(); router.push(`/cards/credits/${card.chapter_id}`); }} style={styles.credits}>
@@ -79,6 +100,14 @@ const styles = StyleSheet.create({
   back: { flex: 1, backgroundColor: "rgba(0,0,0,0.35)" }, // the scrim, same in both themes
   root: { flex: 1 },
   credits: { minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8 },
+  source: { gap: 4, paddingVertical: 4 },
+  block: { gap: 4 },
+  // the same band as WitCardView's Labelled: padding and hairline taken back by negative margins
+  band: {
+    marginLeft: -10.5, paddingLeft: 8, borderLeftWidth: 2.5, marginRight: -10 - StyleSheet.hairlineWidth, paddingRight: 10,
+    marginVertical: -5 - StyleSheet.hairlineWidth, paddingVertical: 5, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth,
+  },
+  tag: { flexDirection: "row", alignItems: "center", gap: 6 },
   under: { opacity: 0.9, borderTopLeftRadius: 28, borderTopRightRadius: 28 }, // legibility: the card must not show through
   sheetBox: { position: "absolute", left: 0, right: 0, bottom: 0 },
   handle: { gap: 10 },

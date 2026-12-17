@@ -28,8 +28,9 @@ TONES = {None, "ink", "accent", "muted"}
 LIMITS = {"title": 70, "core": 60, "shortcut": 220, "insight": 220, "trap": 160, "example": 220}  # core in words, others in characters
 # Phase 59 (REQ-1250): witcard.v2 = v1 + an optional figure and example. v1 files and cards keep working unchanged.
 FORMATS = {"witcard.v1", "witcard.v2"}
-FIGURE_KINDS = {"free", "ai", "diagram"}
-FIGURE_KEYS = {"key", "kind", "credit", "licence", "source_url", "source", "labels"}  # Phase 60: + source name, app-drawn labels
+FIGURE_KINDS = {"free", "ai", "diagram", "kit"}  # Phase 61: "kit" = drawn by our Figure Kit from the card's spec
+FIGURE_KEYS = {"key", "kind", "credit", "licence", "source_url", "source", "labels", "w", "h", "family", "spec"}  # 60: + source, labels; 61: + size; 62 (iteration 89): + Kit family
+LIMITS_V3 = {"title": 70, "core": 130, "gist": 160, "shortcut": 220, "insight": 220, "trap": 180, "example": 560}  # witcard.v3 (the story slide scrolls)
 REQUIRED = ("id", "exams", "chapter_id", "subtopic_id", "title", "core", "shortcut", "insight", "ncert")
 
 
@@ -50,11 +51,14 @@ def check_card(c: dict, idx: dict) -> list[str]:
         errs.append("unknown subtopic_id")
     if not set(c["exams"]) <= {"JEE", "NEET"} or ch["exam"] not in c["exams"]:
         errs.append("exams must include the chapter's exam")
-    if len(c["core"].split()) > LIMITS["core"]:
-        errs.append("core idea over 60 words")
-    for k in ("title", "shortcut", "insight", "trap", "example"):
-        if c.get(k) and len(c[k]) > LIMITS[k]:
+    lim = LIMITS_V3 if c.get("gist") else LIMITS  # Phase 61: a v3 card (it has a gist) has a 60-130 word core
+    if len(c["core"].split()) > lim["core"]:
+        errs.append(f"core idea over {lim['core']} words")
+    for k in ("title", "gist", "shortcut", "insight", "trap", "example"):
+        if c.get(k) and len(c[k]) > lim.get(k, 10 ** 6):
             errs.append(f"{k} too long")
+    if c.get("aliases") is not None and (not isinstance(c["aliases"], list) or any(not re.fullmatch(r"[a-z0-9-]{4,60}", str(a)) for a in c["aliases"])):
+        errs.append("aliases must be a list of card ids")
     if re.search(r"\bPYQ|\d+\s*(times|%)\s*(in|asked)", " ".join(str(c.get(k, "")) for k in ("shortcut", "insight", "trap", "example")), re.I):
         errs.append("no PYQ counts or statistics")
     errs += check_figure(c.get("figure"))
@@ -87,7 +91,7 @@ def check_figure(f) -> list[str]:
     if not re.fullmatch(r"[a-z0-9][a-z0-9._/-]{0,119}", str(f.get("key", ""))):
         errs.append("figure key missing or not allowed")
     if f.get("kind") not in FIGURE_KINDS:
-        errs.append("figure kind must be free, ai or diagram")
+        errs.append("figure kind must be free, ai, diagram or kit")
     if any(len(str(f.get(k) or "")) > 200 for k in ("credit", "licence", "source_url")):
         errs.append("figure credit, licence or source too long")
     if f.get("source_url") and not str(f["source_url"]).startswith("https://"):
@@ -105,7 +109,7 @@ def check_figure(f) -> list[str]:
 
 
 def card_format(c: dict) -> str:
-    return "witcard.v2" if c.get("figure") or c.get("example") else "witcard.v1"
+    return "witcard.v3" if c.get("gist") else "witcard.v2" if c.get("figure") or c.get("example") else "witcard.v1"
 
 
 def tex_to_svg(formulas: dict) -> dict:
@@ -130,19 +134,19 @@ def shrink_svg(svg: str) -> tuple[str, dict]:
     return svg, {k: _NUM.sub(lambda m: f"{float(m.group()):.1f}", d) for k, d in glyphs.items()}
 
 
-def import_cards(db_sync, cards: list[dict]) -> dict:
+def import_cards(db_sync, cards: list[dict], replacing: set | None = None) -> dict:
     """Validates every card; imports the good ones by id (idempotent); returns each failure with id and reason."""
     idx = chapter_index()
     failures, good = [], []
     seen_ids, seen_titles = set(), set()
-    existing = {(d["chapter_id"], _norm(d["title"])): d["id"] for d in db_sync["witcards"].find({}, {"id": 1, "chapter_id": 1, "title": 1})}
+    existing = {(d["chapter_id"], _norm(d["title"])): d["id"] for d in db_sync["witcards"].find({"hidden": {"$ne": True}}, {"id": 1, "chapter_id": 1, "title": 1})}
     for c in cards:
         cid = c.get("id") or "(no id)"
         errs = check_card(c, idx)
         key = (c.get("chapter_id"), _norm(c.get("title", "")))
         if cid in seen_ids or key in seen_titles:
             errs.append("duplicate within the file")
-        if existing.get(key) not in (None, cid):
+        if existing.get(key) not in (None, cid) and existing[key] not in (replacing or set()):  # Phase 61: a card being retired
             errs.append(f"duplicate of existing card {existing[key]}")
         seen_ids.add(cid)
         seen_titles.add(key)
@@ -176,7 +180,8 @@ _cache: dict = {}
 
 async def _chapter_payload(chapter_id: str):
     db = get_db()
-    docs = await db["witcards"].find({"links": chapter_id}, {"_id": 0, "created_at": 0, "links": 0, "formula": 0, "format": 0}).to_list(None)
+    # Phase 61: a retired card is hidden (kept, never deleted); its id lives on as an alias of the card that replaced it
+    docs = await db["witcards"].find({"links": chapter_id, "hidden": {"$ne": True}}, {"_id": 0, "created_at": 0, "links": 0, "formula": 0, "format": 0, "hidden": 0}).to_list(None)
     order = {t["id"].rsplit("-", 1)[1]: i for i, t in enumerate(chapter_index()[chapter_id]["subtopics"])}
     docs.sort(key=lambda d: (order.get(d["subtopic_id"].rsplit("-", 1)[1], 99), d["id"]))
     glyphs: dict = {}
@@ -230,7 +235,7 @@ _figs: dict = {}
 async def counts(exam: str = ""):
     if exam not in ("JEE", "NEET"):
         return JSONResponse(status_code=400, content={"detail": "exam must be JEE or NEET"})
-    rows = await get_db()["witcards"].aggregate([{"$unwind": "$links"}, {"$match": {"links": {"$regex": f"^{exam.lower()}-"}}},
+    rows = await get_db()["witcards"].aggregate([{"$match": {"hidden": {"$ne": True}}}, {"$unwind": "$links"}, {"$match": {"links": {"$regex": f"^{exam.lower()}-"}}},
                                                   {"$group": {"_id": "$links", "n": {"$sum": 1}}}]).to_list(None)
     return {r["_id"]: r["n"] for r in rows}
 
