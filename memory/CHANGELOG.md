@@ -3,6 +3,15 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-17 NeetLive Phase 106: production owner sign-in follows the saved ADMIN_EMAIL / ADMIN_PASSWORD
+- **CLOSED** on the independent check iteration_32 (9 / 9, 0 bugs, 0 action items). Production gets it at the next redeploy.
+- **MACHINE (backend):**
+  - `tejas/auth.py`: the startup `sync_owner`, NeetLive `owner_sync` flag. It rewrites the hash only when the password differs.
+  - Other owner accounts get `password_login_off: not_admin_email`, their sessions end, and they get the identical wrong-login answer. They are turned back on when they become ADMIN_EMAIL again.
+  - Nothing is deleted. It is idempotent with many workers, and logs carry counts only. JeeLive is unchanged.
+- **LOCAL:** `site.json` `owner_sync: true`; `tests/owner_sync_iso106.py` (23 / 23, added to REGRESSION_SET).
+- **Docs:** PENDING_OWNER #12 / P8 "saved 17 Dec; takes effect at the next redeploy"; DEPLOY_GUIDE_OWNER one line; HANDOVER switch row; DECISIONS.
+
 ## 2026-12-17 NeetLive Phase 104: launch and handover (G12 CLOSED, project closed)
 - **No app behaviour changed.**
 - **Read-only scripts (LOCAL):**

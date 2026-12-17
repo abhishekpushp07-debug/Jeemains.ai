@@ -18,7 +18,7 @@ Neeche ke purane sections sirf record hain. Kaam isi list se karo. Inmein se koi
 | 9 | Witcircle connect day | WITCIRCLE_FEED_KEY aur WITCIRCLE_SERVER_URL deploy settings mein daalo, redeploy karo, phir switch On karo. Rank / Rapid Fire contract Witcircle se lo | Feed 503 off deta hai |
 | 10 | Wit Card key | WITCARD_FEED_KEY (Witcircle key se alag), redeploy karo, phir Wit Card feed On karo. WITCARD_HANDOVER.md unki team ko bhejo | Wit Card ko 503 off milta hai |
 | 11 | Search Console aur IndexNow | DNS TXT se neetlive.ai verify karo, sitemap.xml submit karo, INDEXNOW_KEY set karo | Google khud dhoondhta hai, IndexNow kuch nahi bhejta |
-| 12 | Production owner password | Deploy settings mein ADMIN_EMAIL / ADMIN_PASSWORD (preview wala password nahi) | Preview password sirf preview par chalta hai |
+| 12 | Production owner password: **saved 17 Dec 2026 (Secrets › Live); agle redeploy par lagu hoga** | Redeploy ke baad sirf Secrets › Live wale ADMIN_EMAIL + ADMIN_PASSWORD se sign in hoga. Purana owner login band ho jaata hai (Phase 106), account aur data rehte hain | Redeploy tak production purane owner login par hai |
 | 13 | Contact email, tagline, SVG logo, Play Store package | Brand settings mein / deploy settings mein | Contact email nahi dikhta, PNG logo, App-first Off |
 | 14 | NEET rank / college data (app team se) | Rank, Dream, Mission ke liye | "Thodi der mein try karo" (503) |
 | 15 | Platform se poochhna (Emergent Support): `/static/*` ke liye long cache, aur asli 301 / 404 | Support ticket | Abhi bhi sab theek chalta hai, sirf thoda dheema hai |
@@ -37,7 +37,7 @@ Neeche ke purane sections sirf record hain. Kaam isi list se karo. Inmein se koi
 | P5 | SVG logo | G2 brand (PNG uploads exist) | PNG logo |
 | P6 | Score 650 series names | G7 | working names |
 | P7 | Own Supabase / Upstash / CDN / scaled MongoDB accounts | G11 storage + cache + scale | Emergent storage, MongoDB-fallback cache, no CDN (measured Phase 1) |
-| P8 | Live-slot secret values re-entered for NeetLive (JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, WEBHOOK_CRON_SECRET, FRONTEND_URL; live slots still hold the copied values) | production must not run on JeeLive's values | no deploy until done |
+| P8 | **ADMIN_EMAIL / ADMIN_PASSWORD saved 17 Dec 2026; takes effect at the next redeploy (Phase 106 owner sync).** Live-slot secret values re-entered for NeetLive (JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, WEBHOOK_CRON_SECRET, FRONTEND_URL; live slots still hold the copied values) | production must not run on JeeLive's values | no deploy until done |
 | P9 | Contact email | footer, privacy, support | none shown |
 | P10 | NEET rank / college data (from the app team) | G9 Rank, Dream, Mission | blank app address → 503 "try again" (measured Phase 1) |
 | P11 | The owner's NEET content files | G4 upload | empty Library |

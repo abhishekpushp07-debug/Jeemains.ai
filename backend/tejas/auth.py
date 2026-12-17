@@ -194,6 +194,8 @@ async def current(request: Request):
         if not record:
             raise ValueError()
         u = await identity(p)
+        if u.get('password_login_off') and p.get('access_type') != 'unverified_phone':
+            raise ValueError()   # Phase 106: a turned-off owner's surviving session is refused too
         from .staff_credentials import check_session_generation
         check_session_generation(record, u, p.get('access_type'))
         if key:
@@ -265,6 +267,7 @@ async def login(data: Credentials, request: Request, response: Response):
         not u
         or u.get("role") not in ["owner", "reviewer"]
         or not await run_in_threadpool(verify, data.password, u["password_hash"])
+        or u.get("password_login_off")   # Phase 106: a turned-off owner gets the same wrong-login answer
     ):
         left = await count_wrong(db.tejas_login_limits, keys, t, STAFF_WAIT)
         await staff_login_audit('staff_login_failed', u, email, request, 'locked' if not left else f'{left} left')
@@ -365,6 +368,8 @@ async def refresh(request: Request, response: Response):
         if not record:
             raise ValueError()
         u = await identity(p)
+        if u.get('password_login_off') and p.get('access_type') != 'unverified_phone':
+            raise ValueError()   # Phase 106: a turned-off owner's surviving session is refused too
         from .staff_credentials import check_session_generation
         check_session_generation(record, u, p.get('access_type'))
         cookies(response, u, p["sid"])
@@ -428,3 +433,45 @@ async def seed_owner():
             )
         except DuplicateKeyError:
             pass
+    from .exam_site import SITE
+    if SITE.get('owner_sync'):
+        await sync_owner(email, os.environ["ADMIN_PASSWORD"])
+
+
+OWNER_OFF = 'not_admin_email'
+_log = __import__('logging').getLogger('tejas.owner_sync')
+
+
+async def _end_staff_sessions(user_id):
+    return (await sessions.delete_many({'user_id': user_id})).deleted_count
+
+
+async def sync_owner(email, password):
+    """Phase 106 (NeetLive owner_sync): password sign-in follows ADMIN_EMAIL / ADMIN_PASSWORD. Every write is conditional on what was
+    read, so workers starting together do it once; nothing is deleted except the affected owners' sessions. Logs carry counts only."""
+    u = await users.find_one({'email': email})
+    if not u:
+        return
+    if u.get('role') != 'owner':
+        _log.warning('owner sync skipped: the ADMIN_EMAIL account is not an owner; nothing changed')
+        return
+    old = u.get('password_hash') or ''
+    same = bool(old) and await run_in_threadpool(verify, password, old)
+    if not same or u.get('password_login_off'):
+        upd = {'$unset': {'password_login_off': '', 'password_login_off_at': ''}, '$inc': {'credential_generation': 1}}
+        if not same:
+            upd['$set'] = {'password_hash': await run_in_threadpool(hashpw, password)}
+        r = await users.update_one({'id': u['id'], 'password_hash': old, 'password_login_off': u.get('password_login_off')}, upd)
+        if r.modified_count:
+            _log.warning('owner sync: the ADMIN_EMAIL owner was %s; %d sessions ended',
+                         'updated to the saved password' if not same else 'turned back on', await _end_staff_sessions(u['id']))
+    turned = ended = 0
+    async for o in users.find({'role': 'owner', 'email': {'$ne': email}, 'access_type': {'$in': [None, 'staff_password']},
+                               'password_login_off': {'$exists': False}}, {'_id': 0, 'id': 1}):
+        r = await users.update_one({'id': o['id'], 'role': 'owner', 'password_login_off': {'$exists': False}},
+                                   {'$set': {'password_login_off': OWNER_OFF, 'password_login_off_at': now()}, '$inc': {'credential_generation': 1}})
+        if r.modified_count:
+            turned += 1
+            ended += await _end_staff_sessions(o['id'])
+    if turned:
+        _log.warning('owner sync: %d other owner accounts turned off for password sign-in; %d sessions ended', turned, ended)

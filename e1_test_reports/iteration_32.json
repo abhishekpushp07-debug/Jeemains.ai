@@ -1,0 +1,13 @@
+{"phase":"106","passed":9,"failed":0,"bugs":[],"action_items":[],"retest_needed":false,
+"notes":["Browser checks run via the preview URL: from localhost:3000 the frontend calls the preview backend cross-origin and CORS blocks it (expected setup, not an app bug).","site.json is a single NeetLive profile file; owner_sync:true appears once. The JeeLive behaviour is covered by the suite's JeeLive-profile section.","The wrong-login message is in Hinglish: 'Staff email ya password galat hai. 9 koshish baaki...'"],
+"checks":[
+{"criterion":"JRN-580/581/582 owner create, password change, no-op","name":"tests/owner_sync_iso106.py","lane":"backend","status":"passed","evidence":"TOTAL 23 PASS 23 FAIL 0; 4 workers changed the generation exactly +1; old session refused at once; same values left hash, generation and sessions unchanged"},
+{"criterion":"JRN-583/584 email switch off without data loss, switch back","name":"tests/owner_sync_iso106.py (JRN-583/584 section)","lane":"backend","status":"passed","evidence":"A kept but turned off; A refused with the same answer as an unknown email; A's session refused; Q-96 counts and hashes unchanged; switching back re-enabled A and turned B off"},
+{"criterion":"JRN-585 no secrets in logs","name":"grep backend logs + suite","lane":"backend","status":"passed","evidence":"backend.err.log/backend.out.log: $2b$ 0, owner email 0, password 0; suite REQ-673 PASS"},
+{"criterion":"JRN-586 JeeLive unchanged","name":"tests/owner_sync_iso106.py (JRN-586 section)","lane":"backend","status":"passed","evidence":"JeeLive: new password with the same email left the hash unchanged; a new email added a second owner and turned nobody off; site.json owner_sync true (NeetLive)"},
+{"criterion":"JRN-587 e1_tests regression","name":"e1_tests","lane":"backend","status":"passed","evidence":"143 passed in 42.39s"},
+{"criterion":"JRN-587 smoke104","name":"scripts/neetlive/smoke104.py","lane":"browser","status":"passed","evidence":"SMOKE104 TOTAL 16 PASS 16 FAIL 0 (bridge disposable DB)"},
+{"criterion":"JRN-587 owner sign-in + calm wrong-login","name":"p106-owner-login-preview","lane":"browser","status":"passed","evidence":"wrong password: POST /api/auth/login 401, calm 'Staff email ya password galat hai' message; correct password reached /super-admin"},
+{"criterion":"JRN-587 student sign-in + Student Choice tile","name":"p106-student-login-preview","lane":"browser","status":"passed","evidence":"6000000933/4821 signed in; Home shows Student Choice"},
+{"criterion":"JRN-587 result /720 viewable","name":"p103-student-journey-6000000933","lane":"browser","status":"passed","evidence":"re-run passed: signin, home, player, result, leaderboard; ERRS []"}
+]}

@@ -3,7 +3,7 @@
 Source: MongoDB profiler (level 2) on a disposable NEET database while 60 TEST students ran the whole hot path (sign-up, catalogue, live status, start + pack, 60 batch saves + 1 single save, status, submit, grading, result, analysis, board, my tests) plus signed Witcircle feed pulls. `planSummary` is the winning plan MongoDB used (the explain answer); keys / docs are totals across calls.
 Re-run: `cd /app/backend && bash /root/p2/solo.sh python -u tests/index_review_iso100.py` (rewrites this file).
 
-Query shapes: 200 · calls profiled: 4310 · COLLSCAN on a hot path: **0** · COLLSCAN on an empty filter (whole small collection, e.g. a settings list): 2
+Query shapes: 200 · calls profiled: 4303 · COLLSCAN on a hot path: **0** · COLLSCAN on an empty filter (whole small collection, e.g. a settings list): 2
 
 | collection | op | filter shape | calls | plan | keys / docs / returned |
 |---|---|---|---|---|---|
@@ -48,146 +48,146 @@ Query shapes: 200 · calls profiled: 4310 · COLLSCAN on a hot path: **0** · CO
 | tejas_feed_rate | command | `{_id}` | 15 | IDHACK | 14 / 14 / 14 |
 | tejas_feed_items | query | `{feed}` | 15 | IXSCAN { feed: 1, seq: 1 } | 0 / 0 / 0 |
 | tejas_feed_items | query | `{feed, seq: {$gt}} sort {seq}` | 14 | IXSCAN { feed: 1, seq: 1 } | 4 / 4 / 4 |
-| tejas_catalog_exams | query | `{shown}` | 6 | COLLSCAN | 0 / 6 / 3 |
-| tejas_operations | query | `{_id}` | 5 | EOF | 0 / 0 / 0 |
+| tejas_catalog_exams | query | `{shown}` | 5 | COLLSCAN | 0 / 5 / 3 |
 | tejas_feed_meta | command | `{_id}` | 5 | IDHACK | 3 / 3 / 3 |
-| tejas_live_day | query | `{_id}` | 4 | EOF | 0 / 0 / 0 |
+| tejas_operations | query | `{_id}` | 4 | EOF | 0 / 0 / 0 |
 | tejas_site_flags | query | `{_id}` | 4 | IDHACK | 1 / 1 / 1 |
 | tejas_feed_items | update | `{_id}` | 4 | IDHACK | 0 / 0 / 0 |
-| tejas_catalog_sections | command | `{_id: {$in}, hidden}` | 3 | IXSCAN { _id: 1 } | 3 / 3 / 0 |
-| tejas_catalog_exams | query | `{}` | 3 | COLLSCAN | 0 / 3 / 3 |
-| tejas_catalog_sections | query | `{}` | 3 | COLLSCAN | 0 / 15 / 15 |
-| tejas_catalog_sections | query | `{_id: {$in}, hidden: {$ne}}` | 3 | IXSCAN { _id: 1 } | 9 / 3 / 3 |
-| tejas_sets | query | `{archived: {$ne}, catalog_section_id: {$in}, is_deleted: {$ne}, qa_only: {$ne}, status}` | 3 | IXSCAN { status: 1, exam: 1 } | 3 / 3 / 0 |
+| tejas_live_day | query | `{_id}` | 3 | EOF | 0 / 0 / 0 |
 | tejas_catalog_sections | command | `{hidden, kind}` | 3 | COLLSCAN | 0 / 15 / 0 |
 | tejas_series | query | `{shown} sort {created_at}` | 3 | COLLSCAN | 0 / 3 / 0 |
+| tejas_catalog_sections | command | `{_id: {$in}, hidden}` | 2 | IXSCAN { _id: 1 } | 2 / 2 / 0 |
+| tejas_catalog_exams | query | `{}` | 2 | COLLSCAN | 0 / 2 / 2 |
+| tejas_catalog_sections | query | `{}` | 2 | COLLSCAN | 0 / 10 / 10 |
+| tejas_catalog_sections | query | `{_id: {$in}, hidden: {$ne}}` | 2 | IXSCAN { _id: 1 } | 6 / 2 / 2 |
+| tejas_sets | query | `{archived: {$ne}, catalog_section_id: {$in}, is_deleted: {$ne}, qa_only: {$ne}, status}` | 2 | IXSCAN { status: 1, exam: 1 } | 2 / 2 / 0 |
+| tejas_live_minutes | update | `{_id}` | 2 | IDHACK | 0 / 0 / 0 |
 | tejas_sets | command | `{$and, archived: {$ne}, high_chance_upload: {$exists}, owner_unlive: {$ne}, qa_only: {$ne}, series_id: {$exist` | 2 | IXSCAN { status: 1, audience: 1, exam: 1, created_at: -1 } · IXSCAN { test_kind: 1, status: 1, pyq_date: -1, pyq_shift: 1 }, IXSCAN { catalog_section_i | 1 / 1 / 0 |
 | tejas_hc_settings | query | `{_id}` | 2 | EOF | 0 / 0 / 0 |
 | tejas_sets | query | `{id, revision}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
 | tejas_profiles | update | `{_id}` | 1 | IDHACK | 0 / 0 / 0 |
 | tejas_packs | update | `{_id}` | 1 | IDHACK | 0 / 0 / 0 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.8c5b794acd86817a385e0825d2dbccc820b281661923d87a8b48a211fad3bf7f: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.a64c66f4bafa4236867c186d85d9b6fc67f0cf14f456452d30046c97456c608c: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
 | tejas_student_packs | update | `{_id}` | 1 | IDHACK | 0 / 0 / 0 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.e3f03d610c8a33e689212c0117387168476588e73ad9979bab52878bd869e3f4: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.e184a93a0a945b057b35ca8fff30c9bd89afe5d6dde08ab036aedf51e9265f0a: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.e594d00cfe48977a83f3943affd1d92308a962253e5ad4b539ea19d9937ee710: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.66d546a512cc3fb31acfbc73641611b29b59048921d798f9f144d3618a240656: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.2a4e3dbaf36add18cf52bdb489ea5c88b3e59dd321e0c1cd2ad7f3007632bcd5: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.6fe29e3650f10d8d143134a6440f6c790129a889369cf09434ab691a97301ed9: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.c014e6c5f2608d4efee2815e5ac21cd70eb1a932838824eabe3dd6b6a001c4ca: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.b726adea5a2e180f551bf5c1d20cc30289e1d6052fcd446a1e8226e65e45a51a: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.d48988ed4bcc9089e9d62049c77284218c862ac4b65c9cf00c04bdbd1a0a51ef: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.c7819705c74d572f61aaca8b11915eb733c6012bad1766e7516ec2cbc6657366: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.7e98018d9245e28156eb55edacca464e2a68d60652d13aba19e092b6e3329690: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.8a95a71f26eded47d32cf82fe864d8d82d3d9569a2fef775c10f06f67d87682e: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.d6fc04c20e70681a930a4e37b6f4edf213bfb25a49b9ae7fcc1ad56850790212: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.fccd4e0ca290cd24d5ea2187132fca62cd5d85afdf60d2e710617a824dc1a71e: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.4c8b4c80a66d662120d8186114f3b56353e869d96f642f6cad0caf7725e724c6: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.ae1e6629c5e6b43dd94e1ce8689710e0565b001ab1b675f8e7699f285b6b3700: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.143d6e13b650753778690496f32a46c97331a12105d322eb1756d1fa915e2ad8: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.fdf6a52793a9ec8a27726fcc2ef49b8a86f81d8d17295d724908f1dd1397c91d: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.ac35e058582fdf542ecc2252aa7e9b2af0e18cf88e575c503d2de691a0ca5fc6: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.8b47cbc28728bde0a731a9b0dad67988659dacf29d22583b7d660c304fa9ed09: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.8bf77bde700f42e5ba6564570632a7472070b3f7b1b536dbe1a53ef31032b006: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.8795544494fc4ebd65039be08a2dcffdabf06ee672e0f5ec9b39f4f3228456c6: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.e99cd279a4043c9e47b32574e7da3cdb4619a59c4983e0d4428ff7433d29956a: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.63faa1564f23e20af6f13527732b430fcea967c72a431a1e931ea0a040975606: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.bbeccc36d43cd32b26bcc7d37efd28940cff0855c96e82f516a52a8cc8d2aa18: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.559b9212dc9bbc576b7a3ae4fe04510696955aed8cfa861857f4b93c9bd49634: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.18bb07ad968f16b65966e150bba9b96103d0adf69f2eacfba6250a50596aa462: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.426ea53f479f0d94d0ce3235bdff6a0880e779b9b1ee5da21bbc208c011b116c: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.340b0d208541bd100fb1cc6d6ee0770abcc8e6b3609aaa2b95a3c4476f84a6ce: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.071859ec40b8aa2407835ff570d21d107c06e29e05eec8d3208498370af1b14b: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.6252710307ebb4d1db02b055a86ef9adb0db8e936d5025c11a9134dd6dc3a077: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.507b5e3c9f6b5dc251aa120c8030eb7dfc4943f6ed332889cbf6bc7ebe7acc92: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.322a9930758a2e9bf7f28b4d0b36a4edf84a61c49ef42d69e6aa21770e12f6e1: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.e74225da7e238b51321e72ca71bf453c4cec04e586d0ba96bab71a84d96ec56c: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.dee5d3fa883cd0da6664ab3ffdd83c2b1f96dccf819c24d0bff7b1c2f065e803: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.c072569c08265f6b3458bcfc6a7a0f1fd7a423f48d3662b0e8375a19701eb159: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.df282ec929f85038c0c16227ae32ac5265265624a14edbfbd1b3f1a2b40c3500: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.2ce6c3753846b6375d80ce144b953dd9a33a1b30095ac6855be7da5305e6c5dc: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.64f0e2a5c144a4a295d2f5f3824a531d4e7f984481899446b610c40a9765ce9d: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.22994fc2a810c98a36c2026fab49a6cde49c578bf2d1ea21f134c88cd36e9539: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.5da7be53f4c4b1ba3ccde08c0f3a661d239e1c1d4c561bd62d5f28b9063732c7: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.dfd265f55219b60225953d3aa8bb699ddc8141f624b3e865f936c214b9328260: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9cafb6d80bad99c3bb7495a81dda4157476426ec6fc49baf698b6f5bea57bb5e: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.6e387374ac4cba7e84f1c611e2429b26bf5024128493240cc88e499ecc3fbf68: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.dae1eb9a4d0749ac3830a6237fc215ebad61cc05305dcaab9e2de090bdc4ed9e: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.5341661ee92772f5746e5cda970e15d28efff3fcb7e9810b51daf75242809d86: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.1c3b14655b41ed4038841ee46ff1d7d74c3c587104c18e870dbf8f158fc4aa7c: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.13c4f825a7f83dcb53d85215ce612dfdf093c91655d9729bf5367860a17cd808: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.7a766f2d735fdae9c300ded97740786b7ed968be51d57f4bcf077a0a21bf3b58: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.27e093e9518922b5c98ba621ff8ca2c57c1886d7fc28bf385209005f0b88fbce: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.7e03eee1ba7a5731812c20b04f6019d4cf0656b76030cb7833f73a139fdeb569: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.811c4e7703620e7e7e23de8d9569dc75ef05ec7fb57660ac21e71353774004be: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.6d8a9961a68942baceda825afb07d13924cc313f74321a491b0ddcbe0c49fbb2: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.3edce2c81d689e5037475ce08ead584e099b9e9e8931f5943cf338dbada37afc: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9829474a151efadebc6a6597c4a63bbcb0160526342597387177b10746f573ea: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.1c9b157e86cfb4dc6d86dd791e330f1e506db136f6903ca51966e2d1a790573b: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.6d161c87f2bd04d634b51912949277f2d38bd3c5d43059acb3111da05488f560: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.0d90d82fa5009dd158e33bfe79e954226084337c4c4f8345a0173f8285670f20: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.2dfc46a457f4f3671da334cde496fd1fa4b40e5b050df45bc82f3768caf69b16: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.bd45a1138c5c294d519368c4ea0db5acb4bb81fbb790293e0b80236d4089744e: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.5a4368d79d85e4fa83f2b7f16107d3b1046a50bf60bba47d6795648df0ad6258: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.48a2c06530b28363f877141d20820a5c65898648a3f3ab9004077bcbc1a6e2e2: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.93a102653852fedf6dc42ce9cee575dff163b887eca387506b47027b4b13cb91: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.be0843f3869a4ffbd7778fe23a4f6f78e6a75a049d0115027b7aec5514d58550: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.fa533c085d83079d88bddb99e4c65a243db27867be56409552c2cca9bb4e7c39: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.69558091e3be62c41a272f4ab727aac4d084486d4bc2a80fe9ee55b50041d33f: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.4769aeb4ffba99a837a473054f77d29cb82410cd8d89af0820ff05e3e1220039: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.b170953a3f0dd03b7a336eb22640d35f42583b81ab8bec3171c7593a9faa9c51: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.8e7d5bdcf23cca640ce2222ba4c926e917f78763811442ff3a1d33e4fe42436a: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.a7fd43dc9f4d89ebdaa2f7867f4176ecd921ccd156d2ee2b66e3b8e79477edea: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9a396487667d6ed9b9c3d9fed9fa5f3817907474c29393a05278bdeeb109f7a4: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.031318478a350425f958a72215208abe764ccefd69d05f6857816784be854f9e: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.c9bb42c2cff25d06619c8a139ed27fa20d91b8390fe18b89d350d938213a94a6: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.aea00d46fb28a7eef5cbb3139231b09e09b59fbf72309b5e5ed778c4856ca6aa: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.dc13f3d6752f7b76596f701449f4c5400d6d99ac52969c73c977340acd8ec860: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.3877ec8922e2049b67e807a3e29e93d77c479ebeb8346da7c1ec4bdd289ba2aa: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.d50986f201b91dc6d28f0b1b87288f42086ff05dacab9bd62ad057344c37daeb: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.ba7cc0d5d9c73357c9863541af18ea058938d3e62afb4f2c11447a6304254219: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.a756abb5d8703682a2ecbcb9bc6aeabc93e232257f8fc2bbd4ef54d30c8b1782: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.690555fda93ad78219a125a184860769462f697ae91f7cd524444894240a9607: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.70b0687d8d2d0d5e978825e64cd1db0d4c2e7b3b49c13c9889f640fa1f841547: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_live_minutes | update | `{_id}` | 1 | IDHACK | 0 / 0 / 0 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.7c10f9ba5a6735e74e2e83ad84844b07cbd73fedf2abd4303621e9bfdfe90357: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.a9a55642d91daea95b27c4067b2a02befff42c720f1b826e71a23cd22820b259: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.b12de82a59d27fe2bfb0d873cca677659af2163cf78a2a9afdbef868e04614ac: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.89d679563e30c67f6206e68f54a5dfb448767879b665ce0c486de703a16c4d03: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.e82bcc9cdb588d760794338f409db13624c7290ebe6694de6fb5151834cf0643: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.f2efd55a341a534f09559c42eb57f6d24ef7338bbc0bc3e528f2fe174c90abb2: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.7a6dab5ea64486f6c2285f3a6a717d1baca6af5d241afca6ecea34a54da15767: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.5d5ca2ca605e00bdb8eb12124f7afd28b7f5deadf68f5bab04c094ea92f16782: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.df53140c47079aa594f4f70e1bff587aaa73e5e5117f79263b7f695b468230cf: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.154898ac94ff8a9c8f7745fd531266568569fd610c2d4e3778977c43d148bf4e: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.6608c35f9e4d6807a284a8a484474f6902e11d19ef7216c7ee39faf626097b5f: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.da8b88e36a14328dc19729f559a4b3d95c3981db14183d70f141aec700aa0e44: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.4dd0898d4ca1c97de84d013fd1e1bbe50b4e100e4fe7431ea315ec911568c6e8: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.08611e0330d40adc2834552c688d7b314f44efdd35bb9594771035bc11ff16a0: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.0b2c3943c2af2c3c27e7f5696c42872a2fc460d4d72454ff90440965648d9bc8: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.7fa2e3e82540684ce7776665b614047f8529419cf244b0d79e530645fcd629a2: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.a7407d86b9e1f53526b5d6e781980084505ed0daa98a0e6ecb98fcef5a0ba781: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.f7d3e457ecad56d987d57fe4f8a676205b94ede4be367aadc1500be847713310: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.e27966a484d76ee697c48d4db4ab9ffd7544aee882165672cfa9e516f2aa693d: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.25d204a488d7f09f0ee9c9274037a326aa2f3035b52d066c81603efe3844150d: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.38ffd66cb134a0276f43e10bf1baf9cf321d3c3f12c13b3bae11d1caf8ebdd40: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.59ecaada6fcdb92b1d00b7b21f1de0b426962aecb8ee9c0498165bffafdaaf40: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.fbe331eb4c690da37c549ffeed5aed4a266c7f93622db4af35068c4a3833e504: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9dd89f131d102a6d808f98c2ad6cf2c3ed5cd8bd7126e60c44d2ae039f88d808: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.7f35b7fe08928fe516f9a0811b68fcdb0aec1c584a6712ee2cefec5ce965654c: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.243e939885e0e63fe84e568e73174b029915061acb485a254c3bde6058479137: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.473097f0872de8dc147e4e363fe0813af7a0581ff1af7f9c90b0c58ce9d017ef: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.8c640c8b70489eb1f5dd32d24608a112d819f7aa88b4961b5f433602be869dc6: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.bd8f6eab03263e552fc01551b7cd82d0076b0d48b91aae6b1563994c95525615: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.f30a67d4f165cd5a876878fd7046faa4958b4f99b6af2e4c8e0a2638587707a0: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.c96bc5311e85807b304c1ed6ecfa3a3467fa19b27ed0635d5b1b145fcc3c807f: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.defdf4e3669fdfdb06b58df693e8c0c462288fa9319106ce931a2cbd2cd7dd70: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.58aac58ec1b6311d2feed3590dc1ece8c35499019e18efd027b19651dac74908: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.967b858ffd9a995f637064f2e14e3d242a97595e1bbed76b6d29c01a8b904e10: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.8e3ae0e72c60c3e8a1b2deb0ec8a2ed2966d67e9892f3b52605a6458a99987fe: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.885a15ec4285e97c9ef9bccbda94aef8a36789b87526887b75ff66b1d1c62a4c: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.284e822746f625c66d77be9d4d62320d6a53ebd401e3e50de0be1e0ccdeea89e: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
-| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.6281af033dccc20b11b88ab0b61c1e6f2ef25e29c8e8d4b73c4e4ead8618112a: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.dc0b606a72e7f88762b2189f228b8d2c35c1a2d285c235fd0d75f503d847b3bb: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.f892be6453e54fb51c4b29725bc72e9c929016eae142eff0c9b1bd146a78dadd: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9d62077c5757ee8f63353b5b8a5f8805b2ae6411c87233ac7f35b23f57a761a8: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.5f71354f33ff22a0856302ee75c69a5b319a0e0b4d5a59a4ed15e990119becb7: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.0b93a273704c618bac2ea4eae219844f44072807b06f602499d832f08fece815: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.78e95619d3b0e19967dc1b26341aa774f351d0e2db1264ff166200f6f491778c: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.287f55fc93e7d329590b37fb6a03f51e5d6243d02672bd984335930e7b7afeba: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.66024214efa3b57025ec1271304e47048b38e416cb2da6bb4f22caf56f3cddb4: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9b70cf6b1a6d98f76753e97e073169cc72533ad615026d55b38c463b2200c68c: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.c28654ded3ab7b2f5cf18ae06bade33d8e68f7f82a1c7f4afc7bc8595fffdea8: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.f8dd0ac0dca5b52318126b44521e41cde63fac137263c34272d1fb4adc20d0f3: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.0842296f37d7008f2ee0927caf6524aeb731ca427675da98af4da01b52eea14c: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.0a90fbbde80b7c441d6a42418caeb0c6869a83be263816694252f68da64aaa23: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.86290f19517ea4863ad58d5dfe0586f3e90c7aeace6697557b5cb171e8929af1: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.ee587a5552688bd92e35a3b6c9949a6c0551f79a6932e2f2efd5b372e4462a5b: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.80dfad669350489d832d5d9156fef7f164032c9870e5edb0f90d1f594eb0d783: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.a588f647a8a67d3f1c8f155ee1cf9d397c1fb09bc0f163de5c7c71d17ab5af35: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.bdaf7d4b5a43270fa234aba2acc5e1953d28042a99bebf23e046f8cf9e9f2bb6: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.b74790be1a6ba860a5959bf9dd97b123c69c5cf6c52960fb32e2afd820c21320: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.89de97115308e313690c2b4fbec3d725dd658b52cea851041b94de4d3fc63a48: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.27c1181059482b460d6986a664ccb2737d198ed825853b45e25cf6adb137c808: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.4bc677bcf54f1d46ca95edf7b2ca142318baeac05283ac59dbe72cdbbe89b844: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.44a2665c82d5178e49b1052e44a44f1e37aec9dce27768088fd8c88d209afb87: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.173179000941665ef6dd32f8db53485f2118c18efbb4011de30afd5cd473d472: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.4358ff57e4a75fdc89d09f3e64e168508aca9a0f3ed71bd9c27c2ac7c7079132: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.d1f9c06af4dff1915ed26eed96880a95c38363591e52cc06a435543f40c20b53: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.b592c7d24ea701a93c638c43ee4985785c8c9acb0018ae1955bac493422bc1bb: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.a508ca36119a995192be322ffa9e911feee0b8d23541f64606b64c8c4b987ef2: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.6dbe0db4f7e11dbf22de7adcfce50ed594dd59b5b96a826d2519b02a45c2e0fc: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.53f2e9124063fae08ae02f54092b633ccab8807cc3d5c7f236146ab64dcc670a: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.15d4fed724cbeb19e24fddc0ca6aca17cf9c461b6edb3350616af524a4289044: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.9a20e15749c4521c999127688c24afa63b761bfa31ac087da765db5f1d8ab221: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.27416b11010901f5ee36427b62391cb97127fde93f3259e4e79d36e226841ec9: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.2c5907ad1b7982504381e647e56bb5aaa63d2b1b8a7551cb1084fb9e2503c07d: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.4ebcb3d8a69a5c4f3f9d337f31716bb7b92092ea9173cd23692324e5193d73d3: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.5e5ed9adb0a7dc5bdd91dfa5790385b63556757a49ac4f1b4c08c5c48dbbdf00: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.253250eccede1ccb0670840193accd1cc9caf87902a48765b3019443bf2275c9: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.a02f658df4d49901424a2fd2bc82c3f73afbeb76798536221ed3e086c91d2099: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.43e5324c08fe1aa03a8807b3fe4cf1e093253bea64fb86603763bea1d0d61ad6: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.69afbb37d874ed0b07a045151bb97ad06906596f2205751cbb7da337c67a28d4: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.4aaa11baf62dc6e4d543483fe28aa50e88d82ffd82eb6a5bafb2f0571e76e2dc: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.9c095f359a99c430867653ae7fd515d424a13b23a5b135b2f1b7bcf72cc56e25: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.4a9a1cf3b789a96132a089da40822413e9dafeb8ecadc2830d95ab763c089bcc: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.af34346c1c60e9744068edffb23525f363e978dcc542d8d221d4a04d4385ac08: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.af74467535b4d51d70e2bbface4abe1ad673a56752d6aac4a9c87680b18e4ece: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.6a92b80eda55b3a53ca65b7e6a8aebd5a73b3cb0417a4350b8bb37461c1bddd8: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.059ee9ea5a872dde82a3600617494e41941447a324893a609fff9f6a686c0114: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.8925f4391f627441c23a537c999d41b03df1c9312be5abb1fd317fa5e7ab6bf0: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.4a8196649ad811277a27f328c05e41e95dea567462fa66b49d437f60c389c313: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.50a3959e9ff83647b0b5234569ee5adcda2353f5cb34ccbfd14180e1d5c99b4f: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.2b239e02999031b1e43ec0b656916affeb78a43bcfbd4f3027cff25984eb1fac: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.2bfd9ef6fba7e3c7f8ecc00c7190bd3f73d65b345de51a9040d0622673a8510d: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9c0ad190fd4cadb87a543ed662974626201dc95c4c52d4040c122be93215afb1: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.88e125385897170ecbb167a21f13266b9d4089442d2bd36cb82f48548be4a8e5: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.054b3ac2bc560a8145ff6f5ec2b288c810645ec3bbbac10306ab6dbdd94ee42e: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.9d9e1e4cf7e33b615f796eaa543d643e69a9739886ddfdb522179ce0e009e528: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.b7b53003c75411b61dc3291326f84b8f6071f12a2c155672429a3ea6526b8e0d: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.75913dae7badcf13da87ab22b12db910151b4ea5d5356f5d3ea8837c4c29a856: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9d522fa695481fa38d667f0bc09bc819e6410e30f82f8d0f48598da43fd0f344: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.602f0c961ec8df0d5ff0c245db17a5795fe8df3ef2a4e66d865994ace5d62a3f: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.704f6f04bba9ccbdbd0e767d64b9d0208d584030dc3d95f5e999217545460658: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.fc74cc53669f3dc7e42b127dd6b207a4d8c47485f3de044ee8aee485b6f1a608: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.e551a8009149d8b5ef73088ef2fc791b4a3e981d8d0442ed48230d22f1955800: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.95fb5ae8cb453d191f2ae2c604ac2000a6fdc5c44f9218ebd056f3392e13119d: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.6a2c441b3fe93b57ad3675e3fc43f3e98b1e9dc4fe1b87c277e5053da708079b: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.d35a919bfa58a9e0e0afaff73a971bed9c878e3ee55baf993d8925fc171eb600: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.18fa2de260d24b9d5dde774aa54442fe07ad9baf5ac00dbbc90ea609024e1121: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.0a8b0cd6409c425c5d4571c9c803516b8f287dd4c15b4a4ccff3b8178fea8734: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.5b2836e72602d4e720ecebab1338667ea24afddc87e53819e0cfdab2c5895c57: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.dac49a32cc30b81a5ec087f1900379a9eb10f8c1732f62a5ac49546bc9ddd8b5: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.85357b98d18a872e28de9e7493c81ae2bc3b4dd3a28cde302ff42040d1d8612b: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.e3746f988f36a18a6e594b5c986ec9be782b6f60b71772827c28ea6f5f418f2b: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.530b9e543c598628039b3a8f4ad1b71a9514dab44aea60e98cb8fd32368d2514: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.2796baa7cb9d5d3ca1970b1f62db6070920fbf5d28e0e5cb20c67aba68054f47: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.e65b083cb82e4f0a14e8fad0643bd7fe3745743431bd0afa60d6a810bb2c46ab: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.ab86994e67d475169d16d3fd34c67a0f23532f464c3a1214e85071abd091272c: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.26e0823e9e092b233c6a2eb49699b4d18ff816df8ca4a67eb1caf97b407b03d2: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.961496ab6eabc1f92bd4e0b4f373a4f588a6d51017d033cf4680d48457d3f2e3: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.e1302507bfd823d49bb1c169ed6796dd8139431e98b120fc41be246008a43c71: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.8e799765876b13a86a6918f831d55671cd6ba588356ebcf4d55b977effbd989b: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.a2f5c5895d5cbf88bfc995280b64f1dc092f280c545c99ecd7ec19844ad8964e: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.4c5445ee40f9192a1200b0b6235567ddbf129b21653ad752c158ecbc58ab1921: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9f82e8dcfc81ac4bc5dc2fc45104dc9ce197d82950c22320974c3205aa6c1220: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.cac2b0d3caa8ab14cd6cef2991d0a53f831f74680c9f0048a77da188925d74fb: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.e8ac5f5de7cb01a9644f47add4d1e04681cb1b7488c4f52c18354ce17e1d3fd6: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.deb70675077f39b11a9ce8fced197ce8dea6f316d5ff36c7677e27d8a5cecff7: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.218c8bde764390d3aeac24b356468fd30790780bcf71328fd323c5f26d3c7977: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.4fd82a566af06ad70c84d331b74e698d6bc92256c4b51698bda4fb8f620edaa9: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.45bec6244da7ff023b42526be604b558695547273ffe2472005c8dd740ce72bc: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.4e98f5b82231958e9162b0900650f5b8a0ea3600db675179e31da2eb0b857183: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.6b237530f288ff4d7cbdfc03389528919d65286a52b08173a1f78e9ada3eea46: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.c78eaab918ab51aff018bf59adad5720334dac4483dc1c2c6c4217f2b7c54cbb: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.36486f49b5821c97c777f86e756c06f760cfad5587f8a00f916e07f9b5fb73c8: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.76eed30eafe6f3c8c6cb468b0cb08ca26ffcc67fcc9994692f6b990b37d7111a: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.f488c10aa835533fc060770832a1bb05b0aca97c05c86b4032b67bf51db67083: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.222d868fce7555549bd5ca5313023ae9762796f62a0b41fdf56c309b3328cada: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.c84902e04fbf9a38188448a2cc3960e434a3b1a94bd9655da985fe9c2ff187f3: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.a9405b9404393554a3e49e563d274ebb15feb6f073cfb1bbce3670fff4ff9216: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.ace4bb426bf79343886e444264b20b95fff1756ac5738a007a775c1f4f44f6b3: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.fe0a6ecb7e042c901cc5249b2208f2ab64656c3102644bc1ce81635e8fd5a31e: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.0dfc7e80a4eba74815132d4fe15d2816164a90a7d02f90474e7eb6b0bef41c3d: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.58f136c6c7a6dcae59daeb542fb981b4c667a6092cf064f43ea3623c6824768e: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9b4c7859d5daf7dd261afcb126eb056af2ba62e2bf8606d20e7a9221bd93d220: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.2f65eb2538ad43a50a5a707af6a1e1daf2cebde975151cba4522b2f6454ad5ce: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.707e7d73936a8f08a1309585782d9f8d99559a91ea8cc3047e2fafafadb4381f: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.9d62a6783a8fa965c168de195106b6f50237e0a4714112ecb6cb458d24078d9a: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.1fd76ee8e5d52c0e870bd6bb28d1426da3ee7becef22bc5470ef19505aa7d731: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.98d2e458e61545774fcf558b6c956cadb576e20a037b1747c1bb5d88a259612c: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.70f5c1d23d1c3ca3909c964687c9705f60bfddda8e874d96d14df61b8b5ecfbc: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.fbd1839b6d39263f2d037abf1576b1af078f3c3f7bcf0c0668ea7d98782e6117: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.9776fc09bf33f14ebcf01aadad16851b6bd762586523f1d92412fcea966e08d5: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.c256e8122b7740a09d8fb120023238e9d2749b2dcb3ab1e9888cb5d617f93a6b: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.b7bebb5d20303cb88cd26fe004ca8fd4c574b5d372cdc3b71e367985a68d769b: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.a06336244ec4d4aa99759008288fcad671d64adf93d6386a7a9089981e9dfa95: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.1aac927dcf8c1fab77cf4459f499c3f5d35dcb29b13bfb30607e999d28d32057: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.cd0bc3e1d98097b3d757b920e20ecb844193b2b591114d1646ec412e01fbe479: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.94ffe6e5354399015242208d67e9eb56471c871f458f225992b28d737e1c5a75: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | update | `{$expr: {$lt}, id, start_receipts.a69fc8b6933305767ad9d5d86e101d5c954224cd6dac9bdf2f4c14cb653c3137: {$exists}}` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
+| tejas_attempts | command | `{$and, $expr: {$and}, $or, command_receipts.cf212bef1d34e4611c0cf3b55aa8e4355111bd7371280e73479448c4961cc107: ` | 1 | IXSCAN { id: 1 } | 1 / 1 / 1 |
 | tejas_series | query | `{_id}` | 1 | IDHACK | 1 / 1 / 1 |
 | tejas_level_settings | query | `{_id}` | 1 | EOF | 0 / 0 / 0 |
 | tejas_choice_settings | query | `{_id}` | 1 | EOF | 0 / 0 / 0 |
@@ -211,6 +211,6 @@ Query shapes: 200 · calls profiled: 4310 · COLLSCAN on a hot path: **0** · CO
 ## COLLSCAN rows
 
 - tejas_catalog_exams query `{$and} sort {created_at, order}` x60: bounded config list: exams list (owner adds), 1 docs a call (cap 50); kept, no index (row order must stay identical)
-- tejas_catalog_exams query `{shown}` x6: bounded config list: exams list (owner adds), 1 docs a call (cap 50); kept, no index (row order must stay identical)
+- tejas_catalog_exams query `{shown}` x5: bounded config list: exams list (owner adds), 1 docs a call (cap 50); kept, no index (row order must stay identical)
 - tejas_catalog_sections command `{hidden, kind}` x3: bounded config list: sections (owner adds), 5 docs a call (cap 50); kept, no index (row order must stay identical)
 - tejas_series query `{shown} sort {created_at}` x3: bounded config list: series (owner adds), 1 docs a call (cap 50); kept, no index (row order must stay identical)

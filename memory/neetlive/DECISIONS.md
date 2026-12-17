@@ -550,3 +550,17 @@ Production (https://neetlive.ai, Phase 103e code = commit 21a668f) is the baseli
     - The module fixture seeds `structure.seed()`, because the exams are seeded at app start and the catalogue test reads them.
   - `test_iter121_jee_transfer_isolated` is **retired** (module-level skip with the reason). iter122 / iter123 supersede it with the same tests on the bounded PDF-verifier slot contract, and its 4 failures were exactly that contract (429 "previous PDF check is still finishing").
   - `test_iter116_jee_attempt_flow_isolated` is **retired**. Its bridge copies JeeLive's 78 real published JEE chapter sets and reads real customer PDFs, which this project does not have, and real-data reads break the TEST-only rule. Under the JeeLive profile its behaviour stays guarded by `attempt_iso264` 45 / 45, `chapter_time_iso28` 15 / 15, `answer_batch_iso94` 30 / 30 and `book_publishing_ext170` 64 / 64. It is also guarded by e1_tests.
+
+## Phase 106 (17 Dec 2026): owner sign-in follows ADMIN_EMAIL / ADMIN_PASSWORD (NeetLive `owner_sync`)
+- **At every start**, `seed_owner()` creates the owner exactly as before. On NeetLive it then runs `sync_owner`:
+  - **Password:** the stored hash is checked first. It is replaced only when it does not match ADMIN_PASSWORD, with the same conditional write as `tools/set_owner_password.py` plus a `credential_generation` +1, and that owner's sessions are deleted.
+  - **Other owners:** every other `role: owner` staff-password account gets `password_login_off: 'not_admin_email'` (+ `password_login_off_at`, generation +1, its sessions deleted). The account and everything it created stay.
+  - **Back on:** an account that becomes ADMIN_EMAIL again has the field removed and gets the env password.
+  - **Never touched:** other roles and students. Nothing is deleted except the affected owners' sessions.
+- **Many workers starting at once:** every write is conditional on the read value (hash, field absent), so it happens once and the generation rises by exactly 1 (owner_sync_iso106, 4 workers).
+- **A turned-off account gets the identical wrong-login answer:** the password is still verified (same timing), the failure is counted and audited as usual, and it is the same body as an unknown email. Its surviving tokens are refused on access and refresh.
+- **Session end ≤ 20 s on every worker (REQ-674):** staff sessions are never cached (only student sessions are, for 20 s), so with the session row deleted and the generation bumped, the next request on any worker is refused at once.
+- **If ADMIN_EMAIL belongs to a non-owner** (REQ-672), the whole sync is skipped, with one plain warning: nothing changes and no owner is turned off. Turning the other owners off in that case would leave no owner able to sign in, so this reading was chosen on purpose.
+- **Logs** carry counts only: no email, password or hash (REQ-673).
+- **JeeLive** has no `owner_sync` flag, so seeding stays exactly as before (REQ-675, JRN-586).
+- **Preview:** the only owner is preview-owner@neetlive.ai and its hash already matches the test-slot password, so the sync is a no-op. No suite needed a change: every isolated harness runs with lifespan off, so `seed_owner` never runs inside the suites.

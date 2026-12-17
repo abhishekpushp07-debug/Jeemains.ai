@@ -283,3 +283,15 @@ Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, 
 | W · smoke (JRN-578) + regression | ✅ | `smoke104.py` 16 / 16 (`SMOKE_P104.json`: sign-in, then the 180-question / 4-subject TEST paper, then submit, a result out of 720, the leaderboard and Student Choice; owner home, content check, handbook, live day, Witcircle + Wit Card cards; 0 console errors).<br>Guards 128 / 128; e1_tests 143 twice; Witcircle byte-diff 80 vs 80, 0 differences; yarn build compiled; isolated DBs 15 / 11 → 4 / 0 |
 | X · this record | ✅ | G1–G12 all CLOSED |
 | Y · records | ✅ | `PHASE104_RESUME.md` (project closed), PRD, CHANGELOG |
+
+## Phase 106: production owner sign-in follows the saved ADMIN_EMAIL / ADMIN_PASSWORD. **CLOSED** (17 Dec 2026) on the independent check `/app/e1_test_reports/iteration_32.json` (9 / 9, 0 bugs, 0 action items). Production gets it at the next redeploy
+| Pocket | | Evidence |
+|---|---|---|
+| A · before | ✅ | Preview DB: 1 owner account (`pr***@neetlive.ai`, staff_password, = ADMIN_EMAIL), and its hash matches the test-slot password. No other owner. Owner-signing suites: 137 files use `/api/auth/login`. All of them create their own owners in disposable DBs, and the harnesses run with lifespan off, so `seed_owner` never runs inside a suite |
+| B · startup sync | ✅ | `tejas/auth.py` `sync_owner` (NeetLive `owner_sync`). REQ-666…672 → owner_sync_iso106 (JRN-580…584, 4 workers at once) |
+| C · session end ≤ 20 s | ✅ | Staff sessions are never cached. The rows are deleted and the generation goes +1, so the old session is refused on the next request (0 s). Access and refresh tokens of a turned-off owner are refused |
+| D · logs | ✅ | Count-only lines (JRN-585). Preview backend logs: 0 `$2b$`, 0 owner email, 0 sync lines (a no-op on the preview) |
+| E · suite | ✅ | `tests/owner_sync_iso106.py` 23 / 23. Counts and hashes of every collection are unchanged outside the owner rows and sessions (Q-96). JeeLive profile = old behaviour (JRN-586) |
+| F · preview | ✅ | The preview owner still signs in (200, role owner). No suite changes were needed |
+| X · regression | ✅ | Guards 129 / 129 (second run; the first run's 4 reds were redis-server missing after a pod restart: reinstalled, and infra 9 / 9, queue 4 / 4, g5 119 / 119 ×3, witcard 21 / 21 ×2 solo); e1 143 twice; smoke104 16 / 16; JeeLive same (27 / 17 / 6, iso83 7 / 9 as known, iter122 39, iter123 43); Witcircle byte-diff 0; yarn build OK; isolated DBs 4 / 0 |
+| Y · records | ✅ | DECISIONS, CHANGELOG, PENDING_OWNER #12 / P8, DEPLOY_GUIDE_OWNER, HANDOVER, PHASE106_RESUME.md |

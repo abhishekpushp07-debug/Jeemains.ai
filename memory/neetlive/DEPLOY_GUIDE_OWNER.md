@@ -50,3 +50,5 @@ Production abhi Phase 103e wala code chala raha hai. Phases 105 (Wit Card), 102 
 - [ ] **5 · Search Console + sitemap:** Google Search Console mein neetlive.ai add karo (DNS TXT se verify), phir `https://neetlive.ai/sitemap.xml` submit karo.
 - [ ] **6 · IndexNow key (optional):** apni key chahiye to deploy settings mein INDEXNOW_KEY daalo aur redeploy karo. Nahi daaloge to bhi site chalti rahegi.
 - [ ] **7 · Connect day (sirf jab keys aayein):** Witcircle se WITCIRCLE_FEED_KEY + WITCIRCLE_SERVER_URL, Wit Card se WITCARD_FEED_KEY (Witcircle wali key se alag). Deploy settings mein daalo, redeploy karo, phir Super Admin › Witcircle mein switch On karo (Handbook 06). Tab tak feed "503 off" deta hai, aur yahi sahi hai.
+
+**Phase 106:** redeploy ke baad owner sign-in sirf Secrets › Live wale ADMIN_EMAIL + ADMIN_PASSWORD se hota hai. Purana owner login band ho jaata hai, lekin uska account aur saara data rehta hai.

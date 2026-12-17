@@ -55,7 +55,8 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 | One solution, card AI for students, Yaad, App first | Off | their Super Admin cards |
 | Content check before a NEET paper goes Live (Phase 102) | On (`content_check`) | site flag; a failing paper stays Off with its Hinglish reason |
 | IndexNow | key file served; owner key optional | env INDEXNOW_KEY |
-| Site flags, NeetLive LOCAL On | `attempt_in_hub`, `unique_pictures`, `split_pack`, `batch_save`, `regrade_progress`, `board_live`, `live_day`, `infra_card`, `read_wait`, `content_check`, `same_origin_writes`, `auth_soft_address`, `staff_login_audit`, `result_split`, `grade_sweep`, `result_calm` | `backend/assets/exams/site.json`, `frontend/src/exam-site.json` |
+| Owner sign-in follows ADMIN_EMAIL / ADMIN_PASSWORD at every start (Phase 106) | On (`owner_sync`) | site flag; other owner accounts get `password_login_off: not_admin_email` (kept, not deleted) |
+| Site flags, NeetLive LOCAL On | `attempt_in_hub`, `unique_pictures`, `split_pack`, `batch_save`, `regrade_progress`, `board_live`, `live_day`, `infra_card`, `read_wait`, `content_check`, `same_origin_writes`, `auth_soft_address`, `staff_login_audit`, `result_split`, `grade_sweep`, `result_calm`, `owner_sync` | `backend/assets/exams/site.json`, `frontend/src/exam-site.json` |
 | Site flags, NeetLive LOCAL Off | `shifts` (NEET has no shifts), `auto_reread` | the same files |
 
 ## 4. Every owner task (handbook)
@@ -187,6 +188,7 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 - `backend/tests/content_check_iso102.py`
 - `backend/tests/dry_run102.py`
 - `backend/tests/account_iso103b.py`
+- `backend/tests/owner_sync_iso106.py`
 - `backend/tests/sections_neet_iso22.py`
 - `backend/tests/chapters_iso182.py`
 - `backend/tests/book_publishing_ext170.py`
