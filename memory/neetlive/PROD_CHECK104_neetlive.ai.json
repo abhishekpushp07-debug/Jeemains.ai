@@ -1,0 +1,263 @@
+{
+ "at": "2026-12-17T06:50:12.432351+00:00",
+ "base": "https://neetlive.ai",
+ "results": [
+  {
+   "check": "health neetlive.ai",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "service": "neetlive.ai",
+    "version": "1.0.0",
+    "storage_root_ok": true
+   },
+   "next_step": null
+  },
+  {
+   "check": "health www.neetlive.ai",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "service": "neetlive.ai",
+    "version": "1.0.0",
+    "storage_root_ok": true
+   },
+   "next_step": null
+  },
+  {
+   "check": "TLS neetlive.ai",
+   "ok": true,
+   "detail": "certificate valid, 55 days left",
+   "next_step": null
+  },
+  {
+   "check": "TLS www.neetlive.ai",
+   "ok": true,
+   "detail": "certificate valid, 55 days left",
+   "next_step": null
+  },
+  {
+   "check": "canonical on the home page",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "canonical": [
+     "https://neetlive.ai/"
+    ]
+   },
+   "next_step": null
+  },
+  {
+   "check": "www points search engines to neetlive.ai",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "final_url": "https://www.neetlive.ai/",
+    "canonical": [
+     "https://neetlive.ai/"
+    ],
+    "note": "a real 301 www \u2192 apex is a platform item (PENDING_OWNER #15)"
+   },
+   "next_step": null
+  },
+  {
+   "check": "robots.txt",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "sitemap_line": [
+     "Sitemap: https://neetlive.ai/sitemap.xml"
+    ]
+   },
+   "next_step": null
+  },
+  {
+   "check": "sitemap.xml",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "urls": 15,
+    "all_on_domain": true,
+    "test_hits": 0
+   },
+   "next_step": null
+  },
+  {
+   "check": "IndexNow key file",
+   "ok": true,
+   "detail": {
+    "key_file": "/152a09eca5e14e0976857ce2f049734f.txt",
+    "status": 200
+   },
+   "next_step": null
+  },
+  {
+   "check": "partner feed is off (503 off) until connect day",
+   "ok": true,
+   "detail": {
+    "status": 503,
+    "body": "{\"off\":true}"
+   },
+   "next_step": null
+  },
+  {
+   "check": "test series shows \"coming soon\" (no public series yet)",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "items": 0
+   },
+   "next_step": null
+  },
+  {
+   "check": "Rapid Fire hidden (no public Rapid Fire page or link)",
+   "ok": true,
+   "detail": {
+    "sitemap_rapid_urls": 0
+   },
+   "next_step": null
+  },
+  {
+   "check": "0 TEST fixtures visible in public catalogues",
+   "ok": true,
+   "detail": {
+    "/api/public/pyq": [
+     200,
+     0
+    ],
+    "/api/public/neet-ug/pyq": [
+     200,
+     0
+    ],
+    "/neet-ug/free-mock-tests": [
+     200,
+     0
+    ],
+    "/api/series": [
+     200,
+     0
+    ],
+    "/sitemap.xml": [
+     200,
+     0
+    ]
+   },
+   "next_step": null
+  },
+  {
+   "check": "production runs the Phase 103b code (Hinglish 404 in the shipped bundle)",
+   "ok": false,
+   "detail": {
+    "unknown_url_status": 200,
+    "bundle": [
+     "/static/js/main.55f9c6d8.js"
+    ],
+    "bundle_status": 200,
+    "phase103b_404_words": false,
+    "phase103b_error_home": false
+   },
+   "next_step": "redeploy needed: owner saves and redeploys (DEPLOY_GUIDE_OWNER.md \u203a Redeploy addendum), then runs this check again"
+  },
+  {
+   "check": "this script sent only GET requests, no cookies, no sign-in",
+   "ok": true,
+   "detail": {
+    "requests": 15,
+    "non_get": 0
+   },
+   "next_step": null
+  }
+ ],
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/api/health",
+   "status": 200,
+   "bytes": 181
+  },
+  {
+   "method": "GET",
+   "url": "https://www.neetlive.ai/api/health",
+   "status": 200,
+   "bytes": 181
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/",
+   "status": 200,
+   "bytes": 15362
+  },
+  {
+   "method": "GET",
+   "url": "https://www.neetlive.ai/",
+   "status": 200,
+   "bytes": 15362
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/robots.txt",
+   "status": 200,
+   "bytes": 147
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/sitemap.xml",
+   "status": 200,
+   "bytes": 1402
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/api/public/indexnow-key",
+   "status": 200,
+   "bytes": 89
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/152a09eca5e14e0976857ce2f049734f.txt",
+   "status": 200,
+   "bytes": 32
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/api/feed/v1",
+   "status": 503,
+   "bytes": 12
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/api/series",
+   "status": 200,
+   "bytes": 113
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/api/public/pyq",
+   "status": 200,
+   "bytes": 125
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/api/public/neet-ug/pyq",
+   "status": 200,
+   "bytes": 23
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/neet-ug/free-mock-tests",
+   "status": 200,
+   "bytes": 15549
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/xyz-unknown-104",
+   "status": 200,
+   "bytes": 15362
+  },
+  {
+   "method": "GET",
+   "url": "https://neetlive.ai/static/js/main.55f9c6d8.js",
+   "status": 200,
+   "bytes": 429719
+  }
+ ]
+}

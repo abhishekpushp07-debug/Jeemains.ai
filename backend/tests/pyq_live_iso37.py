@@ -104,7 +104,13 @@ async def main():
         await own.put(f'/api/admin/master/written/{wid}/questions', json={'subject': subj, 'type': 'mcq', 'text': f'TEST written {subj} question {n}',
                                                                           'options': [{'text': t} for t in ('one', 'two', 'three', 'four')], 'answer': 'ABCD'[n], **extra})
     check('J the written mock is a Draft first', (await doc(wid))['status'] == 'draft')
-    r, stt = await live(own, wid)
+    from tejas import exam_site
+    keep_cc = exam_site.SITE.get('content_check')
+    exam_site.SITE['content_check'] = False   # Phase 102: this proves the written Draft → Live machine path with a 3-question TEST mock; the NEET
+    try:                                      # 180 / 45 × 4 content rule (which would now hold it) is proven in content_check_iso102 / dry_run102
+        r, stt = await live(own, wid)
+    finally:
+        exam_site.SITE['content_check'] = keep_cc
     check('J/JRN-303 Draft → Live', stt == 'published', (r.status_code, r.text[:300]))
     stu2 = await student('Written')
     aid2, a, b, sm = await sit(stu2, wid, lambda q: q['answer'])
@@ -126,7 +132,11 @@ async def main():
     q1 = (await doc(p1['id']))['id']
     for n, subj in enumerate(SUBJ, 1):
         await own.put(f'/api/admin/master/written/{q1}/questions', json={'subject': subj, 'type': 'mcq', 'text': f'TEST 2027 {subj} question', 'options': [{'text': t} for t in 'abcd'], 'answer': 'A'})
-    r, stt = await live(own, q1)
+    exam_site.SITE['content_check'] = False   # Phase 102: the one-paper / no-shift contract of a 2-question TEST paper (content rule: content_check_iso102)
+    try:
+        r, stt = await live(own, q1)
+    finally:
+        exam_site.SITE['content_check'] = keep_cc
     stu3 = await student('2027'); structure._seen['at'] = -1e9
     ap = await stu3.get('/api/attempt-papers/neet-2027'); apj = ap.json()
     check('L/JRN-305 attempt_papers is a list of one, with no shift field or word', stt == 'published' and ap.status_code == 200 and apj.get('total') == 1 and len(apj.get('items', [])) == 1

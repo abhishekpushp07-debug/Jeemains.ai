@@ -1,0 +1,12 @@
+{"phase":"105","passed":9,"failed":0,"bugs":[],"action_items":[],"retest_needed":false,
+"checks":[
+{"criterion":"JRN-540","name":"tests/witcard_iso105.py + witcircle iso83/84/99","lane":"backend","status":"passed","evidence":"witcard_iso105 TOTAL 21 PASS 21 FAIL 0 incl byte-diff 0 differences vs 21a668f; iso83 42/42; iso84 31/31; iso99 19/19"},
+{"criterion":"JRN-541/542","name":"witcard_iso105 541/542 assertions","lane":"backend","status":"passed","evidence":"PASS 541 key set Off->503 off, On->200 v1 index; PASS 542 cross-app keys -> 503 off (real assertions in main(), no skips)"},
+{"criterion":"JRN-543/544","name":"witcard_iso105 543/544 assertions","lane":"backend","status":"passed","evidence":"byte-identical pages/cursors/ETag, shared pseudonym, pictures both, Wit Card 429+Retry-After while Witcircle served, own log, 0 PII"},
+{"criterion":"JRN-545/546/547","name":"witcard_iso105 545-547 assertions","lane":"backend","status":"passed","evidence":"rotation next key ok, retire, last-key 409; clash refused with 'Wit Card ki key Witcircle se alag honi chahiye'; sandbox header rules"},
+{"criterion":"JRN-548","name":"owner-witcard-card","lane":"browser","status":"passed","evidence":"preview URL 1440+390: witcard-switch-state=Off, switch disabled, health Off, key current/next/sandbox 'not set', Hinglish hint; 28 witcircle-* testids present; 0 console errors"},
+{"criterion":"JRN-548","name":"test_tscheck_witcard_admin_gate.py","lane":"backend","status":"passed","evidence":"GET /api/feed/v1 unsigned 503 off:true; /api/admin/witcard-feed signed-out 401, student 403, owner 200"},
+{"criterion":"JRN-549","name":"handover doc review","lane":"backend","status":"passed","evidence":"WITCARD_HANDOVER.md covers signing, cursors, deletions, pictures, sandbox, Rank/Dream/Mission/Rapid Fire from Witcircle server; pull.py/pull.mjs exist and pulled sandbox in suite; no key values found"},
+{"criterion":"JRN-550","name":"p103-student-journey-6000000933","lane":"browser","status":"passed","evidence":"sign in, Student Choice tile, 180 Q 4 subjects, submit, /720 result, ERRS []"},
+{"criterion":"JRN-550","name":"e1_tests","lane":"backend","status":"passed","evidence":"139 passed in 35s (before adding new file); new file 2 passed"}
+]}

@@ -1,0 +1,11 @@
+# Phase 103b resume note (final quality sweep), 14 Dec 2026
+- **State:** **CLOSED** 14 Dec 2026 (the whole project closed in Phase 104: see PHASE104_RESUME.md and HANDOVER.md): independent check iteration_30 (12 / 12, 0 bugs) + close-out Z1 (Hinglish NeetLive 404) and Z2 (stale JeeLive pytest suites: iter122/123 updated and green, iter116/121 retired). Phase 104 not started. Production (https://neetlive.ai, commit 21a668f + nothing deployed since) untouched; read-only health 200 on both hosts.
+- **Record:** `memory/neetlive/QUALITY_P103B.md` (defects before/after + every pocket), `PARITY_TABLE_P103.md` (A), `WALK_P103B.json` (S/G/H/I/K), `WEIGHT_P92_p103b.json` (R), `/root/p2/ab103b_g1..4` + `ab_summary.json` (Q), owner list at the top of `PENDING_OWNER.md` (V).
+- **Re-run one pocket:**
+  - S/G/H/I/K: start `tests/neet_bridge22.py` (BRIDGE_OUT=/tmp/w103 BRIDGE_PORT=8795), then `python /app/scripts/neetlive/walk103b.py` (env WALK_THEMES / WALK_WIDTHS / WALK_STUDENT / WALK_OWNER / WALK_OWNER_WIDTHS narrow it). The full walk takes ~45 min: give the bridge a timeout above that (it was 40 min, which caused the 3 ERR_FAILED rows).
+  - E: `cd /app/backend && python tests/account_iso103b.py`.
+  - Q: `bash /root/p2/ab93.sh` per group (A = /root/p2/wtA39), then `python scripts/neetlive/ab_summary.py /root/p2/ab103b_g*`.
+  - R: `cd /app/backend && python ../scripts/neetlive/p92_weight.py --build --tag p103b && python ../scripts/neetlive/p92_budget.py p103b` (raw delta: `scripts/neetlive/weight_compare103b.py`).
+  - U: `bash scripts/neetlive/jee_same103b.sh`.
+  - X: `bash /root/p2/reg103b.sh` (guards, e1 × 2, Witcircle byte-diff, journey P92, yarn build, drop isolated DBs).
+- **Tester seed facts:** student screens use the bridge's TEST students (sign-in via `walk102`), owner via the bridge's owner; E uses fresh TEST numbers `9xxxxxxxxx`, PIN 4826, owner `own103b`; all in disposable DBs.

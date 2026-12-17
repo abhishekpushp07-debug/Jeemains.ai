@@ -45,7 +45,7 @@ function Gap({ c, an, about }) {
         {c.gap > 0 && <li>Kul gap {c.gap} marks: <b>{round(t.volume)}</b> kam attempt se, <b>{round(t.quality)}</b> galat jawab (kam Accuracy) se.</li>}
         {c.gap <= 0 && <li>Is compare mein aap {c.gap < 0 ? `${-c.gap} marks aage ho` : 'barabar ho'}.</li>}
       </ul>
-      {c.split?.length > 0 && <div className="a2-scroll"><table className="a2-table" data-testid="a2-compare-split">
+      {c.split?.length > 0 && <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-compare-split">
         <thead><tr><th>Subject</th><th>Kam attempt se</th><th>Galat jawab se</th><th>Kya karein</th></tr></thead>
         <tbody>{c.split.map(s => <tr key={s.name}><td><b>{s.name}</b></td><td>{s.volume}</td><td>{s.quality}</td><td>{s.volume <= 0 && s.quality <= 0 ? 'Aap aage ho' : s.volume > s.quality ? 'Zyada sawaal attempt karo' : 'Accuracy badhao'}</td></tr>)}</tbody>
       </table></div>}
@@ -82,13 +82,13 @@ export function CompareBody({ an, part }) {
         <CartesianGrid {...GRID} /><XAxis dataKey="name" tick={AXIS} /><YAxis tick={AXIS} /><Tooltip {...TIP} /><Legend {...LEGEND} />
         <Bar dataKey="Aap" fill="var(--a-fill)" radius={[5, 5, 0, 0]} /><Bar dataKey={c.label} fill="var(--a-warn)" radius={[5, 5, 0, 0]} />
       </BarChart></ResponsiveContainer></div>
-      <div className="a2-scroll"><table className="a2-table" data-testid="a2-compare-subject-table">
+      <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-compare-subject-table">
         <thead><tr><th>Subject</th><th>Score</th><th>Attempted</th><th>Accuracy</th><th>Time</th></tr></thead>
         <tbody>{both.map(s => { const o = theirs[s.name]; return <tr key={s.name}><td><b>{s.name}</b></td><td>{s.score} <small>vs {o.score}</small></td><td>{s.attempted} <small>vs {o.attempted}</small></td><td>{pc(s.accuracy)} <small>vs {pc(o.accuracy)}</small></td><td>{mmss(s.time)} <small>vs {mmss(o.time)}</small></td></tr>; })}</tbody>
       </table></div>
     </Block>}
     {show('quality') && <Block id="compare-quality" kicker="ATTEMPT QUALITY" title="Attempt Quality: aap vs woh">
-      {you.tags && them.tags ? <div className="a2-scroll"><table className="a2-table" data-testid="a2-compare-quality-table">
+      {you.tags && them.tags ? <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-compare-quality-table">
         <thead><tr><th>Tag</th><th>Aap</th><th>{c.label}</th></tr></thead>
         <tbody>{QUALITY.map(([name, get]) => <tr key={name}><td><b>{name}</b></td><td>{get(you.tags)}</td><td>{round(get(them.tags))}</td></tr>)}</tbody>
       </table></div> : <p className="a2-empty" data-testid="a2-compare-quality-off">Dono taraf time record hone par hi Attempt Quality compare hoti hai.</p>}
@@ -106,7 +106,7 @@ export function CompareBody({ an, part }) {
       </LineChart></ResponsiveContainer></div> : <p className="a2-empty">Is paper par Pace curve uplabdh nahi hai.</p>}
     </Block>}
     {show('walk') && <Block id="compare-journey" kicker="QUESTION JOURNEY" title="Raasta: aap vs woh" note="Kitne sawaal khole aur kitni baar kisi sawaal par wapas aaye.">
-      {you.journey && them.journey ? <div className="a2-scroll"><table className="a2-table" data-testid="a2-compare-journey-table">
+      {you.journey && them.journey ? <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-compare-journey-table">
         <thead><tr><th /><th>Aap</th><th>{c.label}</th></tr></thead>
         <tbody>
           <tr><td><b>Sawaal dekhe</b></td><td>{you.journey.visited}</td><td>{them.journey.visited}</td></tr>
@@ -116,7 +116,7 @@ export function CompareBody({ an, part }) {
       </table></div> : <p className="a2-empty" data-testid="a2-compare-journey-off">Dono taraf time record hone par hi raasta compare hota hai.</p>}
     </Block>}
     {show('difficulty') && <Block id="compare-difficulty" kicker="DIFFICULTY" title="Difficulty par Accuracy: aap vs woh">
-      <div className="a2-scroll"><table className="a2-table" data-testid="a2-compare-difficulty-table">
+      <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-compare-difficulty-table">
         <thead><tr><th>Level</th><th>Aap</th><th>{c.label}</th></tr></thead>
         <tbody>{c.by_band ? c.by_band.map(d => <tr key={d.band} data-testid={'a2-compare-band-' + d.band}><td><span className={'a2-dot tone-' + LEVEL_TONE[d.band]} /><b>{an.copy.bands[d.band]}</b></td><td>{pc(d.you)}</td><td>{pc(d.them)}</td></tr>)
           : c.by_difficulty.map(d => <tr key={d.level}><td><b>{an.copy.levels[d.level]}</b></td><td>{pc(d.you)}</td><td>{pc(d.them)}</td></tr>)}</tbody>

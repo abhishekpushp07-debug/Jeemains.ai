@@ -679,6 +679,8 @@ async def publish_validated(id, data, u):
             400,
             "Every question needs complete content, a verified key, matched solution and reviewer approval.",
         )
+    from .content_check import gate as content_gate
+    await content_gate(s)  # Phase 102: NeetLive NEET UG papers only (site flag `content_check`); JeeLive unchanged
     identities = [(q.get("section"), q["number"]) for q in s["questions"]]
     if len(set(identities)) != len(identities):
         raise HTTPException(

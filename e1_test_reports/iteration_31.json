@@ -1,0 +1,16 @@
+{"passed":12,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[{"type":"note","detail":"Production still on Phase 103e bundle (main.55f9c6d8.js): PROD_CHECK104_neetlive.ai.json 14/15, the open line is 'redeploy needed'. This is the owner's next step (LAUNCH_CHECKLIST #7). Expected, not a bug. No traffic was sent to production."},{"type":"note","detail":"The 404 page logs one console 'Failed to load resource 404'. That is the HTTP status for the unknown URL itself and is expected."}],
+"checks":[
+{"criterion":"JRN-573","name":"doc-launch-checklist","lane":"backend","status":"passed","evidence":"LAUNCH_CHECKLIST.md table has owner/status/evidence columns; #7 Redeploy (105/102/103b) owner NEXT; #8 rerun prod_check104"},
+{"criterion":"JRN-574","name":"prod_check104-preview","lane":"backend","status":"passed","evidence":"Code read: only GET, asserts no Cookie or Authorization header, 1 req/s. Preview run: checks 12, ok 12, 13 requests, all GET. Prod JSON: 14/15, the only failing line has next_step 'redeploy needed'"},
+{"criterion":"JRN-575","name":"doc-owner-guide","lane":"backend","status":"passed","evidence":"Redeploy addendum present (save > redeploy > prod_check104); Hinglish checklist incl. Search Console/IndexNow; grep for secrets = 0 hits"},
+{"criterion":"JRN-576","name":"handover_check104","lane":"backend","status":"passed","evidence":"HANDOVER CHECK missing 0 · PASS; no secrets in HANDOVER.md"},
+{"criterion":"JRN-577","name":"doc-capacity-changelog","lane":"backend","status":"passed","evidence":"CAPACITY_STATEMENT marks [measured] 2,000 students with 0 lost answers / 0 score errors; says 10M is a design target needing sharded Mongo etc. FINAL_CHANGELOG title covers Phases 91-105 in plain words"},
+{"criterion":"JRN-578","name":"p103-student-journey-6000000933","lane":"browser","status":"passed","evidence":"sign-in > player > result > leaderboard; 0 errors"},
+{"criterion":"JRN-578","name":"p93-choice-tile-closed","lane":"browser","status":"passed","evidence":"Student Choice tile visible on home"},
+{"criterion":"JRN-578","name":"p103-owner-console-clean","lane":"browser","status":"passed","evidence":"Super Admin home + live day room, 0 console errors"},
+{"criterion":"JRN-578","name":"owner-content-check-handbook-desk","lane":"browser","status":"passed","evidence":"Content check + Handbook rendered, errs []"},
+{"criterion":"JRN-578","name":"owner-witcard-card","lane":"browser","status":"passed","evidence":"Wit Card card on Witcircle page, 28 witcircle testids, errs []"},
+{"criterion":"JRN-578","name":"calm-404-and-error-states","lane":"browser","status":"passed","evidence":"'Yeh page nahi mila' shown"},
+{"criterion":"JRN-579","name":"regression-e1_tests+witcard_iso105+G12","lane":"backend","status":"passed","evidence":"e1_tests: 143 passed; witcard_iso105: TOTAL 21 PASS 21 FAIL 0; G12_GATE: G1-G12 all CLOSED; PHASE104_RESUME: 'THE PROJECT IS CLOSED'"}
+]}

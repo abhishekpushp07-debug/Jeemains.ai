@@ -1,0 +1,82 @@
+[
+ {
+  "check": "student signs in (TEST phone + PIN)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "student \u00b7 home: opens, testid \"None\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/home', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "student \u00b7 mock tests: opens, testid \"None\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/exams/neet-ug/mocks', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "the paper has 180 questions in 4 subjects",
+  "ok": true,
+  "detail": "(180, ['Botany', 'Chemistry', 'Physics', 'Zoology'])"
+ },
+ {
+  "check": "student \u00b7 player: opens, testid \"None\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/attempts/ed84a20a-10e6-402e-a885-0d349307b128', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "submitted, and the result is out of 720",
+  "ok": true,
+  "detail": "('completed', {'score': 0, 'maximum': 720, 'max_score': None})"
+ },
+ {
+  "check": "student \u00b7 result: opens, testid \"None\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/results/ed84a20a-10e6-402e-a885-0d349307b128', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "student \u00b7 leaderboard: opens, testid \"None\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/rank', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': ['503 /api/witcircle/rank/meta', '503 /api/witcircle/rank/meta']}"
+ },
+ {
+  "check": "student \u00b7 Student Choice: opens, testid \"None\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/choice', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "owner signs in (TEST owner)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "owner \u00b7 Super Admin home: opens, testid \"next-steps\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/super-admin', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "owner \u00b7 content check: opens, testid \"content-check-page\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/super-admin/content-check', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "owner \u00b7 handbook: opens, testid \"None\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/super-admin/handbook', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "owner \u00b7 live-day room: opens, testid \"None\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/super-admin/live-day', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "owner \u00b7 Witcircle card: opens, testid \"witcircle-feed-card\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/super-admin/witcircle', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ },
+ {
+  "check": "owner \u00b7 Wit Card card: opens, testid \"witcard-feed-card\", 0 console errors, 0 sideways",
+  "ok": true,
+  "detail": "{'url': '/super-admin/witcircle', 'found': True, 'errors_counted': [], 'sideways': False, 'failed_requests': []}"
+ }
+]

@@ -375,6 +375,8 @@ def install_contracts(app):
     from .brand_page import CONTRACTS as BRAND
     from .feed_api import CONTRACTS as FEED, MODELS as FEED_MODELS
     from .witcircle_relay import CONTRACTS as WREL, MODELS as WREL_MODELS
+    from .content_check import CONTRACTS as CCHECK, MODELS as CCHECK_MODELS
+    from .owner_desk import CONTRACTS as DESK
     from .guides import CONTRACTS as GUIDES, MODELS as GUIDE_MODELS
     from .seo_pyq import CONTRACTS as SEO_PYQ, MODELS as SEO_PYQ_MODELS
     from .seo_pyq_neet import CONTRACTS as SEO_NEET, MODELS as SEO_NEET_MODELS
@@ -411,6 +413,9 @@ def install_contracts(app):
     MODELS.update(FEED_MODELS)
     SPEC.update(WREL)
     MODELS.update(WREL_MODELS)
+    SPEC.update(CCHECK)
+    MODELS.update(CCHECK_MODELS)
+    SPEC.update(DESK)
     MODELS.update(FIRST_MODELS)
     SPEC.update(PASS)
     SPEC.update(T200A)

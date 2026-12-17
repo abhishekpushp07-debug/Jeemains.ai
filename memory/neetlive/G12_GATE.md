@@ -157,3 +157,129 @@ Regression (`/root/p2/p103_final.sh`, `/root/p2/p103_ab.sh` → `/root/p2/l103/`
 - p62 guards: 124 suites; 1 failure (the iter113 flake, fixed, then 36 / 36 three times).
 - E1 136 passed. Journey P92: 3 modes before / after, 0 problems, PASS.
 - A/B 8 × 5: catalogue −23.5 %, others −1.0 to +3.0 %, worst +3.0 % (limit +5 %) PASS. The before tree's TEST harness origin was updated to the current preview URL because the pod URL changed.
+
+
+## Phase 105: Wit Card as a second partner app on feed v1. BUILT 14 Dec 2026 (production live on Phase 103e = commit 21a668f; Phase 102 deferred)
+**Phase 105: CLOSED** (14 Dec 2026), on the independent check iteration_28: 9 / 9, 0 bugs, 0 action items (`/app/e1_test_reports/iteration_28.json`). The baseline is production: with every `WITCARD_*` unset, nothing it does changes.
+
+| Pocket | Status | Files | Evidence |
+|---|---|---|---|
+| A · before numbers | ✅ | `tests/witcircle_bytediff105.py`, before tree `/root/p2/wt105A` (feed files from 21a668f) | Byte-diff tool deterministic: this tree vs itself, 80 steps, 0 differences. Student A/B and feed A/B both measured against the before tree (X). |
+| B · apps table, verify, slots | ✅ | `tejas/feed_core.py` | `APPS` (witcircle unchanged, witcard prefixed); `slots(app)`, `sandbox_key(app)`, `signed_by()`, clash rule (REQ-627) |
+| C · switch, log, rate, refusals, last key | ✅ | `tejas/feed_core.py`, `tejas/feed_api.py` | `witcard_feed` Off by default; `tejas_feed_log_witcard`; `witcard:` rate / refusal / last_slot ids; Witcircle ids unchanged (witcard_iso105 › 544) |
+| D · picture door | ✅ | `tejas/feed_api.py` | Open when any app is open (543: both / only Wit Card 200, both Off 503) |
+| E · owner API | ✅ | `tejas/feed_api.py` (+ contracts) | `GET/PUT /api/admin/witcard-feed`, `PUT …/keys`; student 403, signed-out 401; OpenAPI 541 → 543 paths, 0 removed (`openapi_snapshot.json` refreshed) |
+| F · owner card | ✅ | `frontend/src/features/admin/AdminWitcard.js` (new), `AdminWitcircle.js` (wraps the unchanged section + adds the card) | `witcard_card_proof105.py`: 390 + 1440 PASS, 0 console errors, Witcircle testids all present, card shows Off / not set (`WITCARD_CARD_P105.json`) |
+| G · sandbox | ✅ | `tejas/feed_api.py` | 547: same frozen set as Witcircle with `WITCARD_SANDBOX_KEY` + header, 0 content-collection reads, even with Wit Card Off |
+| H · handover | ✅ | `WITCARD_HANDOVER.md`, `scripts/neetlive/witcard_examples/pull.py`, `pull.mjs` | 549: both examples pulled the whole sandbox over real HTTP (a disposable-DB bridge), with counts equal to the file |
+| I · suite | ✅ | `tests/witcard_iso105.py` | TOTAL 21 PASS 21 FAIL 0 (540 byte-diff 80 steps 0 differences, 541–547, 549) |
+| X · regression | ✅ | below | |
+| Y · records | ✅ | DECISIONS › Phase 105, CHANGELOG, PENDING_OWNER › Phase 105, PHASE105_RESUME.md, REGRESSION_SET +1, WITCIRCLE_FEED_V1 additive note | |
+
+Regression (`/root/p2/p105_final.sh` → `/root/p2/l105/`):
+- **Build and suites:** `yarn build` rc 0. witcard_iso105 21/21, witcircle_feed_iso83 42/42, witcircle_inbound_iso84 31/31, witcircle_ready_iso99 19/19.
+- **Phase 93–103e suites** all pass: board_live 26, board_basis 17, answer_batch 30, grade_sweep 18, chaos 4, auth 20, live_day 33, capacity_busy 2, paper_open 5, db_audit 76, owner_doors 7 (it now walks the new owner routes too), launch_safety 18, same_origin 8, integrity176 32. On JeeLive, exam_pack_check passes 27/27.
+- **infra_iso100 and queue_iso100** failed first because the pod restart had removed the test-only `redis-server` binary. After reinstalling it they pass 9/9 and 4/4.
+- **p62 guards:** 125 suites; 122 passed on the first run. 3 failed: infra_iso100 and queue_iso100 (the redis issue above), and capacity_busy_iso101 (33 busy answers in one storm). Run alone, it passes 2/2, and it also passed 2/2 in the suite run.
+- **E1:** 139 passed, twice in a row. Journey P92: 3 modes before / after, 0 problems, PASS. Log scan: 8,151 lines, 0 matches.
+- **Student A/B** (8 × 5, against the before tree): worst +1.6 % PASS.
+- **Feed A/B** (5 rounds × 200): index +1.6 %, page +0.9 %, picture +0.8 % PASS.
+- **Known before / after match:** witcircle_feed_iso83 run under the JeeLive profile gives 7 / 9 on the before tree and on this tree. The NEET feed is NeetLive-only, so this is not a regression.
+
+
+## Phase 102: content readiness and the owner's handbook. BUILT 14 Dec 2026 (production live since 14 Dec, no real content yet)
+**Phase 102: CLOSED** (14 Dec 2026), on the independent check iteration_29: 9 / 9, 0 bugs (`/app/e1_test_reports/iteration_29.json`), plus the close-out pockets:
+- **Z1 · Off → Live safety:** `content_check_digest` + `content_check.relive` in `master.set_status`. content_check_iso102 25/25 covers case 1 untouched → allowed, case 2 edited-valid → allowed (digest moves), case 3 edited-broken → refused, stays Off and unchanged, legacy no digest → as before, and JeeLive flag off → as before. Re-runs: dry_run102 9/9, publish_neet_iso35 33/33, neet180_iso23 39/39, e1_tests 143 passed twice in a row, p62 guards 127/127 (`/root/p2/l102z/`).
+- **Z2 · OpenAPI:** `openapi_snapshot.json` regenerated, 543 → 551 paths (+8 Phase 102 routes, 0 removed).
+
+| Pocket | Status | Files | Evidence |
+|---|---|---|---|
+| A · inventory + before | ✅ | OWNER_TASKS_P102.md, `tests/content_before102.py` | Reused: upload / Fix / publish_validated / question_issues / EXAM_RULES / scoring / picture_proof / Master change_status / key-correction regrade / choice pool / 103e L + T. Before: 6 of 8 broken papers published; no handbook, search, next steps or pool view |
+| B–G · handbook | ✅ | `memory/neetlive/handbook/01–07*.md` (+ byte-identical `backend/assets/handbook/`) | 16 owner tasks → 7 sections (Q-82 100 %) |
+| H · paper checker + gate | ✅ | `tejas/content_check.py`, hooks in `content.publish_validated` + `book_publish.publish_ready`, site flag `content_check` | content_check_iso102 552 / 553: 8 broken cases named with exact Q numbers, 0 publishable (Q-80 0 of 8), paper unchanged |
+| I · chapter pool | ✅ | `content_check.chapter_pool`, `ChapterPool.js` | 554: counts per subject / chapter, short chapters flagged against the limits in use |
+| J · bulk publish | ✅ | `content_check.bulk_preview / bulk_publish`, `ContentCheck.js` | 555: preview of 3, only the 2 passing go Live, the broken one stays Off with its reason |
+| K · dry run | ✅ | `tests/dry_run102.py` → DRY_RUN_P102.json | Owner-style TEST PDF (180): check pass → marking slip held ("Live nahi hua …") → fix → Live → 2 students → 2 key corrections → regrade: 0 differences from hand (A 360 → 359, B 380 → 375) in 28.5 s |
+| L · switch list | ✅ (103e) | SWITCH_LIST_P103.md | referenced |
+| M + R · empty states | ✅ | `scripts/neetlive/walk102.py`, `BRIDGE_EMPTY=1` | 8 student screens × 340 / 390 / 1440 on an empty DB: calm copy, 0 errors, no sideways overflow (WALK_P102.json) |
+| N · Ab kya karna hai | ✅ | `tejas/owner_desk.py`, `components/admin/OwnerDesk.js`, MasterHome | 557: empty vs partial state, each line links to its screen |
+| O · search | ✅ | `owner_desk.search`, OwnerDesk.js, AdminStudents `?q=` | 558: paper by name / id, student by last 4 / name, masked phone only |
+| P · Super Admin at 390 | ✅ | owner-desk.css | walk102: 7 owner screens at 390 + 1440, 0 errors, no overflow |
+| Q · label review | ✅ | LABEL_REVIEW_P102.md | 2 real mistakes (both new in this phase, fixed); existing screens: none |
+| S · Student Choice re-proof | ✅ | `switch_proof103.py` | 14 / 14 on preview |
+| T · TEST cleanup | ✅ (103e) | `test_cleanup103.py` | referenced |
+| U · Handbook page | ✅ | `Handbook.js`, `owner_desk.handbook` | 551: route = memory files word for word; all 7 sections read in walk102 |
+| V · owner journey | ✅ | dry_run102 + walk102 (owner) | upload → check → fix → publish → correct key → regrade, plus every owner screen |
+| W · student journey | ✅ | p92_journey + walk102 (student) + dry run | PASS, 0 problems; the student sees the corrected result |
+| X · regression | ✅ | below | |
+| Y · records | ✅ | DECISIONS › Phase 102, CHANGELOG, PENDING_OWNER › Phase 102, PHASE102_RESUME.md, REGRESSION_SET +2 | |
+
+Regression (`/root/p2/p102_final.sh`, `/root/p2/p102_rerun.sh` → `/root/p2/l102/`):
+- **Build:** `yarn build` rc 0.
+- **Phase 102 suites:** content_check_iso102 20/20, dry_run102 9/9, publish_neet_iso35 33/33, neet180_iso23 39/39.
+- **Phase 105 / Witcircle:** witcard_iso105 21/21 (including the Witcircle byte-diff, 80 steps, 0 differences), witcircle_feed_iso83 42/42, inbound 31/31, ready 19/19.
+- **Phase 93–103e suites** all pass, and integrity176 passes 32/32. On JeeLive, exam_pack_check passes 27/27, and content_before102 (gate flag off) publishes 6 of 8, the same as before.
+- **p62 guards:** 127 suites. 2 stale tests used a 3- or 4-question TEST NEET written mock that now holds correctly: pyq_live_iso37, and g4_proof_iso42, which reuses it. Each was narrowly pinned to flag off for that machine-path step (DECISIONS). Rerun: 25/25 and 259/259.
+- **E1:** a tester-added e1 test (test_tscheck_g4_key_correction) also used a 4-question NEET paper. It now writes a full 180-question TEST paper with the same Q1–Q4, so its scores are unchanged; it passes 1/1. e1_tests then passed 141 three times in a row; one earlier run (straight after the seeding) had a single failure that did not reproduce.
+- **Journey P92:** PASS, 0 problems. Log scan: 12,210 lines, 0 matches. walk102: 38 screens PASS. Switch proof: 14/14. Wit Card card: PASS.
+- **Student A/B** (8 × 5 vs the before tree): worst +0.0 % PASS.
+
+## Phase 103b: final quality sweep (deferred Phase 103 pockets A, E, G, H, I, K, Q, R, S, U, V, X, Y). **CLOSED** (14 Dec 2026), on the independent check `/app/e1_test_reports/iteration_30.json` (12 / 12, 0 bugs) plus the Z1 / Z2 close-out
+Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, storage_root_ok true (root, read-only). Nothing was deployed. Full record: `QUALITY_P103B.md`.
+
+| Pocket | | Evidence |
+|---|---|---|
+| A · parity | ✅ | `PARITY_TABLE_P103.md`: every JeeLive tool and screen has a NeetLive status with evidence. 0 missing |
+| E · delete + restore (JRN-564) | ✅ | `account_iso103b` 10 / 10 (delete, then old PIN 403, then "Wapas lao", then the same id signs in and the result is intact). g5_accounts_iso43 119 / 119 |
+| G · accessibility | ✅ | axe-core at 390 light, 12 student screens: serious + critical 0 after 5 minimal fixes, with 1 owner-approved exception (the report button's Hinglish aria-label). Keyboard 12 / 12 |
+| H · words | ✅ | 72 rendered student screens, 0 hits. Exceptions are listed in QUALITY_P103B |
+| I · brand | ✅ | 72 / 72: NeetLive logo, no "JeeLive", the requested light or dark theme |
+| K · states | ✅ | 6 states × 6: 36 / 36, each with a way back. Fixed: "Home par jao" on a removed paper (testid `error-home`) |
+| Q · speed vs wtA39 | ✅ | 4 × 5 interleaved, worst paired +2.9 %. AB PASS |
+| R · weight vs P92 | ✅ | p92_budget BUDGET PASS (9 / 0 over). Raw +1.3–3.0 kB vs final3 is recorded |
+| S · full walk | ✅ | 168 renders: 165 on the first run, and the 3 bridge-timeout rows pass on the rerun (15 / 15). 0 console errors, 0 sideways scroll |
+| U · JeeLive same | ✅ | Table below |
+| V · owner list | ✅ | `PENDING_OWNER.md` opens with one Hinglish list of 17 items. Domain DONE (verified 14 Dec) |
+| X · regression | ✅ | guards 128 / 128 (words_iso31 caught the reverted label, now 24 / 24); e1 143 twice; Witcircle byte-diff 0; journey P92 0 problems; yarn build OK; isolated DBs 4 / 0 |
+| Y · records | ✅ | This section, CHANGELOG, DECISIONS, PHASE103B_RESUME.md |
+
+**U · JeeLive profile, 103e-closed tree (`/root/p2/wt105A`) vs this tree:**
+| Suite | 103e tree | This tree |
+|---|---|---|
+| exam_pack_check | 27 / 27 | 27 / 27 |
+| master_jee_series_iso181 | 17 / 17 | 17 / 17 |
+| t200_jee_same_iso66 | 6 / 6 | 6 / 6 |
+| witcircle_feed_iso83 (known: NEET feed is NeetLive-only) | 7 / 9 | 7 / 9 |
+| test_iter116_jee_attempt_flow (stale) | 7 failed | 7 failed |
+| test_iter121 / 122 / 123 jee (stale: removed `jee_transfer.storage_request`) | 33 / 39 / 43 errors | 33 / 39 / 43 errors |
+
+**Close-out Z1 / Z2 (after iteration_30):**
+- **Z1 · 404 words:** NeetLive's 404 is now Hinglish: "Yeh page nahi mila", a one-line hint, and "Exams dekho" / "Home par jao" (same testids).
+  - walk103b states: 36 / 36, with `words_404` true on all 6 `/no-such-page-103b` renders (340 / 390 / 1440 × light / dark; `WALK_P103B_z1_states.json`).
+  - JeeLive keeps the English defaults in App.js (words_iso31 26 / 26, of which 2 checks are new).
+- **Z2 · stale JeeLive pytest suites:**
+  - iter122 39 / 39 and iter123 43 / 43 are green, updated to the current `get_object` contract and the seeded exams.
+  - iter121 is retired: iter122 / iter123 supersede it.
+  - iter116 is retired: it needs real JeeLive content. Its behaviour stays guarded under the JeeLive profile by attempt_iso264 45 / 45, chapter_time_iso28 15 / 15, answer_batch_iso94 30 / 30, book_publishing_ext170 64 / 64.
+- **Re-run:** guards 128 / 128; e1_tests 143 twice; JeeLive U rerun (below); isolated DBs dropped.
+- **JeeLive U rerun (this tree):**
+  - exam_pack_check 27 / 27, master_jee_series_iso181 17 / 17, t200_jee_same_iso66 6 / 6: unchanged.
+  - witcircle_feed_iso83 7 / 9: the same known pair as on the 103e tree.
+  - iter122 39 passed, iter123 43 passed.
+  - iter116 and iter121: 1 skipped each (retired).
+- **Isolated DBs:** 20 / 16 → 4 / 0, other DBs unchanged.
+
+## Phase 104: launch and handover. **G12 CLOSED** (built and recorded 17 Dec 2026; no app behaviour changed, docs + read-only scripts only)
+| Pocket | | Evidence |
+|---|---|---|
+| A · launch checklist | ✅ | `LAUNCH_CHECKLIST.md`: 21 steps, each with its owner, status and evidence |
+| B, C, E · save, deploy, domain | ✅ owner | live since 14 Dec; domain verified (root 14 Dec + prod_check104) |
+| D–I + P · production check | ✅ | `scripts/neetlive/prod_check104.py` → `PROD_CHECK104_neetlive.ai.json`: **14 / 15 ok**, 15 requests, all GET, no cookies.<br>Health 200 on apex + www; TLS 55 days; canonical → neetlive.ai; robots + sitemap (15 URLs on the domain, 0 TEST); IndexNow key file; feed 503 off; series coming soon; Rapid Fire hidden; 0 TEST in the public catalogues.<br>The 1 TODO is **"production runs the Phase 103b code: redeploy needed"** (bundle main.55f9c6d8.js has no Hinglish 404). That is the owner's redeploy, not a code fault.<br>Self-test on the preview: 12 / 12 |
+| P · JeeLive production untouched | ✅ by design | no public JeeLive health URL is documented, so no request was sent; no agent tool reaches JeeLive production |
+| Redeploy addendum + J–O owner checklist | ✅ | `DEPLOY_GUIDE_OWNER.md` › Redeploy addendum, Owner production checklist (7 steps, Hinglish) |
+| Q–T · handover | ✅ | `HANDOVER.md`; `handover_check104.py`: 11 switches, 18 site flags, 16 owner tasks, 17 open items, 113 suites. **Missing 0** |
+| U · capacity | ✅ | `CAPACITY_STATEMENT.md` › Final statement (measured ≈ 2,000 full-flow students per pod, 0 lost, 0 score diffs; 10M is an estimate needing the F7 infrastructure) |
+| V · changelog 91–105 | ✅ | `FINAL_CHANGELOG_91_105.md` |
+| W · smoke (JRN-578) + regression | ✅ | `smoke104.py` 16 / 16 (`SMOKE_P104.json`: sign-in, then the 180-question / 4-subject TEST paper, then submit, a result out of 720, the leaderboard and Student Choice; owner home, content check, handbook, live day, Witcircle + Wit Card cards; 0 console errors).<br>Guards 128 / 128; e1_tests 143 twice; Witcircle byte-diff 80 vs 80, 0 differences; yarn build compiled; isolated DBs 15 / 11 → 4 / 0 |
+| X · this record | ✅ | G1–G12 all CLOSED |
+| Y · records | ✅ | `PHASE104_RESUME.md` (project closed), PRD, CHANGELOG |

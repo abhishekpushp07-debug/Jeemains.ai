@@ -2,6 +2,31 @@
 
 None of these stop work. Safe default in brackets until decided.
 
+## Owner ki ek list (Phase 103b, 14 Dec 2026): sab kuch ek jagah, simple Hinglish mein
+Neeche ke purane sections sirf record hain. Kaam isi list se karo. Inmein se koi bhi kaam app ko rokta nahi hai.
+
+| # | Kya karna hai | Kahan / kaise | Jab tak nahi hota |
+|---|---|---|---|
+| 1 | **Domain: DONE (verified 14 Dec 2026).** neetlive.ai aur www.neetlive.ai dono par /api/health 200 ok, TLS sahi, storage_root_ok true | Kuch karna baaki nahi | nothing pending |
+| 2 | Pehla asli NEET paper upload karo | Super Admin › Handbook 01: upload, phir Content check (sab green), phir Live | Library khaali rehti hai |
+| 3 | Asli NEET PYQ papers aur unki keys | Section `neet-ug:pyq` mein publish karo, phir "Google pages: NEET UG PYQ" card On karo | PYQ Google pages band rehte hain (404) |
+| 4 | Chapter-wise books (82 chapters) aur Student Choice | Content check › Chapter pool: har subject mein kam se kam 45 tayyar questions, phir tile On karo | Tile Off rehti hai |
+| 5 | All India NEET Test Series: dates aur papers | "Ab kya karna hai" batata hai 50 mein se kitne din ke paper hain | Koi series scheduled nahi |
+| 6 | Score 650 ka asli bank (Bloodline / Wing Fire PDF + DNA Excel) aur series ke naam | NEET_SCORE650_BANK_FORMAT.md ke format mein (180 questions) | Sirf TEST bank aur working names |
+| 7 | Tags workbooks aur Engine Pack (Matched / Level aur Tags) | Phase 72 / 75 ke format mein | Matched aur Levels khaali rehte hain |
+| 8 | NeetLive guides | Super Admin › Guides mein articles upload karo | Koi guide nahi dikhti |
+| 9 | Witcircle connect day | WITCIRCLE_FEED_KEY aur WITCIRCLE_SERVER_URL deploy settings mein daalo, redeploy karo, phir switch On karo. Rank / Rapid Fire contract Witcircle se lo | Feed 503 off deta hai |
+| 10 | Wit Card key | WITCARD_FEED_KEY (Witcircle key se alag), redeploy karo, phir Wit Card feed On karo. WITCARD_HANDOVER.md unki team ko bhejo | Wit Card ko 503 off milta hai |
+| 11 | Search Console aur IndexNow | DNS TXT se neetlive.ai verify karo, sitemap.xml submit karo, INDEXNOW_KEY set karo | Google khud dhoondhta hai, IndexNow kuch nahi bhejta |
+| 12 | Production owner password | Deploy settings mein ADMIN_EMAIL / ADMIN_PASSWORD (preview wala password nahi) | Preview password sirf preview par chalta hai |
+| 13 | Contact email, tagline, SVG logo, Play Store package | Brand settings mein / deploy settings mein | Contact email nahi dikhta, PNG logo, App-first Off |
+| 14 | NEET rank / college data (app team se) | Rank, Dream, Mission ke liye | "Thodi der mein try karo" (503) |
+| 15 | Platform se poochhna (Emergent Support): `/static/*` ke liye long cache, aur asli 301 / 404 | Support ticket | Abhi bhi sab theek chalta hai, sirf thoda dheema hai |
+| 16 | 10M students tak scale karna (CDN, MongoDB cluster, Redis, workers) | CAPACITY_10M.md › F7, INFRA_PLAN.md §3 | Is pod par ≈ 2,000 full-flow students tak napa gaya hai |
+| 17 | Pillow 12 → 13 upgrade | Iske liye alag tested pocket chahiye (DEPENDENCY_AUDIT_P103.md) | Pillow 12 hi chalta rehta hai |
+
+## Purana record (history, isse pehle ke phases)
+
 ## Owner decides
 | # | Item | Why it's needed | Safe default now |
 |---|---|---|---|
@@ -186,3 +211,16 @@ Full list (37 suites, content kind → NeetLive phase): memory/neetlive/NEEDS_CO
 - **Witcircle keys (non-blocking):** WITCIRCLE_FEED_KEY / WITCIRCLE_SERVER_URL stay unset until the Witcircle connect day; the feed and relays stay Off.
 - **Dependencies (decide later):** Pillow 12 → 13 (owner-upload picture decoding) needs its own tested pocket; the frontend advisories are build-time tooling only (DEPENDENCY_AUDIT_P103.md).
 - **Kept by design (deploy check):** run-once staff stat cleanup, retention timers (PRIVACY_NOTE_P103.md), `.env` not in GitHub. Reasons in SECURITY_REVIEW_P103.md §6.
+
+## Phase 105 (Wit Card feed), owner items
+- **Wit Card key:** get the Wit Card key from the Wit Card team, or generate a long random one and share it with them out of band (never in chat or code). It must be different from the Witcircle key.
+- **Set it and redeploy:** put it in the deploy settings as `WITCARD_FEED_KEY`, then redeploy. Optionally also set `WITCARD_SANDBOX_KEY` for their testing.
+- **Switch On:** after the redeploy, turn Super Admin › Witcircle feed › **Wit Card feed** On. Until then Wit Card gets 503 off; production is unchanged while these are unset.
+- **Handover:** send the Wit Card team `memory/neetlive/WITCARD_HANDOVER.md` and `scripts/neetlive/witcard_examples/`. Tell them that Rank / Dream / Mission / Rapid Fire come from Witcircle's server.
+- **Key change later:** set `WITCARD_FEED_KEY_NEXT`, redeploy, let Wit Card switch, then retire the old key on the card.
+
+## Phase 102 (content readiness), owner items
+- **First real paper:** follow Handbook 01 (Super Admin › Handbook). Upload, run the Content check (every line green), then Live. A failing paper does not go Live and shows the reason.
+- **Student Choice:** check Content check › Chapter pool. Every subject needs at least 45 ready chapter-wise questions (the limits in use) before you turn the Student Choice tile On.
+- **Series:** "Ab kya karna hai" shows how many of the 50 series days have a paper. Give each day its paper.
+- **Partners:** the Witcircle / Wit Card keys are still not set (Phase 105 items above).

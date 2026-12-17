@@ -315,6 +315,11 @@ async def set_status(s, body, u, t, waits=None):
         if s.get('chapter_book_id'):
             return 'chapter'
         return 'Open its upload to finish it first.'
+    if state in ('unlive', 'paused'):
+        from .content_check import relive
+        why = await relive(s)  # Phase 102 Z1: a NeetLive NEET UG paper edited since it passed is checked again before it is shown
+        if why:
+            return why
     why, update = on_change(s, start, body.live_exam, t)
     if why:
         return why

@@ -1,0 +1,23 @@
+/* Phase 102: Content check, Handbook, "Ab kya karna hai" and owner search (Super Admin, NeetLive). Usable from 390 px. */
+.cc-list, .desk-next ul, .desk-results, .cc-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.cc-row { display: grid; gap: .5rem; padding: .75rem; border: 1px solid var(--border, #e5e7eb); border-radius: 12px; }
+.cc-row label { display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; overflow-wrap: anywhere; }
+.cc-row > button { justify-self: start; }
+.cc-checks li { display: grid; grid-template-columns: auto auto 1fr; gap: .4rem; align-items: start; font-size: .875rem; overflow-wrap: anywhere; }
+.cc-checks .is-ok svg, .cc-pool .is-ok, .desk-next .is-done svg { color: #15803d; }
+.cc-checks .is-bad svg, .cc-pool .is-bad, .desk-next .is-todo svg { color: #b91c1c; }
+.cc-verdict { font-weight: 600; font-size: .875rem; }
+.cc-verdict.is-ok { color: #15803d; } .cc-verdict.is-bad { color: #b91c1c; }
+.cc-pool summary { cursor: pointer; padding: .35rem 0; }
+.cc-pool ul { columns: 2 14rem; font-size: .85rem; padding-left: 1rem; }
+.desk-next li a { display: flex; gap: .5rem; align-items: center; padding: .35rem 0; text-decoration: none; color: inherit; overflow-wrap: anywhere; }
+.desk-search-box { display: flex; gap: .5rem; align-items: center; }
+.desk-results a { display: flex; flex-wrap: wrap; gap: .5rem; text-decoration: none; color: inherit; padding: .3rem 0; }
+.handbook-layout { display: grid; grid-template-columns: minmax(12rem, 16rem) 1fr; gap: 1.5rem; align-items: start; }
+.handbook-toc { display: grid; gap: .35rem; }
+.handbook-toc button { display: flex; gap: .4rem; align-items: center; text-align: left; padding: .5rem .6rem; border-radius: 10px; border: 1px solid transparent; background: none; cursor: pointer; font: inherit; transition: background-color .15s ease; }
+.handbook-toc button.is-active, .handbook-toc button:hover { background: var(--muted, #f3f4f6); }
+.handbook-text { max-width: 46rem; line-height: 1.6; overflow-wrap: anywhere; }
+.handbook-text h2 { font-size: 1.25rem; margin: 0 0 .75rem; } .handbook-text h3 { font-size: 1rem; margin: 1.25rem 0 .5rem; }
+.handbook-text ul { padding-left: 1.2rem; }
+@media (max-width: 700px) { .handbook-layout { grid-template-columns: 1fr; } .handbook-toc { grid-auto-flow: row; } }

@@ -3,6 +3,48 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-17 NeetLive Phase 104: launch and handover (G12 CLOSED, project closed)
+- **No app behaviour changed.**
+- **Read-only scripts (LOCAL):**
+  - `prod_check104.py`: GET-only production check. Today 14 / 15; the one open line is "redeploy needed".
+  - `smoke104.py`: 16 / 16 on the preview.
+  - `handover_check104.py`: 0 missing.
+- **Docs:** LAUNCH_CHECKLIST.md, HANDOVER.md, FINAL_CHANGELOG_91_105.md; DEPLOY_GUIDE_OWNER.md (Redeploy addendum + Owner production checklist); CAPACITY_STATEMENT.md › Final; G12 › Phase 104; PHASE104_RESUME.md.
+- **Regression:** guards 128 / 128, e1 143 twice, Witcircle byte-diff 0, yarn build OK.
+
+## 2026-12-14 NeetLive Phase 103b: final quality sweep
+- **CLOSED** (independent check iteration_30: 12 / 12, 0 bugs). Record: memory/neetlive/QUALITY_P103B.md; gate G12 › Phase 103b.
+- **Close-out:**
+  - Z1 (MACHINE + LOCAL): App.js NotFound reads words from the `not_found` block in exam-site.json (NeetLive Hinglish); JeeLive keeps the English defaults; testids unchanged. words_iso31 +2 checks.
+  - Z2 (LOCAL tests only): test_iter122/123 moved to `J.get_object` and seeded exams (green); test_iter116/121 retired with reasons (DECISIONS).
+- **Fixes (MACHINE):**
+  - ErrorBox shows "Home par jao" (`error-home`) on a 404 and in the player's load error.
+  - `.a2-scroll` tables are keyboard-focusable.
+  - The result grid's spoken name is "Q 1 Chhoda".
+  - Radix TabsTrigger no longer sets `aria-controls`.
+  - The current player subject tab's count uses `var(--text)`.
+- **Tools / tests (LOCAL):**
+  - New: `scripts/neetlive/walk103b.py`, `weight_compare103b.py`, `jee_same103b.sh`, `tests/account_iso103b.py` (added to REGRESSION_SET).
+  - Records: PARITY_TABLE_P103.md, WALK_P103B*.json, WEIGHT_P92_p103b.json.
+  - PENDING_OWNER.md now opens with one owner list. Domain is DONE.
+
+## 2026-12-14 NeetLive Phase 102: content readiness and the owner's handbook
+- **CLOSED** on the independent check iteration_29 (9/9, 0 bugs) plus Z1 / Z2.
+- **Close-out Z1:** Off → Live re-checks a NeetLive NEET UG paper whose content changed since it passed (`content_check_digest`; legacy papers without a digest behave as before).
+- **Close-out Z2:** `openapi_snapshot.json` regenerated (543 → 551 paths, +8 Phase 102 routes, 0 removed).
+- **Backend:** `tejas/content_check.py` is the NEET paper checker (180, 45 × 4, A–D, key, pictures, empty, duplicates, +4 / −1 total 720; same constants as grading). Publishing a failing NeetLive NEET UG paper is blocked (site flag `content_check`; JeeLive off). Also: bulk preview / publish (passing papers only), and a Student Choice chapter pool checker. `tejas/owner_desk.py` adds "Ab kya karna hai", owner search (masked phones) and the read-only Handbook. All routes are new (owner only).
+- **Frontend:** Super Admin › Content check (+ Chapter pool) and Handbook; "Ab kya karna hai" and search on the home page (NeetLive only); Students reads `?q=`.
+- **Handbook:** `memory/neetlive/handbook/01–07` (Hinglish) plus the `backend/assets/handbook/` copy. Docs: OWNER_TASKS_P102.md, LABEL_REVIEW_P102.md.
+- **Suites and tools:** `tests/content_check_iso102.py` (20), `tests/dry_run102.py` (9; DRY_RUN_P102.json), `tests/content_before102.py`, `scripts/neetlive/walk102.py` (WALK_P102.json), and `BRIDGE_EMPTY=1` for the bridge.
+- **Q-80:** broken papers that could be published went from 6 of 8 before to 0 of 8 after.
+
+## 2026-12-14 NeetLive Phase 105: Wit Card as a second partner app on feed v1 (production live; Phase 102 still deferred)
+- **CLOSED** on the independent check iteration_28 (9/9, 0 bugs, 0 action items).
+- **Backend (additive):** apps table in `feed_core` (`witcircle` unchanged, `witcard` new: `WITCARD_FEED_KEY` / `_NEXT` / `WITCARD_SANDBOX_KEY`, switch `witcard_feed` Off by default). `verify` / `slots` work per app and slot; the gate is cross-app safe (REQ-614); the picture door opens when any app is open; Wit Card has its own counters (`witcard:` ids) and log (`tejas_feed_log_witcard`). New owner routes `GET/PUT /api/admin/witcard-feed` and `PUT /api/admin/witcard-feed/keys`.
+- **Frontend:** a Wit Card card (`AdminWitcard.js`, testids `witcard-*`) after the unchanged Witcircle card.
+- **Docs and tools:** `WITCARD_HANDOVER.md`, plus `scripts/neetlive/witcard_examples/pull.py` and `pull.mjs` (proven against the sandbox). Suite `tests/witcard_iso105.py` (21 checks, JRN-540–547 + 549); byte-diff tool `tests/witcircle_bytediff105.py`; `tests/feed_speed105.py`; `scripts/neetlive/witcard_card_proof105.py`.
+- With every `WITCARD_*` unset, Witcircle's byte-diff against commit 21a668f shows 0 differences in 80 steps.
+
 ## 2026-12-14 NeetLive Phase 103e: launch safety before the first deploy (Phase 102 deferred)
 - **CLOSED** on the independent check iteration_27 (12/12, 0 bugs). Follow-up (TEST only): `e1_tests/test_tscheck_g8_fixture.py` asserts ≥ 1 open AI issue and resets its TEST issue to `needs_review`, so re-runs stay green (e1_tests 139 passed twice in a row).
 - **APP (MACHINE, flag-gated):** `same_origin_writes` (site.json On for NeetLive, `tejas/exam_site.py` default Off). A browser write whose Origin is the request's own Host is accepted (deploy address before the domain). `tejas/origins.same_host`, `server.py` Protections. Every other origin rule unchanged.

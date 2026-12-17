@@ -50,7 +50,7 @@ export function QGrid({ an, onOpen, detail }) {
             {qs.map(q => {
               const share = detail ? q.class?.correct : null, tag = detail && q.tag ? an.copy.tags[q.tag][0] : '';
               return (
-                <button type="button" key={q.id} className={'a2-qcell o-' + q.outcome + ' tone-' + OUT_TONE[q.outcome] + (detail ? ' detail' : '')} aria-label={`Q${q.number} ${RESULT[q.outcome]}${tag ? ', ' + tag : ''}`}
+                <button type="button" key={q.id} className={'a2-qcell o-' + q.outcome + ' tone-' + OUT_TONE[q.outcome] + (detail ? ' detail' : '')} aria-label={`Q ${q.number} ${RESULT[q.outcome]}${tag ? ', ' + tag : ''}`}
                   title={`Q${q.number} · ${RESULT[q.outcome]}${tag ? ' · ' + tag : ''}${q.time != null ? ' · ' + mmss(q.time) : ''}${share != null ? ` · class mein ${share}% sahi` : ''}`} data-testid={'a2-qgrid-q-' + q.number} onClick={() => onOpen(q.id)}>
                   {q.number}{q.marked && <i className="flag" aria-label="Marked" />}
                   {detail && q.tag && <i className={'tagdot tone-' + TAG[q.tag][0]} aria-hidden="true" />}

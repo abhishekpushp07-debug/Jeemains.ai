@@ -168,6 +168,11 @@ Measured facts behind the decision:
   3. Owner deploys.
   4. Phase 104 remainder (domain, first real paper, handover).
   5. Phase 102 (handbook + content checker) and the deferred Phase 103 pockets (G, H, I, K, Q, R, S) come after the deploy.
+  - Status, 14 Dec 2026:
+    - CLOSED: 101 (iteration_10), 103e (iteration_27), 105 (iteration_28), 102 (iteration_29), 103b (iteration_30).
+    - Deployed to https://neetlive.ai from the 103e code; the domain is verified.
+    - 104 (launch + handover) is CLOSED (iteration_31: 12/12). G12 is closed and the project is closed.
+    - The owner's next step is a redeploy, so that 105 / 102 / 103b reach production.
   6. **Phase 105 · Wit Card feed client (F-37b):** multi-app feed clients on the same pipeline. Each app gets its own key, switch, log and sandbox, and both apps share the same pseudonym. With Wit Card unset, today's behaviour stays exactly as it is. It is built right after the first deploy; its docs are written right before kickoff.
 - **Owner change (Dec 2026):** the Student Choice tile is always visible on student Home. When Choice is closed it shows "jaldi khulega" and opens the closed card. This supersedes the G7 hidden-tile decision.
 

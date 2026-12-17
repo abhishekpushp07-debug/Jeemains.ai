@@ -25,7 +25,7 @@ function Table({ an, name, levels, onDrill, bands }) {
   const told = !bands || an.questions.some(q => q.difficulty_source !== 'card');   // a card level says where it came from once, under the table
   const data = shown.map(l => ({ name: L[l], Sahi: levels[l].correct, Galat: levels[l].incorrect, Chhode: levels[l].skipped }));
   return <>
-    <div className="a2-scroll"><table className="a2-table" data-testid="a2-difficulty-table">
+    <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-difficulty-table">
       <thead><tr><th>Level</th>{COLS.map(c => <th key={c[0]}>{c[1]}</th>)}<th className="w">Accuracy</th>{told && <th>Level kahan se aaya</th>}</tr></thead>
       <tbody>{shown.map(l => {
         const x = levels[l], tried = x.correct + x.incorrect, acc = tried ? Math.round((1000 * x.correct) / tried) / 10 : null;

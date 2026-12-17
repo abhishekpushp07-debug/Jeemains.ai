@@ -1,6 +1,6 @@
 import React from 'react';
 import {NavLink,Navigate,Route,Routes,useLocation,useSearchParams} from 'react-router-dom';
-import {LayoutGrid,Archive,UsersRound,ShieldCheck,ListChecks,Target,SlidersHorizontal,Flame,ClipboardCheck,Crosshair,BookOpenCheck,Newspaper,Palette,Radio,Activity,Server} from 'lucide-react';
+import {LayoutGrid,Archive,UsersRound,ShieldCheck,ListChecks,Target,SlidersHorizontal,Flame,ClipboardCheck,Crosshair,BookOpenCheck,Newspaper,Palette,Radio,Activity,Server,ClipboardList,BookOpen} from 'lucide-react';
 import {useAuth} from '../../lib/auth';
 import MasterHome from './master/MasterHome';
 import MasterExam from './master/MasterExam';
@@ -29,14 +29,17 @@ import AdminWitcircle from './AdminWitcircle';
 import LiveDay from './live/LiveDay';
 import LiveRunbook from './live/LiveRunbook';
 import AdminInfra from './AdminInfra';
+import ContentCheck from './ContentCheck';
+import Handbook from './Handbook';
 import SITE_FLAGS from '../../exam-site.json';
 import {LIVE_DAY} from '../../lib/liveStatus';
 import BookPublishing from '../BookPublishing';
 import {StorageBadge} from '../../components/master/StorageBadge';
 import {useNoIndex,usePageTitle} from '../../lib/pageMeta';
 import '../../book-publishing.css';
+import '../../owner-desk.css';
 
-const LINKS=[['library','Library',Archive],['students','Students',UsersRound],['team','Team',ShieldCheck],['choice','Student Choice',ListChecks],['high-chance','High chance',Flame],['solution','Solution button',BookOpenCheck],['matched','Matched',Target],['score-200',PROFILE.score_name,Crosshair],['levels','Level aur Tags',SlidersHorizontal],['final-check','Final check',ClipboardCheck],['guides','Guides',Newspaper],['brand','Brand',Palette],...(PROFILE.witcircle_feed?[['witcircle','Witcircle feed',Radio]]:[]),...(LIVE_DAY?[['live-day','Live day',Activity]]:[]),...(SITE_FLAGS.infra_card?[['infra','Infra',Server]]:[])];
+const LINKS=[['library','Library',Archive],['students','Students',UsersRound],['team','Team',ShieldCheck],['choice','Student Choice',ListChecks],['high-chance','High chance',Flame],['solution','Solution button',BookOpenCheck],['matched','Matched',Target],['score-200',PROFILE.score_name,Crosshair],['levels','Level aur Tags',SlidersHorizontal],['final-check','Final check',ClipboardCheck],['guides','Guides',Newspaper],['brand','Brand',Palette],...(PROFILE.witcircle_feed?[['witcircle','Witcircle feed',Radio]]:[]),...(LIVE_DAY?[['live-day','Live day',Activity]]:[]),...(SITE_FLAGS.infra_card?[['infra','Infra',Server]]:[]),...(SITE_FLAGS.content_check?[['content-check','Content check',ClipboardList],['handbook','Handbook',BookOpen]]:[])];
 
 function BookRepair(){
  const [params]=useSearchParams();
@@ -85,6 +88,8 @@ export default function AdminWorkspace(){
     {PROFILE.witcircle_feed&&<Route path="witcircle" element={gate(<AdminWitcircle/>)}/>}
     {LIVE_DAY&&<Route path="live-day" element={gate(<LiveDay/>)}/>}
     {LIVE_DAY&&<Route path="live-day/runbook" element={gate(<LiveRunbook/>)}/>}
+    {SITE_FLAGS.content_check&&<Route path="content-check" element={gate(<ContentCheck/>)}/>}
+    {SITE_FLAGS.content_check&&<Route path="handbook" element={gate(<Handbook/>)}/>}
     {SITE_FLAGS.infra_card&&<Route path="infra" element={gate(<AdminInfra/>)}/>}
     <Route path="*" element={<Navigate to="/super-admin" replace/>}/>
    </Routes>

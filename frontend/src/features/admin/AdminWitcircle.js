@@ -10,6 +10,7 @@ import { Button } from '../../components/ui/button';
 import '../../components/player/solution.css';
 import '../../witcircle.css';
 import { WitcircleReady } from './WitcircleReady';
+import { AdminWitcard } from './AdminWitcard';
 
 const when = (t) => (t ? new Date(t * 1000).toLocaleString('en-IN') : 'Abhi tak koi pull nahi');
 
@@ -54,7 +55,8 @@ export default function AdminWitcircle() {
     try { await put('/admin/witcircle-feed', { on: !d.on }); toast.success(d.on ? 'Witcircle feed Off' : 'Witcircle feed On'); await load(); }
     catch (e) { toast.error(e.message); } finally { setBusy(false); }
   }
-  return <section className="sol-admin" data-testid="witcircle-feed-card">
+  return <>
+  <section className="sol-admin" data-testid="witcircle-feed-card">
     <header><span className="solution-kicker"><Radio size={15} aria-hidden="true" /> NEET UG → Witcircle</span><h1>Witcircle feed</h1>
       <p>NEET ka saara Live content Witcircle ke server ko, signed aur version {d.version}. Off ho ya key na ho to har door 503 off deta hai.</p></header>
     <div className="sol-admin-row">
@@ -69,5 +71,7 @@ export default function AdminWitcircle() {
     <WitcircleReady d={d} reload={load} />
     <Relays r={d.relays} reload={load} />
     <Log rows={d.log} />
-  </section>;
+  </section>
+  <AdminWitcard />
+  </>;
 }

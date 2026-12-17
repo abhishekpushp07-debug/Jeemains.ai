@@ -27,7 +27,7 @@ const Row = ({ r, testId, onCompare }) => (
 );
 
 const Table = ({ rows, testId, onCompare }) => (
-  <div className="a2-scroll"><table className="a2-table" data-testid={testId}>
+  <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid={testId}>
     <thead><tr><th>Rank</th><th>Student</th><th>Kul marks</th><th>Din</th><th>Accuracy</th><th>Time</th><th>Dost se</th></tr></thead>
     <tbody>{rows.map(r => <Row key={r.handle} r={r} testId={testId + '-row'} onCompare={onCompare} />)}</tbody>
   </table></div>

@@ -27,7 +27,7 @@ export function useBoard(id, q = '', tick = 0) {
 
 function Rows({ rows, value, onPick, testId }) {
   return (
-    <div className="a2-scroll"><table className="a2-table" data-testid={testId}>
+    <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid={testId}>
       <thead><tr><th>Rank</th><th>Student</th><th>Score</th><th>Attempted</th><th>Accuracy</th><th>Time</th><th /></tr></thead>
       <tbody>{rows.map(r => (
         <tr key={r.handle} className={r.is_you ? 'you' : ''} data-testid={'a2-board-row-' + r.handle}>

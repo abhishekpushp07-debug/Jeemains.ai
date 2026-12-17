@@ -490,6 +490,7 @@ button[role="switch"][data-state="unchecked"] { background-color:hsl(var(--muted
   transition:background-color .15s ease, border-color .15s ease; cursor:pointer; }
 .player-subject-tab small { font-weight:500; font-size:11px; color:var(--text-muted); }
 .player-subject-tab.current { background:color-mix(in srgb, var(--tab-tone) 22%, var(--surface-card)); border-color:var(--tab-tone); box-shadow:inset 0 -3px 0 var(--tab-tone); font-weight:800; }
+.player-subject-tab.current small { color:var(--text); }
 .player-subject-tab:focus-visible { outline:2px solid var(--focus-ring, var(--tab-tone)); outline-offset:2px; }
 .subject-tone-physics { --tab-tone:var(--subj-physics); } .subject-tone-chemistry { --tab-tone:var(--subj-chemistry-line, var(--subj-chemistry)); }
 .subject-tone-botany { --tab-tone:var(--subj-botany); } .subject-tone-zoology { --tab-tone:var(--subj-zoology); }

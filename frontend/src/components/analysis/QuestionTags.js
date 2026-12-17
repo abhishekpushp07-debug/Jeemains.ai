@@ -44,7 +44,7 @@ export function TopicTable({ an, tags, onDrill }) {
   const list = Object.values(rows).sort((a, b) => b.count - a.count);
   if (list.length < 2 || list.length > 40 || !list.some(r => r.count >= 2)) return null;
   return <Block id="topics" kicker="TOPIC-WISE" title="Topic ke hisaab se" note="Topic sawaal ke card se aata hai. Row par tap karo, us topic ke sawaal khulenge.">
-    <div className="a2-scroll"><table className="a2-table" data-testid="a2-topic-table">
+    <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-topic-table">
       <thead><tr><th>Topic</th><th>Sawaal</th><th>Sahi</th><th>Galat</th><th>Chhode</th><th>Accuracy</th></tr></thead>
       <tbody>{list.map(r => <tr key={r.name} className="tap" onClick={() => onDrill(r.name, r.ids)} data-testid={'a2-topic-row-' + r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
         <td><b>{r.name}</b></td><td>{r.count}</td><td>{r.correct}</td><td>{r.incorrect}</td><td>{r.skipped}</td><td>{pc(r.correct + r.incorrect ? Math.round(100 * r.correct / (r.correct + r.incorrect)) : null)}</td></tr>)}</tbody>

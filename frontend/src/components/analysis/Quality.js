@@ -29,7 +29,7 @@ function BySubject({ an }) {
   const data = an.quality.by_subject.map(s => ({ name: s.name, Perfect: s.counts.perfect, Careless: s.counts.wasted, Overtime: s.counts.slow_correct + s.counts.costly_overtime, Confused: s.counts.confused, 'Concept gap': s.counts.concept_gap }));
   return (
     <Block id="quality-subjects" kicker="SUBJECT × TAG" title="Kis subject mein kaisi galti">
-      <div className="a2-scroll"><table className="a2-table" data-testid="a2-quality-table">
+      <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-quality-table">
         <thead><tr><th>Subject</th>{BARS.map(b => <th key={b[0]}>{b[0]}</th>)}</tr></thead>
         <tbody>{data.map(r => <tr key={r.name}><td><b>{r.name}</b></td>{BARS.map(b => <td key={b[0]}>{r[b[0]]}</td>)}</tr>)}</tbody>
       </table></div>

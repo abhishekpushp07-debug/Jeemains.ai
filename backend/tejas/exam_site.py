@@ -27,6 +27,7 @@ JEELIVE = {'builtin': ['jee-main', 'bitsat', 'comedk'], 'home': 'jee-main',
            'auth_soft_address': False,   # Phase 97: an address in its wrong-PIN wait still lets a correct PIN sign in (LOCAL NeetLive: True)
            'signup_ip_limit': None,   # Phase 97: sign-ups per address per 15 min (None: 60 as before; LOCAL NeetLive: 600)
            'infra_card': False,
+           'content_check': False,   # Phase 102: the content checker blocks publishing a NEET UG paper that fails it (LOCAL NeetLive: True)
            'same_origin_writes': False,   # Phase 103e: a write whose Origin is the request's own Host is not cross-origin (LOCAL NeetLive: True)
            'read_wait': False,   # Phase 101: GET reads wait ≤ 1 s for a read slot (LOCAL NeetLive: True)   # Phase 100: the owner's Infra card (LOCAL NeetLive: True)
            'live_day': False,   # Phase 98: the owner's live-day control room, its switches and the student banner (LOCAL NeetLive: True)

@@ -526,6 +526,8 @@ async def publish_ready(book,token,raw,only_mid=None):
             if mock.release_override:raise ValueError('An expired competitive window needs a new edition and future schedule.')
             from .live_window import window as live_window
             data['last_start_at'],data['end_at']=live_window(start,rules['minutes'],book.payload.get('closes_at') if book.payload.get('competitive') else None)
+        from .content_check import gate as content_gate
+        await content_gate(data)  # Phase 102: a NeetLive NEET UG paper that fails the content check is held with its reasons; nothing is saved
         await fence(book,token)
         await sets.update_one({'id':sid},{'$setOnInsert':data},upsert=True)
         await publish_validated(sid,{'confirm':True},await principal(book))

@@ -1,7 +1,7 @@
 """TEST-ONLY iteration 122 (based on 121 + bounded PDF-verifier slot, explicit wrong-owner 409, malformed legacy id 409): owner-only verified JEE transfer importer (tejas/jee_transfer.py) on an ISOLATED DB.
 - DB: iso_harness rebinds every tejas Motor handle to `tejas_isolated_iter105_test` (dropped after). MONGO_URL/DB_NAME untouched.
 - Auth: X-Test-User header -> synthetic users (TEST-ONLY MOCKED `auth.current`; real staff/owner deps still run).
-- Storage: J.storage_request is an in-memory MOCK (GET only). Real PDFs/storage are never contacted.
+- Storage: J.get_object (was J.storage_request before the storage refactor; Phase 103b Z2) is an in-memory MOCK (GET only). Real PDFs/storage are never contacted.
   Because synthetic bytes cannot match real SHA-256s, J.hashlib is shimmed (TEST-ONLY) so that ONLY the mock-generated
   PDF bytes map to the expected bundle hash; every other hash (record digests, tampered bytes) is computed for real.
   The real verify_pdf() size / %PDF- header / hash comparison code therefore runs unchanged.
@@ -71,6 +71,11 @@ def _fake_storage(path):
     return types.SimpleNamespace(content=raw)
 
 
+
+def fake_get_object(ref):   # Phase 103b Z2: jee_transfer now reads bytes via tejas_storage.get_object(ref)
+    return fake_storage('GET', ref).content
+
+
 class _Shim:
     @staticmethod
     def sha256(b=b''):
@@ -84,13 +89,14 @@ def blocked_real(*a, **k):
 
 @pytest.fixture(scope='module', autouse=True)
 def isolated():
-    saved = (J.storage_request, J.hashlib, tejas_storage.request)
-    J.storage_request, J.hashlib, tejas_storage.request = fake_storage, _Shim, blocked_real
+    saved = (J.get_object, J.hashlib, tejas_storage.request)
+    J.get_object, J.hashlib, tejas_storage.request = fake_get_object, _Shim, blocked_real
     run(H.tdbmod.client.drop_database(H.TEST_DB))
     run(H.tdbmod.indexes())
+    from tejas import structure; run(structure.seed())   # Phase 103b Z2: exams are seeded at app start now (the catalogue reads tejas exams)
     yield
     run(H.tdbmod.client.drop_database(H.TEST_DB))
-    J.storage_request, J.hashlib, tejas_storage.request = saved
+    J.get_object, J.hashlib, tejas_storage.request = saved
 
 
 DATA = J.load_bundle()

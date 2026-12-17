@@ -828,3 +828,12 @@ server texts students see; machine-written text is labelled "Auto-generated" (no
 ## 2026-12-14 Phase 103e (launch safety before first deploy)
 - Phase 101 CLOSED (iteration_10 13/13). Phase 103e built: inherited suites green, owner-door walker, privacy note, backup/restore drill, TEST cleanup tool, switch list + proof, prod config checklist, dependency audit, log scan, console sweep, leftover DBs 0, Hinglish deploy guide, deploy blocker fixed (same-host writes, NeetLive only). Regression green; A/B worst +3.0%. Details: memory/neetlive/G12_GATE.md › Phase 103e.
 - Next: owner deploys (DEPLOY_GUIDE_OWNER.md); Phase 102 after deploy.
+
+## 2026-12-17 Phases 105, 102, 103b, 104: NeetLive closed
+- Production live at https://neetlive.ai since 14 Dec (Phase 103e code). Phases 105 (Wit Card feed), 102 (content check + owner handbook) and 103b (final quality sweep, Hinglish 404) are closed on the preview and reach production at the owner's next redeploy.
+- Phase 104 (launch + handover) closed G12. Read-only `prod_check104.py` gives 14 / 15, the 1 open line being "redeploy needed". Docs: HANDOVER.md, LAUNCH_CHECKLIST.md, DEPLOY_GUIDE_OWNER.md (redeploy + owner checklist), CAPACITY_STATEMENT final, FINAL_CHANGELOG_91_105.md.
+- Next (owner):
+  1. Redeploy, then prod_check104 (expect 15 / 15).
+  2. First real NEET paper through the content check.
+  3. Search Console + sitemap.
+  4. Connect day when the Witcircle / Wit Card keys arrive.

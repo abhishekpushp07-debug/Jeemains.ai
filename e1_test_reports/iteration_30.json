@@ -1,0 +1,27 @@
+{
+  "phase": "103b",
+  "passed": 12,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "JRN-568: /xyz-unknown 404 is calm with 'Explore exams' and 'Home' links, but the words are English ('Page not found / This page isn't here'), not Hinglish."},
+    {"type": "note", "severity": "low", "detail": "JRN-565: axe found serious 'list'/'listitem' problems on landing, sign-in and /neet-ug/2027. The flagged nodes carry x-id/x-file-name attributes from the visual-edit wrapper, so they are preview-only. Home, mocks, PYQ, chapters, choice and my-tests had 0 critical/serious problems. I did not run axe or a contrast measure on the player or result screens. Those screens passed the journey check with no console errors."},
+    {"type": "note", "severity": "low", "detail": "JRN-566/567: I scanned for banned words at 390 in light mode on 9 screens; none were found and there was no sideways scroll. Dark mode was checked with dark-mode-navy-persists and the brand with no-jeelive-brand-walk. I did not walk every screen at 1440 in dark mode in this iteration."},
+    {"type": "note", "severity": "low", "detail": "JRN-563 / JRN-569-570: checked from the documents only. PARITY_TABLE_P103.md says 'Missing: 0'. QUALITY_P103B.md records worst speed +2.9 %, p92_budget PASS with 0 over, and JeeLive 'identical on both trees'. I did not re-run jee_same103b.sh."}
+  ],
+  "checks": [
+    {"criterion": "JRN-564 account delete + restore", "name": "tests/account_iso103b.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 10 PASS 10 FAIL 0 (disposable DB dropped)"},
+    {"criterion": "JRN-572 e1_tests", "name": "e1_tests", "lane": "backend", "status": "passed", "evidence": "143 passed in 43.35s"},
+    {"criterion": "JRN-572 content_check_iso102", "name": "tests/content_check_iso102.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 25 PASS 25"},
+    {"criterion": "JRN-572 witcard_iso105", "name": "tests/witcard_iso105.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 21 PASS 21"},
+    {"criterion": "JRN-563 parity table", "name": "PARITY_TABLE_P103.md review", "lane": "backend", "status": "passed", "evidence": "'Missing: 0.'; 41 table rows"},
+    {"criterion": "JRN-569/570 speed/weight/JeeLive", "name": "QUALITY_P103B.md review", "lane": "backend", "status": "passed", "evidence": "Worst +2.9 % AB PASS; BUDGET PASS (9 routes, 0 over); JeeLive U identical on both trees"},
+    {"criterion": "JRN-568 calm 404 / error", "name": "calm-404-and-error-states", "lane": "browser", "status": "passed", "evidence": "404 page with Home link; /attempts/0000... shows error-home, no stack text"},
+    {"criterion": "JRN-565 / JRN-566 axe + words at 390", "name": "p103b-axe-words-390", "lane": "browser", "status": "passed", "evidence": "No JEE/IIT/JoSAA/BITSAT/Maths/JeeLive on 9 screens; no hscroll; focus ring solid 3px; axe serious only list/listitem on wrapper x-id nodes"},
+    {"criterion": "JRN-572 student journey", "name": "p103-student-journey-6000000933", "lane": "browser", "status": "passed", "evidence": "signin->home->player->result->leaderboard, ERRS []"},
+    {"criterion": "JRN-572 owner content check + handbook", "name": "owner-content-check-handbook-desk", "lane": "browser", "status": "passed", "evidence": "overflow 0 on home/CC/HB, errs []"},
+    {"criterion": "JRN-572 owner Witcircle Wit Card", "name": "owner-witcard-card", "lane": "browser", "status": "passed", "evidence": "witcard-feed-card present, ERRS []"},
+    {"criterion": "JRN-567 dark mode + brand", "name": "dark-mode-navy-persists + no-jeelive-brand-walk", "lane": "browser", "status": "passed", "evidence": "navy rgb(11,18,43) persists; jeelive requests 0"}
+  ]
+}

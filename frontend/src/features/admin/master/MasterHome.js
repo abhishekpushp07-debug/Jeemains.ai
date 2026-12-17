@@ -17,6 +17,8 @@ import {SeoPyqSwitch} from '../../../components/admin/SeoPyqSwitch';
 import {NeetSeoPyq} from '../../../components/admin/NeetSeoPyq';
 import {HAS_SHIFTS} from '../../../lib/examProfile';
 import {SeoSearchStudents} from '../../../components/admin/SeoSearchStudents';
+import {NextSteps,OwnerSearch} from '../../../components/admin/OwnerDesk';
+import SITE_FLAGS from '../../../exam-site.json';
 
 export function AttentionLine(){
  const [s,setS]=useState(null);
@@ -45,6 +47,8 @@ function OwnerHome(){
  useEffect(()=>{api('/admin/catalog').then(d=>{setData(d);setError('');}).catch(e=>setError(e.message));},[reload]);
  return <div className="admin-page master-page" data-testid="master-home">
   <AttentionLine/>
+  {SITE_FLAGS.content_check&&<OwnerSearch/>}
+  {SITE_FLAGS.content_check&&<NextSteps/>}
   <StorageAlert/>
   <AppFirstSwitch/>
   <RapidFireSwitch/>

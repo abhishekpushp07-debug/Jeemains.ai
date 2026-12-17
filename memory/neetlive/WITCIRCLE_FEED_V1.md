@@ -102,3 +102,6 @@ The key is the NEW shared `WITCIRCLE_FEED_KEY`, entered by the owner in the secr
 v1 is frozen. Inside v1 only additions are allowed: a new optional field, a new feed in the index, a new optional request header, or a new error code that clients may treat as "retry later". Forbidden inside v1: renaming, removing or retyping a field, changing what a cursor means, changing the signing text, and changing an id. Any of those needs `/api/feed/v1` to keep working while `/api/feed/v2` is added.
 Additions so far:
 - Phase 99: the `students` feed (pseudonym tombstones), 429 + Retry-After, the `X-Feed-Sandbox: 1` header (sandbox only), absolute CDN picture URLs when `MEDIA_CDN_URL` is set, and the second accepted key (`WITCIRCLE_FEED_KEY_NEXT`).
+
+## Phase 105 (14 Dec 2026, additive): a second reader, Wit Card
+Wit Card reads this same contract (same doors, feeds, records, cursors, pseudonyms and sandbox file). It has its own key names (`WITCARD_FEED_KEY` / `WITCARD_FEED_KEY_NEXT` / `WITCARD_SANDBOX_KEY`), its own owner switch (`witcard_feed`, Off by default), and its own rate counters and log. It is pull-only, and the relays and pings stay Witcircle-only. Nothing for Witcircle changed: the byte-diff shows 0 differences. Handover: `WITCARD_HANDOVER.md`.

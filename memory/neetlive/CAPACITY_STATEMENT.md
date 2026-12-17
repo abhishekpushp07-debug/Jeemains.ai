@@ -53,3 +53,23 @@ See CAPACITY_10M.md › Phase 101 gap list and INFRA_PLAN.md §3 (shopping list)
 - managed sharded MongoDB;
 - autoscaling servers with a load balancer that keeps a student on one server ("sticky");
 - a separate machine to generate load, so the generator no longer competes with the app.
+
+## Final statement (Phase 104, 14 Dec 2026 · REQ-661)
+**Measured** on one 4-CPU / 8 GB pod, on throwaway databases, Phase 101:
+- About **2,000 students taking the full NEET paper at once** is this pod's ceiling. At 2,000 the run went normally until the last-minute submit wave, then waited calmly and was stopped at 88 % memory.
+- **0 answers lost** in every run: 162,088 / 162,015 / 204,791 / 324,040 / 486,036 saves.
+- **0 score differences**: every scored student matched the hand-worked score.
+- 0 errors students would see. Busy moments show "thoda ruko" and retry by themselves.
+- Since then no phase has made the student path slower: Phase 103b speed A/B against the start-of-G11 baseline has a worst paired change of +2.9 % (limit +5 %), and page weight is inside the P92 budget.
+
+**Estimate, not measured:**
+- **10,000,000 students on one live paper is a design target**, built from the measured cost of each request (CAPACITY_10M.md §4–5).
+- It needs the infrastructure this pod doesn't have. The gap list is CAPACITY_10M.md › F7 and INFRA_PLAN.md §3:
+  1. a CDN for the static files and question pictures;
+  2. a MongoDB cluster (replica set, then shards for saves and attempts);
+  3. Redis for sessions, boards and the admission lanes;
+  4. a queue + workers for submit and grading;
+  5. many app servers behind the load balancer;
+  6. the platform's long cache and a real 301 / 404.
+- The code already has the switch-over paths for all of these (Phase 100: env REDIS_URL / UPSTASH_*, MEDIA_CDN_URL, QUEUE_URL). Until they are set it runs on today's single-server path.
+- Each step has to be measured again on the real infrastructure before it is called measured.

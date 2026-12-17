@@ -1,7 +1,7 @@
 {
- "doors": 376,
- "routes": 337,
- "owner_get_checked": 75,
+ "doors": 387,
+ "routes": 347,
+ "owner_get_checked": 81,
  "bad": {
   "student": [],
   "anon": [],
@@ -3384,12 +3384,111 @@
    "shape_only": false
   },
   {
+   "method": "GET",
+   "route": "/api/admin/witcard-feed",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/witcard-feed/keys",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "PUT",
+   "route": "/api/admin/witcard-feed",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
    "method": "PUT",
    "route": "/api/admin/witcircle-relays",
    "guard": "owner",
    "student": 403,
    "anon": 401,
    "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/content-check/sets/{item}",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/content-check/papers",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/content-check/bulk-preview",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/content-check/bulk-publish",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/content-check/chapters",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/next-steps",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/search",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/handbook",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
    "shape_only": false
   }
  ]

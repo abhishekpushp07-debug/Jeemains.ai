@@ -87,7 +87,7 @@ function VsClass({ an, X }) {
     <Block id="vs-class" kicker={`${an.class.n} STUDENTS MEIN`} title="Har subject mein aap vs class" info={X.vs_class}
       note={wide ? 'Aapka Score, class ka average, Top 10% ka average aur Topper ka Score.' : `Abhi sirf Topper dikh raha hai. Class average aur Top 10% kam se kam ${an.class.min_finishers} students par khulte hain.`}>
       <SubjectVs rows={rows} />
-      <div className="a2-scroll"><table className="a2-table" data-testid="a2-subject-vs-table">
+      <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-subject-vs-table">
         <thead><tr><th>Subject</th><th>Aap</th>{wide && <th>Class average</th>}{wide && <th>Top 10%</th>}<th>Topper</th>{wide && <th>Average se</th>}</tr></thead>
         <tbody>{rows.map(r => {
           const gap = wide ? r1(r.you - r.average) : 0;

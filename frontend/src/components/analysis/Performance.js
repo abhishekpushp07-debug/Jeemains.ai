@@ -10,7 +10,7 @@ function AllSubjects({ subjects, setName, X }) {
   const sum = k => subjects.reduce((a, g) => a + (g[k] || 0), 0);
   return (
     <Block id="performance" kicker="SAB SUBJECTS" title="Subject vs subject" info={X.attempt_rate} note="Row par tap karo, us subject ka poora hisaab khulega.">
-      <div className="a2-scroll"><table className="a2-table" data-testid="a2-subject-table">
+      <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-subject-table">
         <thead><tr><th>Subject</th><th>Score</th><th className="w">Score %</th><th>Sahi</th><th>Galat</th><th>Chhode</th><th>Dekha hi nahi</th><th>Accuracy</th><th>Attempt rate</th><th>Negative</th><th>Time</th></tr></thead>
         <tbody>{subjects.map(g => (
           <tr key={g.name} className="tap" onClick={() => setName(g.name)} data-testid={'a2-subject-row-' + g.name.toLowerCase()}>
@@ -37,13 +37,13 @@ function OneSubject({ an, g, onDrill, X }) {
         <Tile id="perf-negative" label="Negative marks" value={g.negative ? '−' + g.negative : 0} sub={`${g.incorrect} galat`} tone="bad" ids={ids(q => q.outcome === 'incorrect')} onDrill={onDrill} info={X.negative} />
         <Tile id="perf-not-seen" label="Dekha hi nahi" value={g.not_seen} sub="khula hi nahi" tone="mute" ids={ids(q => q.outcome === 'skipped' && !q.seen)} onDrill={onDrill} info={X.not_seen} />
       </div>
-      <div className="a2-scroll"><table className="a2-table" data-testid="a2-type-table">
+      <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-type-table">
         <thead><tr><th>Type</th><th>Sawaal</th><th>Sahi</th><th>Galat</th><th>Chhode</th><th>Accuracy</th><th>Score</th></tr></thead>
         <tbody>{Object.entries(g.types).map(([t, d]) => <tr key={t}><td><b>{t === 'integer' ? 'Numerical' : 'MCQ'}</b></td><td>{d.count}</td><td>{d.correct}</td><td>{d.incorrect}</td><td>{d.skipped}</td><td>{pc(d.accuracy)}</td><td>{d.score} / {d.maximum}</td></tr>)}</tbody>
       </table></div>
     </Block>
     {g.chapters.length > 0 && <Block id="chapters" kicker="CHAPTER-WISE" title={`${g.name} ke chapters`} info={X.chapters} note="3 se kam sawaal wale chapter par Mazboot / Kamzor nahi likha jaata. Row par tap karo, us chapter ke sawaal khulenge.">
-      <div className="a2-scroll"><table className="a2-table" data-testid="a2-chapter-table">
+      <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-chapter-table">
         <thead><tr><th>Chapter</th><th>Sawaal</th><th>Sahi</th><th>Galat</th><th>Chhode</th><th>Accuracy</th><th>Marks gaye</th><th>Haal</th></tr></thead>
         <tbody>{g.chapters.map(c => (
           <tr key={c.name} className="tap" onClick={() => onDrill(`${g.name} · ${c.name}`, ids(q => q.topic === c.name))} data-testid={'a2-chapter-row-' + c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
@@ -78,7 +78,7 @@ function Sections({ s }) {
   const m = s.main, b = s.bonus;
   return (
     <Block id="sections" kicker="SECTION-WISE" title="Paper ke sections">
-      <div className="a2-scroll"><table className="a2-table" data-testid="a2-section-table">
+      <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="a2-section-table">
         <thead><tr><th>Section</th><th>Score</th><th>Sahi</th><th>Galat</th><th>Chhode</th></tr></thead>
         <tbody>
           {s.sections.map(x => <tr key={x.name}><td><b>{x.name}</b></td><td>{x.score} / {x.maximum}</td><td>{x.correct}</td><td>{x.incorrect}</td><td>{x.skipped}</td></tr>)}

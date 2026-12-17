@@ -24,15 +24,17 @@ async def main():
         await H.tdbmod.indexes(); await structure.seed()
         t = time.time()
         live = {'live_enabled': True, 'start_at': t - 3600, 'end_at': t + 86400 * 30, 'exam': 'NEET UG'}
-        for n in (1, 2):
-            await mkset(f'NM{n}', test_kind='mock', full_length=True, mock_number=n, catalog_section_id='neet-ug:mocks', **live)
-        for n, subj in enumerate(('Botany', 'Zoology', 'Botany'), 1):
-            await mkset(f'NC{n}', test_kind='chapter', chapter_book_id='TEST_CB22', chapter_subject=subj, chapter_number=n, catalog_section_id='neet-ug:chapters', **live)
-        await mkset('NP25', test_kind='pyq', master_pyq=True, pyq_year=2025, display_title='NEET UG PYQ · 2025', catalog_section_id='neet-ug:pyq', **live)
-        await mkset('NP24', test_kind='pyq', master_pyq=True, pyq_year=2024, status='draft', catalog_section_id='neet-ug:pyq', **live)
-        await mkset('NA1', test_kind='mock', full_length=True, catalog_section_id='neet-ug:mocks', archived=True, archived_at=t, archived_reason='TEST archived', **live)
-        from neet180_iso23 import paper as neet180, RULES as R180
-        n180 = await mkset('N180', questions=neet180(), title='TEST NEET 180 speed', test_kind='mock', full_length=True, catalog_section_id='neet-ug:mocks', rules=dict(R180), **live)
+        n180 = None
+        if os.environ.get('BRIDGE_EMPTY') != '1':   # Phase 102: BRIDGE_EMPTY=1 = production-like, no content at all
+            for n in (1, 2):
+                await mkset(f'NM{n}', test_kind='mock', full_length=True, mock_number=n, catalog_section_id='neet-ug:mocks', **live)
+            for n, subj in enumerate(('Botany', 'Zoology', 'Botany'), 1):
+                await mkset(f'NC{n}', test_kind='chapter', chapter_book_id='TEST_CB22', chapter_subject=subj, chapter_number=n, catalog_section_id='neet-ug:chapters', **live)
+            await mkset('NP25', test_kind='pyq', master_pyq=True, pyq_year=2025, display_title='NEET UG PYQ · 2025', catalog_section_id='neet-ug:pyq', **live)
+            await mkset('NP24', test_kind='pyq', master_pyq=True, pyq_year=2024, status='draft', catalog_section_id='neet-ug:pyq', **live)
+            await mkset('NA1', test_kind='mock', full_length=True, catalog_section_id='neet-ug:mocks', archived=True, archived_at=t, archived_reason='TEST archived', **live)
+            from neet180_iso23 import paper as neet180, RULES as R180
+            n180 = await mkset('N180', questions=neet180(), title='TEST NEET 180 speed', test_kind='mock', full_length=True, catalog_section_id='neet-ug:mocks', rules=dict(R180), **live)
         phones = []
         for _ in range(7):
             phone = '95' + str(uuid.uuid4().int)[:8]

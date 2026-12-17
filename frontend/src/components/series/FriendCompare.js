@@ -44,7 +44,7 @@ export function FriendCompare({ handle, onClose }) {
   return <section ref={box} className="sh-card fc" data-testid="friend-compare">{head}
     <p className="sh-dates">Sirf live attempt, sirf un dinon ke jinka result khul chuka hai. Har din ke marks aur us din ka Rank. Phone number kabhi nahi dikhta.</p>
     <Tally rows={rows} them={d.them.name} />
-    {rows.length ? <div className="a2-scroll"><table className="a2-table" data-testid="friend-compare-table">
+    {rows.length ? <div className="a2-scroll" tabIndex={0}><table className="a2-table" data-testid="friend-compare-table">
       <thead><tr><th>Din</th><th>Aap</th><th>{d.them.name}</th></tr></thead>
       <tbody>{rows.map(r => {
         const win = r.you && r.them ? (r.you.score > r.them.score ? 'you' : r.them.score > r.you.score ? 'them' : '') : '';

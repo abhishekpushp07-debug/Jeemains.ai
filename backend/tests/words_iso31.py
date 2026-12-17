@@ -45,6 +45,11 @@ async def main():
     check('JRN-258 Rank on NeetLive: NeetRank (marks out of 720, tools coming soon), no JoSAA / BITSAT / COMEDK words', 'function NeetRank' in rank and not re.search(r'JoSAA|BITSAT|COMEDK|IIT|NIT\b', rank))
     mc, ma = (FE / 'components/mission/MissionCard.js').read_text(), (FE / 'components/mission/missionApi.js').read_text()
     check('JRN-258 Mission: NEET default words, marked pending for the owner story', 'har NEET student' in mc and 'free NEET UG prep' in ma and 'PENDING' in ma)
+    nf, app = json.loads((FE / 'exam-site.json').read_text()).get('not_found') or {}, (FE / 'App.js').read_text()   # Phase 103b Z1 (additive)
+    check('JRN-257 the 404 page on NeetLive: calm Hinglish words from exam-site.json, same two links', nf.get('title') == 'Yeh page nahi mila' and nf.get('exams') == 'Exams dekho'
+          and nf.get('home') == 'Home par jao' and bool(nf.get('hint')) and not re.search(r'JEE|IIT|\bAI\b', json.dumps(nf)), nf)
+    check('JRN-257 the 404 page on JeeLive keeps its English (defaults in App.js, testids unchanged)', "title: 'This page isn’t here'" in app and "exams: 'Explore exams'" in app
+          and all(t in app for t in ('not-found-page', 'not-found-exams', 'not-found-home', 'not-found-free-mocks')))
     led = subprocess.run([sys.executable, '/app/scripts/neetlive/word_ledger_p31.py'], capture_output=True, text=True).stdout
     OUT['ledger'] = led.strip()
     check('JRN-260 word ledger: 0 open (frontend + backend student messages), every kept row reasoned', led.rstrip().endswith('open 0'), led[-200:])

@@ -1,4 +1,5 @@
 import { LiveBanner } from './components/LiveBanner';
+import SITE from './exam-site.json';
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import {
   BrowserRouter,
@@ -178,12 +179,14 @@ function LegacyUploads() {
 function StudioHome() {
   return <Navigate to="/super-admin" replace />;
 }
+// Phase 103b Z1: a site may give the 404 its own words (LOCAL "not_found" in exam-site.json; NeetLive Hinglish); JeeLive keeps its English.
+const NF = {h1: 'Page not found', title: 'This page isn’t here', hint: 'Use Explore exams to find an available practice set.', exams: 'Explore exams', home: 'Home', ...SITE.not_found};
 function NotFound() {
-  return <div className="container page" data-testid="not-found-page"><h1 className="sr-only">Page not found</h1><Empty title="This page isn’t here" action={<div className="not-found-links">
-    <Button asChild className="btn btn-primary"><a href="/exams" data-testid="not-found-exams">Explore exams</a></Button>
-    <Button asChild variant="outline"><a href="/" data-testid="not-found-home">Home</a></Button>
+  return <div className="container page" data-testid="not-found-page"><h1 className="sr-only">{NF.h1}</h1><Empty title={NF.title} action={<div className="not-found-links">
+    <Button asChild className="btn btn-primary"><a href="/exams" data-testid="not-found-exams">{NF.exams}</a></Button>
+    <Button asChild variant="outline"><a href="/" data-testid="not-found-home">{NF.home}</a></Button>
     <Button asChild variant="outline"><a href="/neet-ug/free-mock-tests" data-testid="not-found-free-mocks">Free NEET UG mocks</a></Button></div>}>
-    Use Explore exams to find an available practice set.
+    {NF.hint}
   </Empty></div>;
 }
 const SEO_PATHS = ['/about', '/how-we-check', '/neet-ug/2027', '/neet-ug/free-mock-tests', '/neet-ug/pyq', '/neet-ug/chapter-wise/physics',

@@ -4,6 +4,7 @@ Run (bridge must be up): cd /app/backend && python -m pytest tests/test_iter116_
 """
 import json, time, uuid
 import pytest, requests
+pytest.skip("RETIRED Phase 103b Z2: needs iso_bridge_jee_iter116 to copy JeeLive's 78 real published JEE chapter sets and read real customer PDFs; this project has none (and real-data reads break the TEST-only rule). The behaviour stays guarded by attempt_iso264 45/45, chapter_time_iso28 15/15, answer_batch_iso94 30/30, book_publishing_ext170 64/64 under the JeeLive profile, and e1_tests.", allow_module_level=True)
 
 B = 'http://127.0.0.1:8765'
 CH1 = {'Physics': 90, 'Mathematics': 120, 'Chemistry': 70}

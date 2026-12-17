@@ -145,7 +145,7 @@ export default function Player() {
   if (!a || !q)
     return (
       <div className="container page">
-        <ErrorBox error={error} retry={load} />
+        <ErrorBox error={error} retry={load} home />
         {!error && <Loading />}
       </div>
     );

@@ -65,7 +65,7 @@ export const Loading = ({ text = "Loading your workspace…" }) => (
     <Skeleton className="loading-skeleton" />
   </div>
 );
-export const ErrorBox = ({ error, retry }) =>
+export const ErrorBox = ({ error, retry, home }) =>
   error ? (
     <div className="error-box" role="alert" data-testid="request-error">
       <AlertCircle size={19} />
@@ -79,6 +79,11 @@ export const ErrorBox = ({ error, retry }) =>
           >
             Try again <ArrowRight size={15} />
           </Button>
+        )}
+        {(error?.status === 404 || home) && (
+          <Link className="text-button" to="/home" data-testid="error-home">
+            Home par jao <ArrowRight size={15} />
+          </Link>
         )}
       </div>
     </div>

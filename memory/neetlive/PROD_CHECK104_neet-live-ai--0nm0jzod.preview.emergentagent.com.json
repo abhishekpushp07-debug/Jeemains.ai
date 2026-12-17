@@ -1,0 +1,220 @@
+{
+ "at": "2026-12-17T07:48:22.769551+00:00",
+ "base": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com",
+ "results": [
+  {
+   "check": "health neet-live-ai--0nm0jzod.preview.emergentagent.com",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "service": "neetlive.ai",
+    "version": "1.0.0",
+    "storage_root_ok": true
+   },
+   "next_step": null
+  },
+  {
+   "check": "TLS neet-live-ai--0nm0jzod.preview.emergentagent.com",
+   "ok": true,
+   "detail": "certificate valid, 76 days left",
+   "next_step": null
+  },
+  {
+   "check": "canonical on the home page",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "canonical": [],
+    "note": "preview dev server has no prerender: informational only"
+   },
+   "next_step": null
+  },
+  {
+   "check": "robots.txt",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "sitemap_line": [
+     "Sitemap: https://neetlive.ai/sitemap.xml"
+    ]
+   },
+   "next_step": null
+  },
+  {
+   "check": "sitemap.xml",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "urls": 0,
+    "all_on_domain": true,
+    "test_hits": 0
+   },
+   "next_step": null
+  },
+  {
+   "check": "IndexNow key file",
+   "ok": true,
+   "detail": {
+    "key_file": "/152a09eca5e14e0976857ce2f049734f.txt",
+    "status": 200
+   },
+   "next_step": null
+  },
+  {
+   "check": "partner feed is off (503 off) until connect day",
+   "ok": true,
+   "detail": {
+    "status": 503,
+    "body": "{\"off\":true}"
+   },
+   "next_step": null
+  },
+  {
+   "check": "test series shows \"coming soon\" (no public series yet)",
+   "ok": true,
+   "detail": {
+    "status": 200,
+    "items": 0
+   },
+   "next_step": null
+  },
+  {
+   "check": "Rapid Fire hidden (no public Rapid Fire page or link)",
+   "ok": true,
+   "detail": {
+    "sitemap_rapid_urls": 0
+   },
+   "next_step": null
+  },
+  {
+   "check": "0 TEST fixtures visible in public catalogues",
+   "ok": true,
+   "detail": {
+    "/api/public/pyq": [
+     200,
+     0
+    ],
+    "/api/public/neet-ug/pyq": [
+     200,
+     0
+    ],
+    "/neet-ug/free-mock-tests": [
+     200,
+     0
+    ],
+    "/api/series": [
+     200,
+     0
+    ],
+    "/sitemap.xml": [
+     200,
+     0
+    ]
+   },
+   "next_step": null
+  },
+  {
+   "check": "production runs the Phase 103b code (Hinglish 404 in the shipped bundle)",
+   "ok": true,
+   "detail": {
+    "unknown_url_status": 200,
+    "bundle": [
+     "/static/js/bundle.js"
+    ],
+    "bundle_status": 200,
+    "phase103b_404_words": true,
+    "phase103b_error_home": true
+   },
+   "next_step": null
+  },
+  {
+   "check": "this script sent only GET requests, no cookies, no sign-in",
+   "ok": true,
+   "detail": {
+    "requests": 13,
+    "non_get": 0
+   },
+   "next_step": null
+  }
+ ],
+ "requests": [
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/health",
+   "status": 200,
+   "bytes": 181
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/",
+   "status": 200,
+   "bytes": 11804
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/robots.txt",
+   "status": 200,
+   "bytes": 147
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/sitemap.xml",
+   "status": 200,
+   "bytes": 11804
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/public/indexnow-key",
+   "status": 200,
+   "bytes": 89
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/152a09eca5e14e0976857ce2f049734f.txt",
+   "status": 200,
+   "bytes": 32
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/feed/v1",
+   "status": 503,
+   "bytes": 12
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/series",
+   "status": 200,
+   "bytes": 113
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/public/pyq",
+   "status": 200,
+   "bytes": 125
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/api/public/neet-ug/pyq",
+   "status": 200,
+   "bytes": 23
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/neet-ug/free-mock-tests",
+   "status": 200,
+   "bytes": 11804
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/xyz-unknown-104",
+   "status": 200,
+   "bytes": 11804
+  },
+  {
+   "method": "GET",
+   "url": "https://neet-live-ai--0nm0jzod.preview.emergentagent.com/static/js/bundle.js",
+   "status": 200,
+   "bytes": 4203186
+  }
+ ]
+}

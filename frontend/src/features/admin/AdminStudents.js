@@ -88,7 +88,7 @@ function StudentRow({student,onChanged}){
 }
 
 export default function AdminStudents(){
- const [query,setQuery]=useState(''),[page,setPage]=useState(1),[data,setData]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[reload,setReload]=useState(0);
+ const [query,setQuery]=useState(()=>new URLSearchParams(window.location.search).get('q')||''),[page,setPage]=useState(1),[data,setData]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(true),[reload,setReload]=useState(0);
  useEffect(()=>{
   const controller=new AbortController();setBusy(true);setError('');
   const timer=setTimeout(()=>{api('/admin/students?'+new URLSearchParams({q:query,page:String(page)}),{signal:controller.signal}).then(value=>{if(!controller.signal.aborted)setData(value);}).catch(e=>{if(!controller.signal.aborted)setError(e.message);}).finally(()=>{if(!controller.signal.aborted)setBusy(false);});},250);

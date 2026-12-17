@@ -106,6 +106,7 @@ from tejas import seo_students
 from tejas import rapid_fire_link
 from tejas import brand_page
 from tejas import feed_api
+from tejas import content_check, owner_desk
 from tejas import witcircle_relay
 from tejas.contracts import EnvelopeResponse, error_response, request_id
 from tejas_storage import StorageError, StorageWaiting
@@ -485,6 +486,8 @@ for module in [
     brand_page,
     feed_api,
     witcircle_relay,
+    content_check,
+    owner_desk,
 ]:
     app.include_router(module.router)
 
