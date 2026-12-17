@@ -1,0 +1,54 @@
+{
+  "summary": "Retest of the iteration 237 findings in NEET mode at 390x844 and 340x720, plus a quick regression check. Signed in as TEST account 9000004282 (read-only), owner switch college_tools.on left on. FIXED and checked: (1) all 5 college tiles show NEW and Rank World has no badge; (2) the state rank box sits in a row with no big gap for TN/Telangana/Jharkhand/J&K/Kerala (Cut off and College world); (3) compare with state Atlantis returns 422, and a bad category also returns 422; (4) state rank 999999 shows the inline xc-input-error 'Kerala medical rank (KEAM / CEE): 1 se 5,00,000 ke beech poora ank daalo.', with no API call and no xc-error; (5) the NEET xc-card brand reads WITCIRCLE, and the JEE tab still has JEELIVE text; (6) no 'MBBS | MBBS' in Cut off, Target or xc-sheet rows, counts read '1 course', the course picker title is 'Course' with 'All courses', and the list heading is 'Top college-course'; (7) 'Lohia' shows 1 entry, 'KG MED' shows 1 KGMU entry, and no college has city 'Uttar Pradesh', 'UP' or 'Lucknow Muslim Minority'; (8) the only require cycle is TargetMarks <-> XLists, which existed before; (9) Dream with Kerala + 999999 shows xdr-check and all 5 dream cards load using the profile; (10) at 340px the AIR label reads 'NEET AIR' and a full Dream chooser reads '5 chune ja chuke'. STILL OPEN: at 340px the home state chooser cuts 'Jammu and Kashmir' to 'Jammu and Kash…' (it fits at 390px). Regression: Cut off, Target, College world (UP+560: AIR 27,700–33,100, 306 of 1342 in reach), Compare (no exam switch in NEET), Dream add, remove and reload all work. JEE tab x-tools work for Advanced (IIT Bombay vs IIT Delhi) and WBJEE (Jadavpur vs Calcutta). Backend adv/wb are unchanged. NEW findings: a JEE regression where the compare table heading read 'BRANCHS' (fixed by T1); the NEET card said 'COLLEGE-BRANCH IN REACH' (fixed by T1); a HIGH data bug where S N Medical College Agra shows F.H. Medical College's UP state rows (closing 7–8 lakh AIR) and comes out as the #1 'Safe' result for 560 marks in UP; and more duplicates and bad cities remain. Deprecated packages detected: none (no expo-av, expo-barcode-scanner or expo-background-fetch).",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/rank/x/neet/predict, /college (data from tools/rank_data/build_neet.py)", "issue": "Wrong college match. MCC 'S N Medical College, Agra' (id 182) gives toks() = {'AGRA'}, the same as private 'F.H. Medical College, Agra', so same() scores 1.0 and F.H.'s UP state-quota rows (closing R1 7,15,417 to Stray 8,88,629 AIR) are attached to id 182 as 'Govt · UP state quota · Open'. The real S N Agra is listed again separately as id 1227 'Sarojini Naidu Medical College, Agra' (closing about 10.5k), and that entry has no AIQ rows: in Dream with Kerala as home state it shows 'koi seat nahi'. Result: College world for UP + 560 marks ranks 'S N Medical College, Agra' #1 Safe. 299 MCC colleges reduce to 1 or 0 tokens (e.g. 'G. S. / L. T. / T. N. Medical College Mumbai' all become {'MUMBAI'}, 'Government Medical College, Kota' becomes {'KOTA'}), so the same thing can happen to them.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/rank/x/neet/meta colleges", "issue": "5 duplicate pairs remain (same normalised name, same state): Maharani Laxmi Bai/Laxmibai Jhansi (178/1225), RG Kar/R.G. KAR Kolkata (201/1332), ESIC Bangalore (55/862), ESIC Gulbarga (282/866), ASMC Siddharth Nagar/Siddharthnagar (1218/391). Near-duplicate: Career PG Institute of Dental Sciences Lucknow (1280 and 1281 '(muslim Minority)'). S N Agra (182) is the same college as Sarojini Naidu Agra (1227)."},
+      {"endpoint": "GET /api/rank/x/neet/meta colleges[].city", "issue": "About 150 colleges have a bad city taken from the name or address, and these show in the chooser subtitle. Examples: 'College' (41), 'Hospital' (18), 'Medical' (8), 'Research', 'Sciences', 'Institute', 'Of', 'CH', 'RR', 'GT', '-', 'Mumbai - 400001', 'Gaya-823004', 'Chennai1', 'Chennai Private University', 'Vardhman Mahavir Medical College Safdarjung Hospital', 'Parameshwaramangalam - 2 - Private'."},
+      {"endpoint": "college kind (state lists)", "issue": "Private colleges labelled Govt: Madhubani Medical College (676) and N.M.C.&H. Sasaram (681) in Bihar (state MBBS close 5.3 lakh and 2.9 lakh AIR), and Karpaga Vinayaga Institute of Dental Sciences (605) in TN. Assam govt MBBS state-quota 'Open' rows close at 8–11.8 lakh AIR at Stray (ids 4, 5, 6, 415, 471, 476, 479, 484, 604, 658, 659, 661). Check whether this is real or a parsed list or rank-type error."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "HomeStateChooser (XState.tsx:26)", "issue": "At 340px 'Jammu and Kashmir' is cut to 'Jammu and Kash…' (the text box is 130px wide; scrollWidth > clientWidth). It fits at 390px.", "testID": "xc-state / xdr-state / xcut-state", "priority": "LOW"},
+      {"component": "XCompare table (JEE)", "issue": "REGRESSION: the heading read 'BRANCHS' because of unitOf().One + 's'. FIXED by T1 to use unitOf().many.", "testID": "xcmp-row-branches", "priority": "MEDIUM (fixed)"},
+      {"component": "XCard reach line (NEET)", "issue": "Read '306 OF 1342 COLLEGE-BRANCH IN REACH' in NEET. FIXED by T1 and now reads 'COLLEGE-COURSE'.", "testID": "xc-card-reach", "priority": "LOW (fixed)"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "College world / Cut off form, no state rank state", "issues": ["When the home state has no state rank (none chosen, or UP), the gap between the marks row and the category toggles is 36px. With the state rank box it is 24px, so an empty row wrapper still adds about 12px."]},
+      {"screen": "NEET Compare table", "issues": ["With 1 course per college, the 'MBBS' section heading is followed by 'MBBS' in every cell, and the Toughest, MBBS and Easiest rows are all the same. Consider hiding the repeated rows for NEET."]},
+      {"screen": "College chooser", "issues": ["Some names show raw MCC caps, e.g. 'FACULTY OF DEN SCI, KG MED UNIV,LUCKNOW'."]},
+      {"screen": "Dream college", "issues": ["With an invalid state rank, the cards say 'Marks daalo to dikhega kitne door' even though marks 600 were typed, because the score is dropped. Acceptable, but the xdr-check line is the only clue."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_t1_neet_x_tools_iter237.py", "/app/test_reports/pytest/pytest_iter238.xml"],
+  "action_items": [
+    "HIGH: build_neet.py: do not match on city-only token sets. If min(len(t), len(mt)) <= 1, require exact name equality or an explicit alias. Add aliases 'S N' -> 'SAROJINI NAIDU', 'L T' -> 'LOKMANYA TILAK', 'G S' -> 'SETH GS', 'T N' -> 'TOPIWALA NATIONAL', 'B J', 'R N T', 'GMC <city>'. Rebuild and check that id 182 merges with 1227 and that F.H. Medical College Agra keeps its own rows.",
+    "Merge the 5 remaining same-name duplicates (Jhansi, RG Kar, ESIC Bangalore, ESIC Gulbarga, Siddharthnagar). Normalise by removing dots and spaces ('Laxmi Bai' = 'Laxmibai', 'R.G.' = 'RG', 'Siddharth Nagar' = 'Siddharthnagar').",
+    "Fix city extraction: never use generic words (College, Hospital, Medical, Research, Sciences, Institute, Of, CH, RR, GT) or PIN codes as a city. Fall back to the last comma part of the name that is a real place, or leave the city blank.",
+    "Check the Govt/Private kind for Bihar Madhubani/Sasaram and TN Karpaga Vinayaga, and check the Assam state-quota AIR closes (8–11 lakh).",
+    "340px: let the home state name wrap to 2 lines, or hide the 'home state' text when the name is long, so 'Jammu and Kashmir' shows in full.",
+    "Remove the empty wrapper gap under the score row when StateRankField returns null (render the wrap View only when own != null).",
+    "Optional: break the TargetMarks <-> XLists require cycle (it existed before; XState is no longer part of any cycle)."
+  ],
+  "critical_code_review_comments": [
+    "build_neet.py same(): when both names reduce to 1 token, inter / union = 1.0, so any two colleges in the same city with initial-only names match. This is the root cause of the S N Agra / F.H. Agra mix-up.",
+    "XLists.tsx compare heading used One + 's' (JEE 'Branchs'). unitOf already provides 'many'; use it everywhere.",
+    "/api/rf/bank/part?exam=NEET returns 410 twice on Rank tab load (Rapid Fire bank prefetch in NEET mode). This is not related to Rank; check whether the NEET bank prefetch should be skipped."
+  ],
+  "updated_files": [
+    "/app/frontend/src/rank/XLists.tsx (compare 'branches' label: unitOf().many capitalised; fixes the JEE 'BRANCHS' regression)",
+    "/app/frontend/src/rank/XTools.tsx (XCard reach line uses unitOf(m.exam).one: NEET 'COLLEGE-COURSE', JEE stays 'COLLEGE-BRANCH')",
+    "/app/backend/tests/test_t1_neet_x_tools_iter237.py (5 iteration 238 tests added)"
+  ],
+  "success_rate": {"backend": "90% (18/20; the 2 failures are data bugs: duplicates and S N Agra rows)", "frontend": "about 93% (9.5 of 10 retest items pass; the J&K cut at 340px is still open; the regression check passed after the 2 label fixes)"},
+  "seed_data_creation": "None. Dream and Compare picks are stored only in the browser (localStorage) of the throwaway test context. No DB writes and no /api/jl writes beyond sign-in.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Sign-in: input[placeholder='Mobile number'] + entry-pin-input, then get_by_text('Sign in', exact=True).last. NEET via init script (wc.paint.v1 and wc.type.v1). For JEE, use a NEW browser context with paint 'JEE' and type exam 'JEE'; in Compare use cmp-mode-x, then xcmp-exam-adv/wb. Sheet options: <sheet>-<id>; filter to numeric ids, because the sheet input also matches the prefix. CollegeSearch has an input inside [data-testid=<sheet>]. After page.reload, wait about 4s before tapping tiles. Backend test file test_t1_neet_x_tools_iter237.py now has 20 tests; test_no_duplicate_institutes_same_state and test_sn_agra_no_bogus_state_rows fail until build_neet.py is fixed and the data rebuilt.",
+  "rca_of_issue": "S N Agra wrong rows: tools/rank_data/build_neet.py toks() removes STOP words, 1-letter words and the state. 'S N Medical College, Agra' and 'F.H. Medical College, Agra' both become {'AGRA'}, and same() returns 1.0, so the state list rows of F.H. (private, closing about 8 lakh AIR) are joined to MCC id 182 (Govt). The real S N (listed in the UP list as 'Sarojini Naidu Medical College, Agra') did not match 182 and became a new entry, id 1227. Repro: POST /api/rank/x/neet/college {id:182, category:GEN, state:'Uttar Pradesh'} returns 'UP state quota · Open' with close 715417 to 888629. Mitigation: require more than 1 shared non-city token or an alias, and add initial aliases."
+}

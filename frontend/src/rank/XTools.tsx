@@ -20,7 +20,9 @@ import { useTarget } from "./TargetMarks";
 import { branchLabel } from "./InputCard";
 import { shareX } from "./share";
 import { Cells, Notes, ProfileFields, RowCard, ScoreFields, useXMeta, xStyles, YouLine } from "./XParts";
-import { toXBody, XBody, xCollege, xEstimate, XExam, XItem, XMeta, xPredict, XResult, useXProfile } from "./xApi";
+import { countOf, groupSub, toXBody, unitOf, XBody, xCollege, xEstimate, XExam, XItem, XMeta, xPredict, XResult, useXProfile } from "./xApi";
+
+const groupLabel = (e: XExam, b: string[]) => e !== "neet" ? branchLabel(b) : b.length === 0 ? "All courses" : b.length === 1 ? b[0] : `${b.length} courses`;
 
 function MetaGate({ exam, prefix, children }: { exam: XExam; prefix: string; children: (m: XMeta) => React.ReactNode }) {
   const { meta, error, retry } = useXMeta(exam);
@@ -41,7 +43,7 @@ function XCard({ m, r, cardRef, testID }: { m: XMeta; r: XResult; cardRef: CardR
     {r.lines.length > 1 ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: space.md }}>
       {r.lines.slice(1).map(l => <Small key={l.label} label={l.label} value={fmtRange(l.range)} />)}
     </View> : null}
-    {r.total ? <Hairline testID={`${testID}-reach`} label={`${r.in_reach} OF ${r.total} COLLEGE-BRANCH IN REACH`} /> : null}
+    {r.total ? <Hairline testID={`${testID}-reach`} label={`${r.in_reach} OF ${r.total} COLLEGE-${unitOf(m.exam).one.toUpperCase()} IN REACH`} /> : null}
   </MetalCard>;
 }
 
@@ -123,9 +125,9 @@ function XCollegesBody({ m }: { m: XMeta }) {
   const row = (it: XItem, testID: string, n?: number) => <XItemCard key={`${testID}-${it.id}`} it={it} n={n} trend={d!.trend_label} testID={testID} onPress={() => setSheet(it.inst)} />;
   return <>
     {open || !body ? <Strip form title={`Your ${m.name} score`} testID="xc-input">
-      <ScoreFields m={m} p={p} set={set} prefix="xc" onSubmit={() => show()} />
       <ProfileFields m={m} p={p} set={set} prefix="xc" />
-      <View style={xStyles.wrap}><Toggle testID="xc-branch" label={branchLabel(branches)} on={branches.length > 0} caret onPress={() => setPicker(true)} /></View>
+      <ScoreFields m={m} p={p} set={set} prefix="xc" onSubmit={() => show()} />
+      <View style={xStyles.wrap}><Toggle testID="xc-branch" label={groupLabel(m.exam, branches)} on={branches.length > 0} caret onPress={() => setPicker(true)} /></View>
       {problem ? <T testID="xc-input-error" w="semibold" size={13} color={colors.error}>{problem}</T> : null}
       <FormButton testID="xc-show" label="Show" busy={t.busy && !d} onPress={() => show()} />
     </Strip> : <Summary testID="xc-input-collapsed" text={d?.result.summary ?? m.name} onEdit={() => setOpen(true)} />}
@@ -133,11 +135,11 @@ function XCollegesBody({ m }: { m: XMeta }) {
     {d ? <>
       <XCard m={m} r={d.result} cardRef={card} testID="xc-card" />
       <CardNotes notes={[d.result.spread, d.result.check, "In reach = Safe + Likely + Borderline (Borderline pakki nahi)."]} />
-      <Strip title="Top college-branch" testID="xc-list-head" right={t.busy ? <ActivityIndicator size="small" color={colors.muted} /> : <T size={12} color={colors.muted}>Top {d.total}</T>}>
+      <Strip title={`Top college-${unitOf(m.exam).one}`} testID="xc-list-head" right={t.busy ? <ActivityIndicator size="small" color={colors.muted} /> : <T size={12} color={colors.muted}>Top {d.total}</T>}>
         {m.kinds.length ? <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.sm }}>
           {["all", ...m.kinds].map(k => <Toggle key={k} testID={`xc-kind-${k}`} label={k === "all" ? "All" : k} on={kind === k} onPress={() => { setKind(k); setPage(1); }} />)}
         </ScrollView> : null}
-        <View style={xStyles.wrap}><Toggle testID="xc-list-branch" label={branchLabel(branches)} caret on={branches.length > 0} onPress={() => setPicker(true)} /></View>
+        <View style={xStyles.wrap}><Toggle testID="xc-list-branch" label={groupLabel(m.exam, branches)} caret on={branches.length > 0} onPress={() => setPicker(true)} /></View>
       </Strip>
       {d.items.length === 0 ? <T testID="xc-empty" size={13.5} color={colors.muted}>Is filter mein 2026 ki koi seat aapki rank tak nahi gayi. Branch ya filter badal kar dekho.</T>
         : d.items.map((it, i) => row(it, `xc-seat-${(page - 1) * 25 + i}`, (page - 1) * 25 + i + 1))}
@@ -154,7 +156,7 @@ function XCollegesBody({ m }: { m: XMeta }) {
       <Notes notes={d.notes} />
     </> : null}
     <T size={11.5} color={colors.custom_dim}>Data: {m.sources.map(s => s.label).join(" · ")}.</T>
-    <Picker visible={picker} title="Branch" options={m.groups} value={branches} multi allLabel="All branches"
+    <Picker visible={picker} title={unitOf(m.exam).One} options={m.groups} value={branches} multi allLabel={`All ${unitOf(m.exam).many}`}
       onChange={b => { setBranches(b); setPage(1); }} onClose={() => setPicker(false)} testID="xc-branch-picker" />
     {sheet !== null && body ? <XCollegeSheet m={m} id={sheet} body={body} onClose={() => setSheet(null)} /> : null}
   </>;
@@ -184,9 +186,9 @@ function XCollegeSheet({ m, id, body, onClose }: { m: XMeta; id: number; body: X
   return <DSheet visible onClose={onClose} title={d?.college?.short ?? "College"} testID="xc-sheet">
     <ErrorBox error={t.error ?? undefined} retry={t.retry} testID="xc-sheet-error" />
     {d ? <View style={{ gap: space.md }}>
-      <T size={12.5} color={colors.muted}>{d.college?.kind} · {d.college?.city}, {d.college?.state} · {d.rows.length} branches</T>
+      <T size={12.5} color={colors.muted}>{d.college?.kind} · {d.college?.city}, {d.college?.state} · {countOf(m.exam, d.rows.length)}</T>
       {d.you ? <YouLine r={d.you} testID="xc-sheet-you" /> : null}
-      {d.rows.map((r, i) => <RowCard key={r.prog} row={r} rounds={d.rounds} title={`${r.branch}${r.degree ? ` (${r.degree})` : ""}`} sub={r.group} trend={d.trend_label} testID={`xc-sheet-row-${i}`}>
+      {d.rows.map((r, i) => <RowCard key={r.prog} row={r} rounds={d.rounds} title={`${r.branch}${r.degree ? ` (${r.degree})` : ""}`} sub={groupSub(r)} trend={d.trend_label} testID={`xc-sheet-row-${i}`}>
         <Cells rounds={d.rounds} cells={r.cells} testID={`xc-sheet-row-${i}-cells`} />
       </RowCard>)}
       <Notes notes={d.notes} />

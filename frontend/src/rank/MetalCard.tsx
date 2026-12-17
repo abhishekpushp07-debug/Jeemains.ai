@@ -14,6 +14,9 @@ import type { CardRef } from "@/src/shareCard";
 import { SERIF } from "./tones";
 import { DiamondLine, DiamondMark } from "./Diamond";
 
+/** The name on the card's top line: JEE's tab keeps JEELIVE.AI; NEET's tab gives the owner's brand switch (Witcircle). */
+export const CardBrand = React.createContext("JEELIVE.AI");
+
 const silver = colors.custom_rankSilver, muted = colors.custom_rankSilverMuted, bloodInk = colors.custom_rankBloodInk;
 const EDGE = [colors.custom_clear, colors.custom_rankSilverLine, colors.custom_rankShimmer, colors.custom_rankSilverLine, colors.custom_clear] as const;
 
@@ -27,7 +30,7 @@ export function MetalCard({ badge, children, foot, testID, cardRef }: { badge: s
     <View style={styles.top}>
       <View style={styles.brand}>
         <DiamondMark width={20} />
-        <T w="bold" size={11} color={silver} style={styles.track}>JEELIVE.AI</T>
+        <T w="bold" size={11} color={silver} style={styles.track}>{React.useContext(CardBrand)}</T>
       </View>
       <T w="bold" size={10.5} color={bloodInk} style={[styles.track, { flexShrink: 1 }]} numberOfLines={1}>{badge}</T>
     </View>

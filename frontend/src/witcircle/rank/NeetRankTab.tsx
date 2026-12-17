@@ -19,13 +19,14 @@ import { SERIF } from "@/src/rank/tones";
 import { Tool, TOOLS, ToolGrid } from "@/src/rank/ToolGrid";
 import { MotionWhile, ScreenMotion } from "@/src/motion";
 import { useWcSwitches } from "../exam";
-import { NEET_ACCENTS, NEET_LOOK } from "./look";
+import { NEET_ACCENTS, NEET_LOOK, NEET_LOOK_OPEN } from "./look";
 import { RankWorld } from "./RankWorld";
 import { CollegeSoon, CollegeTool } from "./CollegeSoon";
 import { xMeta } from "@/src/rank/xApi";
 import { XCompare, XCutoff, XTarget } from "@/src/rank/XLists";
 import { XColleges } from "@/src/rank/XTools";
 import { useXDreams, XDream } from "@/src/rank/XDream";
+import { CardBrand } from "@/src/rank/MetalCard";
 
 const COLLEGE_TOOLS: CollegeTool[] = ["cutoff", "target", "college", "compare", "dream"];
 const COLLEGE: Record<CollegeTool, React.ReactNode> = {
@@ -70,6 +71,7 @@ export function NeetRankTab() {
 
   return (
     <PaletteContext.Provider value={colors}>
+    <CardBrand.Provider value={brand.toUpperCase()}>
     <ScreenMotion>
     <View testID="neet-rank" style={st.page}>
       {/* Night navy with a soft sapphire light from the top right and an icy one from the bottom left: still, so it costs nothing. */}
@@ -84,13 +86,14 @@ export function NeetRankTab() {
           <T size={12.5} color={n.sub}>NTA NEET (UG) 2024–2026 · MCC 2026 ke har round ka closing AIR</T>
         </View>
         <View onLayout={e => { formTop.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height + space.lg; }}>
-          <ToolGrid value={tool} onChange={tapTool} saved={0} colleges={0} dreams={soon ? 0 : dreamIds.length} look={NEET_LOOK} />
+          <ToolGrid value={tool} onChange={tapTool} saved={0} colleges={0} dreams={soon ? 0 : dreamIds.length} look={soon ? NEET_LOOK : NEET_LOOK_OPEN} />
         </View>
         {pane("rank", <RankWorld onColleges={() => tapTool("college")} />)}
         {COLLEGE_TOOLS.map(t => pane(t, soon ? <CollegeSoon tool={t} /> : COLLEGE[t]))}
       </ScrollView>
     </View>
     </ScreenMotion>
+    </CardBrand.Provider>
     </PaletteContext.Provider>
   );
 }

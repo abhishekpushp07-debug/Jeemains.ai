@@ -48,7 +48,7 @@ function XDreamBody({ m }: { m: XMeta }) {
   const [picker, setPicker] = useState(false);
   const typed = toXBody(m, p, false);
   // A score that does not check out still lets the dream list show its marks; the line under the form says what to fix.
-  const body = typeof typed === "string" ? toXBody(m, { ...p, marks: "", rank: "", catRank: "", pwdRank: "", jeeRank: "" }, false) as XBody : typed;
+  const body = typeof typed === "string" ? toXBody(m, { ...p, marks: "", rank: "", catRank: "", pwdRank: "", jeeRank: "", stateRank: "" }, false) as XBody : typed;
   const options = useMemo(() => m.colleges.map(c => ({ key: String(c.id), title: c.short, sub: `${c.kind} · ${c.city}`, find: c.name })), [m]);
   const full = ids.length >= MAX;
   const pick = (k: string) => {
@@ -61,7 +61,7 @@ function XDreamBody({ m }: { m: XMeta }) {
       <ProfileFields m={m} p={p} set={set} prefix="xdr" />
       <ScoreFields m={m} p={p} set={set} prefix="xdr" />
       {typeof typed === "string" ? <T testID="xdr-check" size={12.5} color={colors.error}>{typed}</T> : null}
-      <Chooser testID="xdr-add" label={null} empty={full ? `${MAX} dream college chune ja chuke` : "Dream college jodo"} onPress={() => setPicker(true)} />
+      <Chooser testID="xdr-add" label={null} empty={full ? `${MAX} chune ja chuke` : "Dream college jodo"} onPress={() => setPicker(true)} />
       <T size={11.5} color={colors.custom_dim}>{`${MAX} tak college. Har ${unitOf(m.exam).one} ki 2026 closing rank, uske liye lagbhag kitne marks chahiye the, aur aapke marks kitne door.`}</T>
     </Strip>
     {ids.length === 0 ? <T testID="xdr-empty" size={13} color={colors.muted}>Abhi koi dream college nahi. Upar se jodo.</T> : null}

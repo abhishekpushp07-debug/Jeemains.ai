@@ -1889,3 +1889,41 @@ witcircle_v6_11dec:
     file: "backend/wc_college.py (tools_open), backend/wc_control.py (college tools text), backend/tests/test_wc_college.py"
     verified: "main agent: tests/test_wc_college.py 6 passed (own test database); live preview DB: coverage complete True, tools_open False; GET /api/college/neet/pack = 410 (NEET archived / not a Witcircle build). testing agent iteration 236: gate OK. Follow-ups done: src_page() reads page or page_of_close (no crash on rows without a page); POST tools on=true -> 409 while coverage incomplete (test added, 6 passed); Odisha rebuilt with every closing row's page; Tamil Nadu ranks stored as numbers (printed letter kept)."
     needs_retesting: false
+
+  - task: "NEET Rank college tools = JEE Advanced/WBJEE tools (17 Dec 2026, owner: 'Rank feature ka data jaise jee ke liye banaya waise neet ke liye banao simple'; 'state rank bhi picker me aur results cards me'). Data rank_data/neet_2026.json.gz (tools/rank_data/build_neet.py + neet_states.py, from the checked MCC + state builds): MCC AI/OS/PS/SF/SA seats + 25 states' own seats (home-state quota; UP/MP/UK private open seats for every state), MBBS/BDS, 2026 R1/R2/R3/Stray closing + 2025 trend; 1,364 colleges, 10,892 seats. Kerala/TN/Telangana/Jharkhand/J&K seats on the state's own merit rank (typed state rank only). Backend rank_seats.py: class Neet (exam 'neet'), /api/rank/x/neet/* behind gate (Witcircle build + NEET on + owner college tools switch, else 423 SOON); XIn state/state_rank. Frontend: NeetRankTab shows XCutoff/XTarget/XColleges/XCompare(exam fixed)/XDream (new) for exam 'neet'; home state picker + state rank box (src/rank/XState.tsx); Female toggle; 'course' wording. Preview DB: college tools switch turned ON by the agent for the check (logged)."
+    implemented: true
+    working: "NA"
+    file: "backend/rank_seats.py, backend/server.py, backend/tools/rank_data/build_neet.py, backend/tools/rank_data/neet_states.py, backend/rank_data/neet_2026.json.gz, frontend/src/witcircle/rank/NeetRankTab.tsx, frontend/src/rank/XDream.tsx, frontend/src/rank/XState.tsx, frontend/src/rank/xApi.ts, frontend/src/rank/XParts.tsx, frontend/src/rank/XLists.tsx, frontend/src/rank/TargetMarks.tsx (Chooser icon prop)"
+    verified: "main agent: lint + tsc clean; python checks of predict/college/branch/compare for neet (UP, Kerala +/- state rank, TN state rank only, MH SC female), adv/wb unchanged; external URL meta 200 with X-WC-Build, 410 without"
+    needs_retesting: true
+
+  - task: "Fixes after iteration 237 — NEET tiles: SOON badge only while the owner switch is off, NEW when open (look.tsx NEET_LOOK / NEET_LOOK_OPEN); state rank box in a row (no blank gap); compare() calls check() (bad state 422); state rank limit 1-5,00,000 in the app with a clear message; Dream/Target fallback body blanks stateRank; XState.tsx no longer imports TargetMarks (ring removed); MetalCard top line from CardBrand context (NEET tab = owner's brand, JEE stays JEELIVE.AI); 'MBBS | MBBS' sub hidden when it only repeats; '1 course'/'2 courses'; NEET course picker 'Course' / 'All courses'; 'NEET AIR' label; builder merges same colleges (KGMU short forms, Dr. RML, name containment) and better cities: 1,338 colleges, 10,892 seats."
+    implemented: true
+    working: "NA"
+    file: "frontend/src/witcircle/rank/look.tsx, NeetRankTab.tsx, src/rank/XParts.tsx, XState.tsx, xApi.ts, XLists.tsx, XTools.tsx, XDream.tsx, MetalCard.tsx, backend/rank_seats.py, backend/tools/rank_data/build_neet.py"
+    verified: "main agent: lint + tsc clean; compare Atlantis 422; meta 1,338 colleges"
+    needs_retesting: true
+
+  - task: "Fixes after iteration 238 (NEET)"
+    implemented: true
+    working: "NA"
+    file: "backend/tools/rank_data/build_neet.py, backend/rank_seats.py, frontend/src/rank/XLists.tsx, XState.tsx, XParts.tsx"
+    stuck_count: 0
+    priority: "high"
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Builder keeps initials (S N≠F.H. Agra), aliases (SN/RG/ESIC/MLB/Siddharthnagar), cleaner cities, private kind from MCC no-type+SF-only or state self-financing (never over an MCC type). NEET compare rows: seat path, round 1, last round, marks chahiye, 2025. State chooser label = state only (2 lines). No empty gap without state rank box. 1,332 colleges / 1,336 courses / 10,892 seats."
+    needs_retesting: true
+
+  - task: "Fixes after iteration 239 (NEET)"
+    implemented: true
+    working: "NA"
+    file: "backend/tools/rank_data/build_neet.py, frontend/src/rank/XState.tsx, XLists.tsx, XTools.tsx"
+    stuck_count: 0
+    priority: "high"
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Duplicates merged (KGMU dental, R Ahmed, Lakhiram, RIMS Imphal, Siddhartha Vijayawada, Chapra, Lakhimpur Assam/Kheri, Bijnor, Bulandshahr); UP minority codes and 2-college run-together names left out; vowel-only spelling match (Raniganj != Raiganj); cities cleaned. State sheet: retap keeps the state, 'Home state hatao' row clears. Compare 3-col cells wrap more. College World: profile (home state) before score (state rank box). 1,288 colleges / 1,291 courses / 10,879 seats. Backend NEET 33/33, JEE 49/49."
+    needs_retesting: true

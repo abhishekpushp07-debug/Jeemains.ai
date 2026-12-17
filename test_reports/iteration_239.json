@@ -1,0 +1,59 @@
+{
+  "summary": "Iteration 239 retest of the NEET college tools (backend and frontend; all checks read-only). Backend: 30/33 pytest pass (iter237 file 20/20, plus a new data file with 10/13). Frontend Playwright at 390x844 and 340x720: 28/28 NEET checks and 3/3 JEE checks pass. FIXED: S N Medical College Agra is now one Govt college. A UP student sees the UP state quota row (Open, R3 close 12,213, about 594 marks needed). A Delhi student sees All India 15% (close 9,027; 2025: 8,950). F.H. Medical College Agra is separate and Private (stray close 852,154). Also fixed: Jhansi (MLB), Siddharthnagar and Dr. RML Lucknow each appear once. Kinds are right: Karpaga Vinayaga and Madhubani are Private; Mysore Medical College and Belagavi Institute of Medical Sciences are Govt. City texts on College World cards look right (no Hospital, College, UP or PIN codes). NEET compare now shows the rows head, path, first, final, y25 and branches. For S N Agra, KGMU and AIIMS Delhi (UP, General), the round-1 closes are 10,558 / 3,001 / 52 and the final closes are 12,213 / 3,349 / 52, with marks shown and the table fitting at both widths. JEE Advanced compare still shows toughest, CS and easiest rows. 'Jammu and Kashmir' shows in full at 340px. The gap under the score row is the same 24px for no state, Delhi and Uttar Pradesh; Tamil Nadu and Kerala show the state-rank box neatly (108px). Karnataka and Maharashtra have no box. Quick regression passed: predict 560 GEN UP (50 cards), Cut off, Target (594+), Compare, Dream ('Aur lagbhag 34 marks chahiye', 594+, Final 12,213 R3); JEE Main Cut off and Target lists load. No page errors. REMAINING (data): 1) KGMU dental still has 3 entries (170 + 2 empty ghost entries 655 and 1203). 2) Ghost or duplicate colleges from the Arunachal and Tripura lists that show an empty Cut off / Target for every profile: 654 R. Ahmed Dental Kolkata, 655 and 1203 KG Dental Lucknow, 656 Lakhiram Agarwal Raigarh, 657 RIMS Imphal. 3) Siddhartha Medical College Vijayawada is split: 304 has the MCC rows and 647 has the AP state rows (the same class of bug as S N Agra, in the opposite direction). 4) 9 UP minority colleges have 2 cards each: F.H. Agra, Era's, Career x2, Integral, Teerthankar, D.J. Dental, and others. 5) Some cities are still wrong: 'RR' (twice), 'Mysore Madikeri Road', 'Junwani Bhilai C.G', 'Mowa Raipur C.G', 'Nava Raipur C.G', 'SumanDeep Vidyapeeth Vadodara', 'jashpur-kunkuri' (lowercase). In addition, 10 Maharashtra and Gujarat colleges have cut-off names ('College of Dental Sciences &', 'Government Medical College') and show the state name as their city.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/rank/x/neet/meta (dataset build_neet.py)", "issue": "KGMU dental appears 3 times in UP: 170 'FACULTY OF DEN SCI, KG MED UNIV,LUCKNOW' (real data: AI R3 close 30,838, UP stray close 29,976), 655 'KG Dental College, Lucknow' (only an Arunachal ST row) and 1203 'Kg Dental College, Lucknow, Uttar Pradesh' (only a Tripura row). For a UP, Delhi or WB student of any category, 655 and 1203 return 0 rows, so the student picks them and gets an empty result."},
+      {"endpoint": "GET /api/rank/x/neet/meta", "issue": "5 orphan institutes whose only rows come from another state's list (Arunachal or Tripura) were not merged into the real college: 654 Dr. R. Ahmed Dental Kolkata (real one is 1308), 655 and 1203 KG Dental (real one is 170), 656 Late Shri Lakhiram Agarwal GMC Raigarh (real one is 23 'Lakhi Ram Agrawal'), 657 'Regional Institute of Medical Sciences (RIMS), Imphal' (real one is 118; there is also 116 'DC, RIMS, Imphal')."},
+      {"endpoint": "GET /api/rank/x/neet/meta", "issue": "Siddhartha Medical College Vijayawada is split. 304 'Government Siddhartha Medical College, Vijaywada' has the MCC All India rows (stray close 27,607). 647 'Siddhartha Medical College, Vijayawada' has the AP state rows (R3 close 30,450). An AP student sees two cards for one college."},
+      {"endpoint": "GET /api/rank/x/neet/meta", "issue": "UP lists '(muslim/jain/sikhs Minority)' institute codes separately, which gives 2 cards for one college. Examples: F.H. Agra 1237/1242, Era's Lucknow 1236/1241, Career Medical 1235/1240, Career Dental 1276/1277, Integral 1238/1247, Teerthankar Moradabad 1239/1268, D.J. Dental Modinagar 1279/1280. Both cards show 'UP state quota · Open' with different closes. Suggested fix: merge them as one college, or label the second card as 'minority college – non-minority seats'."},
+      {"endpoint": "GET /api/rank/x/neet/meta (city_of)", "issue": "Wrong cities: 1111 and 1135 'RR' (should be Moinabad and Hayathnagar); 880 'Mysore Madikeri Road'; 711 'Junwani Bhilai C.G'; 709 'Mowa Raipur C.G'; 710 'Nava Raipur C.G'; 206 'SumanDeep Vidyapeeth Vadodara'; 'jashpur-kunkuri' is lowercase; the source typos 'Mordabad' and 'Vijaywada' are kept. 'RR' and 'C.G' should go into CITY_NOT or STATE_SHORT."},
+      {"endpoint": "GET /api/rank/x/neet/meta", "issue": "10 Maharashtra and Gujarat colleges have cut-off names and show the state as their city. Examples: 725 'College of Dental Sciences &', 718 'College of Dental Science and', 952 'Government Medical College', 956 'Government Medical College & GT', 966 'Govt. Medical College CH.', 994 'Govt. Dental College CH.'. A student cannot tell which college these are."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "XCompare NEET table at 340px with 3 colleges", "issue": "The AIIMS path cell is cut to 'Open seat (AIIMS / JIPMER / central) · ...' (numberOfLines=4) and the head cell to 'King George Medical University,...'. Suggested fix: a shorter path label for AIIMS seats ('AIIMS / JIPMER open seat') or numberOfLines 5. Reference: frontend/src/rank/XLists.tsx:157,159", "testID": "xcmp-path-2", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "NEET tools: home state chooser", "issues": [
+        "Tapping the state that is already chosen clears it (XState.tsx:31, k === p.homeState ? ''). The profile is shared across the 5 tools, so a student who reopens the picker in another tool and taps the same state to confirm it silently loses the state, and the results switch from UP state quota to All India rows. Suggested fix: keep the state when it is tapped again and add an explicit 'None' option instead.",
+        "College World: the state-rank box (in ScoreFields) appears ABOVE the home-state chooser (ProfileFields), so the box shows up above the control that triggers it. Reference: XTools.tsx:128-129."
+      ]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_t1_neet_x_tools_iter237.py",
+    "/app/backend/tests/test_t1_neet_data_iter239.py",
+    "/app/backend/tests/t1_neet_dump_iter239.py",
+    "/app/tests/t1_iter239_neet_ui.py",
+    "/app/test_reports/shots239/",
+    "/app/test_reports/pytest/pytest_iter239.xml"
+  ],
+  "action_items": [
+    "build_neet.py ALIAS (line ~121): add aliases so 'KG DENTAL COLLEGE' and 'FACULTY OF DEN SCI, KG MED UNIV' both become 'KGMU DENTAL'. Also merge out-of-state rows (an Arunachal or Tripura list pointing to a college in another state) into the real college with the same name rules ('R. Ahmed Dental College And Hospital' = 'R. Ahmed Dental College'; 'Lakhiram Agarwal' = 'Lakhi Ram Agrawal'; 'RIMS' in brackets). Rebuild, then check that 654, 655, 656, 657 and 1203 are gone and that no college returns 0 rows for every profile.",
+    "Merge 'Government Siddhartha Medical College, Vijaywada' (MCC) with 'Siddhartha Medical College, Vijayawada' (AP). Normalise 'Vijaywada' to 'Vijayawada' and treat 'Government' as a stop word.",
+    "UP minority codes: merge '(xxx Minority)' institutes into their base college (as a separate seat-path label if needed), so F.H. Agra, Era's, Career, Integral, Teerthankar and D.J. each show one card.",
+    "city_of: add 'RR' and 'C.G' to CITY_NOT or STATE_SHORT; skip parts containing 'Road', 'Vidyapeeth' or 'District'; title-case the city ('Jashpur-Kunkuri').",
+    "Optional: give the cut-off Maharashtra and Gujarat names a place (from the MCC/state record's address or district) instead of showing the state as the city.",
+    "Optional UX: XState.tsx:31, do not clear the state when it is tapped again; XLists.tsx:159, shorten or allow 5 lines for the AIIMS path label at 340px."
+  ],
+  "critical_code_review_comments": [
+    "rank_seats.py is 726 lines, over the 700-line guideline. Consider splitting the NEET x-tools out of it.",
+    "XState.tsx:31: the toggle-off-on-retap behaviour together with the shared profile across tools (useXProfile) is easy to trigger by accident.",
+    "XLists.tsx now leaves out the (CS n) count for NEET (line 158). Good."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_t1_neet_data_iter239.py (new)",
+    "/app/backend/tests/t1_neet_dump_iter239.py (new, read-only helper)",
+    "/app/tests/t1_iter239_neet_ui.py (new)"
+  ],
+  "success_rate": {"backend": "91% (30/33; the 3 failures are the known data issues above)", "frontend": "100% (31/31 UI checks)"},
+  "seed_data_creation": "None. No database writes; the preview tools switch was not changed.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Sign in with the QA learner 7004186276/5524 at '/' and then go to /rank (the NEET paint/type init script is in tests/t1_iter239_neet_ui.py). The NEET profile (home state, marks) is SHARED across tools, and tapping the already-chosen state in the sheet CLEARS it, so check the chooser's text before picking. Run: python3 tests/t1_iter239_neet_ui.py neet|jee (about 2 min). Data helper: python3 backend/tests/t1_neet_dump_iter239.py find <regex> | college <id> <state> | compare <ids> <state> | cities | dups. test_t1_neet_data_iter239.py has 3 expected failures until the KGMU dental, UP minority and RR city fixes are in.",
+  "rca_of_issue": "The remaining duplicates come from build_neet.py merging state rows into MCC colleges by token overlap (toks/same, lines 127-151, 257-258). 'KG Dental College' gives the tokens {KG, DENTAL, LUCKNOW}, while the MCC name gives {KGMU, DENTAL, FACULTY, LUCKNOW}, so the overlap is too low. Rows that the Arunachal and Tripura lists give for out-of-state colleges therefore become new institutes with a single row that never matches a home-state student's profile, and the result is empty for everyone. In UP, the minority codes are separate institute records in wc_colleges (for example UP:042 '... (MUSLIM MINORITY)', cats MM/UROP; MM is dropped by up() and UROP is kept as Open), so they never merge."
+}

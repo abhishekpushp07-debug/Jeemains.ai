@@ -1,0 +1,49 @@
+{
+  "summary": "NEET Rank x-tools (state quota seats + state rank) tested on backend (15 pytest cases, 14 passed, plus an eligibility probe) and frontend at 390x844 and 340x720 using TEST account 9000004282. ENV BLOCKER FOUND AND FIXED: the web bundle had a stale Metro cache that baked in expoConfig.extra.backendUrl=https://jeelive-dev--6bk47955.preview.emergentagent.com, an old fork. Because of that, sign-in failed on CORS and the NEET tools hit the wrong backend. I moved /app/frontend/.metro-cache to /tmp/metro-cache-bak-iter237 and restarted expo; the bundle now uses the right backend. After that, all 5 NEET college tools render as real tools (no nr-soon cards). Cut off: category chips, home-state sheet with search, state-rank box only for Kerala/TN/Telangana/Jharkhand/J&K, College se/Course se toggle, rows with path + rank type, 4 round cells. Target marks: Kerala state quota row shows '— rank se'. College world: UP 560 GEN gives 307/1368 in reach, Safe/Likely/Borderline tags, 6 kind chips, 2 pages, college sheet. TN with only state rank 900 gives the card 'YOUR TN RANK 900' and only 'Tamil Nadu govt quota · TN rank' seats. Kerala with marks but no rank shows the right check message. Compare: no exam switch, 3 cols, remove works, fits at 340. Dream: add/remove, re-tapping a picked college removes it, max 5 with a label, need/sub text, rounds expand, tile shows 'N dream chune', survives reload in localStorage. No page errors, no horizontal overflow at 340. Backend eligibility is right: women seats only with female, home-state seats only for that state, PwD only with pwd, state rank lists right. The JEE tab still works: it shows JEELIVE.AI, NEW badges and the adv/wb compare switch, and WBJEE compare works. Issues found: tiles still say SOON, a blank gap under the state-rank field, a too-large state rank gives a generic error, compare does not validate state, the card brand is JEELIVE.AI on Witcircle, and some colleges are listed twice.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/rank/x/neet/compare", "issue": "compare() never calls check(x, body), so state 'Atlantis' (and any bad category) gets 200 instead of 422, unlike predict/college/branch. Profile summary then shows 'Atlantis'. Reference: /app/backend/rank_seats.py:650-652"},
+      {"endpoint": "POST /api/rank/x/neet/*", "issue": "state_rank is limited to le=500000 in XIn, but the frontend toXBody allows up to 2,000,000. A state rank of 999999 gets a Pydantic 422 list detail, and the UI shows the generic 'Rank abhi load nahi hua. Retry dabao.' Reference: rank_seats.py:446, xApi.ts:97-98"}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "NEET ToolGrid tiles", "issue": "All 5 college tool tiles still show a 'SOON' badge even though the tools are open (soon=false) and render real forms. NEET_LOOK tiles hardcode badge:'SOON' and NeetRankTab does not drop it when the server switch is on. Reference: /app/frontend/src/witcircle/rank/look.tsx:39-46, NeetRankTab.tsx:87", "testID": "rank-tool-cutoff-badge (also target/college/compare/dream)", "priority": "HIGH"},
+      {"component": "StateRankField (all NEET forms)", "issue": "There is about 60-80px of blank space under the state-rank box (Kerala/TN/J&K...) at 390 and 340. Root cause: NumberField's style.field has flexBasis:130, and StateRankField is rendered straight into a column parent, so flexBasis becomes height. Fix: wrap it in <View style={styles.wrap}> like the marks/rank row. Reference: /app/frontend/src/rank/XParts.tsx:55, controls.tsx:219", "testID": "xcut-state-rank / xc-state-rank / xdr-state-rank", "priority": "MEDIUM"},
+      {"component": "College world state rank error", "issue": "A state rank above 500000 passes frontend validation. The API then returns 422, the UI shows the generic 'Rank abhi load nahi hua. Retry dabao.' (Retry is useless), and the form collapses to the old summary. Fix: limit state rank to 500000 in toXBody and show the server's message.", "testID": "xc-error", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Web preview bundle config (environment)", "issue": "Stale Metro cache inlined extra.backendUrl=jeelive-dev--6bk47955 (old fork), so sign-in was CORS-blocked and the NEET tools were called on the wrong backend. Fixed by clearing /app/frontend/.metro-cache and restarting expo. If .env EXPO_PUBLIC_BACKEND_URL changes again, clear the Metro cache.", "affected_testIDs": ["entry-phone-input", "neet-rank"]}
+    ],
+    "design_issues": [
+      {"screen": "NEET Rank tools (College world / Cut off result card)", "issues": ["The MetalCard result card hardcodes 'JEELIVE.AI' while the page header says 'WITCIRCLE · NEET RANK' (owner's brand switch on). Reference: src/rank/MetalCard.tsx:30", "Row cards show 'MBBS | MBBS' (title and degree repeat)", "'1 courses' grammar in college sheet/target header", "At 340px some labels are cut off: 'Home state: Jammu and K…', 'NEET AIR (scorecard s…', '5 dream college chune ja …'"]},
+      {"screen": "College chooser data", "issues": ["Some colleges appear twice from MCC vs state lists: 'Dr.ram Manohar Lohia Institute Of Medical Sciences, Gomti Nagar, Lucknow.' and 'Dr. Ram Manohar Lohia Institute of Medical Sciences,Lucknow'; 'Faculty Of Dental Sciences, KGMU' and 'FACULTY OF DEN SCI, KG MED UNIV,LUCKNOW'. Some city fields are odd: 'Lucknow Muslim Minority', 'Uttar Pradesh'. Reference: tools/rank_data/build_neet.py"]}
+    ],
+    "react_native_issues": [
+      {"component": "Require cycles", "issue": "Metro warns about require cycles TargetMarks.tsx -> XLists.tsx -> TargetMarks.tsx and TargetMarks -> XLists -> XParts -> XState -> TargetMarks (Chooser). This risks uninitialized imports. Move Chooser/useTarget into their own module. Reference: /app/frontend/src/rank/XState.tsx:6, XDream.tsx:11"}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_t1_neet_x_tools_iter237.py", "/app/test_reports/pytest/pytest_iter237.xml"],
+  "action_items": [
+    "Hide or replace the 'SOON' badges on the NEET tool tiles when the tools are open (soon=false), e.g. pass a soon flag to ToolGrid or strip the badge from NEET_LOOK.",
+    "Wrap StateRankField in a row (styles.wrap) View to remove the blank gap from flexBasis:130.",
+    "Call check(x, body) in compare() so a bad state or category returns 422.",
+    "Make the frontend state_rank limit match the backend (<=500000) and show the API's 422 message instead of the generic retry error.",
+    "Make the MetalCard and share text brand follow the owner's brand switch (Witcircle) in NEET mode.",
+    "Remove duplicate institutes across MCC and state lists in build_neet.py, and fix the '1 courses' grammar.",
+    "Break the require cycle TargetMarks <-> XLists <-> XState."
+  ],
+  "critical_code_review_comments": [
+    "XDream.tsx:51: if the score does not check out (e.g. an invalid stateRank), the fallback toXBody still includes stateRank, so it can return a string again. That string is cast to XBody and spread into the college request ({...'string', id}), and cards then load without the profile. Clear stateRank in the fallback too.",
+    "StatePick onPick: unselecting the picked state keeps stateRank in the profile. It is harmless now because toXBody drops it without an own list.",
+    "rank_seats.py is 711 lines, over the 700-line guideline. Consider splitting Neet/Adv/Wb into their own modules."
+  ],
+  "updated_files": ["/app/backend/tests/test_t1_neet_x_tools_iter237.py (new)", "ENV ONLY: moved /app/frontend/.metro-cache -> /tmp/metro-cache-bak-iter237 and restarted expo (no source code changed)"],
+  "success_rate": {"backend": "93% (14/15; failing case is the compare state validation bug)", "frontend": "~85% (all 5 tools work at 390 and 340; issues are the SOON badge, the state-rank gap, the error message and branding)"},
+  "seed_data_creation": "None. Only localStorage in the browser session (profile, dream list). No DB writes; the wc_settings college_tools switch was not touched.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "If sign-in fails with CORS to jeelive-dev--6bk47955, the Metro cache is stale: stop expo, move /app/frontend/.metro-cache away, start expo, and check that the bundle's extra.backendUrl matches frontend/.env. Sign-in testIDs: entry-phone-input, entry-pin-input, then get_by_text('Sign in').last. College pickers close after each tap, so reopen xdr-add / xcmp-add for each pick. Sheet option testIDs are <sheet>-<id> (numeric) or <prefix>-state-sheet-<State Name>. In JEE mode, Compare needs the 'Adv · WBJEE' sub-tab and then xcmp-exam-adv/wb.",
+  "rca_of_issue": "Tools looked SOON/auth broken at first: the served bundle had expoConfig.extra.backendUrl from an old fork baked in by the Metro transform cache (app.config.js reads EXPO_PUBLIC_BACKEND_URL at transform time, and the cache did not refresh after the .env change). Clearing the cache fixed it. The SOON badges after that come from the hardcoded NEET_LOOK tiles, not the server."
+}

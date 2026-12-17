@@ -2,7 +2,7 @@
 // JEE Main per paper type and round, COMEDK as the range of the 3 analyses, BITSAT straight from the official cutoff.
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, StyleSheet, useWindowDimensions, View } from "react-native";
-import { ErrorBox, Press, T } from "@/src/components/ui";
+import { ErrorBox, IconName, Press, T } from "@/src/components/ui";
 import { Glyph } from "@/src/components/Glyph";
 import { rankColors as colors, radius, space } from "@/src/theme";
 import { storage } from "@/src/utils/storage";
@@ -84,10 +84,12 @@ export function TargetMarks({ states, ask, own }: { states: string[]; ask?: Ask;
   </>;
 }
 
-export function Chooser({ label, onPress, testID, empty = "College chuno" }: { label: string | null; onPress: () => void; testID: string; empty?: string }) {
+export function Chooser({ label, onPress, testID, empty = "College chuno", icon = "school-outline" }: {
+  label: string | null; onPress: () => void; testID: string; empty?: string; icon?: IconName;
+}) {
   const a = useAccent();
   return <Press testID={testID} onPress={onPress} scaleTo={0.99} style={[styles.chooser, a && { borderColor: a.line }]} accessibilityLabel={label ?? empty}>
-    <Glyph name="school-outline" size={20} color={a ? a.text : colors.custom_rankSilver} stroke={1.5} />
+    <Glyph name={icon} size={20} color={a ? a.text : colors.custom_rankSilver} stroke={1.5} />
     <T w="bold" size={15} color={label ? colors.onSurface : colors.custom_softText} numberOfLines={1} style={{ flex: 1 }}>{label ?? empty}</T>
     <Glyph name="chevron-down" size={16} color={a ? a.text : colors.muted} />
   </Press>;

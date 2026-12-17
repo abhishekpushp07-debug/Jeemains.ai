@@ -1,6 +1,6 @@
 // Search-and-pick sheet for a college (Target marks, College compare): a filter box over a short list, no extra package.
 // `header` sits above the box (e.g. an exam switch); `picked` rows show "Juda" and tapping them again takes them off.
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 import { Press, T } from "@/src/components/ui";
 import { DSheet } from "@/src/components/design";
@@ -15,6 +15,7 @@ export function CollegeSearch({ visible, title, options, onPick, onClose, testID
   header?: React.ReactNode; picked?: Set<string>; hint?: string; none?: string;
 }) {
   const [q, setQ] = useState("");
+  useEffect(() => { if (visible) setQ(""); }, [visible]); // each opening starts from the full list (the home-state sheet's "hatao" row stays in sight)
   const shown = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     return options.filter(o => words.every(w => `${o.title} ${o.sub} ${o.find ?? ""}`.toLowerCase().includes(w))).slice(0, 60);

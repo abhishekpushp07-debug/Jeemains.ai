@@ -1,0 +1,44 @@
+{
+  "summary": "Final retest of iteration 239 open items (NEET college tools). Backend: new read-only data test test_t1_neet_data_iter240.py (24 checks) plus iter239 (13), iter237 x-tools and wc_neet (28): 65/65 pass. Every duplicate listed is now one entry: KGMU dental, Dr. R. Ahmed Dental, Lakhi Ram Agrawal Raigarh, RIMS Imphal MBBS (DC RIMS is a separate BDS), Siddhartha Vijayawada (MCC AI row for a Delhi profile, AP row for an AP profile), GMC Chapra (Saran), Lakhimpur Assam, ASMC Lakhimpur Kheri, Mahatma Vidur (Bijnor), Kalyan Singh (Bulandshahr) (both show UP state quota rows). Raniganj (Private) and Raiganj (Govt) are separate; the two Dhanalakshmi Srinivasan Perambalur medical colleges are separate. UP minority codes are merged: F.H., Era's, Integral, Teerthanker medical and dental, Career medical and dental, and D.J. each show once, and no card is named 'Minority'. City clean-up is done (no RR, Road, Vidyapeeth, C.G or lowercase cities; no name ends with '&'). There are 1,288 colleges. UI (Playwright, new tests/t1_iter240_neet_ui.py, 26/29 checks pass; the 3 failures are 2 real bugs and 1 test artefact): re-tapping the chosen state keeps it. 'Home state hatao' is the first row when a state is chosen, it clears the state, and it is hidden when no state is chosen. With no home state, College World shows MCC seats only (25/25 cards). College World form order is correct at 390 and 340 (chooser, then the score row, then the TN/Kerala state rank box; no box for UP). The 340x720 compare table with S N Agra, KGMU and AIIMS New Delhi fits the width, and the seat path and head names wrap fully. Cut off college search returns one result for each merged college. Smoke (iter239 script): all 5 NEET tools at 390x844 and 340x720 pass 26/28. The 2 failures are an outdated gap check in the old script, which assumed the old form order; the new order test covers this. JEE Adv compare, JEE Main Cut off and Target marks pass 3/3. No page errors. Two real issues remain: (1) the state sheet keeps the old search text, so after typing and picking a state, reopening the sheet hides the 'Home state hatao' row; (2) the compare form's picked-college row cuts off long names at 340px. No deprecated Expo packages found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/rank/x/neet/meta (colleges.city)", "issue": "90 colleges in big states still show the state as the city (Maharashtra 45, West Bengal 23, Karnataka 6, Gujarat 4, others). Examples: 'Rajeev Gandhi Medical College' city Maharashtra; 'Raniganj Institute Of Medical Science' city West Bengal. This was optional in iteration 239."},
+      {"endpoint": "/api/rank/x/neet/meta (colleges.city)", "issue": "City spellings are not normalised: 'Vijaywada' (id 304, Siddhartha) should be Vijayawada; 'Mordabad' (id 1256, Teerthankar Dental) should be Moradabad. Name casing: 'D.j.college Of Dental Sciences' (id 1238)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "CollegeSearch (home-state sheet)", "issue": "The search text is kept after picking and closing. If you type 'Uttar Pradesh', pick it and reopen the sheet, the search still says 'Uttar Pradesh', so 'Home state hatao' (find:'none') is filtered out and the user cannot see how to clear the state without wiping the search. This also affects every other CollegeSearch sheet (it reopens with the old search). Reference: /app/frontend/src/rank/CollegeSearch.tsx:17 (useState q never reset) and XState.tsx:20.", "testID": "xc-state-sheet-search / xc-state-sheet--", "priority": "MEDIUM"},
+      {"component": "XCompare picked-college list", "issue": "At 340x720 'King George Medical University, Lucknow' is cut to 'King George Medical University, ...' in the compare form's picked list (numberOfLines={1}). The table head wraps fine. Reference: /app/frontend/src/rank/XLists.tsx:144", "testID": "xcmp-form", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home-state sheet", "issues": ["The 'Home state hatao' row looks exactly like a state row. A small icon or muted/red tint would mark it as a clear action (optional)."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_t1_neet_data_iter240.py",
+    "/app/backend/tests/test_t1_neet_data_iter239.py",
+    "/app/tests/t1_iter240_neet_ui.py",
+    "/app/tests/t1_iter239_neet_ui.py",
+    "/app/test_reports/pytest/iter240_neet_data.xml",
+    "/app/test_reports/shots240/"
+  ],
+  "action_items": [
+    "CollegeSearch.tsx: clear the search text when the sheet opens or after onPick (e.g. useEffect(() => { if (visible) setQ(''); }, [visible])), or always keep the NONE 'Home state hatao' row in XState's options whatever the search says.",
+    "XLists.tsx:144: change numberOfLines={1} to 2 (or remove it) so long picked-college names show in full at 340px.",
+    "Optional data: normalise 'Vijaywada' to 'Vijayawada' and 'Mordabad' to 'Moradabad' in the city/short name; title-case 'D.j.college'; give Maharashtra and West Bengal colleges a real city instead of the state."
+  ],
+  "critical_code_review_comments": [
+    "XState.tsx:36 keep/clear logic is right (the NONE key clears homeState and stateRank; picking the same state again keeps the stateRank).",
+    "Backend uvicorn reloads whenever a file in backend/tests changes (WatchFiles). This is harmless but causes short restarts while test files are edited."
+  ],
+  "updated_files": ["/app/backend/tests/test_t1_neet_data_iter240.py (new)", "/app/tests/t1_iter240_neet_ui.py (new)"],
+  "success_rate": {"backend": "100% (65/65)", "frontend": "26/29 new checks (2 real bugs, 1 test artefact) + 26/28 old smoke (2 outdated checks) + 3/3 JEE"},
+  "seed_data_creation": "None. Read-only API calls and UI runs; no database writes; the tools switch was not touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: python3 tests/t1_iter240_neet_ui.py state|order|compare|search|all (QA learner 7004186276/5524 login via the iter239 helpers; the NEET profile is not kept across new browser contexts). The 'reopened sheet shows hatao' check fails until CollegeSearch clears its search. In the old t1_iter239_neet_ui.py, the 'no extra gap' check is outdated (form order changed) and can be ignored or rewritten as xc-marks to xc-state-rank. The cut-off search 'R. Ahmed' gives 3 results because the word search also matches Ziauddin Ahmed and Ahmedabad (test artefact)."
+}

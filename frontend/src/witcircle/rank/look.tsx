@@ -36,14 +36,14 @@ export const NEET_ACCENTS: Record<Tool, Accent> = {
   dream: { ink: n.fDream, soft: n.fDreamSoft, line: n.fDreamLine, ...dark, edge: e.dream, text: n.fDreamText, name: "Dream college", icon: "star-shooting-outline" },
 };
 
-// The five college tools wear SOON until MCC's and all 36 states' and UTs' rounds are in (./CollegeSoon.tsx).
-const ROWS: Tile[][] = [
+// While the owner's tools switch is off the five college tools wear SOON (./CollegeSoon.tsx); once open, NEW.
+const rows = (badge: string): Tile[][] => [
   [{ key: "rank", icon: "podium", title: "RANK WORLD", value: "marks se rank" },
-   { key: "cutoff", icon: "format-list-checks", title: "CUT OFF", value: "college / course", badge: "SOON" }],
-  [{ key: "target", icon: "bullseye-arrow", title: "TARGET MARKS", value: "college ke liye", badge: "SOON" },
-   { key: "college", icon: "school-outline", title: "COLLEGE WORLD", value: "MBBS · BDS", badge: "SOON" }],
-  [{ key: "compare", icon: "compare-horizontal", title: "COLLEGE COMPARE", value: "side by side", badge: "SOON" },
-   { key: "dream", icon: "star-shooting-outline", title: "DREAM COLLEGE", value: "kitne marks door", badge: "SOON" }],
+   { key: "cutoff", icon: "format-list-checks", title: "CUT OFF", value: "college / course", badge }],
+  [{ key: "target", icon: "bullseye-arrow", title: "TARGET MARKS", value: "college ke liye", badge },
+   { key: "college", icon: "school-outline", title: "COLLEGE WORLD", value: "MBBS · BDS", badge }],
+  [{ key: "compare", icon: "compare-horizontal", title: "COLLEGE COMPARE", value: "side by side", badge },
+   { key: "dream", icon: "star-shooting-outline", title: "DREAM COLLEGE", value: "kitne marks door", badge }],
 ];
 
 /** A tile's face: its stone corner to corner, a lavender pearl lustre from the top right, the diamond and the droplets. */
@@ -57,7 +57,9 @@ function NeetFace({ tool, on }: { tool: Tool; on: boolean }) {
   </>;
 }
 
-export const NEET_LOOK: ToolLook = { tones: NEET_TONES, accents: NEET_ACCENTS, rows: ROWS, face: (t, on) => <NeetFace tool={t} on={on} /> };
+const face = (t: Tool, on: boolean) => <NeetFace tool={t} on={on} />;
+export const NEET_LOOK: ToolLook = { tones: NEET_TONES, accents: NEET_ACCENTS, rows: rows("SOON"), face };
+export const NEET_LOOK_OPEN: ToolLook = { ...NEET_LOOK, rows: rows("NEW") };
 
 const st = StyleSheet.create({
   gem: { position: "absolute", right: -8, bottom: -9 },

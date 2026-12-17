@@ -8,7 +8,8 @@ import { fmt, fmtRange } from "./api";
 import { SERIF, TAG } from "./tones";
 import { NumberField, Tag, Toggle } from "./controls";
 import { edgeOf } from "./SeatList";
-import { XCell, XExam, xMeta, XMeta, XProfile, XResult, XRow } from "./xApi";
+import { ownList, XCell, XExam, xMeta, XMeta, XProfile, XResult, XRow } from "./xApi";
+import { StatePick, StateRankField } from "./XState";
 
 /** The exam's colleges, branches and rules (loaded once per app run). */
 export function useXMeta(e: XExam) {
@@ -36,6 +37,7 @@ export function ProfileFields({ m, p, set, prefix }: { m: XMeta; p: XProfile; se
       {m.fields.home ? <Toggle testID={`${prefix}-home`} label="West Bengal domicile" on={p.home} onPress={() => set({ home: !p.home })} /> : null}
       {m.fields.tfw && p.home ? <Toggle testID={`${prefix}-tfw`} label="TFW eligible" on={p.tfw} onPress={() => set({ tfw: !p.tfw })} /> : null}
     </View>
+    {m.fields.state ? <StatePick m={m} p={p} set={set} prefix={prefix} /> : null}
   </>;
 }
 
@@ -50,6 +52,7 @@ export function ScoreFields({ m, p, set, prefix, onSubmit, marksOnly }: {
         placeholder={m.exam === "adv" ? "e.g. 180" : m.exam === "neet" ? "e.g. 600" : "e.g. 120"} max={4} signed onSubmit={onSubmit} />
       {marksOnly ? null : <NumberField testID={`${prefix}-rank`} label={m.score.rank} value={p.rank} onChange={v => set({ rank: v })} placeholder="e.g. 4500" max={7} onSubmit={onSubmit} />}
     </View>
+    {marksOnly || !ownList(m, p) ? null : <View style={styles.wrap}><StateRankField m={m} p={p} set={set} prefix={prefix} onSubmit={onSubmit} /></View>}
     {marksOnly ? null : <View style={styles.wrap}>
       {m.fields.cat_rank && p.category !== "GEN" ? <NumberField testID={`${prefix}-cat-rank`} label={`${cat} rank (optional)`} value={p.catRank}
         onChange={v => set({ catRank: v })} placeholder="rank card se" max={7} onSubmit={onSubmit} /> : null}
@@ -84,7 +87,7 @@ export function RowCard({ row, rounds, title, sub, trend, testID, big, onPress, 
     <View style={styles.head}>
       <View style={{ flex: 1, gap: 3 }}>
         <T w="bold" size={14.5} numberOfLines={2}>{title}</T>
-        <T size={12} color={colors.custom_softText} numberOfLines={2}>{sub}</T>
+        {sub ? <T size={12} color={colors.custom_softText} numberOfLines={2}>{sub}</T> : null}
         <T size={11.5} color={colors.muted} numberOfLines={2}>{row.path} · {row.rank_type}</T>
       </View>
       {big ?? null}

@@ -61,7 +61,7 @@ class Exam:
             by_prog.setdefault(s.prog, []).append(s)
         self.by_prog = by_prog
         # A program's demand: its open seat's lowest closing rank (most wanted first).
-        self.demand = {p: min((s.close for s in ss if s.cat == "OPEN" and not s.pwd and not s.female), default=10 ** 9) for p, ss in by_prog.items()}
+        self.demand = {p: self.demand_of(ss) for p, ss in by_prog.items()}
         self.order = sorted(by_prog, key=lambda p: (self.demand[p], p))
         self.by_inst = {}
         for p in self.order:
@@ -71,6 +71,10 @@ class Exam:
     def college(self, i):
         c = self.insts[i]
         return {"id": i, "short": c["short"], "name": c["name"], "city": c["city"], "state": c["state"], "kind": c["kind"]}
+
+    @staticmethod
+    def demand_of(ss):
+        return min((s.close for s in ss if s.cat == "OPEN" and not s.pwd and not s.female), default=10 ** 9)
 
     def meta(self):
         cols = sorted(self.by_inst, key=lambda i: min(self.demand[p] for p in self.by_inst[i]))
@@ -263,27 +267,37 @@ class Wb(Exam):
         return max(ok, key=lambda s: (score(s), s.close), default=None)
 
 
+class NeetSeat(Seat):
+    __slots__ = ("home", "lab")
+
+
 class Neet(Exam):
-    """NEET UG through MCC: All India 15%, AIIMS / JIPMER / central open seats, deemed and self-financed seats (open to
-    every state), every seat filled on NEET AIR. Marks -> AIR is Rank World's estimate from NTA's 2026 numbers
-    (wc_rank_estimate); data: rank_data/neet_2026.json.gz (tools/rank_data/build_neet.py, from the checked MCC build)."""
+    """NEET UG: MCC's seats (All India 15%, AIIMS / JIPMER / central open seats, deemed and self-financed; every state, NEET
+    AIR) and each state's own seats (its home-state quota, and its private open seats for every state). Most states fill on
+    NEET AIR; Kerala, Tamil Nadu, Telangana, Jharkhand and J&K on the state's own merit rank, so those seats are judged only
+    on the state rank the student types (no AIR -> state rank guess). Marks -> AIR is Rank World's estimate from NTA's 2026
+    numbers (wc_rank_estimate). Data: rank_data/neet_2026.json.gz (tools/rank_data/build_neet.py, from the checked builds)."""
     key, name = "neet", "NEET UG"
     categories = ["GEN", "EWS", "OBC-NCL", "SC", "ST"]
-    kinds = ["Govt", "AIIMS", "JIPMER", "ESIC", "Deemed"]
+    kinds = ["Govt", "Private", "AIIMS", "JIPMER", "ESIC", "Deemed"]
     headline = "MBBS"
-    fields = {"female": False, "home": False, "tfw": False, "jee_rank": False, "cat_rank": False, "pwd_rank": False}
+    fields = {"female": True, "home": False, "tfw": False, "jee_rank": False, "cat_rank": False, "pwd_rank": False, "state": True}
     official = "https://mcc.nic.in/ug-medical-counselling/"
-    score_help = {"marks": "Marks (out of 720)", "rank": "NEET AIR (scorecard se)", "marks_min": -180}
+    score_help = {"marks": "Marks (out of 720)", "rank": "NEET AIR", "marks_min": -180}
     EST = {"GEN": "UR/EWS", "EWS": "UR/EWS", "OBC-NCL": "OBC", "SC": "SC", "ST": "ST"}
-    notes = ["MCC ki seats: All India 15%, AIIMS, JIPMER, central aur deemed; 2026 Round 1-3 aur Stray, MBBS aur BDS. "
-             "Category aur PwD seats bhi NEET AIR par bharti hain.",
+    notes = ["MCC (All India 15%, AIIMS, JIPMER, central, deemed) aur aapke home state ki seats: 2026 Round 1-3 aur Stray, MBBS aur BDS. "
+             "Category aur PwD seats bhi rank par bharti hain.",
              "Marks se AIR: NTA NEET (UG) 2026 ke official numbers se andaaza (Rank World wala). Scorecard aa gaya ho to AIR daalo.",
-             "Closing rank = us round mein seat par allot hui aakhri AIR, MCC ki result list se. State quota ki seats jaldi aa rahi hain."]
+             "Closing rank = us round mein seat par allot hui aakhri rank, counselling ki apni list se. Kerala, Tamil Nadu, Telangana, "
+             "Jharkhand aur J&K state merit rank se bharte hain: wahan aapka state rank hi chalega.",
+             "State seats: wahi category jo saaf General / EWS / OBC / SC / ST (aur PwD, women) se milti hai. Sports, ex-servicemen, "
+             "management, NRI jaisi seats isme nahi."]
 
     def __init__(self):
         import wc_rank_estimate as est
         super().__init__("neet_2026.json.gz")
         self.est, self.quotas = est, self.d["quotas"]
+        self.states = {s["name"]: s for s in self.d["states"]}
         # marks -> how many scored that much or more (middle estimate), worked out once: need() is then a lookup
         pts = []
         for m in range(est.YEARS[self.d["year"]]["top"], -181, -1):
@@ -295,43 +309,94 @@ class Neet(Exam):
 
     @staticmethod
     def seat(row):
-        prog, quota, cat, pwd, cells, y25 = row
-        return Seat(prog, quota, cat, pwd, 0, None, cells, y25)
+        prog, quota, cat, pwd, cells, y25, female, home, lst, lab = row
+        s = NeetSeat(prog, quota, cat, pwd, female, lst, cells, y25)
+        s.home, s.lab = home, lab
+        return s
+
+    @staticmethod
+    def demand_of(ss):
+        """Most wanted by NEET AIR; a college only on a state's own rank comes after those, in its own order."""
+        air = [s.close for s in ss if s.cat == "OPEN" and not s.pwd and not s.female and s.kind == "AIR"]
+        if air:
+            return min(air)
+        return 10 ** 8 + min((s.close for s in ss if s.cat == "OPEN"), default=min(s.close for s in ss))
+
+    def meta(self):
+        return {**super().meta(), "states": self.d["states"]}
+
+    def own_list(self, f):
+        """The home state's own merit list ("Kerala rank") when its seats fill on one, else None."""
+        s = self.states.get(f.state or "")
+        return s["list"] if s and s["list"] != "AIR" else None
 
     def student(self, f):
         cat = f.category if f.category in self.categories else "GEN"
+        own = self.own_list(f)
+        ranks, r = {}, None
         if f.rank:
-            return Student(self, f, cat, None, {"AIR": [f.rank, f.rank]}, exact=True, main="AIR")
-        if f.marks is None:
-            raise HTTPException(422, "Marks ya NEET AIR mein se koi ek daalo.")
-        r = self.est.by_marks(self.d["year"], f.marks, self.EST[cat], f.pwd)
-        if not r["ok"]:
-            raise HTTPException(422, r["why"])
-        st = Student(self, f, cat, f.marks, {"AIR": [r["rank"]["low"], r["rank"]["high"]]}, exact=False, main="AIR")
-        st.mids["AIR"], st.qualifies = r["rank"]["mid"], r["qualifies"]
+            ranks["AIR"] = [f.rank, f.rank]
+        elif f.marks is not None:
+            r = self.est.by_marks(self.d["year"], f.marks, self.EST[cat], f.pwd)
+            if not r["ok"]:
+                raise HTTPException(422, r["why"])
+            ranks["AIR"] = [r["rank"]["low"], r["rank"]["high"]]
+        elif not (own and f.state_rank):
+            raise HTTPException(422, "Marks, NEET AIR ya state rank mein se koi ek daalo.")
+        if own and f.state_rank:
+            ranks[own] = [f.state_rank, f.state_rank]
+        st = Student(self, f, cat, f.marks if r else None, ranks, exact=r is None, main="AIR" if "AIR" in ranks else own)
+        if r:
+            st.mids["AIR"], st.qualifies = r["rank"]["mid"], r["qualifies"]
         return st
 
     def list_of(self, s):
-        return "AIR"
+        return s.kind
 
     def eligible(self, st, s):
-        return (s.cat == "OPEN" or s.cat == st.cat) and (not s.pwd or st.f.pwd)
+        f = st.f
+        return (not s.home or s.home == f.state) and (not s.female or f.female) and (s.cat == "OPEN" or s.cat == st.cat) and (not s.pwd or f.pwd)
 
     def path(self, s):
-        return f"{self.quotas.get(s.quota, s.quota)} · {CAT_LABEL[s.cat]}{' (PwD)' if s.pwd else ''}"
+        return f"{self.quotas.get(s.quota, s.quota)} · {s.lab or CAT_LABEL[s.cat]}{' · women' if s.female else ''}{' (PwD)' if s.pwd else ''}"
 
     def rank_type(self, s):
-        return "AIR"
+        return s.kind
 
     def need(self, st, s, close):
+        if s.kind != "AIR":
+            return None
         i = bisect.bisect_left(self.need_c, close)
         return self.need_m[i] if i < len(self.need_m) else None
 
     def own_path(self, st, seats):
+        f = st.f
+
         def score(s):
-            return (s.cat == st.cat) * 4 + (s.quota == "AI") * 2 + (s.pwd == bool(st.f.pwd))
+            return ((s.cat == st.cat) * 8 + (bool(s.home) and s.home == f.state) * 4 + (s.quota == "AI") * 2
+                    + (s.pwd == bool(f.pwd)) + (s.female == bool(f.female)))
         ok = [s for s in seats if self.eligible(st, s)]
         return max(ok, key=lambda s: (score(s), s.close), default=None)
+
+    def compare_side(self, rows):
+        """College compare for NEET: one college is mostly one course, so its row is the student's seat path on its main
+        course (MBBS before BDS), round 1 against the last round, and last year."""
+        if not rows:
+            return {"branches": 0, "path": None, "first": None, "final": None, "y25": None}
+        p, s = min(rows, key=lambda r: (self.progs[r[0]]["group"] != self.headline, r[1].close))
+        i = next(i for i, c in enumerate(s.cells) if c[1])
+        course = self.progs[p]["name"]
+        side = lambda k, close: {"branch": course, "close": close, "label": self.rounds[k], "rank_type": s.kind, "need": self.need(None, s, close)}  # noqa: E731
+        return {"branches": len(rows), "path": self.path(s), "first": side(i, s.cells[i][1]), "final": side(s.rnd, s.close), "y25": s.y25}
+
+    def summary(self, st, with_score=True):
+        f, own = st.f, self.own_list(st.f)
+        score = None
+        if with_score:
+            score = f"{f.marks} / {self.max_marks} marks" if f.marks is not None and not f.rank else f"AIR {fmt(f.rank)}" if f.rank else None
+        bits = [score, f"{own} {fmt(f.state_rank)}" if with_score and own and f.state_rank else None, CAT_LABEL[st.cat],
+                "PwD" if f.pwd else None, "Female" if f.female else None, f.state or "Home state nahi chuna"]
+        return " · ".join(b for b in bits if b)
 
 
 class Student:
@@ -388,6 +453,8 @@ class XIn(BaseModel):
     branches: List[str] = []
     kind: str = "all"
     page: int = Field(default=1, ge=1, le=2)
+    state: Optional[str] = Field(default=None, max_length=60)  # NEET: the home state, for its state quota seats
+    state_rank: Optional[int] = Field(default=None, ge=1, le=500000)  # NEET: that state's own merit rank (Kerala, TN ...)
 
 
 class CollegeXIn(XIn):
@@ -426,7 +493,7 @@ async def gate(exam: str):
 
 
 def has_score(f):
-    return any(v is not None for v in (f.marks, f.rank, f.cat_rank, f.jee_rank))
+    return any(v is not None for v in (f.marks, f.rank, f.cat_rank, f.jee_rank, f.state_rank))
 
 
 def check(x, f):
@@ -434,6 +501,8 @@ def check(x, f):
         raise HTTPException(422, f"Category in mein se ek chuno: {', '.join(x.categories)}.")
     if f.marks is not None and not (x.score_help["marks_min"] <= f.marks <= x.max_marks):
         raise HTTPException(422, f"Marks {x.score_help['marks_min']} se {x.max_marks} ke beech daalo.")
+    if f.state and f.state not in getattr(x, "states", {}):
+        raise HTTPException(422, "Home state list mein se chuno.")
 
 
 def item(x, st, s, tag=None, gap=None):
@@ -474,6 +543,8 @@ def profile_student(x, f):
 
 def summary(x, st):
     f = st.f
+    if x.key == "neet":
+        return x.summary(st)
     score = f"{f.marks} / {x.max_marks} marks" if f.marks is not None else (f"{'CRL' if x.key == 'adv' else 'AIR' if x.key == 'neet' else 'GMR'} {fmt(f.rank)}" if f.rank else
                                                                               f"Rank {fmt(f.cat_rank or f.jee_rank or 0)}")
     bits = [score, CAT_LABEL[st.cat], "PwD" if f.pwd else None]
@@ -494,11 +565,19 @@ def result(x, st, in_reach, total):
         if st.f.pwd and st.cat != "GEN" and not st.f.pwd_rank:
             res["spread"] = f"{st.cat}-PwD rank report mein nahi; rank card se daaloge to {st.cat}-PwD seats bhi judengi."
     elif x.key == "neet":
+        checks = []
         if not st.exact:
             lo, hi = st.ranks["AIR"]
             res["spread"] = f"{st.marks} marks par NTA 2026 ke numbers se AIR lagbhag {fmt(lo)} se {fmt(hi)}; beech ka andaaza {fmt(st.mids['AIR'])}."
             if not st.qualifies["ok"]:
-                res["check"] = f"{st.marks} marks qualifying cut-off ({st.qualifies['cutoff']}) se kam hain: counselling ke liye qualify nahi."
+                checks.append(f"{st.marks} marks qualifying cut-off ({st.qualifies['cutoff']}) se kam hain: counselling ke liye qualify nahi.")
+        own = x.own_list(st.f)
+        if own and own not in st.ranks:
+            checks.append(f"{st.f.state} ki state seats {own} se bharti hain: wo rank daalo to woh seats bhi judengi.")
+        if not st.f.state:
+            checks.append("Home state chuno to us state ki quota seats bhi judengi.")
+        if checks:
+            res["check"] = " ".join(checks)
     elif not st.exact and st.marks is not None:
         rs = x.ranks_at(st.marks)
         res["spread"] = f"{st.marks} marks par 3 analyses GMR {fmt(min(rs))} se {fmt(max(rs))} batate hain; beech ka andaaza {fmt(statistics.median(rs))}."
@@ -581,7 +660,8 @@ def branch(exam: str, body: BranchXIn):
 
 def compare(exam: str, body: CompareXIn):
     x = exam_of(exam)
-    st, _ = profile_student(x, body.model_copy(update={"marks": None, "rank": None, "cat_rank": None, "jee_rank": None}))
+    check(x, body)
+    st, _ = profile_student(x, body.model_copy(update={"marks": None, "rank": None, "cat_rank": None, "jee_rank": None, "state_rank": None}))
     out = []
     for i in body.ids:
         if i not in x.by_inst:
@@ -593,6 +673,9 @@ def compare(exam: str, body: CompareXIn):
         def side(p, s):
             return {"branch": x.progs[p]["name"], "close": s.close, "label": x.rounds[s.rnd], "rank_type": x.rank_type(s), "need": x.need(st, s, s.close)}
         cs = [(p, s) for p, s in rows if x.progs[p]["group"] == x.headline]
+        if x.key == "neet":
+            out.append({**x.college(i), **x.compare_side(rows)})
+            continue
         out.append({**x.college(i), "branches": len(rows), "path": x.path(rows[0][1]) if rows else None,
                     "toughest": side(*min(rows, key=lambda r: r[1].close)) if rows else None,
                     "easiest": side(*max(rows, key=lambda r: r[1].close)) if rows else None,
@@ -602,6 +685,8 @@ def compare(exam: str, body: CompareXIn):
 
 def summary_profile(x, st):
     f = st.f
+    if x.key == "neet":
+        return x.summary(st, with_score=False)
     bits = [CAT_LABEL[st.cat], "PwD" if f.pwd else None]
     if x.key == "adv":
         bits += ["Female"] if f.female else []
