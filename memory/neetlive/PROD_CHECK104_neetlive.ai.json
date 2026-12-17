@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T06:50:12.432351+00:00",
+ "at": "2026-12-17T08:46:00.735751+00:00",
  "base": "https://neetlive.ai",
  "results": [
   {
@@ -76,7 +76,7 @@
    "ok": true,
    "detail": {
     "status": 200,
-    "urls": 15,
+    "urls": 16,
     "all_on_domain": true,
     "test_hits": 0
    },
@@ -146,17 +146,17 @@
   },
   {
    "check": "production runs the Phase 103b code (Hinglish 404 in the shipped bundle)",
-   "ok": false,
+   "ok": true,
    "detail": {
     "unknown_url_status": 200,
     "bundle": [
-     "/static/js/main.55f9c6d8.js"
+     "/static/js/main.fe1aa41a.js"
     ],
     "bundle_status": 200,
-    "phase103b_404_words": false,
-    "phase103b_error_home": false
+    "phase103b_404_words": true,
+    "phase103b_error_home": true
    },
-   "next_step": "redeploy needed: owner saves and redeploys (DEPLOY_GUIDE_OWNER.md \u203a Redeploy addendum), then runs this check again"
+   "next_step": null
   },
   {
    "check": "this script sent only GET requests, no cookies, no sign-in",
@@ -185,13 +185,13 @@
    "method": "GET",
    "url": "https://neetlive.ai/",
    "status": 200,
-   "bytes": 15362
+   "bytes": 15486
   },
   {
    "method": "GET",
    "url": "https://www.neetlive.ai/",
    "status": 200,
-   "bytes": 15362
+   "bytes": 15486
   },
   {
    "method": "GET",
@@ -203,7 +203,7 @@
    "method": "GET",
    "url": "https://neetlive.ai/sitemap.xml",
    "status": 200,
-   "bytes": 1402
+   "bytes": 1479
   },
   {
    "method": "GET",
@@ -251,13 +251,13 @@
    "method": "GET",
    "url": "https://neetlive.ai/xyz-unknown-104",
    "status": 200,
-   "bytes": 15362
+   "bytes": 15486
   },
   {
    "method": "GET",
-   "url": "https://neetlive.ai/static/js/main.55f9c6d8.js",
+   "url": "https://neetlive.ai/static/js/main.fe1aa41a.js",
    "status": 200,
-   "bytes": 429719
+   "bytes": 430202
   }
  ]
 }
