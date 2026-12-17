@@ -5,16 +5,18 @@ import { useEffect, useSyncExternalStore } from "react";
 import { storage } from "@/src/utils/storage";
 import { call, Range, Tag } from "./api";
 
-export type XExam = "adv" | "wb";
+export type XExam = "adv" | "wb" | "neet";
 export const X_ITEMS: { key: XExam; label: string }[] = [{ key: "adv", label: "JEE Adv" }, { key: "wb", label: "WBJEE" }];
 export const isX = (e: string): e is XExam => e === "adv" || e === "wb";
+/** What one row of a college is: a branch (JEE Advanced, WBJEE) or a course (NEET: MBBS / BDS). */
+export const unitOf = (e: XExam) => e === "neet" ? { one: "course", One: "Course", many: "courses" } : { one: "branch", One: "Branch", many: "branches" };
 
 export type XCollege = { id: number; short: string; name: string; city: string; state: string; kind: string; programs?: number };
 export type XMeta = {
   exam: XExam; name: string; year: number; max_marks: number; rounds: string[]; trend_label: string; groups: string[]; kinds: string[];
   categories: { key: string; label: string }[]; colleges: XCollege[]; notes: string[]; sources: { label: string; url: string }[]; official: string;
   fields: { female: boolean; home: boolean; tfw: boolean; jee_rank: boolean; cat_rank: boolean; pwd_rank: boolean };
-  score: { marks: string; rank: string; marks_min: number };
+  score: { marks: string; rank: string; marks_min: number }; headline?: string;
 };
 export type XLine = { label: string; range: Range };
 export type XResult = { summary: string; main: XLine | null; lines: XLine[]; from_marks: boolean; in_reach: number; total: number; spread?: string; check?: string };
@@ -49,7 +51,7 @@ export type XProfile = { category: string; female: boolean; pwd: boolean; home: 
   catRank: string; pwdRank: string; jeeRank: string; go: number };
 const BLANK: XProfile = { category: "GEN", female: false, pwd: false, home: true, tfw: false, marks: "", rank: "", catRank: "", pwdRank: "", jeeRank: "", go: 0 };
 const KEY = (e: XExam) => `rank.x.${e}.v1`;
-const store: Record<XExam, XProfile> = { adv: BLANK, wb: BLANK };
+const store: Record<XExam, XProfile> = { adv: BLANK, wb: BLANK, neet: BLANK };
 const loaded = new Set<XExam>();
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach(l => l());

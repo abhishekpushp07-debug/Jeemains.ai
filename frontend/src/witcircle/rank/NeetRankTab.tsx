@@ -1,7 +1,8 @@
 // Witcircle NEET Rank: NEET's Rank tab is JEE's Rank tab (app/(tabs)/rank.tsx) in NEET Blue pearl glass on night navy:
 // the same title, the same six tool tiles with their gloss, running edge and corner-to-corner glass ray, and the same tool
-// forms below them. Rank World works from NTA's own numbers (./RankWorld.tsx); the five college tools open together once
-// MCC's and all 36 states' and UTs' rounds are in (./CollegeSoon.tsx).
+// forms below them. Rank World works from NTA's own numbers (./RankWorld.tsx); the five college tools are JEE Advanced's
+// and WBJEE's tools on MCC's 2026 rounds (/api/rank/x/neet/..., src/rank/X*.tsx). They open together on the owner's tools
+// switch; while it is off the server answers SOON and each shows its SOON card (./CollegeSoon.tsx).
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, StyleSheet, View, useWindowDimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -21,13 +22,25 @@ import { useWcSwitches } from "../exam";
 import { NEET_ACCENTS, NEET_LOOK } from "./look";
 import { RankWorld } from "./RankWorld";
 import { CollegeSoon, CollegeTool } from "./CollegeSoon";
+import { xMeta } from "@/src/rank/xApi";
+import { XCompare, XCutoff, XTarget } from "@/src/rank/XLists";
+import { XColleges } from "@/src/rank/XTools";
+import { useXDreams, XDream } from "@/src/rank/XDream";
 
 const COLLEGE_TOOLS: CollegeTool[] = ["cutoff", "target", "college", "compare", "dream"];
+const COLLEGE: Record<CollegeTool, React.ReactNode> = {
+  cutoff: <XCutoff exam="neet" />, target: <XTarget exam="neet" />, college: <XColleges exam="neet" />,
+  compare: <XCompare exam="neet" />, dream: <XDream exam="neet" />,
+};
 
 export function NeetRankTab() {
   const insets = useSafeAreaInsets();
   const brand = useWcSwitches().brand ? "Witcircle" : "JEELIVE.AI"; // the owner's name switch, as it arrives
   const [tool, setTool] = useState<Tool>("rank");
+  // The owner's tools switch: off, the server answers SOON and every college tool shows its SOON card.
+  const [soon, setSoon] = useState(false);
+  useEffect(() => { xMeta("neet").then(() => setSoon(false), e => setSoon(e?.message === "SOON")); }, []);
+  const [dreamIds] = useXDreams("neet");
   // A tool mounts the first time it is opened and then only hides, so its answer is still there when the student comes back.
   const [seen, setSeen] = useState<Tool[]>(["rank"]);
   const openTool = (t: Tool) => { setTool(t); setSeen(s => (s.includes(t) ? s : [...s, t])); };
@@ -68,13 +81,13 @@ export function NeetRankTab() {
         <View style={{ gap: 6 }}>
           <RuleTitle>{`${brand} · NEET Rank`}</RuleTitle>
           <T testID="rank-title" style={st.title}>Rank & college world</T>
-          <T size={12.5} color={n.sub}>NTA NEET (UG) 2024–2026 · MCC aur 36 states / UTs ki counselling</T>
+          <T size={12.5} color={n.sub}>NTA NEET (UG) 2024–2026 · MCC 2026 ke har round ka closing AIR</T>
         </View>
         <View onLayout={e => { formTop.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height + space.lg; }}>
-          <ToolGrid value={tool} onChange={tapTool} saved={0} colleges={0} dreams={0} look={NEET_LOOK} />
+          <ToolGrid value={tool} onChange={tapTool} saved={0} colleges={0} dreams={soon ? 0 : dreamIds.length} look={NEET_LOOK} />
         </View>
         {pane("rank", <RankWorld onColleges={() => tapTool("college")} />)}
-        {COLLEGE_TOOLS.map(t => pane(t, <CollegeSoon tool={t} />))}
+        {COLLEGE_TOOLS.map(t => pane(t, soon ? <CollegeSoon tool={t} /> : COLLEGE[t]))}
       </ScrollView>
     </View>
     </ScreenMotion>

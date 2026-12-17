@@ -46,8 +46,8 @@ export function ScoreFields({ m, p, set, prefix, onSubmit, marksOnly }: {
   const cat = m.categories.find(c => c.key === p.category)?.label ?? p.category;
   return <>
     <View style={styles.wrap}>
-      <NumberField testID={`${prefix}-marks`} label={m.score.marks} value={p.marks} onChange={v => set({ marks: v })} placeholder={m.exam === "adv" ? "e.g. 180" : "e.g. 120"}
-        max={4} signed onSubmit={onSubmit} />
+      <NumberField testID={`${prefix}-marks`} label={m.score.marks} value={p.marks} onChange={v => set({ marks: v })}
+        placeholder={m.exam === "adv" ? "e.g. 180" : m.exam === "neet" ? "e.g. 600" : "e.g. 120"} max={4} signed onSubmit={onSubmit} />
       {marksOnly ? null : <NumberField testID={`${prefix}-rank`} label={m.score.rank} value={p.rank} onChange={v => set({ rank: v })} placeholder="e.g. 4500" max={7} onSubmit={onSubmit} />}
     </View>
     {marksOnly ? null : <View style={styles.wrap}>
