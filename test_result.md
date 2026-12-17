@@ -1927,3 +1927,27 @@ witcircle_v6_11dec:
         agent: "main"
         comment: "Duplicates merged (KGMU dental, R Ahmed, Lakhiram, RIMS Imphal, Siddhartha Vijayawada, Chapra, Lakhimpur Assam/Kheri, Bijnor, Bulandshahr); UP minority codes and 2-college run-together names left out; vowel-only spelling match (Raniganj != Raiganj); cities cleaned. State sheet: retap keeps the state, 'Home state hatao' row clears. Compare 3-col cells wrap more. College World: profile (home state) before score (state rank box). 1,288 colleges / 1,291 courses / 10,879 seats. Backend NEET 33/33, JEE 49/49."
     needs_retesting: true
+
+  - task: "Sign-in card: two portals (Quiz blue diamond + Rank red diamond); Rank for guests"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/auth/QuizDoor.tsx, src/components/RapidGem.tsx, src/guestMode.ts, src/arenaGate.tsx, app/(tabs)/_layout.tsx, app/(tabs)/rank.tsx, app/entry.tsx, src/mission/stats.ts, assets/images/rank-gem*.webp"
+    stuck_count: 0
+    priority: "high"
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Entry (Sign in + Create account) shows one glass card with two portals: QUIZ (blue gem) -> Rapid Fire lobby as Guest N; RANK (red gem) -> /(tabs)/rank as the same guest. Guest may open tabs rapid + rank only; guest tab bar = SIGN IN, RANK, QUIZ; rank page shows 'Sign in · tests aur results ke liye' instead of series/results. Browser arena (ArenaDoor) keeps the single Quiz card. Students unchanged."
+    needs_retesting: true
+
+  - task: "Portal labels 'CLICK TO ENTER QUIZ/RANK' + Rank guest sign-up popup (5 s on a result, once a day per guest)"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/auth/QuizDoor.tsx, src/rank/RankNudge.tsx, src/rank/api.ts (onRankResult), app/(tabs)/rank.tsx, src/witcircle/rank/NeetRankTab.tsx, app/entry.tsx (next=/rank), app/(tabs)/_layout.tsx"
+    stuck_count: 0
+    priority: "high"
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Entry two-portal card labels: 'CLICK TO ENTER' over QUIZ / RANK (entry only; tab bar and browser arena unchanged). RankNudge: guest only, on Rank tab only; any successful Rank result call (src/rank/api.ts call(), not meta/options/colleges reads) starts 5 s; if still focused + app active and not shown today (IST, storage key rank.signup.nudge.v1.<guestId>) -> DSheet testID rank-nudge with rank-nudge-signup (entry?mode=signup&next=/rank), rank-nudge-signin (entry?next=/rank), rank-nudge-later. Entry with next=/rank returns to Rank after sign-in. Smoke: shown after 5 s, not at 3 s, not again same day."
+    needs_retesting: true

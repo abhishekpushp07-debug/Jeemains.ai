@@ -41,6 +41,8 @@ import { X_ITEMS, XExam } from "@/src/rank/xApi";
 import { XColleges } from "@/src/rank/XTools";
 import { WC_EXAM } from "@/src/witcircle/shown";
 import { NeetRankTab } from "@/src/witcircle/rank/NeetRankTab";
+import { useGuestMode } from "@/src/guestMode";
+import { RankNudge } from "@/src/rank/RankNudge";
 
 type Exam = "jee" | "bitsat" | "comedk" | XExam;
 const COLLEGE_EXAMS: Exam[] = ["jee", "bitsat", "comedk", "adv", "wb"];
@@ -60,6 +62,7 @@ export default function RankTabFor() {
 function RankTab() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const guest = useGuestMode();
   const [tool, setTool] = useState<Tool>("rank");
   // A tool mounts the first time it is opened and then only hides, so its answer is still there when the student comes back.
   const [seen, setSeen] = useState<Tool[]>(["rank"]);
@@ -207,6 +210,8 @@ function RankTab() {
 
   return (
     <PaletteContext.Provider value={colors}>
+    {/* A guest's once-a-day sign-up note after 5 seconds on a result (src/rank/RankNudge.tsx). */}
+    <RankNudge />
     {/* The shine of the tiles and forms rests while another tab or screen is in front. */}
     <ScreenMotion>
     <View style={{ flex: 1, backgroundColor: colors.custom_rankBg }}>
@@ -266,14 +271,19 @@ function RankTab() {
         </>)}
         </>)}
 
-        <View style={styles.links}>
+        {/* A guest (opened from the sign-in screen's Rank portal) has no series or results: the way to an account instead. */}
+        {guest ? <View style={styles.links}>
+          <Press testID="rank-sign-in" onPress={() => router.push({ pathname: "/entry", params: { next: "/rank" } })} style={styles.link} accessibilityLabel="Sign in for tests and results">
+            <T w="bold" size={13.5} color={colors.brandText}>Sign in · tests aur results ke liye</T>
+          </Press>
+        </View> : <View style={styles.links}>
           <Press testID="rank-open-series" onPress={() => router.push("/live")} style={styles.link} accessibilityLabel="All India series">
             <T w="bold" size={13.5} color={colors.brandText}>All India series</T>
           </Press>
           <Press testID="rank-open-results" onPress={() => router.push({ pathname: "/(tabs)/tests", params: { tab: "completed", at: String(Date.now()) } })} style={styles.link} accessibilityLabel="My results">
             <T w="bold" size={13.5} color={colors.brandText}>My results</T>
           </Press>
-        </View>
+        </View>}
       </ScrollView>
       <Picker visible={branchPicker} title="Branch" options={meta?.branches ?? []} value={form.branches} multi allLabel="All branches"
         onChange={setBranches} onClose={() => setBranchPicker(false)} testID="rank-list-branch-picker" />

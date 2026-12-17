@@ -1,0 +1,34 @@
+{
+  "summary": "Frontend-only test of (1) the 'CLICK TO ENTER' portal labels on /entry and (2) the Rank guest sign-up popup (rank-nudge). Ran with Playwright in a real browser against the public preview: tests/t1_rank_nudge.py in modes labels|main|leave|signin_leave|college|cutoff|noresult|quiz|neet, plus a 340x720 popup check and the updated iteration-241 regression (t1_rank_portal.py guest). 199/199 checks passed. LABELS: entry-quiz-label reads 'CLICK TO ENTER\\nQUIZ' and entry-rank-label reads 'CLICK TO ENTER\\nRANK' on both the Sign in and Create account tabs, at 390x844 and 340x720. There is no truncation (scrollWidth/Height = clientWidth/Height), each label sits inside its dock, and there is no horizontal overflow. NEET shows the same labels. The tab bar's tab-rapid-label still reads 'QUIZ'. POPUP: for a guest (entry-rank), a Rank World 180 result gives no popup at 3 s and the popup at 5.3 s. It has rank-nudge-gem, the title 'Apna rank save karo', rank-nudge-text, 'Create account' (342x52), 'Sign in' (outlined, text rgb(230,232,238), 342x52) and 'Abhi nahi' (44 px tall). It fits inside 340x720 and a backdrop tap closes it. The key rank.signup.nudge.v1.guest-<id> holds today's IST date. ONCE A DAY: after 'Abhi nahi' it did not come back for Rank World again, College World, Cut off, or opening Target and Compare (7 s each). It did come back after deleting the key. After a page reload the guest id is the same and the popup does not come back the same day. LEAVING WITHIN 5 S: tapping QUIZ within 1.5 s means no popup on the Rapid Fire lobby and no key is written. Tapping tab-sign-in within 1.5 s means no popup on /entry. Coming back gives no leftover popup, and a new result brings it at 5.3 s. FIRST RESULT IN A FRESH CONTEXT: College World shows it at 4.8 s and Cut off at 4.8 s. Just opening the tools or typing marks without Predict never shows it. BUTTONS: rank-nudge-signup opens /entry?mode=signup&next=/rank with Create account selected. rank-nudge-signin opens /entry?mode=login&next=/rank with Sign in selected. Signing in there as TEST account A (9000004281) lands on /rank with the full student tab bar and no tab-sign-in. A signed-in student never sees the popup (Rank World and College World, 7 s each, key cleared). A Quiz guest sees no popup in the Rapid Fire lobby. NEET guest: a Rank World 600 result shows the popup once, and a second result does not. REGRESSION (t1_rank_portal.py guest, 66/66): entry-quiz goes to /rapid as a guest, tab-sign-in and rank-sign-in go to entry, arena SIGN IN goes to entry, and guests' typed routes still redirect. No page errors anywhere.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Rank guest popup (rank-nudge)", "issues": [
+        "The 'Sign in' button's outline (rgb(35,35,46), rendered 1px on web) is very faint on the dark sheet, about 1.3:1 against the background, so it reads almost like a text-only button. Its white text is readable. Optional: a lighter border, e.g. the muted/softText colour, for a clearly outlined look (WCAG 1.4.11 asks 3:1 for component edges)."
+      ]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/tests/t1_rank_nudge.py", "/app/tests/t1_rank_portal.py"],
+  "action_items": [
+    "Optional: make the rank-nudge-signin outline more visible (border colour contrast)."
+  ],
+  "critical_code_review_comments": [
+    "RankNudge counts 5 s from the moment the /api/rank response resolves (in api.ts call), not from when the card is drawn. In the browser that measured 4.8 to 5.3 s after the result was visible, which is within tolerance.",
+    "onRankResult fires for every non-read /api/rank call that succeeds (predict, estimate, college, cutoff, target/*, compare*, x/*/estimate|predict|college|branch|compare, neet/estimate). Opening tools only calls /colleges and /cutoff/options, which are reads, so opening a tool never triggers it (verified). The Target and Compare results themselves were not produced in this run; they go through the same call() path.",
+    "The key is written just before the sheet opens. If the guest closes the app at that moment, the day still counts as shown. That matches 'once a day max'.",
+    "The JEE RankTab and NeetRankTab each mount one RankNudge, and the two are exclusive (rank.tsx line 59), so there is no double popup.",
+    "No deprecated Expo packages (expo-av, expo-barcode-scanner, expo-background-fetch) are in package.json."
+  ],
+  "updated_files": [
+    "/app/tests/t1_rank_nudge.py (new test script)",
+    "/app/tests/t1_rank_portal.py (test only: label check now expects 'CLICK TO ENTER\\nQUIZ/RANK', and tap() closes the rank-nudge popup if it covers Rank)"
+  ],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100% (199/199 checks)"},
+  "seed_data_creation": "None by hand. Guests were made through the app's own /api/rf/guest, one per browser context. TEST account A (9000004281) was signed in read-only through the popup's flow. The QA learner was not used. No database writes.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "After a result, RankPredictor collapses its form: tap rp-input-collapsed-edit (College World: rank-input-collapsed-edit; NEET: nr-input-collapsed-edit) before typing new marks. The Rapid Fire arena bar has no RANK key; go back via arena-tab-home (SIGN IN) -> entry -> entry-rank, because browser back goes to about:blank. In the Cut off picker sheet the rows are cut-pick-sheet-<key> (skip -backdrop/-close/-search). Since iteration 242 the guest popup covers Rank 5 s after a result, so old scripts must close it (rank-nudge-later). Delete the localStorage keys rank.signup.nudge.v1.* to see it again."
+}

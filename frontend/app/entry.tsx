@@ -25,9 +25,9 @@ export default function Entry() {
   const router = useRouter();
   const params = useLocalSearchParams<{ mode?: string; next?: string }>();
   // Opened from a match link: back to that Match Room after sign-in. Opened from Matched's "Attempt all matched": back
-  // to that shift. Otherwise home.
-  const room = isRoomPath(params.next), toMatched = !ARENA && isMatchedPath(params.next);
-  const target = (room || toMatched ? params.next : HOME_ROUTE) as typeof HOME_ROUTE;
+  // to that shift. A Rank guest's Sign in (the Rank tab's link, its bar, its sign-up note): back to Rank. Otherwise home.
+  const room = isRoomPath(params.next), toMatched = !ARENA && isMatchedPath(params.next), toRank = !ARENA && params.next === "/rank";
+  const target = (room || toMatched || toRank ? params.next : HOME_ROUTE) as typeof HOME_ROUTE;
   const reduced = useReducedMotion();
   const [mode, setMode] = useState<"login" | "signup">(params.mode === "signup" ? "signup" : "login");
   const [typed, setTyped] = useState<string | null>(null); // null: the number kept from the last sign-in is shown
@@ -74,9 +74,10 @@ export default function Entry() {
       <T testID="entry-title" size={30} w="heavy">{signup ? "Start your next chapter." : "Welcome back."}</T>
       <T testID="entry-description" size={14} color={colors.muted}>{signup ? "Create a PIN for your JEELIVE.AI account. It works on the website and the app too." : "Sign in with the same mobile number and PIN you use on our website."}</T>
     </Animated.View>
-    {/* Quiz (the owner, 7 Dec 2026): Rapid Fire at once as a guest, no sign-up. Also on a match link (the seat needs an
-        account, but a guest is never left at a closed door); not on a Matched paper, which is taken with an account. */}
-    {toMatched ? null : <QuizDoor />}
+    {/* Quiz (the owner, 7 Dec 2026): Rapid Fire at once as a guest, no sign-up; and Rank beside it, the same way (the
+        owner, 17 Dec 2026): one card, two portals. Also on a match link (the seat needs an account, but a guest is never
+        left at a closed door); not on a Matched paper, which is taken with an account. */}
+    {toMatched ? null : <QuizDoor rank />}
     {matched ? <MatchedBanner /> : null}
     {room ? <Notice testID="entry-match-note" tone="info">Sign in or create an account to take your seat in the Rapid Fire match.</Notice> : null}
     {toMatched ? <Notice testID="entry-matched-note" tone="info">Account banao ya sign in karo. Uske baad Matched paper attempt kar sakte ho.</Notice> : null}

@@ -2212,3 +2212,9 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - UI: `src/rank/XState.tsx` home-state sheet (retap keeps, "Home state hatao" clears) + state rank box for states on their own merit list (Kerala, TN, Telangana, Jharkhand, J&K); tiles show NEW when open; result card brand follows owner switch (`CardBrand` context in MetalCard).
 - Tests: iterations 237–240; backend tests/test_t1_neet_x_tools_iter237.py, test_t1_neet_data_iter239.py, test_t1_neet_data_iter240.py.
 - Open (minor data): ~90 colleges show the state as city (names without a town, mostly Maharashtra/West Bengal); MCC spellings "Vijaywada", "Mordabad" shown as printed.
+
+## 17 Dec 2026 — Sign-in card: two portals (Quiz + Rank), Rank for guests, once-a-day sign-up note
+- Entry (Sign in + Create account): one glass card, two portals "CLICK TO ENTER QUIZ" (blue diamond → Rapid Fire as Guest N) and "CLICK TO ENTER RANK" (red diamond `assets/images/rank-gem*.webp`, only the blue turned ruby → Rank tab as the same guest). `src/components/auth/QuizDoor.tsx` (`rank` prop); browser arena (ArenaDoor) keeps its single Quiz card; tab bar still says QUIZ.
+- Guests: `src/guestMode.ts` guestAllowsTab = rapid + rank; `src/arenaGate.tsx` tabs gate; guest tab bar = SIGN IN, RANK, QUIZ (native iOS: Rank + Quiz); Rank page shows "Sign in · tests aur results ke liye"; `useShareLink` uses studentId (no Mission call for guests).
+- Sign-up note `src/rank/RankNudge.tsx`: guest on Rank only; any Rank result (`onRankResult` in `src/rank/api.ts`, not meta/list reads) + 5 s still on Rank with the app open → sheet (Create account / Sign in / Abhi nahi); once per IST day per guest (`rank.signup.nudge.v1.<guestId>`). Entry `next=/rank` returns to Rank after sign-in.
+- Tests: iterations 241 (133/133) and 242 (199/199); scripts tests/t1_rank_portal.py, tests/t1_rank_nudge.py.

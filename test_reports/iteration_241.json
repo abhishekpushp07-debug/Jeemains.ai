@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend-only test of the new two-portal entry card (QUIZ blue diamond + RANK red diamond) and Rank as a guest, run with Playwright in a real browser against the public preview (tests/t1_rank_portal.py, modes guest|narrow|student|neet|error). 133/133 checks passed. Entry (Sign in and Create account tabs) shows one glass card with entry-quiz (blue gem #4D7CFF, rapid-gem.webp) and entry-rank (red gem #FF4D5E, rank-gem.webp) side by side, equal width (154px at 390, 133px at 340), touch targets 154x114 / 133x106, no horizontal overflow, labels QUIZ/RANK, motto 'NO PEN, ONLY BRAIN.', PCM line (PCB for NEET). Signed out, RANK opens /rank as Guest N: title 'Rank & college world', tab bar SIGN IN / RANK / QUIZ only, rank-sign-in link shown, no series/results links. Rank World 180 marks gave CRL 13,029-14,029; College World 180 gave rank-result; Cut off, Target, Compare and Dream tiles open with no redirect and no page errors. No /api/rf/mission/me call and no 403 call (the only error call was the expected 401 auth/refresh). Guest navigation all works: QUIZ tab to lobby, arena SIGN IN to entry, RANK back to /rank via dismissTo, tab-sign-in and rank-sign-in to entry, QUIZ portal to /rapid. Typing /, /tests, /mission or /live in the app sends the guest to /rapid, and /rank stays allowed. Guest to student: signing in from entry as TEST account A gives the normal JEE Home with Home/Rank/Quiz/My Tests/Mission, and Rank shows All India series and My results with no rank-sign-in. NEET: same card with PCB line, and RANK opens the NEET Rank tab as a guest. Error path, answered in the browser only: a 500 from /api/rf/guest shows 'Rank abhi khul nahi saka. Retry dabao.' and stays on entry with no stuck spinner; a 429 shows the server's message.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "entry (QuizDoor rank)", "issues": [
+        "The busy spinner (entry-quiz-busy) and the error box (entry-quiz-error) are shared by both portals and show under the teal tab, not on the portal that was tapped. Minor; the testIDs are Quiz-named for both doors.",
+        "At 340px the teal tab's two lines wrap to 5 lines. Readable, but the card is tall. Optional: shorter copy for narrow screens."
+      ]},
+      {"screen": "NEET Rank tab (guest)", "issues": ["NeetRankTab has no rank-sign-in link at the bottom like JEE's Rank has. The guest can still sign in through tab-sign-in. Parity gap only."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/tests/t1_rank_portal.py"],
+  "action_items": [
+    "Optional: add the guest 'Sign in · tests aur results ke liye' link (rank-sign-in) to NeetRankTab so NEET matches JEE.",
+    "Optional: show the busy and error state on the tapped portal, or give per-portal testIDs (entry-rank-busy / entry-rank-error)."
+  ],
+  "critical_code_review_comments": [
+    "On web a full page reload ends guest mode: a guest who refreshes /rank lands on /entry. This matches the existing 'a guest lasts while the app runs' design and is the same for Quiz guests. It is not a regression.",
+    "The QUIZ error path shows the server's raw 'detail' text as-is, while RANK replaces it with its own retry line unless the status is 429. This is a small inconsistency.",
+    "useShareLink correctly skips /mission/me for guests (studentId), and the dream store has no owner for a guest, so nothing syncs. Verified in network calls."
+  ],
+  "updated_files": ["/app/tests/t1_rank_portal.py (new test script only; no app code changed)"],
+  "success_rate": {"backend": "N/A (not requested)", "frontend": "100% (133/133 checks)"},
+  "seed_data_creation": "None. A few Rapid Fire guests were made through the app's own /api/rf/guest (one per browser context; the kept secret reuses the guest within a context). TEST account A (9000004281) was signed in read-only. The owner's QA learner was NOT used, per the credentials note 'do not sign the QA learner in for new work'. No database writes by hand.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "localStorage wc.type.v1 must be TRIPLE json.dumps in Python (the JS literal of a double-serialized string), else the app redirects to /choose. The All India Rapid popup covers the lobby on first open: tap the 'EXIT' text. The arena bar's sign-in key is arena-tab-home (text SIGN IN for a guest). Guest mode lasts only while the page runs, so test typed routes with history.pushState + popstate, not page.goto."
+}

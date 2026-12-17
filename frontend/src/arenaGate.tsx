@@ -1,6 +1,6 @@
 import React from "react";
 import { ARENA, arenaAllowsRoute, arenaAllowsTab } from "./arenaMode";
-import { guestAllowsRoute, useGuestMode } from "./guestMode";
+import { guestAllowsRoute, guestAllowsTab, useGuestMode } from "./guestMode";
 
 // In the browser arena (Rapid Fire only) a screen outside Rapid Fire is never even mounted, so it draws and reads
 // nothing, while the guard in app/_layout.tsx sends the student to the lobby (testing agent, iteration 193: a typed
@@ -18,4 +18,5 @@ const gate = (arenaAllows: Allows, guestAllows: Allows): Layout => function Aren
   return <ScreenGate name={route.name} arenaAllows={arenaAllows} guestAllows={guestAllows}>{children}</ScreenGate>;
 };
 export const arenaScreenLayout: Layout = gate(arenaAllowsRoute, guestAllowsRoute);
-export const arenaTabLayout: Layout = gate(arenaAllowsTab, arenaAllowsTab);
+// The browser arena mounts Rapid Fire's tab only; a guest in the app also Rank's (src/guestMode.ts).
+export const arenaTabLayout: Layout = gate(arenaAllowsTab, guestAllowsTab);

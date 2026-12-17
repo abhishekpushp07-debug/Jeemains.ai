@@ -7,9 +7,13 @@ import { colors, gemColors } from "@/src/theme";
 
 // The dock colour: the ring's light fades into it, on the tab bar as on the sign-in screen.
 const BAR = colors.custom_dock;
-const GEM = require("../../assets/images/rapid-gem.webp");
-// Same diamond with a differently shaped flame; cross-fading the two makes the fire flicker.
-const GEM_FLICKER = require("../../assets/images/rapid-gem-flicker.webp");
+// Each diamond, then the same diamond with a differently shaped flame; cross-fading the two makes the fire flicker.
+// Rank's red diamond (the sign-in screen's Rank portal, the owner, 17 Dec 2026) is the blue one with only its blue turned ruby.
+const GEMS = {
+  blue: [require("../../assets/images/rapid-gem.webp"), require("../../assets/images/rapid-gem-flicker.webp")],
+  red: [require("../../assets/images/rank-gem.webp"), require("../../assets/images/rank-gem-flicker.webp")],
+} as const;
+export type GemTone = keyof typeof GEMS;
 
 // One slow clockwise turn of the diamond, again and again, so the eye finds Quiz (the owner, 1 Dec 2026).
 const TURN_MS = 8000;
@@ -18,7 +22,7 @@ const TURN_MS = 8000;
  *  1 Dec 2026: the same diamond as before, in a circle). The circle stands still; only the diamond turns, and its
  *  tips always stay inside the ring. The Quiz key of the tab bar, and the same key on the sign-in screen (owner,
  *  7 Dec 2026: "100% same"). */
-export function RapidGem({ size, style, testID = "tab-rapid-gem" }: { size: number; style?: StyleProp<ViewStyle>; testID?: string }) {
+export function RapidGem({ size, style, testID = "tab-rapid-gem", tone = "blue" }: { size: number; style?: StyleProp<ViewStyle>; testID?: string; tone?: GemTone }) {
   const reduced = useStill();
   const flame = useSharedValue(0);
   const turn = useSharedValue(0);
@@ -36,16 +40,17 @@ export function RapidGem({ size, style, testID = "tab-rapid-gem" }: { size: numb
   // The artwork is 190×224 (royal-blue rhombus); keep that ratio, small enough that its tips clear the ring as it turns.
   const gem = { width: Math.round(size * 0.7), height: Math.round(size * 0.7 * 224 / 190) };
   return (
-    <View testID={testID} accessible={false} style={[styles.gemCircle, { width: size, height: size, borderRadius: size / 2 }, style]}>
+    <View testID={testID} accessible={false} style={[styles.gemCircle, tone === "red" && styles.gemRed, { width: size, height: size, borderRadius: size / 2 }, style]}>
       <Svg style={StyleSheet.absoluteFill} viewBox="0 0 100 100">
-        <Defs><RadialGradient id="gemRing" cx="50%" cy="50%" r="50%">
-          <Stop offset="0" stopColor={gemColors.blue} stopOpacity={0.55} /><Stop offset="1" stopColor={BAR} />
+        {/* One ring id per colour: on the web two diamonds' gradients share the page. */}
+        <Defs><RadialGradient id={`gemRing-${tone}`} cx="50%" cy="50%" r="50%">
+          <Stop offset="0" stopColor={gemColors[tone]} stopOpacity={0.55} /><Stop offset="1" stopColor={BAR} />
         </RadialGradient></Defs>
-        <Circle cx={50} cy={50} r={50} fill="url(#gemRing)" />
+        <Circle cx={50} cy={50} r={50} fill={`url(#gemRing-${tone})`} />
       </Svg>
       <Animated.View testID={`${testID}-spin`} style={[gem, spin]}>
-        <Image source={GEM} resizeMode="contain" style={styles.gemLayer} />
-        <Animated.Image source={GEM_FLICKER} resizeMode="contain" style={[styles.gemLayer, flicker]} />
+        <Image source={GEMS[tone][0]} resizeMode="contain" style={styles.gemLayer} />
+        <Animated.Image source={GEMS[tone][1]} resizeMode="contain" style={[styles.gemLayer, flicker]} />
       </Animated.View>
     </View>
   );
@@ -53,6 +58,7 @@ export function RapidGem({ size, style, testID = "tab-rapid-gem" }: { size: numb
 
 const styles = StyleSheet.create({
   gemCircle: { alignItems: "center", justifyContent: "center", overflow: "hidden", borderWidth: 2, borderColor: colors.custom_gemBlue, backgroundColor: colors.custom_dock },
+  gemRed: { borderColor: colors.custom_gemRed },
   // Explicit size: web otherwise gives a required image its natural 265×240 size.
   gemLayer: { position: "absolute", top: 0, left: 0, width: "100%", height: "100%" },
 });

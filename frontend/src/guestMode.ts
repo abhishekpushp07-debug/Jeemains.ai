@@ -22,12 +22,16 @@ export const useGuestMode = () => useSyncExternalStore(subscribe, guestNow, gues
 
 /** A guest's home: the Rapid Fire lobby. */
 export const GUEST_HOME = "/(tabs)/rapid" as const;
-// A guest plays Rapid Fire only: its lobby and games, the sign-in screen (to become a student), PIN help, the policies
-// and the cards kept for no line. Friend challenges, gangs and match rooms need an account.
+/** Rank for a guest (the owner, 17 Dec 2026: Rank, like Quiz, with no sign-up): the Rank tab, opened from the sign-in screen's Rank portal. */
+export const GUEST_RANK = "/(tabs)/rank" as const;
+// A guest plays Rapid Fire and uses Rank: Rapid Fire's lobby and games, the Rank tab, the sign-in screen (to become a
+// student), PIN help, the policies and the cards kept for no line. Friend challenges, gangs and match rooms need an account.
 const GUEST_ROUTES = ["rapid", "entry", "forgot-pin", "privacy", "offline"];
 const STUDENT_PARTS = ["challenge", "gang", "room"];
+/** The tabs a guest may open: Rapid Fire and Rank (the rest need an account). */
+export const guestAllowsTab = (name: string) => name === "rapid" || name === "rank";
 export const guestAllows = (segments: string[]) => !segments.length
-  || (segments[0] === "(tabs)" ? segments[1] === "rapid"
+  || (segments[0] === "(tabs)" ? guestAllowsTab(segments[1] || "")
     : GUEST_ROUTES.includes(segments[0]) && !(segments[0] === "rapid" && STUDENT_PARTS.includes(segments[1] || "")));
 /** The same rule by a navigator's route name ("index", "(tabs)", "rapid/duel", "rapid/gang/[gid]"). */
 export const guestAllowsRoute = (name: string) => {

@@ -1,7 +1,7 @@
 import React from "react";
 import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { ScreenMotion } from "@/src/motion";
-import { Tabs, useSegments } from "expo-router";
+import { Tabs, useRouter, useSegments } from "expo-router";
 import { NativeTabs } from "expo-router/native-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IconName, Press, T } from "@/src/components/ui";
@@ -12,6 +12,7 @@ import { usesNativeTabs } from "@/src/navigation";
 import { ChallengeBanner } from "@/src/rapid/ChallengeBanner";
 import { useInbox } from "@/src/rapid/social";
 import { arenaTabLayout } from "@/src/arenaGate";
+import { guestAllowsTab, useGuestMode } from "@/src/guestMode";
 
 const ITEMS: Record<string, { label: string; icon: IconName }> = {
   index: { label: "Home", icon: "home-variant-outline" },
@@ -29,6 +30,7 @@ function JeeTabBar({ state, emitter, navigateToTab }: any) {
   const narrow = useWindowDimensions().width < 360;
   const labelSize = narrow ? 10 : 10.5;
   const challenged = !!useInbox()?.challenges.length;
+  const guest = useGuestMode(), router = useRouter();
   // Inside Rapid Fire the arena shows its own bar (Home, Trophy, Arena, Gang, Store).
   if (state.routes[state.index]?.name === "rapid") return null;
   return (
@@ -36,6 +38,15 @@ function JeeTabBar({ state, emitter, navigateToTab }: any) {
       {state.routes.map((route: any, i: number) => {
         const item = ITEMS[route.name];
         if (!item) return null;
+        // A guest on Rank (src/guestMode.ts): Sign in where Home is (as in the arena's own bar), Rank and Quiz; tests and
+        // Mission need an account.
+        if (guest && route.name === "index") return (
+          <Press key={route.key} testID="tab-sign-in" onPress={() => router.push({ pathname: "/entry", params: { next: "/rank" } })} accessibilityLabel="Sign in" accessibilityRole="button" style={styles.item} scaleTo={0.94}>
+            <Glyph name="account-circle-outline" size={24} color={OFF} stroke={1.5} />
+            <T w="bold" size={labelSize} numberOfLines={1} color={OFF} style={styles.label}>SIGN IN</T>
+          </Press>
+        );
+        if (guest && !guestAllowsTab(route.name)) return null;
         const focused = state.index === i;
         const onPress = () => {
           const e = emitter?.emit?.({ type: "tabPress", target: route.key, canPreventDefault: true });
@@ -73,14 +84,15 @@ export default function TabsLayout() {
 function TabsBody() {
   // A challenge can arrive while the student is on Home.
   const onHome = (useSegments() as string[]).length === 1;
+  const guest = useGuestMode(); // a guest's native bar: Rank and Quiz only (Rank's page has the Sign in link)
   if (usesNativeTabs) {
     return (
       <NativeTabs tintColor={colors.brandPrimary}>
-        <NativeTabs.Trigger name="index"><NativeTabs.Trigger.Icon sf="house.fill" /><NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label></NativeTabs.Trigger>
+        <NativeTabs.Trigger name="index" hidden={guest}><NativeTabs.Trigger.Icon sf="house.fill" /><NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label></NativeTabs.Trigger>
         <NativeTabs.Trigger name="rank"><NativeTabs.Trigger.Icon sf="trophy.fill" /><NativeTabs.Trigger.Label>Rank</NativeTabs.Trigger.Label></NativeTabs.Trigger>
         <NativeTabs.Trigger name="rapid"><NativeTabs.Trigger.Icon sf="bolt.fill" /><NativeTabs.Trigger.Label>Quiz</NativeTabs.Trigger.Label></NativeTabs.Trigger>
-        <NativeTabs.Trigger name="tests"><NativeTabs.Trigger.Icon sf="list.clipboard.fill" /><NativeTabs.Trigger.Label>Tests</NativeTabs.Trigger.Label></NativeTabs.Trigger>
-        <NativeTabs.Trigger name="mission"><NativeTabs.Trigger.Icon sf="safari" /><NativeTabs.Trigger.Label>Mission</NativeTabs.Trigger.Label></NativeTabs.Trigger>
+        <NativeTabs.Trigger name="tests" hidden={guest}><NativeTabs.Trigger.Icon sf="list.clipboard.fill" /><NativeTabs.Trigger.Label>Tests</NativeTabs.Trigger.Label></NativeTabs.Trigger>
+        <NativeTabs.Trigger name="mission" hidden={guest}><NativeTabs.Trigger.Icon sf="safari" /><NativeTabs.Trigger.Label>Mission</NativeTabs.Trigger.Label></NativeTabs.Trigger>
       </NativeTabs>
     );
   }

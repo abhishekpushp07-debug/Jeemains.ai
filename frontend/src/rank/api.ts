@@ -44,6 +44,12 @@ export type CollegeOut = {
 };
 export type CollegeReq = FormBody & { inst: number; prog?: number; quota?: string; gender?: "N" | "F"; seat?: "open" | "cat"; all?: boolean };
 
+// A Rank tool's result came back (every tool, JEE and NEET; not the lists and pickers' own reads): a guest's sign-up
+// note on the Rank tab counts its 5 seconds of looking from here (src/rank/RankNudge.tsx).
+const resultListeners = new Set<() => void>();
+const isRead = (path: string) => path === "/meta" || path === "/cutoff/options" || path === "/colleges" || /^\/x\/\w+\/meta$/.test(path);
+export const onRankResult = (listener: () => void) => { resultListeners.add(listener); return () => { resultListeners.delete(listener); }; };
+
 export async function call<T>(path: string, body?: unknown): Promise<T> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 15000);
@@ -58,6 +64,7 @@ export async function call<T>(path: string, body?: unknown): Promise<T> {
       const d = data?.detail;
       throw new Error(typeof d === "string" ? d : "Rank abhi load nahi hua. Retry dabao.");
     }
+    if (!isRead(path)) resultListeners.forEach(listener => listener());
     return data as T;
   } catch (e: any) {
     if (e?.name === "AbortError") throw new Error("Network kamzor hai. Retry dabao.");

@@ -27,6 +27,7 @@ import { XCompare, XCutoff, XTarget } from "@/src/rank/XLists";
 import { XColleges } from "@/src/rank/XTools";
 import { useXDreams, XDream } from "@/src/rank/XDream";
 import { CardBrand } from "@/src/rank/MetalCard";
+import { RankNudge } from "@/src/rank/RankNudge";
 
 const COLLEGE_TOOLS: CollegeTool[] = ["cutoff", "target", "college", "compare", "dream"];
 const COLLEGE: Record<CollegeTool, React.ReactNode> = {
@@ -72,6 +73,7 @@ export function NeetRankTab() {
   return (
     <PaletteContext.Provider value={colors}>
     <CardBrand.Provider value={brand.toUpperCase()}>
+    <RankNudge />
     <ScreenMotion>
     <View testID="neet-rank" style={st.page}>
       {/* Night navy with a soft sapphire light from the top right and an icy one from the bottom left: still, so it costs nothing. */}

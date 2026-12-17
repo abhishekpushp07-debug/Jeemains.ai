@@ -5,6 +5,7 @@ import { useCallback } from "react";
 import { BACKEND, rf } from "@/src/api/client";
 import { nameOf, useAuth } from "@/src/auth";
 import { useCached } from "@/src/useCached";
+import { studentId } from "@/src/guestMode";
 import { caption } from "./copy";
 
 export type MissionStats = { code: string; helped: number; week: number };
@@ -29,7 +30,7 @@ const linkOf = (s: MissionStats | null | undefined) => s?.code ? `${BACKEND}/api
 /** The student's own link for any share caption (Rank cards, PDFs), so friends who open it count on the Mission card. */
 export function useShareLink() {
   const { user } = useAuth();
-  const uid = user?.id;
+  const uid = studentId(user?.id); // a guest on Rank has no Mission: the plain link, nothing asked
   return linkOf(useCached<MissionStats>(uid ? `u.${uid}.mission` : null, () => rf<MissionStats>("/mission/me", uid!)).data);
 }
 
