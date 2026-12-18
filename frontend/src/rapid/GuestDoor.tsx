@@ -6,6 +6,7 @@ import { T } from "@/src/components/ui";
 import { useGuestMode } from "@/src/guestMode";
 import { ARENA } from "@/src/arenaMode";
 import { websiteSignIn } from "@/src/api/client";
+import { ARENA_NEET } from "@/src/witcircle/arenaExam";
 import { arena } from "@/src/theme";
 import { GoldTitle, Panel, RaisedButton } from "./arena";
 
@@ -20,18 +21,23 @@ export const signInFromGuest = (router: Router, signup = false) => (ARENA ? webs
 export function StudentsOnly({ testID = "rf-students-only", title = "Gang & Friends", onLeave }: { testID?: string; title?: string; onLeave?: () => void }) {
   const router = useRouter();
   const go = (signup: boolean) => { onLeave?.(); signInFromGuest(router, signup); };
+  // The NEET browser arena has no sign-in yet (src/witcircle/arenaExam.ts): friends and gangs are the app's there.
   return <Panel testID={testID} style={styles.card}>
     <GoldTitle size={22} center>{title}</GoldTitle>
-    <T testID={`${testID}-note`} w="bold" size={13} color={arena.text} style={styles.center}>Friends, gangs aur apna naam sign in karke milte hain. Rapid Fire ke saare games aap abhi bhi khel sakte ho.</T>
-    <RaisedButton testID={`${testID}-signin`} label="SIGN IN" icon="friends" height={54} onPress={() => go(false)} style={styles.stretch} />
-    <RaisedButton testID={`${testID}-signup`} label="Create account" tone="wine" height={46} onPress={() => go(true)} style={styles.stretch} />
+    <T testID={`${testID}-note`} w="bold" size={13} color={arena.text} style={styles.center}>{ARENA_NEET
+      ? "Friends, gangs aur apna naam app mein sign in karke milte hain. Rapid Fire ke saare games aap yahan bhi khel sakte ho."
+      : "Friends, gangs aur apna naam sign in karke milte hain. Rapid Fire ke saare games aap abhi bhi khel sakte ho."}</T>
+    {ARENA_NEET ? null : <>
+      <RaisedButton testID={`${testID}-signin`} label="SIGN IN" icon="friends" height={54} onPress={() => go(false)} style={styles.stretch} />
+      <RaisedButton testID={`${testID}-signup`} label="Create account" tone="wine" height={46} onPress={() => go(true)} style={styles.stretch} />
+    </>}
   </Panel>;
 }
 
 /** On a result: a guest is told how to put their own name on the leaderboard (signing up starts fresh). */
 export function GuestNudge({ testID = "rf-guest-nudge" }: { testID?: string }) {
   const guest = useGuestMode(), router = useRouter(), { user } = useAuth();
-  if (!guest) return null;
+  if (!guest || ARENA_NEET) return null; // the NEET browser arena: the result's app card says it instead (./GetTheApp.tsx)
   return <Panel flat testID={testID} style={styles.card}>
     <T testID={`${testID}-title`} w="heavy" size={15} color={arena.gold} style={styles.center}>Sign up to put your own name on the leaderboard</T>
     <T testID={`${testID}-note`} size={12} color={arena.muted} style={styles.center}>Abhi aap {nameOf(user)} ho. Sign in ya sign up karte hi yeh khel (XP, coins, revision cards) aapke account mein aa jaata hai.</T>

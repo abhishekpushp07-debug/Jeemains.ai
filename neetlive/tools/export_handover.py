@@ -39,13 +39,14 @@ KEEP = ("id", "subject", "chapter", "topic", "prompt", "options", "answer", "exp
         "source", "provenance", "review_status")
 # What each source allows (the guide, part 3), kept with every count. The owner cleared all four for public use on
 # neetlive.ai on 17 Dec 2026 (own cards: yes; examside and NCERT: agreements made). A CC BY / CC BY-SA picture's licence
-# is its author's, so it keeps its one-line credit; public-domain and CC0 pictures need none.
+# is its author's, so it is listed on one linked credits page (no credit text on the card); public-domain and CC0 need none.
 CLEARED = "Cleared by the owner for public use on neetlive.ai (17 Dec 2026)"
 REUSE = {
     "witcircle-original": f"Witcircle's own cards. {CLEARED}.",
     "neet-pyq-examside": f"NTA past-paper question (AIPMT/NEET), text from questions.examside.com. {CLEARED}: agreement with examside.",
     "wikimedia-commons": f"Picture from Wikimedia Commons. {CLEARED}. Each picture's licence is its author's (pictures.json): "
-                         "CC BY and CC BY-SA pictures show their one-line credit (credit_needed: true); public domain and CC0 need none.",
+                         "Shown with no credit text on the card; CC BY and CC BY-SA pictures (credit_needed: true) are listed on one "
+                         "linked 'Picture credits' page; public domain and CC0 need none.",
     "ncert-exemplar": f"NCERT Exemplar question. {CLEARED}: agreement with NCERT.",
     "ncert-figure": f"NCERT textbook figure, lettered by Witcircle. {CLEARED}: agreement with NCERT.",
 }
@@ -130,8 +131,8 @@ async def main():
                                   "chapters": chapters})
     write(OUT / "held_cards.json", {"note": "Held cards: not in the cards folder and never to be shown until a person checks them.",
                                     "cards": held_rows})
-    write(OUT / "pictures.json", {"note": "Fetch once with fetch_pictures.py; show the one-line credit under each picture with "
-                                          "credit_needed: true, and keep every licence.",
+    write(OUT / "pictures.json", {"note": "Fetch once with fetch_pictures.py. No credit text on the cards; list the credit of "
+                                          "each picture with credit_needed: true on one linked 'Picture credits' page.",
                                   "pictures": pictures})
     write(OUT / "sources.json", {"sources": sources})
     shutil.copyfile(GUIDE, OUT / "README.md")

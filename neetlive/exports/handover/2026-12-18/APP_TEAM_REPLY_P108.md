@@ -1,8 +1,11 @@
 # App team → neetlive.ai: reply to Phase 108 (17 Dec 2026)
 
 ## 1. App server address
-- **Live:** `https://jeelive-mobile.emergent.host`. Today only `GET /api/rank/neet` works there. The NEET college tools
-  (`/api/rank/x/neet/*`) reach it when the owner publishes Witcircle. Until then they answer 422.
+- **Live:** `https://jeelive-mobile.emergent.host`. This is the address to keep in your live settings.
+  - Works on live today: `GET /api/rank/neet` (NTA marks-to-rank tables) and `POST /api/rank/neet/estimate` with body
+    `{"mode": "marks" | "rank" | "percentile", "value": <number>}` (optional `category`, `pwbd`).
+  - The NEET college tools (`/api/rank/x/neet/*`, including `/api/rank/x/neet/meta`) reach live when the owner publishes
+    Witcircle. Until then live answers 422 for them. Keep showing "jaldi aa raha hai" on a 422 or 423.
 - **Testing now:** the app team's preview server works today with every NEET Rank and college endpoint. It is a
   temporary address and can change, so the owner gives it to you privately when you test. Never put it on a student page.
 
@@ -44,8 +47,11 @@
   with examside), NCERT exemplar questions and NCERT figures (agreement with NCERT), and the Wikimedia Commons pictures.
 - Use the new package (`NEETLIVE_Data_Handover.zip`, made 17 Dec 2026); it replaces the earlier one. `sources.json` and
   `manifest.json` (`public_use`) carry the clearance.
-- **One rule stays:** a picture with `credit_needed: true` in `pictures.json` (CC BY or CC BY-SA, 919 of the 1,220 pictures)
-  shows its one-line `credit` in small text under the picture. Each picture's author sets that licence, not Wikimedia. The
-  other 301 pictures (public domain, CC0, NCERT) need no credit.
+- **No credit text on the cards.** Show every picture clean, with nothing written under it.
+- **One credits page instead:** make one "Picture credits" page on neetlive.ai listing the `credit` of every picture with
+  `credit_needed: true` in `pictures.json` (919 of the 1,220), and put a small "Picture credits" link in the quiz footer.
+  Their authors' licences (CC BY / CC BY-SA) accept a linked page like this. The owner is asking these authors for
+  permission; when one agrees, the app team marks their pictures `credit_needed: false` in the next package and you take
+  them off the page. The other 301 pictures (public domain, CC0, NCERT) need no credit anywhere.
 - Still keep answer keys and explanations out of public lists and page source; show them only after the student answers.
 - 1,798 cards stay held (quality checks), so they are not in the package. They come in a later package once they pass.

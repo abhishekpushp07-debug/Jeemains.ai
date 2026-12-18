@@ -11,6 +11,7 @@ import { resources } from "@/src/resourceCache";
 import { requestDeadline, RequestDeadlineError } from "./requestDeadline";
 import { ARENA } from "@/src/arenaMode";
 import { isGuestId } from "@/src/guestMode";
+import { ARENA_NEET } from "@/src/witcircle/arenaExam";
 import { wcHeaders } from "@/src/witcircle/build";
 
 // Every platform talks to jeelive.ai through our thin pass-through proxy: browsers cannot carry jeelive.ai
@@ -27,6 +28,8 @@ const NO_SERVER = "This app build is missing its server address. Please install 
 const offline = (message: string) => new ApiError(BACKEND ? message : NO_SERVER, 0);
 const BASE = `${BACKEND}/api/jl`;
 export const websiteHomeUrl = () => new URL("/", CANONICAL_API).href;
+/** Where the browser arena's "Back" and Home go: neetlive.ai for the NEET arena (src/witcircle/arenaExam.ts), else jeelive.ai. */
+export const arenaHomeUrl = () => (ARENA_NEET ? "https://neetlive.ai/" : websiteHomeUrl());
 export const RF_BASE = `${BACKEND}/api/rf`;
 
 export const uuid = () => Crypto.randomUUID();

@@ -32,6 +32,7 @@ import { StudentsOnly } from "./GuestDoor";
 import { GuestMoved } from "./GuestMoved";
 import Animated, { css } from "react-native-reanimated";
 import { WC_EXAM } from "@/src/witcircle/shown";
+import { ARENA_NEET } from "@/src/witcircle/arenaExam";
 import { NeetQuizSoon } from "@/src/witcircle/NeetQuizSoon";
 
 const NONE: Pick[] = [];
@@ -155,7 +156,7 @@ export function LobbyTab() {
       <ErrorBox testID="rf-catalog-error" error={(gone(cat.error) ? undefined : cat.error) || (gone(prof.error) ? undefined : prof.error)} retry={() => { cat.reload(); prof.reload(); }} />
 
       <View style={styles.tiles}>
-        <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={guest ? "Sign in karke" : online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => (guest ? setFriendsDoor(true) : router.push(go.challenge()))} />
+        <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={guest ? (ARENA_NEET ? "App mein" : "Sign in karke") : online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => (guest ? setFriendsDoor(true) : router.push(go.challenge()))} />
         <PictureTile testID="rf-duel-ai" label={WC_EXAM === "NEET" ? "PHY CHEM BIO" : "PHY CHEM MATHS"} sub="Revision" disabled={!can} onPress={() => start("ai")} />
         <Tile testID="rf-start-button" icon="bolt" label="Solo Sprint" sub={`${chosen} cards · ${CARD_SECONDS} s`} delay={2300} narrow={narrow} disabled={!can} onPress={() => start("solo")} />
       </View>

@@ -20,6 +20,8 @@ import { playSfx } from "@/src/sfx";
 import { GemColor } from "@/src/rapid/Art";
 import { ArenaBg } from "@/src/rapid/arena";
 import { GuestNudge } from "@/src/rapid/GuestDoor";
+import { GetTheApp } from "@/src/rapid/GetTheApp";
+import { ARENA_NEET } from "@/src/witcircle/arenaExam";
 import { CARD_COUNTS, CARD_SECONDS, decodePicks, isBitsat } from "@/src/rapid/scope";
 import { ArenaWait, useArenaWait } from "@/src/rapid/ArenaWait";
 import { track } from "@/src/jlTracker";
@@ -92,6 +94,7 @@ function Summary({ s, cards, uid, onRepeat, onAgain, onExit, historical }: { s: 
       {missed.length ? <Button testID="rf-repeat-missed" icon="repeat" label="Repeat missed as a fresh session" color={colors.custom_amber} onPress={() => onRepeat(missed.map((m: any) => m.card_id))} /> : null}
       <Button testID="rf-start-another" kind="secondary" icon="lightning-bolt" label="Start another session" onPress={onAgain} />
       <Button testID="rf-done" kind="ghost" label="Done" onPress={onExit} />
+      {ARENA_NEET ? <GetTheApp /> : null}
     </ScrollView>
   );
 }

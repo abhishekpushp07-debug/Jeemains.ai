@@ -1,5 +1,6 @@
 import { Dimensions, Platform } from "react-native";
 import { arena } from "@/src/theme";
+import { ARENA_NEET } from "@/src/witcircle/arenaExam";
 
 /** The browser arena: the web build served by our server under /api/arena, Rapid Fire only. */
 export const ARENA_BASE = "/api/arena";
@@ -26,7 +27,7 @@ export const arenaAllowsTab = (name: string) => name === "rapid";
 // On a laptop the arena stays a phone-wide column with the blood-red stage on both sides.
 const COLUMN = 480;
 if (ARENA) {
-  document.title = "Rapid Fire · JEELIVE.AI";
+  document.title = ARENA_NEET ? "NEET Rapid Fire" : "Rapid Fire · JEELIVE.AI";
   const style = document.createElement("style");
   // A transform on <body> keeps every fixed layer (sheets, celebrations) inside the column.
   style.textContent = `html{background:${arena.bg} radial-gradient(ellipse at 50% 0,${arena.bgTop},${arena.bg} 55%,${arena.bgDeep});min-height:100%}

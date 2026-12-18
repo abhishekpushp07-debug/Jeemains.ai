@@ -1951,3 +1951,15 @@ witcircle_v6_11dec:
         agent: "main"
         comment: "Entry two-portal card labels: 'CLICK TO ENTER' over QUIZ / RANK (entry only; tab bar and browser arena unchanged). RankNudge: guest only, on Rank tab only; any successful Rank result call (src/rank/api.ts call(), not meta/options/colleges reads) starts 5 s; if still focused + app active and not shown today (IST, storage key rank.signup.nudge.v1.<guestId>) -> DSheet testID rank-nudge with rank-nudge-signup (entry?mode=signup&next=/rank), rank-nudge-signin (entry?next=/rank), rank-nudge-later. Entry with next=/rank returns to Rank after sign-in. Smoke: shown after 5 s, not at 3 s, not again same day."
     needs_retesting: true
+
+  - task: "NEET Rapid Fire in the browser (/api/arena?exam=neet&class=12) for neetlive.ai's Quiz button"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/witcircle/arenaExam.ts (new), src/witcircle/paint.web.ts, src/witcircle/build.ts, src/arenaMode.ts, src/api/client.ts (arenaHomeUrl), src/auth.tsx, src/rapid/ArenaBar.tsx, src/rapid/GuestDoor.tsx, src/rapid/GetTheApp.tsx, src/components/auth/ArenaDoor.tsx; rebuilt backend/arena_web via scripts/build_arena_web.sh"
+    stuck_count: 0
+    priority: "high"
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Browser arena opened with ?exam=neet (class=11|12|dropper, default 12) is NEET: paint NEET (WC_EXAM=NEET, subjects Physics/Chemistry/Botany/Zoology, PCB tile), calls carry X-WC-Build 1 + X-WC-Type neet.<class>, plays as guest at once (no jeelive.ai bounce, no 25 s website watch), sign-in buttons hidden (ArenaDoor, StudentsOnly), GuestNudge hidden, Back/Home go to https://neetlive.ai/, title 'NEET Rapid Fire'. Kept per tab in sessionStorage 'wc.arena.exam.v1'; ?exam=jee clears it. Plain /api/arena (no param) must stay exactly JEE (jeelive.ai flow, unmarked calls, JEE colours)."
+    needs_retesting: true

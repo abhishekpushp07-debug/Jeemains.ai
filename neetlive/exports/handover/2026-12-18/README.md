@@ -43,9 +43,10 @@ colleges**. It gives no student data and no keys inside files.
   - **Witcircle's own cards:** cleared.
   - **NTA past-paper questions (`neet-pyq-examside`):** cleared, under the owner's agreement with examside.
   - **NCERT exemplar questions and NCERT figures:** cleared, under the owner's agreement with NCERT.
-  - **Wikimedia Commons pictures:** cleared. A picture with `credit_needed: true` in `pictures.json` (its author's licence is
-    CC BY or CC BY-SA) shows its one-line credit in small text under the picture. Public-domain and CC0 pictures need none.
-    The author grants these licences, not Wikimedia, so the credit stays for those pictures.
+  - **Wikimedia Commons pictures:** cleared, shown clean with no credit text on the card. Pictures with
+    `credit_needed: true` in `pictures.json` (their authors' licence is CC BY or CC BY-SA) are listed on one "Picture
+    credits" page, linked from the quiz footer; a linked page satisfies those licences. Public-domain and CC0 pictures need
+    none. When an author gives the owner permission, the next package marks their pictures `credit_needed: false`.
 - **Pictures:** run `python fetch_pictures.py https://<app server address>` once. The owner gives you the address. Then serve the pictures
   from your own storage; never hot-link the app server from student pages.
 - **Biology diagrams** (heart, nephron, flower) are vector definitions inside the card (`diagram.kind` heart / nephron /

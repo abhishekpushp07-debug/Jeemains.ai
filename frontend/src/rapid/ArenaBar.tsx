@@ -10,7 +10,7 @@ import { rewardsReady, useGameProfile } from "@/src/components/game";
 import { arena } from "@/src/theme";
 import { ARENA } from "@/src/arenaMode";
 import { useGuestMode } from "@/src/guestMode";
-import { websiteHomeUrl } from "@/src/api/client";
+import { arenaHomeUrl } from "@/src/api/client";
 import { GameIcon, GameIconName, PhoenixDiamond } from "./Art";
 import { Badge } from "./arena";
 import { Jelly, Twinkles } from "./juice";
@@ -56,7 +56,7 @@ export function ArenaBar() {
   return <View testID="arena-bar" style={[styles.bar, { paddingBottom: insets.bottom, height: 66 + insets.bottom }]}>
     <LinearGradient pointerEvents="none" colors={[arena.clear, arena.gold, arena.clear]} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={styles.line} />
     {ITEMS.map((item) => <Item key={item.key} item={signIn && item.key === "home" ? { ...item, label: "Sign in" } : item} on={item.key === tab} badge={badges[item.key] || 0}
-      onPress={() => (item.key !== "home" ? setArenaTab(item.key) : ARENA ? window.location.assign(websiteHomeUrl()) : signIn ? router.push("/entry") : router.navigate("/(tabs)"))} />)}
+      onPress={() => (item.key !== "home" ? setArenaTab(item.key) : ARENA ? window.location.assign(arenaHomeUrl()) : signIn ? router.push("/entry") : router.navigate("/(tabs)"))} />)}
   </View>;
 }
 

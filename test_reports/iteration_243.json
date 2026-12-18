@@ -1,0 +1,30 @@
+{
+  "summary": "Tested the NEET browser arena (/api/arena?exam=neet) and the JEE arena regression with Playwright on the live preview, at 390x844 and 340x720, with desktop and Android user agents. Everything the request listed works. NEET arena: title 'NEET Rapid Fire'; the player becomes 'Guest N' with no redirect; the lobby shows '45 PCB cards' and 'Physics · Chemistry · Biology'; the All India popup (EXIT/ENTER) appears. Every /api/rf/* call carries X-WC-Build:1 and X-WC-Type neet.12, neet.11 or neet.dropper as expected; class=13 or no class gives neet.12, and NEET&class=Dropper is read without regard to case. The catalog call uses ?exam=NEET and returns Physics/Chemistry/Botany/Zoology. A Solo Sprint served NEET cards (Physics Kinematics, Chemistry, Botany Ecosystem, Zoology Animal Kingdom). A full 30-card Duel vs AI ended on a result with KEEP PLAYING HERE / 'YOU PLAYED ON NEETLIVE.AI' / 'BACK TO NEETLIVE.AI' on desktop, and PLAY IN THE APP with GOOGLE PLAY and the NEET text on Android at 340px. The guest sign-up nudge does not appear. The Gang tab and the Play Friends sheet show the 'app mein sign in karke' note with no SIGN IN or Create account buttons. The Home tab goes to https://neetlive.ai/ (the request was blocked, not followed). The NEET choice survives /api/arena/rapid and reloads without the query string; ?exam=jee clears sessionStorage and switches back to JEE. The NEET entry screen shows 'Back to neetlive.ai' and no sign-in. JEE regression in a fresh context: title 'Rapid Fire · JEELIVE.AI', 45 PCM / Physics·Chemistry·Maths, no X-WC headers on /api/rf, web/session called twice (the bounce happens, then it plays as a guest), Gang tab has SIGN IN and Create account, Home goes to https://jeelive.ai/, and the entry screen has 'Sign in on JEELIVE.AI'. App smoke test at /: choose JEE → Class 12 → entry → CLICK TO ENTER QUIZ → a guest reaches the Rapid Fire lobby (PCM). No deprecated Expo packages found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "NEET arena Solo Sprint result", "issue": "The Solo Sprint summary has no GetTheApp/PlayHere card ('PLAY IN THE APP' / 'KEEP PLAYING HERE'). The card only appears on Duel results (src/rapid/MatchResult.tsx:126) and All India daily results (src/rapid/DailyParts.tsx). The JEE arena already behaved this way. The review request expected the card after a Solo Sprint. Reference: app/rapid/session.tsx:41-96", "affected_testIDs": ["rf-summary", "arena-play-here", "arena-get-app"]}
+    ],
+    "design_issues": [
+      {"screen": "NEET arena lobby", "issues": ["The Play Friends tile says 'Sign in karke' (src/rapid/LobbyTab.tsx:158), but the NEET arena has no sign-in. Something like 'App mein' would fit better. This is minor wording."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/.screenshots/neet_duel_result.jpg", "/app/.screenshots/neet_android_result.jpg", "/app/.screenshots/neet_340_lobby.jpg", "/app/.screenshots/neet_gang.jpg"],
+  "action_items": [
+    "Optional: if the owner wants it, add <GetTheApp /> at the end of the Solo Sprint Summary in app/rapid/session.tsx, then rebuild with scripts/build_arena_web.sh.",
+    "Optional: in the NEET arena, change the Play Friends tile subtitle from 'Sign in karke' to something like 'App mein'."
+  ],
+  "critical_code_review_comments": [
+    "arenaExam.ts reads the URL and sessionStorage once, when the module loads. ?exam=jee clears the key, and any other exam value falls back to the kept choice. This is correct for both full reloads and client-side navigation.",
+    "The guest pass is stored per browser, not per exam, so the same 'Guest N' is used in the JEE and NEET arenas. This is fine, but note that progress is shared.",
+    "Each new browser on a network creates a guest (GUESTS_PER_HOUR=60 per network). A school or college network sending many neetlive.ai students may reach this limit."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100% of requested checks passed (1 expectation gap: no app card after a Solo Sprint)"},
+  "seed_data_creation": "About 12 guest accounts were created by fresh browser contexts (Guest 2,728 to about 2,737). There is no endpoint to delete them.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "/api/arena is a static export in backend/arena_web; rebuild with scripts/build_arena_web.sh after frontend changes. Solo Sprint: rf-start-button → rf-scope-select-all → rf-scope-done. Duel vs AI: rf-duel-ai with the same scope steps; answer with duel-option-*; the result is duel-result. It takes about 45 s for 30 cards. To capture neetlive.ai / jeelive.ai navigation, use page.route with abort."
+}
