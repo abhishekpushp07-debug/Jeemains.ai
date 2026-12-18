@@ -33,6 +33,7 @@ TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 OUT = NEETLIVE / "exports" / "handover" / TODAY
 ZIP = NEETLIVE / "exports" / "NEETLIVE_Data_Handover.zip"
 GUIDE = APP / "memory" / "NEETLIVE_DATA_GUIDE.md"
+REPLY = APP / "memory" / "NEETLIVE_REPLY_P108.md"
 FETCH = NEETLIVE / "tools" / "fetch_pictures.py"
 KEEP = ("id", "subject", "chapter", "topic", "prompt", "options", "answer", "explain", "formula", "diagram", "reveal", "year",
         "source", "provenance", "review_status")
@@ -129,10 +130,12 @@ async def main():
                                   "chapters": chapters})
     write(OUT / "held_cards.json", {"note": "Held cards: not in the cards folder and never to be shown until a person checks them.",
                                     "cards": held_rows})
-    write(OUT / "pictures.json", {"note": "Fetch once with fetch_pictures.py; show each picture's credit and keep its licence.",
+    write(OUT / "pictures.json", {"note": "Fetch once with fetch_pictures.py; show the one-line credit under each picture with "
+                                          "credit_needed: true, and keep every licence.",
                                   "pictures": pictures})
     write(OUT / "sources.json", {"sources": sources})
     shutil.copyfile(GUIDE, OUT / "README.md")
+    shutil.copyfile(REPLY, OUT / "APP_TEAM_REPLY_P108.md")
     shutil.copyfile(FETCH, OUT / "fetch_pictures.py")
     total = sum(len(v) for v in by.values())
     files = sorted(p for p in OUT.rglob("*") if p.is_file() and p.name != "manifest.json")

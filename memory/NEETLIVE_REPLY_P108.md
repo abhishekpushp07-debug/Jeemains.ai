@@ -38,3 +38,14 @@
 
   If you are not sure, leave `app_chapter` empty. The app then shows no Quiz jump for that question rather than a wrong one.
 - **The other questions in P107 / P108:** please send both files. We answer every question in writing.
+
+## 4. The 11,199 Quiz cards: cleared for public use (owner, 17 Dec 2026)
+- All four sources are now cleared for public use on neetlive.ai: Witcircle's own cards, NTA past-paper questions (agreement
+  with examside), NCERT exemplar questions and NCERT figures (agreement with NCERT), and the Wikimedia Commons pictures.
+- Use the new package (`NEETLIVE_Data_Handover.zip`, made 17 Dec 2026); it replaces the earlier one. `sources.json` and
+  `manifest.json` (`public_use`) carry the clearance.
+- **One rule stays:** a picture with `credit_needed: true` in `pictures.json` (CC BY or CC BY-SA, 919 of the 1,220 pictures)
+  shows its one-line `credit` in small text under the picture. Each picture's author sets that licence, not Wikimedia. The
+  other 301 pictures (public domain, CC0, NCERT) need no credit.
+- Still keep answer keys and explanations out of public lists and page source; show them only after the student answers.
+- 1,798 cards stay held (quality checks), so they are not in the package. They come in a later package once they pass.

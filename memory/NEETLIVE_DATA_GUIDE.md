@@ -18,6 +18,7 @@ colleges**. It gives no student data and no keys inside files.
 | `pictures.json` | Each card picture: id, size, credit, licence, and the path on the app server | With the cards |
 | `fetch_pictures.py` | Fetches the pictures once into `pictures/` from the app server | With the cards |
 | `sources.json` | Cards per source, each cleared for public use (17 Dec 2026) | Read once |
+| `APP_TEAM_REPLY_P108.md` | The app team's answers to Phase 108: server address, headers, `/meta`, Experimental Skills | Read once |
 | `manifest.json` | Counts, plus a SHA-256 for every file | Check it after unzipping |
 
 ## 2. The chapter list: the shared language (most important)
