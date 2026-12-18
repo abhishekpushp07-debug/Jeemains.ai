@@ -16,6 +16,8 @@ ARTIFACT_TYPE = "neetlive-content-zip"
 # What the Witcircle app gives neetlive.ai (17 Dec 2026): chapters, checked cards, picture list, guide
 # (neetlive/tools/export_handover.py, made fresh from the live data; each rebuild needs a new link).
 NEETLIVE_HANDOVER_TYPE = "neetlive-data-handover-zip"
+# The owner's list of pictures whose author's licence needs a credit (neetlive/tools/picture_credits.py).
+PICTURE_CREDITS_TYPE = "picture-credits-xlsx"
 HANDOFF_TYPE = "rank-mission-handoff-zip"
 THEME_GUIDE_TYPE = "glossy-theme-guide-pdf"
 SHINE_CODE_TYPE = "shine-web-code-zip"
@@ -40,11 +42,13 @@ PARTNER_MISSION = "JEELIVE_Partner_App_Mission"
 PARTNER_CODE = "JEELIVE_Partner_Code"
 BOOK = "JEELIVE_Student_Choice_and_Matched_Book"
 # .md goes out as plain bytes so a browser saves the file instead of opening it as a page.
-MEDIA_TYPES = {".pdf": "application/pdf", ".zip": "application/zip", ".md": "application/octet-stream"}
+MEDIA_TYPES = {".pdf": "application/pdf", ".zip": "application/zip", ".md": "application/octet-stream",
+               ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
 # type -> (file, download name, longest grant in hours)
 ARTIFACTS = {
     ARTIFACT_TYPE: (ARTIFACT, "neetlive-content.zip", 24),
     NEETLIVE_HANDOVER_TYPE: (ROOT / "neetlive" / "exports" / "NEETLIVE_Data_Handover.zip", "NEETLIVE_Data_Handover.zip", 168),
+    PICTURE_CREDITS_TYPE: (ROOT / "neetlive" / "exports" / "Picture_Credits.xlsx", "Picture_Credits.xlsx", 168),
     HANDOFF_TYPE: (ROOT / "handoff" / "JEELIVE_Rank_Mission_Website_Handoff.zip", "JEELIVE_Rank_Mission_Website_Handoff.zip", 168),
     THEME_GUIDE_TYPE: (ROOT / "handoff" / "theme_guide" / "JEELIVE_App_Glossy_Theme_Guide.pdf", "JEELIVE_App_Glossy_Theme_Guide.pdf", 168),
     SHINE_CODE_TYPE: (ROOT / "handoff" / "theme_guide" / "JEELIVE_Shine_Web_Code.zip", "JEELIVE_Shine_Web_Code.zip", 168),
