@@ -3,7 +3,9 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
-## 2026-12-19 NeetLive Phase 109: the app team's answers applied (READY FOR INDEPENDENT CHECK)
+## 2026-12-19 NeetLive Phase 109: the app team's answers applied (CLOSED)
+- **Closed after iteration_35 (9 / 9, 0 bugs, 0 action items).**
+- The App connection label now counts the open questions from the handover file (`open_questions`); app_files_iso109 20 / 20.
 - **A · no-key Rank:** `WITCIRCLE_APP_API` + the Rank switch is enough. `X-JL-Relay` is sent only if a key is set. Unset → 0 requests.
 - **B · college tools:** any 4xx on `/api/rank/x/neet/*` → our 423 "Jaldi aa raha hai."; 5xx → retry once, then calm.
   - Memory cache key = (address, path, X-WC-Type).

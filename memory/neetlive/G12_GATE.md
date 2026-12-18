@@ -369,3 +369,6 @@ Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, 
 | Real servers | testing 7 / 7 at 200, live tables 200 + meta → 423 (rank_real_iso109 12 / 12, RANK_REAL_P109.json, measured 18–19 Dec) |
 | X regression | guards 83 (2 re-run green); e1 148; smoke104 16 / 16; build OK |
 | Y records | OpenAPI 556; DECISIONS, CHANGELOG, PHASE109_RESUME |
+
+**Phase 109 CLOSED** after the independent check `/app/e1_test_reports/iteration_35.json` (9 / 9, 0 bugs, 0 action items).
+- After the 109 report, one label fix: the App connection label now counts the open questions from the handover file (`open_questions` in the list answer; 6 today). app_files_iso109 20 / 20.

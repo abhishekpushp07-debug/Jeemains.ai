@@ -1,6 +1,6 @@
 # Phase 109 resume note (the app team's answers applied)
 
-**State:** built and regression-green; ready for the independent check. **Not closed.** No commit, push, deploy or production traffic.
+**State:** **CLOSED** (iteration_35: 9 / 9, 0 bugs, 0 action items). No commit, push, deploy or production traffic.
 
 - **Packages (private, git-ignored, on disk):**
   - v2 (current): `memory/neetlive/incoming/NEETLIVE_Data_Handover_v2.zip` and `memory/neetlive/incoming/pkg_v2/NEETLIVE_Data_Handover/` (incl. APP_TEAM_REPLY_P108.md);
