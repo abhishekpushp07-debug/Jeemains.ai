@@ -3,6 +3,26 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-18 NeetLive Phase 108: Witcircle data handover (shared chapter words + the real Rank API) (CLOSED)
+- **Closed after iteration_34 (11 / 11, 0 bugs):**
+  - Z1: the /rank 503s are the pre-existing Phase 84 rank/meta relay; 0 new requests while unset (390 / 1440).
+  - Z2: Experimental Skills `reason`; crosswalk 31 / 31.
+  - `.gitignore` gains `memory/neetlive/incoming/` (the files stay on disk).
+- **MACHINE (flag-gated, both flags False in JeeLive defaults, True in NeetLive site.json; proven by site_flags_real_iso107, 19 / 19):**
+  - `app_chapters`: `tejas/app_chapter.py` adds `app_chapter` and `app_chapters` beside official chapter names. It covers start / attempt, results, analysis (+ questions), solution, `/my/chapters`, chapter-exams, the student pack and feed v1 pages.
+  - `rank_neet`: `tejas/rank_neet.py` relays `/api/rank/neet` and `/api/rank/x/neet/*` to `WITCIRCLE_APP_API`. It sends X-WC-Build / X-WC-Type / X-JL-Relay, caches GETs in memory for ≤5 min, never stores POSTs, passes a 423 through, retries once, and turns a 401 / 403 into a calm 503.
+  - Website: a Rank card (`RealNeetRank.js`) on /rank. It asks only while the owner's Rank switch is On, and shows only when the app server answers.
+- **Fix (Phase 107 defect):** `PUT /api/profile/class-level` now writes the phone profile and clears the student cache, so `/auth/me` reads the class back.
+- **LOCAL:**
+  - `app_chapters_v1.json` (84) and `chapter_crosswalk_v1.json` (82: 53 exact, 22 renamed, 6 split, 1 unmapped), built by `build_crosswalk108.py`.
+  - PACKAGE_20261218.md (private, exposure scan 0 hits), APP_TEAM_HANDOVER_P108.md (3 questions), contract Phase 108 sections.
+- **Tests:** chapter_crosswalk_iso108 31 / 31, rank_relay_iso108 23 / 23.
+  - Declared-field updates: student_pack ALLOWED, witcircle_feed_iso83 Q-3 and witcircle_bytediff105 set the two declared fields aside (324 counted, 0 other differences).
+- **Regression:**
+  - Guards 82 suites: first pass 76 / 82; the 6 reds were re-run and all green. 3 were real (fixed above); 3 were test interference (concurrent preview traffic, a build dir moment, a phone collision).
+  - e1 146 passed; smoke104 16 / 16; yarn build OK; OpenAPI 554 → 554 (no new route); disposable DBs 13 → 0.
+- **Not tested:** the real Witcircle staging server. `WITCIRCLE_APP_API` and `APP_SERVER_KEY` were not set.
+
 ## 2026-12-18 NeetLive Phase 107: Witcircle app-server API mirror (CLOSED, iteration_33: 13 / 13, 0 bugs)
 - **Close-out (docs only):** the batch answer save is documented as an optional NeetLive extra (header `X-NL-Batch: 1`); the per-question `PUT /answers/{qid}` stays the supported path.
 - **The Phase 106 defect** (owner_sync dropped by the site loader) is fixed here (P0) and reaches production at the next redeploy.

@@ -13,6 +13,18 @@ sys.path.insert(0, str(HERE))
 MODE = sys.argv[1] if len(sys.argv) > 1 else ''
 if MODE == 'diff':
     a, b = (json.loads(Path(x).read_text()) for x in sys.argv[2:4])
+    declared = [0]   # Phase 108 D: app_chapter / app_chapters are declared additive fields (NeetLive flag app_chapters); counted, then set aside
+
+    def strip(x):
+        if isinstance(x, list):
+            return [strip(i) for i in x]
+        if isinstance(x, dict):
+            declared[0] += sum(k in x for k in ('app_chapter', 'app_chapters'))
+            return {k: strip(v) for k, v in x.items() if k not in ('app_chapter', 'app_chapters')}
+        return x
+    b = strip(b)
+    if declared[0]:
+        print(f'DECLARED Phase 108 fields set aside on side B: {declared[0]}')
     bad = [k for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
     for k in bad[:20]:
         print('DIFF', k, json.dumps(a.get(k))[:300], '|', json.dumps(b.get(k))[:300])

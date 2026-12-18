@@ -593,3 +593,32 @@ Production (https://neetlive.ai, Phase 103e code = commit 21a668f) is the baseli
   - Audit lines carry the fingerprint only. JeeLive has no routes (404) and accepts no stored key.
 - **class_level:** JeeLive has no student class field, so NeetLive adds `class_level` (11 / 12 / "dropper" / null) to `/auth/me` and the session user, with `PUT /api/profile/class-level`. The name is a question to the app team.
 - **Staging accounts:** two new TEST students (new, partway) made through the preview API and marked Test account, plus the existing "TEST G5 Student Done" (finished). `seed_staging107.py` re-opens the partway attempt when its time has run out.
+
+## Phase 108: Witcircle data handover (shared chapter words + the real Rank API)
+- **Chapter names:** the official NMC names stay canonical. `app_chapter` and `app_chapters` are added beside them, NeetLive only (flag `app_chapters`).
+  - The fields come from `chapter_crosswalk_v1.json`: 53 exact, 22 renamed, 6 split with topic-level mapping, 1 unmapped (Experimental Skills: no fields, nothing invented).
+  - They are added by one ASGI layer (`tejas/app_chapter.py`) on the named student answers, and inside the feed v1 page builder.
+  - Only JSON 200s are touched, and the bytes are unchanged when nothing matches. Proven: the flag-On answer minus the two fields equals the flag-Off answer.
+- **Rank API:** `tejas/rank_neet.py` (flag `rank_neet`) is entered from app_connect's existing `/api/rank/{path}` doors, so no new route was needed and OpenAPI is unchanged (554 paths).
+  - The headers, the ≤5-minute in-memory GET cache, no-store POSTs, the 423 pass-through and the single retry follow the CTO brief.
+  - The owner's Rank switch (Phase 84) gates the adapter too.
+  - **A 401 / 403 from the app server becomes a calm 503.** The website's 401 handler would otherwise sign the student out.
+- **The wire cache header stays `private, no-store`:** every `/api` answer gets it from Protections. The ≤5-minute cache is NeetLive's server memory, not the browser.
+- **No new status field:** `/api/witcircle/status` stays exactly `{rank, rapid_fire}`, because two older suites assert it exactly.
+  - The website asks `/api/rank/x/neet/meta` only while `rank` is On, and the new card shows only when the app server answers.
+  - So the page looks the same while the address is unset.
+- **Phase 107 defect fixed:** `PUT /api/profile/class-level` wrote to `tejas_users`, but phone students live in `tejas_phone_profiles`. `/auth/me` therefore never read the class back.
+  - It now writes the profile and clears the 20-second student cache.
+  - Phase 107's parity proof only checked that the field was present (null), so this was missed.
+- **Package:** only the chapter list was used. No card or picture from the package is served (PACKAGE_20261218.md).
+- **Old suites updated for the declared fields:**
+  - student_pack ALLOWED gains the two fields: the pack must equal the start it stands for, so it carries them too.
+  - witcircle_feed_iso83 Q-3 and witcircle_bytediff105 set them aside before comparing. The byte-diff counts them (324) and still requires 0 other differences.
+- **Speed:** the layer re-encodes only answers that name an official chapter. That costs ≈3 ms on a 200-question, 339 KB start (measured); every other answer is passed through untouched.
+- **Z1, the /rank 503s while unset (all pre-existing):**
+  - The only failing requests on /rank are `GET /api/witcircle/rank/meta 503`, the Phase 84 relay. The calls are in `features/NeetRank.js` at HEAD 344ab1f, before Phase 108.
+  - You see two per page load because `api()` retries a 503 once. A third appears when the dev build mounts the page twice.
+  - Phase 108 sends no request while unset or Off: measured at 390 and 1440, there were 0 calls to `/api/rank/x/neet/*` and 0 JS errors.
+  - They were left as they are (REQ-702 is about the new requests only).
+- **Z2:** "Experimental Skills" carries an explicit `reason` in `chapter_crosswalk_v1.json` ("No app chapter; question for the app team (APP_TEAM_HANDOVER_P108 Q2)").
+- **Package kept out of git (PENDING_OWNER 23, root decision):** `.gitignore` now has `memory/neetlive/incoming/`. The package has answer keys. The files stay on disk (92 files incl. the ZIP); none were ever tracked.

@@ -27,6 +27,9 @@ Neeche ke purane sections sirf record hain. Kaam isi list se karo. Inmein se koi
 | 18 | **Redeploy (18 Dec ke baad ka kaam):** owner sync ka asli fix (Phase 107 P0) + App connection | Save → Redeploy, phir agent se prod_check104 chalwao | Production par owner sync nahi chal raha: purana password hi chalta hai |
 | 19 | **Witcircle app ki LIVE key** | Redeploy ke baad https://neetlive.ai › Super Admin › App connection › "Naya app key banao", key app team ko alag se bhejo (APP_GO_LIVE_P107.md) | App ka server neetlive.ai se baat nahi kar sakta |
 | 20 | WEBSITE_CEO_TOKEN (optional, kam se kam 24 akshar) | Deploy settings › Secrets › Live, phir redeploy | /api/ceo/signups 503 deta hai |
+| 21 | **Witcircle Rank API (Phase 108):** `WITCIRCLE_APP_API` (app server ka address) aur `APP_SERVER_KEY` (shared key) | Secrets mein dono daalo (Test + Live), phir Super Admin › Witcircle › Rank switch On, phir redeploy | Rank page pehle jaisa: koi naya card nahi, "Thodi der mein try karo" |
+| 22 | **App team ke 3 sawaal (Phase 108):** app_chapter par match? Experimental Skills kahan? 5 minute ka cache theek? | APP_TEAM_HANDOVER_P108.md app team ko bhejo | Experimental Skills par app fields nahi; cache 5 minute |
+| 23 | **Package folder git se bahar:** DONE (Phase 108 close-out): `.gitignore` mein `memory/neetlive/incoming/`; files disk par hain | - | - |
 
 ## Purana record (history, isse pehle ke phases)
 

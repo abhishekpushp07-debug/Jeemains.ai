@@ -85,6 +85,22 @@ Content-Type: application/json
 ```
 - The answer above is illustrative (made-up TEST values; `answers` holds each saved answer as stored). Each answer takes `question_id` (36 characters), `value` (A–D or ""), `marked`, an optional `confidence` (0–1), `revision` (≥ 1) and `request_id` (8–100 characters). Extra fields are refused with 422.
 
+## Phase 108: the shared chapter words (NeetLive only, additive)
+- **NeetLive keeps the official NMC chapter names** (82 chapters / 240 topics). Nothing is renamed.
+- **Beside every official chapter name, two fields are added:** `app_chapter` (one string, your key, e.g. `"Physics|Kinematics"`) and `app_chapters` (the list, for a chapter your app splits, e.g. `["Physics|Kinematics", "Physics|Circular Motion"]`). `app_chapter` is always the first of `app_chapters`.
+- **Where:** question lists (start / attempt), results, analysis and its chapter rows, `/api/my/chapters`, the chapter-test catalogue (`/api/chapter-exams`, `/api/my/chapter-exams`) when a title is an official chapter, and Witcircle feed v1 records that name a chapter. The fields sit on the same object as the chapter name (`chapter`, `topic`, `name` or `title`).
+- **Split chapters:** where a record names a topic too, `app_chapter` follows the topic (Equilibrium + "Ionic equilibrium" → `Chemistry|Ionic Equilibrium`).
+- **Not mapped yet:** Physics "Experimental Skills" has no app chapter. Its records carry **no** app fields (nothing is invented).
+- **The mapping files** (version 1): `backend/assets/exams/app_chapters_v1.json` (your 84 chapters, copied) and `backend/assets/exams/chapter_crosswalk_v1.json` (82 official chapters → aliases, with topic-level mapping for the 6 split chapters). jeelive.ai answers carry none of this.
+
+## Phase 108: the real Rank API (NeetLive only, a relay to your app server)
+- **Paths (same as yours):** `GET /api/rank/neet`, `POST /api/rank/neet/estimate`, `GET /api/rank/x/neet/meta`, `POST /api/rank/x/neet/{predict, estimate, college, branch, compare}`. Any other `/api/rank/x/neet/*` path is 404.
+- **NeetLive sends your server:** `X-WC-Build: 1`, `X-WC-Type: neet.12` (or `neet.11` when the signed-in student's `class_level` is 11; signed out = `neet.12`), `X-JL-Relay: <shared key>`. No student cookies are forwarded.
+- **Answers are passed through exactly as your server typed them** (AIR, state rank, UT rank, credits). NeetLive never computes a rank.
+- **Cache:** the two GET tables are held in NeetLive's memory for at most 5 minutes; POST answers are never stored.
+- **Your 423 (SOON)** reaches the page as 423 with your words and `Retry-After`. A 5xx or no answer is retried **once**, then the page gets a calm 503. A 401 / 403 from your server (a key problem) also becomes a calm 503: a student is never signed out because of it.
+- **Off states:** address unset, or the owner's Rank switch Off → calm 503 and no request to your server. The website asks the Rank API only while the owner's Rank switch is On (`GET /api/witcircle/status` → `rank`), and shows nothing new until your server answers.
+
 ## Paths in the brief that jeelive.ai doesn't have either (REQ-679): questions for the app team
 | Brief says | jeelive.ai | Use instead | Question |
 |---|---|---|---|

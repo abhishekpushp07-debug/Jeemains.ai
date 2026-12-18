@@ -159,6 +159,9 @@ async def feed_page(request: Request, feed: str = Path(max_length=40), cursor: i
         return Response(status_code=304, headers={'ETag': tag})
     body = _bodies.get(etag)
     if body is None:   # a page's bytes are made once per content (the ETag names it)
+        from . import app_chapter   # Phase 108 D: app chapter words on records that name a chapter (NeetLive only)
+        if app_chapter.on():
+            app_chapter.add(items)
         body = await run_in_threadpool(lambda: json.dumps({'version': VERSION, 'exam': FB.EXAM, 'feed': feed, 'cursor_in': str(cursor), 'cursor': str(nxt), 'more': more,
                                                            'count': len(items), 'items': items}, separators=(',', ':'), default=str).encode())
         if len(_bodies) > 256:

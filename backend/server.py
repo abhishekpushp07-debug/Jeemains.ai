@@ -278,6 +278,8 @@ class Protections:
             request_id.reset(ctx)
 
 
+from tejas.app_chapter import AppChapterFields   # Phase 108 D (NeetLive flag app_chapters): additive app chapter words
+app.add_middleware(AppChapterFields)
 app.add_middleware(Protections)
 
 

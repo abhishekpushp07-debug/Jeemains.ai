@@ -20,7 +20,8 @@ packs = db.tejas_student_packs
 HEADER = 'x-nl-pack'
 # what a delivered question may carry (attempts.delivered + public_question + stamp); anything else fails the build
 ALLOWED = {'id', 'number', 'subject', 'section', 'type', 'text', 'options', 'topic', 'render_mode', 'solution_kind', 'accessible_text', 'bonus',
-           'typed_options', 'source_option_labels', 'asset_count', 'asset_labels', 'pieces', 'asset_revision'}   # = tejas_core.public_question − q_refs + delivered()'s own
+           'typed_options', 'source_option_labels', 'asset_count', 'asset_labels', 'pieces', 'asset_revision',
+           'app_chapter', 'app_chapters'}   # Phase 108 D (NeetLive flag app_chapters): additive, declared   # = tejas_core.public_question − q_refs + delivered()'s own
 FORBIDDEN = {'answer', 'answers', 'answer_key', 'key', 'correct', 'correct_option', 'correct_options', 'is_correct', 'solution', 'solutions', 'explanation',
              'c_refs', 'q_refs', 's_refs', 'source', 'source_page', 'owner_note', 'notes', 'review', 'reviewer', 'created_by', 'uploaded_by', 'phone', 'email',
              'user_id', 'session', 'token', 'pin', 'normalized_answer', 'accepted', 'tolerance', 'grading'}
@@ -59,6 +60,10 @@ def _keep(pid, body):
 
 async def put(rows):
     """The pack id for these delivered questions; builds and keeps it once (single flight per id)."""
+    from . import app_chapter
+    if app_chapter.on():   # Phase 108 D: the pack carries the same app chapter words as the start / read it stands for
+        import copy
+        rows = copy.deepcopy(rows); app_chapter.add(rows)
     check(rows)
     body = body_of(rows)
     pid = hashlib.sha256(body).hexdigest()

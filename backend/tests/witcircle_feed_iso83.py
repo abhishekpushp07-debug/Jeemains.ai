@@ -75,6 +75,16 @@ async def doors(si):
     return ['/api/feed/v1'] + [f'/api/feed/v1/{f}' for f in FB.FEEDS]
 
 
+
+def _no108(x):
+    """Phase 108 D: the feed page adds the declared app_chapter / app_chapters beside official chapter names; the source build has none."""
+    if isinstance(x, list):
+        return [_no108(i) for i in x]
+    if isinstance(x, dict):
+        return {k: _no108(v) for k, v in x.items() if k not in ('app_chapter', 'app_chapters')}
+    return x
+
+
 async def main():
     check('no customer DB handles', not H.leftover_real_handles(), H.leftover_real_handles())
     H.use_neet(); await H.tdbmod.indexes(); await structure.seed()
@@ -229,7 +239,7 @@ async def main():
     check('a question carries its picture as a hash URL; the original upload is never addressed', q1['pictures'] and q1['pictures'][0].startswith('/api/media/feed/v1/')
           and 'original-private' not in flat and (await anon.get(f'/api/attempts/{aid}/questions/{q1["id"]}/asset/question/0')).status_code == 401, q1.get('pictures'))
     before = await FB.build()
-    mism = [(f, i) for f in before for i in set(before[f]) | set(si.copy.get(f, {})) if {**before[f].get(i, {}), 'id': i} != si.copy.get(f, {}).get(i)]
+    mism = [(f, i) for f in before for i in set(before[f]) | set(si.copy.get(f, {})) if {**before[f].get(i, {}), 'id': i} != _no108(si.copy.get(f, {}).get(i))]
     check('Q-3: the stand-in\'s rebuilt copy equals the source after the full pull (0 mismatches)', not mism, mism[:5])
     r = await si.get('/api/feed/v1/papers', {'cursor': '0', 'limit': 500})
     r2 = await anon.get('/api/feed/v1/papers', params={'cursor': '0', 'limit': 500}, headers={**si.headers('/api/feed/v1/papers', {'cursor': '0', 'limit': 500}), 'If-None-Match': r.headers['etag']})

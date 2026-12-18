@@ -59,6 +59,8 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 | Content check before a NEET paper goes Live (Phase 102) | On (`content_check`) | site flag; a failing paper stays Off with its Hinglish reason |
 | IndexNow | key file served; owner key optional | env INDEXNOW_KEY |
 | App connection keys for the Witcircle app's server (Phase 107) | On (`app_keys`); no key until the owner makes one; env APP_SERVER_KEY still works | Super Admin › App connection (APP_GO_LIVE_P107.md) |
+| Shared chapter words for the Witcircle app (Phase 108) | On (`app_chapters`): `app_chapter` / `app_chapters` beside official names | chapter_crosswalk_v1.json; APP_TEAM_HANDOVER_P108.md |
+| Real Witcircle Rank API relay (Phase 108) | On (`rank_neet`), but idle until `WITCIRCLE_APP_API` + `APP_SERVER_KEY` are set and the Rank switch is On | NEETLIVE_APP_API_V1.md › Phase 108 |
 | Owner sign-in follows ADMIN_EMAIL / ADMIN_PASSWORD at every start (Phase 106) | On (`owner_sync`) | site flag; other owner accounts get `password_login_off: not_admin_email` (kept, not deleted) |
 | Site flags, NeetLive LOCAL On | `attempt_in_hub`, `unique_pictures`, `split_pack`, `batch_save`, `regrade_progress`, `board_live`, `live_day`, `infra_card`, `read_wait`, `content_check`, `same_origin_writes`, `auth_soft_address`, `staff_login_audit`, `result_split`, `grade_sweep`, `result_calm`, `owner_sync`, `app_keys` | `backend/assets/exams/site.json`, `frontend/src/exam-site.json` |
 | Site flags, NeetLive LOCAL Off | `shifts` (NEET has no shifts), `auto_reread` | the same files |
@@ -107,6 +109,8 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 | 18 | **Redeploy** for the Phase 107 owner-sync fix + App connection | owner (next step) |
 | 19 | Witcircle app LIVE key on production (App connection) | owner |
 | 20 | WEBSITE_CEO_TOKEN (optional) | owner |
+| 21 | **Witcircle Rank API:** set `WITCIRCLE_APP_API` + `APP_SERVER_KEY` in Secrets, Rank switch On, redeploy | owner |
+| 22 | Send APP_TEAM_HANDOVER_P108.md (3 questions) to the app team | owner |
 
 ## 6. How to resume work
 - **Read first:** this file, then the newest resume note (`memory/neetlive/PHASE104_RESUME.md`), then G12_GATE.md.

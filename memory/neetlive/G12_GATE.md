@@ -336,3 +336,23 @@ Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, 
 **Phase 107 close-out (after iteration_33):**
 - **Docs only:** the contract (NEETLIVE_APP_API_V1.md, via app_contract107.py) and APP_TEAM_HANDOVER_P107.md now describe `POST /api/attempts/{id}/answers/batch` as an **optional NeetLive extra**. It needs `X-NL-Batch: 1` (otherwise 404, which is why the app-style test got 404). The jeelive.ai per-question `PUT /answers/{qid}` stays the supported path. No code changed.
 - **The Phase 106 defect and its fix are recorded above** ("Phase 106 defect found in Phase 107 (P0)"): owner_sync was dropped by the site loader and never ran on production (18 Dec code). It is fixed on the preview, guarded by `site_flags_real_iso107`, and **reaches production with the owner's next redeploy**.
+
+**Phase 108: Witcircle data handover (shared chapter words + the real Rank API). Ready for the independent check; not closed.**
+
+| Pocket | Result |
+|---|---|
+| B package | private, not served, 0 exposure hits (PACKAGE_20261218.md); only the chapter list was used |
+| C crosswalk | 84 app / 82 official: 53 exact, 22 renamed, 6 split (topic-level), 1 unmapped (Experimental Skills); every app chapter reached |
+| D fields | flag `app_chapters`; flag-On minus the two fields == flag-Off on 8 student answers; pack and feed v1 carry them; chapter_crosswalk_iso108 31 / 31 |
+| E Rank relay | flag `rank_neet`; stand-in server with the real paths and headers; rank_relay_iso108 23 / 23 |
+| F Rank UI | RealNeetRank card at 340 / 390 / 1440, light + dark, 0 sideways scroll, 0 new console errors; unset = no request, page unchanged |
+| G docs | contract Phase 108 sections; APP_TEAM_HANDOVER_P108.md with 3 questions |
+| X regression | guards 82 (6 first-pass reds re-run green, 3 real fixes); e1 146; smoke104 16 / 16; build OK; site_flags_real 19 / 19 |
+| Y records | OpenAPI 554 → 554; CHANGELOG, DECISIONS, PENDING_OWNER 21–23, HANDOVER, PHASE108_RESUME |
+| Real staging | **not tested**: WITCIRCLE_APP_API / APP_SERVER_KEY not set |
+| Fix | class_level write path (Phase 107 defect) |
+
+**Phase 108 CLOSED** after the independent check `/app/e1_test_reports/iteration_34.json` (11 / 11, 0 bugs) plus the Z proof:
+- **Z1:** the /rank 503s are the pre-existing Phase 84 `/api/witcircle/rank/meta`. There are 0 Phase 108 requests while unset, 0 JS errors and 0 sideways scroll at 390 / 1440.
+- **Z2:** Experimental Skills has its `reason`; chapter_crosswalk_iso108 31 / 31.
+- **Package:** `memory/neetlive/incoming/` is git-ignored.

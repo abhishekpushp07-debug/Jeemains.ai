@@ -6,6 +6,7 @@ import { GraduationCap, Loader2, RefreshCw, Target, Users } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { CALM, relay } from '../lib/witcircle';
 import '../witcircle.css';
+import { RealNeetRank } from '../components/rank/RealNeetRank';
 
 export function Calm({ onRetry, testId = 'wc-calm' }) {
   return <div className="wc-calm" role="status" data-testid={testId}>
@@ -74,6 +75,7 @@ export default function NeetRank() {
   useEffect(() => { load(); }, [load]);
   return <main className="wc-page container" data-testid="neet-rank-page">
     <header className="wc-head"><span className="wc-kicker">NEET UG · Witcircle</span><h1>NEET rank &amp; college predictor</h1></header>
+    <RealNeetRank />
     {meta.state === 'loading' && <div className="wc-calm" data-testid="wc-loading"><Loader2 className="spin" size={18} /> Jud rahe hain…</div>}
     {(meta.state === 'off' || meta.state === 'retry') && <Calm onRetry={load} testId="wc-rank-calm" />}
     {meta.state === 'ok' && <div className="wc-grid">

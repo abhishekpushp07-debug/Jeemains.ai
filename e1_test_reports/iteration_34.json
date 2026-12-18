@@ -1,0 +1,21 @@
+{
+ "phase":"108","passed":11,"failed":0,"retest_needed":false,"bugs":[],
+ "action_items":[
+  {"severity":"low","type":"note","item":"/rank calm state logs 3 browser 'Failed to load resource: 503' entries (the server's designed calm 503 with the address/key unset); no JS errors. Judge whether these count as 'new console errors'."},
+  {"severity":"low","type":"note","item":"Crosswalk 'Experimental Skills' has app_chapter null and match 'none' but no explicit 'reason' text field."},
+  {"severity":"info","type":"note","item":"Real Witcircle app server not tested (per spec_deviations). smoke104 needs neet_bridge22 on BRIDGE_PORT=8795 running."}
+ ],
+ "checks":[
+  {"criterion":"JRN-596 package private","name":"package-private-manual","lane":"backend","status":"passed","evidence":"sha256 fade3031e106…, recorded in PACKAGE_20261218.md; 5 card prompts (e.g. 'The ninhydrin test is used to detect:') 0 hits in frontend/build; preview paths for the zip return SPA shell without content, /api/cards 404"},
+  {"criterion":"JRN-597 crosswalk","name":"chapter_crosswalk_iso108","lane":"backend","status":"passed","evidence":"TOTAL 31 PASS 31; 82 chapters; Motion in a Plane -> [Physics|Kinematics, Physics|Circular Motion]; Equilibrium -> Chemical + Ionic; Experimental Skills null"},
+  {"criterion":"JRN-598/599 app_chapter fields","name":"test_tscheck_p108.py::test_results_carry_app_chapter","lane":"backend","status":"passed","evidence":"GET /api/attempts/{id}/results 200; question objects carry app_chapter 'Physics|Current Electricity' and app_chapters list"},
+  {"criterion":"JRN-598/599 screens unchanged","name":"neet-paper-journey-9000054055","lane":"browser","status":"passed","evidence":"player/result/solutions/analysis rendered, ERRS []"},
+  {"criterion":"JRN-600..603 rank relay","name":"rank_relay_iso108","lane":"backend","status":"passed","evidence":"TOTAL 23 PASS 23"},
+  {"criterion":"JRN-600..603 /rank calm state","name":"p108-rank-calm-state","lane":"browser","status":"passed","evidence":"wc-rank-calm 'Abhi jud nahi paaya' + Try again at 390 and 1440; only console entries are 3x resource 503 (designed)"},
+  {"criterion":"Class level fix","name":"test_tscheck_p108.py::test_class_level_persists","lane":"backend","status":"passed","evidence":"PUT /api/profile/class-level {class_level:11} 200; /api/auth/me class_level 11; reset to previous (null) verified"},
+  {"criterion":"JRN-604 docs","name":"docs-review","lane":"backend","status":"passed","evidence":"NEETLIVE_APP_API_V1.md lines 88/96 Phase 108 sections; APP_TEAM_HANDOVER_P108.md lists 3 questions (matching, Experimental Skills, 5-min cache); no key values found"},
+  {"criterion":"JRN-605 regression e1_tests","name":"e1_tests","lane":"backend","status":"passed","evidence":"146 passed (+2 new p108 tests passed separately)"},
+  {"criterion":"JRN-605 regression suites","name":"site_flags_real_iso107/app_api_parity_iso107/smoke104","lane":"backend","status":"passed","evidence":"19/19, 54/54, SMOKE104 16/16"},
+  {"criterion":"JRN-605 student journey","name":"p103-student-journey-6000000933","lane":"browser","status":"passed","evidence":"signin→home→player→result→leaderboard, ERRS []"}
+ ]
+}

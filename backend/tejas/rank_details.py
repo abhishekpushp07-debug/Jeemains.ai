@@ -88,10 +88,13 @@ class ClassLevel(Payload):
 async def class_level(body: ClassLevel, u=Depends(current)):
     """Phase 107 E (NeetLive only): the student's class, 11 / 12 / dropper (null = not told). Read back in /auth/me as class_level."""
     from .exam_site import SITE
-    from .db import users
+    from .db import db
     if not SITE.get('app_keys') or u.get('access_type') != 'unverified_phone':
         raise HTTPException(404, 'Not Found')
-    await users.update_one({'id': u['id']}, {'$set': {'class_level': body.class_level}})
+    await db.tejas_phone_profiles.update_one(   # Phase 108 fix: phone students live here (107 wrote to tejas_users, so /auth/me never read it back)
+        {'id': u['id']}, {'$set': {'class_level': body.class_level}})
+    from .auth import forget_student
+    forget_student(user_id=u['id'])   # the 20 s student cache would otherwise answer /auth/me with the old class
     return {'class_level': body.class_level}
 
 

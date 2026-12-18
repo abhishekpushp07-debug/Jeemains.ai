@@ -102,7 +102,10 @@ def _relay(res: httpx.Response, private: bool = False) -> Response:
 
 # ------------------------------------------------------------------ Rank (public)
 @router.get("/rank/{path:path}")
-async def rank_get(path: str):
+async def rank_get(path: str, request: Request):
+    from . import rank_neet   # Phase 108: NeetLive's real Witcircle Rank API (flag rank_neet); JeeLive never enters
+    if rank_neet.handles("GET", path):
+        return await rank_neet.get(path, request)
     if path not in RANK_GET:
         raise HTTPException(404, "Not found")
     hit = _static.get(path)
@@ -117,6 +120,9 @@ async def rank_get(path: str):
 
 @router.post("/rank/{path:path}")
 async def rank_post(path: str, request: Request):
+    from . import rank_neet
+    if rank_neet.handles("POST", path):
+        return await rank_neet.post(path, request)
     if path not in RANK_POST and path not in RANK_PDF:
         raise HTTPException(404, "Not found")
     if int(request.headers.get("content-length") or 0) > MAX_BODY:
