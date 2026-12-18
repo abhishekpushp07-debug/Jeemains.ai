@@ -1,0 +1,25 @@
+{
+  "phase": "111",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "notes": [
+    "The criterion text names GET /api/witcircle/rank/meta. On the preview it answers 503 calm. The student /rank page actually uses /api/rank/neet and /api/rank/neet/estimate, and both answer 200 with live data, so the test now asserts those. This is a note, not a bug.",
+    "To avoid clashing with the builder's build/ folder, yarn build was run with BUILD_PATH=/tmp/p111_build. It said 'Compiled with warnings'. Because of the custom path, the postbuild route-preload and prerender steps could not find build/ and said so. That comes from our test setup, not from the app.",
+    "The 18 switches and the 10 On at 1440 and 390 were checked in the browser and in the API.",
+    "The tester added e1_tests/iso_tscheck_p111_concurrent.py. It runs on a disposable DB under solo.sh."
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-624/626/628 + Student Choice empty/seeded pool (disposable DB)", "name": "tests/launch_switches_iso111.py 60", "lane": "backend", "status": "passed", "evidence": "TOTAL 21 PASS 21 FAIL 0. JeeLive flag off: no marker. First start turns 10 On plus marker plus 10 audit rows. Restart changes nothing. Owner Off stays Off. Empty pool gives 422 with no paper. Seeded pool of 6 makes a 3-question paper. Q-117: 0 AI calls after apply + upkeep + journey + owner browse + 60s idle. Isolated DB dropped."},
+    {"criterion": "JRN-624 concurrent workers apply once", "name": "e1_tests/iso_tscheck_p111_concurrent.py", "lane": "backend", "status": "passed", "evidence": "6 apply_once() run with gather -> lengths [10,0,0,0,0,0], 10 audit rows. Isolated DB dropped."},
+    {"criterion": "JRN-625/627/Student Choice on preview (API)", "name": "e1_tests/test_tscheck_p111_launch.py", "lane": "backend", "status": "passed", "evidence": "5 passed. GET /api/admin/switches: owner gets 200 with 18 rows, 10 On, each with reason and link; signed-out 401; student 403. GET /api/rank/neet returns 200 with tables. POST /api/rank/neet/estimate with 600 returns 200, rank mid 10200. POST /api/choice/papers random and pick return 422 'Chune hue sawaalon me se kuch ab available nahi hain'. The PYQ and guides sitemaps are both empty urlsets."},
+    {"criterion": "JRN-625 Super Admin home Switches summary", "name": "p111-owner-switches-summary", "lane": "browser", "status": "passed", "evidence": "/super-admin: 18 switch rows, 10 'On', AI line text present, Rank link visible at 1440 and 390, no page errors."},
+    {"criterion": "JRN-627 + Student Choice calm state (student UI)", "name": "p111-student-after-apply", "lane": "browser", "status": "passed", "evidence": "Home loads with no Quiz/Rapid Fire button and no paused banner. /rank shows NTA tables; 600 marks gives AIR 2026 9,960-10,400. /choice shows 'Sawaal jaldi aa rahe hain' with the Mock Tests link."},
+    {"criterion": "JRN-629 regression", "name": "site_flags_real_iso107 / rank_relay_iso108 / app_api_parity_iso107", "lane": "backend", "status": "passed", "evidence": "20/20, 30/30 and 54/54 PASS"},
+    {"criterion": "JRN-629 regression", "name": "smoke104 (bridge22 on 8795, disposable DB)", "lane": "backend", "status": "passed", "evidence": "SMOKE104 TOTAL 16 PASS 16 FAIL 0; bridge DB dropped"},
+    {"criterion": "JRN-629 regression", "name": "e1_tests full pytest", "lane": "backend", "status": "passed", "evidence": "154 passed in 54.82s"},
+    {"criterion": "JRN-629 regression", "name": "yarn build", "lane": "backend", "status": "passed", "evidence": "Compiled with warnings (BUILD_PATH=/tmp, removed afterwards)"}
+  ]
+}

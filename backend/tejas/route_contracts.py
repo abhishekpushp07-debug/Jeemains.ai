@@ -378,6 +378,7 @@ def install_contracts(app):
     from .content_check import CONTRACTS as CCHECK, MODELS as CCHECK_MODELS
     from .owner_desk import CONTRACTS as DESK
     from .app_keys import CONTRACTS as APP_KEYS
+    from .launch_switches import CONTRACTS as LAUNCH
     from .guides import CONTRACTS as GUIDES, MODELS as GUIDE_MODELS
     from .seo_pyq import CONTRACTS as SEO_PYQ, MODELS as SEO_PYQ_MODELS
     from .seo_pyq_neet import CONTRACTS as SEO_NEET, MODELS as SEO_NEET_MODELS
@@ -418,6 +419,7 @@ def install_contracts(app):
     MODELS.update(CCHECK_MODELS)
     SPEC.update(DESK)
     SPEC.update(APP_KEYS)
+    SPEC.update(LAUNCH)
     MODELS.update(FIRST_MODELS)
     SPEC.update(PASS)
     SPEC.update(T200A)

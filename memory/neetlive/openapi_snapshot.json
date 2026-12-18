@@ -32725,6 +32725,36 @@
      "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
     ]
    }
+  },
+  "/api/admin/switches": {
+   "get": {
+    "tags": [
+     "Launch switches"
+    ],
+    "summary": "Switches",
+    "operationId": "switches_api_admin_switches_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "x-owner-policy": "owner_only_switches_summary",
+    "x-role-scope": [
+     "owner"
+    ],
+    "x-workload-tier": "normal",
+    "x-idempotency-mode": "read",
+    "x-body-limit-bytes": 0,
+    "x-contract-stage": "pilot_ingress_not_qualified_live_cell",
+    "x-known-gaps": [
+     "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
+    ]
+   }
   }
  },
  "components": {

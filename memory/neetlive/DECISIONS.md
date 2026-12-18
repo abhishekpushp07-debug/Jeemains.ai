@@ -649,3 +649,36 @@ Production (https://neetlive.ai, Phase 103e code = commit 21a668f) is the baseli
   - 9 app-server calls, paced ≥ 1.1 s apart.
   - It is not in REGRESSION_SET because it calls outside servers. Re-run it by hand when needed.
 - **The package v2 replaces v1** (PACKAGE_20261218.md). No card or quiz feature in Phase 109.
+- **19 Dec, Rank On with the live host:**
+  - The owner's Rank switch accepts On when `rank_neet` is on and `WITCIRCLE_APP_API` is set. Rapid Fire still needs the Phase 84 server + key.
+  - `NeetRank.js` asks the Phase 84 `/witcircle/rank/meta` only when the real relay is not serving (`RealNeetRank onServing`). Phase 84 suites stay green.
+  - While the real relay serves, the Phase 84 Predictor / Dream / Mission block on /rank is not shown. Those relays have no server on NeetLive, and Mission has its own page.
+
+## Phase 111: launch switches On, no automatic AI
+- **One-time, marker-based apply at startup** (`launch_switches_v1`, NeetLive flag `launch_switches`): production's DB is out of reach, so this is the only way to have the switches On there without clicks.
+  - The marker is claimed by an insert, so only one worker applies. One audit row per change.
+  - With the marker present it never changes anything again, so the owner's later Off stands.
+  - The preview got it at its restart on 19 Dec. A first try wrote the Choice settings under the exam key instead of the slug; I removed that stray doc and the marker, and a restart applied it correctly.
+- **Student Choice On (owner's Phase 111 change):** opened by pick + random.
+  - Pool under 3 questions → "Sawaal jaldi aa rahe hain" with a Mock Tests link (NeetLive profile only; JeeLive unchanged).
+  - The backend already refuses an empty paper (422).
+  - NEET's Chapter-wise section is hidden by default. Until the owner shows it and publishes chapter tests, the pool stays empty and the calm state shows.
+- **Stays Off:**
+  - Yaad and Matched AI reading: each wakes AI by itself in the 15-minute upkeep;
+  - card AI for students (paid per student press);
+  - live-day pauses (On = pausing); the NEET series hub (placeholder dates); auto re-read; the Play Store badge; infra; TEST-scope pages.
+- **No new AI gate was needed:** every self-starting AI path is already behind a default-Off owner switch, and those stay Off. Every other AI call is an owner button or upload, capped (astra 300 calls a day; HC 600 pages a day).
+- **The preview suites now read the launch state** (`e1_tests/launch_state.py`: the marker and the flags, read-only) instead of assuming every switch Off.
+  - The p84 preview test no longer switches the preview's Rapid Fire relay Off: it can't be put back without its server. I restored it once, directly, after a run did.
+- **Witcircle pings On:** it needs both a server and a key, so it is idle today.
+
+## Phase 112: Quiz button opens the app's NEET Rapid Fire (JeeLive model)
+- **`lib/rapidFire.js`** (NeetLive profile only, `PROFILE.key !== 'JEE Main'`):
+  - `arenaHref()` sets `class` = 11 / 12 / dropper from the signed-in student's `class_level` (else 12) and keeps every other query part;
+  - `IN_BROWSER` is also true on Android while `REACT_APP_PLAY_STORE_URL` is empty and an arena is set.
+- `lib/auth.js` passes `class_level` in (`setRapidClass`) on every user change and on the early session. JeeLive ignores it.
+- **No App Store button anywhere.** A jest scan of every student component is 0.
+- **Walk proof without .env edits:** a TEST-only build (`BUILD_PATH=/tmp/p112_build`, the arena env inline, pointing at the TESTING host) was served on the preview origin through Playwright routing, with `/api` passing through.
+  - Class null / 11 / dropper → `class=12` / `11` / `dropper`.
+  - Android UA at 390 → "play in your browser" with the arena link.
+- `seo/origin.test.js` was already failing before Phase 112 (SITE_ORIGIN = neetlive.ai from site_url). It is not touched here.

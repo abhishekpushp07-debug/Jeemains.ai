@@ -4,6 +4,7 @@ from dotenv import load_dotenv as _load_env  # noqa: E402
 _load_env(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.env'))   # the preview owner's password comes from backend/.env, never written here
 import json, re, time, uuid
 import httpx, pytest
+from launch_state import launched  # Phase 111
 
 B = "http://localhost:8001"
 SET = "TEST-p87-neet-pyq-2024"
@@ -33,7 +34,7 @@ def scope(c, pyq, g):
 def test_off_state_and_owner_card(own):
     scope(own, False, False)
     d = D(own.get("/api/admin/seo/neet"))
-    assert d["switches"] == {"google_pages": False, "pyq": False}
+    assert d["switches"] == ({"google_pages": True, "pyq": True} if launched() else {"google_pages": False, "pyq": False})
     p = next(x for x in d["papers"] if x["set_id"] == SET)
     assert p["ready"] == 8 and p["total"] == 12
     held = {int(h["n"]): h["reason"] for h in d["held"] if h["set_id"] == SET}

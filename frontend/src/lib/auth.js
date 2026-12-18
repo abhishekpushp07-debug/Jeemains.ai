@@ -3,16 +3,18 @@ import {api,post} from './api';
 import {resetPrivateResources} from './privateResources';
 import {profileDrafts,discardProfileDraft} from './drafts';
 import {jlConsent} from './track';
+import {setRapidClass} from './rapidFire';
 const SignoutDraftDialog=lazy(()=>import('../components/SignoutDraftDialog'));  // loads the first time it is needed (speed plan)
 const AuthContext=createContext();
 /** JLive Command: only a student is identified (by user.id, never the phone), after his own analytics choice is applied. */
 function identify(u){
+ setRapidClass(u?.class_level??null);   // Phase 112: the Rapid Fire arena link's class (NeetLive; JeeLive ignores it)
  const id=u?.access_type==='unverified_phone'?u.id:null;
  if (id) { try { jlConsent(u.analytics!==false); if (u.analytics!==false) window.jl && window.jl.identify(id); } catch (e) {} }
 }
 export function AuthProvider({children}){
  const early=typeof window!=='undefined'&&window.__jlSession?.user?window.__jlSession:undefined;  // the HTML's early answer, when it is already in and signed in (Phase 92: no header jump; signed-out keeps the old path, measured faster)
- const [user,commitUser]=useState(()=>{if(early!==undefined)resetPrivateResources(early?.user?.id||null);return early?.user||null;}); const [checking,setChecking]=useState(early===undefined);
+ const [user,commitUser]=useState(()=>{if(early!==undefined)resetPrivateResources(early?.user?.id||null);setRapidClass(early?.user?.class_level??null);return early?.user||null;}); const [checking,setChecking]=useState(early===undefined);
  const [signoutDrafts,setSignoutDrafts]=useState(null); const decision=useRef(null);
  const generation=useRef(0),mounted=useRef(true),bootstrap=useRef(null);
  const setUser=useCallback(next=>{generation.current+=1;bootstrap.current?.abort();resetPrivateResources(next?.id||null);identify(next);commitUser(next);setChecking(false);},[]);

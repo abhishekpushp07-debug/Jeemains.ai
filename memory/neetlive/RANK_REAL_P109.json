@@ -406,5 +406,18 @@
    "build": "1",
    "type": "neet.12"
   }
- ]
+ ],
+ "live_host_via_preview_19_dec": {
+  "note": "live host via preview, 19 Dec: WITCIRCLE_APP_API = the live host (one shared Secrets value), Rank switch On on the preview only",
+  "relayed_calls": 6,
+  "calls": [
+   "GET neet neet.12 -> 200",
+   "GET x/neet/meta neet.12 -> 200 (the live host now publishes the NEET college tools; no longer 422)",
+   "POST neet/estimate neet.12 -> 200 (signed out, 600)",
+   "POST neet/estimate neet.12 -> 200 (TEST student 9000107001, 600)",
+   "GET neet neet.11 -> 200 (same student set to class 11, then back to null)",
+   "POST x/neet/predict neet.12 -> 200 (sample marks 600)"
+  ],
+  "student_sees": "real NTA tables (10), marks 600 → AIR 2026 9,960–10,400 (99.492 percentile), 2025 1,360–1,440, 2024 the app's own \"why\"; with NTA source links; the real college tools (Rank / Colleges / Cut off / Target marks / Compare); 0 JS errors, 0 failed API answers, no raw app-server text, no sideways scroll at 390 / 1440"
+ }
 }

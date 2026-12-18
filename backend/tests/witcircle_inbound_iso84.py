@@ -41,7 +41,7 @@ async def main():
     prof = await H.TDB.tejas_phone_profiles.find_one({'name': 'TEST F84A'}) or {}
     si = StandIn(TEST_KEY)
     WR._http.clear(); WR._http['transport'] = si.transport()
-    os.environ.pop(WR.URL_ENV, None); os.environ.pop(FC.KEY_ENV, None)
+    os.environ.pop(WR.URL_ENV, None); os.environ.pop(FC.KEY_ENV, None); os.environ.pop('WITCIRCLE_APP_API', None)   # Phase 109: the shell may carry the real Rank address
 
     # JRN-400 / JRN-405: nothing set — Off, calm, 409, 403
     st = unwrap(await anon.get('/api/witcircle/status'))

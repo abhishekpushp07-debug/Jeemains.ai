@@ -1,7 +1,7 @@
 {
- "doors": 392,
- "routes": 351,
- "owner_get_checked": 83,
+ "doors": 393,
+ "routes": 352,
+ "owner_get_checked": 84,
  "bad": {
   "student": [],
   "anon": [],
@@ -3534,6 +3534,15 @@
    "student": 403,
    "anon": 401,
    "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/switches",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
    "shape_only": false
   }
  ]

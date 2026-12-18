@@ -6,15 +6,25 @@ import {ANDROID,APPLE} from './appFirst';
 import {api} from './api';
 
 import {ARENA,PLAY_STORE} from './appLinks';
+import {PROFILE} from './examProfile';
 export {ARENA,PLAY_STORE};
-export const IN_BROWSER=!ANDROID;
+// Phase 112 (NeetLive only): while there is no Play Store link but there is an arena, Android opens the browser arena too.
+const NEET=PROFILE.key!=='JEE Main';
+export const IN_BROWSER=!ANDROID||(NEET&&!PLAY_STORE&&!!ARENA);
+// Phase 112 (NeetLive only): the arena link carries the signed-in student's class (11 / 12 / dropper, else 12). Nothing of the session.
+let level=null;
+export const setRapidClass=v=>{level=v;};
+export const arenaHref=(v=level)=>{
+ if(!NEET||!ARENA)return ARENA;
+ const u=new URL(ARENA);u.searchParams.set('class',v===11||v==='11'?'11':v==='dropper'?'dropper':'12');return u.toString();
+};
 
-const BROWSER={href:ARENA,'aria-label':'Rapid Fire: play in your browser'};
+const BROWSER={'aria-label':'Rapid Fire: play in your browser'};
 const PLAY={href:PLAY_STORE,target:'_blank',rel:'noopener noreferrer','aria-label':'Rapid Fire: NeetLive.ai app on Google Play'};
 // Phase 7: every QUIZ / Rapid Fire entry is hidden while this device's Rapid Fire address is empty (Rapid Fire Off)
 export const RAPID_ON=!!(IN_BROWSER?ARENA:PLAY_STORE);
 const OFF={'aria-disabled':'true','aria-label':'Rapid Fire'};  // no address configured: the mark stays, it opens nothing
-export const rapidLink=()=>IN_BROWSER?(ARENA?BROWSER:OFF):(PLAY_STORE?PLAY:OFF);
+export const rapidLink=()=>IN_BROWSER?(ARENA?{...BROWSER,href:arenaHref()}:OFF):(PLAY_STORE?PLAY:OFF);
 export const rapidTitle=()=>IN_BROWSER?'Rapid Fire · play in your browser':'Rapid Fire · app on Google Play';
 
 // One sign-in (owner's plan, 7 Dec 2026): the owner's switch, asked once per page load and only where a Rapid Fire card is drawn.

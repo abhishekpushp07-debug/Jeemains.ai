@@ -63,6 +63,7 @@ function Predictor() {
 export default function NeetRank() {
   const { user } = useAuth();
   const [meta, setMeta] = useState({ state: 'loading' }), [dream, setDream] = useState(null), [mission, setMission] = useState(null);
+  const [real, setReal] = useState(null);   // Phase 109: true = the real Rank API serves, so the Phase 84 relay is not asked (no 503 noise)
   const load = useCallback(async () => {
     setMeta({ state: 'loading' });
     const m = await relay('/rank/meta');
@@ -72,10 +73,10 @@ export default function NeetRank() {
       setDream(d); setMission(s);
     }
   }, [user]);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { if (real === false) load(); else if (real) setMeta({ state: 'real' }); }, [load, real]);
   return <main className="wc-page container" data-testid="neet-rank-page">
     <header className="wc-head"><span className="wc-kicker">NEET UG · Witcircle</span><h1>NEET rank &amp; college predictor</h1></header>
-    <RealNeetRank />
+    <RealNeetRank onServing={setReal} />
     {meta.state === 'loading' && <div className="wc-calm" data-testid="wc-loading"><Loader2 className="spin" size={18} /> Jud rahe hain…</div>}
     {(meta.state === 'off' || meta.state === 'retry') && <Calm onRetry={load} testId="wc-rank-calm" />}
     {meta.state === 'ok' && <div className="wc-grid">

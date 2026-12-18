@@ -1,6 +1,6 @@
 import React from 'react';
 import {ChevronRight} from 'lucide-react';
-import {ARENA,IN_BROWSER,useRapidOneSignIn} from '../../lib/rapidFire';
+import {ARENA,IN_BROWSER,arenaHref,useRapidOneSignIn} from '../../lib/rapidFire';
 import {useAuth} from '../../lib/auth';
 import '../../rapidfire.css';
 
@@ -14,7 +14,7 @@ export function RapidFireCard({testId='home-rapid-fire-card'}){
  const {user}=useAuth();
  if(!IN_BROWSER||!ARENA)return null;
  const line=one!==true?TODAY:user?'Rapid Fire khelo':'Rapid Fire khelo, no sign-up needed';
- return <a href={ARENA} className="rf-card" aria-label="Rapid Fire: play now in your browser" data-testid={testId}>
+ return <a href={arenaHref()} className="rf-card" aria-label="Rapid Fire: play now in your browser" data-testid={testId}>
   <span className="rf-gem" aria-hidden="true"><img src="/brand/rapid-fire.webp" alt="" width="177" height="300" decoding="async"/></span>
   <span className="rf-body"><span className="rf-title">RAPID FIRE</span><span className="rf-sub" data-testid={testId+'-sub'}>{line}</span></span>
   <span className="rf-play" data-testid={testId+'-play'}>Play now<ChevronRight size={18} aria-hidden="true"/></span>

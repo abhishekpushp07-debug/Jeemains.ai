@@ -94,7 +94,7 @@ async def main():
         proc, base, site = boot('neet', email, p1)
         lost = {k: (file[k], site.get(k)) for k in file if site.get(k) != file[k]}
         check(f'NeetLive real server: all {len(file)} site.json keys are effective (none dropped by the loader)', not lost, lost)
-        for k in ('owner_sync', 'app_keys', 'content_check', 'read_wait', 'live_day', 'board_live', 'grade_sweep', 'same_origin_writes', 'split_pack', 'batch_save', 'rank_neet', 'app_chapters'):
+        for k in ('owner_sync', 'app_keys', 'content_check', 'read_wait', 'live_day', 'board_live', 'grade_sweep', 'same_origin_writes', 'split_pack', 'batch_save', 'rank_neet', 'app_chapters', 'launch_switches'):
             check(f'NeetLive real server: {k} = {file.get(k)!r}', site.get(k) == file.get(k), site.get(k))
         s1, _ = await login(base, email, p1)
         check('NeetLive real server: the owner signs in with the first ADMIN_PASSWORD', s1 == 200, s1)
@@ -131,7 +131,7 @@ async def main():
         proc, base, site = boot('jee', email, p2)
         wrong = {k: site.get(k) for k in file if k in ES.JEELIVE and site.get(k) != ES.JEELIVE[k]}
         check('JeeLive real server: every flag is the JeeLive default', not wrong, wrong)
-        check('JeeLive real server: owner_sync / app_keys / content_check / rank_neet / app_chapters are off', not site.get('owner_sync') and not site.get('app_keys') and not site.get('content_check') and not site.get('rank_neet') and not site.get('app_chapters'))
+        check('JeeLive real server: owner_sync / app_keys / content_check / rank_neet / app_chapters are off', not site.get('owner_sync') and not site.get('app_keys') and not site.get('content_check') and not site.get('rank_neet') and not site.get('app_chapters') and not site.get('launch_switches'))
         stop(proc)
     finally:
         await db.client.drop_database(DB_NAME)

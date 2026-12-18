@@ -3,6 +3,19 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-19 NeetLive Phase 112: the Quiz button opens the app's NEET Rapid Fire (CLOSED, iteration_38 5 / 5)
+- **iteration_37 fix:** the signed-out Home card and the Results shortcut now use `arenaHref()` (class always added); the jest 'while empty' cases mock both addresses (17 / 17 either way).
+- NeetLive-only `lib/rapidFire.js`: the arena link gets `class` (11 / 12 / dropper, else 12); Android falls back to the browser arena while there is no Play link; never an App Store button. JeeLive unchanged.
+- Tests: rapidFire jest 16 / 16; a TEST-only build walk on the preview origin; weight guard, g5, e1 154, smoke 16 / 16, build OK. Owner order: app team publishes → arena URL + redeploy → Play Store later.
+
+## 2026-12-19 NeetLive Phase 111: launch switches On, no automatic AI (CLOSED, iteration_36 9 / 9)
+- `tejas/launch_switches.py` (flag `launch_switches`): a one-time apply at startup (marker `launch_switches_v1`, audited) and Super Admin home › Switches (`/api/admin/switches`).
+- **On:** Rank, Rapid Fire relay + one sign-in, Witcircle + Wit Card feeds, pings, Google + PYQ pages, One solution, App first, Student Choice.
+- **Stays Off:** live-day pauses, series hub, card AI for students, Yaad, Matched AI, auto re-read, Play Store, infra.
+- Student Choice small pool → "Sawaal jaldi aa rahe hain" (no empty test).
+- AI audit: 0 stand-in calls (incl. 30 minutes idle).
+- Tests: launch_switches_iso111 21 / 21; guards 84 green (one re-run); e1 149; smoke 16 / 16; build OK; OpenAPI 557.
+
 ## 2026-12-19 NeetLive Phase 109: the app team's answers applied (CLOSED)
 - **Closed after iteration_35 (9 / 9, 0 bugs, 0 action items).**
 - The App connection label now counts the open questions from the handover file (`open_questions`); app_files_iso109 20 / 20.

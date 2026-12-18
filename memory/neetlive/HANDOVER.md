@@ -65,6 +65,11 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 | Site flags, NeetLive LOCAL On | `attempt_in_hub`, `unique_pictures`, `split_pack`, `batch_save`, `regrade_progress`, `board_live`, `live_day`, `infra_card`, `read_wait`, `content_check`, `same_origin_writes`, `auth_soft_address`, `staff_login_audit`, `result_split`, `grade_sweep`, `result_calm`, `owner_sync`, `app_keys` | `backend/assets/exams/site.json`, `frontend/src/exam-site.json` |
 | Site flags, NeetLive LOCAL Off | `shifts` (NEET has no shifts), `auto_reread` | the same files |
 
+**Phase 111 (launch, 19 Dec):** the defaults above changed once, by `launch_switches_v1` at the next start. The full table and reasons are in LAUNCH_SWITCHES_P111.md and on Super Admin home › Switches.
+- **Turned On:** Rank, Rapid Fire relay, Rapid Fire one sign-in, Witcircle feed, Wit Card feed, Witcircle pings, Google + PYQ pages, One solution, App first, Student Choice (pick + random).
+- **Stay Off:** live-day pauses, NEET series hub, card AI for students, Yaad, Matched AI reading, auto re-read, Play Store badge, Redis / CDN / queue, TEST scope pages.
+- The apply runs once per database; after that the owner's own choice stands. AI runs only when the owner presses a button.
+
 ## 4. Every owner task (handbook)
 | # | Task | Handbook |
 |---|---|---|

@@ -1,5 +1,6 @@
 import hashlib, hmac, time, uuid, httpx, os
 from urllib.parse import urlencode
+from launch_state import launched, flag_on  # Phase 111
 B = "http://localhost:8001"
 FEEDS = ["catalogue","papers","series","score650","high-chance","chapter-wise","choice","misfire","keys","results","rank","matched","matched-cards","pictures"]
 def sig(path, params, key="tscheck-any-key"):
@@ -20,9 +21,9 @@ def test_every_door_off_signed_and_unsigned():
 def test_owner_card_off_no_key_and_switch_409(owner):
     r = owner.get("/api/admin/witcircle-feed"); assert r.status_code == 200, r.text
     t = r.text; d = r.json().get("data", r.json())
-    assert d.get("on") is False, t[:300]
+    assert d.get("on") is flag_on("witcircle_feed"), t[:300]
     r = owner.put("/api/admin/witcircle-feed", json={"on": True}); assert r.status_code == 409, r.text
-    assert owner.get("/api/admin/witcircle-feed").json().get("data", {}).get("on", False) is False
+    assert owner.get("/api/admin/witcircle-feed").json().get("data", {}).get("on", False) is flag_on("witcircle_feed")   # Phase 111: On, still refusing without its key
 def test_student_403(student):
     assert student.get("/api/admin/witcircle-feed").status_code == 403
 def test_student_paths_ok_while_feed_off(student):

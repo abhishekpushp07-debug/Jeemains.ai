@@ -18,6 +18,7 @@ import {NeetSeoPyq} from '../../../components/admin/NeetSeoPyq';
 import {HAS_SHIFTS} from '../../../lib/examProfile';
 import {SeoSearchStudents} from '../../../components/admin/SeoSearchStudents';
 import {NextSteps,OwnerSearch} from '../../../components/admin/OwnerDesk';
+import {SwitchesSummary} from '../../../components/admin/SwitchesSummary';
 import SITE_FLAGS from '../../../exam-site.json';
 
 export function AttentionLine(){
@@ -49,6 +50,7 @@ function OwnerHome(){
   <AttentionLine/>
   {SITE_FLAGS.content_check&&<OwnerSearch/>}
   {SITE_FLAGS.content_check&&<NextSteps/>}
+  <SwitchesSummary/>
   <StorageAlert/>
   <AppFirstSwitch/>
   <RapidFireSwitch/>

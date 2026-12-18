@@ -1,4 +1,5 @@
 import json, httpx, pytest
+from launch_state import launched, flag_on  # Phase 111
 
 API = "http://localhost:8001/api"
 PREVIEW = "https://neet-live-ai--0nm0jzod.preview.emergentagent.com"
@@ -46,4 +47,4 @@ def test_switch_defaults_api():
     r = httpx.get(f"{API}/feed/v1")
     assert r.status_code == 503 and r.json().get("off") is True
     d = httpx.get(f"{API}/witcircle/status").json()["data"]
-    assert d["rank"] is False and d["rapid_fire"] is False
+    assert (d["rank"] is False or bool(__import__("os").environ.get("WITCIRCLE_APP_API"))) and d["rapid_fire"] is flag_on("witcircle_rapid_fire")   # Phase 109 / 111: Rank may be On with the real Rank API

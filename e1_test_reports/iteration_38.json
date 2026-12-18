@@ -1,0 +1,9 @@
+{"phase":"112","passed":5,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[{"type":"note","detail":"Test builds rebuilt at /tmp/rfA (arena only) and /tmp/rfB (arena + Play tscheck.neet) from a /tmp copy; preview .env/build untouched. TEST G5 Done 9000054055 class_level set 11 then restored to null (PUT 200)."}],
+"checks":[
+{"criterion":"JRN-631 retest: signed-out landing card desktop 1440 + Android 390","name":"p112-signed-out-desktop-arena-class12","lane":"browser","status":"passed","evidence":"1440: landing-rapid-fire-card href=...arena?exam=neet&class=12, same tab, landed on 'NEET Rapid Fire'. 390 covered in p112-results-shortcut-class: landing390=...exam=neet&class=12."},
+{"criterion":"Results shortcut + no raw arena links + no JS errors","name":"p112-results-shortcut-class","lane":"browser","status":"passed","evidence":"/results/2e8e49fc (9000054055) at 390: class 11 -> results-rapid-fire ...&class=11; null -> &class=12; no arena link without class; apple=0; pageerrors=0; restored null 200."},
+{"criterion":"Android routing (rfA arena / rfB Play)","name":"p112-android-arena-or-play","lane":"browser","status":"passed","evidence":"rfA bottom tab ...exam=neet&class=12; rfB play.google.com tscheck.neet target=_blank; apple=0."},
+{"criterion":"JRN-630 preview hides Quiz everywhere","name":"rapid-fire-hidden-when-empty","lane":"browser","status":"passed","evidence":"desktop/iphone/android marks=0, no store links."},
+{"criterion":"JRN-634 rapidFire.test.js both env states","name":"frontend src/lib/rapidFire.test.js","lane":"backend","status":"passed","evidence":"env unset: 17 passed/17; env both set: 17 passed/17 (JeeLive profile test included)."}
+]}

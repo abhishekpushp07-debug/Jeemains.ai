@@ -23,6 +23,9 @@ DOWN = 'Rank abhi load nahi hua. Retry dabao.'
 TOOL_SOON = 'Jaldi aa raha hai.'
 _held: dict = {}
 log = logging.getLogger('tejas.rank_neet')
+if not log.handlers:   # one line per app-server call (method, path, X-WC-Type, status): no address, no key, no body
+    _h = logging.StreamHandler(); _h.setFormatter(logging.Formatter('%(levelname)s: %(name)s %(message)s'))
+    log.addHandler(_h); log.setLevel(logging.INFO); log.propagate = False
 _http = None
 
 
@@ -77,6 +80,7 @@ async def _call(method, path, kind, body=None):
             res = await asyncio.wait_for(client().request(method, f'{base()}/api/rank/{path}', content=body, headers=h), WAIT)
         except (httpx.HTTPError, asyncio.TimeoutError):
             res = None
+        log.info('call %s %s %s -> %s', method, path, kind, res.status_code if res is not None else 'no answer')
         if res is not None and res.status_code in (401, 403, 407):   # a key problem between the servers is never the student's sign-out
             log.warning('rank_neet: app server refused the relay (%s)', res.status_code)
             if path.startswith('x/neet/'):

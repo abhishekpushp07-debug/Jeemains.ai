@@ -1,0 +1,27 @@
+{
+  "phase": "112",
+  "passed": 5,
+  "failed": 1,
+  "retest_needed": true,
+  "bugs": [
+    {
+      "severity": "high",
+      "title": "Signed-out desktop Rapid Fire entry (landing card) opens arena WITHOUT class=12",
+      "criterion": "JRN-631 / REQ-748",
+      "evidence": "Test build /tmp/rfA (ARENA=https://jeelive-mobile.emergent.host/api/arena?exam=neet), signed-out desktop 1440 on '/': the only Rapid Fire entry is data-testid=landing-rapid-fire-card, href='https://jeelive-mobile.emergent.host/api/arena?exam=neet' (expected '...?exam=neet&class=12'); target=null (same tab is OK). Failed twice (not flaky). Root cause: frontend/src/components/home/RapidFireCard.js line 17 uses href={ARENA} instead of arenaHref(); same pattern in features/Results.js line 331 (results-rapid-fire href={ARENA}). Header/bottom-tab marks use rapidLink() and are correct. Signed-out desktop has no header nav (HeaderNav only for user||glimpse), so the card is the signed-out entry. Backend not involved (static link); /api/auth/phone 200 and /api/profile/class-level 200 healthy.",
+      "fix_hint": "Use arenaHref() for RapidFireCard and Results 'Revise in Rapid Fire' links."
+    }
+  ],
+  "action_items": [
+    {"type": "note", "detail": "With REACT_APP_RAPID_FIRE_ARENA_URL+PLAY_STORE_URL set in the jest env, 4 'while empty' tests in rapidFire.test.js fail (12/16) - they are written for the empty profile; the in-file JeeLive/NeetLive mocked profiles pass 16/16 with the preview env. Not counted as a bug."},
+    {"type": "note", "detail": "Test builds left at /tmp/rfA (arena only) and /tmp/rfB (arena + Play Store tscheck.neet). Preview .env/build untouched. TEST student 6000000933 class_level restored to original null (verified via /api/auth/me)."}
+  ],
+  "checks": [
+    {"criterion": "JRN-630 both addresses empty (preview)", "name": "rapid-fire-hidden-when-empty", "lane": "browser", "status": "passed", "evidence": "Signed-in /home: desktop 1440, iPhone 390, Android 390 -> rapid marks=0, no apps.apple.com/play links."},
+    {"criterion": "JRN-631 signed-out desktop with arena set", "name": "p112-signed-out-desktop-arena-class12", "lane": "browser", "status": "failed", "evidence": "landing-rapid-fire-card href=...arena?exam=neet (no class=12), target=null."},
+    {"criterion": "JRN-632 class from signed-in student", "name": "p112-signed-in-class-in-arena-link", "lane": "browser", "status": "passed", "evidence": "PUT /api/profile/class-level 200 each; header-rapid-fire href class=11, class=dropper, class=12; only exam+class params; restored null."},
+    {"criterion": "JRN-633 Android routing", "name": "p112-android-arena-or-play", "lane": "browser", "status": "passed", "evidence": "rfA: bottom-tab href arena?exam=neet&class=12 same tab; rfB: play.google.com ... target=_blank label 'NeetLive.ai app on Google Play'; apple=0 both."},
+    {"criterion": "JRN-634 JeeLive unchanged (unit tests)", "name": "frontend src/lib/rapidFire.test.js", "lane": "backend", "status": "passed", "evidence": "craco test: 16 passed / 16 incl. 'JeeLive is unchanged: no class added, Android without Play stays Off'."},
+    {"criterion": "Live NEET arena sanity", "name": "p112-live-neet-arena-sanity", "lane": "browser", "status": "passed", "evidence": "title 'NEET Rapid Fire'; 'Today's 45 PCB cards ... Physics · Chemistry · Biology'; no Mathematics. 2 page loads."}
+  ]
+}

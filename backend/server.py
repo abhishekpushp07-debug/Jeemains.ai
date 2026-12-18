@@ -122,6 +122,12 @@ async def lifespan(app):
     await shared_cache.start()   # optional Upstash Redis for public data; absent or failing -> MongoDB, never an error
     await auth.seed_owner()
     await structure.seed()
+    try:
+        from tejas.launch_switches import apply_once
+        await apply_once()   # Phase 111: NeetLive only; once per database (marker launch_switches_v1)
+    except Exception:  # noqa: BLE001  never stops the server from starting
+        import logging
+        logging.getLogger('tejas').warning('launch switches not applied this start', exc_info=True)
     import asyncio
     asyncio.create_task(library.run_cleanups())
     app.state.storage_watch = asyncio.create_task(storage_health.watch())
@@ -497,6 +503,8 @@ for module in [
 ]:
     app.include_router(module.router)
 app.include_router(app_keys.files_router)   # Phase 109 D: owner-only app-team downloads (NeetLive app_keys)
+from tejas import launch_switches   # Phase 111: one-time launch switches + Super Admin Switches summary (NeetLive flag launch_switches)
+app.include_router(launch_switches.router)
 
 from tejas.route_contracts import install_contracts
 install_contracts(app)

@@ -27,6 +27,12 @@
 4. Address hatao ya switch Off karo: Rank page pehle jaisa, app server ko 0 requests.
 5. App team ki files: Super Admin › **App connection** › "App team ke liye files". Wahan contract, handover (6 khule sawaal) aur dono chapter files hain, koi key nahi.
 
+## Quiz / Rapid Fire button (Phase 112): NEET arena
+1. **Pehle app team** apna NEET browser arena publish kare aur confirm kare. Aaj live link abhi JEE kholta hai, isliye usse pehle kuch mat badlo.
+2. Phir Secrets / deploy settings mein `REACT_APP_RAPID_FIRE_ARENA_URL=https://jeelive-mobile.emergent.host/api/arena?exam=neet` daalo aur **redeploy** karo. Website har student ki class khud jodti hai: `&class=11`, `12` ya `dropper` (na ho to 12). URL mein koi session nahi jaata.
+3. **`REACT_APP_PLAY_STORE_URL` baad mein**, jab Play Store listing NEET / Witcircle dikhaye (aaj "Jeelive.ai: JEE Mains & BITSAT"). Tab tak Android par bhi browser arena khulta hai.
+4. App Store button kabhi nahi dikhta.
+
 ## Rotation (key badalna)
 1. Nayi key banao (do keys ek saath chal sakti hain).
 2. App team se nayi key lagwao.

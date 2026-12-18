@@ -372,3 +372,42 @@ Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, 
 
 **Phase 109 CLOSED** after the independent check `/app/e1_test_reports/iteration_35.json` (9 / 9, 0 bugs, 0 action items).
 - After the 109 report, one label fix: the App connection label now counts the open questions from the handover file (`open_questions` in the list answer; 6 today). app_files_iso109 20 / 20.
+
+**Rank on the preview with the live host (19 Dec, verification pocket):**
+- `WITCIRCLE_APP_API` = the live host (one shared value). Rank switch On on the preview only.
+- 6 relayed calls: tables, meta, estimate ×2, class 11 tables (neet.11 seen in the new call log), one sample predict. All 200.
+- The live host now publishes the NEET college tools (meta 200, no longer 422), so students get the real tools rather than "jaldi aa raha hai".
+- Signed out and as TEST student 9000107001 at 390 / 1440: real tables, marks→AIR, college tools; 0 JS errors, 0 failed API answers, no raw text.
+- **Fixes:**
+  - the owner's Rank switch can be turned On with only the real Rank API address (it was 409 without the Phase 84 server + key);
+  - the page skips the Phase 84 `/witcircle/rank/meta` call while the real relay serves (no 503 noise, no old calm card);
+  - one log line per app-server call (method, path, X-WC-Type, status; no address, key or body).
+- **Tests:** iso83 42, iso84 31, iso99 19, iso105 21, rank_relay 30 all green; p84 preview 12 / 12; e1 149 passed after updating 3 preview tests for "Rank may be On" and reseeding the date-bound G6 preview and staging data.
+
+**Phase 111: launch switches On (production), no automatic AI. Ready for the independent check; not closed.**
+
+| Pocket | Result |
+|---|---|
+| A inventory | 18 switches + Guides, with what On does on an empty, keyless DB (LAUNCH_SWITCHES_P111.md) |
+| B AI audit | 3 entry points; every self-starting path behind a default-Off switch that stays Off; stand-in counter 0 calls (launch apply + upkeep + student journey + owner browse + 60 s, and a separate 1,800 s idle run) |
+| C one-time apply | 10 On, 9 stay Off; marker once; owner Off stands; JeeLive no-op; Student Choice empty → 422 + calm state, seeded 6 → a 3-question paper (launch_switches_iso111 21 / 21) |
+| D Switches summary | Super Admin home: 18 rows, 10 On, the AI line, links; 390 / 1440, 0 JS errors; student 403, signed-out 401 |
+| X regression | guards 84 suites (chapter_time_iso28 timed out waiting behind the 30-minute idle run, then 15 / 15 alone); e1 149; smoke104 16 / 16; build OK; site_flags_real covers `launch_switches` |
+| Y records | OpenAPI 556 → 557 (`/api/admin/switches`); HANDOVER §3; PENDING_OWNER 26; DECISIONS; CHANGELOG; PHASE111_RESUME |
+
+**Phase 112: Quiz button opens the app's NEET Rapid Fire. Ready for the independent check; not closed.**
+- `lib/rapidFire.test.js` 16 / 16, covering both profiles: class 11 / 12 / dropper / else 12, query kept, Android fallback, Play as before, no arena = hidden, JeeLive unchanged, no App Store link.
+- Walk on the preview origin with a TEST-only build pointing at the testing host's arena: class null / 11 / dropper → 12 / 11 / dropper; Android 390 opens the browser arena; 0 App Store links.
+- Also green: weight_guard 11 / 11, g5_accounts 119 / 119, e1 154 passed, smoke104 16 / 16, yarn build OK.
+- No .env edit. Owner order in PENDING_OWNER 24 and APP_GO_LIVE.
+
+**Phase 111 CLOSED** after the independent check `/app/e1_test_reports/iteration_36.json` (9 / 9).
+
+**Phase 112 fix after iteration_37** (1 high bug, JRN-631 / REQ-748):
+- The signed-out `landing-rapid-fire-card` (RapidFireCard.js) and `results-rapid-fire` (Results.js) used the raw arena link. Both now use `arenaHref()`, so the class (signed-in class, else 12) is always added. No raw arena href is left.
+- The PLAY_STORE uses that remain are App-first / Play badge install links, not Rapid Fire. They are inert while empty.
+- The 4 "while empty" jest cases now mock both addresses, so they pass whether or not the env sets them: 17 / 17 with the env empty and 17 / 17 with both set.
+- Walk with a TEST-only build pointing at the live NEET arena, signed out: desktop 1440 and Android 390 → `…/api/arena?exam=neet&class=12`; 0 links without a class; 0 App Store links; 0 JS errors.
+- e1 154 passed, smoke104 16 / 16, yarn build OK.
+
+**Phase 112 CLOSED** after the independent check `/app/e1_test_reports/iteration_38.json` (5 / 5, 0 bugs). The signed-in Results-page Rapid Fire link was checked in the browser.

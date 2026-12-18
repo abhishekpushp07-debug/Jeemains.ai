@@ -300,7 +300,10 @@ async def owner_view():
 @router.put('/admin/witcircle-relays')
 async def owner_relays(body: Relays, u=Depends(owner)):
     want = {k: v for k, v in (('rank', body.rank), ('rapid_fire', body.rapid_fire)) if v is not None}
-    if any(want.values()) and not (server() and FC.key()):
+    from .exam_site import SITE
+    from . import rank_neet
+    real_rank = bool(SITE.get('rank_neet') and rank_neet.base())   # Phase 109: the real Rank API needs only WITCIRCLE_APP_API (no key)
+    if any(v and not (server() and FC.key()) and not (k == 'rank' and real_rank) for k, v in want.items()):
         raise HTTPException(409, 'Pehle Witcircle ka server address (WITCIRCLE_SERVER_URL) aur shared key (WITCIRCLE_FEED_KEY) set karne hain.')
     for k, v in want.items():
         await FC.FLAGS.update_one({'_id': SWITCHES[k]}, {'$set': {'on': v, 'by': u['id'], 'at': time.time()}}, upsert=True)

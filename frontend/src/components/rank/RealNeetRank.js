@@ -61,10 +61,13 @@ function Colleges() {
   return <XPanel exams={['neet']} items={NEET} />;
 }
 
-export function RealNeetRank() {
-  const on = useWitcircle()?.rank;   // the owner's Rank switch: Off = no request at all
+export function RealNeetRank({ onServing }) {   // onServing(true | false): the page skips the Phase 84 relay while this one serves
+  const wc = useWitcircle(), on = wc?.rank;   // the owner's Rank switch: Off = no request at all
   const [tables, setTables] = useState(null);
-  useEffect(() => { if (on) api('/rank/neet').then((d) => setTables(d?.tables || [])).catch(() => setTables(false)); }, [on]);
+  useEffect(() => {
+    if (wc && !on) { onServing?.(false); return; }
+    if (on) api('/rank/neet').then((d) => { setTables(d?.tables || []); onServing?.(true); }).catch(() => { setTables(false); onServing?.(false); });
+  }, [wc, on, onServing]);
   if (!on || !tables) return null;   // unset, switched off or not answering: the page is exactly as before
   return <div className="wc-card wc-wide" data-testid="nr-card">
     <h2><Medal size={18} aria-hidden="true" /> Witcircle rank</h2>
