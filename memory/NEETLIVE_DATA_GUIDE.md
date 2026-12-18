@@ -17,7 +17,7 @@ colleges**. It gives no student data and no keys inside files.
 | `held_cards.json` | Cards held back (ids and reasons only). Never show them until a person checks them | Read it, don't show them |
 | `pictures.json` | Each card picture: id, size, credit, licence, and the path on the app server | With the cards |
 | `fetch_pictures.py` | Fetches the pictures once into `pictures/` from the app server | With the cards |
-| `sources.json` | Cards per source, and what each source allows | **Read before any public use** |
+| `sources.json` | Cards per source, each cleared for public use (17 Dec 2026) | Read once |
 | `manifest.json` | Counts, plus a SHA-256 for every file | Check it after unzipping |
 
 ## 2. The chapter list: the shared language (most important)
@@ -38,14 +38,13 @@ colleges**. It gives no student data and no keys inside files.
 - **Keep private:** answer keys and explanations never go into a public list or page source. Show the answer only after
   the student answers.
 - **Same id everywhere:** keep the card `id` as your own id, so a report on a card can be traced back.
-- **Sources and reuse (`sources.json`):**
-  - **Witcircle's own cards:** use them with the owner's yes. Subject-expert review is still pending on the pilot bank.
-  - **NTA past-paper questions (`neet-pyq-examside`):** NTA papers are public, but the text was read from questions.examside.com.
-    Check examside's terms before showing that text publicly, and keep the credit.
-  - **Wikimedia Commons pictures:** show the credit. The licence is in `pictures.json` (CC BY, CC BY-SA or public
-    domain). A changed CC BY-SA picture stays CC BY-SA.
-  - **NCERT exemplar questions and NCERT figures (© NCERT):** keep the credit. Public reuse of NCERT figures needs NCERT's
-    permission.
+- **Public use: all cleared (the owner, 17 Dec 2026).** Every card in `cards/` may be shown publicly on neetlive.ai:
+  - **Witcircle's own cards:** cleared.
+  - **NTA past-paper questions (`neet-pyq-examside`):** cleared, under the owner's agreement with examside.
+  - **NCERT exemplar questions and NCERT figures:** cleared, under the owner's agreement with NCERT.
+  - **Wikimedia Commons pictures:** cleared. A picture with `credit_needed: true` in `pictures.json` (its author's licence is
+    CC BY or CC BY-SA) shows its one-line credit in small text under the picture. Public-domain and CC0 pictures need none.
+    The author grants these licences, not Wikimedia, so the credit stays for those pictures.
 - **Pictures:** run `python fetch_pictures.py https://<app server address>` once. The owner gives you the address. Then serve the pictures
   from your own storage; never hot-link the app server from student pages.
 - **Biology diagrams** (heart, nephron, flower) are vector definitions inside the card (`diagram.kind` heart / nephron /

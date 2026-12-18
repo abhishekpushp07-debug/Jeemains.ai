@@ -36,15 +36,17 @@ GUIDE = APP / "memory" / "NEETLIVE_DATA_GUIDE.md"
 FETCH = NEETLIVE / "tools" / "fetch_pictures.py"
 KEEP = ("id", "subject", "chapter", "topic", "prompt", "options", "answer", "explain", "formula", "diagram", "reveal", "year",
         "source", "provenance", "review_status")
-# What each source allows (the guide, part 3): kept with every count so nobody reuses a card blind.
+# What each source allows (the guide, part 3), kept with every count. The owner cleared all four for public use on
+# neetlive.ai on 17 Dec 2026 (own cards: yes; examside and NCERT: agreements made). A CC BY / CC BY-SA picture's licence
+# is its author's, so it keeps its one-line credit; public-domain and CC0 pictures need none.
+CLEARED = "Cleared by the owner for public use on neetlive.ai (17 Dec 2026)"
 REUSE = {
-    "witcircle-original": "Witcircle's own curated cards (pilot bank, subject-expert review pending). Use with the owner's yes.",
-    "neet-pyq-examside": "NTA past-paper question (AIPMT/NEET); the text was read from questions.examside.com. NTA papers are public, "
-                         "but check examside's terms before showing this text publicly. Keep the credit.",
-    "wikimedia-commons": "The card's picture is from Wikimedia Commons under the licence in pictures.json (CC BY, CC BY-SA or public "
-                         "domain). Show the credit; a changed CC BY-SA picture keeps CC BY-SA.",
-    "ncert-exemplar": "NCERT Exemplar question (© NCERT). Keep the credit; check NCERT's reuse terms before public use.",
-    "ncert-figure": "NCERT textbook figure (© NCERT), lettered by Witcircle. Public reuse needs NCERT's permission.",
+    "witcircle-original": f"Witcircle's own cards. {CLEARED}.",
+    "neet-pyq-examside": f"NTA past-paper question (AIPMT/NEET), text from questions.examside.com. {CLEARED}: agreement with examside.",
+    "wikimedia-commons": f"Picture from Wikimedia Commons. {CLEARED}. Each picture's licence is its author's (pictures.json): "
+                         "CC BY and CC BY-SA pictures show their one-line credit (credit_needed: true); public domain and CC0 need none.",
+    "ncert-exemplar": f"NCERT Exemplar question. {CLEARED}: agreement with NCERT.",
+    "ncert-figure": f"NCERT textbook figure, lettered by Witcircle. {CLEARED}: agreement with NCERT.",
 }
 
 
@@ -107,8 +109,9 @@ async def main():
         pid, credit = p["_id"], p.get("credit") or ""
         fig = await db.wc_factory_figures.find_one({"_id": pid}, {"licence": 1, "page": 1}) \
             or await db.wc_factory_figures_pc.find_one({"_id": pid}, {"licence": 1, "page": 1}) or {}
+        lic = fig.get("licence") or licence_from(credit, pid)
         pictures.append({"id": pid, "sha": p.get("sha"), "w": p.get("w"), "h": p.get("h"), "type": p.get("type") or "image/webp",
-                         "title": p.get("title"), "credit": credit, "licence": fig.get("licence") or licence_from(credit, pid),
+                         "title": p.get("title"), "credit": credit, "licence": lic, "credit_needed": lic.upper().startswith("CC BY"),
                          "page": fig.get("page"), "path": f"/api/rf/pictures/{pid}?v={p.get('sha')}"})
 
     src, parts = collections.Counter(), collections.Counter()
@@ -135,7 +138,7 @@ async def main():
     files = sorted(p for p in OUT.rglob("*") if p.is_file() and p.name != "manifest.json")
     write(OUT / "manifest.json", {
         "product": "NEETLIVE.AI data handover from the Witcircle app", "generated_at": datetime.now(timezone.utc).isoformat(),
-        "exam": "NEET UG", "includes_student_data": False, "includes_keys": False,
+        "exam": "NEET UG", "includes_student_data": False, "includes_keys": False, "public_use": CLEARED,
         "counts": {"cards": total, "chapters": len(chapters), "open_chapters": sum(c["open"] for c in chapters),
                    "held_cards": len(held_rows), "cards_in_closed_chapters": closed, "pictures": len(pictures)},
         "cards_by_part": dict(parts.most_common()), "cards_by_source": dict(src.most_common()),
