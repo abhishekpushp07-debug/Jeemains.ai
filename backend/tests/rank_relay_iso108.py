@@ -19,7 +19,7 @@ TABLE = {'exam': 'NEET UG', 'year': 2026, 'rows': [{'marks': 650, 'air': {'low':
 def stand_in(req: httpx.Request):
     path = req.url.path
     SEEN.append({'method': req.method, 'path': path, 'build': req.headers.get('x-wc-build'), 'type': req.headers.get('x-wc-type'),
-                 'relay_ok': req.headers.get('x-jl-relay') == KEY, 'cookie': 'cookie' in req.headers})
+                 'relay_ok': req.headers.get('x-jl-relay') == KEY, 'relay': None if req.headers.get('x-jl-relay') is None else 'set', 'cookie': 'cookie' in req.headers})
     if path in MODE['fail_once']:
         MODE['fail_once'].discard(path); return httpx.Response(502, json={'error': 'down'})
     if path in MODE['soon']:
@@ -56,8 +56,10 @@ async def main():
     pr = await stu.put('/api/profile/class-level', json={'class_level': 11})
     me = _oj(await stu.get('/api/auth/me'))
     check('class_level 11 reads back in /auth/me (Phase 107 write-path fix)', (me.get('data') or me).get('class_level') == 11, str(me)[:160])
+    n = len(SEEN); await stu.get('/api/rank/neet')
+    check('a class 11 student sends X-WC-Type neet.11 and does not get the class 12 table held in memory', len(SEEN) == n + 1 and SEEN[-1]['type'] == 'neet.11', SEEN[-1])
     R._held.clear(); await stu.get('/api/rank/x/neet/meta')
-    check('a class 11 student sends X-WC-Type neet.11', SEEN[-1]['type'] == 'neet.11', SEEN[-1])
+    check('a class 11 student sends X-WC-Type neet.11 (college tools)', SEEN[-1]['type'] == 'neet.11', SEEN[-1])
     body = {'marks': 612, 'category': 'GEN', 'state': 'Delhi'}
     for path in ('neet/estimate', 'x/neet/predict', 'x/neet/estimate', 'x/neet/college', 'x/neet/branch', 'x/neet/compare'):
         r = await anon.post(f'/api/rank/{path}', json=body)
@@ -65,7 +67,11 @@ async def main():
               and _oj(r)['state_rank'] == 'Delhi: 120–180' and _oj(r)['ut_rank'] is None, r.text[:160])
     MODE['soon'].add('/api/rank/x/neet/predict')
     r = await anon.post('/api/rank/x/neet/predict', json=body)
-    check('423 SOON from the app server reaches the page as served (status 423, its words, Retry-After)', r.status_code == 423 and 'SOON' in r.text and r.headers.get('retry-after') == '1800', r.status_code)
+    check('Phase 109: a college tool\'s 423 → our own 423 "Jaldi aa raha hai." (no app-server text), Retry-After', r.status_code == 423 and 'Jaldi aa raha hai' in r.text and 'SOON' not in r.text and r.headers.get('retry-after'), (r.status_code, r.text[:100]))
+    MODE['soon'].discard('/api/rank/x/neet/predict'); MODE['soon'].add('/api/rank/neet'); R._held.clear()
+    r = await anon.get('/api/rank/neet')
+    check('the tables\' own 423 SOON still reaches the page as served (status 423, its words, Retry-After)', r.status_code == 423 and 'SOON' in r.text and r.headers.get('retry-after') == '1800', r.status_code)
+    MODE['soon'].discard('/api/rank/neet')
     MODE['fail_once'].add('/api/rank/x/neet/estimate'); n = len(SEEN)
     r = await anon.post('/api/rank/x/neet/estimate', json=body)
     check('one 5xx → exactly one retry, then the answer', r.status_code == 200 and len(SEEN) == n + 2, (r.status_code, len(SEEN) - n))
@@ -78,7 +84,32 @@ async def main():
           and (_oj(s).get('data') or {}).get('user'), (r.status_code, r.text[:80]))
     R._http = httpx.AsyncClient(transport=httpx.MockTransport(lambda q: httpx.Response(401, json={'error': 'bad key'})))
     n0 = len(SEEN); r = await stu.post('/api/rank/x/neet/branch', json=body); s = await stu.get('/api/auth/session')
-    check('app server says 401 (key problem) → the page gets calm 503, never 401; the student stays signed in', r.status_code == 503 and (_oj(s).get('data') or {}).get('user'), r.status_code)
+    check('app server says 401 on a college tool → 423 "Jaldi aa raha hai.", never 401; the student stays signed in', r.status_code == 423 and 'bad key' not in r.text and (_oj(s).get('data') or {}).get('user'), r.status_code)
+    R._held.clear(); r = await stu.get('/api/rank/neet'); s = await stu.get('/api/auth/session')
+    check('app server says 401 on the tables → calm 503, never 401; still signed in', r.status_code == 503 and (_oj(s).get('data') or {}).get('user'), r.status_code)
+    # Phase 109 JRN-607: the live host today: college tools 422 / 404, tables + marks→AIR 200
+    def live_today(q):
+        if q.url.path == '/api/rank/x/neet/meta':
+            return httpx.Response(422, json={'detail': [{'msg': "Input should be 'adv' or 'wb'"}]})
+        if q.url.path.startswith('/api/rank/x/neet/'):
+            return httpx.Response(404, json={'detail': 'Not Found'})
+        return stand_in(q)
+    R._http = httpx.AsyncClient(transport=httpx.MockTransport(live_today)); R._held.clear()
+    m = await anon.get('/api/rank/x/neet/meta')
+    check('JRN-607: meta 422 → 423 "Jaldi aa raha hai." with no raw text (no \'adv\', no \'Input should\')', m.status_code == 423 and 'Jaldi aa raha hai' in m.text and 'adv' not in m.text and 'Input' not in m.text, m.text[:120])
+    bad = []
+    for t in ('predict', 'estimate', 'college', 'branch', 'compare'):
+        r = await anon.post(f'/api/rank/x/neet/{t}', json=body)
+        if r.status_code != 423 or 'Not Found' in r.text:
+            bad.append((t, r.status_code))
+    check('JRN-607: every college tool 404 → 423 "Jaldi aa raha hai."', not bad, bad)
+    tb, es = await anon.get('/api/rank/neet'), await anon.post('/api/rank/neet/estimate', json={'mode': 'marks', 'value': 600})
+    check('JRN-607: meanwhile the NTA tables and marks→AIR still answer 200 as served', tb.status_code == 200 and es.status_code == 200 and _oj(tb) == TABLE, (tb.status_code, es.status_code))
+    R._http = httpx.AsyncClient(transport=httpx.MockTransport(stand_in))
+    os.environ.pop('APP_SERVER_KEY', None); R._held.clear(); n = len(SEEN)
+    r = await anon.get('/api/rank/neet')
+    check('REQ-709: no APP_SERVER_KEY → still works, and no X-JL-Relay header is sent', r.status_code == 200 and len(SEEN) == n + 1 and SEEN[-1]['relay'] is None, SEEN[-1])
+    os.environ['APP_SERVER_KEY'] = KEY
     R._http = httpx.AsyncClient(transport=httpx.MockTransport(stand_in))
     r = await anon.post('/api/rank/x/neet/unknown', json=body)
     check('a path outside the list is 404 (only the real paths are forwarded)', r.status_code == 404)

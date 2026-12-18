@@ -1,0 +1,410 @@
+{
+ "note": "real testing server + live host, measured 18–19 Dec 2026, through NeetLive's relay in an isolated test process (no key, no .env change)",
+ "at": "2026-12-18 14:59:01 +0000",
+ "calls": [
+  {
+   "server": "testing",
+   "method": "GET",
+   "path": "/api/rank/neet",
+   "status": 200,
+   "bytes": 6800,
+   "shape": {
+    "tables": [
+     "10 items",
+     {
+      "id": "str",
+      "year": "NoneType",
+      "title": "str",
+      "rows": "list",
+      "source": "dict",
+      "row_pages": "list"
+     }
+    ]
+   },
+   "words": null
+  },
+  {
+   "server": "testing",
+   "method": "GET",
+   "path": "/api/rank/x/neet/meta",
+   "status": 200,
+   "bytes": 254628,
+   "shape": {
+    "exam": "str",
+    "name": "str",
+    "year": "int",
+    "max_marks": "int",
+    "rounds": [
+     "4 items",
+     "str"
+    ],
+    "trend_label": "str",
+    "groups": [
+     "2 items",
+     "str"
+    ],
+    "kinds": [
+     "6 items",
+     "str"
+    ],
+    "categories": [
+     "5 items",
+     {
+      "key": "str",
+      "label": "str"
+     }
+    ],
+    "fields": {
+     "female": "bool",
+     "home": "bool",
+     "tfw": "bool",
+     "jee_rank": "bool",
+     "cat_rank": "bool",
+     "pwd_rank": "bool",
+     "state": "bool"
+    },
+    "colleges": [
+     "1288 items",
+     {
+      "id": "int",
+      "short": "str",
+      "name": "str",
+      "city": "str",
+      "state": "str",
+      "kind": "str",
+      "programs": "int"
+     }
+    ],
+    "notes": [
+     "4 items",
+     "str"
+    ],
+    "sources": [
+     "29 items",
+     {
+      "label": "str",
+      "url": "str"
+     }
+    ],
+    "official": "str"
+   },
+   "words": null
+  },
+  {
+   "server": "testing",
+   "method": "POST",
+   "path": "/api/rank/neet/estimate",
+   "status": 200,
+   "bytes": 1923,
+   "shape": {
+    "mode": "str",
+    "value": "float",
+    "category": "str",
+    "pwbd": "bool",
+    "estimate": "bool",
+    "years": [
+     "3 items",
+     {
+      "year": "int",
+      "qualifies": "dict",
+      "top": "int",
+      "candidates": "int",
+      "ok": "bool",
+      "rank": "dict",
+      "percentile": "float",
+      "between": "list"
+     }
+    ],
+    "sources": [
+     "5 items",
+     {
+      "name": "str",
+      "url": "str"
+     }
+    ],
+    "note": "str"
+   },
+   "words": null
+  },
+  {
+   "server": "testing",
+   "method": "POST",
+   "path": "/api/rank/x/neet/predict",
+   "status": 200,
+   "bytes": 8945,
+   "shape": {
+    "result": {
+     "summary": "str",
+     "main": {
+      "label": "str",
+      "range": "list"
+     },
+     "lines": [
+      "1 items",
+      "dict"
+     ],
+     "from_marks": "bool",
+     "in_reach": "int",
+     "total": "int",
+     "spread": "str",
+     "check": "str"
+    },
+    "page": "int",
+    "pages": "int",
+    "total": "int",
+    "items": [
+     "25 items",
+     {
+      "id": "int",
+      "inst": "int",
+      "college": "str",
+      "place": "str",
+      "kind": "str",
+      "branch": "str",
+      "degree": "str",
+      "group": "str",
+      "close": "int",
+      "round": "str",
+      "path": "str",
+      "rank_type": "str",
+      "y25": "int",
+      "tag": "str"
+     }
+    ],
+    "near": [
+     "5 items",
+     {
+      "id": "int",
+      "inst": "int",
+      "college": "str",
+      "place": "str",
+      "kind": "str",
+      "branch": "str",
+      "degree": "str",
+      "group": "str",
+      "close": "int",
+      "round": "str",
+      "path": "str",
+      "rank_type": "str",
+      "y25": "int",
+      "gap": "str"
+     }
+    ],
+    "rounds": [
+     "4 items",
+     "str"
+    ],
+    "trend_label": "str",
+    "notes": [
+     "4 items",
+     "str"
+    ]
+   },
+   "words": null
+  },
+  {
+   "server": "testing",
+   "method": "POST",
+   "path": "/api/rank/x/neet/college",
+   "status": 200,
+   "bytes": 1429,
+   "shape": {
+    "college": {
+     "id": "int",
+     "short": "str",
+     "name": "str",
+     "city": "str",
+     "state": "str",
+     "kind": "str"
+    },
+    "rounds": [
+     "4 items",
+     "str"
+    ],
+    "rows": [
+     "1 items",
+     {
+      "prog": "int",
+      "branch": "str",
+      "degree": "str",
+      "group": "str",
+      "path": "str",
+      "rank_type": "str",
+      "cells": "list",
+      "final": "dict",
+      "y25": "int",
+      "need": "int",
+      "tag": "NoneType",
+      "first_in": "NoneType"
+     }
+    ],
+    "total": "int",
+    "trend_label": "str",
+    "you": "NoneType",
+    "notes": [
+     "4 items",
+     "str"
+    ],
+    "official": "str"
+   },
+   "words": null
+  },
+  {
+   "server": "testing",
+   "method": "POST",
+   "path": "/api/rank/x/neet/branch",
+   "status": 200,
+   "bytes": 59446,
+   "shape": {
+    "group": "str",
+    "rounds": [
+     "4 items",
+     "str"
+    ],
+    "rows": [
+     "100 items",
+     {
+      "prog": "int",
+      "branch": "str",
+      "degree": "str",
+      "group": "str",
+      "path": "str",
+      "rank_type": "str",
+      "cells": "list",
+      "final": "dict",
+      "y25": "int",
+      "need": "int",
+      "tag": "NoneType",
+      "first_in": "NoneType",
+      "inst": "int",
+      "college": "str"
+     }
+    ],
+    "trend_label": "str",
+    "you": "NoneType",
+    "notes": [
+     "4 items",
+     "str"
+    ],
+    "official": "str"
+   },
+   "words": null
+  },
+  {
+   "server": "testing",
+   "method": "POST",
+   "path": "/api/rank/x/neet/compare",
+   "status": 200,
+   "bytes": 1052,
+   "shape": {
+    "items": [
+     "2 items",
+     {
+      "id": "int",
+      "short": "str",
+      "name": "str",
+      "city": "str",
+      "state": "str",
+      "kind": "str",
+      "branches": "int",
+      "path": "str",
+      "first": "dict",
+      "final": "dict",
+      "y25": "int"
+     }
+    ],
+    "notes": [
+     "2 items",
+     "str"
+    ]
+   },
+   "words": null
+  },
+  {
+   "server": "live",
+   "method": "GET",
+   "path": "/api/rank/neet",
+   "status": 200,
+   "bytes": 6800,
+   "shape": {
+    "tables": [
+     "10 items",
+     {
+      "id": "str",
+      "year": "NoneType",
+      "title": "str",
+      "rows": "list",
+      "source": "dict",
+      "row_pages": "list"
+     }
+    ]
+   },
+   "words": null
+  },
+  {
+   "server": "live",
+   "method": "GET",
+   "path": "/api/rank/x/neet/meta",
+   "status": 423,
+   "bytes": 151,
+   "shape": null,
+   "words": "{\"data\":null,\"error\":{\"code\":\"http_423\",\"message\":\"Jaldi aa raha hai.\"},\"meta\":{\"api_version\":\"1\",\"request_id\":\"4140606a"
+  }
+ ],
+ "headers_sent": [
+  {
+   "url": "rank/neet",
+   "relay": false,
+   "build": "1",
+   "type": "neet.12"
+  },
+  {
+   "url": "rank/x/neet/meta",
+   "relay": false,
+   "build": "1",
+   "type": "neet.12"
+  },
+  {
+   "url": "rank/neet/estimate",
+   "relay": false,
+   "build": "1",
+   "type": "neet.12"
+  },
+  {
+   "url": "rank/x/neet/predict",
+   "relay": false,
+   "build": "1",
+   "type": "neet.12"
+  },
+  {
+   "url": "rank/x/neet/college",
+   "relay": false,
+   "build": "1",
+   "type": "neet.12"
+  },
+  {
+   "url": "rank/x/neet/branch",
+   "relay": false,
+   "build": "1",
+   "type": "neet.12"
+  },
+  {
+   "url": "rank/x/neet/compare",
+   "relay": false,
+   "build": "1",
+   "type": "neet.12"
+  },
+  {
+   "url": "rank/neet",
+   "relay": false,
+   "build": "1",
+   "type": "neet.12"
+  },
+  {
+   "url": "rank/x/neet/meta",
+   "relay": false,
+   "build": "1",
+   "type": "neet.12"
+  }
+ ]
+}

@@ -622,3 +622,30 @@ Production (https://neetlive.ai, Phase 103e code = commit 21a668f) is the baseli
   - They were left as they are (REQ-702 is about the new requests only).
 - **Z2:** "Experimental Skills" carries an explicit `reason` in `chapter_crosswalk_v1.json` ("No app chapter; question for the app team (APP_TEAM_HANDOVER_P108 Q2)").
 - **Package kept out of git (PENDING_OWNER 23, root decision):** `.gitignore` now has `memory/neetlive/incoming/`. The package has answer keys. The files stay on disk (92 files incl. the ZIP); none were ever tracked.
+
+## Phase 109: the app team's answers applied
+- **Rank needs no key (REQ-709):** `rank_neet` already sent `X-JL-Relay` only when `APP_SERVER_KEY` is set. Now proven: a stand-in sees no header, and the real testing server answers 7 / 7 with no key.
+- **College tools (REQ-710):** any 4xx from the app server on `/api/rank/x/neet/*` (incl. 401 / 403) becomes our own 423 "Jaldi aa raha hai.", so the app server's text never reaches students.
+  - The tables keep their Phase 108 rules: a 423 is passed through as served; a 401 / 403 → calm 503.
+  - Proven on real bytes: the live host's meta 422 → 423 (RANK_REAL_P109.json).
+- **Memory cache key = (address, path, X-WC-Type):** a class 11 table is never served to class 12, and changing the address never serves the old host's table. (Phase 108 keyed by path only.)
+- **The Rank UI follows the real shapes:**
+  - NTA tables (`/api/rank/neet`, collapsible, with sources);
+  - marks→AIR (`/api/rank/neet/estimate` `{mode: 'marks', value}`, per year: AIR range, percentile, qualify cut off, or the app's own "why");
+  - colleges through JeeLive's own X tools for exam `neet`. `XPanel` gained an optional `items` prop; JeeLive passes none, so it is unchanged.
+  - The meta answer is about 250 KB and is held ≤ 5 min in our memory (the cache question stays open with the app team).
+- **Experimental Skills (REQ-711, app team table, pkg_v2 APP_TEAM_REPLY_P108.md §3):** 11 rules in the crosswalk (version 1.1).
+  - First match wins: the experiment is checked before the instrument it uses (a Young's modulus question that mentions a screw gauge is Elasticity). Measuring instruments comes last and also matches by its topic alone. A Chemistry question tagged Experimental Skills → Practical Chemistry.
+  - Unmatched → `app_chapter: null`, `app_chapters: []`. These are now explicit fields, where Phase 108 left none.
+  - The keys were re-checked against v2 `chapters.json`: the same 84.
+- **Owner downloads (REQ-712):** `GET /api/admin/app-files` and `/api/admin/app-files/{name}`. They are owner-only (gated by `app_keys`, so JeeLive gets 404) and allow-listed to 4 names.
+  - Files: `backend/assets/app_team/` (contract + merged handover, written by `app_contract107.py`) and `backend/assets/exams/` (the 2 JSONs).
+  - No new site flag.
+- **Merged handover:** `memory/neetlive/APP_TEAM_HANDOVER.md` replaces the P107 and P108 messages.
+  - 5 answered ✓, 6 open questions. The 6th is the NEET Rapid Fire arena URL, the Play Store link and whether the one sign-in works the same.
+  - **Owner: "Quiz hi Rapid Fire hai."** No on-site Quiz (Phase 110 parked). The existing Quiz / Rapid Fire button opens the app's NEET Rapid Fire through `REACT_APP_RAPID_FIRE_ARENA_URL` / `REACT_APP_PLAY_STORE_URL`, exactly as on JeeLive. Both are empty today, so the button stays hidden. No code changed for this.
+  - The v2 card package is received and kept private; the website doesn't show the cards. The word "Witcards" is not used.
+- **Real-server proof without touching .env:** `tests/rank_real_iso109.py` sets `WITCIRCLE_APP_API` inside its own process only.
+  - 9 app-server calls, paced ≥ 1.1 s apart.
+  - It is not in REGRESSION_SET because it calls outside servers. Re-run it by hand when needed.
+- **The package v2 replaces v1** (PACKAGE_20261218.md). No card or quiz feature in Phase 109.

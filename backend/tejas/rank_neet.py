@@ -1,7 +1,8 @@
 """Phase 108 E (NeetLive `rank_neet`): the REAL Witcircle app-server Rank API, passed through as served.
 GET /api/rank/neet, GET /api/rank/x/neet/meta (held in memory ≤ 5 min); POST /api/rank/neet/estimate and /api/rank/x/neet/{predict,
 estimate, college, branch, compare} (no-store). Headers to the app server: X-WC-Build: 1, X-WC-Type: neet.12 | neet.11 (from the student's
-class_level; default neet.12) and X-JL-Relay = APP_SERVER_KEY. Address: env WITCIRCLE_APP_API. Calm states: unset / the owner's Rank switch
+class_level; default neet.12); X-JL-Relay = APP_SERVER_KEY only when a key is set (Phase 109: Rank needs no key). Address: env WITCIRCLE_APP_API.
+Phase 109 (REQ-710): a college tool (x/neet/*) answered with any 4xx → our own 423 "Jaldi aa raha hai." (never the app server's text). Calm states: unset / the owner's Rank switch
 Off → 503 "jaldi"; 423 from the app server → 423 SOON as served; down → 503 try again. At most 1 retry; never signs anybody out.
 JeeLive: app_connect keeps its own /api/rank/* exactly as before (this module is never reached)."""
 import asyncio, os, time
@@ -19,6 +20,7 @@ TTL, MAX_BODY, WAIT = 300, 16 * 1024, 4.0
 NO_STORE = {'Cache-Control': 'no-store'}
 SOON = 'Rank abhi tayyar nahi hai. Thodi der mein dobara dekho.'
 DOWN = 'Rank abhi load nahi hua. Retry dabao.'
+TOOL_SOON = 'Jaldi aa raha hai.'
 _held: dict = {}
 log = logging.getLogger('tejas.rank_neet')
 _http = None
@@ -57,10 +59,14 @@ async def _switch_on():
     return await switch('rank')
 
 
-async def _call(method, path, request, body=None):
+def _tool_soon():
+    return HTTPException(423, TOOL_SOON, headers={'Retry-After': '1800', **NO_STORE})
+
+
+async def _call(method, path, kind, body=None):
     if not base() or not await _switch_on():
         raise HTTPException(503, SOON, headers={'Retry-After': '30', **NO_STORE})
-    h = {'X-WC-Build': '1', 'X-WC-Type': await _kind(request)}
+    h = {'X-WC-Build': '1', 'X-WC-Type': kind}
     key = os.environ.get('APP_SERVER_KEY') or ''
     if key:
         h['X-JL-Relay'] = key
@@ -73,8 +79,12 @@ async def _call(method, path, request, body=None):
             res = None
         if res is not None and res.status_code in (401, 403, 407):   # a key problem between the servers is never the student's sign-out
             log.warning('rank_neet: app server refused the relay (%s)', res.status_code)
+            if path.startswith('x/neet/'):
+                raise _tool_soon()
             break
         if res is not None and res.status_code < 500:
+            if path.startswith('x/neet/') and res.status_code >= 400:   # e.g. live host today: meta 422 "Input should be 'adv' or 'wb'"
+                raise _tool_soon()
             return res
     raise HTTPException(503, DOWN, headers={'Retry-After': '5', **NO_STORE})
 
@@ -87,12 +97,14 @@ def _out(res, cache=False):
 
 
 async def get(path, request: Request):
-    hit = _held.get(path)
+    kind = await _kind(request)
+    key = (base(), path, kind)   # per address and X-WC-Type: a class 11 table is never served to class 12
+    hit = _held.get(key)
     if hit and hit[0] > time.monotonic():
         return Response(hit[1], media_type='application/json', headers={'Cache-Control': 'public, max-age=300'})
-    res = await _call('GET', path, request)
+    res = await _call('GET', path, kind)
     if res.status_code == 200:
-        _held[path] = (time.monotonic() + TTL, res.content)
+        _held[key] = (time.monotonic() + TTL, res.content)
         return _out(res, cache=True)
     return _out(res)
 
@@ -101,4 +113,4 @@ async def post(path, request: Request):
     body = await request.body()
     if len(body) > MAX_BODY:
         raise HTTPException(413, 'Request too large')
-    return _out(await _call('POST', path, request, body))
+    return _out(await _call('POST', path, await _kind(request), body))

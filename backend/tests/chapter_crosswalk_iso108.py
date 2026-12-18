@@ -47,7 +47,14 @@ def files():
     check('every app chapter is reached by at least one official chapter', keys == {k for r in cw for k in r['app_chapters']})
     check('every alias is a real app chapter; app_chapter is the first of app_chapters', all(set(r['app_chapters']) <= keys and (r['app_chapter'] is None or r['app_chapter'] == r['app_chapters'][0]) for r in cw))
     ex = [r for r in cw if r['chapter'] == 'Experimental Skills']
-    check('Experimental Skills: no app chapter yet (null), with its reason text (an open app-team question)', len(ex) == 1 and ex[0]['app_chapter'] is None and ex[0]['app_chapters'] == [] and 'APP_TEAM_HANDOVER_P108 Q2' in ex[0].get('reason', ''))
+    keys_ok = ex and all(r['app_chapter'] in keys for r in ex[0].get('rules', []))
+    check('Phase 109: version 1.1; Experimental Skills per question: base null / [], the app team\'s 11 rules with exact app keys, a reason', json.loads((A / 'chapter_crosswalk_v1.json').read_text())['version'] == '1.1'
+          and len(ex) == 1 and ex[0]['app_chapter'] is None and ex[0]['app_chapters'] == [] and len(ex[0].get('rules', [])) == 11 and keys_ok and ex[0].get('reason'))
+    v2 = Path('/app/memory/neetlive/incoming/pkg_v2/NEETLIVE_Data_Handover/chapters.json')
+    if v2.exists():
+        d = json.loads(v2.read_text()); d = d if isinstance(d, list) else d.get('chapters', d)
+        k2 = {c.get('key') or f"{c['subject']}|{c.get('chapter') or c['name']}" for c in d}
+        check('the 84 app keys equal the v2 package chapters.json (same 84)', k2 == keys, sorted(k2 ^ keys)[:4])
     splits = [r for r in cw if len(r['app_chapters']) > 1]
     check('every split chapter maps each topic to one of its own app chapters', splits and all(r['topics'] and set(r['topics'].values()) <= set(r['app_chapters']) for r in splits), len(splits))
     check('Botany / Zoology names match the app exactly (Biology|<same name>)', all(r['app_chapter'] == 'Biology|' + r['chapter'] for r in cw if r['subject'] in ('Botany', 'Zoology')))
@@ -87,7 +94,7 @@ async def main():
     got = {x.get('topic'): (x.get('app_chapter'), x.get('app_chapters')) for x in qq}
     check('questions (start): official chapter kept, app_chapter beside it',
           got.get('Motion in a Plane') == ('Physics|Kinematics', ['Physics|Kinematics', 'Physics|Circular Motion']) and got.get('Biomolecules', (0,))[0] == 'Biology|Biomolecules', got)
-    check('Experimental Skills question: no app fields (nothing invented)', 'Experimental Skills' in got and got['Experimental Skills'] == (None, None), got.get('Experimental Skills'))
+    check('Experimental Skills question with no rule word: app_chapter null, app_chapters [] (nothing invented)', 'Experimental Skills' in got and got['Experimental Skills'] == (None, []), got.get('Experimental Skills'))
     aid = att['id']
     for i, x in enumerate(qq):
         await stu.put(f'/api/attempts/{aid}/answers/{x["id"]}', json={'answer': 'A'})
@@ -113,8 +120,37 @@ async def main():
         check('score identical with the flag On and Off', so.get('score') == sf.get('score') and so.get('total') == sf.get('total'))
     rec = [{'id': 'c1', 'subject': 'Chemistry', 'chapter': 'Equilibrium', 'topic': 'Ionic equilibrium'}, {'id': 'c2', 'subject': 'Physics', 'chapter': 'Experimental Skills'}]
     AC.add(rec)
-    check('feed v1 record shape: split chapter uses its topic for app_chapter (Ionic Equilibrium), list kept; Experimental Skills untouched',
-          rec[0].get('app_chapter') == 'Chemistry|Ionic Equilibrium' and len(rec[0]['app_chapters']) == 2 and 'app_chapter' not in rec[1], rec)
+    check('feed v1 record shape: split chapter uses its topic for app_chapter (Ionic Equilibrium), list kept; Experimental Skills (no question words) null / []',
+          rec[0].get('app_chapter') == 'Chemistry|Ionic Equilibrium' and len(rec[0]['app_chapters']) == 2 and rec[1].get('app_chapter', 0) is None and rec[1]['app_chapters'] == [], rec)
+    # Phase 109 JRN-608: TEST Experimental Skills questions through a real start
+    cases = [('A vernier callipers has 10 divisions on its vernier scale. Find its least count.', 'Physics|Units & Measurements'),
+             ('The pitch of a screw gauge is 0.5 mm with 50 circular divisions. Find the reading.', 'Physics|Units & Measurements'),
+             ('In the simple pendulum experiment the length is doubled. The time period becomes', 'Physics|Oscillations'),
+             ('In a metre bridge experiment the null point is at 40 cm. Find the unknown resistance.', 'Physics|Current Electricity'),
+             ('The focal length of a convex lens is found by the u-v method. Which graph is used?', 'Physics|Ray Optics'),
+             ("In the Young's modulus experiment the wire's diameter is read with a screw gauge. The error is", 'Physics|Elasticity'),
+             ('A potentiometer wire of 10 m balances a cell at 6 m. Find the emf ratio.', 'Physics|Current Electricity'),
+             ('The angle of minimum deviation of a prism is 30 degrees. Find the refractive index.', 'Physics|Ray Optics'),
+             ('The Zener diode in the regulator circuit breaks down at 5 V. Find the current.', 'Physics|Semiconductors'),
+             ('Water rises in a capillary tube of radius r: the surface tension is', 'Physics|Fluid Mechanics'),
+             ('In the resonance tube experiment the first resonance is at 16 cm. Find the speed of sound.', 'Physics|Waves'),
+             ('The figure of merit of a galvanometer is found by the half deflection method.', 'Physics|Magnetic Effects of Current'),
+             ('By the method of mixtures the specific heat of a solid is found to be', 'Physics|Thermal Properties'),
+             ('TEST p109: an experiment we have no rule for (a spinning top).', None)]
+    q2 = qs('p109', n=len(cases) + 1)
+    for x, (text, _) in zip(q2, cases):
+        x['topic'] = 'Experimental Skills'; x['text'] = text
+    q2[-1]['subject'] = 'Chemistry'; q2[-1]['topic'] = 'Principles Related to Practical Chemistry'; q2[-1]['text'] = 'TEST p109 salt analysis: which cation gives a brick red flame?'
+    q3 = qs('p109c', n=1)[0]; q3.update({'id': q3['id'], 'number': len(q2) + 1, 'subject': 'Chemistry', 'topic': 'Experimental Skills', 'text': 'TEST p109 a titration of oxalic acid against KMnO4: the end point is'})
+    q2.append(q3)
+    sid2 = await mkset('p109', exam='NEET UG', questions=q2)
+    stu2, _ = await signup(num())
+    b2 = _oj(await start(stu2, sid2)); qq2 = (b2.get('data') or b2).get('questions') or []
+    by = {x.get('text'): (x.get('app_chapter'), x.get('app_chapters')) for x in qq2}
+    for text, want in cases:
+        check(f'JRN-608: "{text[:38]}…" → {want}', by.get(text) == (want, [want] if want else []), by.get(text))
+    check('JRN-608: a Practical Chemistry chapter question → Chemistry|Practical Chemistry', by.get(q2[-2]['text'], (0,))[0] == 'Chemistry|Practical Chemistry', by.get(q2[-2]['text']))
+    check('a Chemistry Experimental Skills question → Chemistry|Practical Chemistry (only it)', by.get(q3['text']) == ('Chemistry|Practical Chemistry', ['Chemistry|Practical Chemistry']), by.get(q3['text']))
     check('no real DB handle touched', not H.leftover_real_handles())
 
 

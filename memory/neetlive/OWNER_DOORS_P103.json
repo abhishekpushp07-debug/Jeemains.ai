@@ -1,7 +1,7 @@
 {
- "doors": 390,
- "routes": 349,
- "owner_get_checked": 82,
+ "doors": 392,
+ "routes": 351,
+ "owner_get_checked": 83,
  "bad": {
   "student": [],
   "anon": [],
@@ -3512,6 +3512,24 @@
   {
    "method": "POST",
    "route": "/api/admin/app-keys/{kid}/retire",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/app-files",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/app-files/{name}",
    "guard": "owner",
    "student": 403,
    "anon": 401,

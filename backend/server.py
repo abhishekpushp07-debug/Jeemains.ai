@@ -496,6 +496,7 @@ for module in [
     app_keys,
 ]:
     app.include_router(module.router)
+app.include_router(app_keys.files_router)   # Phase 109 D: owner-only app-team downloads (NeetLive app_keys)
 
 from tejas.route_contracts import install_contracts
 install_contracts(app)

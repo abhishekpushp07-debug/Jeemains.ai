@@ -356,3 +356,16 @@ Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, 
 - **Z1:** the /rank 503s are the pre-existing Phase 84 `/api/witcircle/rank/meta`. There are 0 Phase 108 requests while unset, 0 JS errors and 0 sideways scroll at 390 / 1440.
 - **Z2:** Experimental Skills has its `reason`; chapter_crosswalk_iso108 31 / 31.
 - **Package:** `memory/neetlive/incoming/` is git-ignored.
+
+**Phase 109: the app team's answers applied. Ready for the independent check; not closed.**
+
+| Pocket | Result |
+|---|---|
+| A no-key relay | no `X-JL-Relay` without a key; unset address → 0 requests (rank_relay_iso108 30 / 30) |
+| B college tools | 4xx → our 423 "Jaldi aa raha hai." (no raw text); tables + marks→AIR keep working; live host meta 422 → 423 on real bytes |
+| C Experimental Skills | the app team's 11 rules, version 1.1, exact keys = v2 chapters.json (84); TEST questions incl. Young's modulus, potentiometer, prism, Zener, unknown → null (chapter_crosswalk_iso108 48 / 48) |
+| D downloads | owner 200 (4 files, bytes = assets), student 403, signed-out 401, JeeLive 404, no key value (app_files_iso109 19 / 19); UI download proven on the preview |
+| E docs | APP_GO_LIVE_P107, PENDING_OWNER 21 / 22 / 24, PACKAGE v2, contract, merged handover (6 open) |
+| Real servers | testing 7 / 7 at 200, live tables 200 + meta → 423 (rank_real_iso109 12 / 12, RANK_REAL_P109.json, measured 18–19 Dec) |
+| X regression | guards 83 (2 re-run green); e1 148; smoke104 16 / 16; build OK |
+| Y records | OpenAPI 556; DECISIONS, CHANGELOG, PHASE109_RESUME |

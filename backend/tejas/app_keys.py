@@ -14,7 +14,9 @@ keys = db.tejas_app_keys
 MAX_ACTIVE, REFRESH = 2, 10
 CONTRACTS = {'app_keys.listing': ('owner_only_key_fingerprints_never_a_key', 'normal', 'read'),
              'app_keys.create': ('owner_only_key_shown_once_hash_stored', 'control', 'audited_insert'),
-             'app_keys.retire': ('owner_only_retire_never_the_last', 'control', 'audited_set')}
+             'app_keys.retire': ('owner_only_retire_never_the_last', 'control', 'audited_set'),
+             'app_keys.files_list': ('owner_only_app_team_file_list', 'normal', 'read'),
+             'app_keys.files_get': ('owner_only_app_team_file_download', 'normal', 'read')}
 _CACHE = {'at': 0.0, 'active': {}}   # sha256 hex -> key id
 _USED = {}                           # key id -> last-used stamp, written on the next refresh
 
@@ -109,3 +111,32 @@ async def retire(kid: str, u=Depends(owner)):
     await audit(u, 'app_key_retired', kid, 'fingerprint ' + k['fingerprint'])
     await refresh(force=True)
     return _row(await keys.find_one({'id': kid}, {'_id': 0}))
+
+
+# Phase 109 D (REQ-712): the files the app team needs, owner-only downloads (Super Admin › App connection). Shipped in the backend assets,
+# never mounted or served anywhere else; no key value is in any of them (app_key_iso107 / app_files_iso109 scan).
+from fastapi.responses import Response  # noqa: E402
+from pathlib import Path  # noqa: E402
+import re  # noqa: E402
+
+_ASSETS = Path(__file__).resolve().parent.parent / 'assets'
+FILES = {'NEETLIVE_APP_API_V1.md': _ASSETS / 'app_team' / 'NEETLIVE_APP_API_V1.md', 'APP_TEAM_HANDOVER.md': _ASSETS / 'app_team' / 'APP_TEAM_HANDOVER.md',
+         'chapter_crosswalk_v1.json': _ASSETS / 'exams' / 'chapter_crosswalk_v1.json', 'app_chapters_v1.json': _ASSETS / 'exams' / 'app_chapters_v1.json'}
+files_router = APIRouter(prefix='/api/admin/app-files', tags=['App connection'])
+
+
+@files_router.get('')
+async def files_list(u=Depends(owner)):
+    _gate()
+    hand = FILES['APP_TEAM_HANDOVER.md'].read_text().split('## Still open', 1)[-1]
+    asked = len(re.findall(r'^\d+\. \*\*\(P\d+ Q\d+\)', hand, flags=re.M))   # counted from the file, so the label can't go stale
+    return {'files': [{'name': n, 'bytes': f.stat().st_size} for n, f in FILES.items()], 'open_questions': asked}
+
+
+@files_router.get('/{name}')
+async def files_get(name: str, u=Depends(owner)):
+    _gate()
+    if name not in FILES:
+        raise HTTPException(404, 'Not Found')
+    kind = 'application/json' if name.endswith('.json') else 'text/markdown; charset=utf-8'
+    return Response(FILES[name].read_bytes(), media_type=kind, headers={'Content-Disposition': f'attachment; filename="{name}"', 'Cache-Control': 'no-store'})

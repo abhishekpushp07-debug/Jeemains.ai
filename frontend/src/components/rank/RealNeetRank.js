@@ -1,61 +1,75 @@
-// Phase 108 F (NeetLive): the real Witcircle Rank API. Shows nothing until the app server answers, so the page stays as before while unset.
-// AIR, state and UT ranks are shown exactly as the app server typed them, with its source credits. A failure never signs the student out.
-import React, { useCallback, useEffect, useState } from 'react';
+// Phase 108 F + 109 (NeetLive): the real Witcircle Rank API. Asks only while the owner's Rank switch is On, shows only when the app server answers.
+// NTA tables and marks→AIR come from /api/rank/neet(/estimate); the college tools reuse the JEE X tools for exam "neet" and show
+// "Jaldi aa raha hai" while the app server has not published them (our relay turns its 4xx into 423). Never signs anyone out.
+import React, { useEffect, useState } from 'react';
 import { Loader2, Medal } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useWitcircle } from '../../lib/witcircle';
 import { Calm } from '../../features/NeetRank';
+import { XPanel } from './XTools';
+import { xMeta } from './xApi';
+import '../../rank.css';
 
-const TOOLS = [['estimate', 'Rank'], ['college', 'College'], ['branch', 'Branch'], ['compare', 'Compare']];
-const typed = (v) => v == null ? null : typeof v === 'object' && !Array.isArray(v)
-  ? ('low' in v || 'high' in v ? [v.low, v.high].filter((x) => x != null).map((x) => typeof x === 'number' ? x.toLocaleString('en-IN') : x).join('–') : JSON.stringify(v))
-  : Array.isArray(v) ? v.join(', ') : String(v);
+const NEET = [{ key: 'neet', label: 'NEET' }];
+const num = (x) => (typeof x === 'number' ? x.toLocaleString('en-IN') : x);
+const range = (r) => (r ? (r.low != null && r.high != null ? `${num(r.low)}–${num(r.high)}` : num(r.mid)) : '—');
 
-async function call(path, body) {
-  try {
-    return { state: 'ok', data: await api('/rank/' + path, body ? { method: 'POST', body: JSON.stringify(body) } : undefined) };
-  } catch (e) {
-    return { state: e?.status === 423 ? 'soon' : 'retry', words: e?.status === 423 ? e.message : '' };
-  }
+function Tables({ tables }) {
+  return <div className="nr-tables" data-testid="nr-tables">{tables.map((t, i) => <details key={t.id || i} data-testid={`nr-table-${i}`}>
+    <summary>{t.title}</summary>
+    <table className="nr-table"><tbody>{(t.rows || []).map((r, j) => <tr key={j}>{(Array.isArray(r) ? r : Object.values(r)).map((c, k) => k ? <td key={k}>{String(c)}</td> : <th key={k} scope="row">{String(c)}</th>)}</tr>)}</tbody></table>
+    {t.source && <small className="nr-credits">Source: {t.source.url ? <a href={t.source.url} target="_blank" rel="noreferrer noopener">{t.source.name}</a> : t.source.name}{t.source.pages ? `, p. ${t.source.pages}` : ''}</small>}
+  </details>)}</div>;
 }
 
-function Answer({ r }) {
-  const d = r.data || {}, list = d.colleges || d.branches || d.items || (Array.isArray(d) ? d : null);
-  const rows = [['AIR', d.air], ['State rank', d.state_rank], ['UT rank', d.ut_rank]].filter(([, v]) => v != null);
-  return <div data-testid="nr-result">
-    {rows.length > 0 && <dl className="nr-ranks">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd data-testid={'nr-' + k.toLowerCase().replace(' ', '-')}>{typed(v)}</dd></div>)}</dl>}
-    {list && <ol className="wc-colleges">{list.map((c, i) => <li key={i} data-testid={'nr-item-' + i}><b>{typeof c === 'object' ? c.name || c.college || c.branch : c}</b>
-      {typeof c === 'object' && <span>{[c.state, c.quota, c.course, c.closing_rank != null && `closing rank ${typed(c.closing_rank)}`].filter(Boolean).join(' · ')}</span>}</li>)}</ol>}
-    {(d.credits || d.source) && <small className="nr-credits" data-testid="nr-credits">Source: {typed(d.credits || d.source)}</small>}
-  </div>;
-}
-
-export function RealNeetRank() {
-  const [meta, setMeta] = useState(null), [marks, setMarks] = useState(''), [tool, setTool] = useState('estimate');
-  const [state, setState] = useState(''), [r, setR] = useState(null), [busy, setBusy] = useState(false);
-  const on = useWitcircle()?.rank;   // the owner's Rank switch: Off = no request at all
-  useEffect(() => { if (on) call('x/neet/meta').then(setMeta); }, [on]);
-  const go = useCallback(async (e) => {
+function Estimate() {
+  const [marks, setMarks] = useState(''), [r, setR] = useState(null), [busy, setBusy] = useState(false);
+  const go = async (e) => {
     e?.preventDefault();
     const n = Number(marks);
     if (marks === '' || !Number.isInteger(n) || n < -180 || n > 720) { setR({ state: 'bad' }); return; }
-    setBusy(true); setR(await call('x/neet/' + tool, { marks: n, ...(state && { state }) })); setBusy(false);
-  }, [marks, tool, state]);
-  if (!on || !meta || meta.state === 'retry') return null;   // unset, switched off or not answering: the page is exactly as before (no request either)
-  if (meta.state === 'soon') return <div className="wc-card wc-wide" role="status" data-testid="nr-soon"><p>{meta.words || 'Jaldi aa raha hai.'}</p></div>;
-  const states = meta.data?.states || [];
-  return <div className="wc-card wc-wide" data-testid="nr-card">
-    <h2><Medal size={18} aria-hidden="true" /> Witcircle rank</h2>
-    <div className="nr-tools" role="group" aria-label="Rank tools">{TOOLS.map(([k, l]) =>
-      <button key={k} type="button" className={'wc-chip' + (tool === k ? ' on' : '')} aria-pressed={tool === k} onClick={() => { setTool(k); setR(null); }} data-testid={'nr-tool-' + k}>{l}</button>)}</div>
+    setBusy(true);
+    try { setR({ state: 'ok', d: await api('/rank/neet/estimate', { method: 'POST', body: JSON.stringify({ mode: 'marks', value: n }) }) }); }
+    catch (err) { setR({ state: err?.status === 423 ? 'soon' : 'retry' }); }
+    setBusy(false);
+  };
+  const d = r?.d;
+  return <div data-testid="nr-estimate">
     <form onSubmit={go} className="wc-form">
       <label>NEET marks (−180 to 720)<input inputMode="numeric" value={marks} onChange={(e) => setMarks(e.target.value.replace(/[^\d-]/g, '').slice(0, 4))} data-testid="nr-marks" /></label>
-      {states.length > 0 && <label>State<select value={state} onChange={(e) => setState(e.target.value)} data-testid="nr-state"><option value="">All India</option>{states.map((s) => <option key={String(s)} value={String(s)}>{String(s)}</option>)}</select></label>}
-      <button type="submit" className="wc-btn" disabled={busy} data-testid="nr-go">{busy ? <Loader2 className="spin" size={16} aria-label="Loading" /> : 'Dekho'}</button>
+      <button type="submit" className="wc-btn" disabled={busy} data-testid="nr-go">{busy ? <Loader2 className="spin" size={16} aria-label="Loading" /> : 'AIR dekho'}</button>
     </form>
     {r?.state === 'bad' && <p className="wc-note" data-testid="nr-bad">Marks −180 se 720 ke beech likhiye.</p>}
-    {r?.state === 'soon' && <p role="status" data-testid="nr-tool-soon">{r.words || 'Jaldi aa raha hai.'}</p>}
+    {r?.state === 'soon' && <p className="nr-soon" role="status" data-testid="nr-est-soon">Jaldi aa raha hai.</p>}
     {r?.state === 'retry' && <Calm onRetry={go} testId="nr-calm" />}
-    {r?.state === 'ok' && <Answer r={r} />}
+    {d && <div data-testid="nr-result"><dl className="nr-ranks">{(d.years || []).map((y) => <div key={y.year} data-testid={`nr-year-${y.year}`}>
+      <dt>AIR {y.year}</dt><dd data-testid={`nr-air-${y.year}`}>{y.ok ? range(y.rank) : '—'}</dd>
+      {y.ok && y.percentile != null && <small>{y.percentile} percentile</small>}
+      {!y.ok && y.why && <small>{y.why}</small>}
+      {y.qualifies && <small>{y.qualifies.ok ? 'Qualify' : 'Qualify nahi'} (cut off {y.qualifies.cutoff})</small>}</div>)}</dl>
+      {(d.sources || []).length > 0 && <small className="nr-credits" data-testid="nr-credits">Source: {d.sources.map((s, i) => <span key={i}>{i ? ' · ' : ''}{s.url ? <a href={s.url} target="_blank" rel="noreferrer noopener">{s.name}</a> : s.name}</span>)}</small>}
+    </div>}
+  </div>;
+}
+
+function Colleges() {
+  const [st, setSt] = useState(null), [tries, setTries] = useState(0);
+  useEffect(() => { xMeta('neet').then(() => setSt('ok')).catch((e) => setSt(e?.status === 423 ? 'soon' : 'retry')); }, [tries]);
+  if (!st) return <div className="rk-loading" data-testid="nr-colleges-loading" />;
+  if (st === 'soon') return <p className="nr-soon" role="status" data-testid="nr-colleges-soon">College predictor, cut off aur compare: jaldi aa raha hai.</p>;
+  if (st === 'retry') return <Calm onRetry={() => setTries((n) => n + 1)} testId="nr-colleges-calm" />;
+  return <XPanel exams={['neet']} items={NEET} />;
+}
+
+export function RealNeetRank() {
+  const on = useWitcircle()?.rank;   // the owner's Rank switch: Off = no request at all
+  const [tables, setTables] = useState(null);
+  useEffect(() => { if (on) api('/rank/neet').then((d) => setTables(d?.tables || [])).catch(() => setTables(false)); }, [on]);
+  if (!on || !tables) return null;   // unset, switched off or not answering: the page is exactly as before
+  return <div className="wc-card wc-wide" data-testid="nr-card">
+    <h2><Medal size={18} aria-hidden="true" /> Witcircle rank</h2>
+    <Estimate />
+    <h3 className="nr-h3">NTA tables</h3><Tables tables={tables} />
+    <h3 className="nr-h3">Colleges</h3><Colleges />
   </div>;
 }

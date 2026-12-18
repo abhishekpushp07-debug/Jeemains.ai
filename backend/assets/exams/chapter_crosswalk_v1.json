@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": "1.1",
  "note": "Our official NMC chapter → the Witcircle app chapter key (additive app_chapter / app_chapters). NeetLive only.",
  "chapters": [
   {
@@ -416,8 +416,114 @@
     "Measuring instruments": null,
     "Standard experiments": null
    },
-   "match": "none",
-   "reason": "No app chapter; question for the app team (APP_TEAM_HANDOVER_P108 Q2)"
+   "match": "per_question",
+   "reason": "Per question by its experiment (app team table, pkg_v2 APP_TEAM_REPLY_P108.md section 3): the rules below, first match wins; anything else stays null so that no wrong Quiz opens",
+   "rules": [
+    {
+     "subject": "Chemistry",
+     "keywords": [],
+     "app_chapter": "Chemistry|Practical Chemistry"
+    },
+    {
+     "topic": "Standard experiments",
+     "keywords": [
+      "young's modulus",
+      "young’s modulus",
+      "youngs modulus",
+      "searle"
+     ],
+     "app_chapter": "Physics|Elasticity"
+    },
+    {
+     "topic": "Standard experiments",
+     "keywords": [
+      "surface tension",
+      "viscosity",
+      "terminal velocity",
+      "capillary rise"
+     ],
+     "app_chapter": "Physics|Fluid Mechanics"
+    },
+    {
+     "topic": "Standard experiments",
+     "keywords": [
+      "resonance tube",
+      "speed of sound",
+      "velocity of sound"
+     ],
+     "app_chapter": "Physics|Waves"
+    },
+    {
+     "topic": "Standard experiments",
+     "keywords": [
+      "specific heat",
+      "method of mixtures",
+      "calorimeter"
+     ],
+     "app_chapter": "Physics|Thermal Properties"
+    },
+    {
+     "topic": "Standard experiments",
+     "keywords": [
+      "resistivity",
+      "ohm's law",
+      "ohm’s law",
+      "metre bridge",
+      "meter bridge",
+      "potentiometer"
+     ],
+     "app_chapter": "Physics|Current Electricity"
+    },
+    {
+     "topic": "Standard experiments",
+     "keywords": [
+      "p-n junction",
+      "pn junction",
+      "p–n junction",
+      "zener",
+      "diode"
+     ],
+     "app_chapter": "Physics|Semiconductors"
+    },
+    {
+     "topic": "Standard experiments",
+     "keywords": [
+      "focal length",
+      "mirror",
+      "lens",
+      "refractive index",
+      "prism"
+     ],
+     "app_chapter": "Physics|Ray Optics"
+    },
+    {
+     "topic": "Standard experiments",
+     "keywords": [
+      "pendulum"
+     ],
+     "app_chapter": "Physics|Oscillations"
+    },
+    {
+     "topic": "Standard experiments",
+     "keywords": [
+      "galvanometer",
+      "figure of merit"
+     ],
+     "app_chapter": "Physics|Magnetic Effects of Current"
+    },
+    {
+     "topic": "Measuring instruments",
+     "keywords": [
+      "vernier",
+      "screw gauge",
+      "calliper",
+      "caliper",
+      "metre scale",
+      "meter scale"
+     ],
+     "app_chapter": "Physics|Units & Measurements"
+    }
+   ]
   },
   {
    "subject": "Chemistry",

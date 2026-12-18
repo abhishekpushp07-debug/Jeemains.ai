@@ -17,7 +17,7 @@ def index():
     global _index
     if _index is None:
         rows = json.loads(FILE.read_text())['chapters']
-        _index = {plain(r['chapter']).casefold(): r for r in rows if r.get('app_chapter')}
+        _index = {plain(r['chapter']).casefold(): r for r in rows if r.get('app_chapter') or r.get('rules')}
     return _index
 
 
@@ -28,6 +28,18 @@ def on():
 
 def _row(value):
     return index().get(plain(value).casefold()) if isinstance(value, str) and value else None
+
+
+def _by_rule(row, obj, sub):
+    """Phase 109 (REQ-711): Experimental Skills per question (app team table): subject Chemistry, a lone topic rule (Measuring instruments) or a keyword; else null."""
+    rules = row['rules']
+    lone = {t for t in (r.get('topic') for r in rules) if t and sum(x.get('topic') == t for x in rules) == 1}
+    hay = ' '.join(str(obj.get(k) or '') for k in ('subtopic', 'concept', 'text', 'accessible_text')).casefold()
+    for r in rules:
+        if (r.get('subject') and obj.get('subject') == r['subject']) or (isinstance(sub, str) and r.get('topic') in lone and sub.casefold() == r['topic'].casefold()) \
+                or any(re.search(r'\b' + re.escape(k), hay) for k in r['keywords']):
+            return r['app_chapter'], [r['app_chapter']]
+    return None, []
 
 
 def add(obj):
@@ -44,9 +56,12 @@ def add(obj):
             for k in KEYS:
                 row = _row(obj.get(k))
                 if row:
-                    sub = obj.get('topic') if k == 'chapter' else None
-                    obj['app_chapter'] = row['topics'].get(sub, row['app_chapter']) if isinstance(sub, str) else row['app_chapter']
-                    obj['app_chapters'] = list(row['app_chapters'])
+                    sub = obj.get('topic') if k == 'chapter' else obj.get('subtopic') if k == 'topic' else None
+                    if row.get('rules'):
+                        obj['app_chapter'], obj['app_chapters'] = _by_rule(row, obj, sub)
+                    else:
+                        obj['app_chapter'] = row['topics'].get(sub, row['app_chapter']) if isinstance(sub, str) else row['app_chapter']
+                        obj['app_chapters'] = list(row['app_chapters'])
                     added = True
                     break
     return added

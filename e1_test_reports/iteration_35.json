@@ -1,0 +1,20 @@
+{
+  "phase": "109",
+  "passed": 9,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-606 rank relay, address only", "name": "tests/rank_relay_iso108.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 30 PASS 30 FAIL 0. RANK_REAL_P109.json: 7 testing-server calls 200; headers_sent all relay:false (no X-JL-Relay)."},
+    {"criterion": "JRN-607 4xx -> calm 'Jaldi aa raha hai'", "name": "tests/rank_relay_iso108.py + RANK_REAL_P109.json", "lane": "backend", "status": "passed", "evidence": "Suite 30/30. Live GET /api/rank/x/neet/meta -> 423 {code:http_423, message:'Jaldi aa raha hai.'}; live tables 200."},
+    {"criterion": "JRN-608 Experimental Skills crosswalk", "name": "tests/chapter_crosswalk_iso108.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 48 PASS 48; chapter_crosswalk_v1.json version 1.1, rules include vernier/pendulum/young's modulus/potentiometer/prism/zener."},
+    {"criterion": "JRN-609 owner-only downloads (suite)", "name": "tests/app_files_iso109.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 20 PASS 20 FAIL 0"},
+    {"criterion": "JRN-609 owner-only downloads (auth)", "name": "test_tscheck_p109_app_files.py", "lane": "backend", "status": "passed", "evidence": "GET /api/admin/app-files signed out 401; student 9000107001 403; owner 200 with 4 files, open_questions 6; handover has 5 'answered ✓', no 'Witcards', no key-like strings."},
+    {"criterion": "JRN-609 owner-only downloads (UI)", "name": "owner-app-team-downloads", "lane": "browser", "status": "passed", "evidence": "390px: /super-admin/app-connection shows 4 buttons and '(6 khule sawaal)'; APP_TEAM_HANDOVER.md downloaded (6464 bytes), 5 answered ✓, mentions Rapid Fire and Play Store, no Witcards."},
+    {"criterion": "JRN-610 unset address -> calm state", "name": "p109-rank-calm-unset", "lane": "browser", "status": "passed", "evidence": "/rank calm at 390 and 1440; 0 calls to /api/rank/x/neet/* or /api/rank/neet*; 0 page errors; scrollWidth overflow 0/0; no visible rapid/quiz button. 2 console 503 lines (known Phase 84 /api/witcircle/rank/meta)."},
+    {"criterion": "JRN-611 no regression (backend)", "name": "e1_tests + smoke104", "lane": "backend", "status": "passed", "evidence": "pytest e1_tests: 148 passed (before the new file was added; the new file passes on its own). smoke104 (with neet_bridge22 on 8795): SMOKE104 TOTAL 16 PASS 16."},
+    {"criterion": "JRN-611 no regression (student journey)", "name": "p103-student-journey-6000000933", "lane": "browser", "status": "passed", "evidence": "Re-run of saved check: 6000000933 signs in, fixture mock resume/submit, result /720, leaderboard shown, no errors. Rapid Fire hidden (shown in p109-rank-calm-unset)."}
+  ],
+  "notes": "No traffic went to neetlive.ai or the Witcircle servers; rank_real_iso109 was not re-run. Added e1_tests/test_tscheck_p109_app_files.py, so e1_tests now holds 149 tests."
+}

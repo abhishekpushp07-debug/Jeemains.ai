@@ -138,12 +138,12 @@ function XCompare({ m }) {
   </>;
 }
 
-export function XPanel({ exams }) {
+export function XPanel({ exams, items }) {   // items: Phase 109 NeetLive passes its own NEET item; JeeLive passes none (unchanged)
   const [exam, setExam] = useState(exams[0]), [tool, setTool] = useState('rank'), [handover, setHandover] = useState(null);
   const pane = m => ({ rank: <XRank m={m} onColleges={marks => { setHandover(marks); setTool('college'); }} />, college: <XColleges m={m} handover={handover} />,
     cutoff: <XCutoff m={m} />, target: <XCutoff m={m} target />, compare: <XCompare m={m} /> }[tool]);
   return <div className="rk-stack" data-testid="rank-x">
-    <Switch prefix="x-exam" value={exam} onChange={e => { setExam(e); setHandover(null); }} items={X_EXAMS.filter(x => exams.includes(x.key))} />
+    <Switch prefix="x-exam" value={exam} onChange={e => { setExam(e); setHandover(null); }} items={(items || X_EXAMS).filter(x => exams.includes(x.key))} />
     <Switch prefix="x-tool" value={tool} onChange={setTool} items={TOOLS} />
     <XGate key={exam + tool} exam={exam} prefix="x">{m => <>{pane(m)}<small className="rk-dim" data-testid="x-sources">Data: {(m.sources || []).map(s => s.label).join(' · ')}.</small></>}</XGate>
   </div>;

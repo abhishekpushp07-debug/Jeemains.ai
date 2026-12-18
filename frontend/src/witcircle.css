@@ -32,13 +32,18 @@
 .wc-colleges li span { display: block; font-size: 13px; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
 @media (max-width: 640px) { .wc-grid { grid-template-columns: minmax(0, 1fr); } .wc-page { padding-top: 18px; } }
 .wc-admin-sub { font-size: 16px; letter-spacing: normal; margin: 22px 0 8px; font-weight: 650; }
-.wc-page > [data-testid="nr-card"], .wc-page > [data-testid="nr-soon"] { margin-bottom: 16px; }
-.nr-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
-.wc-chip { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid hsl(var(--border)); background: hsl(var(--background)); color: hsl(var(--foreground)); font: inherit; font-size: 14px; cursor: pointer; transition: background-color .15s, border-color .15s; }
-.wc-chip.on { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
-.wc-chip:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.wc-page > [data-testid="nr-card"] { margin-bottom: 16px; }
 .nr-credits { display: block; margin-top: 12px; font-size: 12px; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
 .nr-ranks { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 0; }
 .nr-ranks div { border: 1px solid hsl(var(--border)); border-radius: 14px; padding: 10px 14px; min-width: 0; }
 .nr-ranks dt { font-size: 12px; color: hsl(var(--muted-foreground)); }
 .nr-ranks dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+.nr-h3 { font-size: 15px; font-weight: 650; margin: 22px 0 8px; }
+.nr-tables details { border: 1px solid hsl(var(--border)); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+.nr-tables summary { cursor: pointer; font-weight: 600; }
+.nr-tables summary:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.nr-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.nr-table th, .nr-table td { text-align: left; padding: 4px 6px; border-top: 1px solid hsl(var(--border)); overflow-wrap: anywhere; vertical-align: top; }
+.nr-ranks small { display: block; font-size: 12px; color: hsl(var(--muted-foreground)); }
+.nr-credits a { color: inherit; text-decoration: underline; }
+.nr-soon { margin: 4px 0 0; padding: 10px 14px; border-radius: 12px; background: hsl(var(--muted)); color: hsl(var(--foreground)); font-size: 14px; }

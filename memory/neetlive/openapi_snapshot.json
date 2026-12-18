@@ -8573,7 +8573,7 @@
      "All India series days"
     ],
     "summary": "Public Days",
-    "description": "The series' days and date words \u2014 public, the same for everyone (no personal data), cached briefly.",
+    "description": "The series' days and date words — public, the same for everyone (no personal data), cached briefly.",
     "operationId": "public_days_api_series_all_india_jee_days_get",
     "responses": {
      "200": {
@@ -8604,7 +8604,7 @@
      "All India series days"
     ],
     "summary": "Public Days",
-    "description": "The series' days and date words \u2014 public, the same for everyone (no personal data), cached briefly.",
+    "description": "The series' days and date words — public, the same for everyone (no personal data), cached briefly.",
     "operationId": "public_days_all_india_neet_get",
     "responses": {
      "200": {
@@ -25138,7 +25138,7 @@
      "Matched whole database"
     ],
     "summary": "Abhyaas List",
-    "description": "Matched \u203a Abhyaas: the shifts the owner can pick, every run (hidden ones marked) and the running one. No AI, nothing started.",
+    "description": "Matched › Abhyaas: the shifts the owner can pick, every run (hidden ones marked) and the running one. No AI, nothing started.",
     "operationId": "abhyaas_list_api_admin_matched_abhyaas_get",
     "responses": {
      "200": {
@@ -26053,7 +26053,7 @@
      "Matched exams"
     ],
     "summary": "Exam Cards List",
-    "description": "One exam's own cards (not JEE Main: its cards are in Matched \u203a Yaad), newest place first; q: a word of the text or a card id.",
+    "description": "One exam's own cards (not JEE Main: its cards are in Matched › Yaad), newest place first; q: a word of the text or a card id.",
     "operationId": "exam_cards_list_api_admin_matched_exams__exam__cards_get",
     "parameters": [
      {
@@ -30882,7 +30882,7 @@
      "SEO NEET PYQ"
     ],
     "summary": "Set Test Scope",
-    "description": "TEST papers only (title \"TEST\u2026\"): lets a tester see the pages On while every real paper keeps the real switches (Off on preview).",
+    "description": "TEST papers only (title \"TEST…\"): lets a tester see the pages On while every real paper keeps the real switches (Off on preview).",
     "operationId": "set_test_scope_api_admin_seo_test_scope_put",
     "requestBody": {
      "required": true,
@@ -32644,6 +32644,87 @@
      "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
     ]
    }
+  },
+  "/api/admin/app-files": {
+   "get": {
+    "tags": [
+     "App connection"
+    ],
+    "summary": "Files List",
+    "operationId": "files_list_api_admin_app_files_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "x-owner-policy": "owner_only_app_team_file_list",
+    "x-role-scope": [
+     "owner"
+    ],
+    "x-workload-tier": "normal",
+    "x-idempotency-mode": "read",
+    "x-body-limit-bytes": 0,
+    "x-contract-stage": "pilot_ingress_not_qualified_live_cell",
+    "x-known-gaps": [
+     "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
+    ]
+   }
+  },
+  "/api/admin/app-files/{name}": {
+   "get": {
+    "tags": [
+     "App connection"
+    ],
+    "summary": "Files Get",
+    "operationId": "files_get_api_admin_app_files__name__get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "x-owner-policy": "owner_only_app_team_file_download",
+    "x-role-scope": [
+     "owner"
+    ],
+    "x-workload-tier": "normal",
+    "x-idempotency-mode": "read",
+    "x-body-limit-bytes": 0,
+    "x-contract-stage": "pilot_ingress_not_qualified_live_cell",
+    "x-known-gaps": [
+     "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
+    ]
+   }
   }
  },
  "components": {
@@ -32671,7 +32752,7 @@
      "method": {
       "type": "string",
       "title": "Method",
-      "default": "For each user-supplied national-percentile endpoint: ceil((100 \u2212 percentile) \u00d7 unique appeared / 100), bounded to 1..N."
+      "default": "For each user-supplied national-percentile endpoint: ceil((100 − percentile) × unique appeared / 100), bounded to 1..N."
      },
      "limitation": {
       "type": "string",
@@ -34971,7 +35052,7 @@
      "percentile_formula": {
       "type": "string",
       "title": "Percentile Formula",
-      "default": "100 \u00d7 profiles scoring at or below your first-attempt score / eligible profiles. Ties are included."
+      "default": "100 × profiles scoring at or below your first-attempt score / eligible profiles. Ties are included."
      },
      "scope": {
       "type": "string",
@@ -36471,7 +36552,7 @@
      "note": {
       "type": "string",
       "title": "Note",
-      "default": "Uses your probability assumption and this attempt\u2019s frozen ordinary marking rule. Not a prediction, admission estimate, or instruction to attempt a question."
+      "default": "Uses your probability assumption and this attempt’s frozen ordinary marking rule. Not a prediction, admission estimate, or instruction to attempt a question."
      }
     },
     "type": "object",

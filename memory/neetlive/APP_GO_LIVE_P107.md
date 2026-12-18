@@ -18,6 +18,15 @@
 4. Screen par baad mein sirf key ka fingerprint, kab bani aur aakhri baar kab use hui, yahi dikhta hai. Key khud dobara nahi dikhti. Kho jaaye to nayi banao.
 5. Preview (staging) aur neetlive.ai (live) dono par alag-alag key banao. Ek ki key doosre par nahi chalti.
 
+## Rank aur colleges (Phase 109): app server ka address, koi key nahi
+1. Secrets mein sirf **`WITCIRCLE_APP_API`** daalo. Rank ke liye **koi key nahi chahiye** (`APP_SERVER_KEY` Rank ke liye zaroori nahi).
+   - **Live slot:** `https://jeelive-mobile.emergent.host`.
+   - **Test slot (sirf preview):** app team ka testing address `https://witcircle-rank--4cbieztq.preview.emergentagent.com`. Yeh **kabhi students ke liye nahi**: live slot mein kabhi mat daalo. Yeh address temporary hai.
+2. Super Admin › Witcircle › **Rank switch On** karo, phir redeploy.
+3. Aaj live host par NTA tables aur marks→AIR chalte hain. College predictor / cut off / compare students ko **"jaldi aa raha hai"** dikhate hain, jab tak app team unhe publish nahi karti. Koi error text nahi dikhta.
+4. Address hatao ya switch Off karo: Rank page pehle jaisa, app server ko 0 requests.
+5. App team ki files: Super Admin › **App connection** › "App team ke liye files". Wahan contract, handover (6 khule sawaal) aur dono chapter files hain, koi key nahi.
+
 ## Rotation (key badalna)
 1. Nayi key banao (do keys ek saath chal sakti hain).
 2. App team se nayi key lagwao.

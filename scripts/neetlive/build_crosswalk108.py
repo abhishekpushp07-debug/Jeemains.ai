@@ -60,11 +60,29 @@ def main():
         topics = {t: f'{app_subj}|{split[t]}' for t in f['topics']} if split else {t: pkey for t in f['topics']}
         lst = sorted({v for v in topics.values() if v} | ({pkey} if pkey else set()), key=lambda k: (k != pkey, k))
         rows.append({'subject': subj, 'chapter': name, 'app_chapter': pkey, 'app_chapters': lst, 'topics': topics, 'match': 'none' if not pkey else 'split' if split else 'exact' if (app_subj, name) in by else 'renamed'})
-        if not pkey:
-            rows[-1]['reason'] = 'No app chapter; question for the app team (APP_TEAM_HANDOVER_P108 Q2)'
+        if not pkey:   # Phase 109 (REQ-711): the app team's per-question rule; nothing matched → null / [] (no Quiz rather than a wrong one)
+            rows[-1]['match'] = 'per_question'
+            rows[-1]['reason'] = 'Per question by its experiment (app team table, pkg_v2 APP_TEAM_REPLY_P108.md section 3): the rules below, first match wins; anything else stays null so that no wrong Quiz opens'
+            # The app team's full table (pkg_v2 APP_TEAM_REPLY_P108.md §3). First match wins: the experiment before the instrument it uses
+            # (a Young's modulus question that mentions a screw gauge is Elasticity); Measuring instruments last, also by its topic alone.
+            R = lambda kws, key, topic='Standard experiments': {'topic': topic, 'keywords': kws, 'app_chapter': key}
+            rows[-1]['rules'] = [
+                {'subject': 'Chemistry', 'keywords': [], 'app_chapter': 'Chemistry|Practical Chemistry'},
+                R(["young's modulus", 'young\u2019s modulus', 'youngs modulus', "searle"], 'Physics|Elasticity'),
+                R(['surface tension', 'viscosity', 'terminal velocity', 'capillary rise'], 'Physics|Fluid Mechanics'),
+                R(['resonance tube', 'speed of sound', 'velocity of sound'], 'Physics|Waves'),
+                R(['specific heat', 'method of mixtures', 'calorimeter'], 'Physics|Thermal Properties'),
+                R(['resistivity', "ohm's law", 'ohm\u2019s law', 'metre bridge', 'meter bridge', 'potentiometer'], 'Physics|Current Electricity'),
+                R(['p-n junction', 'pn junction', 'p\u2013n junction', 'zener', 'diode'], 'Physics|Semiconductors'),
+                R(['focal length', 'mirror', 'lens', 'refractive index', 'prism'], 'Physics|Ray Optics'),
+                R(['pendulum'], 'Physics|Oscillations'),
+                R(['galvanometer', 'figure of merit'], 'Physics|Magnetic Effects of Current'),
+                R(['vernier', 'screw gauge', 'calliper', 'caliper', 'metre scale', 'meter scale'], 'Physics|Units & Measurements', 'Measuring instruments'),
+            ]
+            assert all(r['app_chapter'] in keys for r in rows[-1]['rules']), 'rule keys must be exact app keys'
     bad = [r for r in rows for k in r['app_chapters'] if k not in keys]
     assert not bad, bad
-    (OUT / 'chapter_crosswalk_v1.json').write_text(json.dumps({'version': 1, 'note': 'Our official NMC chapter → the Witcircle app chapter key (additive app_chapter / app_chapters). NeetLive only.',
+    (OUT / 'chapter_crosswalk_v1.json').write_text(json.dumps({'version': '1.1', 'note': 'Our official NMC chapter → the Witcircle app chapter key (additive app_chapter / app_chapters). NeetLive only.',
                                                                'chapters': rows}, indent=1, ensure_ascii=False) + '\n')
     from collections import Counter
     print('CROSSWALK108', len(rows), dict(Counter(r['match'] for r in rows)), 'unmapped app keys', sorted(keys - {k for r in rows for k in r['app_chapters']}))

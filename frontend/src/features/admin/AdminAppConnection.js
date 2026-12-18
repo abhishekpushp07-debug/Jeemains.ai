@@ -1,10 +1,21 @@
 // Super Admin › App connection (Phase 107 D, NeetLive only): the key the Witcircle app's server sends in X-JL-Relay.
 // "Naya app key banao" shows the key ONCE (copy button); afterwards only fingerprint / created / last used. Max 2 working keys.
 import React, { useCallback, useEffect, useState } from 'react';
-import { KeyRound, Copy } from 'lucide-react';
+import { KeyRound, Copy, Download } from 'lucide-react';
 import { toast } from 'sonner';
-import { api, post } from '../../lib/api';
+import { api, post, downloadFile } from '../../lib/api';
 import { Button } from '../../components/ui/button';
+
+// Phase 109 D: the files the app team needs, owner-only (no key in any of them).
+function TeamFiles() {
+  const [files, setFiles] = useState(null), [open, setOpen] = useState(null);
+  useEffect(() => { api('/admin/app-files').then((d) => { setFiles(d.files); setOpen(d.open_questions); }).catch(() => setFiles([])); }, []);
+  const get = async (n) => { try { await downloadFile(`/admin/app-files/${n}`, n); } catch (e) { toast.error(e.message); } };
+  return <div className="sol-admin-row" data-testid="app-files"><div><strong>App team ke liye files</strong>
+    <small>Contract, handover message{open != null && <span data-testid="app-files-open"> ({open} khule sawaal)</span>} aur chapter files. Inmein koi key nahi hai: keys alag se bhejo.</small></div>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{(files || []).map((f) => <Button key={f.name} type="button" variant="outline" onClick={() => get(f.name)}
+      data-testid={`app-file-${f.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}><Download size={16} /> {f.name}</Button>)}</div></div>;
+}
 
 const when = (t) => (t ? new Date(t).toLocaleString('en-IN') : 'abhi tak nahi');
 
@@ -53,5 +64,6 @@ export default function AdminAppConnection() {
       <Button type="button" disabled={busy || !d || d.active >= d.max_active} onClick={make} data-testid="app-key-create">Naya app key banao</Button></div>
     {d && d.keys.length === 0 && <p className="admin-note" data-testid="app-key-empty">Abhi koi key nahi bani.</p>}
     {d && d.keys.map((k) => <KeyRow key={k.id} k={k} canRetire={d.active > 1} retire={retire} busy={busy} />)}
+    <TeamFiles />
   </div></section>;
 }

@@ -3,6 +3,23 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-19 NeetLive Phase 109: the app team's answers applied (READY FOR INDEPENDENT CHECK)
+- **A · no-key Rank:** `WITCIRCLE_APP_API` + the Rank switch is enough. `X-JL-Relay` is sent only if a key is set. Unset → 0 requests.
+- **B · college tools:** any 4xx on `/api/rank/x/neet/*` → our 423 "Jaldi aa raha hai."; 5xx → retry once, then calm.
+  - Memory cache key = (address, path, X-WC-Type).
+  - Rank card: NTA tables + marks→AIR (real shapes); colleges through JeeLive's X tools (`XPanel` gains an optional `items` prop).
+- **C · Experimental Skills:** the app team's 11-rule table (crosswalk version 1.1). Keys re-checked against v2 `chapters.json`: the same 84.
+- **D · owner-only downloads:** `/api/admin/app-files(/{name})` on App connection, with 4 files.
+  - Merged `APP_TEAM_HANDOVER.md`: 5 answered ✓, 6 open questions incl. the NEET Rapid Fire links. "Quiz hi Rapid Fire hai": no on-site Quiz.
+- **E · docs:** APP_GO_LIVE (no key; live jeelive-mobile; testing = test slot only), PENDING_OWNER 21 / 22 / 24, PACKAGE record v2 (v2 replaces v1; 919 / 1,220 credit rule).
+- **Real servers (isolated process, no .env change, ≤ 1 / s):**
+  - testing server: tables, meta, estimate, predict / college / branch / compare, all 200;
+  - live host: tables 200; meta 422 → our 423 (RANK_REAL_P109.json).
+- **Tests:**
+  - rank_relay_iso108 30 / 30, chapter_crosswalk_iso108 48 / 48, app_files_iso109 19 / 19, rank_real_iso109 12 / 12 (by hand: it calls outside servers);
+  - guards 83 suites: first pass 81 / 83, then 2 / 2 green on re-run (build dir missing; 4 dead CSS rules of mine removed);
+  - e1 148 passed; smoke104 16 / 16; yarn build OK; OpenAPI 554 → 556 (`/api/admin/app-files`, `/{name}`); disposable DBs 9 → 0.
+
 ## 2026-12-18 NeetLive Phase 108: Witcircle data handover (shared chapter words + the real Rank API) (CLOSED)
 - **Closed after iteration_34 (11 / 11, 0 bugs):**
   - Z1: the /rank 503s are the pre-existing Phase 84 rank/meta relay; 0 new requests while unset (390 / 1440).
