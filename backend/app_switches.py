@@ -67,5 +67,8 @@ async def switches():
     # "tags": whether a phone asks for a paper's question tags at all (question_tags.TAGS; the preview is always on).
     # "contacts": the "Dost dhundo" switch per phone (CONTACTS above); the phone's card follows GET /api/rf/contacts.
     # "witcircle": the owner's Witcircle switches (witcircle.py): safe mode, NEET; all off until the owner turns them on.
+    # "neetlive_signin": the NEET browser arena can sign in on neetlive.ai (rf_website.py: once NEETLIVE_APP_KEY is in).
+    from rf_website import NEETLIVE, ready
     return {"pictures": PICTURES_STEP, "matched": await matched.card_on(db, MATCHED_CARD), "classes": class_levels.VERSION, "keep": KEEP_RESULTS,
-            "background": KEEP_BACKGROUND, "stores": STORES, "tags": question_tags.on(), "contacts": CONTACTS, "witcircle": await witcircle.public(db)}
+            "background": KEEP_BACKGROUND, "stores": STORES, "tags": question_tags.on(), "contacts": CONTACTS, "witcircle": await witcircle.public(db),
+            "neetlive_signin": ready(NEETLIVE)}

@@ -78,7 +78,7 @@ def site(monkeypatch):
     monkeypatch.setenv("APP_SERVER_KEY", KEY)
     monkeypatch.setenv("JEELIVE_API", SITE)
     monkeypatch.setattr(rf_website, "_client", httpx.AsyncClient(transport=httpx.MockTransport(s.handler)))
-    monkeypatch.setitem(rf_website._reach, "at", -1e9)
+    monkeypatch.setitem(rf_website.JEELIVE.reach, "at", -1e9)
     rf_website._rows.clear()
     return s
 

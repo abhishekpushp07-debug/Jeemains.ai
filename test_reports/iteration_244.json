@@ -1,0 +1,42 @@
+{
+  "summary": "neetlive.ai sign-in plumbing (NEETLIVE_APP_KEY unset in preview) checked from backend to UI. Backend pytest: 47/47 pass (test_rf_website, test_rf_website_edges_public, test_rf_neetlive). Live preview probes all as expected: switches.neetlive_signin=false; /api/rf/nlweb/session 401 not_ready; /api/rf/nlweb/status {state:not_ready}; /api/arena/neetlive-connect 303 back to /api/arena/rapid (a bad next is cleaned to /api/arena); POST /api/rf/neetlive-signout 401 with no key and with a wrong key; /api/rf/web/session 401 no_link; website-connect 303 back. NEET arena (390x844): title 'NEET Rapid Fire', Guest N, PCB content; at load it calls only /api/rf/nlweb/session, with no navigation to neetlive.ai or any connect door; /api/rf/* game calls carry X-WC-Build:1 and X-WC-Type:neet.12. Play Friends tile says 'App mein' and its sheet has the 'app mein sign in karke' note with no buttons. The Gang tab has the same note with no SIGN IN or Create account. A full 30-card Solo Sprint finished (10/30): no 'Sign up to put your own name' nudge, KEEP PLAYING HERE card present. The NEET entry screen has no sign-in button. JEE regression in a fresh context: title 'Rapid Fire · JEELIVE.AI', PCM content, calls /api/rf/web/session (not nlweb) and then does its one silent website-connect bounce (303 back) as before, no X-WC headers, plays as a guest. Its Gang tab has SIGN IN + Create account, the Play Friends tile says 'Sign in karke', and the entry screen has 'Sign in on JEELIVE.AI'. App root preview loads (exam picker). No deprecated Expo packages found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "rf_website.ready() / NEETLIVE_SIGNIN_PROMPT.md §6", "issue": "The prompt tells neetlive.ai the key is at least 32 characters, but ready() and website_signout accept 24 or more. Harmless, but the two should agree."},
+      {"endpoint": "rf_website.browser_session", "issue": "The session lookup filters by token hash only, not by site. Cookie names already differ (jl_rf_web / nl_rf_web), so this does not break anything; adding a site filter would harden it."},
+      {"endpoint": "rf_website.http()", "issue": "The shared httpx client sends User-Agent 'jeelive-app-rapid-fire/1.0' to neetlive.ai too (cosmetic)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "NEET arena entry (/api/arena/entry in a NEET tab)", "issues": ["BrandMark shows the 'Jeelive.ai · SCORE 200+ WITH AI' logo next to 'Back to neetlive.ai' and 'NEET RAPID FIRE'. Inconsistent branding; probably existed before this change."]},
+      {"screen": "client.ts webSession fallback", "issues": ["The fallback error says 'Rapid Fire could not check your jeelive.ai sign-in.' even in the NEET arena. It shows only when the server sends no detail. src/api/client.ts:497"]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_rf_website.py",
+    "/app/backend/tests/test_rf_website_edges_public.py",
+    "/app/backend/tests/test_rf_neetlive.py"
+  ],
+  "action_items": [
+    "Optional: make the NEETLIVE_APP_KEY length rule match the prompt (32 in both, or 24 in both).",
+    "Optional: in the NEET arena, use a neetlive-neutral (or Witcircle) BrandMark on the entry screen.",
+    "Optional: make the client.ts:497 fallback text name the arena's own site (neetlive.ai in the NEET arena)."
+  ],
+  "critical_code_review_comments": [
+    "rf_website.Site keeps neetlive.ai's doors, cookies, key, uid prefix (nl-) and messages separate. end_links and signin handoffs are scoped by site; older jeelive rows with no site are kept through $ne neetlive.",
+    "connect() returns to the arena with no bounce when ready() is false, so with no key the NEET arena never leaves the page.",
+    "auth.tsx arenaSession bounces only on no_link/link_ended, so not_ready plays the guest with no bounce or loop."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (47/47 pytest + 8/8 live probes)", "frontend": "100% (NEET arena, JEE regression, app root smoke)"},
+  "seed_data_creation": "None. About 7 arena guests were created by browser contexts (guests count toward the 60/hour per network limit).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "In the NEET arena the Solo Sprint tile opens a chapter picker: click rf-scope-select-all, then the text 'START SOLO SPRINT' (rf-scope-play is not on the page). You can reach the entry screen with /api/arena/entry in the same tab. A headless desktop UA shows the KEEP PLAYING HERE (arena-play-here) card, not PLAY IN THE APP.",
+  "rca_of_issue": ""
+}

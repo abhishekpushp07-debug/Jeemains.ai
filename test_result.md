@@ -1963,3 +1963,15 @@ witcircle_v6_11dec:
         agent: "main"
         comment: "Browser arena opened with ?exam=neet (class=11|12|dropper, default 12) is NEET: paint NEET (WC_EXAM=NEET, subjects Physics/Chemistry/Botany/Zoology, PCB tile), calls carry X-WC-Build 1 + X-WC-Type neet.<class>, plays as guest at once (no jeelive.ai bounce, no 25 s website watch), sign-in buttons hidden (ArenaDoor, StudentsOnly), GuestNudge hidden, Back/Home go to https://neetlive.ai/, title 'NEET Rapid Fire'. Kept per tab in sessionStorage 'wc.arena.exam.v1'; ?exam=jee clears it. Plain /api/arena (no param) must stay exactly JEE (jeelive.ai flow, unmarked calls, JEE colours)."
     needs_retesting: true
+
+  - task: "NEET browser arena follows the neetlive.ai sign-in (students play under their own name once NEETLIVE_APP_KEY is set)"
+    implemented: true
+    working: "NA"
+    file: "backend/rf_website.py (Site: JEELIVE unchanged, NEETLIVE new doors), backend/rf_access.py (public nlweb paths; web_gate returns (code, words)), backend/app_switches.py (neetlive_signin), backend/tests/test_rf_neetlive.py; frontend src/api/client.ts (WEB_DOORS, websiteSignIn door), src/auth.tsx (NEET arena uses arenaSession again), src/rapid/GuestDoor.tsx (useCanSignIn), src/components/auth/ArenaDoor.tsx, src/rapid/LobbyTab.tsx; arena_web rebuilt"
+    stuck_count: 0
+    priority: "high"
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "neetlive.ai doors: GET /api/arena/neetlive-connect -> 302 to NEETLIVE_API/rapid-fire/connect (return_to https://jeelive-mobile.emergent.host/api/arena/neetlive-signin, cookie nl_rf_state); GET /api/arena/neetlive-signin swaps code at /rapid-fire/exchange with X-JL-Relay NEETLIVE_APP_KEY; student uid = 'nl-' + id, no phone kept; cookie nl_rf_web; GET /api/rf/nlweb/session|status, POST /api/rf/nlweb/signout; POST /api/rf/neetlive-signout (NEETLIVE_APP_KEY). Without NEETLIVE_APP_KEY (current preview): connect sends straight back as guest, nlweb/session 401 not_ready, switches neetlive_signin false -> NEET arena shows no sign-in buttons (as before). jeelive.ai doors unchanged. 46 backend tests pass (test_rf_website, edges, test_rf_neetlive)."
+    needs_retesting: true

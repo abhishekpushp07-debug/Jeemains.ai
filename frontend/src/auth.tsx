@@ -4,7 +4,6 @@ import { advanceAuthEpoch, ApiError, api, backFromBounce, clearAssetCache, clear
   setWebLostHandler, setWebStudent, webSession, webSignOut, webStatus, websiteSignIn, type WebPass } from "@/src/api/client";
 import { ARENA } from "@/src/arenaMode";
 import { setGuestMode } from "@/src/guestMode";
-import { ARENA_NEET } from "@/src/witcircle/arenaExam";
 import { storage } from "@/src/utils/storage";
 import { draftIndex, discardAllDrafts } from "@/src/drafts";
 import { flushDreams, setDreamAccount } from "@/src/dream/store";
@@ -162,9 +161,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const probe = (async () => {
     try {
       if (guest.current) return; // a guest never asks the website about a session
-      // The browser arena follows the jeelive.ai sign-in, never a PIN of its own; opened for NEET it plays as a guest at
-      // once (the neetlive.ai sign-in is not joined to it: no bounce to jeelive.ai).
-      if (ARENA) return ARENA_NEET ? await arenaGuest(version) : await arenaSession(version);
+      if (ARENA) return await arenaSession(version); // the browser arena follows its website's sign-in (jeelive.ai, or neetlive.ai for NEET), never a PIN of its own
       if (await storage.getItem<boolean>("jl_signed_out", false)) { await arenaGuest(version); return; }
       setSessionError("");
       for (let attempt = 0; ; attempt++) {
@@ -197,9 +194,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [acceptUser, sessionEnded, arenaGuest, arenaSession]);
 
   useEffect(() => {
-    // The browser arena's look at its jeelive.ai sign-in: every 25 s and whenever the tab is seen again (contract point 8).
-    // The NEET arena has no website sign-in to look at.
-    if (!ARENA || ARENA_NEET) return;
+    // The browser arena's look at its website sign-in: every 25 s and whenever the tab is seen again (contract point 8).
+    if (!ARENA) return;
     let alive = true;
     setWebLostHandler(code => { void leaveWeb(code); });
     const look = async () => {

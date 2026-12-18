@@ -181,10 +181,11 @@ class RFAccessGuard:
         # WhatsApp link pages are public HTML that reveal only a display name, subject and player code.
         # /api/rf/guest makes or brings back a guest (rf_guest.py) and hands out its grant, like /api/rf/access.
         # /api/rf/web/* follow the browser's jeelive.ai sign-in by its own httpOnly cookie, and the website's sign-out
-        # notice carries APP_SERVER_KEY (rf_website.py).
+        # notice carries APP_SERVER_KEY (rf_website.py); /api/rf/nlweb/* and /api/rf/neetlive-signout are neetlive.ai's.
         public = path in ('/api/rf/catalog', '/api/rf/cards', '/api/rf/access', '/api/rf/guest', '/api/rf/web/session', '/api/rf/web/status',
-                          '/api/rf/web/signout', '/api/rf/website-signout') or path.startswith(('/api/rf/invite/', '/api/rf/c/', '/api/rf/g/', '/api/rf/art/',
-                                                                                                  '/api/rf/pictures/'))  # V8: public NCERT figures
+                          '/api/rf/web/signout', '/api/rf/website-signout', '/api/rf/nlweb/session', '/api/rf/nlweb/status', '/api/rf/nlweb/signout',
+                          '/api/rf/neetlive-signout') or path.startswith(('/api/rf/invite/', '/api/rf/c/', '/api/rf/g/', '/api/rf/art/',
+                                                                           '/api/rf/pictures/'))  # V8: public NCERT figures
         if not public and scope['method'] != 'OPTIONS':
             try:
                 grant = await verified_grant(self.db, Headers(scope=scope).get('authorization', '').removeprefix('Bearer '))
@@ -194,11 +195,11 @@ class RFAccessGuard:
             if grant.get('guest') and students_only(path):
                 response = JSONResponse({'detail': STUDENTS_ONLY, 'code': 'students_only'}, status_code=403, headers={'Cache-Control': 'no-store'})
                 return await response(scope, receive, send)
-            if grant.get('web'):  # a browser's jeelive.ai sign-in: still on, and checked just now before a score (rf_website.py)
-                from rf_website import MESSAGES, web_gate
+            if grant.get('web'):  # a browser's website sign-in (jeelive.ai or neetlive.ai): still on, and checked just now before a score (rf_website.py)
+                from rf_website import web_gate
                 lost = await web_gate(self.db, grant, scope['method'], path)
                 if lost:
-                    response = JSONResponse({'detail': MESSAGES[lost], 'code': lost}, status_code=401, headers={'Cache-Control': 'no-store'})
+                    response = JSONResponse({'detail': lost[1], 'code': lost[0]}, status_code=401, headers={'Cache-Control': 'no-store'})
                     return await response(scope, receive, send)
             if not player_allowed(grant['uid']):
                 response = JSONResponse({'detail': SLOW_DOWN, 'code': 'slow_down'}, status_code=429, headers={'Retry-After': '2', 'Cache-Control': 'no-store'})

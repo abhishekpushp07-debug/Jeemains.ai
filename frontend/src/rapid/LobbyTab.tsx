@@ -28,11 +28,10 @@ import { WeakSprintStrip, useWeakTopics } from "./WeakSprint";
 import { WeakChapters, WeakSheet } from "./WeakSheet";
 import { useArenaFrameWatch, useStill } from "@/src/motion";
 import { useGuestMode } from "@/src/guestMode";
-import { StudentsOnly } from "./GuestDoor";
+import { StudentsOnly, useCanSignIn } from "./GuestDoor";
 import { GuestMoved } from "./GuestMoved";
 import Animated, { css } from "react-native-reanimated";
 import { WC_EXAM } from "@/src/witcircle/shown";
-import { ARENA_NEET } from "@/src/witcircle/arenaExam";
 import { NeetQuizSoon } from "@/src/witcircle/NeetQuizSoon";
 
 const NONE: Pick[] = [];
@@ -97,7 +96,7 @@ export function LobbyTab() {
   const [quick, setQuick] = useState<{ gang?: GangRow; friend?: Friend } | null>(null);
   const [busy, setBusy] = useState(false), [error, setError] = useState("");
   // A Rapid Fire guest (src/guestMode.ts): every game here, but friends and gangs come with signing in.
-  const guest = useGuestMode(), [friendsDoor, setFriendsDoor] = useState(false);
+  const guest = useGuestMode(), canSignIn = useCanSignIn(), [friendsDoor, setFriendsDoor] = useState(false);
   const cat = useCached<any>(`rf.catalog.${WC_EXAM}.portrait`, () => rf(`/catalog?exam=${WC_EXAM}`, uid));
   const prof = useGameProfile(uid), friends = useFriends(uid), gangs = useGangs(uid);
   const weak = useCached<WeakChapters>(uid ? `u.${uid}.revision.${WC_EXAM}` : null, () => rf(`/revision?exam=${WC_EXAM}`, uid), false);
@@ -156,7 +155,7 @@ export function LobbyTab() {
       <ErrorBox testID="rf-catalog-error" error={(gone(cat.error) ? undefined : cat.error) || (gone(prof.error) ? undefined : prof.error)} retry={() => { cat.reload(); prof.reload(); }} />
 
       <View style={styles.tiles}>
-        <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={guest ? (ARENA_NEET ? "App mein" : "Sign in karke") : online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => (guest ? setFriendsDoor(true) : router.push(go.challenge()))} />
+        <Tile testID="rf-play-friends" icon="friends" label="Play Friends" sub={guest ? (canSignIn ? "Sign in karke" : "App mein") : online ? `${online} online` : "Gang or friends"} badge={online} delay={300} narrow={narrow} onPress={() => (guest ? setFriendsDoor(true) : router.push(go.challenge()))} />
         <PictureTile testID="rf-duel-ai" label={WC_EXAM === "NEET" ? "PHY CHEM BIO" : "PHY CHEM MATHS"} sub="Revision" disabled={!can} onPress={() => start("ai")} />
         <Tile testID="rf-start-button" icon="bolt" label="Solo Sprint" sub={`${chosen} cards · ${CARD_SECONDS} s`} delay={2300} narrow={narrow} disabled={!can} onPress={() => start("solo")} />
       </View>

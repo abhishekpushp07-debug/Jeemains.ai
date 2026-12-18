@@ -476,9 +476,11 @@ export const backFromBounce = (() => {
   if (back) document.cookie = "jl_rf_back=; Max-Age=0; path=/api/arena; secure; samesite=lax";
   return back;
 })();
-/** A top-level visit to the website and back (never fetch, iframe or popup: Safari sends the website's cookie only so). */
+/** A top-level visit to the website and back (never fetch, iframe or popup: Safari sends the website's cookie only so).
+ *  The NEET arena (src/witcircle/arenaExam.ts) follows neetlive.ai's sign-in on doors of its own (backend rf_website.py). */
+const WEB_DOORS = ARENA_NEET ? "/nlweb" : "/web";
 export function websiteSignIn(prompt: "none" | "login" | "signup", next = window.location.pathname) {
-  window.location.assign(`${BACKEND}/api/arena/website-connect?${new URLSearchParams({ prompt, next }).toString()}`);
+  window.location.assign(`${BACKEND}/api/arena/${ARENA_NEET ? "neetlive" : "website"}-connect?${new URLSearchParams({ prompt, next }).toString()}`);
 }
 async function webFetch(path: string, method = "GET") {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
@@ -488,20 +490,20 @@ async function webFetch(path: string, method = "GET") {
 }
 /** The browser's jeelive.ai student and a Rapid Fire grant, or an ApiError whose code says why not. */
 export async function webSession(): Promise<WebPass> {
-  const res = await webFetch("/web/session");
+  const res = await webFetch(`${WEB_DOORS}/session`);
   const data = await res.json().catch(() => null);
   if (!res.ok || typeof data?.token !== "string" || typeof data?.user_id !== "string") {
     if (res.status === 401 && webUid) webLost?.(data?.code || "link_ended");
-    throw new ApiError(typeof data?.detail === "string" ? data.detail : "Rapid Fire could not check your jeelive.ai sign-in.", res.status, retryAfter(res), data?.code);
+    throw new ApiError(typeof data?.detail === "string" ? data.detail : `Rapid Fire could not check your ${ARENA_NEET ? "neetlive.ai" : "jeelive.ai"} sign-in.`, res.status, retryAfter(res), data?.code);
   }
   rfGrant = { token: data.token, uid: data.user_id, until: Date.parse(data.expires_at) };
   return data as WebPass;
 }
 /** The tab's own look, at least every 25 s (null: our server could not be asked this time). */
 export async function webStatus(): Promise<WebState | null> {
-  try { const res = await webFetch("/web/status"); const data = await res.json(); return res.ok ? data.state : null; } catch { return null; }
+  try { const res = await webFetch(`${WEB_DOORS}/status`); const data = await res.json(); return res.ok ? data.state : null; } catch { return null; }
 }
-export const webSignOut = () => webFetch("/web/signout", "POST").then(() => {}, () => {});
+export const webSignOut = () => webFetch(`${WEB_DOORS}/signout`, "POST").then(() => {}, () => {});
 export async function rapidAccess(userId: string): Promise<string> {
   if (!userId) throw new ApiError("Signing you in…", 0); // the account is still loading: nothing to exchange yet
   if (rfGrant?.uid === userId && rfGrant.until > Date.now() + 30000) return rfGrant.token;
