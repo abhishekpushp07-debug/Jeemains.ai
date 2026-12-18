@@ -16,7 +16,7 @@
 | Launch checklist | `memory/neetlive/LAUNCH_CHECKLIST.md` |
 | Owner's open list | `memory/neetlive/PENDING_OWNER.md` (top section) |
 | Capacity | `memory/neetlive/CAPACITY_STATEMENT.md` (owner), `CAPACITY_10M.md` (model), `INFRA_PLAN.md` |
-| Partner hand-overs | `memory/neetlive/WITCIRCLE_*`, `memory/neetlive/WITCARD_HANDOVER.md` |
+| Partner hand-overs | `memory/neetlive/WITCIRCLE_*`, `memory/neetlive/WITCARD_HANDOVER.md`, app-server API: `NEETLIVE_APP_API_V1.md`, `APP_GO_LIVE_P107.md`, `APP_TEAM_HANDOVER_P107.md`, `APP_API_PARITY_P107.md` |
 | Quality record | `memory/neetlive/QUALITY_P103B.md`, `PARITY_TABLE_P103.md`, `WALK_P103B*.json` |
 | Test credentials | `memory/test_credentials.md` |
 
@@ -37,6 +37,9 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 | Hinglish words | `python ../scripts/neetlive/hinglish_diff_p31.py` (expect DIFF 0) |
 | Drop leftover disposable DBs | `set -a && . ./.env && set +a && python ../scripts/neetlive/drop_isolated_dbs.py --apply` |
 | TEST cleanup / backup drill (preview only) | `python ../scripts/neetlive/test_cleanup103.py`, `python ../scripts/neetlive/backup_drill103.py` |
+| App-server API parity / keys / real-server flags | `python tests/app_api_parity_iso107.py`, `python tests/app_key_iso107.py`, `python tests/site_flags_real_iso107.py` |
+| App contract doc (after the parity run) | `python ../scripts/neetlive/app_contract107.py` |
+| Staging TEST accounts (preview) | `python ../scripts/neetlive/seed_staging107.py` |
 | Frontend build | `cd /app/frontend && yarn build` |
 
 ## 3. Every owner switch and its default
@@ -55,8 +58,9 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 | One solution, card AI for students, Yaad, App first | Off | their Super Admin cards |
 | Content check before a NEET paper goes Live (Phase 102) | On (`content_check`) | site flag; a failing paper stays Off with its Hinglish reason |
 | IndexNow | key file served; owner key optional | env INDEXNOW_KEY |
+| App connection keys for the Witcircle app's server (Phase 107) | On (`app_keys`); no key until the owner makes one; env APP_SERVER_KEY still works | Super Admin › App connection (APP_GO_LIVE_P107.md) |
 | Owner sign-in follows ADMIN_EMAIL / ADMIN_PASSWORD at every start (Phase 106) | On (`owner_sync`) | site flag; other owner accounts get `password_login_off: not_admin_email` (kept, not deleted) |
-| Site flags, NeetLive LOCAL On | `attempt_in_hub`, `unique_pictures`, `split_pack`, `batch_save`, `regrade_progress`, `board_live`, `live_day`, `infra_card`, `read_wait`, `content_check`, `same_origin_writes`, `auth_soft_address`, `staff_login_audit`, `result_split`, `grade_sweep`, `result_calm`, `owner_sync` | `backend/assets/exams/site.json`, `frontend/src/exam-site.json` |
+| Site flags, NeetLive LOCAL On | `attempt_in_hub`, `unique_pictures`, `split_pack`, `batch_save`, `regrade_progress`, `board_live`, `live_day`, `infra_card`, `read_wait`, `content_check`, `same_origin_writes`, `auth_soft_address`, `staff_login_audit`, `result_split`, `grade_sweep`, `result_calm`, `owner_sync`, `app_keys` | `backend/assets/exams/site.json`, `frontend/src/exam-site.json` |
 | Site flags, NeetLive LOCAL Off | `shifts` (NEET has no shifts), `auto_reread` | the same files |
 
 ## 4. Every owner task (handbook)
@@ -100,7 +104,9 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 | 15 | `/static/*` long cache, a real 301 and 404 | platform (Emergent Support) |
 | 16 | 10M scale-up | owner + platform |
 | 17 | Pillow 12 → 13 | agent (a separately tested pocket) |
-| 18 | **Redeploy so that 105 / 102 / 103b reach production** | owner (next step) |
+| 18 | **Redeploy** for the Phase 107 owner-sync fix + App connection | owner (next step) |
+| 19 | Witcircle app LIVE key on production (App connection) | owner |
+| 20 | WEBSITE_CEO_TOKEN (optional) | owner |
 
 ## 6. How to resume work
 - **Read first:** this file, then the newest resume note (`memory/neetlive/PHASE104_RESUME.md`), then G12_GATE.md.
@@ -189,6 +195,9 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 - `backend/tests/dry_run102.py`
 - `backend/tests/account_iso103b.py`
 - `backend/tests/owner_sync_iso106.py`
+- `backend/tests/site_flags_real_iso107.py`
+- `backend/tests/app_api_parity_iso107.py`
+- `backend/tests/app_key_iso107.py`
 - `backend/tests/sections_neet_iso22.py`
 - `backend/tests/chapters_iso182.py`
 - `backend/tests/book_publishing_ext170.py`

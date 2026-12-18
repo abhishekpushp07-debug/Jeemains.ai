@@ -564,3 +564,32 @@ Production (https://neetlive.ai, Phase 103e code = commit 21a668f) is the baseli
 - **Logs** carry counts only: no email, password or hash (REQ-673).
 - **JeeLive** has no `owner_sync` flag, so seeding stays exactly as before (REQ-675, JRN-586).
 - **Preview:** the only owner is preview-owner@neetlive.ai and its hash already matches the test-slot password, so the sync is a no-op. No suite needed a change: every isolated harness runs with lifespan off, so `seed_owner` never runs inside the suites.
+
+## Phase 107 P0 (18 Dec 2026): site-flag audit — the loader drops keys it doesn't know
+- **Defect:** `exam_site.load()` copies only the site.json keys that exist in the `JEELIVE` defaults. A flag added to site.json without a default is silently None in the real server.
+- **Audit:** every one of the 38 keys in the production code's site.json (HEAD, the code deployed on 18 Dec) was booted in a REAL server (uvicorn + server:app + lifespan) on a disposable DB. **Only `owner_sync` (Phase 106) was dropped.**
+  - All Phase 83–105 flags were effective, including `content_check`, `read_wait`, `live_day`, `board_live`, `grade_sweep`, `same_origin_writes`, `split_pack` and `batch_save`.
+  - The Witcircle / Wit Card feed switches are DB switches, not site.json, so the loader doesn't affect them.
+  - The frontend reads exam-site.json directly, with no list of allowed keys.
+- **Effect on production (code as of 18 Dec):**
+  - **Phase 106 owner sync never ran.** The real-server test on the production code shows that after a restart with a new ADMIN_PASSWORD, the OLD password still works (200) and the new one is refused (401).
+  - A new ADMIN_EMAIL would only add a second owner while the old one keeps working.
+  - **Phase 102 is not affected:** on the production code, bulk-publish refuses a broken NEET paper and Off → Live refuses an edited-broken one.
+- **Fix (preview, reaches production at the next redeploy):** `'owner_sync': False` and `'app_keys': False` were added to `JEELIVE` (so NeetLive's site.json switches them on and JeeLive stays off).
+- **Guard:** `tests/site_flags_real_iso107.py` (in REGRESSION_SET) boots the real app under both profiles and asserts that every site.json key is effective, plus owner_sync and content_check end to end over HTTP. On the fixed tree it passes 17 / 17; on the production tree it fails exactly on owner_sync (3 checks).
+- **Why the tests missed it:** owner_sync_iso106 set the flag by hand. It now also asserts that the flag comes from the file.
+
+## Phase 107 (18 Dec 2026): the Witcircle app-server API mirror
+- **Parity is proven, not assumed.** `app_api_parity_iso107` sends every brief path as the app's server sends it (relay key, `X-JeeLive-Student-IP`, `X-JL-Surface`, cookies, no Origin) under both profiles and compares envelope / field names / types / status, with values excluded (null matches any type, id-keyed maps compare their values).
+  - Result: same on all 42 paths. NeetLive adds only `class_level` in `/auth/me`.
+- **Paths not invented:** `/api/meta` and `/api/catalogue` are 404 on jeelive.ai too. They are mapped to `/api/health` + `meta.api_version` and to `/api/catalog/exams`, and sent to the app team as questions. `/profile` maps to `/auth/me` + `/profile/rank-details`.
+- **X-JL-Surface (NeetLive `app_keys`):**
+  - android / ios / web is stored as `surface` on the phone profile and as `surface_start` / `surface_submit` on the attempt, only where the field is still missing and only on the student's own attempt.
+  - Anything else is ignored. It never refuses, and no response body changes. JeeLive records nothing.
+- **App connection keys (NeetLive `app_keys`):**
+  - `secrets.token_urlsafe(32)` (43 characters) is shown once; only its SHA-256 is stored, with a separate fingerprint. The check is a constant-time compare, and the env APP_SERVER_KEY door is unchanged.
+  - At most 2 keys are active; a third is refused. Retiring the last active stored key is refused, even when the env key is set, so the screen never ends up with no stored key.
+  - Workers refresh the key list every 10 s (lifespan loop). Create / retire refresh at once on the worker that served them.
+  - Audit lines carry the fingerprint only. JeeLive has no routes (404) and accepts no stored key.
+- **class_level:** JeeLive has no student class field, so NeetLive adds `class_level` (11 / 12 / "dropper" / null) to `/auth/me` and the session user, with `PUT /api/profile/class-level`. The name is a question to the app team.
+- **Staging accounts:** two new TEST students (new, partway) made through the preview API and marked Test account, plus the existing "TEST G5 Student Done" (finished). `seed_staging107.py` re-opens the partway attempt when its time has run out.

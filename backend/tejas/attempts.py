@@ -257,6 +257,8 @@ async def start(id: str, data: Start, request: Request, u=Depends(current)):
     if wait:   # Phase 93 N: a calm answer, never an error page; the same start key later still opens the same attempt
         raise HTTPException(429, 'Thoda ruko, paper khul raha hai. Ek minute baad phir se Start dabao.', headers={'Retry-After': str(wait)})
     view = await _start(id, data, u)
+    from .phone import record_surface
+    await record_surface(request, view.get('id'), u['id'], 'surface_start')   # Phase 107 C: additive, X-JL-Surface only
     if wanted(request) and view.get('status') == 'active' and pilot(u) and isinstance(view.get('questions'), list):
         # the pack is the read's pack (with the asset revisions a read stamps; cached per pack, no extra read when warm)
         a = _STARTED.get(None)
@@ -612,7 +614,9 @@ class SubmitBody(BaseModel):
 
 
 @router.post("/attempts/{id}/submit", response_model=SubmissionReceipt)
-async def submit(id: str, bg: BackgroundTasks, response: Response, data: SubmitBody | None = None, u=Depends(current)):
+async def submit(id: str, bg: BackgroundTasks, response: Response, request: Request, data: SubmitBody | None = None, u=Depends(current)):
+    from .phone import record_surface
+    await record_surface(request, id, u['id'], 'surface_submit')   # Phase 107 C: additive, X-JL-Surface only
     h = await clocked_one(attempts, {"id": id, "user_id": u["id"]}, {"_id": 0, "status": 1, "deadline": 1, "live_solution.past_deadlines": 1})
     if h and h["status"] == "active" and h.get("deadline") and h["deadline"] - h["_database_now"] > 1:
         t0 = h["_database_now"]

@@ -1,0 +1,15 @@
+# Phase 107 resume note: Witcircle app-server API mirror (18 Dec 2026)
+- **State:** **CLOSED** 18 Dec 2026 on the independent check `/app/e1_test_reports/iteration_33.json` (13 / 13, 0 bugs). Close-out was docs only: the batch save is documented as an optional extra (`X-NL-Batch: 1`). Production gets Phase 107 and the Phase 106 owner-sync fix (P0) at the owner's next redeploy.
+- **Read:** G12 › Phase 107, NEETLIVE_APP_API_V1.md, APP_GO_LIVE_P107.md, APP_TEAM_HANDOVER_P107.md.
+- **Code:**
+  - `tejas/app_keys.py` (new);
+  - `tejas/phone.py` (stored keys in `app_server`, `surface()`, `record_surface`);
+  - `tejas/attempts.py` (surface on start / submit);
+  - `tejas/rank_details.py` (`PUT /profile/class-level`);
+  - `tejas/auth.py` (`class_level` in the view);
+  - `tejas/exam_site.py` (`owner_sync` / `app_keys` defaults);
+  - `tejas/route_contracts.py`, `server.py` (router + refresh loop), `assets/exams/site.json` + `frontend/src/exam-site.json` (`app_keys`);
+  - `frontend/src/features/admin/AdminAppConnection.js` + AdminWorkspace link.
+- **Suites:** `app_api_parity_iso107`, `app_key_iso107`, `site_flags_real_iso107` (all in REGRESSION_SET).
+- **Before a staging handover:** run `python scripts/neetlive/seed_staging107.py` (it re-opens the partway attempt). Regenerate the contract with `app_contract107.py` after a parity run.
+- **If e1 fails on "fixture is from another IST day":** `cd backend && set -a && . ./.env && set +a && python ../scripts/neetlive/seed_preview_g6.py`.

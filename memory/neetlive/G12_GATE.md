@@ -295,3 +295,44 @@ Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, 
 | F · preview | ✅ | The preview owner still signs in (200, role owner). No suite changes were needed |
 | X · regression | ✅ | Guards 129 / 129 (second run; the first run's 4 reds were redis-server missing after a pod restart: reinstalled, and infra 9 / 9, queue 4 / 4, g5 119 / 119 ×3, witcard 21 / 21 ×2 solo); e1 143 twice; smoke104 16 / 16; JeeLive same (27 / 17 / 6, iso83 7 / 9 as known, iter122 39, iter123 43); Witcircle byte-diff 0; yarn build OK; isolated DBs 4 / 0 |
 | Y · records | ✅ | DECISIONS, CHANGELOG, PENDING_OWNER #12 / P8, DEPLOY_GUIDE_OWNER, HANDOVER, PHASE106_RESUME.md |
+
+## Phase 106 defect found in Phase 107 (P0): owner_sync never ran in the real server
+- **Defect:** `exam_site.load()` drops site.json keys that are not in its JEELIVE defaults, and `owner_sync` wasn't there.
+- **Effect on production (18 Dec code):** the owner's new Live ADMIN_PASSWORD has not taken effect, and the old password still works. A real-server test on the production tree shows old 200 / new 401.
+- **Phase 106 had passed anyway:** iteration_32 and owner_sync_iso106 set the flag by hand.
+- **Fixed on the preview** (`'owner_sync': False`, `'app_keys': False` added to JEELIVE). Production gets it at the next redeploy.
+- **Audit of all 38 site.json keys** (DECISIONS › Phase 107 P0): only owner_sync was affected. Phase 102 content_check works on production, proven end to end over HTTP on the production tree.
+- **Guard:** `site_flags_real_iso107` boots the real app under both profiles and passes 17 / 17. owner_sync_iso106 now also asserts the flag comes from the file (24 / 24).
+
+## Phase 107: Witcircle app-server API mirror (parity proof, small gaps, handover pack). **CLOSED** (18 Dec 2026) on the independent check `/app/e1_test_reports/iteration_33.json` (13 / 13, 0 bugs)
+| Pocket | | Evidence |
+|---|---|---|
+| P0 · site-flag audit | ✅ | above; `tests/site_flags_real_iso107.py` 17 / 17 (real uvicorn + lifespan, disposable DB) |
+| A · inventory + parity | ✅ | `tests/app_api_parity_iso107.py` 54 / 54: 42 brief paths, the same envelope / fields / types / status on the JeeLive and NeetLive profiles; `APP_API_PARITY_P107.md`.<br>`/api/meta` and `/api/catalogue` are 404 on both and on live jeelive.ai, so they were mapped and sent as questions.<br>Live jeelive.ai: 7 public GETs at 1 per second match (NEETLIVE_APP_API_V1.md) |
+| B · relay behaviour | ✅ | same suite, both profiles:<br>- rate-limit rows carry the student IP; a wrong key is a plain request;<br>- refresh rotates the cookies (same names);<br>- 5 submits give one attempt, the same answer and one grade;<br>- report PDF bytes are identical on repeat |
+| C · X-JL-Surface | ✅ | NeetLive records android on sign-up (`surface`), start (`surface_start`) and submit (`surface_submit`). Unknown values are ignored, nothing is refused, and no response body changes. JeeLive records nothing |
+| D · app connection keys | ✅ | Super Admin › App connection (`AdminAppConnection.js`); `tejas/app_keys.py`; relay check in `phone.app_server`.<br>`tests/app_key_iso107.py` 21 / 21: shown once (43 characters), hash only, max 2 keys, the older retired, the last refused, owner-only (403 / 401), cross-worker refresh, the env key still works.<br>The scan finds 0 key hits in the DB, logs, later API answers and files. JeeLive: 404 and env only |
+| E · class_level + exam | ✅ | `exam` was already there ("NEET UG"). JeeLive has no student class field, so NeetLive adds `class_level` to `/auth/me` and the session user, with `PUT /api/profile/class-level` (a question to the app team) |
+| F · staging TEST accounts | ✅ | `scripts/neetlive/seed_staging107.py`: new 9000107001 (0 attempts), partway 9000107002 (1 active, 5 answers), finished 9000054055 (6 completed). test_credentials.md › Staging TEST accounts |
+| G · contract | ✅ | `NEETLIVE_APP_API_V1.md` (generated from the captured examples by `app_contract107.py`) |
+| H · go-live | ✅ | `APP_GO_LIVE_P107.md` |
+| I · handover | ✅ | `APP_TEAM_HANDOVER_P107.md` (no key values) |
+| X · regression | ✅ | see the table below |
+| Y · records | ✅ | DECISIONS, CHANGELOG, PENDING_OWNER #18–20, HANDOVER, PHASE107_RESUME.md, openapi snapshot 551 → 554 (none removed) |
+
+**Regression:**
+| Suite | Result |
+|---|---|
+| Guards (132 suites) | 131 / 132 green. `g5_accounts_iso43` failed 1 check ("built pages present") during the run and passes alone 119 / 119. It is an environment flake: the frontend build folder was momentarily missing (pod restart; redis-server also had to be reinstalled before the run) |
+| e1_tests | 143 passed × 4 in a row. The first runs failed only because the IST day rolled over, and re-running `seed_preview_g6.py` fixed that |
+| smoke104 | 16 / 16 |
+| JeeLive same | exam_pack 27 / 27, master_jee_series 17 / 17, t200 6 / 6, iso83 7 / 9 (known), iter122 39, iter123 43 |
+| Witcircle byte-diff | 80 vs 80 steps, 0 differences |
+| witcard_iso105 / owner_sync_iso106 | 21 / 21 · 24 / 24 |
+| A/B speed vs the start-of-G11 baseline | AB PASS, worst paired +2.2 % |
+| yarn build | compiled |
+| Disposable DBs | 19 / 15 isolated → 4 / 0 |
+
+**Phase 107 close-out (after iteration_33):**
+- **Docs only:** the contract (NEETLIVE_APP_API_V1.md, via app_contract107.py) and APP_TEAM_HANDOVER_P107.md now describe `POST /api/attempts/{id}/answers/batch` as an **optional NeetLive extra**. It needs `X-NL-Batch: 1` (otherwise 404, which is why the app-style test got 404). The jeelive.ai per-question `PUT /answers/{qid}` stays the supported path. No code changed.
+- **The Phase 106 defect and its fix are recorded above** ("Phase 106 defect found in Phase 107 (P0)"): owner_sync was dropped by the site loader and never ran on production (18 Dec code). It is fixed on the preview, guarded by `site_flags_real_iso107`, and **reaches production with the owner's next redeploy**.

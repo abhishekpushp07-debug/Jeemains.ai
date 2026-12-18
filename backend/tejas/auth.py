@@ -36,6 +36,9 @@ def view(u):
         result['pin_configured'] = u.get('pin_version', 0) > 0
         result['display_name'] = u.get('display_name') or None  # always in a student's answer (the app reads it); null = no name chosen
         result['analytics'] = not u.get('analytics_opt_out')  # Profile > Share usage analytics; the browser applies it at sign-in
+        from .exam_site import SITE
+        if SITE.get('app_keys'):   # Phase 107 E (NeetLive, additive): 11 / 12 / 'dropper', null until the student tells
+            result['class_level'] = u.get('class_level')
     return result
 
 

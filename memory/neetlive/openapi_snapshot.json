@@ -21707,6 +21707,57 @@
     ]
    }
   },
+  "/api/profile/class-level": {
+   "put": {
+    "tags": [
+     "Meri details"
+    ],
+    "summary": "Class Level",
+    "description": "Phase 107 E (NeetLive only): the student's class, 11 / 12 / dropper (null = not told). Read back in /auth/me as class_level.",
+    "operationId": "class_level_api_profile_class_level_put",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClassLevel"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "x-owner-policy": "own_account_class_level_only",
+    "x-role-scope": [
+     "authenticated_profile"
+    ],
+    "x-workload-tier": "control",
+    "x-idempotency-mode": "idempotent_set",
+    "x-body-limit-bytes": 4096,
+    "x-contract-stage": "pilot_ingress_not_qualified_live_cell",
+    "x-known-gaps": [
+     "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
+    ]
+   }
+  },
   "/api/high-chance/bank": {
    "get": {
     "tags": [
@@ -32464,6 +32515,135 @@
      "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
     ]
    }
+  },
+  "/api/admin/app-keys": {
+   "get": {
+    "tags": [
+     "App connection"
+    ],
+    "summary": "Listing",
+    "operationId": "listing_api_admin_app_keys_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "x-owner-policy": "owner_only_key_fingerprints_never_a_key",
+    "x-role-scope": [
+     "owner"
+    ],
+    "x-workload-tier": "normal",
+    "x-idempotency-mode": "read",
+    "x-body-limit-bytes": 0,
+    "x-contract-stage": "pilot_ingress_not_qualified_live_cell",
+    "x-known-gaps": [
+     "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
+    ]
+   },
+   "post": {
+    "tags": [
+     "App connection"
+    ],
+    "summary": "Create",
+    "operationId": "create_api_admin_app_keys_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "x-owner-policy": "owner_only_key_shown_once_hash_stored",
+    "x-role-scope": [
+     "owner"
+    ],
+    "x-workload-tier": "control",
+    "x-idempotency-mode": "audited_insert",
+    "x-body-limit-bytes": 4096,
+    "x-contract-stage": "pilot_ingress_not_qualified_live_cell",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EmptyPayload"
+       }
+      }
+     }
+    },
+    "x-known-gaps": [
+     "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
+    ]
+   }
+  },
+  "/api/admin/app-keys/{kid}/retire": {
+   "post": {
+    "tags": [
+     "App connection"
+    ],
+    "summary": "Retire",
+    "operationId": "retire_api_admin_app_keys__kid__retire_post",
+    "parameters": [
+     {
+      "name": "kid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Kid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "x-owner-policy": "owner_only_retire_never_the_last",
+    "x-role-scope": [
+     "owner"
+    ],
+    "x-workload-tier": "control",
+    "x-idempotency-mode": "audited_set",
+    "x-body-limit-bytes": 4096,
+    "x-contract-stage": "pilot_ingress_not_qualified_live_cell",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EmptyPayload"
+       }
+      }
+     }
+    },
+    "x-known-gaps": [
+     "MongoDB is canonical; replica/failover/load evidence and remaining legacy response DTO coverage are unqualified"
+    ]
+   }
   }
  },
  "components": {
@@ -34690,6 +34870,31 @@
      "class_level"
     ],
     "title": "ClassChange",
+    "type": "object"
+   },
+   "ClassLevel": {
+    "additionalProperties": false,
+    "properties": {
+     "class_level": {
+      "anyOf": [
+       {
+        "enum": [
+         11,
+         12,
+         "dropper"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Class Level"
+     }
+    },
+    "required": [
+     "class_level"
+    ],
+    "title": "ClassLevel",
     "type": "object"
    },
    "Clear": {

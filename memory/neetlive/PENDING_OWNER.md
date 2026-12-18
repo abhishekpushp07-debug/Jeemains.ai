@@ -24,6 +24,9 @@ Neeche ke purane sections sirf record hain. Kaam isi list se karo. Inmein se koi
 | 15 | Platform se poochhna (Emergent Support): `/static/*` ke liye long cache, aur asli 301 / 404 | Support ticket | Abhi bhi sab theek chalta hai, sirf thoda dheema hai |
 | 16 | 10M students tak scale karna (CDN, MongoDB cluster, Redis, workers) | CAPACITY_10M.md › F7, INFRA_PLAN.md §3 | Is pod par ≈ 2,000 full-flow students tak napa gaya hai |
 | 17 | Pillow 12 → 13 upgrade | Iske liye alag tested pocket chahiye (DEPENDENCY_AUDIT_P103.md) | Pillow 12 hi chalta rehta hai |
+| 18 | **Redeploy (18 Dec ke baad ka kaam):** owner sync ka asli fix (Phase 107 P0) + App connection | Save → Redeploy, phir agent se prod_check104 chalwao | Production par owner sync nahi chal raha: purana password hi chalta hai |
+| 19 | **Witcircle app ki LIVE key** | Redeploy ke baad https://neetlive.ai › Super Admin › App connection › "Naya app key banao", key app team ko alag se bhejo (APP_GO_LIVE_P107.md) | App ka server neetlive.ai se baat nahi kar sakta |
+| 20 | WEBSITE_CEO_TOKEN (optional, kam se kam 24 akshar) | Deploy settings › Secrets › Live, phir redeploy | /api/ceo/signups 503 deta hai |
 
 ## Purana record (history, isse pehle ke phases)
 

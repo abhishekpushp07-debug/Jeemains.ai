@@ -1,0 +1,28 @@
+{
+  "phase": "107",
+  "passed": 13,
+  "failed": 0,
+  "retest_needed": false,
+  "bugs": [],
+  "notes": [
+    {"severity": "medium", "type": "note", "title": "Batch save works on NeetLive, but only with the X-NL-Batch: 1 header; the app contract does not say so",
+     "evidence": "Web player (9000107002, attempt 6f20ef72…) calls POST /api/attempts/:id/answers/batch with X-NL-Batch: 1 → 200, and the indicator shows 'All responses saved'. The same batch call on a fresh tscheck attempt with the header → 200. Without the header it → 404 (this is on purpose; e1 test_tscheck_p94_batch checks it). openapi_snapshot.json lists the route with no header parameter. NEETLIVE_APP_API_V1.md line 643 shows 'POST /api/attempts/{id}/answers/batch → 404' and does not mention the header. An app team following the docs will think batch save is missing. Fix: write the X-NL-Batch header requirement in the contract and the handover."}
+  ],
+  "action_items": [],
+  "checks": [
+    {"criterion": "JRN-588 API parity", "name": "tests/app_api_parity_iso107.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 54 PASS 54 FAIL 0; APP_API_PARITY_P107.md rows /meta and /catalogue say 'not on jeelive.ai either (404 on both)'"},
+    {"criterion": "JRN-589/590 relay behaviour", "name": "tests/app_api_parity_iso107.py (relay/surface cases)", "lane": "backend", "status": "passed", "evidence": "PASS cookies same names on sign-up/sign-in/refresh; PASS REQ-682 NeetLive records X-JL-Surface=android on sign-up, start and submit; PASS REQ-695 JeeLive records no surface; this is part of the 54/54 run"},
+    {"criterion": "Phase 94 batch save reachable", "name": "p107-partway-player-batch-save", "lane": "browser", "status": "passed", "evidence": "REQS [\"POST /api/attempts/:id/answers/batch 200\"], 0 console errors, 'All responses saved' (390px)"},
+    {"criterion": "Phase 94 batch save reachable", "name": "e1_tests/test_tscheck_p107_staging.py::test_batch_save_reachable", "lane": "backend", "status": "passed", "evidence": "POST /api/attempts/{id}/answers/batch with X-NL-Batch:1 → 200 on a fresh tscheck student; without the header → 404 (on purpose, see notes)"},
+    {"criterion": "JRN-591/592 App connection keys", "name": "tests/app_key_iso107.py", "lane": "backend", "status": "passed", "evidence": "TOTAL 21 PASS 21 FAIL 0 (JeeLive 404, hash only, no real DB handle touched)"},
+    {"criterion": "JRN-591/592 App connection keys", "name": "e1_tests/test_tscheck_p107_staging.py::test_app_keys_auth", "lane": "backend", "status": "passed", "evidence": "GET /api/admin/app-keys signed out → 401; TEST student 9000107001 → 403; owner → 200"},
+    {"criterion": "JRN-591/592 App connection keys", "name": "p107-app-connection-owner", "lane": "browser", "status": "passed", "evidence": "/super-admin/app-connection shows app-connection-page and app-key-empty; create button is visible and was NOT pressed; 0 console errors"},
+    {"criterion": "JRN-593 staging TEST accounts", "name": "e1_tests/test_tscheck_p107_staging.py::test_staging_accounts", "lane": "backend", "status": "passed", "evidence": "9000107001 has 0 attempts; 9000107002 has 1 attempt with status 'active'; 9000054055 has completed attempts; /auth/me exam 'NEET UG', class_level key present (null)"},
+    {"criterion": "JRN-593 staging TEST accounts", "name": "neet-paper-journey-9000054055", "lane": "browser", "status": "passed", "evidence": "re-run: results, solutions and analysis open; 0 console errors"},
+    {"criterion": "Owner sync fix + site flags real", "name": "tests/site_flags_real_iso107.py + tests/owner_sync_iso106.py", "lane": "backend", "status": "passed", "evidence": "17/17 and 24/24; the suite boots uvicorn.Server(server.app, lifespan='on') and sets no flags by hand"},
+    {"criterion": "JRN-594 docs", "name": "doc review (NEETLIVE_APP_API_V1 / APP_GO_LIVE_P107 / APP_TEAM_HANDOVER_P107)", "lane": "backend", "status": "passed", "evidence": "All 3 docs exist; the contract has api_version, X-JL headers, cookies and delete examples; the handover has 'Four questions for you' (meta, catalogue, profile, class_level); the go-live steps are in Hinglish; grep found no owner password or key values (see the batch note)"},
+    {"criterion": "JRN-595 no regression", "name": "p103-student-journey-6000000933", "lane": "browser", "status": "passed", "evidence": "re-run: sign in, home, player, result, leaderboard; ERRS []"},
+    {"criterion": "JRN-595 no regression", "name": "e1_tests + smoke104", "lane": "backend", "status": "passed", "evidence": "pytest e1_tests: 143 passed (before the new file; the new file adds 3 more, all pass); smoke104 run through the bridge: SMOKE104 TOTAL 16 PASS 16 FAIL 0"}
+  ],
+  "fixture_disclosure": "As the briefing asked, one answer (option B on the current question) was saved on 9000107002's in-progress paper. No other seeded rows were changed. No app key was made."
+}

@@ -3,6 +3,17 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-18 NeetLive Phase 107: Witcircle app-server API mirror (CLOSED, iteration_33: 13 / 13, 0 bugs)
+- **Close-out (docs only):** the batch answer save is documented as an optional NeetLive extra (header `X-NL-Batch: 1`); the per-question `PUT /answers/{qid}` stays the supported path.
+- **The Phase 106 defect** (owner_sync dropped by the site loader) is fixed here (P0) and reaches production at the next redeploy.
+- **P0 fix (MACHINE):** `exam_site.JEELIVE` now has `owner_sync` and `app_keys`, because the loader had dropped `owner_sync`, so Phase 106 never ran in the real server. The new guard `site_flags_real_iso107` boots the real app.
+- **MACHINE:**
+  - Super Admin › App connection: owner-made app keys, shown once and stored as a hash only, max 2, rotation; the relay check accepts them alongside APP_SERVER_KEY.
+  - X-JL-Surface is recorded on sign-up / start / submit.
+  - `class_level` in `/auth/me`, plus `PUT /api/profile/class-level`.
+  - All NeetLive-only (`app_keys`) and additive; JeeLive unchanged.
+- **LOCAL:** the parity suite (42 paths, the same on both profiles), the app-key suite, staging seed, contract generator, go-live checklist, app-team handover, 3 staging TEST accounts, openapi snapshot 551 → 554.
+
 ## 2026-12-17 NeetLive Phase 106: production owner sign-in follows the saved ADMIN_EMAIL / ADMIN_PASSWORD
 - **CLOSED** on the independent check iteration_32 (9 / 9, 0 bugs, 0 action items). Production gets it at the next redeploy.
 - **MACHINE (backend):**

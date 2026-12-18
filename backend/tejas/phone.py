@@ -91,6 +91,23 @@ def _cloudflare(ip):
 
 
 APP_KEY_HEADER, APP_RELAY_HEADER, APP_STUDENT_IP = 'x-jeelive-app-key', 'x-jl-relay', 'x-jeelive-student-ip'
+APP_SURFACE, SURFACES = 'x-jl-surface', ('android', 'ios', 'web')
+
+
+def surface(request):
+    """Phase 107 C: the app's X-JL-Surface (android / ios / web), lower-cased; anything else (or nothing) -> None. Never refuses."""
+    from .exam_site import SITE
+    if not SITE.get('app_keys') or request is None:   # NeetLive only; JeeLive records stay exactly as today
+        return None
+    v = (request.headers.get(APP_SURFACE) or '').strip().lower()
+    return v if v in SURFACES else None
+
+
+async def record_surface(request, attempt_id, user_id, field):
+    v = surface(request)
+    if v and attempt_id:
+        from .db import attempts
+        await attempts.update_one({'id': attempt_id, 'user_id': user_id, field: {'$exists': False}}, {'$set': {field: v}})
 
 
 def app_server(request):
@@ -100,8 +117,11 @@ def app_server(request):
     None), and nothing differs."""
     want = os.environ.get('APP_SERVER_KEY', '')
     got = request.headers.get(APP_RELAY_HEADER) or request.headers.get(APP_KEY_HEADER, '')
-    if len(want) < 24 or not got or not hmac.compare_digest(got.encode(), want.encode()):
-        return False, None
+    env_ok = len(want) >= 24 and bool(got) and hmac.compare_digest(got.encode(), want.encode())
+    if not env_ok:
+        from .app_keys import match   # Phase 107 D: a key the owner made in Super Admin › App connection (NeetLive only)
+        if not match(got):
+            return False, None
     ip = _ip(request.headers.get(APP_STUDENT_IP) or (request.headers.get('x-forwarded-for') or '').split(',')[0])
     return True, ip.compressed if ip and ip.is_global else None
 
@@ -223,6 +243,8 @@ async def signup(data: PhoneSignupPayload, request: Request, response: Response)
         await db.tejas_phone_profiles.insert_one(profile.to_mongo())
     except DuplicateKeyError:
         raise HTTPException(409, 'This number already has a profile. Sign in instead.')
+    if surface(request):   # Phase 107 C: additive, X-JL-Surface only (NeetLive)
+        await db.tejas_phone_profiles.update_one({'id': pid}, {'$set': {'surface': surface(request)}})
     track_server('account_created', pid, {'method': 'phone', 'exam': EP.slug().split('-')[0], 'ref': ref}, key=pid)
     result = await new_session(profile.model_dump(by_alias=True, exclude={'id', 'pin_hash'}), response)
     await end_previous(request)

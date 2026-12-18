@@ -2,7 +2,7 @@
 GET /api/profile/rank-details -> {rank_details: <shape> | null, at: <ms>}; PUT the same body. The newer "at" wins; null with an "at" = removed.
 Removed with the account (account_delete.purge)."""
 import time
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field
@@ -15,7 +15,8 @@ from .request_contracts import Payload
 router = APIRouter(prefix='/api/profile', tags=['Meri details'])
 details = db.tejas_my_details
 _OWN = 'own_account_rank_details_only'
-CONTRACTS = {'rank_details.read': (_OWN, 'normal', 'read'), 'rank_details.save': (_OWN, 'control', 'newer_at_wins')}
+CONTRACTS = {'rank_details.read': (_OWN, 'normal', 'read'), 'rank_details.save': (_OWN, 'control', 'newer_at_wins'),
+             'rank_details.class_level': ('own_account_class_level_only', 'control', 'idempotent_set')}
 SKEW_MS = 10 * 60 * 1000
 Value = Annotated[str, Field(max_length=40)] | int | float | bool | None
 
@@ -77,3 +78,21 @@ async def save(body: RankDetails, u=Depends(current)):
     except DuplicateKeyError:
         pass
     return view(await details.find_one({'_id': u['id']}, {'details': 1, 'at': 1}))
+
+
+class ClassLevel(Payload):
+    class_level: Literal[11, 12, 'dropper'] | None
+
+
+@router.put('/class-level')
+async def class_level(body: ClassLevel, u=Depends(current)):
+    """Phase 107 E (NeetLive only): the student's class, 11 / 12 / dropper (null = not told). Read back in /auth/me as class_level."""
+    from .exam_site import SITE
+    from .db import users
+    if not SITE.get('app_keys') or u.get('access_type') != 'unverified_phone':
+        raise HTTPException(404, 'Not Found')
+    await users.update_one({'id': u['id']}, {'$set': {'class_level': body.class_level}})
+    return {'class_level': body.class_level}
+
+
+MODELS['rank_details.class_level'] = ClassLevel

@@ -59,6 +59,8 @@ async def owner_rows():
 async def main():
     H.use_neet(); await H.tdbmod.indexes(); await structure.seed()
     logging.getLogger('tejas.owner_sync').addHandler(Grab()); logging.getLogger('tejas.owner_sync').setLevel(logging.INFO)
+    from tejas import exam_site as ES
+    check('Phase 107 fix: the flag really comes from site.json (NeetLive load = True, JeeLive defaults = False)', ES.load().get('owner_sync') is True and ES.JEELIVE.get('owner_sync') is False)
     SITE['owner_sync'] = True
     # data that must survive: a reviewer, a student, a set
     rev_c, rev_id = await mkstaff('reviewer', 'rev106')

@@ -11,6 +11,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from starlette.datastructures import MutableHeaders
 from fastapi.exceptions import RequestValidationError
 from tejas.origins import ExplicitOriginCORS, configured_origins, origin_allowed, same_host
+from tejas import app_keys
 from tejas import (
     auth,
     content,
@@ -136,6 +137,8 @@ async def lifespan(app):
         app.state.live_flush = asyncio.create_task(_live_flush())
     from tejas.grade_sweeper import sweep_loop
     app.state.grade_sweep = asyncio.create_task(sweep_loop())   # Phase 95 C/D/P: NeetLive only (grade_sweep); returns at once elsewhere
+    from tejas.app_keys import refresh_loop as _app_keys_loop
+    app.state.app_keys = asyncio.create_task(_app_keys_loop())   # Phase 107 D: NeetLive only (app_keys); returns at once elsewhere
     from tejas.live_window import apply_to_upcoming
     await apply_to_upcoming()
     try:
@@ -488,6 +491,7 @@ for module in [
     witcircle_relay,
     content_check,
     owner_desk,
+    app_keys,
 ]:
     app.include_router(module.router)
 
