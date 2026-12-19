@@ -59,13 +59,13 @@ export default function Account() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface, paddingTop: insets.top + space.sm }}>
-      <ScreenHeader testID="account-header" backTestID="account-back-button" title="Account" eyebrow="JEELIVE profile" onBack={() => router.canGoBack() ? router.back() : router.replace(HOME_ROUTE)} />
+      <ScreenHeader testID="account-header" backTestID="account-back-button" title="Account" eyebrow="Your profile" onBack={() => router.canGoBack() ? router.back() : router.replace(HOME_ROUTE)} />
       <ScrollView contentContainerStyle={{ padding: space.lg, paddingTop: space.xs, paddingBottom: insets.bottom + space.xxl, gap: space.xl }}>
         <DCard testID="account-profile" style={styles.profile}>
           <View style={styles.avatar}><Glyph name="account-outline" size={28} color={colors.onSurface} stroke={1.4} /></View>
           <View style={{ flex: 1, gap: 2 }}>
             <T testID="account-name" w="heavy" size={18}>{mine || (user ? nameOf(user) : "Practice profile")}</T>
-            <T testID="account-phone-summary" size={13} color={colors.muted}>{user?.phone ? "Number ending " + user.phone.slice(-4) : "Signed-in JEELIVE profile"}</T>
+            <T testID="account-phone-summary" size={13} color={colors.muted}>{user?.phone ? "Number ending " + user.phone.slice(-4) : "Signed-in profile"}</T>
           </View>
         </DCard>
         {/* In the browser arena the name belongs to the jeelive.ai account (no website session here to change it from). */}
@@ -110,7 +110,7 @@ export default function Account() {
         </GroupList>
         <T testID="account-signout-note" size={12} color={colors.custom_eyebrow}>{ARENA
           ? "Sign out ends Rapid Fire on this browser for now. While you stay signed in on JEELIVE.AI, opening Rapid Fire again brings you back, so on a shared computer sign out on JEELIVE.AI too. Your name, PIN and account are changed on JEELIVE.AI."
-          : "Signing out clears this device’s session and cached question images. Saved answers and results stay with your existing JEELIVE account."}</T>
+          : "Signing out clears this device’s session and cached question images. Saved answers and results stay with your account."}</T>
       </ScrollView>
       <DSheet visible={sheet !== null} onClose={() => setSheet(null)} testID="signout-drafts-sheet" title="Unsynced work on this phone">
         <T size={13} color={colors.muted}>{sheet} attempt{sheet === 1 ? "" : "s"} still have answers waiting for server acknowledgement. They are not submitted or scored.</T>

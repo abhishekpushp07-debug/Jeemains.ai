@@ -1,5 +1,6 @@
 // Everything the Mission tab and its share card say, in short Hinglish, in one place.
 import { IconName } from "@/src/components/ui";
+import { MAKERS } from "@/src/witcircle/shown";
 
 export const MAKER = "Abhishek Pushp";
 export const LINK = "jeelive.ai";
@@ -26,7 +27,7 @@ export const POINTS: { icon: IconName; title: string; body: string }[] = [
 export const caption = (link: string) => [
   "🙏 Please share karo aur free education ko support karo!",
   "",
-  "JEELIVE.AI: 100% free JEE Main, BITSAT & COMEDK prep. Abhishek Pushp ne ise AI ke saath, apne kharche par banaya hai.",
+  `JEELIVE.AI: 100% free JEE Main, BITSAT & COMEDK prep. Abhishek Pushp ne ise khud, apne kharche par banaya hai. Content created by ${MAKERS}.`,
   "",
   "🧬 Har sawaal ka DNA 4,000+ PYQs analyse karke bana",
   "🎯 Target: har session 200+ marks ke sawaal isi Mock aur All India Test Series se",

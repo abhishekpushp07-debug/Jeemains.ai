@@ -1999,3 +1999,15 @@ witcircle_v6_11dec:
         agent: "main"
         comment: "Visible text only. 'AI step-by-step solution' -> 'Step-by-step solution' (robot icon -> lightbulb; website disclosure/model line replaced by 'This step-by-step solution can have mistakes; the supplied key and your score never change.'), 'AI Astra' -> 'Astra', '100% AI' ribbon -> '100% FREE', 'Score 200+ with AI' -> 'Score 200+', 'Built by AI after...' -> 'Built after...', Mission 'AI ke saath' -> 'khud', Analysis kicker 'KOI AI NAHI' dropped. Kept on purpose: brand/domain names JEELIVE.AI / jeelive.ai / neetlive.ai, the college branch name 'AI & Data Science', internal codes."
     needs_retesting: true
+
+  - task: "Website names out of the app's own words: 'Content created by IITians' (JEE) / 'AIIMSonians' (NEET)"
+    implemented: true
+    working: "NA"
+    file: "frontend: src/mission/MissionCard.tsx (signature 'Content created by <MAKERS>'), src/mission/copy.ts (share text, also 'AI ke saath' -> 'khud'), src/witcircle/HomeNeet.tsx, app/(tabs)/tests.tsx (NEET soon line), src/highchance/api.ts, src/score200/data.ts, app/score200/[track].tsx, src/analysis/Difficulty.tsx, src/misfire/web/WebMocksTab.tsx, app/misfire/mock/new.tsx, app/high-chance/{chapterwise,[subject]}.tsx, src/highchance/JeeMainPage.tsx, app/choice/{shuffle,index}.tsx, src/choice/api.ts, app/entry.tsx, app/account.tsx, src/components/BrandMark.tsx (a11y label without 'with AI')"
+    stuck_count: 0
+    priority: "medium"
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Where the app named jeelive.ai / neetlive.ai as the maker or source: now 'IITians'/'AIIMSonians' (MAKERS) or neutral words ('website', 'taiyaar ho raha hai'). Kept: browser arena (it lives on the website), privacy page, share links/addresses (https://jeelive.ai), file names, app-name labels (JEELIVE.AI -> Witcircle by the brand switch)."
+    needs_retesting: true

@@ -61,7 +61,7 @@ export const bestScore = (mocks: Mock[]) => mocks.reduce<Mock | null>((b, m) => 
 /** The mock the list points at: the first one in order the student can start or resume. */
 export const nextUp = (mocks: Mock[]) => mocks.find(m => m.state === "resume") ?? mocks.find(m => m.state === "start");
 
-export const FRESH_CLOSED = "Naya paper abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega.";
+export const FRESH_CLOSED = "Naya paper abhi taiyaar ho raha hai. Thodi der mein yeh khul jayega.";
 /** Asks jeelive.ai for a new weightage paper of this track on the recipe of published Mock `reference`; `key` = the
  *  same for every retry of this one request, so it is never made twice. When the website cannot make a valid paper it
  *  says why, and that reason is what the student reads. */

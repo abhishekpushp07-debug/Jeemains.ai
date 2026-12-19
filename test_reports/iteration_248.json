@@ -1,0 +1,30 @@
+{
+  "summary": "Frontend only, web preview 390x844, TEST account 9000004282, read-only (every non-GET outside /auth and rf/access stopped; only PUT rf/wc/type was stopped, no PIN change, no test submitted). New suite tests/t1_no_site_name_scan.py checked JEE and NEET (fresh context each, Class 12) over 31 screens per exam: 16/16 checks PASS. JEE: Mission letter signature reads 'Content created by IITians' and 'Creator, JEELIVE.AI' is gone. Account eyebrow reads 'Your profile' (shown in capitals by the style) and 'JEELIVE profile' is gone. Sign-up description reads 'Create a PIN for your account...'. NEET: Home card line 'AIIMSonians inhe bana rahe hain, jaldi aa rahe hain...', Tests tab soon line 'PYQs, mock tests aur All India series AIIMSonians bana rahe hain, jaldi aa rahe hain...' and Mission 'Content created by AIIMSonians'. None of these screens shows neetlive.ai. Site-name scan: no unexpected jeelive.ai or neetlive.ai on any screen. Remaining hits are all allowed: the JEELIVE.AI brand labels (Mission eyebrow and impact line, JEE Rank eyebrow, a Home share aria-label), the Mission card footer 'Please share karo · jeelive.ai' and the privacy page. The closed, soon and preview lines (High chance soonOf/CLOSED, chapter-wise closed, Choice sample/shuffle/CLOSED, Score 200 forge/sample/FRESH_CLOSED/look, Misfire mock new/WebMocksTab/JeeMainPage, choice api 404) cannot be reached with live data, so they were checked in the code diff: none names the site any more, and the remaining lowercase jeelive.ai strings are arena-only, comments, share-card footers or privacy. Regression: the 'AI' word scan t1_no_ai_word_scan.py all gave 0 hits. No red screens, except a crash when /series-share is opened directly with no params; iteration 246 already reported this crash and the scan's red flag comes from it.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "app/series-share.tsx", "issue": "Opened directly with no params it throws pageerror \"Cannot read properties of undefined (reading 'startsWith')\" (already reported in iteration 246, not part of this change).", "testID": "n/a", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mission (NEET mode)", "issues": ["The letter still says 'Taaki har JEE student 100% free mein padh sake' and the WhatsApp caption says '100% free JEE Main, BITSAT & COMEDK prep'. This JEE wording was there before this change; the owner may want NEET wording.", "The share-card footer link shows 'jeelive.ai' for NEET students too. This footer is allowed, but neetlive.ai may be wanted."]},
+      {"screen": "Home (JEE)", "issues": ["Share aria-labels mix the brand names: 'Share Witcircle with friends on WhatsApp' next to 'Share JEELIVE.AI in another app'."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/tests/t1_no_site_name_scan.py", "/app/tests/t1_no_ai_word_scan.py", "/app/test_reports/t1_nosite/"],
+  "action_items": [
+    "Optional: in NEET mode, change the Mission letter's 'har JEE student' wording, the caption's 'JEE Main, BITSAT & COMEDK prep' and the share footer link, if the owner wants NEET wording (all from before this change).",
+    "Optional: make the brand name in the Home share aria-labels consistent.",
+    "Optional: guard /series-share against missing params (crash from before this change)."
+  ],
+  "critical_code_review_comments": [
+    "MAKERS (src/witcircle/shown.ts:9) is fixed when the module loads from WC_EXAM. It worked in both fresh contexts. It is not known whether an exam switch inside the same session (wc-exam chooser without reload) updates MissionCard/HomeNeet/highchance strings, because module-level constants like soonOf/CLOSED read it once."
+  ],
+  "updated_files": ["/app/tests/t1_no_site_name_scan.py (new)"],
+  "success_rate": {"backend": "n/a (skipped)", "frontend": "100% (16/16 checks; 0 unexpected site-name hits; 0 'AI' hits)"},
+  "seed_data_creation": "None. No writes reached the server.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: python3 /app/tests/t1_no_site_name_scan.py [jee|neet|all] (each exam takes about 4 min; it chooses Class 12 and signs in 9000004282, read-only). It classifies hits as BRAND / SHARE-FOOTER / PRIVACY / SUSPECT. AI word regression: python3 /app/tests/t1_no_ai_word_scan.py all. The account eyebrow is shown in capitals, so compare without case. /choice/shuffle redirects to /choice/pick for this account."
+}

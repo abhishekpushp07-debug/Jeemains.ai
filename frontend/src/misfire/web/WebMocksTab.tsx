@@ -56,14 +56,14 @@ export function WebMocksTab({ uid }: { uid: string }) {
       <ChoiceHero testID="misfire-web-hero">
         <T w="heavy" size={11} color={ON_HERO.soft} style={heroStyles.kicker}>MISFIRE MOCK</T>
         <T w="heavy" size={21} color={ON_HERO.ink}>Galtiyon se JEE Main mock</T>
-        <T size={13} color={ON_HERO.soft}>Paper jeelive.ai par banega: timer, autosave, result aur Analysis har paper ki tarah. App aur website, dono par chalega. Jo sahi karoge, woh “Samajh gaya” ho jayenge.</T>
+        <T size={13} color={ON_HERO.soft}>Paper website par banega: timer, autosave, result aur Analysis har paper ki tarah. App aur website, dono par chalega. Jo sahi karoge, woh “Samajh gaya” ho jayenge.</T>
         <MakeMockButton testID="misfire-web-new" onPress={() => router.push({ pathname: "/misfire/mock/new", params: { web: "1" } } as any)} />
       </ChoiceHero>
       <ErrorBox error={list.error && !list.first ? "Mocks ki list abhi nahi aa paayi. Thodi der mein dobara try karo." : ""} retry={list.reload} testID="misfire-web-error" />
     </View>}
     renderItem={({ item }) => <WebMockCard m={item} onPress={() => router.push(webMockPath(item) as any)} />}
     ListEmptyComponent={list.loading && !list.first ? <View testID="misfire-web-loading" style={{ gap: space.md }}><Skeleton h={120} /><Skeleton h={120} /></View>
-      : list.first ? <DCard testID="misfire-web-empty"><Empty icon="fire" title="Abhi koi Misfire Mock nahi bana." body="Pehla mock banao. Woh yahan, My Tests mein aur jeelive.ai par, teeno jagah dikhega." /></DCard> : undefined}
+      : list.first ? <DCard testID="misfire-web-empty"><Empty icon="fire" title="Abhi koi Misfire Mock nahi bana." body="Pehla mock banao. Woh yahan, My Tests mein aur website par, teeno jagah dikhega." /></DCard> : undefined}
     ListFooterComponent={<View style={{ gap: space.sm }}>
       <ErrorBox error={list.moreError ? "Aur mocks abhi nahi aa paaye. Dobara try karo." : ""} testID="misfire-web-more-error" />
       {list.hasMore ? <Pill testID="misfire-web-more" kind="outline" label="Aur mocks dikhao" busy={list.busy} onPress={list.more} /> : null}

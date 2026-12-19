@@ -21,6 +21,7 @@ import { MovingSilk } from "@/src/score200/art";
 import { NoteTab } from "@/src/score200/NoteTab";
 import { MockRow } from "@/src/score200/MockRow";
 import { FreshCard } from "@/src/score200/FreshCard";
+import { MAKERS } from "@/src/witcircle/shown";
 
 const HERO = 292;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -49,7 +50,7 @@ export default function TrackScreen() {
   const d = res.data;
 
   const open = (m: Omit<Mock, "n">) => {
-    if (sample) { setNote("Preview: these are sample states. The real mocks open from jeelive.ai."); return; }
+    if (sample) { setNote("Preview: these are sample states. The real mocks open here when they are published."); return; }
     if (m.state === "start" && m.paper) router.push(`/set/${encodeURIComponent(m.paper)}` as any);
     else if (m.state === "resume" && m.attempt) { void warmAttempt(m.attempt); router.push(`/attempt/${encodeURIComponent(m.attempt)}` as any); }
     else if (m.state === "done" && m.attempt) router.push(`/result/${encodeURIComponent(m.attempt)}` as any);
@@ -91,7 +92,7 @@ export default function TrackScreen() {
           {!d ? (res.error ? null : <View testID="s200-track-loading" style={styles.list}>{[0, 1, 2, 3].map(i => <Skeleton key={i} h={76} />)}</View>) : <>
             {!d.ready ? <View testID="s200-track-soon" style={styles.soon}>
               <View style={[styles.dot, { backgroundColor: L.gold }]} />
-              <T size={13.5} w="semibold" color={colors.custom_s2Muted} style={{ flex: 1, lineHeight: 20 }}>The forge is hot. The mocks are being made on jeelive.ai; each one opens here by itself the day it is published.</T>
+              <T size={13.5} w="semibold" color={colors.custom_s2Muted} style={{ flex: 1, lineHeight: 20 }}>{`The forge is hot. The mocks are being made by ${MAKERS}; each one opens here by itself the day it is published.`}</T>
             </View> : null}
             {d.fresh_open ? <FreshCard track={track} fresh={d.fresh} start={next?.n ?? 1} sample={sample} onOpen={open}
               onMade={paper => { res.revalidate(); router.push(`/set/${encodeURIComponent(paper)}` as any); }} /> : null}

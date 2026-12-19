@@ -72,7 +72,7 @@ export function ShareCard() {
     <View style={styles.actions}>
       <Pill testID="home-share-whatsapp" icon="whatsapp" label={narrow ? "Share" : "Share on WhatsApp"} bg={colors.onSurfaceInverse} ink={colors.custom_royalDeep}
         style={styles.cta} onPress={shareAppWhatsApp} accessibilityLabel={`Share ${appName()} with friends on WhatsApp`} />
-      <Press testID="home-share-more" onPress={shareAppAnywhere} accessibilityLabel="Share JEELIVE.AI in another app" scaleTo={0.94} style={styles.more}>
+      <Press testID="home-share-more" onPress={shareAppAnywhere} accessibilityLabel="Share the app in another app" scaleTo={0.94} style={styles.more}>
         <Glyph name="share-variant" size={20} color={colors.onSurfaceInverse} />
       </Press>
     </View>

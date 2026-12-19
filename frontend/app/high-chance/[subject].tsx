@@ -79,7 +79,7 @@ export default function HighChanceSubject() {
                 <T testID="hc-hero-title" w="heavy" size={22} color={colors.custom_hcDeep}>{SHORT[s]} · {poolOf(bank, s)} sawaal</T>
                 <T size={13} color={colors.custom_hcSoft} style={{ lineHeight: 19 }}>Sabse zyada baar aane wale concepts ke sawaal. Ginti batao, ya khud chuno.</T>
               </LinearGradient>
-              {bank.sample ? <Notice testID="hc-look" tone="warning">PREVIEW: namoone ke sawaal. “Mock banao” asli maang jeelive.ai ko bhejta hai; website ka yeh hissa banne tak paper nahi banega.</Notice> : null}
+              {bank.sample ? <Notice testID="hc-look" tone="warning">PREVIEW: namoone ke sawaal. “Mock banao” asli maang website ko bhejta hai; website ka yeh hissa banne tak paper nahi banega.</Notice> : null}
               <RedTabs prefix="hc-way" value={way} onChange={setWay} items={[{ key: "random", label: "Random" }, { key: "pick", label: "Sawaal khud chuno" }]} />
               {way === "random" ? <DCard testID="hc-random" style={{ gap: space.md }}>
                 <View style={styles.head}>

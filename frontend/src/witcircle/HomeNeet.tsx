@@ -16,6 +16,7 @@ import { usesNativeTabs } from "@/src/navigation";
 import { HomeHeaderEnd } from "./ExamChip";
 import { ConfirmType } from "./ConfirmType";
 import { useStudentType } from "./type";
+import { MAKERS } from "./shown";
 import { CLASS_WORDS, targetYear } from "./words";
 
 type Tile = { id: string; icon: React.ComponentProps<typeof Glyph>["name"]; title: string; line: string; to: string };
@@ -69,7 +70,7 @@ export function HomeNeet() {
       <DCard testID="home-neet-tests-soon" style={st.soon}>
         <T w="bold" size={12} color={colors.brandText} style={st.eyebrow}>JALD AA RAHA HAI</T>
         <T w="heavy" size={17}>NEET tests, PYQs aur mocks</T>
-        <T size={13} color={colors.muted}>Ye neetlive.ai ke saath aayenge. Tab tak Quiz aur All India Rapid se roz practice karo.</T>
+        <T size={13} color={colors.muted}>{`${MAKERS} inhe bana rahe hain, jaldi aa rahe hain. Tab tak Quiz aur All India Rapid se roz practice karo.`}</T>
       </DCard>
     </ScrollView>
   );

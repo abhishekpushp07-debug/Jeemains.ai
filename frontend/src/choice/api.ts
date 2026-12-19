@@ -126,7 +126,7 @@ export async function askPaper(ask: PaperAsk, key: string): Promise<MadePaper> {
     made = await post<{ set_id?: unknown }>("/choice/papers", { exam: "jee-main", request_key: key, ...ask });
   } catch (e: any) {
     // The website does not make these papers yet.
-    if (e instanceof ApiError && (e.status === 404 || e.status === 405)) throw new ApiError("Paper banana abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapke chune sawaal yahin rahenge.", e.status);
+    if (e instanceof ApiError && (e.status === 404 || e.status === 405)) throw new ApiError("Paper banana abhi taiyaar ho raha hai. Thodi der mein yeh khul jayega; aapke chune sawaal yahin rahenge.", e.status);
     throw e;
   }
   if (typeof made?.set_id !== "string" || !/^[A-Za-z0-9_-]{6,80}$/.test(made.set_id)) throw new ApiError("Paper ban nahi paaya. Dobara try karo.", 502);

@@ -6,6 +6,7 @@
 import { ApiError, BACKEND, api, clearRapidAccess, post, rapidAccess } from "@/src/api/client";
 import { useCached } from "@/src/useCached";
 import { Counts, NONE, Question, SUBJECTS, Subject, minutesFor, splitOf } from "@/src/choice/api";
+import { MAKERS } from "@/src/witcircle/shown";
 
 export type HcSubject = { name: Subject; open: boolean; count: number };
 /** `look` = the owner's preview (never on the students' server): its PREVIEW switch shows; `sample` = made-up questions. */
@@ -24,8 +25,8 @@ export const subjectOfSlug = (slug?: string) => SUBJECTS.find(s => SLUG[s] === s
 /** A mock's least and most questions (the owner's rule: 75 at most; a three-subject mock has at least one of each). */
 export const MOST = 75, LEAST_MIX = 3;
 /** "PHY 300: jald aa raha hai. …" (a box, or the big button, tapped before the website has put its questions up). */
-export const soonOf = (name: string) => `${name}: jald aa raha hai. Sawaal jeelive.ai par lag rahe hain; jaise hi lagenge, yeh yahin khul jayega.`;
-export const CLOSED = "High chance mock abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapki ginti yahin rahegi.";
+export const soonOf = (name: string) => `${name}: jald aa raha hai. Sawaal ${MAKERS} laga rahe hain; jaise hi lagenge, yeh yahin khul jayega.`;
+export const CLOSED = "High chance mock abhi taiyaar ho raha hai. Thodi der mein yeh khul jayega; aapki ginti yahin rahegi.";
 
 async function get<T>(path: string, uid: string, signal: AbortSignal, again = true): Promise<T> {
   const token = await rapidAccess(uid);

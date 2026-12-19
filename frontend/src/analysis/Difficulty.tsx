@@ -68,7 +68,7 @@ export function Difficulty({ an, onDrill, onOpen }: SectionProps) {
     : LEVELS.filter(l => levels[l]?.count).map(l => ({ key: l, label: L[l], short: L[l], fill: TONE[LEVEL_TONE[l]].fill, tone: LEVEL_TONE[l], x: levels[l] }));
   const kicker = (lv.four ? FOUR.map(lv.word) : [L.easy, L.moderate, L.tough].filter(Boolean)).join(" · ").toUpperCase() || undefined;
   const note = !lv.four ? `${sources ? `Level kahan se aaya: ${sources}. ` : ""}Jahan data kam hai wahan Not rated likha hai, andaaza nahi lagaya.`
-    : lv.look ? "PREVIEW: yeh level namoone ke hain, jeelive.ai ke nahi."
+    : lv.look ? "PREVIEW: yeh level namoone ke hain, asli nahi."
     : `${sources ? `Level kahan se aaya: ${sources}. ` : ""}${counted?.unrated.count ? `Jis sawaal ka level nahi aaya, wahan ${lv.word("unrated")} likha hai.` : ""}`.trim() || undefined;
   return <>
     <Pills id="difficulty-subject" value={name} onChange={setName} items={[["all", "Sab subjects"], ...d.by_subject.map((s: any) => [s.name, s.name] as [string, string])]} />

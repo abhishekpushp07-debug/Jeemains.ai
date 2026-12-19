@@ -126,7 +126,7 @@ export default function StudentChoice() {
             body="Student Choice ke sawaal JEE Main ke chapter-wise sawaal hi hain. Abhi koi chapter khula nahi mila. Thodi der mein dobara dekho, ya chapter-wise tests kholo."
             action={<Pill testID="choice-open-chapters" label="Chapter-wise tests" iconRight="arrow-right" onPress={() => router.push("/catalogue?slug=jee-main&kind=chapters")} />} /></DCard>
             : <>
-              {open.sample ? <Notice testID="choice-sample" tone="warning">SAMPLE: yeh chapters aur sawaal sirf dikhane ke liye bane hain. Asli chapters ke saath paper jeelive.ai banayega.</Notice> : null}
+              {open.sample ? <Notice testID="choice-sample" tone="warning">SAMPLE: yeh chapters aur sawaal sirf dikhane ke liye bane hain. Asli chapters ke saath paper website banayegi.</Notice> : null}
               <View style={{ gap: space.md }}>
                 {open.pick ? <Way testID="choice-way-pick" icon="format-list-checks" title="Sawaal khud chuno" onPress={() => router.push("/choice/pick")}
                   body={open.shuffle ? "Subject, phir chapters. Phir sawaal khud chuno, ya bas ginti batao: unhi chapters se random sawaal aa jayenge."

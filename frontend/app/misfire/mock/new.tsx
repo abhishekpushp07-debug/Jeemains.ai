@@ -124,7 +124,7 @@ export default function NewMisfireMock() {
       // The website's own "no" (409 switched off / already made, 422 counts or chapters, 429 five a day): the same ask
       // again cannot help, so the sheet offers to change the choice instead of "Dobara try karo".
       const final = e instanceof ApiError && [409, 422, 429].includes(e.status);
-      setMaking({ web: true, final, error: down ? "jeelive.ai abhi jawab nahi de raha. Thodi der mein dobara try karo; aapki ginti aur chapters yahin rahenge."
+      setMaking({ web: true, final, error: down ? "Website abhi jawab nahi de rahi. Thodi der mein dobara try karo; aapki ginti aur chapters yahin rahenge."
         : e?.message || "Mock abhi nahi ban paaya. Thodi der mein dobara try karo." });
     }
   }
@@ -165,7 +165,7 @@ export default function NewMisfireMock() {
           <T w="heavy" size={11} color={ON_HERO.soft} style={heroStyles.kicker}>{look ? "MISFIRE MOCK" : "OFFLINE MISFIRE"}</T>
           <T w="heavy" size={22} color={ON_HERO.ink}>Apni galtiyon ka JEE Main mock</T>
           <T testID="mock-new-hero-body" size={13} color={ON_HERO.soft}>{look
-            ? `Sirf woh sawaal jo aapse galat hue ya chhoot gaye. Paper jeelive.ai par banega: app aur website dono par chalega. Har subject ke 25 tak: ${caps} min.`
+            ? `Sirf woh sawaal jo aapse galat hue ya chhoot gaye. Paper website par banega: app aur website dono par chalega. Har subject ke 25 tak: ${caps} min.`
             : `Sirf woh sawaal jo aapse galat hue ya chhoot gaye. Internet na ho to phone par rakhe papers se. Har subject ke 25 tak: ${caps} min.`}</T>
           {p ? <View style={heroStyles.counts}>
             {SUBJECTS.map((s, i) => <View key={s} style={[heroStyles.count, i > 0 && heroStyles.countLine]}>
@@ -242,10 +242,10 @@ export default function NewMisfireMock() {
         </View> : making?.web ? <View testID="mock-making-progress" style={{ gap: space.md }}>
           <View style={styles.progressRow}>
             <Icon name="fire" size={20} color={colors.custom_chipBlood} />
-            <T testID="mock-making-step" w="bold" size={14} style={{ flex: 1 }}>jeelive.ai aapki galtiyon se paper bana raha hai…</T>
+            <T testID="mock-making-step" w="bold" size={14} style={{ flex: 1 }}>Aapki galtiyon se paper ban raha hai…</T>
           </View>
           <View style={styles.track}><View style={[styles.fill, { width: "40%" }]} /></View>
-          <T size={12} color={colors.muted}>Paper website par banta hai: timer, autosave, result aur Analysis har paper ki tarah. App aur jeelive.ai, dono par chalega.</T>
+          <T size={12} color={colors.muted}>Paper website par banta hai: timer, autosave, result aur Analysis har paper ki tarah. App aur website, dono par chalega.</T>
         </View> : <View testID="mock-making-progress" style={{ gap: space.md }}>
           <View style={styles.progressRow}>
             <Icon name={step?.step === "keys" ? "key-variant" : "shuffle-variant"} size={20} color={colors.custom_chipBlood} />

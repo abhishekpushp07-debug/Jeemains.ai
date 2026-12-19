@@ -35,7 +35,7 @@ export function MissionCard({ width, helped = 0, name = "" }: { width: number; h
         <View style={[s.rule, { width: 22 * u }]} />
         <View style={{ flex: 1 }}>
           <CT color={c.custom_mGold} style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 17 * u, lineHeight: 21 * u }}>{MAKER}</CT>
-          <CT size={9.5 * u} color={c.custom_mInk} style={{ lineHeight: 12 * u }}>Creator, JEELIVE.AI</CT>
+          <CT size={9.5 * u} color={c.custom_mInk} style={{ lineHeight: 12 * u }}>{`Content created by ${MAKERS}`}</CT>
         </View>
         <View style={[s.seal, { width: 42 * u, height: 42 * u, borderRadius: 21 * u, borderWidth: 2 * u }]}>
           <LinearGradient colors={[c.custom_mGoldLight, c.custom_mGold, c.custom_mGoldDeep]} start={{ x: 0.2, y: 0 }} end={{ x: 0.8, y: 1 }} style={StyleSheet.absoluteFill} />

@@ -72,7 +72,7 @@ export default function Entry() {
       <BrandMark testID="entry-brand" />
       <T testID="entry-eyebrow" size={11} w="bold" color={colors.brandText} style={styles.eyebrow}>{ARENA ? "RAPID FIRE · ONE ACCOUNT" : "YOUR PRACTICE. ONE ACCOUNT."}</T>
       <T testID="entry-title" size={30} w="heavy">{signup ? "Start your next chapter." : "Welcome back."}</T>
-      <T testID="entry-description" size={14} color={colors.muted}>{signup ? "Create a PIN for your JEELIVE.AI account. It works on the website and the app too." : "Sign in with the same mobile number and PIN you use on our website."}</T>
+      <T testID="entry-description" size={14} color={colors.muted}>{signup ? "Create a PIN for your account. It works on the website and the app too." : "Sign in with the same mobile number and PIN you use on our website."}</T>
     </Animated.View>
     {/* Quiz (the owner, 7 Dec 2026): Rapid Fire at once as a guest, no sign-up; and Rank beside it, the same way (the
         owner, 17 Dec 2026): one card, two portals. Also on a match link (the seat needs an account, but a guest is never

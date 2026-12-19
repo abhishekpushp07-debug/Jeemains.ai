@@ -17,7 +17,7 @@ onNameSaved(forgetBoards); // also when the name was written on the Account scre
 
 /** The whole All India series' leaderboard (every live day's Score added up) is asked through the same hook under this name. */
 export const SERIES_BOARD = "series:all-india-jee";
-const whole = (id: string) => id.startsWith("series:");
+const whole = (id: string) => !!id?.startsWith("series:"); // an address opened without its id asks nothing that exists
 const boardPath = (id: string) => (whole(id) ? `/series/${id.slice(7)}/leaderboard` : `/attempts/${id}/leaderboard`);
 
 /**

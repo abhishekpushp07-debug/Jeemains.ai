@@ -13,7 +13,7 @@ const LIGHT_LOGO = Object.entries(logoInk).reduce((xml, [from, to]) => xml.split
 export function BrandMark({ testID = "brand-mark", height = 56 }: { testID?: string; height?: number }) {
   // Witcircle part 7: the placeholder Witcircle mark while the owner has "brand" on.
   if (useWcSwitches().brand) return <WitcircleMark testID={testID} height={height} />;
-  return <View testID={testID} style={[styles.logo, { height, width: height * 2.5 }]} accessibilityLabel="JEELIVE.AI — Score 200+ with AI" accessibilityRole="image">
+  return <View testID={testID} style={[styles.logo, { height, width: height * 2.5 }]} accessibilityLabel="JEELIVE.AI — Score 200+" accessibilityRole="image">
     <View testID={`${testID}-original-loaded`} style={StyleSheet.absoluteFill}><SvgXml xml={LIGHT_LOGO} width="100%" height="100%" /></View>
   </View>;
 }

@@ -31,7 +31,7 @@ const STEPS = [-5, -1, 1, 5];
 /** "Physics", "Physics aur Maths", "Physics, Chemistry aur Maths" */
 const named = (subjects: Subject[]) => subjects.map(s => SHORT[s]).join(", ").replace(/, ([^,]+)$/, " aur $1");
 // The website does not make these papers yet (its door does not know the way).
-const CLOSED = "Random sawaal abhi jeelive.ai se jud raha hai. Thodi der mein yeh khul jayega; aapke chapters aur ginti yahin rahenge.";
+const CLOSED = "Random sawaal abhi taiyaar ho rahe hain. Thodi der mein yeh khul jayega; aapke chapters aur ginti yahin rahenge.";
 
 /** − 5, − 1, the number with a short word under it, + 1, + 5. A button rests when nothing can be taken or added that way
  *  (`least` = the count's floor: the questions its chapters were given one by one). */
@@ -141,7 +141,7 @@ export default function RandomFromChapters() {
               </View>)}
             </View>
           </ChoiceHero>
-          {bank.shuffle_look ? <Notice testID="choice-shuffle-look" tone="warning">PREVIEW: yeh screen abhi sirf dekhne ke liye khuli hai. Paper jeelive.ai banayega, jab website ka yeh hissa ban jayega.</Notice> : null}
+          {bank.shuffle_look ? <Notice testID="choice-shuffle-look" tone="warning">PREVIEW: yeh screen abhi sirf dekhne ke liye khuli hai. Paper website banayegi, jab website ka yeh hissa ban jayega.</Notice> : null}
 
           <DCard testID="choice-shuffle-total" style={{ gap: space.md }}>
             <View style={styles.head}>

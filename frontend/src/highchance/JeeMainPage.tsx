@@ -114,7 +114,7 @@ export function JeeMainPage() {
         <CountPicker id="jee-hc-count" value={value} least={LEAST_MIX} most={most} quick={QUICK} note="sawaal" onChange={setN} />
         <HcMakeup testID="jee-hc-makeup" counts={counts} bank={bank} />
         <T testID="jee-hc-rule" size={12.5} color={colors.custom_softText} style={{ lineHeight: 19 }}>{RULE(bank, value)} Pehle woh sawaal aate hain jo aapne kisi High chance mock mein abhi tak nahi kiye.</T>
-        {sample ? <Notice testID="jee-hc-sheet-look" tone="warning">PREVIEW: “Mock banao” asli maang jeelive.ai ko bhejta hai. Website ka yeh hissa banne tak paper nahi banega.</Notice> : null}
+        {sample ? <Notice testID="jee-hc-sheet-look" tone="warning">PREVIEW: “Mock banao” asli maang website ko bhejta hai. Website ka yeh hissa banne tak paper nahi banega.</Notice> : null}
         {mock.error ? <Notice testID="jee-hc-error" tone="error">{mock.error}</Notice> : null}
         <Pill testID="jee-hc-make" size="lg" icon="bullseye-arrow" label="Mock banao" busy={mock.busy} onPress={() => void mock.make({ mode: "random", counts }, () => setSheet(false))} />
       </DSheet> : null}

@@ -49,7 +49,7 @@ export default function HcChapterwise() {
         initialNumToRender={12} showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: space.xl, gap: space.sm }}
         ListHeaderComponent={<View style={styles.top}>
-          {gate.known && !gate.open ? <Empty testID="hc-cw-closed" icon="clock-outline" title="Chapter-wise abhi shuru nahi hua." body="Jaise hi jeelive.ai par khulega, yeh yahin khul jayega."
+          {gate.known && !gate.open ? <Empty testID="hc-cw-closed" icon="clock-outline" title="Chapter-wise abhi shuru nahi hua." body="Jaise hi khulega, yeh yahin khul jayega."
             action={<Pill testID="hc-cw-closed-back" kind="outline" label="JEE Main par wapas" onPress={back} />} /> : null}
           <ErrorBox testID="hc-cw-error" error={list.error} retry={list.reload} />
           {!ready && !(gate.known && !gate.open) && !list.error ? <View testID="hc-cw-loading" style={{ gap: space.sm }}><Skeleton h={120} /><Skeleton h={60} /><Skeleton h={60} /></View> : null}
