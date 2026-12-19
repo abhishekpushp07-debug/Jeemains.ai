@@ -22,6 +22,7 @@ from urllib.parse import urlencode
 
 import httpx
 import jwt
+from cryptography.exceptions import InvalidTag
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.routing import APIRoute
@@ -44,6 +45,12 @@ class _DoorRoute(APIRoute):
             return handler
 
         async def gated(request):
+            if _neet():   # Phase 113: NeetLive's own doors; the server doors read nothing before the Rapid Fire key is checked
+                if self.path != '/api/rapid-fire/connect':
+                    refused = await _rf_gate(request, self.path.rsplit('/', 1)[-1])
+                    if refused:
+                        return refused
+                return await handler(request)
             if not RETURNS or not APP_API:
                 return JSONResponse({'detail': NOT_AVAILABLE}, status_code=503, headers={'Retry-After': '3600', **NO_STORE})
             return await handler(request)
@@ -67,7 +74,10 @@ _READ = ('public_rapid_fire_sign_in_no_personal_data', 'normal', 'read')
 CONTRACTS = {'rapid_fire_link.connect': _READ, 'rapid_fire_link.state': _READ,
              'rapid_fire_link.exchange': ('rapid_fire_server_one_time_code_pkce', 'normal', 'single_use_code'),
              'rapid_fire_link.check': ('rapid_fire_server_link_status', 'normal', 'read_ends_dead_links'),
-             'rapid_fire_link.set_switch': ('owner_only_rapid_fire_card_words', 'control', 'idempotent_set_audited')}
+             'rapid_fire_link.set_switch': ('owner_only_rapid_fire_card_words', 'control', 'idempotent_set_audited'),
+             'rapid_fire_link.rf_keys_list': ('owner_only_rapid_fire_key_fingerprints_never_a_key', 'normal', 'read'),
+             'rapid_fire_link.rf_key_create': ('owner_only_rapid_fire_key_shown_once_encrypted', 'control', 'audited_insert'),
+             'rapid_fire_link.rf_key_retire': ('owner_only_rapid_fire_key_retire_never_the_last', 'control', 'audited_set')}
 _pushes = set()
 
 
@@ -126,6 +136,8 @@ async def _who(request, jar):
 
 
 def _server_only(request):
+    if _neet():   # Phase 113: NeetLive's door gate has already checked the Rapid Fire key (app keys never open these doors)
+        return
     from .phone import app_server
     if not app_server(request)[0]:
         raise HTTPException(403, SERVER_ONLY, headers=NO_STORE)
@@ -141,11 +153,13 @@ def _back(return_to, **params):
 @router.get('/rapid-fire/connect', include_in_schema=False)
 async def connect(request: Request, return_to: str = Query(), state: str = Query(), challenge: str = Query(),
                   prompt: str = Query('none', pattern='^(none|login|signup)$')):
-    if return_to not in RETURNS or not STATE.fullmatch(state) or not CHALLENGE.fullmatch(challenge):   # every bad value, any length: 400
+    if return_to not in (_neet_returns() if _neet() else RETURNS) or not STATE.fullmatch(state) or not CHALLENGE.fullmatch(challenge):   # every bad value, any length: 400
         raise HTTPException(400, 'This Rapid Fire sign-in link is not valid.')
     try:
         await _limit(request, 'connect', 120)
     except HTTPException:   # too many bounces from one network: back as a guest, never an error page (app's ask, 8 Dec)
+        return RedirectResponse(_back(return_to, guest='1', state=state), 302, headers=NO_STORE)
+    if _neet() and not await _rf_keys():   # Phase 113 REQ-772: no Rapid Fire key yet, so no code nobody could use
         return RedirectResponse(_back(return_to, guest='1', state=state), 302, headers=NO_STORE)
     jar = Response()
     u, sid = await _who(request, jar)
@@ -194,16 +208,22 @@ async def exchange(body: Exchange, request: Request, response: Response):
     c = await codes.find_one_and_update({'_id': _hash(body.code), 'used_at': None, 'expires_at': {'$gt': datetime.now(timezone.utc)}},
                                         {'$set': {'used_at': now()}})   # used once; the record expires by itself (TTL)
     if not c or c['return_to'] != body.return_to or not secrets.compare_digest(_challenge(body.verifier), c['challenge']):
+        await _meter('exchange', 'refused: code not valid')
         raise HTTPException(400, GONE)
     alive = (await _alive([c])).get(c['sid'])
     if not alive:
+        await _meter('exchange', 'refused: code not valid')
         raise HTTPException(400, GONE)
     s, p = alive
     link = _token()
     until = s['expires_at'] if s['expires_at'].tzinfo else s['expires_at'].replace(tzinfo=timezone.utc)
     await links.insert_one({'_id': _hash(link), 'sid': c['sid'], 'user_id': c['user_id'], 'created_at': now(), 'ended_at': None,
                             'expires_at': until + timedelta(days=1)})
-    return {'link': link, 'student': {'id': p['id'], 'name': p.get('display_name') or p.get('name') or 'Learner', 'mobile': p['phone']}}
+    name = p.get('display_name') or p.get('name') or 'Learner'
+    if _neet():   # Phase 113 REQ-762/763: the stable id and the first name only, never the phone
+        await _meter('exchange', 'ok')
+        return {'student': {'id': p['id'], 'name': (name.split() or ['Learner'])[0]}, 'link': link}
+    return {'link': link, 'student': {'id': p['id'], 'name': name, 'mobile': p['phone']}}
 
 
 @router.post('/rapid-fire/check')
@@ -220,10 +240,13 @@ async def check(body: Check, request: Request, response: Response):
     if dead:
         await links.update_many({'_id': {'$in': dead}, 'ended_at': None}, {'$set': {'ended_at': now(), 'ended_reason': 'ended'}})
     on = {h for h, r in rows.items() if not r.get('ended_at') and r['sid'] in alive}
+    await _meter('check', f'ok: {len(asked)} links')
     return {'links': {i: hashed.get(i) in on for i in asked}}
 
 
 async def _push(hashes, reason):
+    if _neet():
+        return await _neet_push(hashes)
     if not APP_API:  # no app server configured: nothing to tell, no request
         return
     for wait in PUSH_WAITS:
@@ -262,6 +285,8 @@ async def is_on():
 
 @router.get('/rapid-fire/state')
 async def state():
+    if _neet():   # Phase 113 REQ-754: the app's health answer; one_sign_in stays as an additive field
+        return {'ok': True, 'one_sign_in': await is_on()}
     return {'one_sign_in': await is_on()}
 
 
@@ -271,3 +296,168 @@ async def set_switch(body: Switch, u=Depends(owner)):
     await audit(u['id'], 'Rapid Fire one sign-in switch', 'rapid_fire', 'on' if body.on else 'off')
     return {'on': body.on, 'message': 'Rapid Fire card: naye shabd On (app team ka hissa live hai).' if body.on
             else 'Rapid Fire card: aaj jaise shabd.'}
+
+
+# Phase 113 (NeetLive only): the app team's NEET contract. Its own Rapid Fire key (not APP_SERVER_KEY, not a Phase 107 app key) opens
+# exchange / check and goes on the sign-out push, so it is stored encrypted (AES-GCM, key derived from JWT_SECRET), plus its SHA-256 to match.
+rf_keys = db.tejas_rf_keys
+RF_HEADER, RF_MAX = 'x-jl-relay', 2
+RF_LOCK = asyncio.Lock()   # one key change at a time in this process; the count re-check after each write covers other processes
+
+
+def _neet():
+    from .exam_profile import profile
+    return bool(profile().get('witcircle'))
+
+
+def _neet_returns():
+    from .exam_site import SITE
+    env = frozenset(u.strip() for u in os.environ.get('RAPID_FIRE_RETURN_URLS', '').split(',') if u.strip())
+    return env or frozenset(filter(None, [SITE.get('rapid_fire_return')]))
+
+
+def _aes():
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+    k = HKDF(algorithm=hashes.SHA256(), length=32, salt=b'neetlive-rf-key', info=b'rapid-fire-key-at-rest-v1').derive(os.environ['JWT_SECRET'].encode())
+    return AESGCM(k)
+
+
+def _seal(raw):
+    nonce = secrets.token_bytes(12)
+    return base64.b64encode(nonce + _aes().encrypt(nonce, raw.encode(), b'rf-key')).decode()
+
+
+def _open(sealed):
+    b = base64.b64decode(sealed)
+    return _aes().decrypt(b[:12], b[12:], b'rf-key').decode()
+
+
+async def _rf_keys():
+    return [k async for k in rf_keys.find({'retired_at': None}, {'_id': 0}).sort('created_at', -1)]
+
+
+async def _meter(kind, result):
+    if _neet():
+        await flags.update_one({'_id': 'rapid_fire_meter'}, {'$set': {kind: {'at': now(), 'result': result}}}, upsert=True)
+
+
+async def _rf_gate(request, kind):
+    """None when the request carries an active Rapid Fire key; else the wrapped 503 (no key made yet) or 403 (no / wrong key)."""
+    from .contracts import error_response
+    active = await _rf_keys()
+    if not active:
+        r = error_response(NOT_AVAILABLE, 503, 'http_503')
+        r.headers.update({'Retry-After': '3600', **NO_STORE})
+        return r
+    got = request.headers.get(RF_HEADER, '')
+    d = _hash(got) if got else ''
+    if not any(secrets.compare_digest(d, k['hash']) for k in active):
+        await _meter(kind, 'refused: wrong or missing key')
+        r = error_response(SERVER_ONLY, 403, 'http_403')
+        r.headers.update(NO_STORE)
+        return r
+    return None
+
+
+async def rf_pregate(scope):
+    """The body-limits middleware asks this before reading a body: on NeetLive, the 503 / 403 refusal (or None to go on)."""
+    if not _neet():
+        return None
+    return await _rf_gate(Request(scope), scope['path'].rsplit('/', 1)[-1])
+
+
+async def _neet_push(hashes):
+    from .exam_site import SITE
+    url = os.environ.get('RAPID_FIRE_SIGNOUT_URL', '').strip() or SITE.get('rapid_fire_signout') or ''
+    keys = [k for k in await _rf_keys() if k.get('sealed')]
+    if not url or not keys:   # no key made yet: links are ended here, the app's check says false
+        return
+    result = 'not delivered'
+    for wait in PUSH_WAITS:
+        await asyncio.sleep(wait)
+        for k in keys:   # newest first; while rotating, the app may still hold the older key
+            try:
+                async with httpx.AsyncClient(timeout=5.0, headers={'User-Agent': 'neetlive-website-rapid-fire/1.0', 'X-JL-Relay': _open(k['sealed'])}) as c:
+                    r = await c.post(url, json={'links_sha256': hashes, 'reason': 'signed_out'})
+            except InvalidTag:   # JWT_SECRET changed since the key was made: the owner makes a new key
+                result = 'not delivered: key unreadable (make a new key)'
+                continue
+            except (httpx.HTTPError, ValueError):
+                result = 'not delivered: no answer'
+                continue
+            result = f'answer {r.status_code}'
+            if r.status_code in (401, 403):
+                continue
+            if r.status_code < 500 and r.status_code != 429:
+                await _meter('push', f'delivered ({r.status_code}): {len(hashes)} links')
+                return
+            break
+    await _meter('push', f'{result} after {len(PUSH_WAITS)} tries: {len(hashes)} links (check says false)')
+    logging.getLogger(__name__).info('Rapid Fire was not told of %d ended links; its check will say so.', len(hashes))
+
+
+def _rf_row(k):
+    return {'id': k['id'], 'fingerprint': k['fingerprint'], 'created_at': k['created_at'], 'retired_at': k.get('retired_at'),
+            'active': not k.get('retired_at')}
+
+
+def _rf_only():
+    if not _neet():
+        raise HTTPException(404, 'Not Found')
+
+
+@router.get('/admin/rapid-fire-keys')
+async def rf_keys_list(u=Depends(owner)):
+    _rf_only()
+    rows = [_rf_row(k) async for k in rf_keys.find({}, {'_id': 0, 'sealed': 0, 'hash': 0}).sort('created_at', -1)]
+    meter = await flags.find_one({'_id': 'rapid_fire_meter'}, {'_id': 0}) or {}
+    return {'keys': rows, 'active': sum(r['active'] for r in rows), 'max_active': RF_MAX,
+            'meter': {k: meter.get(k) for k in ('exchange', 'check', 'push')}}
+
+
+@router.post('/admin/rapid-fire-keys')
+async def rf_key_create(u=Depends(owner)):
+    _rf_only()
+    async with RF_LOCK:
+        return await _rf_create(u)
+
+
+async def _rf_create(u):
+    full = HTTPException(409, 'Do Rapid Fire keys pehle se chal rahi hain. Pehle purani retire karo, phir nayi banao.')
+    if await rf_keys.count_documents({'retired_at': None}) >= RF_MAX:
+        raise full
+    raw = secrets.token_urlsafe(32)   # 43 characters
+    d = _hash(raw)
+    doc = {'id': secrets.token_hex(8), 'hash': d, 'sealed': _seal(raw), 'fingerprint': _hash('fp:' + d)[:10], 'created_at': now(),
+           'created_by': u['id'], 'retired_at': None}
+    await rf_keys.insert_one(dict(doc))
+    if await rf_keys.count_documents({'retired_at': None}) > RF_MAX:   # two creates at once: the later one steps back
+        await rf_keys.delete_one({'id': doc['id']})
+        raise full
+    await audit(u['id'], 'rapid_fire_key_created', doc['id'], 'fingerprint ' + doc['fingerprint'])
+    return {'key': raw, 'shown_once': True, **_rf_row(doc)}
+
+
+@router.post('/admin/rapid-fire-keys/{kid}/retire')
+async def rf_key_retire(kid: str, u=Depends(owner)):
+    _rf_only()
+    async with RF_LOCK:
+        return await _rf_retire(kid, u)
+
+
+async def _rf_retire(kid, u):
+    k = await rf_keys.find_one({'id': kid, 'retired_at': None}, {'_id': 0, 'sealed': 0})
+    if not k:
+        raise HTTPException(404, 'Yeh key nahi mili ya pehle hi retire ho chuki hai.')
+    last = HTTPException(409, 'Aakhri chalti Rapid Fire key retire nahi ho sakti. Pehle nayi key banao aur app mein lagao.')
+    if await rf_keys.count_documents({'retired_at': None}) <= 1:
+        raise last
+    at = now()
+    await rf_keys.update_one({'id': kid, 'retired_at': None}, {'$set': {'retired_at': at, 'retired_by': u['id']}})
+    if not await rf_keys.count_documents({'retired_at': None}):   # two retires at once: this one steps back, one key stays active
+        await rf_keys.update_one({'id': kid, 'retired_at': at}, {'$set': {'retired_at': None}, '$unset': {'retired_by': 1}})
+        raise last
+    await audit(u['id'], 'rapid_fire_key_retired', kid, 'fingerprint ' + k['fingerprint'])
+    return _rf_row(await rf_keys.find_one({'id': kid}, {'_id': 0, 'sealed': 0, 'hash': 0}))

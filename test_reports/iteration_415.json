@@ -1,0 +1,34 @@
+{
+  "summary": "Phase 113 NeetLive Rapid Fire sign-in. Isolated suite rapid_fire_neet_iso113.py: TOTAL 56 PASS 56. JeeLive-profile suites unchanged: rapid_fire_link_api.py 50/50, rapid_fire_link_adv.py 42/42. New read-only preview pytest (tests/test_rapid_fire_neet113_preview.py): 19/20 passed. state returns 200 with {data:{ok:true, one_sign_in:true}, error:null, meta}. check and exchange with no key return 503 with the envelope message 'Rapid Fire is not available right now.' (also with a stray X-JL-Relay header). /api/admin/rapid-fire-keys returns 401 signed out and 403 for TEST student 6000000933 (GET and POST). For the owner it returns 200 with active 0, max_active 2, meter {exchange, check, push}, and no hash or sealed fields. connect with the built-in return_to returns 302 to ...neetlive-signin?guest=1&state=... with no-store. A signed-in student and prompt=login/signup also get guest=1 because no key exists. Other return_to values (other host, trailing slash, query, http, other path) and bad state/challenge return 400. The one failure is a minor contract gap: malformed JSON or an invalid body sent to the server doors returns 400/422 before the key gate (see below). UI: the owner logged in at /owner-login and opened /super-admin/app-connection. The rf-keys card shows 'Abhi koi Rapid Fire key nahi bani (Rapid Fire sab ko guest ki tarah kholta hai)' and three meter lines ('abhi tak nahi'). rf-key-create is visible and enabled, and was NOT clicked. There are no key rows. At 390 there is no horizontal overflow (scrollWidth 390) and the button is 164x44. jeelive-mobile.emergent.host was blocked in the browser. No key was created on the preview.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/rapid-fire/check, /api/rapid-fire/exchange (NeetLive, no key)", "issue": "Malformed JSON gets 400 invalid_request_body, and a body that breaks the contract (e.g. {links:[]} or {}) gets 422 validation_error, instead of the 503 'not available'. The global request-contract middleware reads and validates the body before _DoorRoute.gated / _rf_gate runs. This contradicts the code comment 'the server doors read nothing before the Rapid Fire key is checked'. Valid bodies get 503 or 403 as expected. Decide whether the gate should run before body validation (for example, by exempting these paths in the contract middleware or gating in middleware)."},
+      {"endpoint": "POST /api/admin/rapid-fire-keys and /retire", "issue": "count_documents is followed by a separate insert or update, which is not atomic. Two simultaneous creates could leave 3 active keys, and two simultaneous retires could leave 0 active keys. The owner-only, low-traffic use makes this low risk."},
+      {"endpoint": "rf_key_create / rf_key_retire audit", "issue": "audit(u, ...) stores the whole owner user dict as actor, while most of the code uses u['id']. The pattern was copied from app_keys.py. The audit row may then hold the owner's email or other fields."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/super-admin/app-connection", "issues": ["The h2 headings 'App connection' and 'Rapid Fire key' have very tight letter-spacing, so they read almost as 'RapidFirekey' at both 1440 and 390. This is cosmetic and an existing heading style."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/rapid_fire_neet_iso113.py", "/app/backend/tests/rapid_fire_link_api.py", "/app/backend/tests/rapid_fire_link_adv.py", "/app/backend/tests/test_rapid_fire_neet113_preview.py", "/app/test_reports/pytest/rf113_preview.xml"],
+  "action_items": [
+    "Optional: make the NeetLive server doors (check/exchange) answer 503 or 403 before body validation, or update the code comment and the app contract to say that 400/422 can come first.",
+    "Optional: make the 2-key limit and the never-retire-the-last-key rule atomic (conditional update or lock).",
+    "Optional: pass u['id'] to audit() in rf_key_create/retire."
+  ],
+  "critical_code_review_comments": [
+    "rapid_fire_link.py looks good. Exchange marks a code used before checking return_to and PKCE, so a mismatch also uses up the code (one use, correct). The NeetLive exchange returns the first name only and no phone. _rf_gate uses compare_digest on SHA-256 and the key is AES-GCM sealed with an HKDF key from JWT_SECRET. Rotating JWT_SECRET would leave the sealed keys unreadable for the push: _open raises InvalidTag, which is not caught by (httpx.HTTPError, ValueError), but the task callback swallows it. Consider catching cryptography.exceptions.InvalidTag so the meter records the push failure.",
+    "_neet_push breaks out of the key loop on a 5xx/429 from the first key without trying the older key. This is acceptable because the retry wait loop tries again."
+  ],
+  "updated_files": ["/app/backend/tests/test_rapid_fire_neet113_preview.py"],
+  "success_rate": {"backend": "100% of the requested suites (56/56, 50/50, 42/42); preview pytest 19/20 (the 1 failure is the minor gate-order gap)", "frontend": "100%"},
+  "seed_data_creation": "None. No Rapid Fire key was created on the preview. The only preview writes were TEST student and owner login sessions.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The preview has 0 Rapid Fire keys, so connect always returns guest=1 and check/exchange return 503. Code, exchange, push and limit behaviour is covered by the isolated suite rapid_fire_neet_iso113.py (disposable DB). test_rapid_fire_neet113_preview.py is read-only. Its test_no_key_503_bad_body_not_read encodes the stricter expectation and fails until the gate order changes; drop or adjust that test if the main agent keeps the current behaviour."
+}

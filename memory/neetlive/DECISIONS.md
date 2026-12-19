@@ -682,3 +682,20 @@ Production (https://neetlive.ai, Phase 103e code = commit 21a668f) is the baseli
   - Class null / 11 / dropper → `class=12` / `11` / `dropper`.
   - Android UA at 390 → "play in your browser" with the arena link.
 - `seo/origin.test.js` was already failing before Phase 112 (SITE_ORIGIN = neetlive.ai from site_url). It is not touched here.
+
+## Phase 113: NEET Rapid Fire sign-in (the student plays under their own name)
+- **NeetLive-only doors:** `rapid_fire_link.py` follows the app team's NEET contract when the profile is witcircle (`_neet()`, checked per request). JeeLive keeps every old path: the 503 door gate, the env return list, the `{JEELIVE_APP_API}/rf/website-signout` push with APP_SERVER_KEY, and `mobile` in the exchange. `rapid_fire_link_api` 50 / 50 and `rapid_fire_link_adv` 42 / 42 pass under the JeeLive profile.
+- **Addresses are site config, not secrets:**
+  - `assets/exams/site.json` has `rapid_fire_return` (…/api/arena/neetlive-signin) and `rapid_fire_signout` (…/api/rf/neetlive-signout). The MACHINE default is None, so JeeLive has none.
+  - A non-empty `RAPID_FIRE_RETURN_URLS` overrides the return address (REQ-755).
+  - `RAPID_FIRE_SIGNOUT_URL` (empty by default) overrides the push address. It exists only so the isolated suite can point the push at a local stand-in.
+- **The Rapid Fire key is its own:**
+  - Collection `tejas_rf_keys`. It is made only in Super Admin (`/api/admin/rapid-fire-keys`, owner-only, NeetLive-only, 404 on JeeLive).
+  - Each key is 43 characters (token_urlsafe(32)), shown once, at most 2 active; the last active key can't be retired.
+  - Stored as SHA-256 (to match) plus AES-GCM ciphertext (to send on the push). The encryption key is derived with HKDF from JWT_SECRET (info `rapid-fire-key-at-rest-v1`), so no new owner secret is needed. If JWT_SECRET is ever rotated, the stored keys can't be decrypted: the push stops (check still says false) until the owner makes a new key.
+  - Only `X-JL-Relay` with an active Rapid Fire key opens exchange / check. APP_SERVER_KEY and the Phase 107 app keys never do, and a Rapid Fire key never opens `phone.app_server()`.
+  - The key is checked in the door gate, before the handler runs. A wrong-shaped body is still answered 422 by the request-contract layer before the gate. That answer has no data.
+- **No key yet:** connect answers `guest=1` (no code minted); exchange / check answer 503 "Rapid Fire is not available right now." in the envelope.
+- **Push:** the body is `{links_sha256, reason: "signed_out"}` for every ending (sign-out, PIN change, Forgot PIN, owner reset, block, delete). Waits are 0 / 2 / 10 s; on 401 / 403 it tries the older active key (rotation). It never raises into the student's action.
+- **Card meter:** `tejas_site_flags` row `rapid_fire_meter` keeps the last exchange / check / push time and result (time + words only, never a key or a link).
+- **Exchange name** is the first word of display_name (else name, else "Learner"). The id is the phone profile id, the same as `/api/auth/me` and the app account API.

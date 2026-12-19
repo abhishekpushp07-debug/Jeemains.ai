@@ -433,3 +433,47 @@ Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, 
 - Test-only change: `tests/test_p6_hosts_isolated.py::test_indexnow_off_without_its_own_site` now follows the Phase 89 fail-closed rule. live() is true only when the server runs on the site_url host (neetlive.ai / www); a preview host, another host, or an INDEXNOW_SITE_URL that is not site_url gives false.
 - That suite is 11 / 11. No app code changed.
 - Waiting for the owner's redeploy.
+
+## Phase 113: NEET Rapid Fire sign-in (the student plays under their own name), READY FOR INDEPENDENT CHECK
+- **Built:** NeetLive-only, in `tejas/rapid_fire_link.py`. The 4 doors follow the app team's contract:
+  - **Return address:** `…/api/arena/neetlive-signin` is built in through `assets/exams/site.json`; a non-empty RAPID_FIRE_RETURN_URLS overrides it.
+  - **Envelope:** all 4 doors answer in `{data, error, meta}`; state answers `data.ok = true` and keeps `one_sign_in`.
+  - **Exchange:** answers `{student: {id, name (first)}, link}`.
+  - **Push:** POST `…/api/rf/neetlive-signout` with `X-JL-Relay: <Rapid Fire key>` and `{links_sha256, reason: signed_out}`; retried, never blocks.
+  - **Rapid Fire key:** its own key (`tejas_rf_keys`: 43 characters, shown once, at most 2, SHA-256 + AES-GCM at rest), made in Super Admin › App connection › Rapid Fire key. The card shows the key's date and the last exchange / check / push.
+  - **No key:** connect answers guest=1; exchange / check answer 503.
+  - **JeeLive:** unchanged.
+- **Isolated suite** `rapid_fire_neet_iso113` 56 / 56 on a disposable DB, with the push going to a local stand-in app server:
+  - Q-122: 50 exchanges and every push body carry no phone, PIN, session, token or full name.
+  - Q-123: 10 concurrent replays → 1 success; the expired, wrong-verifier, spent and other-return_to cases are all refused.
+  - Q-124: 20 sign-outs, check false at once (worst under 1 s); 20 pushes exactly to contract. PIN change, Forgot PIN, owner reset, block and delete each end the link and push it. A 500 or down stand-in never stops the sign-out.
+  - Q-125: check with 500 links, p95 about 20 ms.
+  - Keys: neither key value in any log, later answer, or file under /app/memory, /app/backend, /app/frontend/src or the supervisor logs. Phase 107 app keys, APP_SERVER_KEY and retired keys get 403, and the Rapid Fire key does not open `app_server()`.
+- **Q-126 browser walk** `ui_rapid_neet113` 29 / 29 (preview frontend, /api routed to a disposable NeetLive bridge, the app's host never reached):
+  - Before any key, a student gets guest=1.
+  - The owner makes the key at 1440: it is shown once with Copy, and after reload only "Key bana hua hai"; the card also checked at 390.
+  - Owner signed in: guest=1.
+  - Desktop 1440, iPhone 390 (Chromium with the iPhone's size and agent; WebKit is not on the pod) and Android 390: signed-out none → guest=1, login → NeetLive sign-in → code, signup → NeetLive sign-up → code. 0 page errors.
+- **Q-127:** under the JeeLive profile, `rapid_fire_link_api` 50 / 50 and `rapid_fire_link_adv` 42 / 42, unchanged.
+- **Full regression:** 88 suites (the Phase 111 list + 4), 2927 pass.
+  - The 5 failures were each fixed and re-run green:
+    - `words_iso31`: 2 Phase 112 lines (an inline comment in auth.js and a `!==` test in appLinks.js) were rewritten; 26 / 26.
+    - `infra_iso100` and `queue_iso100`: the pod restart had removed apt redis-server (known pod note); re-installed, 9 / 9 and 4 / 4.
+    - `app_files_iso109`: the handover wording was adjusted; 20 / 20.
+  - Preview-DB drift only from preview jobs (live minutes, cron receipts) and one owner sign-in for the OpenAPI read.
+- e1 154 passed; smoke104 16 / 16; yarn build OK.
+- OpenAPI on /api/openapi.json: 557 → 559 paths (`/api/admin/rapid-fire-keys`, `…/{kid}/retire`); snapshot updated.
+- Host ledger: the 2 site.json addresses are classed harmless.
+- **Records:** APP_TEAM_HANDOVER (owner download + memory copy) section 4 carries the contract (Q6 now only the Play Store link). PENDING_OWNER 27, HANDOVER 27 and DECISIONS updated.
+- **Owner step:** make the key in Super Admin → paste it into the app's card → tell the app team "keys ready" → Redeploy.
+- No deploy, no commit, no .env edit; no request to the real app host.
+- **After the testing agent (iteration_415: 0 critical; 3 minor, all fixed):**
+  - The key is now checked before any body is read. `http_limits.JsonBodyLimits` asks `rapid_fire_link.rf_pregate` first for the two server doors (NeetLive only), so broken JSON, `{}` or `{links: []}` without a key get 403 / 503, not 400 / 422.
+  - Key create / retire run under a lock plus a re-check after each write: 4 creates at once with 1 active make exactly 1 more; 2 retires at once leave 1 active.
+  - Audit rows carry the owner id only.
+  - A key that can't be read any more (JWT_SECRET changed) shows "key unreadable (make a new key)" on the card; sign-out still 200.
+  - Results: `rapid_fire_neet_iso113` now 63 / 63. JeeLive `rapid_fire_link_api` 50 / 50 and `_adv` 42 / 42 re-run. The agent's read-only `test_rapid_fire_neet113_preview.py` 20 / 20. e1 154, smoke104 16 / 16, `test_p6_hosts_isolated` 11 / 11.
+  - Not done: the same whole-user audit actor exists in Phase 107 `app_keys.py`; left unchanged (outside Phase 113 scope).
+
+**Phase 113 CLOSED** after the independent check `/app/e1_test_reports/iteration_40.json` (7 / 7, 0 bugs).
+- Root's read-only production check: neetlive.ai runs the 112b build (the built-in arena is in the bundle; `/api/rapid-fire/state` one_sign_in=true). 113 is not deployed yet; the owner step (PENDING_OWNER 27) is still open.

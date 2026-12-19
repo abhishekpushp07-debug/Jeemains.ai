@@ -8,7 +8,8 @@ const SignoutDraftDialog=lazy(()=>import('../components/SignoutDraftDialog'));  
 const AuthContext=createContext();
 /** JLive Command: only a student is identified (by user.id, never the phone), after his own analytics choice is applied. */
 function identify(u){
- setRapidClass(u?.class_level??null);   // Phase 112: the Rapid Fire arena link's class (NeetLive; JeeLive ignores it)
+ // Phase 112: the Rapid Fire arena link's class (NeetLive; JeeLive ignores it)
+ setRapidClass(u?.class_level??null);
  const id=u?.access_type==='unverified_phone'?u.id:null;
  if (id) { try { jlConsent(u.analytics!==false); if (u.analytics!==false) window.jl && window.jl.identify(id); } catch (e) {} }
 }

@@ -53,6 +53,9 @@ def validated_json(body):
     return value
 
 
+RF_SERVER_DOORS = ('/api/rapid-fire/exchange', '/api/rapid-fire/check')
+
+
 class JsonBodyLimits:
     def __init__(self, app, contracts=(), contracts_owner=None):
         self.app = app
@@ -75,6 +78,11 @@ class JsonBodyLimits:
             credentials = [v.decode('latin-1') for k, v in raw_headers if k.lower() == b'authorization']
             if not expected or len(credentials) != 1 or not secrets.compare_digest(credentials[0], 'Bearer ' + expected):
                 return await reject('Unauthorized', 401, 'http_401')
+        if path in RF_SERVER_DOORS:   # Phase 113: NeetLive's Rapid Fire server doors check their key before any body is read
+            from .rapid_fire_link import rf_pregate
+            refused = await rf_pregate(scope)
+            if refused is not None:
+                return await refused(scope, receive, send)
         media = [v.decode('latin-1').lower().split(';', 1)[0].strip() for k, v in raw_headers if k.lower() == b'content-type']
         lengths = [v for k, v in raw_headers if k.lower() == b'content-length']
         encodings = [v.lower() for k, v in raw_headers if k.lower() == b'content-encoding']

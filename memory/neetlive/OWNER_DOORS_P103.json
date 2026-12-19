@@ -1,7 +1,7 @@
 {
- "doors": 393,
- "routes": 352,
- "owner_get_checked": 84,
+ "doors": 396,
+ "routes": 354,
+ "owner_get_checked": 85,
  "bad": {
   "student": [],
   "anon": [],
@@ -3314,6 +3314,33 @@
   {
    "method": "PUT",
    "route": "/api/admin/rapid-fire",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "GET",
+   "route": "/api/admin/rapid-fire-keys",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": 200,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/rapid-fire-keys",
+   "guard": "owner",
+   "student": 403,
+   "anon": 401,
+   "owner": null,
+   "shape_only": false
+  },
+  {
+   "method": "POST",
+   "route": "/api/admin/rapid-fire-keys/{kid}/retire",
    "guard": "owner",
    "student": 403,
    "anon": 401,

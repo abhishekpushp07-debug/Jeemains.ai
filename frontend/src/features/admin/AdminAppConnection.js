@@ -5,6 +5,7 @@ import { KeyRound, Copy, Download } from 'lucide-react';
 import { toast } from 'sonner';
 import { api, post, downloadFile } from '../../lib/api';
 import { Button } from '../../components/ui/button';
+import { RapidFireKeys } from '../../components/admin/RapidFireKeys';
 
 // Phase 109 D: the files the app team needs, owner-only (no key in any of them).
 function TeamFiles() {
@@ -64,6 +65,7 @@ export default function AdminAppConnection() {
       <Button type="button" disabled={busy || !d || d.active >= d.max_active} onClick={make} data-testid="app-key-create">Naya app key banao</Button></div>
     {d && d.keys.length === 0 && <p className="admin-note" data-testid="app-key-empty">Abhi koi key nahi bani.</p>}
     {d && d.keys.map((k) => <KeyRow key={k.id} k={k} canRetire={d.active > 1} retire={retire} busy={busy} />)}
+    <RapidFireKeys />
     <TeamFiles />
   </div></section>;
 }

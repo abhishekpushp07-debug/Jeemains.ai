@@ -47,6 +47,8 @@ def classify(rel, line, is_comment, m, n=0):
         return 'public file', 'moved: JeeLive app packet → docs/jeelive_archive/downloads/'
     if rel.startswith('backend/assets/app_team/') and rel.endswith('.md'):
         return 'docs', 'harmless: owner-only app-team handover doc (Phase 109) naming the app team\'s own host; downloaded by the owner, never served to students'
+    if rel == 'backend/assets/exams/site.json' and re.search(r'"rapid_fire_(return|signout)"', line):
+        return 'data', 'harmless: the app team\'s NEET Rapid Fire sign-in contract addresses (Phase 113, REQ-755 / 767)'
     if rel == 'frontend/src/exam-site.json' and '"rapid_fire_arena"' in line:
         return 'data', 'harmless: owner-approved NEET Rapid Fire arena (Phase 112b, REQ-752), the app team\'s published NEET arena'
     if (rel, n) in BRAND_PROSE:

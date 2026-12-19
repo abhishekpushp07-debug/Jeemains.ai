@@ -42,6 +42,8 @@ JEELIVE = {'builtin': ['jee-main', 'bitsat', 'comedk'], 'home': 'jee-main',
            'grade_sweep': False,    # Phase 95: each process sweeps the grade queue (LOCAL NeetLive: True); off = graded when the submit / result request dispatches, as before
            'grade_lease': None,     # Phase 95: grade job lease seconds (LOCAL NeetLive: 60); None = TEJAS_JOB_LEASE_SECONDS (900)     # Phase 94 J: batch save requests a minute per student per process (LOCAL NeetLive: 240); None = no budget     # Phase 94: POST /api/attempts/{id}/answers/batch is served (LOCAL NeetLive: True); off = 404, the one-answer save as before
            'start_limit': None,     # Phase 93 N: start requests a minute per student per process (LOCAL NeetLive: 10); None = no limit, as before     # Phase 93: a start / read may send the questions by reference to one immutable pack (/api/packs/{id}) when the client asks (LOCAL NeetLive: True after proof)
+           'rapid_fire_return': None,    # Phase 113: the app's one Rapid Fire sign-in return address (LOCAL NeetLive: …/api/arena/neetlive-signin); RAPID_FIRE_RETURN_URLS overrides
+           'rapid_fire_signout': None,   # Phase 113: the app's sign-out push address (LOCAL NeetLive: …/api/rf/neetlive-signout)
            'service': 'jeemains.ai'}   # the name /api/health reports (LOCAL: NeetLive neetlive.ai)            # the home exam's subject profile (exam_profile.JEE when empty)           # papers carry a shift (JEE); False = one paper a year, the name leaves the shift out          # e.g. '{exam} PYQ · {year}'; empty = the PYQ keeps the title it was given
 FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'exams', 'site.json')
 

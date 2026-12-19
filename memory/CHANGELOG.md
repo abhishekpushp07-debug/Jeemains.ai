@@ -3,6 +3,17 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-19 NeetLive Phase 113: NEET Rapid Fire sign-in (CLOSED, iteration_40 7 / 7)
+- `tejas/rapid_fire_link.py`, NeetLive only:
+  - The 4 doors follow the app team's contract: built-in return address, `{data, error, meta}`, exchange `{student: {id, name}, link}`, push to `/api/rf/neetlive-signout` with the Rapid Fire key.
+  - Its own Rapid Fire key (`tejas_rf_keys`, encrypted at rest) and `/api/admin/rapid-fire-keys` (list / create / retire).
+- `assets/exams/site.json` gains `rapid_fire_return` and `rapid_fire_signout`; `exam_site.py` MACHINE defaults are None.
+- Super Admin › App connection gains `components/admin/RapidFireKeys.js`.
+- The key is checked before any body is read (`http_limits` → `rf_pregate`); key changes are serialised; audit by owner id; an unreadable key shows on the card.
+- Tests: `rapid_fire_neet_iso113` 63 / 63, `ui_rapid_neet113` 29 / 29; JeeLive `rapid_fire_link_api` 50 / 50 and `_adv` 42 / 42.
+- Regression 88 suites; e1 154; smoke 16 / 16; OpenAPI 559.
+- Fixed 2 Phase 112 word-ledger lines (auth.js, appLinks.js).
+
 ## 2026-12-19 NeetLive Phase 112b: NEET arena address built in (CLOSED, iteration_39)
 - `frontend/src/exam-site.json` gains `rapid_fire_arena`. `lib/appLinks.js` uses the non-empty env value first, else the built-in address, and only when the profile is not JEE Main.
 - `rapidFire.test.js` 21 / 21. Preview Quiz button visible, with class.
