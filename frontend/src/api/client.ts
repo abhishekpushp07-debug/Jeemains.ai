@@ -13,6 +13,8 @@ import { ARENA } from "@/src/arenaMode";
 import { isGuestId } from "@/src/guestMode";
 import { ARENA_NEET } from "@/src/witcircle/arenaExam";
 import { wcHeaders } from "@/src/witcircle/build";
+import { WC_EXAM } from "@/src/witcircle/shown";
+import { noteAccountSite } from "./accountSite";
 
 // Every platform talks to jeelive.ai through our thin pass-through proxy: browsers cannot carry jeelive.ai
 // cookies cross-origin, and some phones cannot reach jeelive.ai directly ("Connection interrupted" at sign-in).
@@ -27,6 +29,9 @@ export const BACKEND = (ARENA ? window.location.origin : extra?.backendUrl || pr
 const NO_SERVER = "This app build is missing its server address. Please install the latest build.";
 const offline = (message: string) => new ApiError(BACKEND ? message : NO_SERVER, 0);
 const BASE = `${BACKEND}/api/jl`;
+// The app's NEET section signs in and signs up with NeetLive's number + PIN (backend jl_sites.py): a NEET run asks our
+// server for NeetLive. A session already signed in stays on its own website, whatever is asked.
+const ASK_SITE: Record<string, string> = !ARENA && WC_EXAM === "NEET" ? { "X-JL-Site": "neetlive" } : {};
 export const websiteHomeUrl = () => new URL("/", CANONICAL_API).href;
 /** Where the browser arena's "Back" and Home go: neetlive.ai for the NEET arena (src/witcircle/arenaExam.ts), else jeelive.ai. */
 export const arenaHomeUrl = () => (ARENA_NEET ? "https://neetlive.ai/" : websiteHomeUrl());
@@ -93,12 +98,13 @@ export async function mayOpenControlRoom(): Promise<boolean> {
 }
 export async function resetSessionHandle() {
   sid = null;
+  noteAccountSite(null); // the next session says its website again
   if (!WEB) await storage.secureRemove(SID_KEY);
   await storage.removeItem(SID_KEY);
 }
 
 async function headers(json: boolean) {
-  const h: Record<string, string> = { Accept: "application/json", ...wcHeaders() };
+  const h: Record<string, string> = { Accept: "application/json", ...wcHeaders(), ...ASK_SITE };
   if (json) h["Content-Type"] = "application/json";
   h["X-JL-Sid"] = await sessionHandle();
   h["X-JL-Surface"] = SURFACE; // the server passes it on only for sign-up, test start and submit (jl_proxy.py)
@@ -181,8 +187,10 @@ const retryAfter = (r: Response) => {
 
 /** Forgot PIN: our server sets the new PIN for this number (no OTP, by the owner's choice). */
 export async function resetForgottenPin(phone: string, pin: string, confirm: string) {
+  // The session handle tells our server which website a signed-in account is on (backend pin_reset.py, jl_sites.py).
+  const handle = await sessionHandle().catch(() => "");
   const res = await boundedAuthFetch(`${BACKEND}/api/account/forgot-pin`, {
-    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", ...ASK_SITE, ...(handle ? { "X-JL-Sid": handle } : {}) },
     body: JSON.stringify({ phone, new_pin: pin, confirm_pin: confirm }),
   }).catch(error => { throw error instanceof ApiError ? error : offline("Connection interrupted. Please try again."); });
   if (res.ok) return;
@@ -200,8 +208,10 @@ export async function requestAccountDeletion(phone: string, pin: string, userId?
     if (error instanceof ApiError && error.status === 403) return "";
     throw new ApiError("Couldn't confirm the account signed in here. Nothing was deleted. Please try again.", error instanceof ApiError ? error.status : 0);
   });
+  // This phone's session handle and the website it asks for: a NeetLive account is checked and deleted on NeetLive.
+  const handle = await sessionHandle().catch(() => "");
   const res = await boundedAuthFetch(`${BACKEND}/api/account/delete-request`, {
-    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", ...ASK_SITE, ...(handle ? { "X-JL-Sid": handle } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: JSON.stringify({ phone, pin, confirm: "DELETE" }),
   }, 45000, "Deletion is taking longer than usual. Try again: it is safe, nothing is deleted twice.").catch(error => { throw error instanceof ApiError ? error : offline("Connection interrupted. Nothing was deleted. Please try again."); });
   const data = await res.json().catch(() => null);
@@ -258,6 +268,8 @@ export async function apiRaw<T = any>(path: string, opts: { method?: string; bod
     const receive = () => requestDeadline(async signal => {
       requireEpoch(epoch);
       const response = await fetch(BASE + path, { ...options, signal });
+      const told = response.headers.get("x-jl-site"); // the website this account is on (./accountSite.ts)
+      if (told) noteAccountSite(told);
       const data = response.status === 204 ? null : await response.json().catch(() => {
         if (response.ok) throw new ApiError("The server response was incomplete. Please retry.", 503);
         return null;

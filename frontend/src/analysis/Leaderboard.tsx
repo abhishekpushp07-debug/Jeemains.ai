@@ -7,6 +7,7 @@ import { colors, fonts, noOutline, radius, space } from "@/src/theme";
 import { TONE, mmss, pc } from "./format";
 import { Block, ChipButton, EmptyLine } from "./parts";
 import { useSearchTrack } from "@/src/searchTrack";
+import { seriesSlug } from "@/src/series";
 
 const seen = new Map<string, { d: any; at: number }>();
 /** Forget a paper's leaderboard, so the next look asks the website again. */
@@ -15,8 +16,9 @@ export const forgetBoard = (id: string) => { [...seen.keys()].forEach(k => { if 
 export const forgetBoards = () => seen.clear();
 onNameSaved(forgetBoards); // also when the name was written on the Account screen
 
-/** The whole All India series' leaderboard (every live day's Score added up) is asked through the same hook under this name. */
-export const SERIES_BOARD = "series:all-india-jee";
+/** The whole All India series' leaderboard (every live day's Score added up) is asked through the same hook under this
+ *  name: the account's own series (NEET's on a NeetLive account, src/series.ts). */
+export const seriesBoard = () => "series:" + seriesSlug();
 const whole = (id: string) => !!id?.startsWith("series:"); // an address opened without its id asks nothing that exists
 const boardPath = (id: string) => (whole(id) ? `/series/${id.slice(7)}/leaderboard` : `/attempts/${id}/leaderboard`);
 

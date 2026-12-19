@@ -97,7 +97,7 @@ def make_router(db, client):
         base, http = os.environ.get("JEELIVE_API", "").rstrip("/"), client()
         if not base or http is None:
             raise HTTPException(503, BUSY)
-        jar = await db.jl_jars.find_one({"sid": sid}, {"_id": 0, "cookies.access_token": 1}) if sid else None
+        jar = await db.jl_jars.find_one({"sid": sid, "site": {"$ne": "neetlive"}}, {"_id": 0, "cookies.access_token": 1}) if sid else None  # jeelive.ai's papers: a NeetLive session's cookie never goes there (jl_sites.py)
         cookie = ((jar or {}).get("cookies") or {}).get("access_token")
         headers = {"Accept": "application/json"}
         if isinstance(cookie, str) and cookie and not re.search(r"[\r\n;]", cookie):

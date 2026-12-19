@@ -26,6 +26,7 @@ import { OFFLINE, kindChips, readKindCounts, siteKind, testsKey, testsSearch, un
 import { DayInfo, SeriesAttempt, dayAttempt, useSeriesData } from "@/src/series";
 import { MAKERS, WC_EXAM } from "@/src/witcircle/shown";
 import { NeetSoon } from "@/src/witcircle/NeetSoon";
+import { neetAccount, useAccountSite } from "@/src/api/accountSite";
 
 type Tab = "progress" | "saved" | "completed";
 const TABS: Tab[] = ["completed", "progress", "saved"];
@@ -124,7 +125,7 @@ function AitsCard({ r, onOpen }: { r: AitsRow; onOpen: (to: string) => void }) {
       <Press testID={`aits-card-${a.id}`} onPress={() => onOpen(to)} scaleTo={0.99} style={styles.attemptContent}>
         <View style={styles.statusRow}>
           <StatusLine testID={`aits-status-${a.id}`} label={label} color={s ? colors.custom_royalMid : colors.custom_chipBlood} ink={colors.custom_tabInk} />
-          <T testID={`aits-exam-${a.id}`} size={11.5} color={colors.custom_tabInkSoft}>JEE Main · AITS{a.mode === "series_practice" ? " practice" : ""}</T>
+          <T testID={`aits-exam-${a.id}`} size={11.5} color={colors.custom_tabInkSoft}>{neetAccount() ? "NEET UG" : "JEE Main"} · AITS{a.mode === "series_practice" ? " practice" : ""}</T>
         </View>
         <T testID={`aits-title-${a.id}`} w="heavy" size={17} color={colors.custom_tabInk}>{a.title || day.slot.title}</T>
         <T testID={`aits-meta-${a.id}`} size={12} color={colors.custom_tabInkSoft}>Day {day.day} · {istDate(day.date)}</T>
@@ -140,10 +141,12 @@ function AitsCard({ r, onOpen }: { r: AitsRow; onOpen: (to: string) => void }) {
   );
 }
 
-// Witcircle part 6: NEET's tests come with neetlive.ai; until then the tab says so (src/witcircle/NeetSoon.tsx).
+// Witcircle part 6: NEET's tests come from NeetLive. A NeetLive account (signed in or made in the app's NEET section,
+// src/api/accountSite.ts) sees its own tests here; a NEET student still on a jeelive.ai account is told where they are.
 export default function TestsTab() {
-  return WC_EXAM === "NEET"
-    ? <NeetSoon testID="neet-tests-soon" title="NEET tests" line={`PYQs, mock tests aur All India series ${MAKERS} bana rahe hain, jaldi aa rahe hain. Tab tak Quiz se roz practice karo.`} />
+  const site = useAccountSite();
+  return WC_EXAM === "NEET" && site !== "neetlive"
+    ? <NeetSoon testID="neet-tests-soon" eyebrow="NEET ACCOUNT PAR" title="NEET tests" line={`NEET ke PYQs, mock tests aur All India NEET series ${MAKERS} ne banaye hain, aur NEET account par milte hain. Account se sign out karke apne NEET number se sign in karo, ya naya account banao. Tab tak Quiz se roz practice karo.`} />
     : <MyTests />;
 }
 
@@ -190,11 +193,12 @@ function MyTests() {
   // An exam the owner has hidden cannot stay selected: the website refuses that filter.
   const examKeys = catalog.exams?.map(e => e.key).join("|");
   useEffect(() => { if (exam && examKeys !== undefined && !examKeys.split("|").includes(exam)) setExam(""); }, [exam, examKeys]);
-  // The owner's four filters: All exams, JEE Main, BITSAT, COMEDK (an exam the website hides is left out).
-  const examTabs = [{ key: "", label: "All exams" }, ...EXAMS.flatMap(e => {
+  // The owner's four filters: All exams, JEE Main, BITSAT, COMEDK (an exam the website hides is left out). A NeetLive
+  // account's website lists NEET UG: its own exams are the filters.
+  const examTabs = [{ key: "", label: "All exams" }, ...(neetAccount() ? (catalog.exams ?? []).map(e => ({ key: e.key, label: e.short || e.name })) : EXAMS.flatMap(e => {
     const live = catalog.exams?.find(x => x.slug === e.slug);
     return live ? [{ key: live.key, label: e.name }] : catalog.exams ? [] : [{ key: e.name, label: e.name }];
-  })];
+  }))];
   // Misfire Mocks live on this phone: the finished ones under Completed, the others under In progress.
   const mocks = useMocks();
   useSendWaiting(mocks);
@@ -202,7 +206,7 @@ function MyTests() {
   // AITS papers of this tab (finished under Completed, a running one under In progress), for the exam and search chosen.
   const { days: aitsDays } = useSeriesData(user?.id);
   const aitsAll = aitsDays.flatMap((d): AitsRow[] => { const a = dayAttempt(d); return a ? [{ id: a.id, kind: "aits", test_kind: "series", day: d, a, at: aitsAt(d) }] : []; });
-  const aitsHere = (t: Tab) => t === "saved" || (exam && examName !== "JEE Main") ? [] : aitsAll.filter(r => (t === "progress") === !!r.a.resumable
+  const aitsHere = (t: Tab) => t === "saved" || (exam && examName !== (neetAccount() ? "NEET UG" : "JEE Main")) ? [] : aitsAll.filter(r => (t === "progress") === !!r.a.resumable
     && (!query || (r.a.title || r.day.slot.title || "").toLowerCase().includes(query.toLowerCase())));
   const mine = tab === "saved" ? [] : mocks.filter(m => (tab === "completed") === mockOver(m) && (!exam || m.exam === examName) && (!query || m.title.toLowerCase().includes(query.toLowerCase())));
   // The website's list comes a page at a time: the next pages are added under the first one only when asked for

@@ -297,6 +297,18 @@ frontend:
       - agent: main
         working: true
         comment: "Self-smoke at 390x844: pilot login, NEET toggle, diagram sprint 18 cards, SVG prompt, option feedback, return and NEET leaderboard PASS. Need complete play/revision, exam-switch cache isolation, 320px overflow, all 3 drawings and duel regression. tsc --noEmit passes."
+  - task: "NeetLive accounts in the app's NEET section (sign in + sign up with NeetLive number/PIN; JEE accounts stay)"
+    implemented: true
+    working: "NA"
+    file: "backend/jl_sites.py (new), backend/jl_proxy.py (forward_jeelive site choice + jeelive.ai fallback on NeetLive 401 sign-in), backend/jl_transport.py (key + shield per site), backend/account_deletion.py, backend/rf_access.py, backend/pin_reset.py, backend/wc_control.py; frontend/src/api/accountSite.ts (new), src/api/client.ts (X-JL-Site: neetlive from a NEET run), src/series.ts (seriesSlug), src/witcircle/HomeNeet.tsx (NEET tests tiles for a NeetLive account), app/(tabs)/tests.tsx, app/forgot-pin.tsx (NEET: open neetlive.ai), app/catalogue.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "A NEET run (web: localStorage wc.paint.v1='NEET' + wc.type.v1 JSON-string of {exam:'NEET',cls:'12',at}) sends X-JL-Site: neetlive; with no session (or a sign-in/sign-up POST) /api/jl goes to NEETLIVE_API with NEETLIVE_SERVER_KEY, only while owner's NEET switch on + key set. Jar stores site; later calls follow the jar. NeetLive auth answers' user id becomes 'nl-'+id. A NeetLive 401 on auth/phone retries jeelive.ai (JEE account signs in from NEET section, stays JEE). Response header X-JL-Site tells the phone; Home NEET shows tests tiles for a NeetLive account, Tests tab shows MyTests for NeetLive account and a 'NEET account par milte hain' card for a JEE account. Forgot PIN in NEET = open neetlive.ai. Backend tests tests/test_neetlive_accounts.py 9/9 pass; 357 related backend tests pass (failures pre-existing or storage 503). Do NOT sign up real accounts on live neetlive.ai without owner permission."
+
 test_plan:
   current_focus: ["Exam scoring/match isolation", "Revision idempotency and clearing", "Diagram correctness/rendering", "Portable NEET export", "Existing sprints/duels/WS regression"]
   stuck_tasks: []

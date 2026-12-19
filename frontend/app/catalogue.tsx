@@ -17,7 +17,7 @@ import { cachedExamName, catalogueAll, catalogueKey, cataloguePath } from "@/src
 import { ClassLevel, hasClasses, rowClass, useClassBook } from "@/src/classLevel";
 import { useSearchTrack } from "@/src/searchTrack";
 
-const ORDER = ["Physics", "Chemistry", "Mathematics"];
+const ORDER = ["Physics", "Chemistry", "Mathematics", "Botany", "Zoology"];
 // Chapter-wise, for a subject that is split into classes: All (Class 11 first, then Class 12), or one class alone.
 type ClassTab = "all" | "11" | "12";
 // Glossy tabs like My Tests', each in its own colour: All baby pink, Class 11 yellow, Class 12 sky blue.

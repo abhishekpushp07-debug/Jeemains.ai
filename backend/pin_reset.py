@@ -16,6 +16,7 @@ import httpx
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field
 
+import jl_sites
 import review_accounts
 from client_ip import client_ip
 
@@ -24,6 +25,8 @@ API = os.environ['JEELIVE_API'].rstrip('/')
 PIN = r'^[0-9]{4}$'
 LIMITS = (('phone', 5), ('ip', 30))  # reset attempts per hour
 UNAVAILABLE = 'PIN reset is unavailable right now. Please try again in a few minutes.'
+# The app's NEET section signs in with NeetLive's number + PIN (jl_sites.py): its PIN is reset on NeetLive itself.
+NEET_PIN = "NEET account ka PIN neetlive.ai par 'Forgot PIN' se naya banta hai. Naya PIN bana kar yahan sign in karo."
 
 
 class ForgotPin(BaseModel):
@@ -90,6 +93,12 @@ def make_pin_reset(db):
 
     @router.post('/account/forgot-pin')
     async def forgot_pin(body: ForgotPin, request: Request):
+        # NeetLive keeps its own Forgot PIN (jl_sites.py). Signed in on NeetLive: there. Signed out in the app's NEET
+        # section: a number on jeelive.ai (a NEET student on a JEE account) resets here as always; any other, NeetLive.
+        signed = await jl_sites.session_site(db, request)
+        if signed is jl_sites.NEETLIVE:
+            raise HTTPException(409, NEET_PIN)
+        neet = signed is None and await jl_sites.asked(db, request) is jl_sites.NEETLIVE
         if body.new_pin != body.confirm_pin:
             raise HTTPException(422, 'PINs do not match. Please check both fields.')
         number = digits(body.phone)
@@ -106,6 +115,8 @@ def make_pin_reset(db):
             student = next((s for s in (unwrap(r) or {}).get('items') or [] if digits(s.get('phone', '')) == number), None)
             if not student:
                 await log('not_found')
+                if neet:
+                    raise HTTPException(409, NEET_PIN)
                 raise HTTPException(404, 'No account uses this number. Create an account instead.')
             refused = review_accounts.refusal(student.get('id'), 'forgot_pin')  # a store review login (review_accounts.py)
             if refused:

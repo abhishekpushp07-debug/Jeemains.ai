@@ -183,7 +183,7 @@ def make_router():
         hit = OWNER_SEEN.get(x_jl_sid)
         if hit and now - hit[0] < OWNER_SECONDS:
             return {"owner": hit[1]}
-        cookies = await jl_proxy.load_jar(x_jl_sid) if x_jl_sid else {}
+        cookies = await jl_proxy.load_jeelive_jar(x_jl_sid) if x_jl_sid else {}  # the owner signs in on jeelive.ai
         if not cookies:
             return {"owner": False}
         try:

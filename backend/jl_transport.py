@@ -12,24 +12,25 @@ import time
 
 import aiohttp
 
-from website_shield import DOWN_STATUS, SLOW, WebsiteDown, shield
+import jl_sites
+from website_shield import DOWN_STATUS, SLOW, WebsiteDown, shield  # jeelive.ai's shield; NeetLive's is in jl_sites.py
 
 logger = logging.getLogger("canonical_transport")
 TRANSIENT_READ_STATUS = {408, 500, 502, 503, 504, 520, 522, 524}
 UpstreamError = (aiohttp.ClientError, asyncio.TimeoutError)  # includes WebsiteDown (the shield is shut)
 __all__ = ["UpstreamError", "WebsiteDown", "canonical_request", "make_client", "relay_headers"]
-RELAY_MIN = 24  # the website takes a key of 24 characters or more (its APP_SERVER_KEY)
 
 
-def relay_headers(headers: dict | None) -> dict | None:
+def relay_headers(headers: dict | None, url: str = "") -> dict | None:
     """The app server's key for the website (Work List 1.4, the website's answer of 30 Nov 2026). With it the website does
     not count this server's own address against its sign-in limits (60 in 15 minutes from one address), and reads each
     student's address from X-JeeLive-Student-IP: here the verified student address the caller already put in
     X-Forwarded-For (jl_proxy.py, account_deletion.py). The same secret is saved on both sides: APP_SERVER_KEY here (a
     saved secret, never in a file) and APP_SERVER_KEY on the website. Not set, or shorter than 24 characters: nothing is
-    added and every call goes exactly as before."""
-    key = os.environ.get("APP_SERVER_KEY", "").strip()
-    if len(key) < RELAY_MIN:
+    added and every call goes exactly as before. A call to NeetLive carries NeetLive's own key (NEETLIVE_SERVER_KEY,
+    jl_sites.py): one website's key never reaches the other."""
+    key = jl_sites.of_url(url).relay_key()
+    if not key:
         return headers
     out = {**(headers or {}), "X-JL-Relay": key}
     ip = out.get("X-Forwarded-For", "").split(",")[-1].strip()
@@ -61,11 +62,13 @@ def make_client() -> aiohttp.ClientSession:
 
 
 async def canonical_request(client, method, url, *, path, params, body, headers):
-    """One call to the website, through this process's shield (website_shield.py): while the website is down the call
-    is not sent at all and WebsiteDown (an UpstreamError) is raised at once."""
-    probe = shield.allow()
+    """One call to the website, through this process's shield for that website (website_shield.py, jl_sites.py): while
+    it is down the call is not sent at all and WebsiteDown (an UpstreamError) is raised at once."""
+    site = jl_sites.of_url(url)
+    guard = shield if site is jl_sites.JEELIVE else site.shield
+    probe = guard.allow()
     began, ok = time.monotonic(), None
-    headers = relay_headers(headers)
+    headers = relay_headers(headers, url)
     try:
         response = await _send(client, method, url, path=path, params=params, body=body, headers=headers)
         ok = response.status_code not in DOWN_STATUS and time.monotonic() - began < SLOW
@@ -74,7 +77,7 @@ async def canonical_request(client, method, url, *, path, params, body, headers)
         ok = False
         raise
     finally:
-        shield.record(ok, probe, time.monotonic() - began)
+        guard.record(ok, probe, time.monotonic() - began)
 
 
 async def _send(client, method, url, *, path, params, body, headers):

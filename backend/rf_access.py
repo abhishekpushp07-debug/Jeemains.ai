@@ -16,6 +16,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 from starlette.responses import JSONResponse
 from starlette.datastructures import Headers, MutableHeaders
+import jl_sites
 from jl_transport import UpstreamError, canonical_request
 from load_guard import BACKGROUND_RETRY, BUSY_TEXT, background_look, load, player_allowed, shed_background
 
@@ -91,8 +92,10 @@ def make_access_router(db, client):
     @router.post('/access')
     async def access(data: AccessRequest, request: Request):
         sid = request.headers.get('x-jl-sid', '')
+        site = jl_sites.JEELIVE
         if sid:
-            jar = await db.jl_jars.find_one({'sid': sid}, {'_id': 0, 'cookies': 1})
+            jar = await db.jl_jars.find_one({'sid': sid}, {'_id': 0, 'cookies': 1, 'site': 1})
+            site = jl_sites.of_jar(jar)  # a NeetLive session is checked on NeetLive; its player id is "nl-" + its id
             cookies = (jar or {}).get('cookies', {})
             cookie = cookies.get('access_token')
         else:
@@ -102,7 +105,7 @@ def make_access_router(db, client):
         key = trust_key(sid, cookie)
         user = None
         try:
-            result = await canonical_request(client(), 'GET', os.environ['JEELIVE_API'].rstrip('/') + '/auth/me', path='auth/me',
+            result = await canonical_request(client(), 'GET', site.api + '/auth/me', path='auth/me',
                                               params=None, body=None, headers={'Cookie': 'access_token=' + cookie, 'Accept': 'application/json'})
             if result.status_code in (401, 403):
                 raise HTTPException(401, 'Your canonical session needs refreshing.')
@@ -111,7 +114,7 @@ def make_access_router(db, client):
             if result.is_success:
                 payload = result.json()
                 user = payload.get('data') if payload.get('meta', {}).get('api_version') else payload
-                uid = user.get('id') if isinstance(user, dict) else None
+                uid = site.uid(user.get('id')) if isinstance(user, dict) else None
                 if not isinstance(uid, str) or not uid:
                     raise HTTPException(401, 'Canonical identity could not be verified.')
         except (*UpstreamError, ValueError):

@@ -18,7 +18,7 @@ import { Pill, ScreenHeader } from "@/src/components/design";
 import { Board, NoticeCard, grouped } from "@/src/components/series/Board";
 import { MESSAGE_MAX, RankCard, RankFacts, rankCaption } from "@/src/components/series/RankShare";
 import { StreakCard, streakCaption, streakFacts } from "@/src/components/series/StreakShare";
-import { SERIES_BOARD, useBoard } from "@/src/analysis/Leaderboard";
+import { seriesBoard, useBoard } from "@/src/analysis/Leaderboard";
 import { pc } from "@/src/analysis/format";
 import { useShareLink } from "@/src/mission/stats";
 import { istDate } from "@/src/navigation";
@@ -43,7 +43,7 @@ function RankShare({ id, day: dayParam }: { id: string; day?: string }) {
   const { series, days } = useSeriesData(user?.id);
   const d: Board | null = useBoard(id);
 
-  const whole = id === SERIES_BOARD;
+  const whole = id === seriesBoard();
   const day = days.find(x => String(x.day) === dayParam);
   const attempt = day ? dayAttempt(day) : undefined;
   const you = d?.state === "ready" ? d.you : null;

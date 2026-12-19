@@ -139,20 +139,20 @@ def stub_website(monkeypatch):
         asked = 0
     users = Users()
 
-    async def sign_in(db, client, request, phone, pin):
+    async def sign_in(db, client, request, phone, pin, api=None):
         from fastapi import HTTPException
         if pin != "2580" or phone not in users:
             raise HTTPException(401, "Wrong PIN. Nothing was deleted.")
         return users[phone], "jl_session=stub"
 
-    async def website_delete(client, request, cookie, pin):
+    async def website_delete(client, request, cookie, pin, api=None):
         assert cookie == "jl_session=stub" and pin == "2580"
         users.asked += 1
         if isinstance(users.website, Exception):
             raise users.website
         return users.website
 
-    async def end_session(client, cookie):
+    async def end_session(client, cookie, api=None):
         return None
 
     monkeypatch.setattr(account_deletion, "sign_in", sign_in)

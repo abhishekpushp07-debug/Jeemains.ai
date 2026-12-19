@@ -1,17 +1,46 @@
 import React, { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Linking, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useAuth } from "@/src/auth";
 import { resetForgottenPin } from "@/src/api/client";
+import { useAccountSite } from "@/src/api/accountSite";
+import { WC_EXAM } from "@/src/witcircle/shown";
 import { cleanPhone, pinFormError, useAuthSubmit, validPhone, validPin, waitText } from "@/src/authPin";
 import { AuthShell } from "@/src/components/auth/AuthShell";
 import { PhoneField, PinField } from "@/src/components/auth/Fields";
 import { Button, ErrorBox, Header, Icon, T } from "@/src/components/ui";
 import { colors, space } from "@/src/theme";
-import { HOME_ROUTE } from "@/src/arenaMode";
+import { ARENA, HOME_ROUTE } from "@/src/arenaMode";
 
-/** Forgot PIN: mobile number, new PIN, confirm PIN, done. The student is signed in straight away. */
+const NEET_SITE = "https://neetlive.ai/";
+
+/** Forgot PIN: mobile number, new PIN, confirm PIN, done. The student is signed in straight away. A NEET account's PIN
+ *  is NeetLive's own (backend jl_sites.py): it is made new on NeetLive, and this screen says so and opens it. */
 export default function ForgotPin() {
+  const site = useAccountSite();
+  const [jee, setJee] = useState(false); // a NEET student on a JEE account: its PIN is made new here, as always
+  return !jee && (site ?? (!ARENA && WC_EXAM === "NEET" ? "neetlive" : "jeelive")) === "neetlive" ? <NeetPin onJee={() => setJee(true)} /> : <JeePin />;
+}
+
+function NeetPin({ onJee }: { onJee: () => void }) {
+  const router = useRouter();
+  const back = () => router.canGoBack() ? router.back() : router.replace("/entry");
+  return <AuthShell testID="forgot-pin-screen">
+    <Header testID="forgot-pin-header" backTestID="forgot-pin-back" title="Forgot PIN?" eyebrow="NEET account" onBack={back} />
+    <View style={styles.hero}>
+      <Icon name="lock-reset" size={38} color={colors.brandText} />
+      <T testID="forgot-pin-title" size={26} w="heavy">NEET PIN naya banao.</T>
+      <T testID="forgot-pin-neet-description" size={14} color={colors.muted}>{"Aapka NEET account neetlive.ai ka hai, isliye uska PIN wahin “Forgot PIN” se naya banta hai. Naya PIN bana kar yahan usi number se sign in karo. Aapke tests aur results safe rehte hain."}</T>
+    </View>
+    <View style={styles.section}>
+      <Button testID="forgot-pin-neet-open" label="neetlive.ai kholo" icon="open-in-new" onPress={() => { void Linking.openURL(NEET_SITE); }} />
+      <Button testID="forgot-pin-neet-signin" label="Sign in par wapas" icon="arrow-left" kind="secondary" onPress={back} />
+      <Button testID="forgot-pin-neet-jee" label="Mera account JEE wala hai" icon="lock-reset" kind="ghost" onPress={onJee} />
+    </View>
+  </AuthShell>;
+}
+
+function JeePin() {
   const { signIn, lastPhone } = useAuth();
   const router = useRouter();
   const [typed, setTyped] = useState<string | null>(null); // null: the number kept from the last sign-in is shown

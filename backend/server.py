@@ -188,7 +188,7 @@ app.add_middleware(health_stats.RouteStats)
 app.add_middleware(witcircle.Mark, db=db)  # Witcircle part 4: each call's build mark, for the NEET gates (exam_groups.py)
 app.add_exception_handler(ArenaBusy, busy_response)
 app.add_exception_handler(RequestValidationError, log_redact.validation_error)
-app.add_middleware(CORSMiddleware, allow_credentials=True, allow_origins=allowed_origins(), allow_methods=["*"], allow_headers=["*"], expose_headers=['Server-Timing', 'X-Cache', 'Retry-After'])
+app.add_middleware(CORSMiddleware, allow_credentials=True, allow_origins=allowed_origins(), allow_methods=["*"], allow_headers=["*"], expose_headers=['Server-Timing', 'X-Cache', 'Retry-After', 'X-JL-Site'])
 
 
 @app.get("/api/health/load", include_in_schema=False)

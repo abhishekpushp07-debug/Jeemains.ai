@@ -49,7 +49,7 @@ def test_owner_check_without_a_session_says_no(monkeypatch):
     async def no_jar(sid):
         calls.append(sid)
         return {}
-    monkeypatch.setattr(wc_control.jl_proxy, "load_jar", no_jar)
+    monkeypatch.setattr(wc_control.jl_proxy, "load_jeelive_jar", no_jar)
     assert c.get("/api/owner/witcircle/me").json() == {"owner": False}  # no handle: nothing is read
     assert c.get("/api/owner/witcircle/me", headers={"X-JL-Sid": "s-none"}).json() == {"owner": False}
     assert calls == ["s-none"]
@@ -72,7 +72,7 @@ def test_owner_check_asks_the_website_once_an_hour(monkeypatch):
     async def website(client, method, url, **kw):
         asked.append((method, kw["path"], kw["headers"]["Cookie"]))
         return Answer(200 if "owner" in kw["headers"]["Cookie"] else 403)
-    monkeypatch.setattr(wc_control.jl_proxy, "load_jar", jar)
+    monkeypatch.setattr(wc_control.jl_proxy, "load_jeelive_jar", jar)
     monkeypatch.setattr(wc_control, "canonical_request", website)
     wc_control.OWNER_SEEN.clear()
     assert c.get("/api/owner/witcircle/me", headers={"X-JL-Sid": "s-student"}).json() == {"owner": False}
@@ -81,6 +81,6 @@ def test_owner_check_asks_the_website_once_an_hour(monkeypatch):
 
     async def owner_jar(sid):
         return {"jl_owner": "b"}
-    monkeypatch.setattr(wc_control.jl_proxy, "load_jar", owner_jar)
+    monkeypatch.setattr(wc_control.jl_proxy, "load_jeelive_jar", owner_jar)
     assert c.get("/api/owner/witcircle/me", headers={"X-JL-Sid": "s-owner"}).json() == {"owner": True}
     wc_control.OWNER_SEEN.clear()

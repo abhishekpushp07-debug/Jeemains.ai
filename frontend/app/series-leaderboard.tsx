@@ -20,7 +20,7 @@ import { DayStrip } from "@/src/components/series/DayCards";
 import { Board, BoardRow, BoardRows, NoticeCard, Podium, YouCard, grouped, isSeriesBoard, pageSeen } from "@/src/components/series/Board";
 import { NameSheet } from "@/src/components/series/NameSheet";
 import { VersusSheet } from "@/src/components/series/VersusSheet";
-import { SERIES_BOARD, forgetBoard, forgetBoards, useBoard } from "@/src/analysis/Leaderboard";
+import { seriesBoard, forgetBoard, forgetBoards, useBoard } from "@/src/analysis/Leaderboard";
 import { RANK_NOTE, r1 } from "@/src/analysis/format";
 import { ScreenMotion } from "@/src/motion";
 import { istDate } from "@/src/navigation";
@@ -60,7 +60,7 @@ export default function SeriesLeaderboard() {
   const [asked, setAsked] = useState(0);
   // The whole-series leaderboard (every live day added up) shows by itself the day the website starts sending it; until
   // then the website answers 404 and nothing of it is drawn.
-  const overall = useBoard(SERIES_BOARD);
+  const overall = useBoard(seriesBoard());
   const [scope, setScope] = useState<Scope>("day");
   const whole = isSeriesBoard(overall) && scope === "all";
   // The name the leaderboards show for this student ("" = none yet), as last heard from the website; and what the last change did.
@@ -97,7 +97,7 @@ export default function SeriesLeaderboard() {
             : <>
               {isSeriesBoard(overall) ? <GlossTabs prefix="aits-board-scope" value={scope} onChange={s => { setScope(s); setNote(""); }}
                 items={[{ key: "day", label: "Har din", look: SCOPE_LOOK }, { key: "all", label: "Poori series", look: SCOPE_LOOK }]} /> : null}
-              {whole ? <BoardView key={`all:${asked}`} {...board} onRetry={() => again(SERIES_BOARD)} onShare={() => share({ id: SERIES_BOARD })} />
+              {whole ? <BoardView key={`all:${asked}`} {...board} onRetry={() => again(seriesBoard())} onShare={() => share({ id: seriesBoard() })} />
                 : !day || !attempt ? <NoticeCard testID="aits-board-empty" icon="trophy" title="Abhi koi AITS paper submit nahi hua." note="Kisi live din ka paper do. Us din ka result khulte hi poore India ka leaderboard yahan aa jayega." />
                 : <>
                   <SectionLabel title="Din chuno" right={<T testID="aits-board-days" size={12} color={colors.muted}>{done.length} din diye</T>} />
@@ -127,7 +127,7 @@ function BoardView({ day, part, onPart, find, onFind, onRetry, name, note, onHea
   day?: DayInfo; part: Part; onPart: (p: Part) => void; find: string; onFind: (q: string) => void; onRetry: () => void; name?: string; note: string; onHear: (name: string) => void; onName: () => void; onShare: () => void;
 }) {
   const a = day ? dayAttempt(day)! : null;
-  const id = a ? a.id : SERIES_BOARD;
+  const id = a ? a.id : seriesBoard();
   const words = a ? WORDS.day : WORDS.all;
   const d: Board | null = useBoard(id);
   const [all, setAll] = useState(false);

@@ -1,0 +1,47 @@
+{
+  "summary": "Tested NEET multi-website account routing (iteration 249). Backend in-process suite: 78/79 passed; the one failure is the known rate-limit flake review_accounts::test_forgot_pin (429). Live routing on the public URL: 4/4 passed. A fresh sid with X-JL-Site: neetlive goes to neetlive. Without the header it goes to jeelive. The JEE TEST login 9000004282 works with no header. The same JEE login with the neetlive header gets a 401 from NeetLive, falls back to jeelive.ai, returns 200 with the unprefixed id 39c79881..., and the session (auth/session, auth/me) stays on jeelive. Frontend JEE regression passed: entry sign-in, JEE Home, My Tests (16 completed) and the JEE Forgot PIN form. NEET mode passed: signed-out /forgot-pin shows the NEET screen; signing in with the JEE account works through the fallback; HomeNeet shows home-neet-tests-soon and not home-neet-tests; the Tests tab shows neet-tests-soon; Forgot PIN while signed in shows the JEE form. The NeetLive-account UI was checked by faking the x-jl-site header in the browser, with every write blocked: the tiles appear and open /exam/neet-ug, /live and /tests. One real bug: in NEET mode the JEE Forgot PIN form always fails with 409 for a student on a jeelive.ai account. Fixed a duplicate testID in HomeNeet.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/account/forgot-pin (backend/pin_reset.py:96)", "issue": "Uses jl_sites.asked(), which reads only the phone's X-JL-Site header, instead of the account's own site. In a NEET run the client always sends X-JL-Site: neetlive (src/api/client.ts:191, ...ASK_SITE, and no X-JL-Sid is sent). So a NEET student on a jeelive.ai account sees the JEE Forgot PIN form (accountSite = jeelive), submits it, and always gets 409 'NEET account ka PIN neetlive.ai par...'. Reproduced in the UI and with curl. The curl used mismatched PINs, so nothing was written; the request was answered 409 before any throttle or DB write.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "background syncs (matched.py:504 watch_site, shift papers, series schedule)", "issue": "Logged one NameError at backend startup, 2026-12-19 22:40:41, in all 3 website-sync loops. It has not repeated since, so it is probably a startup or hot-reload race. Worth checking that a module global (e.g. the http client) exists before the first sync."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "HomeNeet TEST_TILES", "issue": "Duplicate testID: the section View was 'home-neet-tests' and the first tile became home-neet-${'tests'} = 'home-neet-tests' too, so the selector matched 2 elements. FIXED by T1: tile ids are now neet-tests / neet-series / my-tests, giving testIDs home-neet-neet-tests, home-neet-neet-series and home-neet-my-tests, as the review request expects.", "testID": "home-neet-tests", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "NEET mode > JEE account > Forgot PIN (signed in)", "issue": "Shows the JEE form, but submitting always returns 409 with the NEET message because the request carries X-JL-Site: neetlive (see backend critical issue).", "affected_testIDs": ["forgot-pin-submit", "forgot-pin-error"]},
+      {"flow": "NEET mode > JEE account > signed out > Forgot PIN", "issue": "accountSite is null after sign-out, so the NEET screen ('neetlive.ai kholo') is shown. A NEET student whose account is on jeelive.ai has no in-app way to reset the PIN; the screen sends them to neetlive.ai, where they have no account. Consider a 'JEE account? reset here' link or a jeelive fallback.", "affected_testIDs": ["forgot-pin-neet-open", "forgot-pin-neet-signin"]}
+    ],
+    "design_issues": [
+      {"screen": "Tests tab (NEET mode, JEE account) - NeetSoon", "issues": ["The eyebrow says 'JALD AA RAHA HAI' (coming soon), but the text says NEET tests already exist on a NEET account. The copy contradicts itself (src/witcircle/NeetSoon.tsx:17)."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_t1_neet_site_routing_live_iter249.py",
+    "/app/test_reports/pytest/pytest_iter249.xml",
+    "/app/test_reports/pytest/pytest_iter249_live.xml"
+  ],
+  "action_items": [
+    "HIGH: Make forgot-pin follow the account's site. Option 1: send ASK_SITE in resetForgottenPin only when accountSite() !== 'jeelive'. Option 2: send X-JL-Sid and use jl_sites.of_request() in pin_reset.py:96. Then a JEE-account student in NEET mode can reset the PIN.",
+    "MEDIUM: Signed out in NEET mode, give a path for NEET students on jeelive.ai accounts to reset the PIN. Today the NEET Forgot PIN screen only links to neetlive.ai.",
+    "LOW: The NeetSoon eyebrow 'JALD AA RAHA HAI' contradicts its own text; use something like 'NEET ACCOUNT PAR'.",
+    "LOW: Check the one-time NameError in the matched/shift/series website syncs at startup."
+  ],
+  "critical_code_review_comments": [
+    "jl_proxy.forward_jeelive fallback: correct. It only runs on a 401 for auth/phone or auth/login; sign-up never falls back; old NeetLive cookies are expired on success; the jar is saved with site=jeelive.",
+    "noteAccountSite() is fed from every /api/jl answer, including failed NeetLive 401s, so the site becomes 'neetlive' before any account exists. It is harmless today but makes 'signed-out JEE student' indistinguishable.",
+    "account_deletion uses of_request (the jar's site), while pin_reset uses asked (the header only). The two are inconsistent; that is the root cause of the HIGH bug."
+  ],
+  "updated_files": ["/app/frontend/src/witcircle/HomeNeet.tsx (tile ids only, testIDs)", "/app/backend/tests/test_t1_neet_site_routing_live_iter249.py (new)"],
+  "success_rate": {"backend": "98.8% in-process (78/79, the 1 failure is the known 429 flake); live routing 100% (4/4)", "frontend": "~90% (all requested flows pass; the JEE Forgot PIN submit in NEET mode fails)"},
+  "seed_data_creation": "None. Only the JEE TEST account 9000004282 was signed in (new TEST-t1-* sids). No sign-up or PIN reset on any website. The forgot-pin submits were answered 409 before any write; any other variant would have been stopped in the browser.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "NEET mode in the web preview: in an init script set localStorage wc.paint.v1='NEET' and wc.type.v1 = JSON.stringify(JSON.stringify({exam:'NEET',cls:'12',at:Date.now()})), set unconditionally, otherwise the exam picker 'Tum kiski taiyari...' blocks /entry. JEE mode needs wc.type.v1 with exam 'JEE' too. To fake a NeetLive account, use route.fetch on **/api/jl/** and rewrite the x-jl-site header, blocking non-GET non-auth writes; /exam/neet-ug and /live then show 'not available/Not Found' because the real jar is jeelive. That is expected.",
+  "rca_of_issue": "Forgot PIN 409: client.ts resetForgottenPin always adds ASK_SITE (X-JL-Site: neetlive) in NEET builds, and pin_reset.forgot_pin checks jl_sites.asked(), which uses only that header and ignores the account's real site. Repro: NEET mode, sign in 9000004282/4282, open /forgot-pin (JEE form), enter PIN twice, tap Set new PIN, and the error box shows the NEET 409 message. curl repro: POST /api/account/forgot-pin with X-JL-Site: neetlive returns 409; without the header it reaches validation (422 for mismatched PINs)."
+}

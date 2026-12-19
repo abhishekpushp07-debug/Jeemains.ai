@@ -1,6 +1,7 @@
 // Misfire: every wrong or skipped question of every finished paper, to be solved again. The same website answers as
 // jeelive.ai's Misfire page (/my/misfire…), plus the list of finished papers of each test family for the paper-wise tabs.
 import { api, post, registerAssetManifest } from "@/src/api/client";
+import { seriesSlug } from "@/src/series";
 import { noteStatus } from "./known";
 
 export type MisfireStatus = "open" | "fixed";
@@ -70,7 +71,7 @@ const history = (slug: string, kind: string) => async (page: number, signal?: Ab
   return { items: (d.items || []).filter(own), pages: d.pages || 1 };
 };
 const series = async (page: number, signal?: AbortSignal): Promise<PaperPage> => {
-  const d = await api<any>(`/series/all-india-jee/history?page=${page}`, { signal });
+  const d = await api<any>(`/series/${seriesSlug()}/history?page=${page}`, { signal });
   return { items: d.items || [], pages: Math.max(1, Math.ceil((d.total || 0) / 20)) };
 };
 export const FAMILIES: Family[] = [

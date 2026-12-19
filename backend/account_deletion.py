@@ -34,6 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
+import jl_sites
 import login_guard
 import review_accounts
 from client_ip import client_ip
@@ -131,20 +132,20 @@ def pending_response() -> Response:
                     status_code=403, media_type="application/json", headers={"Cache-Control": "no-store"})
 
 
-async def end_session(client, cookie: str):
+async def end_session(client, cookie: str, api: str = ""):
     """Signs a website session out (best effort: a session nobody holds any more also runs out by itself)."""
     if not cookie:
         return
     try:
-        await canonical_request(client, "POST", f"{API}/auth/logout", path="auth/logout", params=None, body=b"{}",
+        await canonical_request(client, "POST", f"{api or API}/auth/logout", path="auth/logout", params=None, body=b"{}",
                                 headers={"Content-Type": "application/json", "Accept": "application/json", "Cookie": cookie})
     except UpstreamError:
         logger.warning("website sign-out did not answer")
 
 
-async def sign_in(db, client, request: Request, phone: str, pin: str) -> tuple:
+async def sign_in(db, client, request: Request, phone: str, pin: str, api: str = "") -> tuple:
     """The website's own sign-in decides whether the PIN is right. Returns (user, cookie); the caller ends that session.
-    When the PIN is not accepted the session (if any) is ended here."""
+    When the PIN is not accepted the session (if any) is ended here. `api`: the website the account is on (jl_sites.py)."""
     body = json.dumps({"phone": phone, "pin": pin}).encode()
     guard, paused = await login_guard.check(db, request, login_guard.SIGN_IN, body)
     if paused:
@@ -154,7 +155,7 @@ async def sign_in(db, client, request: Request, phone: str, pin: str) -> tuple:
     if ip:
         headers["X-Forwarded-For"] = ip
     try:
-        r = await canonical_request(client, "POST", f"{API}/auth/phone", path="auth/phone", params=None, body=body, headers=headers)
+        r = await canonical_request(client, "POST", f"{api or API}/auth/phone", path="auth/phone", params=None, body=body, headers=headers)
     except UpstreamError:
         raise HTTPException(503, f"Connection interrupted. {NOTHING_DELETED} Please try again.")
     await login_guard.record(db, guard, r.status_code)
@@ -167,7 +168,7 @@ async def sign_in(db, client, request: Request, phone: str, pin: str) -> tuple:
             user = None
     if isinstance(user, dict) and isinstance(user.get("id"), str) and user["id"]:
         return user, cookie
-    await end_session(client, cookie)
+    await end_session(client, cookie, api)
     if r.status_code in login_guard.WRONG:
         raise HTTPException(401, f"{_website_message(r) or 'Wrong mobile number or PIN.'} {NOTHING_DELETED}".strip())
     if r.status_code == 429:
@@ -179,7 +180,7 @@ async def sign_in(db, client, request: Request, phone: str, pin: str) -> tuple:
     raise HTTPException(503, f"The account could not be confirmed. {NOTHING_DELETED} Please try again.")
 
 
-async def website_delete(client, request: Request, cookie: str, pin: str) -> tuple:
+async def website_delete(client, request: Request, cookie: str, pin: str, api: str = "") -> tuple:
     """Asks the website to delete its own account, in the session the PIN check just opened.
     Returns ("deleted", purge_after), ("not_open", "") when the website has no such door yet (live before its deploy),
     or ("unclear", "") when it gave no clear answer: in both the owner panel finishes it, as before.
@@ -189,7 +190,7 @@ async def website_delete(client, request: Request, cookie: str, pin: str) -> tup
     if ip:
         headers["X-Forwarded-For"] = ip
     try:
-        r = await canonical_request(client, "POST", f"{API}/{WEBSITE_DOOR}", path=WEBSITE_DOOR, params=None,
+        r = await canonical_request(client, "POST", f"{api or API}/{WEBSITE_DOOR}", path=WEBSITE_DOOR, params=None,
                                     body=json.dumps({"pin": pin}).encode(), headers=headers)
     except UpstreamError:
         return "unclear", ""
@@ -220,10 +221,10 @@ async def end_devices(db, client, uid: str) -> int:
     ended = 0
     for sid in list(sids)[:200]:
         # A jar tagged with someone else signed in on that phone later: theirs, not this player's.
-        jar = await db.jl_jars.find_one({"sid": sid, "uid": {"$in": [uid, None]}}, {"_id": 0, "cookies": 1})
+        jar = await db.jl_jars.find_one({"sid": sid, "uid": {"$in": [uid, None]}}, {"_id": 0, "cookies": 1, "site": 1})
         if not jar:
             continue
-        await end_session(client, "; ".join(f"{_cookie_name(k)}={v}" for k, v in (jar.get("cookies") or {}).items()))
+        await end_session(client, "; ".join(f"{_cookie_name(k)}={v}" for k, v in (jar.get("cookies") or {}).items()), jl_sites.of_jar(jar).api)
         await db.jl_jars.delete_one({"sid": sid})
         ended += 1
     return ended
@@ -331,9 +332,10 @@ def make_router(db, client):
             hours = max(1, -(-int((opens - _now()).total_seconds()) // 3600))
             raise HTTPException(423, f"This number's PIN was reset recently. To keep accounts safe, deletion opens 3 days after a PIN reset "
                                      f"(in about {hours} hour{'s' if hours != 1 else ''}). {NOTHING_DELETED}")
-        user, session = await sign_in(db, client(), request, phone_typed, data.pin)
+        site = await jl_sites.of_request(db, request)  # a NeetLive account is checked and deleted on NeetLive (jl_sites.py)
+        user, session = await sign_in(db, client(), request, phone_typed, data.pin, site.api)
         try:
-            uid = user["id"]
+            uid = site.uid(user["id"])
             refused = review_accounts.refusal(uid, "delete")  # the store review login that must keep working
             if refused:
                 raise HTTPException(403, refused)
@@ -347,9 +349,9 @@ def make_router(db, client):
                 if grant and grant["uid"] != uid:
                     raise HTTPException(403, f"This mobile number belongs to a different account than the one signed in here. {NOTHING_DELETED}")
             # The store review logins B and C keep their website account (review_accounts.py): only this app's part goes.
-            website, purge_after = ("kept_for_review", "") if uid in review_accounts.ACCOUNTS else await website_delete(client(), request, session, data.pin)
+            website, purge_after = ("kept_for_review", "") if uid in review_accounts.ACCOUNTS else await website_delete(client(), request, session, data.pin, site.api)
         finally:
-            await end_session(client(), session)
+            await end_session(client(), session, site.api)
         now = _now()
         phone = _digits(user.get("phone")) or _digits(phone_typed)
         doc = {"id": new_id(), "uid": uid, "phone": phone, "phone_last4": phone[-4:], "name": re.sub(r"\s+", " ", str(user.get("name") or "")).strip()[:60],

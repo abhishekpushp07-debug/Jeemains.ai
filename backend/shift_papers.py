@@ -412,7 +412,7 @@ def make_router(db, client):
     async def mine_of(sid: str):
         """The website's list read with this student's session: (rows, ok). ok False = not known now (no door yet,
         busy, no answer); NeedsSession when the website wants the session renewed."""
-        jar = await db.jl_jars.find_one({"sid": sid}, {"_id": 0, "cookies.access_token": 1}) if sid else None
+        jar = await db.jl_jars.find_one({"sid": sid, "site": {"$ne": "neetlive"}}, {"_id": 0, "cookies.access_token": 1}) if sid else None  # jeelive.ai's papers: a NeetLive session's cookie never goes there (jl_sites.py)
         cookie = ((jar or {}).get("cookies") or {}).get("access_token")
         if not isinstance(cookie, str) or not cookie or re.search(r"[\r\n;]", cookie):
             return {}, False

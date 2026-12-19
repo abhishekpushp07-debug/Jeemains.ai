@@ -1,9 +1,13 @@
 import { useCallback } from "react";
 import { useFocusEffect } from "expo-router";
 import { api } from "@/src/api/client";
+import { accountSite, useAccountSite } from "@/src/api/accountSite";
 import { useCached } from "@/src/useCached";
 import { istDate } from "@/src/navigation";
 import type { SeriesTone } from "@/src/theme";
+
+/** The All India series of this phone's account: NEET's on a NeetLive account (backend jl_sites.py), else JEE's. */
+export const seriesSlug = (site = accountSite()) => (site === "neetlive" ? "all-india-neet" : "all-india-jee");
 
 export type Slot = { day: number; date: string; state: string; ready: boolean; set_id: string | null; title: string; can_start: boolean; opens_at: number; last_start_at: number; closes_at: number };
 export type Series = { id: string; title: string; first_date: string; last_date: string; total: number; today: string; server_now: number; slots: Slot[]; today_slot?: Slot | null };
@@ -20,17 +24,18 @@ export type DayInfo = {
 
 // Up to 100 attempts: enough for every live day plus archive practice in one view.
 async function fetchHistory(signal: AbortSignal): Promise<SeriesHistory> {
-  const first = await api<SeriesHistory>("/series/all-india-jee/history?page=1", { signal });
+  const slug = seriesSlug();
+  const first = await api<SeriesHistory>(`/series/${slug}/history?page=1`, { signal });
   const items = [...(first.items || [])];
   for (let page = 2; items.length < (first.total || 0) && page <= 5; page++) {
-    const next = await api<SeriesHistory>(`/series/all-india-jee/history?page=${page}`, { signal });
+    const next = await api<SeriesHistory>(`/series/${slug}/history?page=${page}`, { signal });
     if (!next.items?.length) break;
     items.push(...next.items);
   }
   return { ...first, items };
 }
 
-const fetchSeries = (signal: AbortSignal) => api<Series>("/series/all-india-jee", { signal });
+const fetchSeries = (signal: AbortSignal) => api<Series>(`/series/${seriesSlug()}`, { signal });
 
 /** How many days the series runs, exactly as the website sets it (0 while it loads). Never a number baked into the app. */
 export const seriesDays = (s?: Series | null) => s?.total || s?.slots?.length || 0;
@@ -61,8 +66,10 @@ export function useSeriesWatch(revalidate: () => void, days: DayInfo[]) {
 }
 
 export function useSeriesData(uid?: string, historyAlways = true) {
-  const series = useCached<Series>("series", fetchSeries);
-  const streak = useCached<Streak>(uid ? `u.${uid}.streak` : null, (signal) => api("/series/all-india-jee/streak", { signal }));
+  // JEE's keys stay as they always were; NEET's series is kept under its own name (a phone never shows one for the other).
+  const neet = useAccountSite() === "neetlive";
+  const series = useCached<Series>(neet ? "series.all-india-neet" : "series", fetchSeries);
+  const streak = useCached<Streak>(uid ? `u.${uid}.streak` : null, (signal) => api(`/series/${seriesSlug()}/streak`, { signal }));
   const started = !!series.data && series.data.today >= series.data.first_date;
   const history = useCached<SeriesHistory>(uid && (historyAlways || started) ? `u.${uid}.serieshist` : null, fetchHistory);
   const days = series.data ? buildDays(series.data, streak.data, history.data) : [];

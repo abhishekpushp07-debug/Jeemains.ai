@@ -25,8 +25,8 @@ def test_actual_proxy_serializes_cookie_rotating_endpoints(monkeypatch):
     started=asyncio.Event()
     release=asyncio.Event()
     jar={'refresh_token':'TEST_INITIAL'}
-    async def load(_): return dict(jar)
-    async def save(_, sets, gone, uid=""): jar.update(sets); [jar.pop(k, None) for k in gone]
+    async def load(_): return dict(jar), jl_proxy.jl_sites.JEELIVE
+    async def save(_, sets, gone, uid="", site=None): jar.update(sets); [jar.pop(k, None) for k in gone]
     async def canonical(*args, **kwargs):
         nonlocal active, maximum
         active+=1; maximum=max(maximum,active)
@@ -37,7 +37,7 @@ def test_actual_proxy_serializes_cookie_rotating_endpoints(monkeypatch):
             release.set()
         active-=1
         return Upstream(200, CIMultiDictProxy(CIMultiDict({'set-cookie':'refresh_token=TEST_ROTATED; Path=/','content-type':'application/json'})), json.dumps({'user':{'id':'TEST_A'}}).encode())
-    monkeypatch.setattr(jl_proxy,'load_jar',load)
+    monkeypatch.setattr(jl_proxy,'load_session',load)
     monkeypatch.setattr(jl_proxy,'save_cookie_changes',save)
     monkeypatch.setattr(jl_proxy,'canonical_request',canonical)
     class Request:
