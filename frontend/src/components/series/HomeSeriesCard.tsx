@@ -83,7 +83,7 @@ export function HomeSeriesCard({ series, streak, days, error }: { series: Series
           <T testID="series-home-skipped" w="semibold" size={12.5} color={colors.onSurfaceInverse}>{skippedCount(days)} skipped</T>
         </> : <T size={12.5} w="medium" color={colors.custom_whiteA70} style={{ flexShrink: 1 }} numberOfLines={1}>{series ? `${istDate(series.first_date)} – ${istDate(series.last_date)} · ${narrow ? "one a day" : "one mock a day"}` : error ? "Live status unavailable. Open the hub to retry." : "Loading schedule…"}</T>}
         <View style={{ flex: 1 }} />
-        <View testID="series-100ai-ribbon" style={styles.ai}><T w="bold" size={10} color={colors.onSurfaceInverse} style={{ letterSpacing: 1 }} accessibilityLabel="100% AI — series design branding">100% AI</T></View>
+        <View testID="series-100ai-ribbon" style={styles.ai}><T w="bold" size={10} color={colors.onSurfaceInverse} style={{ letterSpacing: 1 }} accessibilityLabel="100% free">100% FREE</T></View>
       </View>
       <Pill testID="home-series-cta" label={st.action.label} iconRight={st.action.icon} bg={colors.brandPrimary} ink={colors.onBrandPrimary} style={styles.cta} onPress={() => router.push(st.action.to as any)} />
       </Shine>

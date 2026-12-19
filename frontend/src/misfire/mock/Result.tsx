@@ -147,7 +147,7 @@ export function MockResult({ mock, onBack }: { mock: Mock; onBack: () => void })
           <View style={[styles.answer, { backgroundColor: colors.custom_successSoft, borderColor: colors.custom_successSoft }]}><T size={11} color={colors.success}>Answer key</T><T testID="mock-solution-key" w="heavy" size={16} color={colors.success}>{q.accepted.map(labelOf).join(" / ")}</T></View>
         </View>
         <T w="bold" size={11} color={colors.muted} style={{ letterSpacing: 1 }}>{q.solution_kind === "answer_key_only" ? "SUPPLIED ANSWER KEY" : "SOLUTION"}</T>
-        {q.solution_kind === "answer_key_only" ? <T testID="mock-solution-key-only" size={13} color={colors.custom_softText}>Is sawaal ka sirf answer key mila hai. AI solution asli paper ke result mein dekh sakte ho.</T>
+        {q.solution_kind === "answer_key_only" ? <T testID="mock-solution-key-only" size={13} color={colors.custom_softText}>Is sawaal ka sirf answer key mila hai. Step-by-step solution asli paper ke result mein dekh sakte ho.</T>
           : q.solution ? <MathText testID="mock-solution-text" size={14} text={q.solution} /> : null}
         {q.solution_kind !== "answer_key_only" ? imagePaths(q.attempt_id, q, "solution").map((path, i) => <AssetImage key={path} testID={`mock-solution-simage-${i}`} path={path} label={`Solution ${q.number}`} />) : null}
         {q.solution_kind !== "answer_key_only" && !q.solution && !q.solution_asset_count ? <T testID="mock-solution-none" size={13} color={colors.muted}>Likha hua solution nahi hai; upar answer key hai.</T> : null}

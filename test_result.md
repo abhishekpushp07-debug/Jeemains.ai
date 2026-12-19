@@ -1987,3 +1987,15 @@ witcircle_v6_11dec:
         agent: "main"
         comment: "Tab-bar Quiz key + sign-in Quiz portal: blue diamond for JEE, red diamond for NEET (paint NEET), same turning + flame flicker. Rank portal (sign-in/sign-up) and Rank guest nudge: teal droplet, teal ring/rim, floats up/down, heart breathes. NEET browser arena Quiz card: red diamond; JEE arena: blue."
     needs_retesting: true
+
+  - task: "Remove the word AI from every screen (owner 19 Dec 2026: 'I built it myself')"
+    implemented: true
+    working: "NA"
+    file: "frontend: src/components/AiSolution.tsx, src/solution/SolutionSheet.tsx, src/analysis/Overview.tsx, src/misfire/mock/Result.tsx, src/mission/MissionCard.tsx, src/mission/copy.ts, src/components/home/ShareCard.tsx, src/shareApp.ts, src/components/SeriesBanner.tsx, src/components/series/{StreakShare,RankShare,HomeSeriesCard}.tsx, app/live.tsx, app/(tabs)/mission.tsx, app/result/[id].tsx, app/offline/{result,results}.tsx"
+    stuck_count: 0
+    priority: "medium"
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Visible text only. 'AI step-by-step solution' -> 'Step-by-step solution' (robot icon -> lightbulb; website disclosure/model line replaced by 'This step-by-step solution can have mistakes; the supplied key and your score never change.'), 'AI Astra' -> 'Astra', '100% AI' ribbon -> '100% FREE', 'Score 200+ with AI' -> 'Score 200+', 'Built by AI after...' -> 'Built after...', Mission 'AI ke saath' -> 'khud', Analysis kicker 'KOI AI NAHI' dropped. Kept on purpose: brand/domain names JEELIVE.AI / jeelive.ai / neetlive.ai, the college branch name 'AI & Data Science', internal codes."
+    needs_retesting: true

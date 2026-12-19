@@ -27,7 +27,7 @@ export function MissionCard({ width, helped = 0, name = "" }: { width: number; h
       <View>
         <CT color={c.custom_mGold} style={{ fontFamily: SERIF, fontSize: (thanks ? 48 : 56) * u, lineHeight: (thanks ? 34 : 40) * u, marginBottom: -4 * u }}>“</CT>
         <CT color={c.custom_mWhite} style={{ fontFamily: SERIF, fontSize: body * u, lineHeight: (thanks ? 21.5 : 23) * u }}>
-          Maine ise AI ke saath, apne kharche par, bahut mehnat se banaya hai. Taaki har JEE student <CT color={c.custom_mGold} style={{ fontFamily: SERIF, fontSize: body * u }}>100% free</CT> mein padh sake.
+          Maine ise khud, apne kharche par, bahut mehnat se banaya hai. Taaki har JEE student <CT color={c.custom_mGold} style={{ fontFamily: SERIF, fontSize: body * u }}>100% free</CT> mein padh sake.
         </CT>
       </View>
       <View style={[s.row, { gap: 10 * u }]}>
@@ -60,7 +60,7 @@ export function MissionCard({ width, helped = 0, name = "" }: { width: number; h
     {/* Corner ribbon: a gold band across the top-right corner, clipped by the card. */}
     <View style={[s.ribbon, { width: 200 * u, height: 22 * u, top: 37 * u, right: -52 * u, borderTopWidth: 0.75 * u, borderBottomWidth: 0.75 * u }]}>
       <LinearGradient colors={[c.custom_mGoldLight, c.custom_mGold, c.custom_mGoldDeep]} style={StyleSheet.absoluteFill} />
-      <CT w="heavy" size={7.5 * u} color={c.custom_mNavy} style={{ letterSpacing: 1.2 * u, lineHeight: 10 * u }}>100% MADE BY AI ASTRA</CT>
+      <CT w="heavy" size={7.5 * u} color={c.custom_mNavy} style={{ letterSpacing: 1.2 * u, lineHeight: 10 * u }}>100% MADE BY ASTRA</CT>
     </View>
   </View>;
 }

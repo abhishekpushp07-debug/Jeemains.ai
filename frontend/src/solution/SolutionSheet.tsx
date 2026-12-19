@@ -90,7 +90,7 @@ function Body({ attemptId, c }: { attemptId: string; c: SheetContent }) {
       : keyOnly ? <T testID="solution-sheet-key-only" size={13} color={colors.custom_onReading}>The source provides this key only</T> : null}
     {paths.map((path, i) => <AssetImage key={path} testID={`solution-sheet-image-${i}`} path={path} label={`Solution picture ${i + 1}`} />)}
     {ai ? <View style={{ gap: 6 }}>
-      <T w="heavy" size={11} color={colors.custom_eyebrow} style={styles.title}>AI SOLUTION</T>
+      <T w="heavy" size={11} color={colors.custom_eyebrow} style={styles.title}>STEP-BY-STEP SOLUTION</T>
       <MathText testID="solution-sheet-ai" size={14} text={ai} />
     </View> : null}
   </View>;

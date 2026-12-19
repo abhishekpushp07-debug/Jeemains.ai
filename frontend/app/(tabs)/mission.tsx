@@ -63,7 +63,7 @@ export default function Mission() {
     </View>
 
     <T size={11} color={colors.custom_eyebrow} testID="mission-disclaimer">
-      200+ marks ek practice target hai, guarantee nahi. “PYQ DNA”, “institute se better” aur “100% made by AI Astra” creator ka design approach aur daava hai, koi independent audit nahi. Supplied solutions hi original source hain. NTA se affiliated nahi.
+      200+ marks ek practice target hai, guarantee nahi. “PYQ DNA”, “institute se better” aur “100% made by Astra” creator ka design approach aur daava hai, koi independent audit nahi. Supplied solutions hi original source hain. NTA se affiliated nahi.
     </T>
   </ScrollView>;
 }

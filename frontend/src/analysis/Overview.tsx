@@ -112,7 +112,7 @@ function Subjects({ an, onDrill }: { an: An; onDrill: Drill }) {
 
 function NextThree({ an, onDrill, go }: { an: An; onDrill: Drill; go: (s: string) => void }) {
   const items: any[] = an.overview.next3 || [];
-  return <Block id="next3" kicker="SIRF AAPKE DATA SE · KOI AI NAHI" title="Agle mock ke liye 3 kaam" note="Jahan sabse zyada marks daav par hain, wahi pehle.">
+  return <Block id="next3" kicker="SIRF AAPKE DATA SE" title="Agle mock ke liye 3 kaam" note="Jahan sabse zyada marks daav par hain, wahi pehle.">
     {items.length ? items.map((x, i) => <View key={x.key} testID={"a2-next-" + x.key} style={styles.next}>
       <View style={styles.nextNo}><T w="mono" size={15} color={colors.onBrandPrimary}>{i + 1}</T></View>
       <View style={{ flex: 1, minWidth: 0, gap: 3 }}>

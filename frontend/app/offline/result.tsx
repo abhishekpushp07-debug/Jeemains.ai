@@ -87,8 +87,8 @@ function Paper({ r, id, width, ai }: { r: any; id: string; width: number; ai: Aw
 
   return <>
     <Notice testID="kept-result-note" tone="info">{aiCount
-      ? `Yeh phone par rakhi copy hai: ${aiCount === 1 ? "1 sawaal ka AI step-by-step solution bhi saath hai" : `${aiCount} sawaalon ke AI step-by-step solution bhi saath hain`}. Poora analysis aur rank internet ke saath app mein milte hain.`
-      : "Yeh phone par rakhi copy hai. Poora analysis, rank aur AI solution internet ke saath app mein milte hain."}</Notice>
+      ? `Yeh phone par rakhi copy hai: ${aiCount === 1 ? "1 sawaal ka step-by-step solution bhi saath hai" : `${aiCount} sawaalon ke step-by-step solution bhi saath hain`}. Poora analysis aur rank internet ke saath app mein milte hain.`
+      : "Yeh phone par rakhi copy hai. Poora analysis, rank aur step-by-step solution internet ke saath app mein milte hain."}</Notice>
     <LinearGradient testID="kept-result-score-card" colors={[colors.brandSecondary, colors.custom_series]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.score}>
       <T w="bold" size={11} color={colors.custom_whiteA70} style={styles.spaced}>YOUR SCORE</T>
       <T w="heavy" size={40} color={colors.onSurfaceInverse} testID="kept-result-score">{s.score}<T w="semibold" size={20} color={colors.custom_whiteA70}> / {s.maximum}</T></T>
@@ -135,9 +135,9 @@ function Paper({ r, id, width, ai }: { r: any; id: string; width: number; ai: Aw
       </View>
       <T w="bold" size={11} color={colors.muted} style={styles.spaced}>{q.solution_kind === "answer_key_only" ? "SUPPLIED ANSWER KEY" : "SUPPLIED SOLUTION"}</T>
       {q.solution_kind !== "answer_key_only" && q.solution ? <MathText size={14} testID="kept-solution-text" text={q.solution} /> : null}
-      {q.solution_kind === "answer_key_only" || (!q.solution && !q.solution_asset_count) ? <T testID="kept-no-solution" size={13} color={colors.muted}>{aiBy[q.id] ? "Is sawaal ka likha hua solution nahi diya gaya. AI ka step-by-step solution neeche hai." : "Is sawaal ka likha hua solution nahi diya gaya. Answer key upar hai."}</T> : null}
+      {q.solution_kind === "answer_key_only" || (!q.solution && !q.solution_asset_count) ? <T testID="kept-no-solution" size={13} color={colors.muted}>{aiBy[q.id] ? "Is sawaal ka likha hua solution nahi diya gaya. Step-by-step solution neeche hai." : "Is sawaal ka likha hua solution nahi diya gaya. Answer key upar hai."}</T> : null}
       {imagePaths(id, q, "solution").map((path, i) => <AssetImage key={path} testID={`kept-simage-${q.number}-${i}`} path={path} label={`Solution ${q.number}`} />)}
-      {aiBy[q.id] ? <View testID={`kept-ai-${q.number}`}><AiSolution item={aiBy[q.id]} number={q.number} disclosure={ai?.disclosure} /></View> : null}
+      {aiBy[q.id] ? <View testID={`kept-ai-${q.number}`}><AiSolution item={aiBy[q.id]} number={q.number} /></View> : null}
     </View> : null}
   </>;
 }

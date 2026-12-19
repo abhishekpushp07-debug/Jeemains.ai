@@ -94,7 +94,7 @@ export function StreakCard({ f, message, width }: { f: StreakFacts; message: str
       </View> : null}
       <View style={styles.between}>
         <C w="heavy" size={11.5 * u} color={colors.onSurfaceInverse}>jeelive.ai</C>
-        <C w="bold" size={8.5 * u} color={colors.custom_fireCream} style={{ letterSpacing: 1.6 * u }}>SCORE 200+ WITH AI</C>
+        <C w="bold" size={8.5 * u} color={colors.custom_fireCream} style={{ letterSpacing: 1.6 * u }}>SCORE 200+</C>
       </View>
     </View>
   </View>;

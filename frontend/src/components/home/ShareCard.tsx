@@ -47,7 +47,7 @@ export function ShareCard() {
     <View style={{ gap: 6 }}>
       <T testID="home-share-title" w="heavy" size={narrow ? 22 : 25} color={colors.onSurfaceInverse} style={{ letterSpacing: -0.4 }}>Share it with your friends.</T>
       <T size={narrow ? 13 : 14} color={colors.custom_royalInk} style={{ lineHeight: narrow ? 19 : 20 }}>
-        Built by AI after deeply analysing <T w="heavy" size={narrow ? 13 : 14} color={colors.onSurfaceInverse}>4,000+ PYQs</T>, so every question carries real PYQ DNA. A seriously good product, and completely free.
+        Built after deeply analysing <T w="heavy" size={narrow ? 13 : 14} color={colors.onSurfaceInverse}>4,000+ PYQs</T>, so every question carries real PYQ DNA. A seriously good product, and completely free.
       </T>
     </View>
 
@@ -65,7 +65,7 @@ export function ShareCard() {
     <View testID="home-share-goal" style={styles.goal}>
       <T w="heavy" size={narrow ? 26 : 30} color={colors.onSurfaceInverse} style={{ letterSpacing: -1 }}>200+</T>
       <T size={12.5} color={colors.custom_royalInk} style={{ flex: 1, lineHeight: 17 }}>
-        marks of questions in every shift should feel familiar. <T w="bold" size={12.5} color={colors.onSurfaceInverse}>Same concept, only the numbers change.</T> That is the AI&apos;s target.
+        marks of questions in every shift should feel familiar. <T w="bold" size={12.5} color={colors.onSurfaceInverse}>Same concept, only the numbers change.</T> That is our target.
       </T>
     </View>
 

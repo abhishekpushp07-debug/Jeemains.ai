@@ -277,14 +277,14 @@ function Solutions({ r, id, version, an, onAnalysis }: { r: any; id: string; ver
           </View>
           <T w="bold" size={11} color={colors.muted} style={{ letterSpacing: 1 }}>{q.solution_kind === "answer_key_only" ? "SUPPLIED ANSWER KEY" : "SUPPLIED SOLUTION"}</T>
           {q.solution_kind === "answer_key_only" ? (
-            <T size={13} color={colors.custom_onReading} testID={"no-worked-solution-" + q.number}>{aiBy[q.id]?.state === "ready" ? "The source provides this key only. An AI generated step-by-step solution is shown below." : ai.error && !ai.data ? "The source provides this key only." : "The source provides this key only. No worked solution was supplied."}</T>
+            <T size={13} color={colors.custom_onReading} testID={"no-worked-solution-" + q.number}>{aiBy[q.id]?.state === "ready" ? "The source provides this key only. A step-by-step solution is shown below." : ai.error && !ai.data ? "The source provides this key only." : "The source provides this key only. No worked solution was supplied."}</T>
           ) : q.solution ? <MathText size={14} testID="solution-text" text={q.solution} /> : null}
           {q.solution_kind !== "answer_key_only" && !q.solution && !q.solution_asset_count ? <T testID="solution-not-supplied" size={13} color={colors.muted}>A worked solution is not available for this question yet. The supplied answer key is shown above.</T> : null}
           {imagePaths(id, q, "solution", version).map((path, i) => <AssetImage key={path} testID={`solution-simage-${q.number}-${i}`} path={path} label={`Solution ${q.number}`} />)}
           <TagNotes qid={q.id} />
           {ai.loading && !ai.data ? <Skeleton h={120} /> : ai.error && !ai.data ? (
-            <Press testID="ai-solution-error" onPress={ai.reload} style={{ minHeight: 44, justifyContent: "center" }}><T size={12} w="bold" color={colors.brandText}>Couldn’t load AI solutions. Tap to retry</T></Press>
-          ) : <AiSolution item={aiBy[q.id]} number={q.number} disclosure={ai.data?.disclosure} />}
+            <Press testID="ai-solution-error" onPress={ai.reload} style={{ minHeight: 44, justifyContent: "center" }}><T size={12} w="bold" color={colors.brandText}>Couldn’t load step-by-step solutions. Tap to retry</T></Press>
+          ) : <AiSolution item={aiBy[q.id]} number={q.number} />}
           {opened[q.id] === "err" ? <Press testID="solution-consult-retry" onPress={() => consult(q)}><T size={12} w="bold" color={colors.brandText}>Couldn’t record that you viewed this solution. Retry</T></Press> : null}
           <Reflection key={`${q.id}.${version}`} id={id} q={q} version={version} state={r.review?.states?.[q.id] || r.review_states?.[q.id]} consulted={opened[q.id] === "ok"} />
           <Button testID="solution-report-button" kind="ghost" icon="flag-outline" label="Report a problem with this question" onPress={() => setReport(true)} color={colors.muted} />

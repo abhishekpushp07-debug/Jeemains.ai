@@ -164,12 +164,12 @@ function Fallback({ sol, label }: { sol: any; label: string }) {
 }
 
 // AI step-by-step solution from the JEELIVE backend (GET /attempts/{id}/ai-solutions).
-export function AiSolution({ item, number, disclosure }: { item?: AiItem; number: number; disclosure?: string }) {
+export function AiSolution({ item, number }: { item?: AiItem; number: number }) {
   if (!item) return null;
   const head = (
     <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm, flexWrap: "wrap" }}>
-      <Icon name="robot-happy-outline" size={18} color={colors.brandText} />
-      <T w="heavy" size={15} style={{ flex: 1 }}>AI step-by-step solution</T>
+      <Icon name="lightbulb-on-outline" size={18} color={colors.brandText} />
+      <T w="heavy" size={15} style={{ flex: 1 }}>Step-by-step solution</T>
       {item.solution?.difficulty ? <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: colors.custom_infoSoft }}><T w="bold" size={11} color={colors.brandText}>{item.solution.difficulty}</T></View> : null}
     </View>
   );
@@ -177,15 +177,15 @@ export function AiSolution({ item, number, disclosure }: { item?: AiItem; number
     return (
       <View testID={`ai-solution-pending-${number}`} style={{ gap: space.sm, padding: space.md, borderRadius: 14, backgroundColor: colors.custom_bar, borderWidth: 1, borderColor: colors.custom_cardLine }}>
         {head}
-        <T size={13} color={colors.muted}>{item.flag ? "The AI solution for this question was held back after a quality check." : "The AI solution for this question is being prepared. Check back soon."}</T>
+        <T size={13} color={colors.muted}>{item.flag ? "The step-by-step solution for this question was held back after a quality check." : "The step-by-step solution for this question is being prepared. Check back soon."}</T>
       </View>
     );
   }
-  const label = disclosure || `${item.label || "AI generated"} by ${item.model || "AI"}. AI can make mistakes; the supplied key and your score never change.`;
+  const label = "This step-by-step solution can have mistakes; the supplied key and your score never change.";
   return (
     <View testID={`ai-solution-${number}`} style={{ gap: space.sm }}>
       {head}
-      {item.solution.key_agrees === false ? <T size={12} w="bold" color={colors.error}>AI’s answer differs from the official key — trust the official key.</T> : null}
+      {item.solution.key_agrees === false ? <T size={12} w="bold" color={colors.error}>This solution’s answer differs from the official key — trust the official key.</T> : null}
       {Platform.OS === "web" ? <Fallback sol={item.solution} label={label} /> : <Native sol={item.solution} label={label} number={number} />}
     </View>
   );

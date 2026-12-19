@@ -14,8 +14,8 @@ export function SeriesExplainer({ open, onClose, days }: { open: boolean; onClos
       <T w="heavy" size={10} color={colors.brandText} style={{ letterSpacing: 1.8 }}>THE DAILY FULL-SYLLABUS CHALLENGE</T>
       <T w="heavy" size={22}>{days ? `${days} days` : "Every day"}. One focused mission.</T>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-        <T w="heavy" size={14} color={colors.brandText}>Score 200+ with AI</T>
-        <T size={13} color={colors.muted}>· AI analysed PYQ based test series · Created by <T w="heavy" size={13}>AI Astra</T></T>
+        <T w="heavy" size={14} color={colors.brandText}>Score 200+ ·</T>
+        <T size={13} color={colors.muted}>PYQ analysed test series · Created by <T w="heavy" size={13}>Astra</T></T>
       </View>
       {[
         "One full mock each day · 75 questions · 300 marks · 180 minutes.",
@@ -31,7 +31,7 @@ export function SeriesExplainer({ open, onClose, days }: { open: boolean; onClos
         </View>
       ))}
       <T size={11} color={colors.custom_eyebrow} testID="series-claims-disclaimer">
-        Independent practice, not affiliated with NTA. The 80-factor PYQ analysis is the series’ stated design approach, not an AI prediction of the official paper. “AI Astra” and “100% AI” describe the creator’s AI-led design, not an audit of every explanation. “World best” is an ambition, not a verified ranking. “Score 200+ with AI” is a practice goal, not a guarantee.
+        Independent practice, not affiliated with NTA. The 80-factor PYQ analysis is the series’ stated design approach, not a prediction of the official paper. “Astra” and “100% free” describe the creator and the price, not an audit of every explanation. “World best” is an ambition, not a verified ranking. “Score 200+” is a practice goal, not a guarantee.
       </T>
       <Pill testID="series-explainer-close" label="Got it" onPress={onClose} />
     </DSheet>
