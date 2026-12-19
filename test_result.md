@@ -1975,3 +1975,15 @@ witcircle_v6_11dec:
         agent: "main"
         comment: "neetlive.ai doors: GET /api/arena/neetlive-connect -> 302 to NEETLIVE_API/rapid-fire/connect (return_to https://jeelive-mobile.emergent.host/api/arena/neetlive-signin, cookie nl_rf_state); GET /api/arena/neetlive-signin swaps code at /rapid-fire/exchange with X-JL-Relay NEETLIVE_APP_KEY; student uid = 'nl-' + id, no phone kept; cookie nl_rf_web; GET /api/rf/nlweb/session|status, POST /api/rf/nlweb/signout; POST /api/rf/neetlive-signout (NEETLIVE_APP_KEY). Without NEETLIVE_APP_KEY (current preview): connect sends straight back as guest, nlweb/session 401 not_ready, switches neetlive_signin false -> NEET arena shows no sign-in buttons (as before). jeelive.ai doors unchanged. 46 backend tests pass (test_rf_website, edges, test_rf_neetlive)."
     needs_retesting: true
+
+  - task: "Sign-in page portals: Quiz = diamond (blue JEE / red NEET), Rank = light-teal water droplet of light; NEET Rapid Fire red diamond everywhere"
+    implemented: true
+    working: "NA"
+    file: "frontend/src/components/RapidGem.tsx (tone 'drop' + QUIZ_TONE by WC_EXAM; droplet floats instead of turning), src/components/auth/QuizDoor.tsx, src/rank/RankNudge.tsx (drop), src/theme.ts (custom_dropTeal, custom_dropTealLight), assets/images/rank-drop.webp + rank-drop-flicker.webp (190x224); arena_web rebuilt"
+    stuck_count: 0
+    priority: "medium"
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Tab-bar Quiz key + sign-in Quiz portal: blue diamond for JEE, red diamond for NEET (paint NEET), same turning + flame flicker. Rank portal (sign-in/sign-up) and Rank guest nudge: teal droplet, teal ring/rim, floats up/down, heart breathes. NEET browser arena Quiz card: red diamond; JEE arena: blue."
+    needs_retesting: true

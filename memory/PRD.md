@@ -2245,3 +2245,6 @@ Owner approved two jobs and left the technical decisions to the agent ("dono ka 
 - /api/app/switches `neetlive_signin` drives the NEET arena's sign-in buttons (src/rapid/GuestDoor.tsx useCanSignIn).
 - Prompt for neetlive: memory/NEETLIVE_SIGNIN_PROMPT.md (state/connect/exchange/check + sign-out notice + key). Next: when neetlive says "keys ready", collect NEETLIVE_APP_KEY via secrets_request, Publish, live test with TEST accounts.
 - Tests: backend/tests/test_rf_neetlive.py (6) + test_rf_website(.py, _edges_public) all pass (46).
+
+## 19 Dec 2026 — Quiz diamond per exam, Rank = teal water droplet
+- RapidGem.tsx: QUIZ_TONE = red for NEET (paint NEET: app NEET mode + NEET browser arena), blue for JEE; tab bar + sign-in Quiz portal use it (same turn + flame flicker). New tone `drop` (assets/images/rank-drop.webp + rank-drop-flicker.webp, 190x224, made with Gemini image from the gem's style + keyed to transparent): Rank portal on sign-in/sign-up and the Rank guest nudge; floats up/down instead of turning; theme custom_dropTeal / custom_dropTealLight. Testing agent iteration_245: all pass.

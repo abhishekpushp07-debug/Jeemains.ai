@@ -53,7 +53,7 @@ export function RankNudge() {
   };
   return <DSheet visible={open} onClose={() => setOpen(false)} testID="rank-nudge" scroll={false}>
     <View style={styles.body}>
-      <RapidGem size={56} tone="red" testID="rank-nudge-gem" />
+      <RapidGem size={56} tone="drop" testID="rank-nudge-gem" />
       <T testID="rank-nudge-title" w="heavy" size={20} style={styles.center}>Apna rank save karo</T>
       <T testID="rank-nudge-text" size={14} color={colors.muted} style={styles.center}>
         Account banao ya sign in karo: rank, colleges aur dream colleges ek jagah, app aur website dono par. Tests aur results bhi.

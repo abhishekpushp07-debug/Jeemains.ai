@@ -1,0 +1,24 @@
+{
+  "summary": "Frontend-only check of the NEET red Quiz diamond and the teal Rank droplet. 7 browser runs on the live preview at 390x844 and 340x720. Everything passed. JEE /entry: entry-quiz-gem shows the blue diamond (rapid-gem.webp, ring #8FA8FF) and it rotates. entry-rank-gem shows the teal droplet (rank-drop.webp, ring #99F6E4) and it only moves up and down (translateY changes, no rotation). Labels read 'CLICK TO ENTER\\nQUIZ' and 'CLICK TO ENTER\\nRANK'. The Create account tab shows the same two portals. NEET /entry (340 and 390): the Quiz portal shows the red diamond (rank-gem.webp, ring #FF8F9C) and the Rank portal shows the teal droplet; the line reads 'Physics, Chemistry and Biology'. At 340px the two portals are 133px each with no clipping. Tapping the Quiz portal (NEET) opens the guest Rapid Fire lobby at /rapid as 'Guest N' with PCB content. Tapping the Rank portal opens /rank in both NEET and JEE. Tab bar tab-rapid-gem is red in NEET and blue in JEE. RankNudge (JEE guest) appeared after a Predict rank result, with rank-nudge-gem showing the teal droplet. Browser arena: /api/arena?exam=neet&class=12 then /api/arena/entry shows the red diamond in a single Quiz card. Plain /api/arena then /api/arena/entry (fresh context) shows the blue diamond. Console: only the expected 401 from session checks; no image or RapidGem errors. Deprecated packages detected: none.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/api/arena/entry (NEET)", "issues": ["Minor copy mismatch, probably already there before this change: the subtitle says 'Physics, Chemistry, Botany aur Zoology ke cards' while the Quiz card line says 'Physics, Chemistry and Biology'. Not a blocker."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "RapidGem.tsx: the drop tone uses translateY only and every other tone rotates. The gradient id gemRing-${tone} is unique per colour, so the two gems on one page do not clash.",
+    "QuizDoor.tsx: QUIZ_TONE comes from WC_EXAM, which is fixed when the module loads; this relies on Painter restarting the app when the exam changes, and that worked in testing."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100%"},
+  "seed_data_creation": "About 4 guest accounts were made by portal taps (Guest N), no other data.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Check gem images with: querySelectorAll('[data-testid=\"entry-quiz-gem\"] img').src. Spin transform is on [data-testid=\"<gem>-spin\"]. tab-rapid-gem only exists on (tabs) routes such as /rank, not in the /rapid arena. Arena: load /api/arena?exam=neet&class=12, then go to /api/arena/entry in the same tab. RankNudge: tap the Rank portal as a JEE guest, fill rp-marks-input, tap rp-show, wait about 9 s."
+}
