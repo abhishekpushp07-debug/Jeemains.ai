@@ -12,6 +12,7 @@ import { ScoreTrend, trendSummary } from "@/src/components/series/ScoreTrend";
 import { DayMap } from "@/src/components/series/DayMap";
 import { BoardLink } from "@/src/components/series/Board";
 import { colors, space } from "@/src/theme";
+import { MAKERS } from "@/src/witcircle/shown";
 import { ScreenMotion } from "@/src/motion";
 import { DayInfo, dayAction, dayAttempt, istTime, seriesDays, todayPaper, useSeriesData, useSeriesWatch } from "@/src/series";
 import { track } from "@/src/jlTracker";
@@ -67,7 +68,7 @@ export default function Live() {
         <View testID="series-100ai-ribbon" style={styles.ai}><T w="bold" size={10} color={colors.brandText}>100% FREE</T></View>
         <T size={12} color={colors.custom_eyebrow} style={{ flex: 1 }}>
           <T testID="series-score-200-tagline" w="heavy" size={12.5} color={colors.brandText}>Score 200+</T>
-          <T testID="series-astra-credit" size={12} color={colors.custom_eyebrow}>{"  ·  "}Created by <T w="heavy" size={12} color={colors.custom_softText}>Astra</T></T>
+          <T testID="series-astra-credit" size={12} color={colors.custom_eyebrow}>{"  ·  "}Created by <T w="heavy" size={12} color={colors.custom_softText}>{MAKERS}</T></T>
         </T>
       </View>
 

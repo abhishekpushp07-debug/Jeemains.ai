@@ -5,3 +5,5 @@ import type { Exam } from "./type";
 import { PAINT } from "./paint";
 
 export const WC_EXAM: Exam = PAINT;
+/** Who made it, as the app says it (the owner, 19 Dec 2026): IITians for JEE, AIIMSonians for NEET. */
+export const MAKERS = WC_EXAM === "NEET" ? "AIIMSonians" : "IITians";

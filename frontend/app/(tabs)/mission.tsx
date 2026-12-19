@@ -8,6 +8,7 @@ import { Press, T } from "@/src/components/ui";
 import { Glyph } from "@/src/components/Glyph";
 import { DCard, IconCircle, SectionLabel } from "@/src/components/design";
 import { colors, space } from "@/src/theme";
+import { MAKERS } from "@/src/witcircle/shown";
 import { usesNativeTabs } from "@/src/navigation";
 import { useCardWidth } from "@/src/mission/parts";
 import { MissionCard } from "@/src/mission/MissionCard";
@@ -63,7 +64,7 @@ export default function Mission() {
     </View>
 
     <T size={11} color={colors.custom_eyebrow} testID="mission-disclaimer">
-      200+ marks ek practice target hai, guarantee nahi. “PYQ DNA”, “institute se better” aur “100% made by Astra” creator ka design approach aur daava hai, koi independent audit nahi. Supplied solutions hi original source hain. NTA se affiliated nahi.
+      200+ marks ek practice target hai, guarantee nahi. “PYQ DNA”, “institute se better” aur “100% made by {MAKERS}” creator ka design approach aur daava hai, koi independent audit nahi. Supplied solutions hi original source hain. NTA se affiliated nahi.
     </T>
   </ScrollView>;
 }

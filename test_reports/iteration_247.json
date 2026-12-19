@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend only, 390x844 web preview, signed in as TEST account 9000004282, every write stopped in the browser (the only one was PUT rf/wc/type, stopped with 418). JEE mode passed 15/15: Mission ribbon '100% MADE BY IITIANS', Mission disclaimer '100% made by IITians', /live credit 'Created by IITians' (series-astra-credit), 'How it works' line 'PYQ analysed test series · Created by IITians' and its disclaimer “Created by IITians”, and no 'Astra' or 'AIIMSonians' on Mission, /live, How it works or Home. NEET mode was set the way the app allows (fresh browser: choose screen, wc-exam-neet, class, save; paint wc.paint.v1=NEET; then sign-in). It passed 15/15: Mission and /live both open in NEET mode and show '100% MADE BY AIIMSONIANS', '100% made by AIIMSonians', 'Created by AIIMSonians' and “Created by AIIMSonians”, with no 'Astra' or 'IITians'. grep -rn 'Astra' frontend/src frontend/app returns nothing (exit 1). Only the hidden testID 'series-astra-credit' still contains 'astra'. One minor visual issue: in NEET the longer ribbon text 'AIIMSONIANS' is cut by the card's corner at both ends.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MissionCard corner ribbon (NEET)", "issue": "'100% MADE BY AIIMSONIANS' (143px wide) is longer than the band shows inside the card corner. The rotated text box starts 3.5px above the card's top edge (top 347.5 against card top 351) and ends 3.5px past its right edge (right 368.5 against 365). So the '1' of '100%' and the last 'S' are partly cut off. JEE 'IITIANS' (113px) fits. On web, scrolling the ribbon text into view also scrolls the overflow:hidden card sideways by 11px (scrollLeft 11), which moves the whole card content; that was seen only during the test. Reference: frontend/src/mission/MissionCard.tsx:62-64. The share image made from this card would show the same cut text.", "testID": "mission-card", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mission + /live in NEET mode (existing copy, outside this change, for the owner to decide)", "issues": [
+        "Mission in NEET still says 'Taaki har JEE student…', 'Creator, JEELIVE.AI', 'JEELIVE.AI · OUR MISSION', 'jeelive.ai', 'Target 200+' and '200+ marks'.",
+        "/live and How it works open in NEET mode and show the JEE series: '75 Q · 180 min · +4/-1', '75 questions · 300 marks · 180 minutes', 'Score 200+'. Now this sits next to 'Created by AIIMSonians'. The NEET My Tests tab meanwhile says the All India series will come with neetlive.ai."
+      ]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/tests/t1_makers_word_check.py", "/app/tests/t1_makers_ribbon_zoom.py", "/app/tests/t1_makers_card_shift.py", "/app/test_reports/t1_makers/"],
+  "action_items": [
+    "LOW: make the NEET ribbon fit inside the card corner. For example, shrink the font or letterSpacing when MAKERS is longer (7.5u/1.2u to about 6.5u/0.8u), or move the band (top/right offsets). Check 'AIIMSONIANS' at 390 and 340 widths. MissionCard.tsx:62-64.",
+    "Optional (owner decision): Mission and /live copy in NEET mode still talks about JEE / JEELIVE.AI / 300 marks. You could hide /live in NEET (as the My Tests tab already does) or give it NEET wording."
+  ],
+  "critical_code_review_comments": [
+    "MAKERS is fixed when the module loads, from PAINT. This is correct because Painter restarts the app whenever the exam changes, and it was confirmed in the browser for both exams.",
+    "testID 'series-astra-credit' (app/live.tsx:71) still says 'astra'. It is not visible; rename it only if you want a clean grep, and update the tests that use it."
+  ],
+  "updated_files": ["/app/tests/t1_makers_word_check.py (new)", "/app/tests/t1_makers_ribbon_zoom.py (new)", "/app/tests/t1_makers_card_shift.py (new)"],
+  "success_rate": {"backend": "not tested (frontend only)", "frontend": "100% (30/30 text checks); 1 low visual issue"},
+  "seed_data_creation": "None. No account changed. The only write (PUT /api/rf/wc/type, the NEET/JEE type sync) was stopped in the browser.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "python3 /app/tests/t1_makers_word_check.py [jee|neet|all] uses a fresh browser per exam, picks the exam on the choose screen (wc-exam-jee|neet, wc-class-*, wc-choose-save), signs TEST 9000004282 in, and stops all non-GET calls except /auth and rf/access (t1_no_ai_word_scan.guard). The witcircle switches on the preview are neet:true, choose:true, safe:false. Do not use scroll_into_view on the ribbon for screenshots, because it scrolls the card sideways on web; use mouse.wheel."
+}

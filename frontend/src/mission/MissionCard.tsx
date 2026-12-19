@@ -1,4 +1,4 @@
-// The Mission share card: a short letter from the maker on deep royal blue. "100% MADE BY AI ASTRA" ribbon across the
+// The Mission share card: a short letter from the maker on deep royal blue. "100% MADE BY IITIANS" (AIIMSONIANS for NEET) ribbon across the
 // top-right corner, a big gold quote mark, his words in serif, his signature with a gold "AP" wax seal, the four
 // promises as glass chips, and "Please share karo" at the foot. Once the student's link has brought friends in, a gold
 // thank-you note from the maker sits under the signature ("Thank you, Rahul: aapne 12 logon ki free education mein
@@ -8,6 +8,7 @@ import { StyleSheet, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Glyph } from "@/src/components/Glyph";
 import { colors as c } from "@/src/theme";
+import { MAKERS } from "@/src/witcircle/shown";
 import { SERIF } from "@/src/rank/tones";
 import { CT, Glow } from "./parts";
 import { LINK, MAKER, SEGMENTS } from "./copy";
@@ -57,10 +58,12 @@ export function MissionCard({ width, helped = 0, name = "" }: { width: number; h
       </View>
     </View>
 
-    {/* Corner ribbon: a gold band across the top-right corner, clipped by the card. */}
+    {/* Corner ribbon: a gold band across the top-right corner, clipped by the card. "AIIMSONIANS" is longer than
+        "IITIANS", so its words stand a little smaller to stay inside the band. */}
     <View style={[s.ribbon, { width: 200 * u, height: 22 * u, top: 37 * u, right: -52 * u, borderTopWidth: 0.75 * u, borderBottomWidth: 0.75 * u }]}>
       <LinearGradient colors={[c.custom_mGoldLight, c.custom_mGold, c.custom_mGoldDeep]} style={StyleSheet.absoluteFill} />
-      <CT w="heavy" size={7.5 * u} color={c.custom_mNavy} style={{ letterSpacing: 1.2 * u, lineHeight: 10 * u }}>100% MADE BY ASTRA</CT>
+      <CT w="heavy" size={(MAKERS.length > 8 ? 6.2 : 7.5) * u} color={c.custom_mNavy}
+        style={{ letterSpacing: (MAKERS.length > 8 ? 0.7 : 1.2) * u, lineHeight: 10 * u }}>{`100% MADE BY ${MAKERS.toUpperCase()}`}</CT>
     </View>
   </View>;
 }
