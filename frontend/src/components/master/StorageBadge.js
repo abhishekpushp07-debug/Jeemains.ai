@@ -8,12 +8,15 @@ import {RetryStorageButton,STORAGE_EVENT} from './UploadProgress';
 import {LegacyMove} from './LegacyMove';
 import {SourceRepaint} from './SourceRepaint';
 
-const LABEL={supabase:'Storage: Supabase',slow:'Storage: Supabase (slow)',waiting:'Storage: Supabase ka intezaar',emergent:'Storage: Emergent',down:'Storage band'};
+const LABEL={supabase:'Storage: Supabase',slow:'Storage: Supabase (slow)',waiting:'Storage: Supabase ka intezaar',fallback:'Storage: Emergent (Supabase fail)',emergent:'Storage: Emergent',down:'Storage band'};
 // The colour comes from the server's one shared record: green, yellow or red, each with its reasons.
 const TONE={green:'ok',yellow:'warn',red:'bad'};
 const NOT_SET='Supabase set nahi hai. Nayi files Emergent storage mein save ho rahi hain.';
 const UPLOAD={supabase:'Storage theek hai: nayi files Supabase mein jayengi. Upload aaram se kar sakte hain.',slow:'Supabase thoda dheere hai, par files save hongi. Upload kar sakte hain.',
- waiting:'Supabase abhi ruka hai. Upload kar sakte hain: PDF server par surakshit rahegi aur Supabase lautte hi apne aap aage badhegi. Emergent mein kuch nahi jayega.'};
+ waiting:'Supabase abhi ruka hai. Upload kar sakte hain: PDF server par surakshit rahegi aur Supabase lautte hi apne aap aage badhegi. Emergent mein kuch nahi jayega.',
+ fallback:'Supabase abhi file nahi le raha, isliye nayi files Emergent mein save ho rahi hain. Upload aaram se kar sakte hain.'};
+// Phase 114 (NeetLive): the bucket and how many new files went to each store (fallback = Supabase failed, Emergent took it).
+const Counts=({d})=>d?.counts?<p className="storage-meta" data-testid="storage-counts">Bucket: <strong data-testid="storage-bucket">{d.bucket||'set nahi'}</strong> · Supabase mein: <span data-testid="storage-count-supabase">{d.counts.supabase}</span> · Emergent mein: <span data-testid="storage-count-emergent">{d.counts.emergent}</span> (Emergent par gaya, Supabase fail: <span data-testid="storage-count-fallback">{d.counts.fallback}</span>)</p>:null;
 const BIG_BAD='Supabase chhoti files le raha hai, par badi file (6 MB se badi PDF) ka raasta pichhli baar nahi chala. Upload kar sakte hain: PDF server par surakshit rahegi aur machine khud phir koshish karegi.';
 const took=s=>(s?.write_ms||0)+(s?.read_ms||0);
 const ms=s=>s?.ok?(took(s)>0?`${took(s)} ms`:'theek'):'band';
@@ -80,6 +83,7 @@ export function StorageBadge(){
     <div className="storage-foot storage-row-act"><BigTest running={big.running} onDone={r=>{if(r)setData(r);else load();machine.load();}}/></div>
    </Row>}
    <Row name={set?'Emergent (fallback)':'Emergent'} tone={em.ok?'ok':set?'warn':'bad'} value={ms(em)} note={em.at?`Jaancha: ${ago(em.at)} · ek hi naam ki jaanch file (Emergent mein file hatai nahi ja sakti)`:''} error={em.ok?'':em.error} testId="storage-row-emergent"/>
+   <Counts d={data}/>
    <p className="storage-meta" data-testid="storage-speed">Aakhri 20 jaanch ki speed (likhna + padhna). Supabase: {spd(data.speed?.supabase)}. Emergent: {spd(data.speed?.emergent)}.</p>
   </>}
   {data?.mode==='waiting'&&<div className="storage-foot" data-testid="storage-waiting-actions"><small>Supabase ke lautne par ruka kaam apne aap chalega.</small><RetryStorageButton onDone={()=>{load();machine.load();}} testId="storage-retry-now"/></div>}

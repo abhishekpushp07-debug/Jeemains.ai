@@ -3,6 +3,17 @@ Marks: MACHINE = should go to the other project too; LOCAL = NeetLive only (cont
 
 
 
+## 2026-12-20 NeetLive Phase 114: Supabase first, Emergent as the safety net (CLOSED, iteration_41 7 / 7)
+- `backend/tejas_storage.py`:
+  - Key order SUPABASE_SERVICE_ROLE_KEY, then SUPABASE_SECRET_KEY.
+  - No derived bucket name on NeetLive; `setup_problem()`.
+  - `_put_neet` falls back to Emergent on any Supabase failure, counted (PENDING).
+- `backend/tejas/required_config.py`: NeetLive never refuses to start over Supabase.
+- `backend/tejas/storage_health.py`: counts, bucket, setup line, `fallback` mode.
+- `backend/tejas/infra.py`: names SUPABASE_SERVICE_ROLE_KEY.
+- `frontend/src/components/master/StorageBadge.js`: the bucket and the counts, plus fallback words.
+- Tests: `storage_fallback_iso114` 30 / 30, `storage_start_real_iso114` 20 / 20, JeeLive storage suites via `jee_profile_run114.py`. Test-only updates: `storage_root_iso34`, `host_ledger`.
+
 ## 2026-12-20 NeetLive: App connection dates (owner screenshot "Bani: 22/1/1970")
 - `frontend/src/lib/when.js` (seconds / ms / ISO) is used by AdminAppConnection.js and RapidFireKeys.js; `src/lib/when.test.js` 3 / 3; build OK.
 - e1 blocked: the preview backend refuses to start because SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY were saved in Secrets (19 Dec 21:57) without SUPABASE_BUCKET. Reported to root as an owner action.

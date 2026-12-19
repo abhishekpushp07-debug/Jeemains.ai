@@ -14,6 +14,9 @@ def bucket_problem(env=os.environ):
     """Supabase on (URL set) needs its own SUPABASE_BUCKET; a JeeLive bucket is refused unless this site is JeeLive itself."""
     if not (env.get('SUPABASE_URL') or '').strip():
         return None
+    from .exam_profile import profile
+    if profile().get('witcircle'):   # Phase 114 REQ-781/782: NeetLive never refuses to start over Supabase; Emergent is used and the Storage card says why
+        return None
     b = (env.get('SUPABASE_BUCKET') or '').strip().lower()
     if not b:
         return 'required setting SUPABASE_BUCKET is missing or empty (Supabase is set)'

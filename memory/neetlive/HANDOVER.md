@@ -116,6 +116,7 @@ Rules: TEST data only. Every tool uses its own disposable `tejas_isolated_*` DB 
 | 20 | WEBSITE_CEO_TOKEN (optional) | owner |
 | 21 | **Witcircle Rank API:** set `WITCIRCLE_APP_API` + `APP_SERVER_KEY` in Secrets, Rank switch On, redeploy | owner |
 | 22 | Send APP_TEAM_HANDOVER_P108.md (3 questions) to the app team | owner |
+| 28 | **Storage (Phase 114):** Live SUPABASE_BUCKET = `neetlive`, Test = `neetlive-test`; then Redeploy when the owner says | owner |
 | 27 | **NEET Rapid Fire sign-in (Phase 113):** create the Rapid Fire key in Super Admin › App connection → paste it into the app's card → tell the app team "keys ready" → Redeploy | owner (next step) |
 
 ## 6. How to resume work

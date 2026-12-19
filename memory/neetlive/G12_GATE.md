@@ -477,3 +477,24 @@ Production: https://neetlive.ai and www both answer /api/health 200, TLS valid, 
 
 **Phase 113 CLOSED** after the independent check `/app/e1_test_reports/iteration_40.json` (7 / 7, 0 bugs).
 - Root's read-only production check: neetlive.ai runs the 112b build (the built-in arena is in the bundle; `/api/rapid-fire/state` one_sign_in=true). 113 is not deployed yet; the owner step (PENDING_OWNER 27) is still open.
+
+## Phase 114: files on Supabase first, Emergent as the safety net. **CLOSED** after the independent check `/app/e1_test_reports/iteration_41.json` (7 / 7, 0 bugs)
+- **Preview** (restarted once after the new Supabase project values were saved; API 200; the start check passes):
+  - Supabase is configured; the SUPABASE_BUCKET value is present (its text is not recorded); the bucket was found and is private.
+  - A TEST upload got `sb://<bucket>/…`, read back identical, and was deleted (the folder lists empty, a direct read answers 400).
+  - An older Emergent file still opens.
+  - The pill shows "Storage: Supabase" (green) with the bucket and the counts; the big-file test passed in 2.8 s.
+  - No `sb://` reference from the old project was in the preview DB.
+- **Suites:**
+  - `storage_fallback_iso114` 30 / 30: the stand-in Supabase was down, answered 500, hung, or answered 401, 50 uploads each; all 200 went to Emergent and read back, each counted as a fallback. The other cases also passed: missing settings and a JeeLive bucket, key order, private bucket creation, delete, old files, and no key value anywhere.
+  - `storage_start_real_iso114` 20 / 20: the real server starts under 6 setting cases, also with Emergent down; JeeLive's start check is unchanged.
+  - JeeLive profile (`tests/jee_profile_run114.py`, SUPABASE_* and STORAGE_ROOT cleared): 13 older storage suites green.
+- **Full regression:** 90 suites, 2979 pass. The 10 failing checks were all fixed or re-run green:
+  - redis-server was gone after the pod restart (infra / queue); reinstalled and re-run green.
+  - `seo_pyq_guides_iso87`: a timing flake, 59 / 59 on re-run.
+  - `storage_root_iso34`: its old "Supabase not configured" line was replaced with the Phase 114 rule (test-only).
+  - The host ledger now treats `backend/e1_tests/` as tests.
+  - `storage_start_real_iso114` failed when run without Emergent: the card now names the setting even while Emergent is down.
+- e1 165, smoke104 16 / 16, yarn build OK, OpenAPI 559 (unchanged).
+- **Key exposure:** neither key name nor value is in frontend/src, public/, the build, frontend/.env (no REACT_APP_ Supabase name), memory, the supervisor logs or git-tracked files. Only the backend reads them.
+- **Owner:** Live SUPABASE_BUCKET `neetlive`, Test `neetlive-test`; Redeploy only when the owner says (PENDING_OWNER 28).

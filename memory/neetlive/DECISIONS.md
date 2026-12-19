@@ -699,3 +699,15 @@ Production (https://neetlive.ai, Phase 103e code = commit 21a668f) is the baseli
 - **Push:** the body is `{links_sha256, reason: "signed_out"}` for every ending (sign-out, PIN change, Forgot PIN, owner reset, block, delete). Waits are 0 / 2 / 10 s; on 401 / 403 it tries the older active key (rotation). It never raises into the student's action.
 - **Card meter:** `tejas_site_flags` row `rapid_fire_meter` keeps the last exchange / check / push time and result (time + words only, never a key or a link).
 - **Exchange name** is the first word of display_name (else name, else "Learner"). The id is the phone profile id, the same as `/api/auth/me` and the app account API.
+
+## Phase 114: files on Supabase first, Emergent as the safety net (NeetLive only)
+- **Key:** `tejas_storage._sb_key()` reads SUPABASE_SERVICE_ROLE_KEY, else SUPABASE_SECRET_KEY, on NeetLive. JeeLive reads SUPABASE_SECRET_KEY as before.
+- **Bucket:** SUPABASE_BUCKET only, never hardcoded. NeetLive dropped the derived `jeelive-<host>` default (REQ-787): an unset or empty bucket means Emergent. A missing bucket is made private on first use (`_bucket()`, unchanged).
+- **Fallback (`_put_neet`):** any Supabase save failure (down, 5xx, hang past the 20 s read timeout, 401/403, a refused file) saves that file to Emergent under STORAGE_ROOT at once.
+  - "Away" or "blocked" failures also rest Supabase (15 s, 30 s … 5 min), so the next files go straight to Emergent. The next save after the rest tries Supabase again.
+  - Each such save is counted as a fallback.
+  - This replaces the "wait for Supabase" rule on NeetLive only; StorageWaiting is no longer raised by NeetLive writes. Reads still go by the reference.
+- **Never refuse to start:** `required_config.bucket_problem()` returns None on NeetLive. `tejas_storage.setup_problem()` names the missing setting ("Supabase adhoora: …") or warns about a JeeLive bucket name (no write to it); the Storage card shows it.
+- **Card:** the summary gains NeetLive-only fields: `counts` {supabase, emergent, fallback} (shared record, `$inc` from each server's PENDING counter on flush), `bucket` and `setup`, and mode `fallback` when Supabase is away (yellow; red when blocked, e.g. 401). The pill says "Storage: Supabase" while Supabase is in use. The "naya kaam ruka hai" alert is off on NeetLive.
+- **Delete:** unchanged. `delete_folder` empties the upload's Supabase folder; Emergent files are recorded, because Emergent has no delete API.
+- **JeeLive:** unchanged. 13 older storage suites pass under the JeeLive profile (`tests/jee_profile_run114.py`).

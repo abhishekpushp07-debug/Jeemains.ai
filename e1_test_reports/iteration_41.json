@@ -1,0 +1,22 @@
+{
+  "phase": "114",
+  "passed": 7,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [
+    {"type": "note", "severity": "low", "detail": "tests/jee_profile_run114.py tests/storage_dual216.py fails (KeyError at storage_dual216.py:245) when the pod's real SUPABASE_BUCKET is in the shell env: the fake Supabase stores objects under 'neetlive-test/...' instead of the JeeLive-derived bucket. Run with SUPABASE_* unset and it passes 37/37. This is the test harness picking up the env, not an app regression. The builder could clear SUPABASE_* inside the JeeLive wrapper."},
+    {"type": "note", "severity": "low", "detail": "Storage counts in /api/admin/storage/health are per-process (all 0 after an out-of-process put_object). Informational only."},
+    {"type": "note", "severity": "low", "detail": "e1 test_tscheck_p98_live_day::test_owner_page_and_doors failed once while the suite ran with -x, then passed on rerun and in the full run (flaky)."},
+    {"type": "note", "severity": "info", "detail": "Emergent storage has no delete API, so no Emergent TEST file was created. The Supabase TEST object health/tscheck-p114-*.bin was deleted, and listing it again returned empty."}
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-647 preview TEST upload goes to Supabase Test bucket", "name": "e1_tests/test_tscheck_p114_upload.py", "lane": "backend", "status": "passed", "evidence": "SUPABASE_BUCKET == 'neetlive-test': True; put_object -> sb://neetlive-test/health/tscheck-p114-<id>.bin; Storage API list 200 [name present]; get_object byte-identical True; DELETE 200; list after delete []"},
+    {"criterion": "JRN-648 old files still open", "name": "e1_tests/test_tscheck_p114_storage.py::test_jrn648_old_emergent_pic_opens", "lane": "backend", "status": "passed", "evidence": "pre-114 Emergent ref guides/pics/<sha>.png -> GET /api/media/guides/<sha>.png 200 image/png, sha256 and size match"},
+    {"criterion": "JRN-786 Storage pill", "name": "e1_tests/test_tscheck_p114_storage.py::test_jrn786_*", "lane": "backend", "status": "passed", "evidence": "GET /api/admin/storage/health 200 mode=supabase level=green bucket=neetlive-test counts present; signed out 401/403"},
+    {"criterion": "JRN-786 Storage pill", "name": "p114-storage-pill", "lane": "browser", "status": "passed", "evidence": "Super Admin shows green 'Storage: Supabase 823 ms' pill; the card opened by clicking it shows neetlive-test at 1440 and 390; 0 page errors"},
+    {"criterion": "JRN-652 key never in browser", "name": "e1_tests/test_tscheck_p114_storage.py::test_jrn652_key_not_leaked", "lane": "backend", "status": "passed", "evidence": "SECRET_KEY/SERVICE_ROLE_KEY values in 0 files across frontend/build (also after a fresh yarn build), src, public and /var/log/supervisor/*; 0 in storage health and move/status responses; grep of the key names in frontend/src and public: 0 lines"},
+    {"criterion": "JRN-649/650 fallback + never-refuse-start (isolated)", "name": "tests/storage_fallback_iso114.py + tests/storage_start_real_iso114.py", "lane": "backend", "status": "passed", "evidence": "fallback TOTAL 30 PASS 30 FAIL 0; start TOTAL 20 PASS 20 FAIL 0; isolated DBs dropped"},
+    {"criterion": "JRN-653 regression", "name": "e1_tests + smoke104 + jee_profile_run114 + yarn build", "lane": "backend", "status": "passed", "evidence": "e1_tests 165 passed; SMOKE104 16/16 (bridge DB); jee_profile_run114 storage_dual216 37/37 with SUPABASE_* unset (see note); yarn build Done 20.97s"}
+  ]
+}

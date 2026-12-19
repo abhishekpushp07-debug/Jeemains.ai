@@ -238,13 +238,42 @@ def project_url():
     return f'https://{m[1]}.supabase.co' if m else raw
 
 
+def _neet():
+    from tejas.exam_profile import profile
+    return bool(profile().get('witcircle'))
+
+
+def _sb_key():
+    """Phase 114 (REQ-775): NeetLive reads SUPABASE_SERVICE_ROLE_KEY, else SUPABASE_SECRET_KEY. JeeLive reads SUPABASE_SECRET_KEY as before."""
+    secret = (os.environ.get('SUPABASE_SECRET_KEY') or '').strip()
+    return ((os.environ.get('SUPABASE_SERVICE_ROLE_KEY') or '').strip() or secret) if _neet() else secret
+
+
+def setup_problem():
+    """NeetLive (REQ-781/782): None when Supabase is fully set; else the line the Storage card shows while Emergent takes new files."""
+    if not _neet():
+        return None
+    key, bucket = _sb_key(), (os.environ.get('SUPABASE_BUCKET') or '').strip()
+    gone = [n for n, ok in (('SUPABASE_URL', project_url().startswith('https://')), ('SUPABASE_SERVICE_ROLE_KEY / SUPABASE_SECRET_KEY', bool(key) and not key.startswith('http')),
+                            ('SUPABASE_BUCKET', bool(bucket))) if not ok]
+    if gone:
+        return f"Supabase adhoora: {', '.join(gone)} set nahi hai. Nayi files Emergent storage mein save ho rahi hain."
+    if bucket.lower().startswith('jeelive'):
+        return f'SUPABASE_BUCKET ({bucket}) JeeLive ka bucket hai, isliye usme kuch nahi likha jaata. Nayi files Emergent storage mein save ho rahi hain; Secrets mein NeetLive ka apna bucket rakhiye.'
+    return None
+
+
 def configured():
-    key = (os.environ.get('SUPABASE_SECRET_KEY') or '').strip()
-    return project_url().startswith('https://') and bool(key) and not key.startswith('http')
+    key = _sb_key()
+    ok = project_url().startswith('https://') and bool(key) and not key.startswith('http')
+    return ok and setup_problem() is None if _neet() else ok
 
 
 def bucket_name():
-    """Preview and live never share files: the bucket is named after the app's own address unless SUPABASE_BUCKET says otherwise."""
+    """Preview and live never share files: the bucket is named after the app's own address unless SUPABASE_BUCKET says otherwise.
+    NeetLive (REQ-787) has no derived name: SUPABASE_BUCKET or none (then Emergent takes new files)."""
+    if _neet():
+        return (os.environ.get('SUPABASE_BUCKET') or '').strip()
     if os.environ.get('SUPABASE_BUCKET'):
         return os.environ['SUPABASE_BUCKET'].strip()
     host = urlparse(os.environ.get('FRONTEND_URL') or '').hostname or 'app'
@@ -259,7 +288,7 @@ def _client():
 
 
 def _headers(extra=None):
-    key = os.environ['SUPABASE_SECRET_KEY'].strip()
+    key = _sb_key()
     h = {'apikey': key}
     # Old JWT keys also go in Authorization; a new secret key goes there only if Supabase asks for it (found once, then kept).
     if key.startswith('eyJ') or STATE['auth'] == 'bearer':
@@ -665,11 +694,22 @@ def _ok():
 _count_lock = threading.Lock()
 
 
-def _count(store):
+PENDING = collections.Counter()   # Phase 114: saves not yet added to the shared record's counts (tejas/storage_health.flush)
+
+
+def _count(store, fallback=False):
     with _count_lock:
         STATE['writes'][store] += 1
         if store == 'emergent' and configured():  # a file Supabase should have taken
             STATE['backup_writes'] += 1
+        PENDING[store] += 1
+        if fallback:
+            PENDING['fallback'] += 1
+    try:
+        if on_event:
+            on_event()
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _strike(exc, handed=True, scope='away'):
@@ -716,6 +756,8 @@ def _waiting(exc, big):
 def put_object(path, data, content_type="application/pdf", resume=None, on_progress=None):
     """Saves a new file and returns its reference. With Supabase set up, new files go only to Supabase: when it cannot take one,
     StorageWaiting is raised and the caller waits for it (nothing is split into Emergent). Without Supabase, Emergent takes them."""
+    if _neet():
+        return _put_neet(path, data, content_type, resume, on_progress)
     with source_lock(path):
         if configured():
             if not supabase_on():
@@ -741,6 +783,36 @@ def put_object(path, data, content_type="application/pdf", resume=None, on_progr
                 _note_error(path, 'emergent', 'save', exc)
                 raise
             _count('emergent')
+        _source_cache.remove(ref)
+        return ref
+
+
+def _put_neet(path, data, content_type, resume=None, on_progress=None):
+    """Phase 114 (REQ-779/780), NeetLive: Supabase first. Any Supabase failure, or Supabase resting after one, saves the file to Emergent
+    under STORAGE_ROOT at once and the work goes on (counted as a fallback on the Storage card). Reads go by the reference."""
+    with source_lock(path):
+        on = configured()
+        if on and supabase_on():
+            big = len(data) > TUS_CHUNK
+            try:
+                ref = sb_put(path, data, content_type, resume, on_progress)
+                _ok()
+                _count('supabase')
+                _source_cache.remove(ref)
+                return ref
+            except Exception as exc:  # noqa: BLE001  any Supabase trouble: Emergent takes this file
+                scope = 'file' if isinstance(exc, SupabaseRefused) else scope_of(exc)
+                if scope in ('away', 'blocked'):
+                    _strike(exc, scope=scope)   # Supabase rests a little, so the next files go straight to Emergent
+                else:
+                    logging.getLogger(__name__).warning('Supabase did not take one file (%s); Emergent took it: %s', scope, str(exc)[:240])
+                _note_error(path, 'supabase', 'big' if big else 'small', exc, getattr(exc, 'code', None), scope)
+        try:
+            ref = request('PUT', path, data, content_type).json()['path']
+        except StorageError as exc:
+            _note_error(path, 'emergent', 'save', exc)
+            raise
+        _count('emergent', fallback=on)
         _source_cache.remove(ref)
         return ref
 

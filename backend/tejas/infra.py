@@ -15,7 +15,7 @@ from .runtime import DB_POOL
 router = APIRouter(prefix='/api', tags=['Infra'])
 CONTRACTS = {'infra.card': ('owner_only_infra_states_env_names_never_values', 'normal', 'read')}
 PIECES = {'cdn': ['MEDIA_CDN_URL'], 'queue': ['QUEUE_URL'], 'mongo': ['MONGO_URL', 'DB_NAME', 'TEJAS_DB_POOL_SIZE'],
-          'object_storage': ['SUPABASE_URL', 'SUPABASE_SECRET_KEY', 'SUPABASE_BUCKET', 'STORAGE_ROOT']}
+          'object_storage': ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_SECRET_KEY', 'SUPABASE_BUCKET', 'STORAGE_ROOT']}
 
 
 def is_set(name):

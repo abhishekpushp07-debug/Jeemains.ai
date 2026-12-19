@@ -145,8 +145,25 @@ def merge(doc, events, names):
     return out
 
 
+async def _flush_counts():
+    """Phase 114: this server's saves since the last flush are added to the shared record's counts (Supabase / Emergent / fallback)."""
+    with store._count_lock:
+        got = dict(store.PENDING)
+        store.PENDING.clear()
+    if not got:
+        return
+    try:
+        await record()
+        await col().update_one({'_id': ID}, {'$inc': {f'counts.{k}': v for k, v in got.items()}})
+    except Exception:
+        with store._count_lock:
+            store.PENDING.update(got)   # kept for the next try
+        raise
+
+
 async def flush():
     """Writes the notes of this server into the shared record. A record another server changed meanwhile is read again, so no line is lost."""
+    await _flush_counts()
     events = []
     while store.EVENTS:
         try:
@@ -231,16 +248,22 @@ async def summary(doc=None):
     or was never tried, or Emergent (fallback) does not answer. Red: Supabase does not answer, or the project is blocked."""
     doc = doc or await record()
     t, on, st = time.time(), store.configured(), store.STATE
+    neet, setup = store._neet(), store.setup_problem()
     small, big, em = doc.get('small') or {}, doc.get('big') or {}, doc.get('emergent') or {}
     took = (small.get('write_ms') or 0) + (small.get('read_ms') or 0)
     away = bool(small) and not small.get('ok') and (small.get('scope') or 'away') in ('away', 'blocked')   # Supabase itself is away or blocked
     red, yellow, held = [], [], {'stuck': 0, 'waiting': 0, 'hung': 0}
-    if not on and not em:
+    if not on and not em and setup:   # Phase 114: NeetLive names the missing / wrong Supabase setting at once
+        mode = 'emergent'
+        yellow.append(setup)
+    elif not on and not em:
         mode = 'unknown'
         yellow.append('Storage ki jaanch chal rahi hai.')
     elif not on:
         mode = 'emergent' if em.get('ok') else 'down'
-        (yellow if em.get('ok') else red).append(NOT_SET if em.get('ok') else 'Dono storage abhi jawab nahi de rahe. Upload ke baad book save nahi ho payegi.')
+        (yellow if em.get('ok') else red).append((setup or NOT_SET) if em.get('ok') else 'Dono storage abhi jawab nahi de rahe. Upload ke baad book save nahi ho payegi.')
+        if setup and not em.get('ok'):   # Phase 114: the missing / wrong Supabase setting is named even while Emergent is down
+            red.append(setup)
     else:
         f = await facts()
         held = {'stuck': f['stuck'], 'waiting': f['waiting'], 'hung': f['hung']}
@@ -251,6 +274,11 @@ async def summary(doc=None):
             mode = 'slow' if took > SLOW_MS else 'supabase'
             if mode == 'slow':
                 yellow.append(f'Supabase dheema hai: jaanch mein {took} ms lage. Files phir bhi Supabase mein ja rahi hain.')
+        elif away and neet:   # Phase 114 REQ-780: NeetLive does not wait, Emergent takes the new files meanwhile
+            mode, line = 'fallback', why(small)
+            (red if small.get('scope') == 'blocked' else yellow).append(
+                f"Supabase abhi file nahi le raha. Wajah: {line}. Nayi files Emergent mein save ho rahi hain (fallback), kaam chal raha hai; Supabase lautte hi files phir Supabase mein jayengi."
+                + (f" {store.explain(small.get('code'), 'blocked')[1]}" if small.get('scope') == 'blocked' else ''))
         elif away:
             mode, line = 'waiting', why(small)
             if small.get('scope') == 'blocked':
@@ -282,14 +310,16 @@ async def summary(doc=None):
     return {'mode': mode, 'level': 'red' if red else 'yellow' if yellow else 'green', 'reasons': red + yellow or [GREEN], 'checked_at': doc.get('checked_at') or 0,
             'supabase': {'ok': bool(small.get('ok')), 'state': 'ok' if small.get('ok') else 'bad' if away or not small else 'warn', 'at': small.get('at') or 0, 'how': small.get('how', ''),
                          'write_ms': small.get('write_ms') or 0, 'read_ms': small.get('read_ms') or 0,
-                         'error': ('' if small.get('ok') or not small else why(small)) if on else 'Supabase set nahi hai (project URL ya secret key nahi mili).',
+                         'error': ('' if small.get('ok') or not small else why(small)) if on else (setup or 'Supabase set nahi hai (project URL ya secret key nahi mili).'),
                          'code': small.get('code'), 'configured': on, 'bucket': store.bucket_name() if on else '', 'resting_until': 0},
             'big': {'state': 'ok' if big.get('ok') else 'bad' if big.get('ok') is False else 'unknown', 'at': big.get('at') or 0, 'how': big.get('how') or '', 'via': big.get('via') or '',
                     'ms': big.get('ms') or 0, 'size': big.get('size') or 0, 'error': why(big, True) if big.get('ok') is False else '', 'running': (doc.get('big_lease') or 0) > t},
             'emergent': {'ok': bool(em.get('ok')), 'at': em.get('at') or 0, 'write_ms': em.get('write_ms') or 0, 'read_ms': em.get('read_ms') or 0, 'error': em.get('error', '')},
             'speed': {k: speed(readings.get(k) or []) for k in ('supabase', 'emergent')}, 'held': held,
             'writes': dict(st['writes']), 'failovers': st['failovers'], 'last_failover': st['last_failover'],
-            'backup': {'since': since, 'writes': small.get('waits', 0) if since else 0, 'alert': bool(on and since and t - since >= ALERT_AFTER)}}
+            'backup': {'since': since, 'writes': small.get('waits', 0) if since else 0, 'alert': bool(on and since and t - since >= ALERT_AFTER and not neet)},
+            **({'counts': {k: (doc.get('counts') or {}).get(k, 0) for k in ('supabase', 'emergent', 'fallback')}, 'bucket': store.bucket_name() if on else '',
+                'setup': setup or '', 'fallback_rule': True} if neet else {})}
 
 
 async def errors():

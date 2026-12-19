@@ -32,7 +32,8 @@ def main():
     rec = Rec(); S._session = lambda: rec; S.init_storage = lambda force=False: 'TEST-KEY'
     check('NeetLive site names its storage root neetlive (site.json)', exam_site.SITE.get('storage_root') == 'neetlive', exam_site.SITE.get('storage_root'))
     check('this pod runs with STORAGE_ROOT=neetlive', S.STORAGE_ROOT == 'neetlive', S.STORAGE_ROOT)
-    check('Supabase is not configured for NeetLive (every object goes to Emergent storage)', not S.configured())
+    # Phase 114: NeetLive uses Supabase first when its settings are complete; Emergent (rooted under neetlive/) is the safety net checked here
+    check('Supabase follows the settings on NeetLive (on only with URL, key and SUPABASE_BUCKET; no derived bucket name)', S.configured() == (S.setup_problem() is None) and (S.configured() or S.bucket_name() == (os.environ.get('SUPABASE_BUCKET') or '').strip()))
     for path in ('jeelive/books/TEST/original.pdf', 'jeelive/books/TEST/crops/x.png', 'jeemains/smart/TEST.pdf', 'tejas/files/TEST.png'):
         S.request('PUT', path, b'x', 'application/octet-stream')
         check(f'a write of "{path}" lands under neetlive/ (key neetlive/{path})', rec.urls[-1].endswith('/objects/neetlive/' + path), rec.urls[-1])

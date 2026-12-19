@@ -53,7 +53,7 @@ def classify(rel, line, is_comment, m, n=0):
         return 'data', 'harmless: owner-approved NEET Rapid Fire arena (Phase 112b, REQ-752), the app team\'s published NEET arena'
     if (rel, n) in BRAND_PROSE:
         return 'brand word', 'harmless: brand named in a sentence (not a link or destination); words change in G2 / G3'
-    if rel.startswith(('backend/tests/', 'tests/')) or rel.endswith(('.test.js', '_test.py')) or (rel.count('/') == 1 and rel.startswith('backend/') and Path(rel).name.startswith(('test_', 'backend_test'))):
+    if rel.startswith(('backend/tests/', 'backend/e1_tests/', 'tests/')) or rel.endswith(('.test.js', '_test.py')) or (rel.count('/') == 1 and rel.startswith('backend/') and Path(rel).name.startswith(('test_', 'backend_test'))):
         if re.search(r'evil|attacker|hostile|spoof|\.evil|not_allowed|foreign', line, re.I):
             return 'test fixture', 'harmless: hostile input string in a test'
         return 'test fixture', 'harmless: JeeLive-era test string (not served, not run against JeeLive; tests that cover a module changed in G1 are adapted)'
